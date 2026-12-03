@@ -1492,6 +1492,20 @@
         }
       },
       "Splits": {
+        "AllCompetitors": "Všichni",
+        "Duel": {
+          "LegTime": "Čas úseku",
+          "CumulativeTime": "Kumulativní čas",
+          "SelectCompetitors": "Vybrat závodníky",
+          "NeedsCompetitors": "Duel vyžaduje alespoň dva závodníky v kategorii.",
+          "ClearSelection": "Zrušit výběr",
+          "Title": "Duel",
+          "Search": "Vyhledat závodníka nebo oddíl",
+          "NoMatches": "Žádní odpovídající závodníci",
+          "SelectAnother": "Vyber dalšího závodníka pro porovnání.",
+          "Leg": "Úsek",
+          "LargestLoss": "Největší procentuální ztráta"
+        },
         "ChartTitle": "Průběh závodu (časová ztráta na vedoucího)",
         "ChartTitleFastest": "Průběh závodu (časová ztráta na nejrychlejší čas)",
         "CompareTo": "Porovnat vůči",
@@ -1983,6 +1997,23 @@
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Registrace",
+        "Description": "Registrační čísla načtená z ORISu.",
+        "VerifiedIdentity": "Ověřená identita",
+        "Empty": "Pro aktuální sezónu zatím nemáme ověřenou registraci.",
+        "LinkOris": "Pro zobrazení registrací propoj účet ORIS v záložce Zabezpečení.",
+        "Loading": "Načítám registrace…",
+        "Error": "Registrace se nepodařilo načíst.",
+        "Season": "Sezóna {{year}}",
+        "CheckedAt": "Ověřeno {{date}}",
+        "Sports": {
+          "OB": "Orientační běh (OB)",
+          "LOB": "Lyžařský orientační běh (LOB)",
+          "MTBO": "Orientační závody na horských kolech (MTBO)",
+          "TRAIL": "Přesná orientace (Trail-O)"
+        }
+      },
       "MyEntries": {
         "Title": "Moje přihlášky",
         "Description": "Zde najdeš všechny své přihlášky a změny v registracích na akci. Můžeš je prohlížet, upravovat nebo sledovat jejich stav."
@@ -2350,6 +2381,7 @@
     "RevocationDelay": "Odhlášená zařízení mohou používat stávající přístupový token až 15 minut."
   },
   "Sso": {
+    "SignInAction": "Přihlásit se přes",
     "ContinueWith": "Pokračovat přes {{provider}}",
     "StartFailed": "Přihlášení se nepodařilo spustit",
     "Completing": "Dokončuji přihlášení…",

@@ -257,7 +257,7 @@ export const SignInPage = () => {
               {t('Pages.Auth.SignInUpPage.SignInWithEmail')}
             </ButtonWithSpinner>
 
-            <SsoButtons />
+            <SsoButtons showProviderLogos />
 
             <p className="text-center text-sm text-muted-foreground">
               {t('Pages.Auth.SignInUpPage.DontHaveAnAccount')}{' '}

@@ -20,8 +20,9 @@ same change as the code. A spec defines intent and acceptance criteria; the
 - [System radio devices](system-radio-devices.md): reusable admin-managed YAROC/Meshtastic inventory and isolated event collection; issue #435.
 
 - [User notifications](user-notifications.md): persistent owner inbox for new entry orders and received payments; issue #293.
-- [Competitor favorites](competitor-favorites.md): guest/account stars, event Favorites tab and transactional spectator inbox updates; issue #293.
+- [Competitor favorites](competitor-favorites.md): guest/account selections, an event Favorites dialog and transactional spectator inbox updates; issue #293.
 - [Registration follows](registration-follows.md): cross-event athlete identity, profile management, pause/resume and cancellation; issue #293.
+- [Verified registrations in the profile](profile-registrations.md): read-only ORIS registrations and a verified identity status.
 
 - [Live device status](live-device-status.md): private device telemetry and YAROC radio reception.
 
@@ -47,6 +48,7 @@ same change as the code. A spec defines intent and acceptance criteria; the
 
 - [Payment reference prefix](entry-payment-reference-prefix.md): event-wide numeric prefixes for new entry-order payments.
 - [Results background refresh](results-background-refresh.md): stable scroll and layout during live result updates.
+- [Split duel](split-duel.md): side-by-side comparison of published leg times.
 
 - [Start slot integrity](start-slot-integrity.md): exclusive StartList reservations and atomic vacancy exchange.
 

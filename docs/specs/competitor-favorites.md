@@ -6,8 +6,8 @@
 
 ## Goal
 
-Let spectators mark competitors with a star and find them together in an event's
-Favorites tab. Logged-in users persist their event-scoped selection in SQL and
+Let spectators mark competitors and find them together in a dedicated Favorites
+dialog on the event page. Logged-in users persist their event-scoped selection in SQL and
 receive changes in the existing personal inbox. Guest selections remain local to
 the browser and do not create a server inbox. [Registration follows](registration-follows.md)
 extend registered account selections across events and add pause/cancel controls
@@ -15,8 +15,14 @@ in the profile. Unregistered selections remain event-scoped.
 
 ## Acceptance criteria
 
-- Star/unstar from result lists and the Favorites tab; accessible labels and
-  pressed state, six-language localization, desktop and mobile layouts.
+- Show Favorites in the event header next to the notification controls on
+  desktop and in the event actions menu on mobile. Show it only when the event
+  has selected competitors. Opening the dialog keeps the current tab and category.
+- Keep inline stars in desktop result lists. On mobile, tapping the underlined
+  competitor name opens actions to add or remove a favorite without widening the
+  table. Keep accessible labels, pressed states and six-language localization.
+- Keep the dialog open with an empty state if the last favorite is removed.
+  Support existing `tab=favorites` links alongside the new `view=favorites` URL.
 - Account favorites survive reload and device changes; users can only manage
   their own selection with user JWT. Event passwords do not identify a spectator.
   Guest storage is separate from account state and is not silently merged.
@@ -35,7 +41,7 @@ in the profile. Unregistered selections remain event-scoped.
   suppress radio notifications and stored result times for those classes.
 - Existing owner/order/payment notifications retain their authorization rules,
   read state and 90-day retention. Competitor messages link to the event's
-  Favorites tab. Account erasure removes favorites and messages.
+  Favorites dialog. Account erasure removes favorites and messages.
 
 ## Interface and persistence
 
@@ -62,6 +68,10 @@ Transactional snapshots cover the event's watched competitors; large import
 workloads should profile this additional read cost before expanding scope.
 
 ## Validation
+
+For the UI revision, test the conditional shortcut, guest persistence, keyboard
+and touch access, removing the last favorite and opening notification links at
+desktop and mobile widths. The GraphQL and persistence contracts stay the same.
 
 Cover guest/account isolation, authorization, duplicate mutations, same-event
 membership, initial selection without replay, idempotent snapshots, observed

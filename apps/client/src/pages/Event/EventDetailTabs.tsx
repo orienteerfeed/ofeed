@@ -1,9 +1,7 @@
 import { Event } from '@/types/event';
 import { useNavigate } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
-import { Info, Star, TrendingUp, Trophy } from 'lucide-react';
-import { EventFavoritesProvider } from './EventFavoritesProvider';
-import { EventFavoritesView } from './EventFavoritesView';
+import { Info, TrendingUp, Trophy } from 'lucide-react';
 import { Tabs } from '../../components/molecules';
 import { EventInfoView } from './EventInfoView';
 import { EventResultsView } from './EventResultsView';
@@ -15,15 +13,7 @@ interface EventDetailTabsProps {
   defaultTab?: string | undefined;
 }
 
-export function EventDetailTabs(props: EventDetailTabsProps) {
-  return (
-    <EventFavoritesProvider key={props.event.id} eventId={props.event.id}>
-      <EventDetailTabsContent {...props} />
-    </EventFavoritesProvider>
-  );
-}
-
-function EventDetailTabsContent({
+export function EventDetailTabs({
   t,
   event,
   defaultTab = 'info',
@@ -43,15 +33,6 @@ function EventDetailTabsContent({
 
   // Tabs definition
   const tabs = [
-    {
-      value: 'favorites',
-      label: (
-        <div className="flex items-center justify-center gap-2">
-          <Star className="hidden h-4 w-4 shrink-0 sm:block" />
-          <span>{t('Favorites.Title')}</span>
-        </div>
-      ),
-    },
     {
       value: 'info',
       label: (
@@ -90,23 +71,11 @@ function EventDetailTabsContent({
 
   // Tabs content
   const tabContents = [
-    <EventFavoritesView key="favorites" />,
     <EventInfoView key="info" event={event} />,
     <EventResultsView key="results" t={t} event={event} />,
     <EventSplitsView key="splits" t={t} event={event} />,
   ];
 
-  // Dynamically calculate grid columns based on number of tabs
-  const gridColsClassMap: Record<number, string> = {
-    1: 'grid-cols-1',
-    2: 'grid-cols-2',
-    3: 'grid-cols-3',
-    4: 'grid-cols-4',
-    5: 'grid-cols-5',
-    6: 'grid-cols-6',
-  };
-
-  const gridColsClass = gridColsClassMap[tabs.length] ?? 'grid-cols-3';
   const currentTab = tabs.some(tab => tab.value === defaultTab)
     ? defaultTab
     : 'info';
@@ -117,7 +86,7 @@ function EventDetailTabsContent({
       value={currentTab}
       onValueChange={handleTabChange}
       className="space-y-6"
-      listClassName={`grid w-full ${gridColsClass} max-w-2xl mx-auto`}
+      listClassName="mx-auto grid w-full max-w-2xl grid-cols-3"
       triggerClassName="gap-2"
     >
       {tabContents}

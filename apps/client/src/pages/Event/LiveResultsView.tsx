@@ -13,8 +13,8 @@ import { Loader2, Radio, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Button } from '../../components/atoms';
 import { Alert } from '../../components/organisms';
-import { CompetitorName, getMobileCompetitorName } from './CompetitorName';
-import { FavoriteCompetitorButton } from './FavoriteCompetitorButton';
+import { getMobileCompetitorName } from './CompetitorName';
+import { ResultCompetitorName } from './ResultCompetitorName';
 import {
   compareByFinishDesc,
   matchesLiveFeedQuery,
@@ -213,10 +213,7 @@ const EventLiveResultsView = ({
                       </TableCell>
                       <TableCell className="px-2 py-1 text-sm font-medium">
                         <div className="flex flex-col">
-                          <div className="flex min-w-0 items-center gap-1">
-                            <FavoriteCompetitorButton competitorId={row.id} />
-                            <CompetitorName competitor={row} />
-                          </div>
+                          <ResultCompetitorName competitor={row} />
                           <MobileClubName
                             clubName={row.organisation ?? ''}
                             referenceText={mobileClubWidthReference}
