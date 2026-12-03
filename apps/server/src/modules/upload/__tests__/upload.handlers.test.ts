@@ -142,13 +142,19 @@ describe('parseClassStartExtension', () => {
     expect(result.startMode).toBeNull();
   });
 
-  it.each(['qe', 'ofeed'])(
-    'reads nested times from real XML with the %s prefix',
-    async (prefix) => {
+  it.each([
+    ['qe', 'http://quickevent.cz/datastandard/extensions'],
+    ['legacy', 'http://quickevent.cz/datastandard/extensions'],
+    ['qe', 'urn:previous-quickevent-client'],
+    ['ofeed', 'https://orienteerfeed.com/xml/extensions/1'],
+    ['vendor', 'https://orienteerfeed.com/xml/extensions/1'],
+  ])(
+    'reads nested times from real XML with prefix %s and URI %s',
+    async (prefix, namespace) => {
       const parsed = await parseXml(
         Buffer.from(`
       <Class xmlns="http://www.orienteering.org/datastandard/3.0"
-             xmlns:${prefix}="https://example.com/extensions">
+             xmlns:${prefix}="${namespace}">
         <Extensions>
           <${prefix}:StartMode>FreeStart</${prefix}:StartMode>
           <${prefix}:StartWindow>
@@ -167,6 +173,59 @@ describe('parseClassStartExtension', () => {
       });
     },
   );
+
+  it('accepts inline default namespaces and resolves shadowed aliases locally', async () => {
+    const parsed = await parseXml(Buffer.from(`
+      <Class xmlns="http://www.orienteering.org/datastandard/3.0"
+             xmlns:e="https://orienteerfeed.com/xml/extensions/1">
+        <Extensions>
+          <e:StartMode xmlns:e="urn:unrelated">MassStart</e:StartMode>
+          <StartMode xmlns="https://orienteerfeed.com/xml/extensions/1">FreeStart</StartMode>
+          <e:StartWindow>
+            <e:StartTime xmlns:e="urn:unrelated">2026-05-01T22:00:00Z</e:StartTime>
+            <StartTime xmlns="https://orienteerfeed.com/xml/extensions/1">2026-05-01T10:00:00+02:00</StartTime>
+            <e:EndTime>2026-05-01T11:30:00+02:00</e:EndTime>
+          </e:StartWindow>
+        </Extensions>
+      </Class>`));
+    const { Extensions } = parsed.Class as { Extensions: unknown };
+    expect(parseClassStartExtension(Extensions, 'Europe/Prague')).toEqual({
+      startMode: 'FreeStart',
+      startWindowFrom: new Date('2026-05-01T08:00:00.000Z'),
+      startWindowTo: new Date('2026-05-01T09:30:00.000Z'),
+    });
+  });
+
+  it.each([false, true])('prefers OFEED over QE in a mixed file (reversed: %s)', async (reverse) => {
+    const canonical = `<ofeed:StartMode>WaveStart</ofeed:StartMode>
+      <ofeed:StartWindow><ofeed:StartTime>2026-05-01T10:00:00+02:00</ofeed:StartTime></ofeed:StartWindow>`;
+    const legacy = `<qe:StartMode>FreeStart</qe:StartMode>
+      <qe:StartWindow><qe:StartTime>2026-05-01T08:00:00Z</qe:StartTime>
+      <qe:EndTime>2026-05-01T10:00:00Z</qe:EndTime></qe:StartWindow>`;
+    const parsed = await parseXml(Buffer.from(`
+      <Class xmlns:ofeed="https://orienteerfeed.com/xml/extensions/1"
+             xmlns:qe="http://quickevent.cz/datastandard/extensions">
+        <Extensions>${reverse ? legacy + canonical : canonical + legacy}</Extensions>
+      </Class>`));
+    const { Extensions } = parsed.Class as { Extensions: unknown };
+    expect(parseClassStartExtension(Extensions, 'Europe/Prague')).toEqual({
+      startMode: 'WaveStart',
+      startWindowFrom: new Date('2026-05-01T08:00:00.000Z'),
+      startWindowTo: null,
+    });
+  });
+
+  it('ignores a foreign namespace even when it uses the ofeed prefix', async () => {
+    const parsed = await parseXml(Buffer.from(`
+      <Class xmlns:ofeed="urn:unrelated"><Extensions>
+        <ofeed:StartMode>WaveStart</ofeed:StartMode>
+        <ofeed:StartWindow><ofeed:StartTime>2026-05-01T08:00:00Z</ofeed:StartTime></ofeed:StartWindow>
+      </Extensions></Class>`));
+    const { Extensions } = parsed.Class as { Extensions: unknown };
+    expect(parseClassStartExtension(Extensions, 'Europe/Prague')).toEqual({
+      startMode: null, startWindowFrom: null, startWindowTo: null,
+    });
+  });
 
   it('returns nulls when the extension is absent', () => {
     expect(parseClassStartExtension(undefined, 'Europe/Prague')).toEqual({
@@ -866,6 +925,36 @@ describe('processClassStarts — updated class deduplication', () => {
           startWindowTo,
         }),
       }),
+    );
+  });
+
+  it.each([
+    ['StartList', 'ClassStart', processClassStarts],
+    ['ResultList', 'ClassResult', processClassResults],
+  ] as const)('persists canonical namespace fields from a real %s document', async (root, group, process) => {
+    const parsed = await parseXml(Buffer.from(`
+      <${root} xmlns="http://www.orienteering.org/datastandard/3.0"
+        xmlns:x="https://orienteerfeed.com/xml/extensions/1" xmlns:other="urn:other">
+        <${group}><Class><Id>C10</Id><Name>H21E</Name><Extensions>
+          <x:StartMode>WaveStart</x:StartMode>
+          <x:StartWindow>
+            <x:StartTime>2026-05-08T10:00:00+02:00</x:StartTime>
+            <other:EndTime>2026-05-08T22:00:00Z</other:EndTime>
+          </x:StartWindow>
+        </Extensions></Class></${group}>
+      </${root}>`));
+    const rootNode = parsed[root] as Record<typeof group, Array<Record<string, unknown>>>;
+    const existingEndTime = new Date('2026-05-08T09:30:00.000Z');
+    await process(
+      'event-1', rootNode[group], dbClassLists.map(cls => ({ ...cls, startWindowTo: existingEndTime })),
+      { discipline: 'SPRINT', timezone: 'Europe/Prague' }, 1,
+    );
+    expect(mockPrisma.class.update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({
+        startMode: 'WaveStart',
+        startWindowFrom: new Date('2026-05-08T08:00:00.000Z'),
+        startWindowTo: existingEndTime,
+      }) }),
     );
   });
 

@@ -49,6 +49,7 @@ import {
   upsertSplits,
 } from './upload.split.js';
 import { getXsdSchema } from './upload.xsd-cache.js';
+import { readClassStartFields, rememberClassExtensionNamespaces } from './upload.start-extensions.js';
 import {
   ImportSourceType,
   computeRawHash,
@@ -161,7 +162,9 @@ async function parseXml(buffer: Buffer): Promise<Record<string, unknown>> {
    * If successful, it calls the callback function with null as the first parameter and iofXml3 as the second parameter.
    * If an error occurs, it logs it to the console and calls the callback function with err as its only parameter.  */
   try {
-    return await parser.parseStringPromise(buffer.toString('utf-8').replace(/^﻿/, ''));
+    const parsed = await parser.parseStringPromise(buffer.toString('utf-8').replace(/^﻿/, ''));
+    if (parsed && typeof parsed === 'object') rememberClassExtensionNamespaces(parsed);
+    return parsed;
   } catch (err: unknown) {
     console.error(err);
     const message = err instanceof Error ? err.message : 'Unknown parse error';
@@ -309,24 +312,6 @@ function hasOwnProperty(record: object | null | undefined, property: string): bo
 }
 
 /**
- * Extensions children live in a non-IOF namespace (the IOF XSD requires it), so
- * producers may either declare it inline (`<StartMode xmlns="...">`) or bind a
- * prefix on the root and use it here (`<qe:StartMode>`). xml2js keeps the raw
- * qualified name as the key, so strip the prefix to read both forms. Use the
- * same normalization for StartWindow children and field-presence checks.
- */
-function getClassStartExtensionRecord(extensions: unknown): Record<string, unknown> | null {
-  const ext = Array.isArray(extensions) ? extensions[0] : extensions;
-  if (!ext || typeof ext !== 'object') return null;
-  return Object.fromEntries(
-    Object.entries(ext as Record<string, unknown>).map(([key, value]) => [
-      key.replace(/^[^:]+:/, ''),
-      value,
-    ]),
-  );
-}
-
-/**
  * Parses an IOF `<Class><Extensions>` block for the OrienteerFeed start-mode
  * override and optional start window. Returns nulls when the extension or its
  * fields are absent. Exported for direct unit testing without Prisma.
@@ -339,18 +324,17 @@ export function parseClassStartExtension(
   startWindowFrom: Date | null;
   startWindowTo: Date | null;
 } {
-  const record = getClassStartExtensionRecord(extensions);
-  if (!record) {
-    return { startMode: null, startWindowFrom: null, startWindowTo: null };
-  }
-  const startMode = toStartMode(getIofTextValue(record.StartMode));
-  const window = getClassStartExtensionRecord(record.StartWindow);
+  return parseStartFields(readClassStartFields(extensions), timeZone);
+}
+
+function parseStartFields(fields: ReturnType<typeof readClassStartFields>, timeZone: string) {
   return {
-    startMode,
-    startWindowFrom: getIofDateTime(window?.StartTime, timeZone) ?? null,
-    startWindowTo: getIofDateTime(window?.EndTime, timeZone) ?? null,
+    startMode: toStartMode(getIofTextValue(fields.StartMode)),
+    startWindowFrom: getIofDateTime(fields.StartWindow?.StartTime, timeZone) ?? null,
+    startWindowTo: getIofDateTime(fields.StartWindow?.EndTime, timeZone) ?? null,
   };
 }
+
 
 type ClassListEntry = {
   id: number;
@@ -454,15 +438,12 @@ async function upsertClass(
     ? incomingResultListMode
     : existingClass?.resultListMode ?? null;
 
-  const extensionRecord = getClassStartExtensionRecord(classDetails.Extensions);
-  const startWindowRecord = getClassStartExtensionRecord(extensionRecord?.StartWindow);
+  const extensionRecord = readClassStartFields(classDetails.Extensions);
+  const startWindowRecord = extensionRecord.StartWindow;
   const hasStartModeExtension = hasOwnProperty(extensionRecord, 'StartMode');
   const hasStartWindowFrom = hasOwnProperty(startWindowRecord, 'StartTime');
   const hasStartWindowTo = hasOwnProperty(startWindowRecord, 'EndTime');
-  const parsedClassStartExtension = parseClassStartExtension(
-    classDetails.Extensions,
-    eventTimeZone,
-  );
+  const parsedClassStartExtension = parseStartFields(extensionRecord, eventTimeZone);
   const startMode = hasStartModeExtension
     ? parsedClassStartExtension.startMode
     : existingClass?.startMode ?? null;

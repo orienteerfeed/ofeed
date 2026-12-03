@@ -14,8 +14,7 @@ Czech announcements prefer the configured class sex. For mixed or unconfigured
 classes, conventional class names provide a fallback; HDR remains mixed and uses
 the winner's surname, as do other names without a recognized gender prefix.
 
-IOF class extensions accept prefixed and unprefixed `StartMode`, `StartWindow`,
-`StartTime`, and `EndTime` elements, including prefixed children of `StartWindow`.
-Importing a provided window boundary updates it; an omitted boundary preserves
-the existing setting. Prefix tolerance does not validate the namespace URI or
-establish a new extension namespace.
+IOF class start settings use the OFEED extension namespace
+`https://orienteerfeed.com/xml/extensions/1` for `StartMode`, `StartWindow`,
+`StartTime`, and `EndTime`. Legacy QuickEvent and unqualified settings
+remain readable during the rollout; see the [namespace specification](specs/iof-extension-namespaces.md).
