@@ -1,3 +1,4 @@
+import { checkCourseSource, IOF_COURSE_SOURCE, lockCourseEvent } from './course-definition.source.js';
 /**
  * IOF CourseData XML import.
  *
@@ -265,9 +266,15 @@ export async function importCourseDataXml(
 
   const parsed = parseCourseData(parsedXml);
 
-  const result = await prisma.$transaction((tx) =>
-    importParsedCourseData(tx, eventId, parsed, preserveManualRadioFlags),
-  );
+  const result = await prisma.$transaction(async tx => {
+    const event = await lockCourseEvent(tx, eventId);
+    checkCourseSource(event.courseDefinitionSource, IOF_COURSE_SOURCE);
+    const imported = await importParsedCourseData(tx, eventId, parsed, preserveManualRadioFlags);
+    if (!event.courseDefinitionSource) {
+      await tx.event.update({ where: { id: eventId }, data: { courseDefinitionSource: IOF_COURSE_SOURCE } });
+    }
+    return imported;
+  });
 
   logger.info('IOF CourseData import completed', {
     eventId,
