@@ -40,6 +40,9 @@ and this project adheres to
 
 ### Added
 
+- Publish GitHub release candidates from `develop` on demand after green CI.
+  RC tags are separate from stable tags and leave automatic dev deployments unchanged.
+
 - Show read-only ORIS registrations and a verified identity badge in the
   user profile. Automatically refresh current-season registrations. Refs #694.
 

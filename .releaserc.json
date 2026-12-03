@@ -1,5 +1,5 @@
 {
-  "branches": ["main"],
+  "branches": ["main", { "name": "develop", "channel": "rc", "prerelease": "rc" }],
   "tagFormat": "v${version}",
   "plugins": [
     [
