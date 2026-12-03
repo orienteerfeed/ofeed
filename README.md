@@ -18,7 +18,20 @@ Successful pushes to `develop` run CI and deploy the exact build to
 uses image digests and a versioned Helm chart, then updates the GitOps
 `deploy/dev` branch. See [deployment setup](docs/DEPLOYMENT_ARGOCD.md) for the
 required SSH deploy key, read-only Argo CD token and environment prerequisites.
-Stable releases continue to use `main` and `vX.Y.Z` tags.
+Stable releases continue to use `main` and `vX.Y.Z` tags. To publish an RC, run
+the **Release** workflow manually on `develop` after CI succeeds on that commit,
+and choose the intended release type. This publishes a GitHub prerelease with a
+`vX.Y.Z-rc.N` tag without replacing the stable release. Keep the release type
+consistent for candidates of the same version. The regular dev deploy still
+uses its commit-specific images; RC tags do not run the stable image publishing
+workflow or deploy to production.
+
+To protect these tags, configure separate GitHub tag rulesets for `v*-rc.*`
+and `v*` excluding `v*-*`. Protect both from updates and deletions. Before
+restricting tag creation, verify the release token's identity and grant the
+intended release actor a bypass for creation only, in a separate ruleset, so
+existing tags stay protected. Tag patterns do not establish which branch a
+commit comes from; the Release workflow enforces that separation.
 
 ## How It Works
 
