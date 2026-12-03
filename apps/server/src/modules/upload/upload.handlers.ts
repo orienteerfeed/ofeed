@@ -1,3 +1,4 @@
+import { ValidationError } from '../../exceptions/index.js';
 import { checkCourseSource, CourseDefinitionError, IOF_COURSE_SOURCE, lockCourseEvent } from '../course/course-definition.source.js';
 import { registerUploadSource } from '../live-status/live-status.external.js';
 import type { LiveMetrics } from '@repo/shared';
@@ -1263,8 +1264,13 @@ async function handleIofXmlUpload(
   }
 
   // Early return: skip identical re-uploads before expensive XML parsing
-  const rawHash = computeRawHash(xmlBuffer);
   const detectedPayloadType = detectXmlRootElement(xmlBuffer);
+  // Files imported before coordinate support must be accepted once again,
+  // even when identical bytes already have an import state.
+  const hashInput = detectedPayloadType === 'CourseData'
+    ? Buffer.concat([Buffer.from('ofeed-course-positions-v1\0'), xmlBuffer])
+    : xmlBuffer;
+  const rawHash = computeRawHash(hashInput);
 
   if (detectedPayloadType !== null && isIofPayloadType(detectedPayloadType)) {
     const isIdentical = await findImportStateByHash(
@@ -1589,6 +1595,7 @@ async function handleIofXmlUpload(
     );
   } catch (err) {
     if (err instanceof CourseDefinitionError) return c.json(error(err.message, err.status), err.status);
+    if (err instanceof ValidationError) return c.json(validation(err.message, 422), 422);
     const message = err instanceof Error ? err.message : 'Upload processing failed';
     logUploadEvent(c, 'error', 'IOF upload failed during processing', {
       ...uploadDetails,

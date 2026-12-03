@@ -1,9 +1,11 @@
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { Hono } from 'hono';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { AppBindings } from '../../../types/index.js';
 import db from '../../../db/prisma.js';
 import routes from '../course-definition.routes.js';
+import upload from '../../upload/upload.routes.js';
 import {
   checkCourseSource,
   IOF_COURSE_SOURCE,
@@ -46,6 +48,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       await next();
     });
     app.route(base, routes);
+    app.route('/rest/v1/upload', upload);
     const eventPath = `${base}/${eventId}/courses`;
     const post = (body: object, otherUser = false) =>
       app.request(`${eventPath}/import`, {
@@ -169,6 +172,73 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       } finally {
         await db.class.deleteMany({ where: { eventId: blankId } });
         await db.event.delete({ where: { id: blankId } });
+      }
+    });
+
+    it('stores IOF v3 GPS and map positions through the existing upload route', async () => {
+      const iofId = randomUUID();
+      await db.event.create({
+        data: {
+          id: iofId,
+          sportId,
+          currencyId,
+          authorId: userId,
+          date: new Date(),
+          name,
+        },
+      });
+      try {
+        const category = await db.class.create({ data: { eventId: iofId, name: 'A' } });
+        await db.competitor.create({
+          data: {
+            classId: category.id,
+            firstname: 'Course',
+            lastname: 'Tester',
+            registration: 'TEST',
+            startTime: new Date(),
+          },
+        });
+        const xml = readFileSync(
+          new URL('./fixtures/course-data.xml', import.meta.url),
+          'utf8',
+        ).replace('<Map>', '<Map><Id>1</Id>');
+        const sendXml = () => {
+          const form = new FormData();
+          form.set('eventId', iofId);
+          form.set('validateXml', 'false');
+          form.set('file', new Blob([xml], { type: 'application/xml' }), 'coursedata.xml');
+          return app.request('/rest/v1/upload/iof', { method: 'POST', body: form });
+        };
+        const first = await sendXml();
+        expect(first.status, await first.clone().text()).toBe(200);
+        const saved = await db.control.findUniqueOrThrow({
+          where: {
+            eventId_code: { eventId: iofId, code: 'S1' },
+          },
+        });
+        expect(saved).toMatchObject({
+          latitude: 49.976484,
+          longitude: 16.21053,
+          altitude: 300.9,
+          mapX: -79.2,
+          mapY: -86.3,
+          mapUnit: 'MM',
+          positions: [{ mapExternalId: '1', x: -79.2, y: -86.3 }],
+        });
+        const repeated = await sendXml();
+        expect(repeated.status, await repeated.clone().text()).toBe(200);
+        expect((await repeated.json()).results.skipped).toBe(true);
+        expect(
+          await db.control.findUniqueOrThrow({
+            where: {
+              eventId_code: { eventId: iofId, code: 'S1' },
+            },
+          }),
+        ).toMatchObject({ id: saved.id });
+      } finally {
+        await db.competitor.deleteMany({ where: { class: { eventId: iofId } } });
+        await db.class.deleteMany({ where: { eventId: iofId } });
+        await db.event.delete({ where: { id: iofId } });
       }
     });
 

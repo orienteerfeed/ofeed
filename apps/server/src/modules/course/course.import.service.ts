@@ -130,6 +130,7 @@ async function importParsedCourseData(
         mapX: control.mapX,
         mapY: control.mapY,
         mapUnit: control.mapUnit,
+        positions: control.positions.length ? control.positions : undefined,
       },
     });
     controlIdByCode.set(control.code, created.id);

@@ -58,8 +58,7 @@ Navazující importy startovek a výsledků musí správně navázat existujíc�
 kategorie podle externího ID. Když se ID integrace liší od ID ve startovce,
 použij výslovné `iofExternalId`. Shoda jména bez externí identity slouží jen
 jako bezpečný fallback, konflikt identity se odmítne. Starý IOF import nesmí
-vymazat tratě nové integrace; jeho parser nyní GPS ani mapové
-souřadnice kontrol nepřebírá. CRUD jednotlivých tratí používá totožná pravidla.
+vymazat tratě nové integrace. CRUD jednotlivých tratí používá totožná pravidla.
 
 Ověřit přes REST: prázdný závod, dvě varianty kategorie, opakované a souběžné
 požadavky, stejná kontrola na dvou mapách, poloha popisků a vykreslení na
@@ -80,3 +79,13 @@ s dosavadním IOF importem.
 - Náhled vrací počty změn bez přidělených identifikátorů nové dávky.
 - Úspěšné opakování merge je beze změny. Opakování syncu se zastaralou
   revizí bezpečně skončí konfliktem; načti novou revizi před opakováním.
+
+## Polohy v dosavadním IOF CourseData
+
+Stávající multipart upload `POST /rest/v1/upload/iof` ukládá i polohy
+startu, kontrol a cíle z IOF XML v3: `Position lat/lng/alt` jako GPS
+a `MapPosition x/y/unit` jako souřadnice na závodní mapě. K jedné kontrole
+lze uložit více souřadnic spojených s jednoznačně identifikovanými mapami.
+Nejednoznačné propojení na mapu se neodhaduje. Dříve nahraný soubor lze
+poslat znovu, aby se souřadnice doplnily; další identický upload se přeskočí.
+Ostatní podmínky a chování dosavadního IOF uploadu zůstávají beze změny.
