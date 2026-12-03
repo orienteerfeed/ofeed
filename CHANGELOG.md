@@ -40,6 +40,9 @@ and this project adheres to
 
 ### Added
 
+- Document REST acknowledgement of event changelog entries for integrations in
+  `/reference`, sharing the same processing logic as GraphQL. Refs #370.
+
 - Publish GitHub release candidates from `develop` on demand after green CI.
   RC tags are separate from stable tags and leave automatic dev deployments unchanged.
 

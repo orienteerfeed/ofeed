@@ -22,9 +22,11 @@ import {
   eventOfficialResultsSyncBodySchema,
   externalCompetitorUpdateBodySchema,
   generatePasswordBodySchema,
+  markProtocolProcessedBodySchema,
   stateChangeBodySchema,
   updateEventRentalCardReturnedBodySchema,
 } from './event.schema.js';
+import { protocolProcessedByTypeSchema } from '../changelog/changelog.schema.js';
 import {
   createEntryOrderBodySchema,
   updateEntryOrderStatusBodySchema,
@@ -117,6 +119,37 @@ const createdEntryResponseSchema = zodToOpenApiSchema(
   entryOrderSchema.extend({
     createdAt: dateTimeSchema,
     items: z.array(entryOrderItemSchema.extend({ startTime: dateTimeSchema.nullable() })),
+  }),
+);
+
+const changelogProcessingRequestSchema = {
+  ...zodToOpenApiSchema(markProtocolProcessedBodySchema),
+  // OpenAPI 3.0 cannot express a Zod refinement directly.
+  anyOf: [
+    { required: ['processedBySource'] },
+    { required: ['processed'], properties: { processed: { enum: [false] } } },
+    { properties: { processedByType: { enum: ['USER'] } } },
+  ],
+};
+const changelogValidationError = okJson(
+  'Invalid protocol ID, malformed JSON, or invalid processing fields',
+);
+const changelogValidationErrorSchema = changelogValidationError.content['application/json'].schema;
+
+const changelogProcessingResponseSchema = zodToOpenApiSchema(
+  z.object({
+    id: z.number().int().positive(),
+    processed: z.boolean(),
+    processedAt: dateTimeSchema.nullable(),
+    processedByType: protocolProcessedByTypeSchema.nullable(),
+    processedBySource: z.string().nullable(),
+    processedByUser: z
+      .object({
+        id: z.number().int().positive(),
+        firstname: z.string(),
+        lastname: z.string(),
+      })
+      .nullable(),
   }),
 );
 
@@ -1101,6 +1134,74 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
         401: okJson('Unauthorized'),
         403: okJson('Forbidden'),
         422: okJson('Validation error'),
+      },
+    },
+  },
+  [`${eventsBase}/{eventId}/changelog/{protocolId}/processed`]: {
+    patch: {
+      tags: [EVENT_OPENAPI.tag],
+      operationId: 'markChangelogProcessed',
+      summary: 'Set the processed state of an event changelog entry',
+      description:
+        'The REST counterpart of GraphQL markChangelogProcessed. For an integration acknowledgement, ' +
+        'send processedByType INTEGRATION (or SYSTEM) and a non-blank processedBySource. ' +
+        'processed defaults to true. Repeating an acknowledgement preserves the recorded time and attribution. ' +
+        'For the event report, omitted attribution defaults to USER and ofeed-ui. ' +
+        'Only entries processed by a user in the OFeed UI can be reverted with processed: false. ' +
+        'Requires event owner access, an admin bearer, or Basic credentials for this event.',
+      security: bearerOrBasicSecurity,
+      parameters: [
+        eventIdParam,
+        {
+          name: 'protocolId',
+          in: 'path',
+          required: true,
+          description: 'ID of the entry returned by the event changelog.',
+          schema: { type: 'integer', minimum: 1, maximum: 4_294_967_295 },
+        },
+      ],
+      requestBody: {
+        required: false,
+        content: {
+          'application/json': {
+            schema: changelogProcessingRequestSchema,
+            examples: {
+              integration: {
+                summary: 'Acknowledge an entry from an integration',
+                value: { processedByType: 'INTEGRATION', processedBySource: 'quickevent' },
+              },
+              revertUi: {
+                summary: 'Undo an OFeed UI acknowledgement',
+                value: { processed: false },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        200: dataResponse('Current processing state', changelogProcessingResponseSchema),
+        401: okJson('Missing, invalid or mismatched credentials'),
+        403: okJson('Insufficient event permissions'),
+        404: okJson('Event or protocol entry not found'),
+        409: okJson('Entry was not processed by a user in the OFeed UI'),
+        422: {
+          ...changelogValidationError,
+          content: {
+            'application/json': {
+              schema: {
+                ...changelogValidationErrorSchema,
+                required: ['message', 'error', 'code', 'meta', 'errors'],
+                properties: {
+                  ...changelogValidationErrorSchema.properties,
+                  error: { type: 'boolean', enum: [true] },
+                  code: { type: 'integer', enum: [422] },
+                  errors: { type: 'string' },
+                },
+              },
+            },
+          },
+        },
+        500: okJson('Could not update the processing state'),
       },
     },
   },

@@ -153,6 +153,46 @@ describe('openapi doc', () => {
     );
   });
 
+  it('publishes the integration acknowledgement for the interactive reference', async () => {
+    const reference = await app.request('/reference');
+    expect(reference.status).toBe(200);
+    expect(await reference.text()).toContain('/doc');
+
+    const response = await app.request('/doc');
+    expect(response.status).toBe(200);
+    const document = await response.json();
+    const operation =
+      document.paths[`${EVENT_OPENAPI.basePath}/{eventId}/changelog/{protocolId}/processed`].patch;
+    expect(operation.operationId).toBe('markChangelogProcessed');
+    expect(operation.security).toEqual([{ BearerAuth: [] }, { BasicAuth: [] }]);
+    expect(operation.parameters[1].schema).toMatchObject({ type: 'integer', minimum: 1 });
+    const body = operation.requestBody.content['application/json'];
+    expect(body.schema.properties.processed).toMatchObject({ type: 'boolean', default: true });
+    expect(body.schema.properties.processedBySource).toMatchObject({
+      minLength: 1,
+      maxLength: 128,
+    });
+    expect(body.schema.anyOf).toContainEqual({ required: ['processedBySource'] });
+    expect(body.examples.integration.value).toEqual({
+      processedByType: 'INTEGRATION',
+      processedBySource: 'quickevent',
+    });
+    expect(Object.keys(operation.responses)).toEqual([
+      '200',
+      '401',
+      '403',
+      '404',
+      '409',
+      '422',
+      '500',
+    ]);
+    const success = operation.responses['200'].content['application/json'].schema;
+    expect(success.properties.meta).toBeDefined();
+    const state = success.properties.results.properties.data;
+    expect(state.properties.processedAt).toMatchObject({ format: 'date-time', nullable: true });
+    expect(state.properties.processedByUser).toMatchObject({ type: 'object', nullable: true });
+  });
+
   it('documents all registered API endpoint groups', async () => {
     const response = await app.request('/doc');
 
