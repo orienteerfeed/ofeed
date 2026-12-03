@@ -54,6 +54,11 @@ import { Field } from '../../components/organisms';
 import { useAuth } from '../../hooks';
 import { toast } from '../../utils';
 import { OAuth2CredentialsCard } from './OAuth2CredentialsForm';
+import {
+  ProfileRegistrations,
+  useProfileRegistrations,
+  VerifiedIdentityBadge,
+} from './ProfileRegistrations';
 
 interface Profile {
   firstName: string;
@@ -303,6 +308,8 @@ const DELETE_CURRENT_ACCOUNT_MUTATION = gql`
 export const ProfilePage = () => {
   const { t } = useTranslation();
   const { token, user, signin, signout } = useAuth();
+  const registrations = useProfileRegistrations(Boolean(token && user));
+  const registrationData = registrations.data?.currentUserRegistrations;
   const navigate = useNavigate();
   const [isEditCardDialogOpen, setIsEditCardDialogOpen] = useState(false);
   const [cardForm, setCardForm] = useState<{
@@ -1120,13 +1127,18 @@ export const ProfilePage = () => {
               </AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="flex items-center gap-2 text-3xl font-bold">
-                {profile.firstName} {profile.lastName}
-                <EmailVerifiedBadge
-                  verifiedAt={emailVerifiedAt}
-                  className="h-6 w-6"
-                />
-              </h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="flex items-center gap-2 text-3xl font-bold">
+                  {profile.firstName} {profile.lastName}
+                  <EmailVerifiedBadge
+                    verifiedAt={emailVerifiedAt}
+                    className="h-6 w-6"
+                  />
+                </h1>
+                {!!registrationData?.registrations.length && (
+                  <VerifiedIdentityBadge />
+                )}
+              </div>
               {profile.organisation && (
                 <p className="text-muted-foreground">{profile.organisation}</p>
               )}
@@ -1305,6 +1317,15 @@ export const ProfilePage = () => {
                   </div>
                 </CardContent>
               </Card>
+
+              <ProfileRegistrations
+                data={registrationData}
+                loading={registrations.loading}
+                failed={!!registrations.error}
+                retry={() =>
+                  void registrations.refetch().catch(() => undefined)
+                }
+              />
 
               <Card>
                 <CardHeader>

@@ -13,6 +13,7 @@ import {
 } from '../event/split-publication.service.js';
 import { findCompetitorsByClassWithLegacyShape } from '../competitor/competitor.service.js';
 import { getCourseByClassId } from '../course/course.service.js';
+import { getAuthenticatedJwtUserId } from '../user/user.service.js';
 import type { CompetitorSplitsInput, SplitPublicationStatusInput } from './split.schema.js';
 
 export type SplitCompetitorsByClassUpdatedPayload = {
@@ -131,6 +132,53 @@ export function findSplitPublicationStatus(
   const splitPublicationAuth = auth as Parameters<typeof getSplitPublicationStatus>[1];
 
   return getSplitPublicationStatus(prisma, splitPublicationAuth, input.classId);
+}
+
+export async function findMySplitDuelCompetitorId(
+  prisma: AppPrismaClient,
+  auth: GraphQLAuthContext,
+  classId: number,
+): Promise<number | null> {
+  const userId = getAuthenticatedJwtUserId(auth);
+  const identity = await prisma.userIdentity.findUnique({
+    where: { userId_provider: { userId, provider: 'ORIS' }, user: { deletedAt: null } },
+    select: { providerUserId: true },
+  });
+  if (!identity) return null;
+
+  const eventClass = await prisma.class.findFirst({
+    where: {
+      id: classId,
+      event: {
+        AND: [
+          { OR: [{ published: true }, { authorId: userId }] },
+          { OR: [{ externalSource: null }, { externalSource: 'ORIS' }] },
+        ],
+      },
+    },
+    select: { event: { select: { date: true } } },
+  });
+  if (!eventClass) return null;
+  await assertSplitPublicationAccessible(
+    prisma,
+    auth as Parameters<typeof assertSplitPublicationAccessible>[1],
+    classId,
+  );
+
+  const year = eventClass.event.date.getUTCFullYear();
+  const [registration, otherRegistration] = await prisma.registration.findMany({
+    where: { source: 'ORIS', externalId: identity.providerUserId, sport: 'OB', year },
+    select: { registration: true },
+    take: 2,
+  });
+  if (!registration || otherRegistration) return null;
+
+  const matches = await prisma.competitor.findMany({
+    where: { classId, registration: registration.registration },
+    select: { id: true },
+    take: 2,
+  });
+  return matches.length === 1 ? (matches[0]?.id ?? null) : null;
 }
 
 export function subscribeSplitCompetitorsByClassUpdated(

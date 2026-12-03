@@ -1490,6 +1490,20 @@
         }
       },
       "Splits": {
+        "AllCompetitors": "Alla",
+        "Duel": {
+          "LegTime": "Sträcktid",
+          "CumulativeTime": "Kumulativ tid",
+          "SelectCompetitors": "Välj löpare",
+          "NeedsCompetitors": "En duell kräver minst två löpare i klassen.",
+          "ClearSelection": "Rensa urvalet",
+          "Title": "Duell",
+          "Search": "Sök efter löpare eller klubb",
+          "NoMatches": "Inga matchande löpare",
+          "SelectAnother": "Välj en löpare till för att jämföra.",
+          "Leg": "Sträcka",
+          "LargestLoss": "Största procentuella tidstapp"
+        },
         "ShowClubs": "Visa klubbar",
         "ChartTitle": "Loppets utveckling (tapp mot ledaren)",
         "ChartTitleFastest": "Loppets utveckling (tapp mot bästa tid)",
@@ -1951,6 +1965,23 @@
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Registreringar",
+        "Description": "Registreringsnummer från ORIS.",
+        "VerifiedIdentity": "Verifierad identitet",
+        "Empty": "Det finns inga verifierade ORIS-registreringar för den aktuella säsongen.",
+        "LinkOris": "Koppla ditt ORIS-konto under Säkerhet för att se dina registreringar.",
+        "Loading": "Läser in registreringar…",
+        "Error": "Det gick inte att läsa in registreringarna.",
+        "Season": "Säsong {{year}}",
+        "CheckedAt": "Kontrollerad {{date}}",
+        "Sports": {
+          "OB": "Orientering (OB)",
+          "LOB": "Skidorientering (LOB)",
+          "MTBO": "Mountainbikeorientering (MTBO)",
+          "TRAIL": "Precisionsorientering (Trail-O)"
+        }
+      },
       "MyEntries": {
         "Title": "Mina anmälningar",
         "Description": "Här hittar du alla dina anmälningar och ändringar i tävlingsregistreringar. Du kan visa, redigera och följa status."
@@ -2347,6 +2378,7 @@
     "RevocationDelay": "Återkallade enheter kan använda en befintlig åtkomsttoken i upp till 15 minuter."
   },
   "Sso": {
+    "SignInAction": "Logga in med",
     "ContinueWith": "Fortsätt med {{provider}}",
     "StartFailed": "Det gick inte att starta inloggningen",
     "Completing": "Slutför inloggningen…",

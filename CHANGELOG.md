@@ -8,6 +8,14 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- Show provider logos and localized sign-in labels on the sign-in page.
+
+- Open competitor favorites from the event actions after the first selection.
+  Tap a competitor's name on mobile to manage favorites without widening the
+  results table. Refs #293.
+
 ### Fixed
 
 - Upgrade optional YAROC reception to 0.1.4 with a working main package loader,
@@ -31,6 +39,14 @@ and this project adheres to
   license server-side from the matching cached federation registration.
 
 ### Added
+
+- Show read-only ORIS registrations and a verified identity badge in the
+  user profile. Automatically refresh current-season registrations. Refs #694.
+
+- Switch between all split results and a duel with side-by-side leg times,
+  cumulative times, ranks and text highlighting for the largest relative losses.
+  The duel opens with a runner picker and preselects an unambiguous match
+  from the signed-in user's linked ORIS account. Refs #694.
 
 - Enable autonomous Codex Git/GitHub development and network access, including
   feature commits, pushes, PR creation and worktrees, with approval boundaries

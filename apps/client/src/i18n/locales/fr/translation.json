@@ -300,6 +300,23 @@
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Enregistrements",
+        "Description": "Numéros d’enregistrement issus d’ORIS.",
+        "VerifiedIdentity": "Identité vérifiée",
+        "Empty": "Aucun enregistrement ORIS vérifié pour la saison en cours.",
+        "LinkOris": "Associez votre compte ORIS dans Sécurité pour voir vos enregistrements.",
+        "Loading": "Chargement des enregistrements…",
+        "Error": "Impossible de charger les enregistrements.",
+        "Season": "Saison {{year}}",
+        "CheckedAt": "Vérifié le {{date}}",
+        "Sports": {
+          "OB": "Course d’orientation à pied (OB)",
+          "LOB": "Ski-orientation (LOB)",
+          "MTBO": "Course d’orientation à VTT (MTBO)",
+          "TRAIL": "Orientation de précision (Trail-O)"
+        }
+      },
       "EmailVerification": {
         "Title": "Vérification de l'e-mail",
         "Description": "Confirmez la propriété de votre adresse e-mail.",
@@ -419,6 +436,22 @@
         }
       },
       "Splits": {
+        "AllCompetitors": "Tous",
+        "LegendFastestLegTime": "Meilleur temps du tronçon",
+        "LegendBestCumulativeTime": "Meilleur temps cumulé",
+        "Duel": {
+          "LegTime": "Temps du tronçon",
+          "CumulativeTime": "Temps cumulé",
+          "SelectCompetitors": "Sélectionner les coureurs",
+          "NeedsCompetitors": "Un duel nécessite au moins deux coureurs dans la catégorie.",
+          "ClearSelection": "Effacer la sélection",
+          "Title": "Duel",
+          "Search": "Rechercher par coureur ou club",
+          "NoMatches": "Aucun coureur correspondant",
+          "SelectAnother": "Sélectionnez un autre coureur à comparer.",
+          "Leg": "Tronçon",
+          "LargestLoss": "Plus grand écart en pourcentage"
+        },
         "ShowClubs": "Afficher les clubs",
         "Competitor": "Concurrent",
         "TooltipCriticalDeviation": "Écart critique : +{{time}} ({{deviation}}σ)",
@@ -1477,6 +1510,7 @@
     "RevocationDelay": "Les appareils révoqués peuvent utiliser un jeton d’accès existant pendant 15 minutes au maximum."
   },
   "Sso": {
+    "SignInAction": "Se connecter avec",
     "ContinueWith": "Continuer avec {{provider}}",
     "StartFailed": "Impossible de démarrer la connexion",
     "Completing": "Finalisation de la connexion…",

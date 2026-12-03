@@ -644,6 +644,23 @@
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Registrierungen",
+        "Description": "Registrierungsnummern aus ORIS.",
+        "VerifiedIdentity": "Verifizierte Identität",
+        "Empty": "Für die aktuelle Saison liegen keine verifizierten ORIS-Registrierungen vor.",
+        "LinkOris": "Verknüpfe dein ORIS-Konto unter Sicherheit, um deine Registrierungen zu sehen.",
+        "Loading": "Registrierungen werden geladen…",
+        "Error": "Registrierungen konnten nicht geladen werden.",
+        "Season": "Saison {{year}}",
+        "CheckedAt": "Geprüft am {{date}}",
+        "Sports": {
+          "OB": "Orientierungslauf (OB)",
+          "LOB": "Ski-Orientierungslauf (LOB)",
+          "MTBO": "Mountainbike-Orienteering (MTBO)",
+          "TRAIL": "Präzisionsorientieren (Trail-O)"
+        }
+      },
       "MyEntries": {
         "Title": "Meine Anmeldungen",
         "Description": "Hier findest du alle deine Anmeldungen und Änderungen bei Event-Registrierungen. Du kannst sie ansehen, bearbeiten oder ihren Status verfolgen."
@@ -1348,6 +1365,20 @@
         }
       },
       "Splits": {
+        "AllCompetitors": "Alle",
+        "Duel": {
+          "LegTime": "Abschnittszeit",
+          "CumulativeTime": "Kumulative Zeit",
+          "SelectCompetitors": "Läufer auswählen",
+          "NeedsCompetitors": "Für ein Duell sind mindestens zwei Läufer in der Kategorie nötig.",
+          "ClearSelection": "Auswahl zurücksetzen",
+          "Title": "Duell",
+          "Search": "Nach Läufer oder Verein suchen",
+          "NoMatches": "Keine passenden Läufer",
+          "SelectAnother": "Wähle einen weiteren Läufer zum Vergleichen aus.",
+          "Leg": "Abschnitt",
+          "LargestLoss": "Größter prozentualer Rückstand"
+        },
         "ChartTitle": "Rennverlauf (Rückstand auf die Spitze)",
         "ChartTitleFastest": "Rennverlauf (Rückstand auf die schnellste Zeit)",
         "CompareTo": "Vergleichen mit",
@@ -2111,6 +2142,7 @@
     "RevocationDelay": "Abgemeldete Geräte können ein vorhandenes Zugriffstoken noch bis zu 15 Minuten verwenden."
   },
   "Sso": {
+    "SignInAction": "Anmelden mit",
     "ContinueWith": "Weiter mit {{provider}}",
     "StartFailed": "Anmeldung konnte nicht gestartet werden",
     "Completing": "Anmeldung wird abgeschlossen…",

@@ -47,10 +47,12 @@ owners of new entry orders and received payments. The bell and `/notifications`
 share read state across devices and retain history for 90 days. Live updates use
 the existing Redis fan-out, with periodic database reconciliation as a fallback.
 
-[Competitor favorites](docs/specs/competitor-favorites.md) add stars in result
-lists and a Favorites tab per event. Signed-in spectators save their selection
-across devices and receive observed start/radio/finish/readout and result changes
-in the inbox; guests keep their selection locally in the browser.
+[Competitor favorites](docs/specs/competitor-favorites.md) are available through
+desktop stars and by tapping a competitor's name on mobile. The event page
+shows Favorites among the event actions once a competitor is selected.
+Signed-in spectators save their selection across devices and receive observed
+start/radio/finish/readout and result changes in the inbox. Guests keep their
+selection locally in the browser.
 
 Registered athlete selections also [persist across events](docs/specs/registration-follows.md)
 by registration number and source. Manage them under Profile → Following, where

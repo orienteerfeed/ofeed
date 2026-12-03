@@ -32,8 +32,8 @@ import React, {
 import { useTranslation } from 'react-i18next';
 import { Badge, Button, CountryFlag, Tooltip } from '../../components/atoms';
 import { Alert } from '../../components/organisms';
-import { CompetitorName, getMobileCompetitorName } from './CompetitorName';
-import { FavoriteCompetitorButton } from './FavoriteCompetitorButton';
+import { getMobileCompetitorName } from './CompetitorName';
+import { ResultCompetitorName } from './ResultCompetitorName';
 import { EventCategorySwitcher } from './EventCategorySwitcher';
 import { LiveResultsView } from './LiveResultsView';
 import { ResultsViewport } from './ResultsViewport';
@@ -1070,12 +1070,7 @@ const CategoryResultsView = ({
                   </TableCell>
                   <TableCell className="px-2 py-1 text-sm font-medium">
                     <div className="flex flex-col">
-                      <div className="flex min-w-0 items-center gap-1">
-                        <FavoriteCompetitorButton
-                          competitorId={competitor.id}
-                        />
-                        <CompetitorName competitor={competitor} />
-                      </div>
+                      <ResultCompetitorName competitor={competitor} />
                       <MobileClubName
                         clubName={competitor.organisation}
                         referenceText={mobileClubWidthReference}
@@ -1748,12 +1743,7 @@ const ClubResultsView = ({
                                     </TableCell>
                                   )}
                                   <TableCell className="px-2 py-1 text-sm font-medium">
-                                    <div className="flex min-w-0 items-center gap-1">
-                                      <FavoriteCompetitorButton
-                                        competitorId={runner.id}
-                                      />
-                                      <CompetitorName competitor={runner} />
-                                    </div>
+                                    <ResultCompetitorName competitor={runner} />
                                   </TableCell>
                                   <TableCell className="px-2 py-1">
                                     <div className="flex items-center gap-1">
@@ -2083,12 +2073,7 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
                   >
                     <TableCell />
                     <TableCell className="px-2 py-0.5 text-xs">
-                      <div className="flex min-w-0 items-center gap-1">
-                        <FavoriteCompetitorButton
-                          competitorId={leg.runner.id}
-                        />
-                        <CompetitorName competitor={leg.runner} />
-                      </div>
+                      <ResultCompetitorName competitor={leg.runner} />
                     </TableCell>
                     <TableCell className="hidden lg:table-cell" />
                     <TableCell className="px-2 py-0.5 text-right font-mono text-xs">
@@ -2630,12 +2615,7 @@ const RelayResultsView = ({
                         </TableCell>
                         <TableCell className="px-2 py-1 text-sm font-medium">
                           <div className="flex flex-col">
-                            <div className="flex min-w-0 items-center gap-1">
-                              <FavoriteCompetitorButton
-                                competitorId={competitor.id}
-                              />
-                              <CompetitorName competitor={competitor} />
-                            </div>
+                            <ResultCompetitorName competitor={competitor} />
                             <MobileClubName
                               clubName={competitor.organisation}
                               referenceText={mobileClubWidthReference}

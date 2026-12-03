@@ -1,5 +1,5 @@
 import { notFound, useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   Calendar,
   ChartNoAxesCombined,
@@ -27,59 +27,38 @@ import { buildBoardEventUrl } from '../../lib/paths/externalLinks';
 import PATHNAMES from '../../lib/paths/pathnames';
 import { MainPageLayout } from '../../templates/MainPageLayout';
 import { EventDetailTabs } from './EventDetailTabs';
+import {
+  EventFavoritesAction,
+  EventFavoritesDialog,
+} from './EventFavoritesDialog';
+import {
+  EventFavoritesProvider,
+  useEventFavorites,
+} from './EventFavoritesProvider';
+import type { Event } from '@/types/event';
 import { NotificationControlPanel } from './NotificationControlPanel';
 
 interface EventPageProps {
   eventId: string;
   tab?: string | undefined;
+  showFavorites?: boolean;
 }
 
-export const EventPage = ({ eventId, tab }: EventPageProps) => {
-  const { t, i18n } = useTranslation();
+export const EventPage = ({
+  eventId,
+  tab,
+  showFavorites = false,
+}: EventPageProps) => {
+  const { t } = useTranslation();
   const { event, loading, error } = useEvent(eventId);
-  const { user, isAuthenticated, isAdmin } = useAuth();
   const navigate = useNavigate();
-
-  console.log('Event ID:', eventId, 'Tab:', tab);
-
-  const hasEventOwnerAccess =
-    isAuthenticated &&
-    user &&
-    event &&
-    (user.id === event.authorId || isAdmin());
-
-  const handleSettingsClick = () => {
-    if (event) {
-      navigate(PATHNAMES.eventSettings(event.id));
-    }
-  };
-  const handleReportClick = () => {
-    if (event) {
-      navigate(PATHNAMES.eventReport(event.id));
-    }
-  };
-  const handleInsightsClick = () => {
-    if (event) navigate(PATHNAMES.eventInsights(event.id));
-  };
-  const handleEntriesClick = () => {
-    if (event) {
-      navigate(PATHNAMES.eventEntries(event.id));
-    }
-  };
-  const boardEventUrl = event ? buildBoardEventUrl(event.id) : null;
-  const handleBoardClick = () => {
-    if (!boardEventUrl) {
-      return;
-    }
-
-    window.open(boardEventUrl, '_blank', 'noopener,noreferrer');
-  };
 
   useEffect(() => {
     if (event && event.id !== eventId) {
       navigate({
         to: '/events/$eventId',
         params: { eventId: event.id },
+        search: previous => previous,
         replace: true,
       });
     }
@@ -124,7 +103,78 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
   }
 
   return (
+    <EventFavoritesProvider key={event.id} eventId={event.id}>
+      <EventPageContent event={event} tab={tab} showFavorites={showFavorites} />
+    </EventFavoritesProvider>
+  );
+};
+
+function EventPageContent({
+  event,
+  tab,
+  showFavorites,
+}: Omit<EventPageProps, 'eventId'> & { event: Event }) {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const favorites = useEventFavorites();
+  const hasFavorites = !!favorites?.ids.size;
+  const returnFocus = useRef<HTMLButtonElement>(null);
+  const eventMenu = useRef<HTMLButtonElement>(null);
+  const favoritesButton = useRef<HTMLButtonElement>(null);
+
+  const { user, isAuthenticated, isAdmin } = useAuth();
+  const hasEventOwnerAccess =
+    isAuthenticated && user && (user.id === event.authorId || isAdmin());
+
+  const handleSettingsClick = () => {
+    navigate(PATHNAMES.eventSettings(event.id));
+  };
+  const handleReportClick = () => {
+    navigate(PATHNAMES.eventReport(event.id));
+  };
+  const handleInsightsClick = () => {
+    navigate(PATHNAMES.eventInsights(event.id));
+  };
+  const handleEntriesClick = () => {
+    navigate(PATHNAMES.eventEntries(event.id));
+  };
+  const boardEventUrl = buildBoardEventUrl(event.id);
+  const handleBoardClick = () => {
+    if (!boardEventUrl) {
+      return;
+    }
+
+    window.open(boardEventUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleFavoritesChange = (open: boolean) => {
+    void navigate({
+      to: window.location.pathname.startsWith('/e/')
+        ? '/e/$eventId'
+        : '/events/$eventId',
+      params: { eventId: event.id },
+      search: previous => ({
+        ...previous,
+        tab: tab === 'favorites' ? 'info' : (tab ?? 'info'),
+        view: open ? 'favorites' : undefined,
+      }),
+      replace: true,
+      resetScroll: false,
+    });
+  };
+
+  return (
     <MainPageLayout t={t} pageName={event.name}>
+      <EventFavoritesDialog
+        open={!!showFavorites || tab === 'favorites'}
+        onOpenChange={handleFavoritesChange}
+        onCloseAutoFocus={event => {
+          const target = returnFocus.current;
+          if (!target?.isConnected) return;
+          event.preventDefault();
+          target.focus();
+        }}
+      />
       {/* Event Header - Clean design without hero image */}
       <section className="container mx-auto px-4 pt-5 pb-4 sm:pt-8 sm:pb-6">
         {/* Header row with metadata and settings button */}
@@ -150,8 +200,15 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
               </div>
             </div>
           </div>
-          <div className="hidden shrink-0 items-center gap-2 sm:inline-flex sm:gap-3">
+          <div className="hidden max-w-[75%] flex-wrap items-center justify-end gap-2 sm:flex sm:gap-3">
             <NotificationControlPanel />
+            <EventFavoritesAction
+              buttonRef={favoritesButton}
+              onOpen={() => {
+                returnFocus.current = favoritesButton.current;
+                handleFavoritesChange(true);
+              }}
+            />
             {boardEventUrl && (
               <Button
                 variant="outline"
@@ -222,6 +279,7 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
                 <Button
                   variant="outline"
                   size="sm"
+                  ref={eventMenu}
                   className="h-8 w-8 p-0"
                   aria-label={t('OpenMenu', {
                     ns: 'common',
@@ -235,9 +293,16 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
                 <div className="flex px-2 py-1.5">
                   <NotificationControlPanel />
                 </div>
-                {(boardEventUrl || hasEventOwnerAccess) && (
+                {(hasFavorites || boardEventUrl || hasEventOwnerAccess) && (
                   <DropdownMenuSeparator />
                 )}
+                <EventFavoritesAction
+                  inMenu
+                  onOpen={() => {
+                    returnFocus.current = eventMenu.current;
+                    handleFavoritesChange(true);
+                  }}
+                />
                 {boardEventUrl && (
                   <DropdownMenuItem onSelect={handleBoardClick}>
                     <MonitorUp className="h-4 w-4" />
@@ -319,4 +384,4 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
       </section>
     </MainPageLayout>
   );
-};
+}

@@ -27,6 +27,11 @@ import {
   updateAuthenticatedUserCard,
 } from './user.service.js';
 import { UserCardRef, UserCardTypeRef, UserRef } from './user.graphql-types.js';
+import { registrationSportSchema } from '@repo/shared';
+import {
+  findCurrentUserRegistrations,
+  type VerifiedUserRegistration,
+} from './user-registration.service.js';
 import {
   changeCurrentUserPasswordInputSchema,
   createUserCardInputSchema,
@@ -180,7 +185,39 @@ const ChangeCurrentUserPasswordInputRef = builder.inputType('ChangeCurrentUserPa
   }),
 });
 
+const RegistrationSportRef = builder.enumType('RegistrationSport', {
+  values: registrationSportSchema.options,
+});
+const VerifiedUserRegistrationRef = builder
+  .objectRef<VerifiedUserRegistration>('VerifiedUserRegistration')
+  .implement({
+    fields: (t) => ({
+      sport: t.expose('sport', { type: RegistrationSportRef }),
+      registration: t.exposeString('registration'),
+      year: t.exposeInt('year'),
+      syncedAt: t.expose('syncedAt', { type: 'DateTime' }),
+    }),
+  });
+const CurrentUserRegistrationsRef = builder
+  .objectRef<Awaited<ReturnType<typeof findCurrentUserRegistrations>>>('CurrentUserRegistrations')
+  .implement({
+    fields: (t) => ({
+      orisLinked: t.exposeBoolean('orisLinked'),
+      registrations: t.field({
+        type: [VerifiedUserRegistrationRef],
+        resolve: (profile) => profile.registrations,
+      }),
+    }),
+  });
+
 builder.queryFields((t) => ({
+  currentUserRegistrations: t.field({
+    type: CurrentUserRegistrationsRef,
+    resolve: (_root, _args, { prisma, auth }) =>
+      findCurrentUserRegistrations(prisma, auth).catch((err: unknown) =>
+        rethrowAuthzOrError(err, 'Failed to fetch current user registrations'),
+      ),
+  }),
   currentUser: t.prismaField({
     type: UserRef,
     resolve: async (query, _root, _args, context) => {

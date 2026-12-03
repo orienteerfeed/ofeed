@@ -16,11 +16,19 @@ import {
 } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { useTranslation } from 'react-i18next';
 import type { UserNotification } from '@repo/shared';
 import { EventFavoritesProvider } from '../../src/pages/Event/EventFavoritesProvider';
-import { FavoriteCompetitorButton } from '../../src/pages/Event/FavoriteCompetitorButton';
-import { EventFavoritesView } from '../../src/pages/Event/EventFavoritesView';
+import { ResultCompetitorName } from '../../src/pages/Event/ResultCompetitorName';
+import {
+  EventFavoritesAction,
+  EventFavoritesDialog,
+} from '../../src/pages/Event/EventFavoritesDialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from '../../src/components/ui/dropdown-menu';
+import { NotificationControlPanel } from '../../src/pages/Event/NotificationControlPanel';
 import { NotificationBell } from '../../src/components/molecules/NotificationBell';
 import { AthleteFollows } from '../../src/pages/Profile/AthleteFollows';
 import { ThemeProvider } from '../../src/providers/ThemeProvider';
@@ -261,49 +269,39 @@ function Scope() {
   );
 }
 function Fixture() {
-  const { t } = useTranslation();
   const user = useAuthStore(state => state.user);
-  const [view, setView] = useState(
-    new URLSearchParams(location.search).get('tab') ?? 'results'
-  );
+  const [open, setOpen] = useState(() => {
+    const search = new URLSearchParams(location.search);
+    return (
+      search.get('view') === 'favorites' || search.get('tab') === 'favorites'
+    );
+  });
   return (
     <main className="mx-auto max-w-3xl p-4">
       <h1>Favorite race</h1>
       {user && <NotificationBell />}
       {user && <Link to="/profile">Manage following</Link>}
       <EventFavoritesProvider key={user?.id ?? 'guest'} eventId="race">
-        <div className="my-4 flex gap-4" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'results'}
-            onClick={() => setView('results')}
-          >
-            Results
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'favorites'}
-            onClick={() => setView('favorites')}
-          >
-            {t('Favorites.Title')}
-          </button>
+        <EventFavoritesDialog open={open} onOpenChange={setOpen} />
+        <div className="hidden justify-end sm:flex">
+          <EventFavoritesAction onOpen={() => setOpen(true)} />
         </div>
-        {view === 'favorites' ? (
-          <EventFavoritesView />
-        ) : (
-          <ul>
-            {rows.map(row => (
-              <li className="flex items-center gap-2 border-b p-2" key={row.id}>
-                <FavoriteCompetitorButton competitorId={row.id} />
-                <span>
-                  {row.lastname} {row.firstname}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="flex justify-end sm:hidden">
+          <DropdownMenu>
+            <DropdownMenuTrigger>Event actions</DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <NotificationControlPanel />
+              <EventFavoritesAction inMenu onOpen={() => setOpen(true)} />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        <ul>
+          {rows.map(row => (
+            <li className="border-b p-2" key={row.id}>
+              <ResultCompetitorName competitor={row} />
+            </li>
+          ))}
+        </ul>
       </EventFavoritesProvider>
     </main>
   );

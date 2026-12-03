@@ -1490,6 +1490,20 @@
         }
       },
       "Splits": {
+        "AllCompetitors": "Todos",
+        "Duel": {
+          "LegTime": "Tiempo de tramo",
+          "CumulativeTime": "Tiempo acumulado",
+          "SelectCompetitors": "Seleccionar corredores",
+          "NeedsCompetitors": "El duelo requiere al menos dos corredores en la categoría.",
+          "ClearSelection": "Limpiar selección",
+          "Title": "Duelo",
+          "Search": "Buscar por corredor o club",
+          "NoMatches": "No hay corredores que coincidan",
+          "SelectAnother": "Selecciona otro corredor para comparar.",
+          "Leg": "Tramo",
+          "LargestLoss": "Mayor pérdida porcentual"
+        },
         "ChartTitle": "Progresión de la carrera (pérdida respecto al líder)",
         "ChartTitleFastest": "Progresión de la carrera (pérdida respecto al mejor tiempo)",
         "CompareTo": "Comparar con",
@@ -1979,6 +1993,23 @@
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Registros",
+        "Description": "Números de registro de ORIS.",
+        "VerifiedIdentity": "Identidad verificada",
+        "Empty": "No hay registros verificados en ORIS para la temporada actual.",
+        "LinkOris": "Vincula tu cuenta de ORIS en Seguridad para ver tus registros.",
+        "Loading": "Cargando registros…",
+        "Error": "No se pudieron cargar los registros.",
+        "Season": "Temporada {{year}}",
+        "CheckedAt": "Verificado el {{date}}",
+        "Sports": {
+          "OB": "Orientación a pie (OB)",
+          "LOB": "Orientación con esquís (LOB)",
+          "MTBO": "Orientación en bicicleta de montaña (MTBO)",
+          "TRAIL": "Orientación de precisión (Trail-O)"
+        }
+      },
       "MyEntries": {
         "Title": "Mis entradas",
         "Description": "Aquí encontrarás todos tus registros y elementos enviados. Puedes verlos, editarlos o seguir su estado."
@@ -2346,6 +2377,7 @@
     "RevocationDelay": "Los dispositivos revocados pueden usar un token de acceso existente durante un máximo de 15 minutos."
   },
   "Sso": {
+    "SignInAction": "Iniciar sesión con",
     "ContinueWith": "Continuar con {{provider}}",
     "StartFailed": "No se pudo iniciar el inicio de sesión",
     "Completing": "Completando el inicio de sesión…",
