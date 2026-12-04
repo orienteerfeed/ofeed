@@ -125,6 +125,10 @@ changes, so they are out of scope for this change:
   translators, open source (GPL v3, GitHub, Discord, support) and help links.
   All copy is translated (the page is hardcoded English today). Roles, bios
   and GitHub handles are confirmed by the authors before release.
+- AC-04f: sign-in, registration, Moje akce, profile, notifications and the
+  404/403 pages follow the redesign with unchanged fields, actions and
+  routes. The 404 and 403 pages get translated copy (hardcoded English today)
+  and keep both actions (back, home).
 - AC-05a: the category results table keeps today's primary view on every
   width: all radio controls and the finish side by side, no switching
   between finish and individual controls. Column headers show only the

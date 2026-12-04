@@ -48,8 +48,8 @@
 - `ThemeToggleButton` cannot return to `system`.
 - Locales are out of sync (de and fr miss whole sections).
 - e2e specs `split-duel` and `results-mobile` assert palette class names.
-- `src/routes/__root.tsx` error fallback is hardcoded Czech; `AboutPage` is
-  hardcoded English.
+- `src/routes/__root.tsx` error fallback is hardcoded Czech; `AboutPage`,
+  `NotFoundPage` and `NotAuthorizedPage` are hardcoded English.
 - `EventDetailTabs.tsx` hardcodes English mobile tab labels (`Info`,
   `Results`, `Splits`) instead of i18n keys.
 - Recharts 3 charts ignore `--chart-*` tokens (`SplitChart.tsx` hex palette).
@@ -104,8 +104,15 @@
   no overlay blocks pointer events. Client side: `fitBounds`
   `paddingTopLeft` equal to the list width so markers never sit under the
   list. Mapy.com attribution and logo stay visible.
-- Not yet designed: checkout, sign-in/registration, profile, my events,
-  notifications, organizer settings, insights, admin, error pages.
+- Account and utility screens: sign-in (desktop light/dark with a contour
+  brand panel, mobile), registration (mobile), Moje akce (desktop table,
+  mobile list with status and visibility), profile (desktop side navigation,
+  mobile tab chips; personal info and SI cards), notifications (mobile,
+  unread state, pagination), 404 (desktop, mobile) and 403 (mobile dark).
+  Error pages use an orienteering control flag on a contour disc; their copy
+  is hardcoded English today and needs i18n keys.
+- About page: no navigation item is active (About is not a main section).
+- Not yet designed: checkout, organizer settings, report, insights, admin.
 
 ## Next action
 
