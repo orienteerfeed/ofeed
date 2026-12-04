@@ -10,6 +10,10 @@ and this project adheres to
 
 ### Changed
 
+- Publish stable releases after green main CI and RCs on demand from develop.
+  Publish matching GHCR images, protect release tags, and roll stable release
+  notes into the changelog through a pull request.
+
 - Show provider logos and localized sign-in labels on the sign-in page.
 
 - Open competitor favorites from the event actions after the first selection.

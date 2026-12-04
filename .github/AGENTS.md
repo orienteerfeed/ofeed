@@ -63,16 +63,14 @@ this repository.
   - `.releaserc.json`
   - `CHANGELOG.md`
 
-## Current Repository Release Behavior
+## Repository Release Behavior
 
-- Releases run from pushes to `main`.
-- Tags use the `vX.Y.Z` format.
-- Release level is derived from explicit release intent and passed to
-  `semantic-release` via `SEMANTIC_RELEASE_FORCE_LEVEL`.
-- Release automation must not push generated commits directly to protected
-  `main`.
-- A follow-up PR syncs the root `package.json` version to the latest release
-  tag.
-- GitHub Releases are the automated release notes. Update `CHANGELOG.md`
-  deliberately when you want repository-local release notes or release-process
-  documentation.
+- Stable releases run after CI on `main`; maintainers dispatch RCs from
+  `develop` after CI on that commit.
+- Conventional Commits determine the release level. Release labels and
+  trailers are fallback hints; dispatch can explicitly choose the level.
+- The active repository tag ruleset protects both tag formats without bypass
+  for updates/deletions.
+- A draft Release is published after all four versioned images verify.
+- Stable releases update root package version and the Keep a Changelog file
+  by pull request only; never push generated commits to `main`.

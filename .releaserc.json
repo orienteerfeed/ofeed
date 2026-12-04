@@ -1,13 +1,15 @@
 {
-  "branches": ["main", { "name": "develop", "channel": "rc", "prerelease": "rc" }],
+  "branches": [
+    "main",
+    {
+      "name": "develop",
+      "channel": "rc",
+      "prerelease": "rc"
+    }
+  ],
   "tagFormat": "v${version}",
   "plugins": [
-    [
-      "@semantic-release/exec",
-      {
-        "analyzeCommitsCmd": "node ./scripts/release/analyze-commits.mjs"
-      }
-    ],
+    "./scripts/release/analyze-commits.mjs",
     [
       "@semantic-release/release-notes-generator",
       {
@@ -18,7 +20,10 @@
       "@semantic-release/github",
       {
         "successComment": false,
-        "failComment": false
+        "failComment": false,
+        "draftRelease": true,
+        "labels": false,
+        "releasedLabels": false
       }
     ]
   ]
