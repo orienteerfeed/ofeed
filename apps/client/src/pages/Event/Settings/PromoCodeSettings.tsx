@@ -131,7 +131,7 @@ export function PromoCodeSettings({ eventId }: { eventId: string }) {
             key={promo.id}
             className="flex flex-wrap items-center gap-3 rounded-lg border p-3"
           >
-            <strong className="font-mono">{promo.code}</strong>
+            <strong className="tracking-wide tabular-nums">{promo.code}</strong>
             <span>{promo.discountPercent}%</span>
             <span>
               {promo.revokedAt

@@ -145,7 +145,7 @@ export function EntryItemsTable({
 
   return (
     <Table>
-      <TableHeader>
+      <TableHeader className="bg-surface">
         <TableRow className="hover:bg-transparent">
           <TableHead className="h-8">
             {t('Pages.Event.EntriesManage.ItemsTable.Columns.Type')}
@@ -221,7 +221,10 @@ export function EntryItemsTable({
               <TableCell className="py-1.5">{item.birthYear ?? '—'}</TableCell>
               <TableCell className="py-1.5">
                 {item.cardRental ? (
-                  <Badge className="border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300">
+                  <Badge
+                    variant="outline"
+                    className="border-warning/50 bg-warning/10 text-warning"
+                  >
                     {t('Pages.Event.EntriesManage.ItemsTable.CardRentalYes')}
                   </Badge>
                 ) : (

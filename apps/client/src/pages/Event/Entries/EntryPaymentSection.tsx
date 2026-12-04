@@ -12,6 +12,8 @@ import { Button } from '@/components/atoms';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { QrPaymentActions } from '@/components/molecules/QrPaymentActions';
 
+import { PRINT_FONT_FAMILY, PRINT_PALETTE } from '@/lib/print-palette';
+
 import { formatEntryFee } from './EntryClassCard';
 
 interface EntryPaymentSectionProps {
@@ -96,12 +98,12 @@ export function EntryPaymentSection({
     printWindow.document.write(`<!doctype html>
       <html><head><title>${escapeHtml(t('Pages.Event.EntriesManage.Detail.Payment.Title'))}</title>
       <style>
-        body { color: #111; font-family: Arial, sans-serif; margin: 32px; }
+        body { color: ${PRINT_PALETTE.ink}; font-family: ${PRINT_FONT_FAMILY}; margin: 32px; }
         main { margin: 0 auto; max-width: 520px; text-align: center; }
         img { height: 220px; margin: 20px 0; width: 220px; }
         dl { margin: 0; text-align: left; }
-        .row { border-top: 1px solid #ddd; display: grid; gap: 12px; grid-template-columns: 1fr 1.5fr; padding: 10px 0; }
-        dt { color: #555; } dd { font-family: monospace; margin: 0; overflow-wrap: anywhere; text-align: right; }
+        .row { border-top: 1px solid ${PRINT_PALETTE.line}; display: grid; gap: 12px; grid-template-columns: 1fr 1.5fr; padding: 10px 0; }
+        dt { color: ${PRINT_PALETTE.inkMuted}; } dd { font-variant-numeric: tabular-nums; margin: 0; overflow-wrap: anywhere; text-align: right; }
       </style></head><body><main>
         <h1>${escapeHtml(t('Pages.Event.EntriesManage.Detail.Payment.Title'))}</h1>
         <p>${escapeHtml(eventName)}</p>
@@ -138,6 +140,7 @@ export function EntryPaymentSection({
           qrPayment ? (
             <>
               <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+                {/* QR codes need a white quiet zone to scan in both themes. */}
                 <div className="w-fit justify-self-center rounded-md bg-white p-2 sm:order-2 sm:justify-self-end">
                   <QRCodeCanvas
                     ref={qrCanvasRef}
@@ -151,14 +154,14 @@ export function EntryPaymentSection({
                     )}
                   />
                 </div>
-                <dl className="divide-y rounded-md border text-sm sm:order-1">
+                <dl className="divide-y divide-line rounded-xl border border-line text-sm sm:order-1">
                   {paymentRows.map(([label, value]) => (
                     <div
                       key={label}
                       className="grid gap-2 px-3 py-2 sm:grid-cols-2"
                     >
                       <dt className="text-muted-foreground">{label}</dt>
-                      <dd className="break-all font-mono text-right">
+                      <dd className="break-all text-right tabular-nums">
                         {value}
                       </dd>
                     </div>
@@ -167,7 +170,7 @@ export function EntryPaymentSection({
                     <dt className="text-muted-foreground">
                       {t('Pages.Event.EntriesManage.Detail.Payment.Amount')}
                     </dt>
-                    <dd className="text-right font-semibold">
+                    <dd className="text-right font-semibold tabular-nums">
                       {formatEntryFee(totalAmount, currency, i18n.language)}
                     </dd>
                   </div>
@@ -189,7 +192,7 @@ export function EntryPaymentSection({
             </p>
           )
         ) : (
-          <div className="flex items-center gap-2 rounded-md bg-muted p-3 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 rounded-md bg-surface p-3 text-sm text-ink-muted">
             <QrCode className="h-4 w-4 shrink-0" />
             {t('Pages.Event.EntriesManage.Detail.Payment.ReferenceOnly')}
           </div>

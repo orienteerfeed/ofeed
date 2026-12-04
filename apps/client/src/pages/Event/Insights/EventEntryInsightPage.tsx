@@ -347,7 +347,9 @@ export function EventEntryInsightPage() {
         </BackLink>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold">{e('Title')}</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
+              {e('Title')}
+            </h1>
             <p className="text-muted-foreground">
               {timeline?.eventName ?? event?.name}
             </p>
@@ -661,7 +663,7 @@ export function EventEntryInsightPage() {
                     {e('Table')}
                   </summary>
                   <Table aria-label={e('Table')}>
-                    <TableHeader>
+                    <TableHeader className="bg-surface">
                       <TableRow>
                         <TableHead>{e('Date')}</TableHead>
                         <TableHead className="text-right">

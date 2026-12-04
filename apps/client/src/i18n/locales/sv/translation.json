@@ -233,7 +233,8 @@
     "Admin": {
       "Common": {
         "Zone": "Adminzon",
-        "Navigation": "Navigering"
+        "Navigation": "Navigering",
+        "ToggleSidebar": "Visa eller dölj sidofältet"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -791,7 +792,8 @@
           "ExportPdf": "Exportera PDF",
           "ClearFilters": "Rensa filter",
           "ShowProcessed": "Visa bearbetade",
-          "HideProcessed": "Dölj bearbetade"
+          "HideProcessed": "Dölj bearbetade",
+          "MoreActions": "Fler åtgärder"
         },
         "Presets": {
           "CardChanges": "Brickändringar",
@@ -855,7 +857,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Sida {{page}} av {{total}}",
           "Previous": "Föregående sida",
-          "Next": "Nästa sida"
+          "Next": "Nästa sida",
+          "Label": "Sidnumrering"
         },
         "Table": {
           "Id": "ID",
@@ -866,7 +869,8 @@
           "Firstname": "Förnamn",
           "PreviousValue": "Föregående värde",
           "NewValue": "Nytt värde",
-          "Origin": "Ursprung"
+          "Origin": "Ursprung",
+          "Processed": "Behandlad"
         },
         "ProcessedToast": {
           "Title": "Markerat som behandlat",
@@ -880,7 +884,8 @@
           "Integration": "Behandlat av {{source}}",
           "System": "Behandlat av systemet: {{source}}",
           "Unknown": "Behandlat"
-        }
+        },
+        "RemoveFilter": "Ta bort filtret {{filter}}"
       },
       "EntriesManage": {
         "Title": "Anmälningar",
@@ -1412,7 +1417,10 @@
             "CopyHash": "Kopiera hash",
             "HashCopied": "Hash kopierat!"
           }
-        }
+        },
+        "Title": "Inställningar för tävlingen",
+        "ErrorLoading": "Inställningarna för tävlingen kunde inte laddas: {{message}}",
+        "ShareUnsupported": "Delning stöds inte i den här webbläsaren."
       },
       "Detail": {
         "EventInformation": "Tävlingsinfo",
@@ -1866,7 +1874,11 @@
               "DeleteSuccess": "MeOS-koppling borttagen."
             }
           },
-          "ViewProject": "Visa projekt"
+          "ViewProject": "Visa projekt",
+          "CopyApiBaseUrl": "Kopiera API:ets bas-URL",
+          "CopyEventId": "Kopiera tävlings-ID",
+          "ShowPassword": "Visa lösenord",
+          "HidePassword": "Dölj lösenord"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -2483,6 +2495,28 @@
       "Profile": "Profil",
       "About": "Om oss",
       "SignIn": "Logga in"
+    },
+    "SportIdentReader": {
+      "Title": "SportIdent-läsare",
+      "Status": {
+        "Connected": "Ansluten till SportIdent-läsaren",
+        "Connecting": "Ansluter…",
+        "Error": "Anslutningen misslyckades",
+        "Disconnected": "Frånkopplad"
+      },
+      "Errors": {
+        "NotSupported": "Den här webbläsaren stöder inte WebUSB API. Använd Chrome, Edge eller Opera."
+      },
+      "Connect": "Anslut läsare",
+      "Disconnect": "Koppla från läsare",
+      "NotSupported": "WebUSB stöds inte",
+      "LatestPunch": "Senaste stämpling"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Det gick inte att läsa in förslag",
+      "Placeholder": "Börja skriva klubbens namn…",
+      "Clear": "Rensa",
+      "Selected": "Valt:"
     }
   },
   "Errors": {
@@ -2564,6 +2598,21 @@
     },
     "SearchBox": {
       "SearchResults": "Sök resultat"
+    },
+    "PasswordStrength": {
+      "Label": "Lösenordsstyrka",
+      "Levels": {
+        "VeryWeak": "Mycket svagt",
+        "Weak": "Svagt",
+        "Fair": "Godtagbart",
+        "Good": "Bra",
+        "Strong": "Starkt",
+        "VeryStrong": "Mycket starkt"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar för {{name}}",
+      "Image": "Profilbild för {{name}}"
     }
   },
   "Route": {

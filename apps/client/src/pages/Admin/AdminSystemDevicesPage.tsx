@@ -201,8 +201,10 @@ export function SystemDeviceManager() {
   return (
     <section className="min-w-0 space-y-6">
       <header className="space-y-2">
-        <h1 className="text-2xl font-bold">{text('Title')}</h1>
-        <p className="text-sm text-muted-foreground">{text('Description')}</p>
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
+          {text('Title')}
+        </h1>
+        <p className="text-sm text-ink-muted">{text('Description')}</p>
       </header>
       {(failure || inventory.error || collection.error || events.error) && (
         <Alert variant="destructive" role="alert">
@@ -219,7 +221,7 @@ export function SystemDeviceManager() {
           <CardTitle>{text('EventCollection')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">{text('Workflow')}</p>
+          <p className="text-sm text-ink-muted">{text('Workflow')}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-2">
               <Label htmlFor="system-event-search">
@@ -281,7 +283,7 @@ export function SystemDeviceManager() {
                 unit="hour"
                 disabled={pending || active || !eventReady}
               />
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-ink-muted">
                 {deviceText('CodesHelp')}
               </p>
               <div className="grid gap-4 sm:grid-cols-3">
@@ -318,7 +320,7 @@ export function SystemDeviceManager() {
                 )}
               </div>
               {!available && (
-                <p className="text-sm text-destructive">
+                <p className="text-sm text-error">
                   {deviceText('Action_NativeUnavailable')}
                 </p>
               )}
@@ -418,7 +420,7 @@ export function SystemDeviceManager() {
         <p role="status">{deviceText('Loading')}</p>
       )}
       {ready && !visible.length && (
-        <p className="text-sm text-muted-foreground">{text('Empty')}</p>
+        <p className="text-sm text-ink-muted">{text('Empty')}</p>
       )}
       <div className="grid gap-4 lg:grid-cols-2">
         {visible.map(unit => (
@@ -437,7 +439,7 @@ export function SystemDeviceManager() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="break-all text-sm text-muted-foreground">
+              <p className="break-all text-sm text-ink-muted">
                 {unit.sourceType === 'yaroc' ? 'YAROC' : 'Meshtastic'} ·{' '}
                 {unit.macAddress} · {unit.brokerProfile}
                 {unit.meshtasticChannel ? ` · ${unit.meshtasticChannel}` : ''}
@@ -461,11 +463,9 @@ export function SystemDeviceManager() {
                 {deviceText(`Session_${unit.collectionState}`)}
               </p>
               {unit.collectionError && (
-                <p className="text-sm text-destructive">
-                  {unit.collectionError}
-                </p>
+                <p className="text-sm text-error">{unit.collectionError}</p>
               )}
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-ink-muted">
                 {deviceText('LastSeen')}:{' '}
                 {unit.lastSeenAt
                   ? new Date(unit.lastSeenAt).toLocaleString(i18n.language)
@@ -619,7 +619,7 @@ export function SystemDeviceManager() {
                 }
                 required
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-ink-muted">
                 {deviceText(
                   draft.sourceType === 'yaroc'
                     ? 'YarocMacHelp'
@@ -642,7 +642,7 @@ export function SystemDeviceManager() {
               unit="second"
               disabled={pending}
             />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-ink-muted">
               {deviceText('IntervalHelp')}
             </p>
             <DeviceSelect
@@ -674,7 +674,7 @@ export function SystemDeviceManager() {
                     })
                   }
                 />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-ink-muted">
                   {deviceText('ChannelHelp')}
                 </p>
               </div>

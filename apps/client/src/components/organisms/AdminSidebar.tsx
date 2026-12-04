@@ -1,3 +1,4 @@
+import { BrandSymbol } from '@/components/atoms';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,7 +23,6 @@ import {
   LayoutDashboard,
   Medal,
   Megaphone,
-  Shield,
   Users,
   Radio,
 } from 'lucide-react';
@@ -115,20 +115,22 @@ export function AdminSidebar({ activeItem }: AdminSidebarProps) {
   const userName = [user?.firstname, user?.lastname].filter(Boolean).join(' ');
 
   return (
-    <Sidebar variant="inset" collapsible="icon">
-      <SidebarHeader className="border-b border-sidebar-border/70 p-2">
+    <Sidebar
+      variant="inset"
+      collapsible="icon"
+      className="border-r border-line p-0 [&_[data-sidebar=sidebar]]:bg-background"
+    >
+      <SidebarHeader className="p-3">
         <Link
           to={PATHNAMES.adminDashboard().to}
-          className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+          className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-ring group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground shadow-sm">
-            <Shield className="h-4 w-4" />
-          </div>
+          <BrandSymbol className="size-6 shrink-0 text-ink" />
           <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-            <span className="truncate text-sm font-semibold text-sidebar-foreground">
+            <span className="truncate text-base font-bold tracking-tight text-ink">
               OFeed
             </span>
-            <span className="truncate text-xs text-sidebar-foreground/70">
+            <span className="truncate text-xs text-ink-muted">
               {t('Pages.Admin.Common.Zone')}
             </span>
           </div>
@@ -136,8 +138,8 @@ export function AdminSidebar({ activeItem }: AdminSidebarProps) {
       </SidebarHeader>
 
       <SidebarContent className="gap-0">
-        <SidebarGroup className="px-2 py-2">
-          <SidebarGroupLabel>
+        <SidebarGroup className="px-3 py-2">
+          <SidebarGroupLabel className="text-xs font-medium text-ink-muted">
             {t('Pages.Admin.Common.Navigation')}
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -156,10 +158,15 @@ export function AdminSidebar({ activeItem }: AdminSidebarProps) {
                       asChild
                       isActive={item.active || isRouteActive}
                       tooltip={item.label}
-                      className="h-10 rounded-xl px-2.5 text-[0.95rem] font-medium group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:!size-9 group-data-[collapsible=icon]:rounded-xl"
+                      className="h-10 rounded-md px-3 text-sm text-ink-muted hover:bg-surface hover:text-ink data-[active=true]:bg-sunk data-[active=true]:text-ink group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:!size-9"
                     >
-                      <Link to={item.to}>
-                        <Icon />
+                      <Link
+                        to={item.to}
+                        aria-current={
+                          item.active || isRouteActive ? 'page' : undefined
+                        }
+                      >
+                        <Icon aria-hidden="true" />
                         <span>{item.label}</span>
                       </Link>
                     </SidebarMenuButton>
@@ -171,18 +178,18 @@ export function AdminSidebar({ activeItem }: AdminSidebarProps) {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="gap-2 border-t border-sidebar-border/70 p-2">
-        <div className="flex items-center gap-3 rounded-xl border border-sidebar-border/70 bg-sidebar-accent/40 px-2.5 py-2.5 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0">
-          <Avatar className="h-8 w-8 shrink-0 rounded-lg">
-            <AvatarFallback className="rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+      <SidebarFooter className="gap-2 border-t border-line p-3">
+        <div className="flex items-center gap-3 rounded-xl border border-line bg-raised px-2.5 py-2.5 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0">
+          <Avatar className="h-8 w-8 shrink-0 rounded-full">
+            <AvatarFallback className="rounded-full bg-ink text-xs font-semibold text-background">
               {userInitials || 'AD'}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-            <div className="truncate text-sm font-medium text-sidebar-foreground">
+            <div className="truncate text-sm font-medium text-ink">
               {userName}
             </div>
-            <div className="truncate text-xs uppercase tracking-wide text-sidebar-foreground/70">
+            <div className="truncate text-xs uppercase tracking-wide text-ink-muted">
               {user?.role ?? 'ADMIN'}
             </div>
           </div>
@@ -191,10 +198,10 @@ export function AdminSidebar({ activeItem }: AdminSidebarProps) {
         <Button
           variant="outline"
           asChild
-          className="h-10 justify-start rounded-xl px-2.5 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+          className="h-10 justify-start px-3 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
         >
           <Link to={PATHNAMES.home().to}>
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
             <span className="group-data-[collapsible=icon]:hidden">
               {t('Pages.Admin.Navigation.BackToSite')}
             </span>

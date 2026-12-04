@@ -5,8 +5,10 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Clock,
   Download,
   Loader2,
   MoreHorizontal,
@@ -41,6 +43,7 @@ import { MainPageLayout } from '@/templates/MainPageLayout';
 import { toast } from '@/utils';
 import { useEvent } from '@/hooks';
 import { formatDate, formatDateTime, getLocaleKey } from '@/lib/date';
+import { buildPrintTableCss, PRINT_PALETTE } from '@/lib/print-palette';
 import type { EntryStatus } from '@repo/shared';
 
 import { getEntryPaymentDeviceId } from './entry-payment-client';
@@ -480,17 +483,10 @@ export function EventEntriesManagePage() {
 <html lang="${escapeHtml(i18n.language)}"><head><meta charset="UTF-8" />
 <title>${escapeHtml(t('Pages.Event.EntriesManage.Title'))}</title>
 <style>
-  body { font-family: Arial, sans-serif; color: #111827; padding: 24px; }
-  h1 { font-size: 20px; margin: 0 0 8px; }
-  p { font-size: 12px; color: #4b5563; margin: 0 0 16px; }
-  .event-meta { font-size: 13px; color: #111827; margin-bottom: 8px; }
-  table { width: 100%; border-collapse: collapse; font-size: 11px; }
-  th, td { border: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; vertical-align: top; }
-  th { background: #f3f4f6; font-weight: 600; }
-  tr:nth-child(even) td { background: #fafafa; }
+  ${buildPrintTableCss()}
+  .event-meta { font-size: 13px; color: ${PRINT_PALETTE.ink}; margin-bottom: 8px; }
   ul { margin: 0; padding-left: 16px; } li + li { margin-top: 3px; }
-  .muted { color: #4b5563; }
-  @page { margin: 16mm; @bottom-left { content: "${escapeHtml(t('Pages.Event.EntriesManage.Print.Footer'))}"; font-size: 9px; color: #6b7280; } @bottom-right { content: "${escapeHtml(t('Pages.Event.EntriesManage.Print.Page'))} " counter(page) " ${escapeHtml(t('Pages.Event.EntriesManage.Print.Of'))} " counter(pages); font-size: 9px; color: #6b7280; } }
+  @page { margin: 16mm; @bottom-left { content: "${escapeHtml(t('Pages.Event.EntriesManage.Print.Footer'))}"; font-size: 9px; color: ${PRINT_PALETTE.inkMuted}; } @bottom-right { content: "${escapeHtml(t('Pages.Event.EntriesManage.Print.Page'))} " counter(page) " ${escapeHtml(t('Pages.Event.EntriesManage.Print.Of'))} " counter(pages); font-size: 9px; color: ${PRINT_PALETTE.inkMuted}; } }
   @media print { body { padding: 0; } }
 </style></head><body>
   <h1>${escapeHtml(event?.name ?? t('Pages.Event.EntriesManage.Title'))}</h1>
@@ -529,7 +525,7 @@ export function EventEntriesManagePage() {
         <Button
           type="button"
           variant="ghost"
-          className="-ml-3 h-8 px-3 text-xs font-medium hover:bg-transparent hover:text-foreground"
+          className="-ml-3 h-8 px-3 text-xs font-medium text-ink hover:bg-transparent hover:text-ink"
           onClick={() => toggleSort(key)}
           title={t('Pages.Event.EntriesManage.Sort.By', { column: label })}
         >
@@ -627,11 +623,11 @@ export function EventEntriesManagePage() {
       <section className="container mx-auto px-4 py-6">
         <BackLink to={`/events/${eventId}`} className="mb-4" />
 
-        <h1 className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="mb-6 text-3xl font-bold tracking-tight text-ink">
           {t('Pages.Event.EntriesManage.Title')}
         </h1>
 
-        <div className="mb-4 flex flex-col gap-4 rounded-lg border bg-card p-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-4 flex flex-col gap-4 rounded-xl border border-line bg-raised p-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="w-full lg:max-w-md">
             <Label htmlFor="entry-orders-search">
               {t('Pages.Event.EntriesManage.Filters.SearchLabel')}
@@ -741,7 +737,7 @@ export function EventEntriesManagePage() {
             />
           }
           renderHeader={
-            <TableHeader>
+            <TableHeader className="bg-surface">
               <TableRow>
                 {renderSortableHeader(
                   'paymentReference',
@@ -775,7 +771,7 @@ export function EventEntriesManagePage() {
                   'status',
                   t('Pages.Event.EntriesManage.Columns.Status')
                 )}
-                <TableHead>
+                <TableHead className="text-xs font-medium text-ink">
                   {t('Pages.Event.EntriesManage.Columns.Actions')}
                 </TableHead>
               </TableRow>
@@ -810,7 +806,7 @@ export function EventEntriesManagePage() {
             return (
               <Fragment key={entry.id}>
                 <TableRow>
-                  <TableCell className="font-mono">
+                  <TableCell className="tabular-nums">
                     <div className="flex items-center gap-1">
                       <Button
                         type="button"
@@ -845,7 +841,7 @@ export function EventEntriesManagePage() {
                       <span className="font-medium">
                         {entry.contactFirstname} {entry.contactLastname}
                       </span>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-xs text-ink-muted">
                         {entry.contactEmail}
                       </span>
                     </div>
@@ -855,7 +851,7 @@ export function EventEntriesManagePage() {
                       count: entry.items.length,
                     })}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="tabular-nums">
                     {formatEntryFee(
                       entry.totalAmount,
                       entry.currency,
@@ -864,9 +860,13 @@ export function EventEntriesManagePage() {
                   </TableCell>
                   <TableCell>
                     {entry.paid ? (
-                      t('Pages.Event.EntriesManage.Paid.Yes')
+                      <span className="inline-flex items-center gap-1 text-success">
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+                        {t('Pages.Event.EntriesManage.Paid.Yes')}
+                      </span>
                     ) : (
-                      <span className="font-medium text-destructive">
+                      <span className="inline-flex items-center gap-1 font-medium text-warning">
+                        <Clock className="h-3.5 w-3.5" aria-hidden />
                         {t('Pages.Event.EntriesManage.Paid.No')}
                       </span>
                     )}
@@ -878,7 +878,9 @@ export function EventEntriesManagePage() {
                         )
                       : '—'}
                   </TableCell>
-                  <TableCell>{formatDateTime(entry.createdAt)}</TableCell>
+                  <TableCell className="tabular-nums">
+                    {formatDateTime(entry.createdAt)}
+                  </TableCell>
                   <TableCell>
                     <Badge variant={badge.variant} className={badge.className}>
                       {t(`Pages.Event.EntriesManage.Status.${entry.status}`)}
@@ -921,7 +923,7 @@ export function EventEntriesManagePage() {
                             disabled={hasMissingCard}
                             className={
                               hasMissingCard
-                                ? 'flex-col items-start gap-0.5 whitespace-normal py-2 text-amber-800 opacity-100 focus:bg-amber-50 focus:text-amber-900 dark:text-amber-400 dark:focus:bg-amber-500/10 dark:focus:text-amber-300'
+                                ? 'flex-col items-start gap-0.5 whitespace-normal py-2 text-warning opacity-100 focus:bg-warning/10 focus:text-warning'
                                 : undefined
                             }
                             onSelect={() =>
@@ -935,7 +937,7 @@ export function EventEntriesManagePage() {
                               {t('Pages.Event.EntriesManage.Actions.Approve')}
                             </span>
                             {hasMissingCard && (
-                              <span className="max-w-[10rem] text-xs font-normal leading-snug text-amber-700 dark:text-amber-400/80">
+                              <span className="max-w-[10rem] text-xs font-normal leading-snug text-warning">
                                 {t(
                                   'Pages.Event.EntriesManage.Actions.ApproveBlockedByMissingCard'
                                 )}
@@ -993,7 +995,7 @@ export function EventEntriesManagePage() {
                 {isExpanded && (
                   <TableRow
                     key={`${entry.id}-items`}
-                    className="bg-muted/40 hover:bg-muted/40"
+                    className="bg-surface/60 hover:bg-surface/60"
                   >
                     <TableCell colSpan={TABLE_COLUMN_COUNT} className="p-0">
                       <div className="px-4 py-3 pl-12">

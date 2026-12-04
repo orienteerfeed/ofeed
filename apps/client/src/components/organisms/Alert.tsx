@@ -6,13 +6,13 @@ import { cn } from '@/lib/utils';
 import { AlertDescription, AlertTitle } from '../molecules';
 
 const alertVariants = cva(
-  'relative w-full rounded-lg p-4 flex items-start gap-2 [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg+div]:translate-y-[-3px] [&:has(svg)]:pl-12',
+  'relative w-full rounded-xl p-4 flex items-start gap-2 text-ink [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg+div]:translate-y-[-3px] [&:has(svg)]:pl-12',
   {
     variants: {
       variant: {
-        default: 'text-foreground dark:text-white',
-        filled: 'text-white',
-        outlined: 'border',
+        default: 'text-ink',
+        filled: 'border border-transparent',
+        outlined: 'border bg-raised',
       },
     },
     defaultVariants: {
@@ -21,43 +21,28 @@ const alertVariants = cva(
   }
 );
 
-// Define colors for each severity type
+// Severity colours come from the semantic status tokens in index.css.
+// Status is never colour-only: every alert renders a severity icon too.
 const severityColors = {
   success: {
-    filled: 'bg-green-200 text-green-900 dark:bg-green-700 dark:text-white',
-    outlined: 'border-green-500 text-green-700 dark:text-green-300',
-    icon: {
-      filled: 'text-green-900 dark:text-white',
-      outlined: 'text-green-700 dark:text-green-300',
-      default: 'text-green-700 dark:text-white',
-    },
+    filled: 'bg-success/10 text-ink',
+    outlined: 'border-success/50',
+    icon: 'text-success',
   },
   info: {
-    filled: 'bg-blue-200 text-blue-900 dark:bg-blue-700 dark:text-white',
-    outlined: 'border-blue-500 text-blue-700 dark:text-blue-300',
-    icon: {
-      filled: 'text-blue-900 dark:text-white',
-      outlined: 'text-blue-700 dark:text-blue-300',
-      default: 'text-blue-700 dark:text-white',
-    },
+    filled: 'bg-info/10 text-ink',
+    outlined: 'border-info/50',
+    icon: 'text-info',
   },
   warning: {
-    filled: 'bg-orange-200 text-orange-900 dark:bg-orange-900 dark:text-white',
-    outlined: 'border-orange-500 text-orange-700 dark:text-orange-300',
-    icon: {
-      filled: 'text-orange-900 dark:text-white',
-      outlined: 'text-orange-700 dark:text-orange-300',
-      default: 'text-orange-700 dark:text-white',
-    },
+    filled: 'bg-warning/10 text-ink',
+    outlined: 'border-warning/50',
+    icon: 'text-warning',
   },
   error: {
-    filled: 'bg-red-200 text-red-900 dark:bg-red-700 dark:text-white',
-    outlined: 'border-red-500 text-red-700 dark:text-red-300',
-    icon: {
-      filled: 'text-red-900 dark:text-white',
-      outlined: 'text-red-700 dark:text-red-300',
-      default: 'text-red-700 dark:text-white',
-    },
+    filled: 'bg-live-soft text-ink',
+    outlined: 'border-error/50',
+    icon: 'text-error',
   },
 } as const;
 
@@ -76,13 +61,11 @@ const SeverityIcon = ({
   variant = 'default',
   size = 24,
 }: SeverityIconProps) => {
-  const iconColorClass =
-    severityColors[severity]?.icon?.[variant] ||
-    severityColors[severity]?.icon?.default;
-
   const iconProps = {
     size,
-    className: cn(iconColorClass),
+    'aria-hidden': true,
+    'data-variant': variant,
+    className: severityColors[severity].icon,
   };
 
   switch (severity) {
@@ -100,7 +83,8 @@ const SeverityIcon = ({
 };
 
 export interface AlertProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof alertVariants> {
   title?: string;
   severity?: SeverityType;

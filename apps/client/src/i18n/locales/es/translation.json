@@ -233,7 +233,8 @@
     "Admin": {
       "Common": {
         "Zone": "Zona de administración",
-        "Navigation": "Navegación"
+        "Navigation": "Navegación",
+        "ToggleSidebar": "Mostrar u ocultar la barra lateral"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -791,7 +792,8 @@
           "ExportPdf": "Exportar PDF",
           "ClearFilters": "Limpiar filtros",
           "ShowProcessed": "Mostrar procesados",
-          "HideProcessed": "Ocultar procesados"
+          "HideProcessed": "Ocultar procesados",
+          "MoreActions": "Más acciones"
         },
         "Presets": {
           "CardChanges": "Cambios de tarjeta",
@@ -855,7 +857,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Página {{page}} de {{total}}",
           "Previous": "Página anterior",
-          "Next": "Página siguiente"
+          "Next": "Página siguiente",
+          "Label": "Paginación"
         },
         "Table": {
           "Id": "ID",
@@ -866,7 +869,8 @@
           "Firstname": "Nombre",
           "PreviousValue": "Valor anterior",
           "NewValue": "Valor nuevo",
-          "Origin": "Origen"
+          "Origin": "Origen",
+          "Processed": "Procesado"
         },
         "ProcessedToast": {
           "Title": "Marcado como procesado",
@@ -880,7 +884,8 @@
           "Integration": "Procesado por {{source}}",
           "System": "Procesado por el sistema: {{source}}",
           "Unknown": "Procesado"
-        }
+        },
+        "RemoveFilter": "Quitar el filtro {{filter}}"
       },
       "EntriesManage": {
         "Title": "Inscripciones",
@@ -1412,7 +1417,10 @@
             "CopyHash": "Copiar hash",
             "HashCopied": "¡Hash copiado!"
           }
-        }
+        },
+        "Title": "Configuración del evento",
+        "ErrorLoading": "No se pudo cargar la configuración del evento: {{message}}",
+        "ShareUnsupported": "Este navegador no admite compartir."
       },
       "Detail": {
         "EventInformation": "Información del evento",
@@ -1866,7 +1874,11 @@
               "DeleteSuccess": "Vinculación MeOS eliminada."
             }
           },
-          "ViewProject": "Ver proyecto"
+          "ViewProject": "Ver proyecto",
+          "CopyApiBaseUrl": "Copiar la URL base de la API",
+          "CopyEventId": "Copiar el ID del evento",
+          "ShowPassword": "Mostrar contraseña",
+          "HidePassword": "Ocultar contraseña"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -2484,6 +2496,28 @@
       "Profile": "Perfil",
       "About": "Acerca de",
       "SignIn": "Entrar"
+    },
+    "SportIdentReader": {
+      "Title": "Lector SportIdent",
+      "Status": {
+        "Connected": "Conectado al lector SportIdent",
+        "Connecting": "Conectando…",
+        "Error": "La conexión ha fallado",
+        "Disconnected": "Desconectado"
+      },
+      "Errors": {
+        "NotSupported": "Este navegador no admite la API WebUSB. Usa Chrome, Edge u Opera."
+      },
+      "Connect": "Conectar lector",
+      "Disconnect": "Desconectar lector",
+      "NotSupported": "WebUSB no compatible",
+      "LatestPunch": "Última picada"
+    },
+    "AutoCompleteField": {
+      "LoadError": "No se pudieron cargar las sugerencias",
+      "Placeholder": "Empieza a escribir el nombre del club…",
+      "Clear": "Borrar",
+      "Selected": "Seleccionado:"
     }
   },
   "Molecules": {
@@ -2531,6 +2565,21 @@
     },
     "SearchBox": {
       "SearchResults": "Resultados de búsqueda"
+    },
+    "PasswordStrength": {
+      "Label": "Seguridad de la contraseña",
+      "Levels": {
+        "VeryWeak": "Muy débil",
+        "Weak": "Débil",
+        "Fair": "Aceptable",
+        "Good": "Buena",
+        "Strong": "Fuerte",
+        "VeryStrong": "Muy fuerte"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar de {{name}}",
+      "Image": "Foto de perfil de {{name}}"
     }
   },
   "Route": {

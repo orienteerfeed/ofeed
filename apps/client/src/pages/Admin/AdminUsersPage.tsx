@@ -86,8 +86,18 @@ export function AdminUsersPage() {
     role: roleFilters.join(',') || undefined,
     active: activeFilters.join(',') || undefined,
     emailVerified: emailVerifiedFilters.join(',') || undefined,
-    createdFrom: createdAtRange.range?.from ? applyTimeToDate(createdAtRange.range.from, createdAtRange.fromTime || '00:00:00').toISOString() : undefined,
-    createdTo: createdAtRange.range?.to ? applyTimeToDate(createdAtRange.range.to, createdAtRange.toTime || '23:59:59').toISOString() : undefined,
+    createdFrom: createdAtRange.range?.from
+      ? applyTimeToDate(
+          createdAtRange.range.from,
+          createdAtRange.fromTime || '00:00:00'
+        ).toISOString()
+      : undefined,
+    createdTo: createdAtRange.range?.to
+      ? applyTimeToDate(
+          createdAtRange.range.to,
+          createdAtRange.toTime || '23:59:59'
+        ).toISOString()
+      : undefined,
     sortBy: userSortConfig.column,
     sortDirection: userSortConfig.direction,
   });
@@ -107,7 +117,16 @@ export function AdminUsersPage() {
     );
   };
 
-  useEffect(() => setPage(1), [userTextFilters, emailVerifiedFilters, roleFilters, activeFilters, createdAtRange]);
+  useEffect(
+    () => setPage(1),
+    [
+      userTextFilters,
+      emailVerifiedFilters,
+      roleFilters,
+      activeFilters,
+      createdAtRange,
+    ]
+  );
 
   const updateUserTextFilter = (
     column: AdminUserTextFilterColumn,
@@ -226,7 +245,10 @@ export function AdminUsersPage() {
 
   useEffect(() => {
     if (!eventsData) return;
-    const totalPages = Math.max(1, Math.ceil(eventsData.total / eventsPageSize));
+    const totalPages = Math.max(
+      1,
+      Math.ceil(eventsData.total / eventsPageSize)
+    );
     if (eventsPage > totalPages) setEventsPage(totalPages);
   }, [eventsData, eventsPage, eventsPageSize]);
 
@@ -245,12 +267,10 @@ export function AdminUsersPage() {
   const [eventDisciplineFilters, setEventDisciplineFilters] = useState<
     string[]
   >([]);
-  const [eventPublishedFilters, setEventPublishedFilters] = useState<
-    string[]
-  >([]);
-  const [eventRankingFilters, setEventRankingFilters] = useState<string[]>(
+  const [eventPublishedFilters, setEventPublishedFilters] = useState<string[]>(
     []
   );
+  const [eventRankingFilters, setEventRankingFilters] = useState<string[]>([]);
 
   const handleEventSort = (column: AdminEventSortColumn) => {
     setEventSortConfig(prev =>
@@ -462,10 +482,10 @@ export function AdminUsersPage() {
     >
       <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
         <section className="px-4 lg:px-6">
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             {t('Pages.Admin.Users.Title')}
           </h1>
-          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+          <p className="mt-2 max-w-3xl text-sm text-ink-muted">
             {t('Pages.Admin.Users.Description', { count: data?.total ?? 0 })}
           </p>
         </section>
@@ -518,7 +538,7 @@ export function AdminUsersPage() {
                   <TableCell className="font-medium">
                     <button
                       type="button"
-                      className="text-left transition-colors hover:text-primary hover:underline"
+                      className="text-left underline-offset-4 hover:underline"
                       onClick={() => {
                         setEventsTarget(user);
                         setEventsPage(1);
@@ -586,7 +606,7 @@ export function AdminUsersPage() {
                         )}
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
-                          className="text-destructive focus:text-destructive"
+                          className="text-error focus:text-error"
                           disabled={isCurrentUser}
                           onSelect={() => setDeleteTarget(user)}
                         >
@@ -722,7 +742,7 @@ export function AdminUsersPage() {
                 <TableCell className="font-medium">
                   <Link
                     {...PATHNAMES.eventDetail(event.id)}
-                    className="transition-colors hover:text-primary"
+                    className="underline-offset-4 hover:underline"
                   >
                     {event.name}
                   </Link>

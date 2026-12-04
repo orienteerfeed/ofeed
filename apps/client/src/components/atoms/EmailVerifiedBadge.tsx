@@ -1,4 +1,9 @@
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { BadgeCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -17,8 +22,11 @@ export function EmailVerifiedBadge({ verifiedAt, className }: Props) {
       <Tooltip>
         <TooltipTrigger asChild>
           <BadgeCheck
-            className={`inline-block h-4 w-4 text-blue-500 ${className ?? ''}`}
-            aria-label={t('Components.EmailVerifiedBadge.Label', 'Verified email')}
+            className={`inline-block h-4 w-4 text-success ${className ?? ''}`}
+            aria-label={t(
+              'Components.EmailVerifiedBadge.Label',
+              'Verified email'
+            )}
           />
         </TooltipTrigger>
         <TooltipContent>

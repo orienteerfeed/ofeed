@@ -145,7 +145,7 @@ describe('ClassesSettingsTab', () => {
     await waitFor(() => expect(input).toHaveValue(0));
   });
 
-  it('highlights maxNumberOfCompetitors in orange when competitorsCount exceeds it', async () => {
+  it('marks maxNumberOfCompetitors invalid when competitorsCount exceeds it', async () => {
     const overCapacityClass = {
       ...baseClass,
       maxNumberOfCompetitors: 10,
@@ -168,7 +168,7 @@ describe('ClassesSettingsTab', () => {
     );
 
     const input = await screen.findByLabelText('H21 maxNumberOfCompetitors');
-    expect(input.className).toMatch(/orange/);
+    expect(input).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('reverts and shows error when maxNumberOfCompetitors is set below current competitor count', async () => {
@@ -532,5 +532,57 @@ describe('class deletion', () => {
         })
       ).toBeEnabled()
     );
+  });
+
+  it('flags and reverts invalid or inverted birth-year bounds', async () => {
+    const refYear = new Date().getFullYear();
+    const boundedClass = { ...baseClass, minAge: 21, maxAge: 40 };
+    render(
+      <MockedProvider
+        mocks={[
+          {
+            request: {
+              query: EVENT_CLASSES,
+              variables: { eventId: 'event-1' },
+            },
+            result: { data: { eventClasses: [boundedClass] } },
+          },
+        ]}
+      >
+        <ClassesSettingsTab
+          t={t}
+          eventId="event-1"
+          isRelay={false}
+          timezone="Europe/Prague"
+        />
+      </MockedProvider>
+    );
+
+    const from = await screen.findByLabelText('H21 birthYearFrom');
+    const to = screen.getByLabelText('H21 birthYearTo');
+    expect(from).toHaveValue(refYear - 40);
+    expect(to).toHaveValue(refYear - 21);
+
+    // Too short a year is invalid and reverted.
+    fireEvent.change(from, { target: { value: '99' } });
+    expect(from).toHaveAttribute('aria-invalid', 'true');
+    fireEvent.blur(from);
+    await waitFor(() => expect(from).toHaveValue(refYear - 40));
+
+    // "From" later than "to" is inverted and reverted.
+    fireEvent.change(from, { target: { value: String(refYear - 5) } });
+    expect(from).toHaveAttribute('aria-invalid', 'true');
+    fireEvent.blur(from);
+    await waitFor(() => expect(from).toHaveValue(refYear - 40));
+    expect(from).not.toHaveAttribute('aria-invalid');
+
+    fireEvent.change(to, { target: { value: '12' } });
+    fireEvent.blur(to);
+    await waitFor(() => expect(to).toHaveValue(refYear - 21));
+
+    fireEvent.change(to, { target: { value: String(refYear - 60) } });
+    expect(to).toHaveAttribute('aria-invalid', 'true');
+    fireEvent.blur(to);
+    await waitFor(() => expect(to).toHaveValue(refYear - 21));
   });
 });

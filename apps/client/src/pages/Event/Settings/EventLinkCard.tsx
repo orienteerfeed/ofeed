@@ -26,6 +26,7 @@ import { useApi } from '../../../hooks';
 import { ENDPOINTS } from '../../../lib/api/endpoints';
 import { PATHNAMES } from '../../../lib/paths/pathnames';
 import { toast } from '../../../utils';
+import { PRINT_FONT_FAMILY, PRINT_PALETTE } from '@/lib/print-palette';
 
 interface EventLinkCardProps {
   t: TFunction;
@@ -113,7 +114,7 @@ export const EventLinkCard: React.FC<EventLinkCardProps> = ({
       c.width = LOGO_SLOT;
       c.height = LOGO_SLOT;
       const ctx = c.getContext('2d')!;
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = PRINT_PALETTE.paper;
       ctx.fillRect(0, 0, LOGO_SLOT, LOGO_SLOT);
       ctx.drawImage(img, LOGO_PADDING, LOGO_PADDING, LOGO_SIZE, LOGO_SIZE);
       setLogoDataUrl(c.toDataURL('image/png'));
@@ -305,7 +306,7 @@ export const EventLinkCard: React.FC<EventLinkCardProps> = ({
         console.error('Error sharing event link:', error);
       }
     } else {
-      alert('Web Share API is not supported in your browser.');
+      alert(t('Pages.Event.Settings.ShareUnsupported'));
     }
   };
 
@@ -340,7 +341,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
         console.error('Error sharing event link:', error);
       }
     } else {
-      alert('Web Share API is not supported in your browser.');
+      alert(t('Pages.Event.Settings.ShareUnsupported'));
     }
   };
 
@@ -372,13 +373,13 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               body {
                 margin: 0;
                 padding: 0;
-                font-family: 'Arial', sans-serif;
+                font-family: ${PRINT_FONT_FAMILY};
                 height: 100vh;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: space-between;
-                background: white;
+                background: ${PRINT_PALETTE.paper};
                 page-break-after: avoid;
                 page-break-before: avoid;
                 page-break-inside: avoid;
@@ -403,7 +404,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               .main-header {
                 font-size: 72px;
                 font-weight: 900;
-                color: #000;
+                color: ${PRINT_PALETTE.ink};
                 margin: 0;
                 letter-spacing: 4px;
                 line-height: 1.1;
@@ -412,7 +413,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               .sub-header {
                 font-size: 28px;
                 font-weight: 600;
-                color: #333;
+                color: ${PRINT_PALETTE.inkMuted};
                 margin-top: 10px;
                 letter-spacing: 2px;
               }
@@ -428,9 +429,9 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
 
               .qr-container {
                 padding: 30px;
-                border: 4px solid #000;
+                border: 4px solid ${PRINT_PALETTE.ink};
                 border-radius: 20px;
-                background: white;
+                background: ${PRINT_PALETTE.paper};
                 box-shadow: 0 10px 30px rgba(0,0,0,0.1);
                 max-width: 80%;
               }
@@ -445,23 +446,23 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               .event-info {
                 margin: 30px 0;
                 font-size: 20px;
-                color: #333;
+                color: ${PRINT_PALETTE.inkMuted};
                 line-height: 1.6;
                 max-width: 80%;
               }
 
               .event-info strong {
-                color: #000;
+                color: ${PRINT_PALETTE.ink};
                 font-weight: 700;
               }
 
               .url-section {
                 margin: 20px 0;
                 padding: 20px;
-                background: #f8f9fa;
-                border: 2px solid #dee2e6;
+                background: ${PRINT_PALETTE.surface};
+                border: 2px solid ${PRINT_PALETTE.line};
                 border-radius: 10px;
-                font-family: 'Courier New', monospace;
+                font-family: ${PRINT_FONT_FAMILY};
                 font-size: 16px;
                 font-weight: 600;
                 word-break: break-all;
@@ -479,13 +480,13 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               body {
                 margin: 0;
                 padding: 0;
-                font-family: 'Arial', sans-serif;
+                font-family: ${PRINT_FONT_FAMILY};
                 height: 100vh;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: space-between;
-                background: white;
+                background: ${PRINT_PALETTE.paper};
               }
 
               .print-container {
@@ -498,7 +499,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
                 text-align: center;
                 padding: 40px 20px;
                 box-sizing: border-box;
-                border: 1px solid #ccc;
+                border: 1px solid ${PRINT_PALETTE.line};
                 margin: 20px auto;
                 box-shadow: 0 0 20px rgba(0,0,0,0.1);
               }
@@ -510,7 +511,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               .main-header {
                 font-size: 72px;
                 font-weight: 900;
-                color: #000;
+                color: ${PRINT_PALETTE.ink};
                 margin: 0;
                 letter-spacing: 4px;
                 line-height: 1.1;
@@ -519,7 +520,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               .sub-header {
                 font-size: 28px;
                 font-weight: 600;
-                color: #333;
+                color: ${PRINT_PALETTE.inkMuted};
                 margin-top: 10px;
                 letter-spacing: 2px;
               }
@@ -535,9 +536,9 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
 
               .qr-container {
                 padding: 30px;
-                border: 4px solid #000;
+                border: 4px solid ${PRINT_PALETTE.ink};
                 border-radius: 20px;
-                background: white;
+                background: ${PRINT_PALETTE.paper};
                 box-shadow: 0 10px 30px rgba(0,0,0,0.1);
                 max-width: 80%;
               }
@@ -552,23 +553,23 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               .event-info {
                 margin: 30px 0;
                 font-size: 20px;
-                color: #333;
+                color: ${PRINT_PALETTE.inkMuted};
                 line-height: 1.6;
                 max-width: 80%;
               }
 
               .event-info strong {
-                color: #000;
+                color: ${PRINT_PALETTE.ink};
                 font-weight: 700;
               }
 
               .url-section {
                 margin: 20px 0;
                 padding: 20px;
-                background: #f8f9fa;
-                border: 2px solid #dee2e6;
+                background: ${PRINT_PALETTE.surface};
+                border: 2px solid ${PRINT_PALETTE.line};
                 border-radius: 10px;
-                font-family: 'Courier New', monospace;
+                font-family: ${PRINT_FONT_FAMILY};
                 font-size: 16px;
                 font-weight: 600;
                 word-break: break-all;
@@ -588,7 +589,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
             <!-- QR Code Section -->
             <div class="qr-section">
               <div class="qr-container">
-                <img src="${qrImageUrl}" alt="QR Code">
+                <img src="${qrImageUrl}" alt="${t('Pages.Event.Link.PrintWindow.EventQR')}">
               </div>
               <p>${t('Pages.Event.Link.PrintWindow.Info')}</p>
             </div>
@@ -668,9 +669,9 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
   };
 
   return (
-    <Card className="w-full">
+    <Card className="w-full rounded-xl border-line bg-raised">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl font-bold">
+        <CardTitle className="text-xl font-bold tracking-tight">
           {t('Pages.Event.Link.Card.Title')}
         </CardTitle>
         <CardDescription>
@@ -710,8 +711,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
               })}
               aria-invalid={isSlugNegative}
               className={cn(
-                isSlugPositive &&
-                  'border-green-600 focus-visible:ring-green-600',
+                isSlugPositive && 'border-success focus-visible:ring-success',
                 isSlugNegative &&
                   'border-destructive focus-visible:ring-destructive'
               )}
@@ -719,7 +719,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
             <div className="flex h-10 w-6 shrink-0 items-center justify-center">
               {isSlugPositive && (
                 <CheckCircle2
-                  className="h-5 w-5 text-green-600"
+                  className="h-5 w-5 text-success"
                   aria-label={t('Pages.Event.Link.Card.Slug.Available')}
                 />
               )}
@@ -739,8 +739,8 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
           </div>
           <p
             className={cn(
-              'text-sm text-muted-foreground',
-              isSlugPositive && 'text-green-700',
+              'text-sm text-ink-muted',
+              isSlugPositive && 'text-success',
               isSlugNegative && 'text-destructive'
             )}
           >
@@ -752,15 +752,16 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
           <Label className="text-sm font-medium">
             {t('Pages.Event.Link.Card.Navigator.EventUri')}
           </Label>
-          <div className="flex items-center gap-2 p-3 bg-muted rounded-md">
+          <div className="flex items-center gap-2 rounded-md bg-surface p-3">
             <p className="text-sm break-all flex-1">{eventUrl}</p>
             <Button
               onClick={copyLinkToClipboard}
               variant="outline"
               size="sm"
               className="shrink-0 h-8 w-8 p-0"
+              aria-label={t('CopyLink', { ns: 'common' })}
             >
-              <Copy className="h-4 w-4" />
+              <Copy aria-hidden className="h-4 w-4" />
             </Button>
           </div>
         </div>
@@ -790,7 +791,7 @@ ${t('Pages.Event.Link.Card.Navigator.UrlDescription')}`,
         </div>
 
         {/* Additional Information */}
-        <div className="space-y-2 text-sm text-muted-foreground">
+        <div className="space-y-2 text-sm text-ink-muted">
           <p>
             <strong>{t('Pages.Event.Link.Card.Navigator.Event')}:</strong>{' '}
             {eventName}

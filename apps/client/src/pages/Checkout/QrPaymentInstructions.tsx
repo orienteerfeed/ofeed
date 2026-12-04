@@ -18,18 +18,19 @@ export function QrPaymentInstructions({
 
   return (
     <section
-      className="space-y-4 border-t pt-4 text-center"
+      className="space-y-4 border-t border-line pt-4 text-center"
       aria-labelledby="qr-payment-title"
     >
       <div className="space-y-1">
         <h3 id="qr-payment-title" className="font-semibold">
           {t('Pages.Checkout.QrPayment.Title')}
         </h3>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink-muted">
           {t('Pages.Checkout.QrPayment.Description')}
         </p>
       </div>
-      <div className="inline-flex rounded-lg border bg-white p-3">
+      {/* QR codes need a white quiet zone in both themes to stay scannable. */}
+      <div className="inline-flex rounded-xl border border-line bg-white p-3">
         <QRCodeCanvas
           ref={qrCanvasRef}
           marginSize={4}
@@ -40,7 +41,7 @@ export function QrPaymentInstructions({
         />
       </div>
       {accountDisplay ? (
-        <p className="text-sm text-muted-foreground">{accountDisplay}</p>
+        <p className="text-sm tabular-nums text-ink-muted">{accountDisplay}</p>
       ) : null}
       <QrPaymentActions canvasRef={qrCanvasRef} />
     </section>
