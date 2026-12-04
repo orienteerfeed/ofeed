@@ -1,4 +1,4 @@
-# OFEED rebranding and client redesign
+# OFeed rebranding and client redesign
 
 - Status: in progress (brand direction selected, implementation not started)
 - Scope: `apps/client` presentation layer only
@@ -9,7 +9,7 @@
 
 ## Goal
 
-Give OFEED / OrienteerFeed an original, recognizable sports identity and apply
+Give OFeed / OrienteerFeed an original, recognizable sports identity and apply
 it to every client screen without changing behavior: new symbol, wordmark,
 OKLCH palette, typography, design tokens, PWA assets, landing page and a
 redesigned results experience.
@@ -52,6 +52,10 @@ subtitle (`Pages.Home.Hero.Subtitle`). Data freshness and sync state are
 always visible (synchronized, reconnecting, stale).
 
 ## Terminology
+
+The product name in copy is "OFeed" (full name "OrienteerFeed"). "OFEED" in
+capitals appears only in the logo wordmark (navigation bar, PWA icons, brand
+assets), never in running text, titles or legal lines.
 
 In Czech UI copy an event is "akce", not "závod" ("Akce", "Nejbližší akce",
 "Detail akce", "Vytvořit akci", "Spravovat akci"). "Závodník" (competitor)

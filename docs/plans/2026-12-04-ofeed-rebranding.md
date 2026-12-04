@@ -1,4 +1,4 @@
-# 2026-12-04 OFEED rebranding
+# 2026-12-04 OFeed rebranding
 
 - Branch: `feature/ofeed-rebranding` (from `develop`; the requested `feat/`
   prefix is not an approved branch prefix in this repository)
