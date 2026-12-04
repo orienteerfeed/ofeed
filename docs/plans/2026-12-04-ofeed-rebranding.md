@@ -80,6 +80,9 @@
 - Added: live sync status and live feed (online punches, late entries,
   start-list and card changes, announcements), event live feed tab, organizer
   event management overview, events page in card, table and map views.
+- Added: QR badge (popover on desktop, bottom sheet on mobile) and ORIS badge
+  in the event header; Czech copy uses "akce" instead of "závod" on the
+  Split pages (Brand Exploration left as a historical record).
 - Open: map style reference ("Catch" app) requested from the user; Mapy.cz
   tile styling options via `react-mapy` not yet verified.
 - Not yet designed: checkout, sign-in/registration, profile, my events,

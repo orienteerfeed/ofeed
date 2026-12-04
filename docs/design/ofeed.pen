@@ -20402,7 +20402,7 @@
                           "id": "eD3Z8",
                           "name": "Search Placeholder",
                           "fill": "$s-muted",
-                          "content": "Hledat závod, klub, závodníka",
+                          "content": "Hledat akci, klub, závodníka",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
                           "fontWeight": "normal"
@@ -21125,7 +21125,7 @@
                               "id": "j6Aii6",
                               "name": "Tab Label",
                               "fill": "$s-muted",
-                              "content": "Závody",
+                              "content": "Akce",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
                               "fontWeight": "600"
@@ -21278,7 +21278,7 @@
                               "id": "N815sI",
                               "name": "Nav Závody",
                               "fill": "$s-muted",
-                              "content": "Závody",
+                              "content": "Akce",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
                               "fontWeight": "600"
@@ -21636,6 +21636,247 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "frame",
+              "id": "H7oKLT",
+              "name": "Event Links Section",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "G76f1",
+                  "name": "Event Links Title",
+                  "fill": "$s-muted",
+                  "content": "EVENT LINKS",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "frame",
+                  "id": "i7q3Wn",
+                  "name": "Event Links Row",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Lyaqp",
+                      "name": "QR Badge",
+                      "reusable": true,
+                      "height": 28,
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 5,
+                      "padding": [
+                        0,
+                        9
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "FH1V3",
+                          "name": "QR Icon",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "qr-code",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Och9S",
+                          "name": "QR Label",
+                          "fill": "$s-ink",
+                          "content": "QR",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yPHq8",
+                      "name": "ORIS Badge",
+                      "reusable": true,
+                      "height": 28,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        9
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "L7Fjpe",
+                          "name": "ORIS Logo",
+                          "width": 56,
+                          "height": 10,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/oris-logo.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "icon",
+                          "id": "fpad0",
+                          "name": "ORIS External",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#0E0F12"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Rso86",
+                      "name": "QR Popover",
+                      "reusable": true,
+                      "width": 280,
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius-lg",
+                      "stroke": "$s-line",
+                      "strokeWidth": 1,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000001F",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 20
+                      },
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "M4u3h",
+                          "name": "Pop Head",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "g6jJx",
+                              "name": "Pop Title",
+                              "fill": "$s-ink",
+                              "content": "Sdílet akci",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "VKXIx",
+                              "name": "Pop Close",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "x",
+                              "library": "lucide",
+                              "fill": "$s-muted"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rAwOJ",
+                          "name": "QR Frame",
+                          "width": "fill_container",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": "$s-radius",
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "padding": 16,
+                          "justifyContent": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "TqdgR",
+                              "name": "QR Code",
+                              "width": 200,
+                              "height": 200,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/event-qr.png",
+                                "mode": "contain"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "wpIxU",
+                          "name": "Pop Url",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "orienteerfeed.com/e/cmx8zit2w…",
+                          "textAlign": "center",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "l2leOF",
+                          "name": "Pop Actions",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "id": "L2DKxJ",
+                              "type": "ref",
+                              "ref": "gNxCL",
+                              "name": "Pop Copy",
+                              "width": "fill_container",
+                              "height": 36,
+                              "descendants": {
+                                "rWt69": {
+                                  "content": "Kopírovat odkaz",
+                                  "fontSize": 13
+                                }
+                              }
+                            },
+                            {
+                              "id": "SZy4i",
+                              "type": "ref",
+                              "ref": "gNxCL",
+                              "name": "Pop Download",
+                              "width": "fill_container",
+                              "height": 36,
+                              "descendants": {
+                                "rWt69": {
+                                  "content": "Stáhnout PNG",
+                                  "fontSize": 13
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -21690,7 +21931,7 @@
                   "fill": "$s-muted",
                   "textGrowth": "fixed-width",
                   "width": 760,
-                  "content": "Otevřený kruh je jedno kolo, jeden úsek trati, jeden závod. Oddělený segment je mezičas: okamžik, kdy se výkon změří. Symbol funguje bez textu, v jedné barvě i v 16 px.",
+                  "content": "Otevřený kruh je jedno kolo, jeden úsek trati, jedna akce. Oddělený segment je mezičas: okamžik, kdy se výkon změří. Symbol funguje bez textu, v jedné barvě i v 16 px.",
                   "lineHeight": 1.5,
                   "fontFamily": "$s-font",
                   "fontSize": 18,
@@ -23263,7 +23504,7 @@
                   "fill": "$s-ink",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "Celý závod.\nŽivě.",
+                  "content": "Celá akce.\nŽivě.",
                   "lineHeight": 1,
                   "fontFamily": "$s-font",
                   "fontSize": 31,
@@ -23361,7 +23602,7 @@
                           "id": "E60hE",
                           "name": "Live Count",
                           "fill": "$s-on-feature",
-                          "content": "2 závody",
+                          "content": "2 akce",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
                           "fontWeight": "600"
@@ -23621,7 +23862,7 @@
                           "id": "oIjUd",
                           "name": "Section Title",
                           "fill": "$s-muted",
-                          "content": "NEJBLIŽŠÍ ZÁVODY",
+                          "content": "NEJBLIŽŠÍ AKCE",
                           "fontFamily": "$s-font",
                           "fontSize": 12,
                           "fontWeight": "600",
@@ -24140,7 +24381,7 @@
                   "name": "Org CTA",
                   "descendants": {
                     "rWt69": {
-                      "content": "Vytvořit závod"
+                      "content": "Vytvořit akci"
                     }
                   }
                 }
@@ -24265,7 +24506,7 @@
                   "fill": "$s-ink",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "Celý závod.\nŽivě.",
+                  "content": "Celá akce.\nŽivě.",
                   "lineHeight": 1,
                   "fontFamily": "$s-font",
                   "fontSize": 31,
@@ -24363,7 +24604,7 @@
                           "id": "kdC9B",
                           "name": "Live Count",
                           "fill": "$s-on-feature",
-                          "content": "2 závody",
+                          "content": "2 akce",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
                           "fontWeight": "600"
@@ -24623,7 +24864,7 @@
                           "id": "dpCSH",
                           "name": "Section Title",
                           "fill": "$s-muted",
-                          "content": "NEJBLIŽŠÍ ZÁVODY",
+                          "content": "NEJBLIŽŠÍ AKCE",
                           "fontFamily": "$s-font",
                           "fontSize": 12,
                           "fontWeight": "600",
@@ -25142,7 +25383,7 @@
                   "name": "Org CTA",
                   "descendants": {
                     "rWt69": {
-                      "content": "Vytvořit závod"
+                      "content": "Vytvořit akci"
                     }
                   }
                 }
@@ -25321,6 +25562,35 @@
                           "fontFamily": "$s-font",
                           "fontSize": 12,
                           "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lsyZW",
+                      "name": "Event Links",
+                      "gap": 6,
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "bY3jz",
+                          "type": "ref",
+                          "ref": "Lyaqp",
+                          "name": "QR Badge",
+                          "height": 24
+                        },
+                        {
+                          "id": "rPF79",
+                          "type": "ref",
+                          "ref": "yPHq8",
+                          "name": "ORIS Badge",
+                          "height": 24
                         }
                       ]
                     }
@@ -26169,6 +26439,35 @@
                           "fontWeight": "700"
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tU6qm",
+                      "name": "Event Links",
+                      "gap": 6,
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "DtQ5Z",
+                          "type": "ref",
+                          "ref": "Lyaqp",
+                          "name": "QR Badge",
+                          "height": 24
+                        },
+                        {
+                          "id": "IWAW9",
+                          "type": "ref",
+                          "ref": "yPHq8",
+                          "name": "ORIS Badge",
+                          "height": 24
+                        }
+                      ]
                     }
                   ]
                 },
@@ -27013,6 +27312,35 @@
                           "fontFamily": "$s-font",
                           "fontSize": 12,
                           "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "id4Mb",
+                      "name": "Event Links",
+                      "gap": 6,
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "j02SVq",
+                          "type": "ref",
+                          "ref": "Lyaqp",
+                          "name": "QR Badge",
+                          "height": 24
+                        },
+                        {
+                          "id": "ZwtNL",
+                          "type": "ref",
+                          "ref": "yPHq8",
+                          "name": "ORIS Badge",
+                          "height": 24
                         }
                       ]
                     }
@@ -28348,7 +28676,7 @@
                   "id": "xrgZx",
                   "name": "Page Title",
                   "fill": "$s-ink",
-                  "content": "Závody",
+                  "content": "Akce",
                   "fontFamily": "$s-font",
                   "fontSize": 32,
                   "fontWeight": "700",
@@ -28855,7 +29183,7 @@
                       "fill": "$s-ink",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Celý závod.\nŽivě.",
+                      "content": "Celá akce.\nŽivě.",
                       "lineHeight": 0.98,
                       "fontFamily": "$s-font",
                       "fontSize": 46,
@@ -28894,7 +29222,7 @@
                           "id": "O9IXP3",
                           "name": "Quick Kalendář závodů →",
                           "fill": "$s-ink",
-                          "content": "Kalendář závodů →",
+                          "content": "Kalendář akcí →",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
                           "fontWeight": "700"
@@ -28967,7 +29295,7 @@
                               "id": "NIa4j",
                               "name": "Live Label",
                               "fill": "$s-on-feature",
-                              "content": "ŽIVĚ TEĎ · 2 ZÁVODY",
+                              "content": "ŽIVĚ TEĎ · 2 AKCE",
                               "fontFamily": "$s-font",
                               "fontSize": 13,
                               "fontWeight": "700",
@@ -29166,7 +29494,7 @@
                                   "name": "Live Detail",
                                   "descendants": {
                                     "rWt69": {
-                                      "content": "Detail závodu"
+                                      "content": "Detail akce"
                                     }
                                   }
                                 }
@@ -29450,7 +29778,7 @@
                           "id": "b02a6G",
                           "name": "Program Title",
                           "fill": "$s-ink",
-                          "content": "Nejbližší závody",
+                          "content": "Nejbližší akce",
                           "fontFamily": "$s-font",
                           "fontSize": 28,
                           "fontWeight": "700",
@@ -30010,7 +30338,7 @@
                       "name": "Org CTA",
                       "descendants": {
                         "W6ZkL": {
-                          "content": "Vytvořit závod"
+                          "content": "Vytvořit akci"
                         }
                       }
                     }
@@ -30347,6 +30675,18 @@
                               "fontFamily": "$s-font",
                               "fontSize": 14,
                               "fontWeight": "700"
+                            },
+                            {
+                              "id": "RDOuJ",
+                              "type": "ref",
+                              "ref": "Lyaqp",
+                              "name": "QR Badge"
+                            },
+                            {
+                              "id": "Bn5kv",
+                              "type": "ref",
+                              "ref": "yPHq8",
+                              "name": "ORIS Badge"
                             }
                           ]
                         },
@@ -30421,7 +30761,7 @@
                           "name": "Action Settings",
                           "descendants": {
                             "W6ZkL": {
-                              "content": "Spravovat závod"
+                              "content": "Spravovat akci"
                             }
                           }
                         }
@@ -32494,7 +32834,7 @@
                       "fill": "$s-ink",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Celý závod.\nŽivě.",
+                      "content": "Celá akce.\nŽivě.",
                       "lineHeight": 0.98,
                       "fontFamily": "$s-font",
                       "fontSize": 46,
@@ -32533,7 +32873,7 @@
                           "id": "mz5Nx",
                           "name": "Quick Kalendář závodů →",
                           "fill": "$s-ink",
-                          "content": "Kalendář závodů →",
+                          "content": "Kalendář akcí →",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
                           "fontWeight": "700"
@@ -32606,7 +32946,7 @@
                               "id": "h1Njgj",
                               "name": "Live Label",
                               "fill": "$s-on-feature",
-                              "content": "ŽIVĚ TEĎ · 2 ZÁVODY",
+                              "content": "ŽIVĚ TEĎ · 2 AKCE",
                               "fontFamily": "$s-font",
                               "fontSize": 13,
                               "fontWeight": "700",
@@ -32805,7 +33145,7 @@
                                   "name": "Live Detail",
                                   "descendants": {
                                     "rWt69": {
-                                      "content": "Detail závodu"
+                                      "content": "Detail akce"
                                     }
                                   }
                                 }
@@ -33089,7 +33429,7 @@
                           "id": "BZYtE",
                           "name": "Program Title",
                           "fill": "$s-ink",
-                          "content": "Nejbližší závody",
+                          "content": "Nejbližší akce",
                           "fontFamily": "$s-font",
                           "fontSize": 28,
                           "fontWeight": "700",
@@ -33649,7 +33989,7 @@
                       "name": "Org CTA",
                       "descendants": {
                         "W6ZkL": {
-                          "content": "Vytvořit závod"
+                          "content": "Vytvořit akci"
                         }
                       }
                     }
@@ -33986,6 +34326,18 @@
                               "fontFamily": "$s-font",
                               "fontSize": 14,
                               "fontWeight": "700"
+                            },
+                            {
+                              "id": "mS1Eu",
+                              "type": "ref",
+                              "ref": "Lyaqp",
+                              "name": "QR Badge"
+                            },
+                            {
+                              "id": "iPmJn",
+                              "type": "ref",
+                              "ref": "yPHq8",
+                              "name": "ORIS Badge"
                             }
                           ]
                         },
@@ -34060,7 +34412,7 @@
                           "name": "Action Settings",
                           "descendants": {
                             "W6ZkL": {
-                              "content": "Spravovat závod"
+                              "content": "Spravovat akci"
                             }
                           }
                         }
@@ -36182,6 +36534,35 @@
                           "fontWeight": "700"
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cAkvE",
+                      "name": "Event Links",
+                      "gap": 6,
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "T7wwyJ",
+                          "type": "ref",
+                          "ref": "Lyaqp",
+                          "name": "QR Badge",
+                          "height": 24
+                        },
+                        {
+                          "id": "o6QRR",
+                          "type": "ref",
+                          "ref": "yPHq8",
+                          "name": "ORIS Badge",
+                          "height": 24
+                        }
+                      ]
                     }
                   ]
                 },
@@ -36882,6 +37263,35 @@
                           "fontFamily": "$s-font",
                           "fontSize": 12,
                           "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GNaQW",
+                      "name": "Event Links",
+                      "gap": 6,
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "X5nzA",
+                          "type": "ref",
+                          "ref": "Lyaqp",
+                          "name": "QR Badge",
+                          "height": 24
+                        },
+                        {
+                          "id": "V9MWgQ",
+                          "type": "ref",
+                          "ref": "yPHq8",
+                          "name": "ORIS Badge",
+                          "height": 24
                         }
                       ]
                     }
@@ -39210,7 +39620,7 @@
                   "id": "P0KQlL",
                   "name": "Events Title",
                   "fill": "$s-ink",
-                  "content": "Závody",
+                  "content": "Akce",
                   "fontFamily": "$s-font",
                   "fontSize": 40,
                   "fontWeight": "700",
@@ -39850,7 +40260,7 @@
                   "id": "L23tin",
                   "name": "Events Title",
                   "fill": "$s-ink",
-                  "content": "Závody",
+                  "content": "Akce",
                   "fontFamily": "$s-font",
                   "fontSize": 40,
                   "fontWeight": "700",
@@ -40211,7 +40621,7 @@
                           "fill": "$s-muted",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "Závod",
+                          "content": "Akce",
                           "fontFamily": "$s-font",
                           "fontSize": 12,
                           "fontWeight": "600"
@@ -41307,7 +41717,7 @@
                   "id": "mnWTB",
                   "name": "Events Title",
                   "fill": "$s-ink",
-                  "content": "Závody",
+                  "content": "Akce",
                   "fontFamily": "$s-font",
                   "fontSize": 40,
                   "fontWeight": "700",
@@ -42157,7 +42567,7 @@
                           "id": "Meapd",
                           "name": "Popup Link",
                           "fill": "$s-ink",
-                          "content": "Detail závodu →",
+                          "content": "Detail akce →",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
                           "fontWeight": "600"
@@ -42254,6 +42664,3160 @@
                       "fontWeight": "normal"
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mvb81",
+          "x": 9240,
+          "y": 1100,
+          "name": "D · Event QR Popover · Light",
+          "clip": true,
+          "width": 1440,
+          "height": 560,
+          "fill": "$s-bg",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "oLhP1",
+              "x": 0,
+              "y": 0,
+              "name": "D · Event Results · Light",
+              "theme": {
+                "mode": "light"
+              },
+              "clip": true,
+              "width": 1440,
+              "height": 1080,
+              "fill": "$s-bg",
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "j3WKqZ",
+                  "type": "ref",
+                  "ref": "K30dY",
+                  "name": "Header",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "zE5JA",
+                  "name": "Event Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": [
+                    28,
+                    48,
+                    0,
+                    48
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LwyGs",
+                      "name": "Event Header Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "edrKD",
+                          "name": "Event Identity",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "SXfme",
+                              "name": "Event Status Row",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "id": "dOr44",
+                                  "type": "ref",
+                                  "ref": "qTsk0",
+                                  "name": "Status",
+                                  "variant": {
+                                    "state": "live"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "pjkfc",
+                                  "name": "Event Date",
+                                  "fill": "$s-muted",
+                                  "content": "Sobota 4. 12. 2026 · start 10:00",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "id": "n2bi3",
+                                  "type": "ref",
+                                  "ref": "Lyaqp",
+                                  "name": "QR Badge"
+                                },
+                                {
+                                  "id": "p0ITT",
+                                  "type": "ref",
+                                  "ref": "yPHq8",
+                                  "name": "ORIS Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "p905J",
+                              "name": "Event Title",
+                              "fill": "$s-ink",
+                              "content": "Mistrovství ČR ve sprintu",
+                              "lineHeight": 1,
+                              "fontFamily": "$s-font",
+                              "fontSize": 37,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.925
+                            },
+                            {
+                              "type": "text",
+                              "id": "w3ABG",
+                              "name": "Event Place",
+                              "fill": "$s-muted",
+                              "content": "Brno, Lesná · sprint · pořádá SK Žabovřesky Brno",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "eIh54",
+                          "name": "Event Actions",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "K0xllG",
+                              "type": "ref",
+                              "ref": "gNxCL",
+                              "name": "Action Upozornění",
+                              "descendants": {
+                                "rWt69": {
+                                  "content": "Upozornění"
+                                }
+                              }
+                            },
+                            {
+                              "id": "zwPdh",
+                              "type": "ref",
+                              "ref": "gNxCL",
+                              "name": "Action Board",
+                              "descendants": {
+                                "rWt69": {
+                                  "content": "Board"
+                                }
+                              }
+                            },
+                            {
+                              "id": "h31pTy",
+                              "type": "ref",
+                              "ref": "gNxCL",
+                              "name": "Action Dokumenty",
+                              "descendants": {
+                                "rWt69": {
+                                  "content": "Dokumenty"
+                                }
+                              }
+                            },
+                            {
+                              "id": "r1rqX9",
+                              "type": "ref",
+                              "ref": "Myyg1",
+                              "name": "Action Settings",
+                              "descendants": {
+                                "W6ZkL": {
+                                  "content": "Spravovat akci"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IcXds",
+                      "name": "Event Tabs",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "pzlAr",
+                          "name": "Tab Výsledky",
+                          "height": "fill_container",
+                          "stroke": "$s-line",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HOlOE",
+                              "name": "Tab Label",
+                              "fill": "$s-ink",
+                              "content": "Výsledky",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ro1ae",
+                          "name": "Tab Mezičasy",
+                          "height": "fill_container",
+                          "stroke": "#00000000",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "R9db1",
+                              "name": "Tab Label",
+                              "fill": "$s-muted",
+                              "content": "Mezičasy",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DU26t",
+                          "name": "Tab Startovní listina",
+                          "height": "fill_container",
+                          "stroke": "#00000000",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CR0kX",
+                              "name": "Tab Label",
+                              "fill": "$s-muted",
+                              "content": "Startovní listina",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F7l9gm",
+                          "name": "Tab Oblíbení · 3",
+                          "height": "fill_container",
+                          "stroke": "#00000000",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "cq6gu",
+                              "name": "Tab Label",
+                              "fill": "$s-muted",
+                              "content": "Oblíbení · 3",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "movC3",
+                          "name": "Tab Přihlášky",
+                          "height": "fill_container",
+                          "stroke": "#00000000",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "C4mkb",
+                              "name": "Tab Label",
+                              "fill": "$s-muted",
+                              "content": "Přihlášky",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yWMsQ",
+                          "name": "Tab Informace",
+                          "height": "fill_container",
+                          "stroke": "#00000000",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jJmIQ",
+                              "name": "Tab Label",
+                              "fill": "$s-muted",
+                              "content": "Informace",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "d8s6h",
+                  "name": "Event Body",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "gap": 40,
+                  "padding": [
+                    24,
+                    48
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "A8R9Jb",
+                      "name": "Category Rail",
+                      "width": 200,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bmdym",
+                          "name": "Rail Title",
+                          "fill": "$s-muted",
+                          "content": "KATEGORIE",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "600",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "id": "yKUP8",
+                          "type": "ref",
+                          "ref": "t4ReBv",
+                          "name": "Rail Filter",
+                          "width": "fill_container",
+                          "height": 36,
+                          "descendants": {
+                            "eD3Z8": {
+                              "content": "Filtrovat",
+                              "fontSize": 14
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "z1U2kO",
+                          "name": "Rail H21E",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "$s-surface",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "DRZW3",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "H21E",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "DCbxS",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "52",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hgWch",
+                          "name": "Rail D21E",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JwNb1",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "D21E",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "NzK6a",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "38",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OWn8u",
+                          "name": "Rail H20",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mOu47",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "H20",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "GcYwG",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "24",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e89dGJ",
+                          "name": "Rail D20",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "X0ZnD",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "D20",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "h2RYio",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "19",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cAe7o",
+                          "name": "Rail H35",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "t3IbNU",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "H35",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "F7lFZj",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "31",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RFBXt",
+                          "name": "Rail D35",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "D4MvlO",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "D35",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "E9aiQ",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "22",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yHBrK",
+                          "name": "Rail H45",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "blhCF",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "H45",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "l7tgMT",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "27",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F2Ho7j",
+                          "name": "Rail D45",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "A3TARh",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "D45",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "LWfgt",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "18",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "i8sREP",
+                          "name": "Rail H55",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hjtPO",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "H55",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "prJYI",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "20",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ip3LT",
+                          "name": "Rail D55",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "cvJ6V",
+                              "name": "Rail Cat",
+                              "fill": "$s-ink",
+                              "content": "D55",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Sd08E",
+                              "name": "Rail Count",
+                              "fill": "$s-muted",
+                              "content": "12",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "noFvF",
+                      "name": "Results Main",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "szZKr",
+                          "name": "Results Toolbar",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "mBMhq",
+                              "name": "Toolbar Left",
+                              "gap": 16,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZmDZN",
+                                  "name": "Class Title",
+                                  "fill": "$s-ink",
+                                  "content": "H21E",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 28,
+                                  "fontWeight": "700",
+                                  "letterSpacing": -0.5
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "FIy6V",
+                                  "name": "Class Meta",
+                                  "fill": "$s-muted",
+                                  "content": "3,2 km · 18 kontrol · 52 závodníků",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "T0eZmQ",
+                              "name": "Toolbar Right",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "tsi1n",
+                                  "name": "Freshness",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "kQ02M",
+                                      "name": "Fresh Icon",
+                                      "width": 14,
+                                      "height": 14,
+                                      "icon": "radio",
+                                      "library": "lucide",
+                                      "fill": "$s-live"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "I9PQe",
+                                      "name": "Fresh Text",
+                                      "fill": "$s-muted",
+                                      "content": "Živě · před 4 s",
+                                      "fontFamily": "$s-font",
+                                      "fontSize": 13,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "p9ybcb",
+                                  "type": "ref",
+                                  "ref": "gNxCL",
+                                  "name": "Print",
+                                  "height": 36,
+                                  "descendants": {
+                                    "rWt69": {
+                                      "content": "Tisk"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RiK5p",
+                          "name": "Results Table",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "tnFn9",
+                              "name": "Table Head",
+                              "width": "fill_container",
+                              "height": 36,
+                              "fill": "$s-surface",
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "XKMnJ",
+                                  "name": "H #",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "#",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Fqh2q",
+                                  "name": "H Závodník",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Závodník",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "O5LXDX",
+                                  "name": "H Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "Klub",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lyaNP",
+                                  "name": "H R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "R1 · 31",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KMKyZ",
+                                  "name": "H R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "R2 · 57",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "gCG1R",
+                                  "name": "H R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "R3 · 100",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "qR3Gi",
+                                  "name": "H Čas",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "Čas",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "rsbo4",
+                                  "name": "H Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "Ztráta",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "X92lH8",
+                              "name": "Row Jan Novák",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GQkqW",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "1",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "h0zlc",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Jan Novák",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "PkdEW",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "SK Praga",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "J21D1",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "1:52 (1)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "jLmGK",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:31 (2)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "p1tup",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "5:40 (1)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "nW6Qe",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "14:07",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KMueQ",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": " ",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "M0f5AF",
+                              "name": "Row Petr Svoboda",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$s-surface",
+                              "stroke": "$s-line-strong",
+                              "strokeWidth": {
+                                "bottom": 1,
+                                "left": 2
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "w3JbQ2",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "2",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "WfpR4",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Petr Svoboda",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "UKJxR",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "OK Lokomotiva Pardubice",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Fsk6X",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "1:58 (3)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZYk26",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:29 (1)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "s5mIvp",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "5:41 (2)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "X5CAtz",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "14:41",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "RhKEb",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "+0:34",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "mT0h7",
+                              "name": "Row Tomáš Dvořák ★",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$s-signal-soft",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "yy3bK",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "3",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "i0oTkW",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Tomáš Dvořák ★",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "iDN61",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "SKOB Zlín",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "dDnLh",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "1:55 (2)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "pj5aJ",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:40 (4)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "d8trED",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "5:52 (4)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fycVN",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "14:52",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "NsqEH",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "+0:45",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HLzA5",
+                              "name": "Row Martin Král",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ywxGQ",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "4",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "hEh5s",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Martin Král",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "SwRQc",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "TJ Turnov",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mVYeY",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "2:01 (5)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "TcJne",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:38 (3)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fvKDu",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "5:49 (3)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "p2LJS3",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "15:03",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "nN36L",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "+0:56",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Up1et",
+                              "name": "Row Ondřej Beneš",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "R7LNCi",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "5",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "wPbIJ",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Ondřej Beneš",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "HFxF8",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "OOB TJ Třinec",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "d2xEal",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "2:03 (6)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zqL1m",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:47 (6)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "s4yVGn",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "6:01 (6)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "g0Mmf",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "15:19",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "R50fx",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "+1:12",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "gwhTY",
+                              "name": "Row Jakub Malý",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "T3eGP",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "6",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "uU35f",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Jakub Malý",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "OeKLD",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "SK Žabovřesky Brno",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "YxHMn",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "1:59 (4)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xGbzn",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:45 (5)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "QYd7Y",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "5:58 (5)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "druU6",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "15:27",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "K4bkP",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "+1:20",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "E3r3R",
+                              "name": "Row Lukáš Horák",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "d5yuJB",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "7",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "LF3Dg",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Lukáš Horák",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Odn1i",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "OK Kamenice",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zskd9",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "2:08 (8)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "JB4Xi",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:55 (8)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mCLCf",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "6:10 (8)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "m5QZa",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "15:40",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "qoaAU",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "+1:33",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nuAJk",
+                              "name": "Row Vojtěch Kučera",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "visR8",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "8",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "R9VIvL",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Vojtěch Kučera",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BXJSS",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "Sokol Pardubice",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "eSWIL",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "2:06 (7)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "n5zxoB",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "4:52 (7)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Mr8Lx",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "6:07 (7)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "VHif3",
+                                  "name": "C Čas",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "15:58",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "S75KBW",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": "+1:51",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "oxNTz",
+                              "name": "Row David Černý",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "RB3l7",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "–",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "iUHJS",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "David Černý",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ax95G",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "USK Praha",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "CRVuh",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "2:02 (–)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "hUSs8",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "9:58 (–)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "f0N53w",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": " ",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "dlpho",
+                                  "name": "C Čas",
+                                  "fill": "$s-live",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "na trati",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fzVkY",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": " ",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "H0GNTR",
+                              "name": "Row Filip Veselý",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "#00000000",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "bottom": 1
+                              },
+                              "gap": 16,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "luCsa",
+                                  "name": "C #",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": 40,
+                                  "content": "–",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "SckK1",
+                                  "name": "C Závodník",
+                                  "fill": "$s-ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Filip Veselý",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "RkoIU",
+                                  "name": "C Klub",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 220,
+                                  "content": "Slavia Hradec Králové",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "E5fHp",
+                                  "name": "C R1 · 31",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": "1:57 (–)",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "srNwL",
+                                  "name": "C R2 · 57",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": " ",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Gv80s",
+                                  "name": "C R3 · 100",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 88,
+                                  "content": " ",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "M5Jm1h",
+                                  "name": "C Čas",
+                                  "fill": "$s-error",
+                                  "textGrowth": "fixed-width",
+                                  "width": 90,
+                                  "content": "DISK",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "o4CCpS",
+                                  "name": "C Ztráta",
+                                  "fill": "$s-muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 80,
+                                  "content": " ",
+                                  "textAlign": "right",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "T8oyH",
+              "type": "ref",
+              "ref": "Rso86",
+              "name": "QR Popover",
+              "x": 340,
+              "y": 126
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "lKqLn",
+          "x": 3760,
+          "y": 0,
+          "name": "M · Event QR Sheet · Light",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$s-bg",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "piV6m",
+              "x": 0,
+              "y": 0,
+              "name": "M · Live Results · Light",
+              "theme": {
+                "mode": "light"
+              },
+              "clip": true,
+              "width": 390,
+              "height": 844,
+              "fill": "$s-bg",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Hfwpw",
+                  "name": "Event Top Bar",
+                  "width": "fill_container",
+                  "height": 56,
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    4
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "bmZeL",
+                      "name": "Btn arrow-left",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "OC4yK",
+                          "name": "Btn Icon",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E6YMu",
+                      "name": "Event Title Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rysy6",
+                          "name": "Event Title",
+                          "fill": "$s-ink",
+                          "content": "Mistrovství ČR ve sprintu",
+                          "fontFamily": "$s-font",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.3
+                        },
+                        {
+                          "type": "frame",
+                          "id": "boHWR",
+                          "name": "Event Sub",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "VrU5Y",
+                              "name": "Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "PyeMU",
+                              "name": "Event Sub Text",
+                              "fill": "$s-muted",
+                              "content": "ŽIVĚ · Brno, Lesná · 4. 12.",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "A9pNf1",
+                          "name": "Event Links",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "pY5es",
+                              "type": "ref",
+                              "ref": "Lyaqp",
+                              "name": "QR Badge",
+                              "height": 24
+                            },
+                            {
+                              "id": "YWwGb",
+                              "type": "ref",
+                              "ref": "yPHq8",
+                              "name": "ORIS Badge",
+                              "height": 24
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xMF4y",
+                      "name": "Btn bell",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "kDwvq",
+                          "name": "Btn Icon",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "bell",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "l23rU",
+                      "name": "Btn share-2",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "JNKZv",
+                          "name": "Btn Icon",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "share-2",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZBd76",
+                  "name": "Event Tabs",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 22,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "z1aS0H",
+                      "name": "Tab Výsledky",
+                      "height": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pQtLx",
+                          "name": "Tab Label",
+                          "fill": "$s-ink",
+                          "content": "Výsledky",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "C81lg",
+                      "name": "Tab Mezičasy",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZBSuF",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Mezičasy",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gvh40",
+                      "name": "Tab Startovka",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "t9uagT",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Startovka",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jxjLC",
+                      "name": "Tab Oblíbení",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kQ2kQ",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Oblíbení",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ouL1O",
+                      "name": "Tab Info",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JOQis",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Info",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZVwgx",
+                  "name": "Category Bar",
+                  "clip": true,
+                  "width": "fill_container",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "id": "EozO5",
+                      "type": "ref",
+                      "ref": "f1whKo",
+                      "name": "Cat H21E",
+                      "descendants": {
+                        "ysSjh": {
+                          "content": "H21E"
+                        }
+                      }
+                    },
+                    {
+                      "id": "PHtQJ",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D21E",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D21E"
+                        }
+                      }
+                    },
+                    {
+                      "id": "cq5Kc",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H20",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "KRqMk",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D20",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "K4m7k",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H35",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H35"
+                        }
+                      }
+                    },
+                    {
+                      "id": "v6m5xI",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D35",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D35"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Ep3gR",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H45",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H45"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lOX7k",
+                  "name": "Split Control",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    16,
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "hOFRy",
+                      "name": "Split Selector",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "L9nIb",
+                          "name": "Seg Cíl",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": 3,
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "OAofc",
+                              "name": "Seg Label",
+                              "fill": "$s-ink",
+                              "content": "Cíl",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SCg0B",
+                          "name": "Seg R1",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HjRpm",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R1",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "frBhf",
+                          "name": "Seg R2",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "z0JFtt",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R2",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wkj52",
+                          "name": "Seg R3",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "BeViR",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R3",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S9mKRO",
+                      "name": "Filter",
+                      "width": 36,
+                      "height": 36,
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "GKYX7",
+                          "name": "Filter Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "sliders-horizontal",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eEVeL",
+                  "name": "Freshness Bar",
+                  "width": "fill_container",
+                  "fill": "$s-surface",
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Mx8Pt",
+                      "name": "Fresh Icon",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "radio",
+                      "library": "lucide",
+                      "fill": "$s-live"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DKnFb",
+                      "name": "Fresh Text",
+                      "fill": "$s-muted",
+                      "content": "Živě · aktualizováno před 4 s · 38 v cíli z 52",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "id": "B1sWUn",
+                  "type": "ref",
+                  "ref": "UnJHk",
+                  "name": "Results Header",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "RLCu8",
+                  "name": "Results List",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "yi58x",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 1 Jan Novák",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "1"
+                        },
+                        "YzHSf": {
+                          "content": "Jan Novák"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "SK Praga"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "14:07"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": " "
+                        }
+                      }
+                    },
+                    {
+                      "id": "Ac4zn",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 2 Petr Svoboda",
+                      "width": "fill_container",
+                      "fill": "$s-surface",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": {
+                        "bottom": 1,
+                        "left": 3
+                      },
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "2"
+                        },
+                        "YzHSf": {
+                          "content": "Petr Svoboda"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OK Lokomotiva Pardubice"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "14:41"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+0:34"
+                        }
+                      }
+                    },
+                    {
+                      "id": "TppvD",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 3 Tomáš Dvořák",
+                      "width": "fill_container",
+                      "fill": "$s-signal-soft",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "3"
+                        },
+                        "YzHSf": {
+                          "content": "Tomáš Dvořák"
+                        },
+                        "f8Itjd": {
+                          "enabled": true
+                        },
+                        "LzVpr": {
+                          "content": "SKOB Zlín"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "14:52"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+0:45"
+                        }
+                      }
+                    },
+                    {
+                      "id": "U0GQWq",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 4 Martin Král",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "4"
+                        },
+                        "YzHSf": {
+                          "content": "Martin Král"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "TJ Turnov"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:03"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+0:56"
+                        }
+                      }
+                    },
+                    {
+                      "id": "VVRJL",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 5 Ondřej Beneš",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "5"
+                        },
+                        "YzHSf": {
+                          "content": "Ondřej Beneš"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OOB TJ Třinec"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:19"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "tBqWK",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 6 Jakub Malý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "6"
+                        },
+                        "YzHSf": {
+                          "content": "Jakub Malý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "SK Žabovřesky Brno"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:27"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "TuuZc",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 7 Lukáš Horák",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "7"
+                        },
+                        "YzHSf": {
+                          "content": "Lukáš Horák"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OK Kamenice"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:40"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:33"
+                        }
+                      }
+                    },
+                    {
+                      "id": "ag3Zj",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row – David Černý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-muted",
+                          "content": "–"
+                        },
+                        "YzHSf": {
+                          "content": "David Černý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "USK Praha"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "R2 9:58"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-live",
+                          "content": "na trati"
+                        }
+                      }
+                    },
+                    {
+                      "id": "BEBif",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row – Filip Veselý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-muted",
+                          "content": "–"
+                        },
+                        "YzHSf": {
+                          "content": "Filip Veselý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "Slavia Hradec Králové"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-error",
+                          "content": "DISK"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": " "
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "FjBij",
+                  "type": "ref",
+                  "ref": "h9enJ1",
+                  "name": "Bottom Nav",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "K9vPC",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "fill": "#0E0F1266",
+              "width": 390,
+              "height": 844
+            },
+            {
+              "type": "frame",
+              "id": "BrHmM",
+              "x": 0,
+              "y": 404,
+              "name": "QR Sheet",
+              "width": 390,
+              "height": 440,
+              "fill": "$s-raised",
+              "cornerRadius": [
+                16,
+                16,
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                10,
+                20,
+                28,
+                20
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "i3eoE",
+                  "name": "Grabber",
+                  "width": 36,
+                  "height": 4,
+                  "fill": "$s-line-strong",
+                  "cornerRadius": 2
+                },
+                {
+                  "id": "IXqVG",
+                  "type": "ref",
+                  "ref": "Rso86",
+                  "name": "QR Popover",
+                  "width": "fill_container",
+                  "stroke": "#00000000",
+                  "effect": [],
+                  "padding": 0,
+                  "cornerRadius": 0
                 }
               ]
             }

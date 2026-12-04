@@ -47,9 +47,16 @@ and similarity risks are recorded on the `Brand Exploration` page.
 The primary message is live synchronization of the whole event in one place,
 not only results or splits: results, splits, online punches, late entries,
 start-list changes, card changes, organizer announcements and event
-management. The landing claim is "Celý závod. Živě." with the existing
+management. The landing claim is "Celá akce. Živě." with the existing
 subtitle (`Pages.Home.Hero.Subtitle`). Data freshness and sync state are
 always visible (synchronized, reconnecting, stale).
+
+## Terminology
+
+In Czech UI copy an event is "akce", not "závod" ("Akce", "Nejbližší akce",
+"Detail akce", "Vytvořit akci", "Spravovat akci"). "Závodník" (competitor)
+is unchanged. The cs locale strings are updated accordingly; other languages
+already use the neutral "event" equivalent.
 
 ## Acceptance criteria
 
@@ -68,6 +75,13 @@ always visible (synchronized, reconnecting, stale).
   recent results; the HeroScene illustration is removed; existing list, card
   and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag keep
   working.
+- AC-04b: the event detail header shows a "QR" badge next to the date; it
+  opens a popover (desktop) or bottom sheet (mobile) with a QR code of the
+  public event URL, the URL, "copy link" and "download PNG" actions. When
+  `externalSource === 'ORIS'` and `externalEventId` is set, an ORIS badge
+  next to it links to `buildExternalEventUrl('ORIS', externalEventId)` in a
+  new tab (`rel="noopener noreferrer"`). Both reuse existing data and
+  `qrcode.react`; no API change.
 - AC-05: results tables keep focus, scroll position and layout stability
   during live updates; print output still works.
 - AC-06: new PWA icons (any + maskable, 192/512, apple-touch, favicon SVG/ICO)
