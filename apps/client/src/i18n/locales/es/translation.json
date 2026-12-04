@@ -1458,7 +1458,10 @@
         },
         "ErrorTitle": "Error al cargar el evento",
         "ErrorDescription": "No se pudieron cargar los datos del evento",
-        "Loading": "Cargando evento"
+        "Loading": "Cargando evento",
+        "StartAt": "salida {{time}}",
+        "OrganizedByName": "organizado por {{organizer}}",
+        "Actions": "Acciones del evento"
       },
       "Results": {
         "Loading": "Cargando resultados",
@@ -1963,6 +1966,18 @@
             "NoMatch": "No se encontraron resultados"
           }
         }
+      },
+      "Share": {
+        "Title": "Compartir evento",
+        "Trigger": "Código QR del evento",
+        "QrAlt": "Código QR con enlace al evento",
+        "DownloadPng": "Descargar PNG",
+        "CopyError": "No se pudo copiar el enlace.",
+        "DownloadError": "No se pudo descargar el código QR."
+      },
+      "Notifications": {
+        "Sound": "Sonido",
+        "Push": "Notificaciones"
       }
     },
     "Home": {

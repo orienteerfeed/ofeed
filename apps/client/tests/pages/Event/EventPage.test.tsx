@@ -1,0 +1,336 @@
+import { fireEvent, screen, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { EventPage } from '@/pages/Event/EventPage';
+import type { Event } from '@/types/event';
+import { renderWithRouter } from '../../utils/router';
+
+const mocks = vi.hoisted(() => ({
+  useEvent: vi.fn(),
+  useAuth: vi.fn(),
+  navigate: vi.fn(),
+  boardUrl: { value: null as string | null },
+  favorites: { value: null as unknown },
+}));
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string, options?: Record<string, unknown>) => {
+      if (options && typeof options === 'object') {
+        const values = Object.entries(options)
+          .filter(([name]) => !['ns', 'defaultValue'].includes(name))
+          .map(([, value]) => String(value));
+        if (values.length) return `${key}(${values.join(',')})`;
+      }
+      return key;
+    },
+    i18n: { language: 'cs' },
+  }),
+}));
+vi.mock('@tanstack/react-router', async importOriginal => ({
+  ...(await importOriginal<typeof import('@tanstack/react-router')>()),
+  useNavigate: () => mocks.navigate,
+}));
+vi.mock('@/hooks/useEvent', () => ({ useEvent: mocks.useEvent }));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: mocks.useAuth }));
+vi.mock('@/templates/MainPageLayout', () => ({
+  MainPageLayout: ({ children }: { children: ReactNode }) => (
+    <main>{children}</main>
+  ),
+}));
+vi.mock('@/pages/Event/EventDetailTabs', () => ({
+  EventDetailTabs: ({ defaultTab }: { defaultTab?: string }) => (
+    <div data-testid="tabs">{defaultTab}</div>
+  ),
+}));
+vi.mock('@/pages/Event/EventFavoritesView', () => ({
+  EventFavoritesView: () => <div>favorites list</div>,
+}));
+vi.mock('@/pages/Event/EventFavoritesProvider', () => ({
+  EventFavoritesProvider: ({ children }: { children: ReactNode }) => (
+    <>{children}</>
+  ),
+  useEventFavorites: () => mocks.favorites.value,
+}));
+vi.mock('@/lib/paths/externalLinks', async importOriginal => ({
+  ...(await importOriginal<typeof import('@/lib/paths/externalLinks')>()),
+  buildBoardEventUrl: () => mocks.boardUrl.value,
+}));
+
+function buildEvent(overrides: Partial<Event> = {}): Event {
+  return {
+    id: 'event-1',
+    slug: null,
+    name: 'Mistrovství ČR ve sprintu',
+    date: '2026-12-05T09:00:00.000Z',
+    timezone: 'Europe/Prague',
+    organizer: 'SK Žabovřesky Brno',
+    location: 'Brno, Lesná',
+    country: { countryCode: 'CZ', countryName: 'Česká republika' },
+    sportId: 1,
+    sport: { id: 1, name: 'orienteering' },
+    discipline: 'SPRINT',
+    externalSource: 'ORIS',
+    externalEventId: '9123',
+    relay: false,
+    ranking: false,
+    published: true,
+    status: 'ongoing',
+    authorId: 7,
+    user: null,
+    createdAt: '2026-01-01',
+    updatedAt: '2026-01-01',
+    statusSummary: {
+      primary: 'LIVE',
+      lifecycle: 'LIVE',
+      results: 'LIVE',
+      entries: 'CLOSED',
+      entriesConfigured: false,
+    },
+    ...overrides,
+  } as Event;
+}
+
+function signedIn(owner: boolean) {
+  mocks.useAuth.mockReturnValue({
+    user: { id: owner ? 7 : 8 },
+    isAuthenticated: true,
+    isAdmin: () => false,
+  });
+}
+
+const renderPage = (props: { tab?: string; showFavorites?: boolean } = {}) =>
+  renderWithRouter(<EventPage eventId="event-1" {...props} />, {
+    initialPath: '/events/event-1',
+  });
+
+beforeEach(() => {
+  mocks.useEvent.mockReturnValue({
+    event: buildEvent(),
+    loading: false,
+    error: undefined,
+  });
+  mocks.useAuth.mockReturnValue({
+    user: null,
+    isAuthenticated: false,
+    isAdmin: () => false,
+  });
+  mocks.boardUrl.value = null;
+  mocks.favorites.value = null;
+});
+afterEach(() => vi.restoreAllMocks());
+
+describe('EventPage header', () => {
+  it('shows status, date with start, badges and subtitle', async () => {
+    await renderPage();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Mistrovství ČR ve sprintu',
+      })
+    ).toBeInTheDocument();
+    const header = screen
+      .getByRole('heading', { level: 1 })
+      .closest('section') as HTMLElement;
+    expect(
+      within(header).getByText('Pages.Event.Detail.Status.Primary.LIVE')
+    ).toBeInTheDocument();
+    expect(
+      within(header).getByText(/Pages\.Event\.Detail\.StartAt\(10:00\)/)
+    ).toBeInTheDocument();
+    expect(
+      within(header).getByText(
+        'Brno, Lesná, Česká republika · Pages.Event.Form.DisciplineOptions.SPRINT · Pages.Event.Detail.OrganizedByName(SK Žabovřesky Brno)'
+      )
+    ).toBeInTheDocument();
+    expect(
+      within(header).getByRole('button', { name: 'Pages.Event.Share.Trigger' })
+    ).toBeInTheDocument();
+    expect(
+      within(header).getByRole('link', {
+        name: 'Pages.Event.Detail.OpenInExternalSystem(ORIS)',
+      })
+    ).toHaveAttribute('target', '_blank');
+    expect(within(header).getByRole('link', { name: 'Back' })).toHaveAttribute(
+      'href',
+      '/'
+    );
+    expect(screen.getByTestId('tabs')).toBeInTheDocument();
+  });
+
+  it('shares the slug URL and hides ORIS for other sources', async () => {
+    mocks.useEvent.mockReturnValue({
+      event: buildEvent({
+        slug: 'mcr-sprint-2026',
+        externalSource: 'EVENTOR',
+        organizer: '',
+        date: 'not-a-date',
+      }),
+      loading: false,
+    });
+    await renderPage();
+    expect(
+      screen.queryByRole('link', { name: /OpenInExternalSystem/ })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/StartAt/)).not.toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Pages.Event.Share.Trigger' })
+    );
+    expect(await screen.findByTestId('event-share-url')).toHaveTextContent(
+      /\/e\/mcr-sprint-2026$/
+    );
+  });
+
+  it('shows only public actions to visitors', async () => {
+    await renderPage();
+    const actions = screen.getByRole('group', {
+      name: 'Pages.Event.Detail.Actions',
+    });
+    expect(
+      within(actions).getByRole('button', {
+        name: 'Pages.Event.Notifications.Sound',
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(actions).queryByRole('button', {
+        name: 'Pages.Event.Detail.Report',
+      })
+    ).not.toBeInTheDocument();
+    expect(
+      within(actions).queryByRole('button', { name: 'Favorites.Title' })
+    ).not.toBeInTheDocument();
+  });
+
+  it('gives the owner management actions and the board link', async () => {
+    signedIn(true);
+    mocks.boardUrl.value = 'https://board.test/events/ofeed/event-1';
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    await renderPage();
+    const actions = screen.getByRole('group', {
+      name: 'Pages.Event.Detail.Actions',
+    });
+    const click = (name: string) =>
+      fireEvent.click(within(actions).getByRole('button', { name }));
+
+    click('Pages.Event.Detail.OpenBoard');
+    expect(open).toHaveBeenCalledWith(
+      'https://board.test/events/ofeed/event-1',
+      '_blank',
+      'noopener,noreferrer'
+    );
+    click('Pages.Event.Detail.Report');
+    click('Pages.Insights.Title');
+    click('Pages.Event.Detail.EntriesManage');
+    click('Settings');
+    expect(mocks.navigate.mock.calls.map(([target]) => target.to)).toEqual([
+      '/events/$eventId/report',
+      '/events/$eventId/insights',
+      '/events/$eventId/entries',
+      '/events/$eventId/settings',
+    ]);
+  });
+
+  it('hides management actions from other signed-in users', async () => {
+    signedIn(false);
+    await renderPage();
+    expect(
+      screen.queryByRole('button', { name: 'Pages.Event.Detail.Report' })
+    ).not.toBeInTheDocument();
+  });
+
+  it('keeps every action in the mobile overflow menu', async () => {
+    signedIn(true);
+    mocks.boardUrl.value = 'https://board.test/events/ofeed/event-1';
+    mocks.favorites.value = { ids: new Set([1]) };
+    vi.spyOn(window, 'open').mockReturnValue(null);
+    await renderPage();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'OpenMenu' }), {
+      key: 'Enter',
+    });
+    const menu = await screen.findByRole('menu');
+    const items = within(menu)
+      .getAllByRole('menuitem')
+      .map(item => item.textContent);
+    expect(items).toEqual([
+      'Favorites.Title',
+      'Pages.Event.Detail.OpenBoard',
+      'Pages.Event.Detail.Report',
+      'Pages.Insights.Title',
+      'Pages.Event.Detail.EntriesManage',
+      'Settings',
+    ]);
+    expect(
+      within(menu).getByRole('button', {
+        name: 'Pages.Event.Notifications.Push',
+      })
+    ).toBeInTheDocument();
+    fireEvent.click(
+      within(menu).getByRole('menuitem', { name: 'Pages.Event.Detail.Report' })
+    );
+    expect(mocks.navigate).toHaveBeenCalledWith(
+      expect.objectContaining({ to: '/events/$eventId/report' })
+    );
+  });
+
+  it('opens the favorites dialog through the URL', async () => {
+    mocks.favorites.value = { ids: new Set([1]) };
+    await renderPage({ tab: 'results' });
+    fireEvent.click(
+      within(
+        screen.getByRole('group', { name: 'Pages.Event.Detail.Actions' })
+      ).getByRole('button', { name: 'Favorites.Title' })
+    );
+    const call = mocks.navigate.mock.calls.at(-1)?.[0] as {
+      to: string;
+      search: (previous: Record<string, unknown>) => Record<string, unknown>;
+    };
+    expect(call.to).toBe('/events/$eventId');
+    expect(call.search({})).toEqual({ tab: 'results', view: 'favorites' });
+  });
+
+  it('renders the favorites dialog when requested', async () => {
+    mocks.favorites.value = { ids: new Set([1]) };
+    await renderPage({ showFavorites: true });
+    expect(
+      screen.getByRole('dialog', { name: 'Favorites.Title' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('favorites list')).toBeInTheDocument();
+  });
+});
+
+describe('EventPage states', () => {
+  it('shows a loading status', async () => {
+    mocks.useEvent.mockReturnValue({ event: undefined, loading: true });
+    await renderPage();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Pages.Event.Detail.Loading'
+    );
+  });
+
+  it('shows the load error', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    mocks.useEvent.mockReturnValue({
+      event: undefined,
+      loading: false,
+      error: new Error('Network down'),
+    });
+    await renderPage();
+    expect(screen.getByRole('alert')).toHaveTextContent('Network down');
+  });
+
+  it('redirects a slug URL to the canonical id', async () => {
+    mocks.useEvent.mockReturnValue({
+      event: buildEvent({ id: 'event-2' }),
+      loading: false,
+    });
+    await renderPage();
+    expect(mocks.navigate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: '/events/$eventId',
+        params: { eventId: 'event-2' },
+        replace: true,
+      })
+    );
+  });
+});

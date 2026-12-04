@@ -1460,7 +1460,10 @@
         },
         "ErrorTitle": "Chyba při načítání akce",
         "ErrorDescription": "Nepodařilo se načíst data akce",
-        "Loading": "Načítám akci"
+        "Loading": "Načítám akci",
+        "StartAt": "start {{time}}",
+        "OrganizedByName": "pořádá {{organizer}}",
+        "Actions": "Ovládání akce"
       },
       "Results": {
         "Loading": "Načítám výsledky",
@@ -1967,6 +1970,18 @@
             "NoMatch": "Nic nenalezeno"
           }
         }
+      },
+      "Share": {
+        "Title": "Sdílet akci",
+        "Trigger": "QR kód akce",
+        "QrAlt": "QR kód s odkazem na akci",
+        "DownloadPng": "Stáhnout PNG",
+        "CopyError": "Odkaz se nepodařilo zkopírovat.",
+        "DownloadError": "QR kód se nepodařilo stáhnout."
+      },
+      "Notifications": {
+        "Sound": "Zvuk",
+        "Push": "Upozornění"
       }
     },
     "Home": {
