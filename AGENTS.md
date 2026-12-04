@@ -111,12 +111,11 @@ Details: [conventions](docs/dev/conventions.md),
 - Keep PRs focused and include scope, checks and contract/config changes.
 - Preserve contributor-facing [CLA.md](CLA.md) links; follow
   [CONTRIBUTING.md](CONTRIBUTING.md).
-- Releases on `main` use semantic-release and `vX.Y.Z` tags, with explicit
-  release intent. `fix` means patch, `feat` minor, and `BREAKING CHANGE:` /
-  `type!:` major intent; the workflow requires a release label/trailer/manual
-  request. See [release guidance](CONTRIBUTING.md#release-requests). Changes to
-  release semantics must update `.releaserc.json`,
-  `.github/workflows/release.yaml` and README.
+- Stable releases run after green CI on `main` and use `vX.Y.Z`; dispatch
+  from `develop` creates `vX.Y.Z-rc.N`. Conventional Commits determine
+  SemVer; release labels/trailers remain fallbacks. See
+  [release guidance](CONTRIBUTING.md#release-requests). Changes to release
+  semantics must update `.releaserc.json`, the release workflow and README.
 - Respect tool-specific permission settings, including `.claude/settings.json`.
   Routine feature work is authorized to stage its own files, commit, fetch,
   create/switch branches, save/apply stashes, create worktrees, push feature

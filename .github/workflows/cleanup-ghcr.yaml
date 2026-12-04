@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "30 3 * * 0"
   workflow_dispatch:
+    inputs:
+      apply:
+        description: Delete eligible RC images (off previews changes)
+        type: boolean
+        default: false
 
 permissions:
   packages: write
@@ -14,16 +19,38 @@ concurrency:
 
 jobs:
   cleanup:
-    name: Keep the latest five images per package
+    if: github.repository == 'orienteerfeed/ofeed' && github.ref == 'refs/heads/main'
+    name: Retire old RC images without touching stable or DEV
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Delete old images and unused manifests
-        uses: dataaxiom/ghcr-cleanup-action@v1
+      - name: Validate explicitly pinned tag names
+        id: pins
+        env:
+          KEEP_TAGS: ${{ vars.OFEED_GHCR_KEEP_TAGS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          pins='^(?![0-9]+\.[0-9]+\.[0-9]+-rc\.[1-9][0-9]*$)[^:]+$'
+          IFS=',' read -r -a tags <<< "$KEEP_TAGS"
+          for tag in "${tags[@]}"; do
+            if [[ ! "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[1-9][0-9]*$ ]]; then
+              echo 'OFEED_GHCR_KEEP_TAGS must contain only comma-separated RC tags without v.'
+              exit 1
+            fi
+            pins+="|^${tag//./\\.}$"
+          done
+          echo "pattern=$pins" >> "$GITHUB_OUTPUT"
+      - name: Preview or delete eligible RCs
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1
         with:
           owner: orienteerfeed
           packages: ofeed/server,ofeed/client,ofeed/board,ofeed/ops
-          keep-n-tagged: 5
-          delete-untagged: true
+          use-regex: true
+          delete-tags: '^[0-9]+\.[0-9]+\.[0-9]+-rc\.[1-9][0-9]*$'
+          exclude-tags: ${{ steps.pins.outputs.pattern }}
+          older-than: 30 days
+          delete-untagged: false
           validate: true
-          dry-run: false
+          manifest-cache: false
+          dry-run: ${{ !(vars.OFEED_GHCR_CLEANUP_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.apply)) }}

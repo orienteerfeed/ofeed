@@ -1,48 +1,35 @@
 # GHCR image retention
 
-- Status: implemented; registry execution pending
-- Issue: none (small maintenance change requested directly)
-- Related ADRs: none
+Status: proposed for rollout; the scheduled workflow previews until explicitly
+enabled on `main`.
 
-## Goal
+## Policy
 
-Bound registry history to the five newest tagged images in each application
-package: `ofeed/server`, `ofeed/client`, `ofeed/board` and `ofeed/ops`.
+- Weekly on Sunday at 03:30 UTC, consider only prerelease Docker tags matching
+  `X.Y.Z-rc.N`, older than 30 days, for OFEED server, client, board and ops.
+- Stable tags and DEV tags are never candidates. Use the repository variable
+  `OFEED_GHCR_KEEP_TAGS` to preserve comma-separated exact RC tags (no leading
+  `v`) you still deploy or need for rollback. Pin any RC used by digest in an
+  environment before enabling cleanup. Git tags and GitHub Releases are not
+  deleted. Helm charts are outside this policy.
+- Keep shared child manifests, attestations and arbitrary untagged digests.
+  The pinned cleanup action follows manifest relationships. No moving
+  `latest` tag is created; a stable version is retained for permanent pulls.
+- DEV artifacts are deployed by digest from private GitOps. Do not delete them
+  based on age or count alone. Before adding DEV cleanup, supply a read-only
+  source of active and rollback digests, and skip deletion when it cannot be
+  verified.
 
-## Acceptance criteria
+## Rollout and permissions
 
-- A scheduled weekly workflow and manual dispatch apply the same retention.
-- Keep the five newest tagged images per package across development and release
-  tags, with no age threshold or protected tags. Fewer than five images remain
-  untouched.
-- Remove older images and unused untagged images while preserving platform
-  manifests and attestations belonging to retained multi-architecture images.
-- Use the repository token with `packages: write`; each package must grant the
-  repository Admin access. Cleanup runs cannot overlap each other.
+Run `Clean up GHCR images` on `main` with `apply` unchecked and inspect the
+candidate summary. Set `OFEED_GHCR_CLEANUP_ENABLED=true` only after review.
+Manual runs default to preview; schedule or an explicit manual `apply`
+deletes eligible RCs only when enabled. The repository token needs
+`packages: write` and package Admin access. Disable the variable to stop
+deletion. No production images should be deleted as part of testing.
 
-## Edge cases and operational limits
-
-The five-image limit applies after successful cleanup, not continuously between
-runs. GHCR may show additional child manifests for retained images. Registry
-permissions, API errors or GitHub restrictions on deleting popular public
-versions can prevent cleanup. Publication can overlap cleanup; retained images
-must be checked after the run using the action's validation output.
-
-Retention deliberately does not protect deployed digests. If an environment is
-more than five builds behind, its image may be deleted and become unavailable
-for restarts or rollback. Operators must update or export images they need to
-retain before enabling the workflow on the default branch.
-
-## API and data changes
-
-No application API or database changes. The workflow deletes GHCR package
-versions using `dataaxiom/ghcr-cleanup-action@v1`, which handles multi-architecture
-image relationships.
-
-## Validation and rollout
-
-Parse the workflow YAML, verify its retention inputs and permissions, and run
-Prettier plus `git diff --check`. No live registry deletion is part of local
-validation. The weekly schedule activates on the repository's default branch;
-manual dispatch is also available. Disabling the workflow stops future cleanup
-but does not restore deleted images.
+GitHub currently does not charge for public GHCR storage/bandwidth; Actions
+artifacts and caches are distinct. Standard hosted public runners are free.
+See [GitHub Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages)
+and [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).

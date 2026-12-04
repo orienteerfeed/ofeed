@@ -1,44 +1,56 @@
 name: Publish release images to GHCR
 
 on:
-  push:
-    tags:
-      - "v*"
-      - "!v*-*"
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      sha:
+        required: true
+        type: string
 
 permissions:
   contents: read
   packages: write
-  attestations: write
-  id-token: write
-
-concurrency:
-  group: ghcr-publish-${{ github.ref }}
-  cancel-in-progress: false
 
 jobs:
   validate-release-tag:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
       version: ${{ steps.tag.outputs.version }}
     steps:
-      - name: Validate semantic release tag
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate semantic release tag and source
         id: tag
+        env:
+          TAG: ${{ inputs.tag }}
+          SHA: ${{ inputs.sha }}
         shell: bash
         run: |
           set -euo pipefail
-          tag_name="${GITHUB_REF_NAME}"
-          if [[ ! "$tag_name" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-            echo "Refusing non-release tag: $tag_name"
-            exit 1
-          fi
-
-          echo "version=${tag_name#v}" >> "$GITHUB_OUTPUT"
+          version='(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
+          case "$GITHUB_REF" in
+            refs/heads/main) pattern="^v$version$" ;;
+            refs/heads/develop) pattern="^v$version-rc\.[1-9][0-9]*$" ;;
+            *) exit 1 ;;
+          esac
+          [[ "$TAG" =~ $pattern ]]
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$SHA"
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$SHA"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
   publish:
     needs: validate-release-tag
     name: Build and push ${{ matrix.component }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -62,7 +74,10 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -77,8 +92,32 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check whether this exact version was already published
+        id: existing
+        env:
+          IMAGE: ${{ matrix.image }}:${{ needs.validate-release-tag.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if docker buildx imagetools inspect --raw "$IMAGE" > existing.json 2> inspect.err; then
+            jq -e --arg sha "$GITHUB_SHA" '
+              .annotations["org.opencontainers.image.revision"] == $sha and
+              ([.manifests[].platform | select(.os == "linux") | .architecture] |
+                (index("amd64") != null and index("arm64") != null))
+            ' existing.json >/dev/null
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+          elif grep -Eiq 'not found|manifest unknown' inspect.err; then
+            echo "reuse=false" >> "$GITHUB_OUTPUT"
+          else
+            cat inspect.err >&2
+            exit 1
+          fi
+
       - name: Build and push multi-platform image
+        if: steps.existing.outputs.reuse == 'false'
         uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
         with:
           context: .
           file: ${{ matrix.dockerfile }}
@@ -90,14 +129,18 @@ jobs:
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=${{ needs.validate-release-tag.outputs.version }}
+          annotations: index:org.opencontainers.image.revision=${{ inputs.sha }}
           provenance: mode=max
           sbom: true
           cache-from: type=gha,scope=ghcr-${{ matrix.component }}
-          cache-to: type=gha,mode=max,scope=ghcr-${{ matrix.component }}
 
       - name: Verify published manifest
         shell: bash
         run: |
           set -euo pipefail
           image="${{ matrix.image }}:${{ needs.validate-release-tag.outputs.version }}"
-          docker buildx imagetools inspect "$image"
+          docker buildx imagetools inspect --raw "$image" | jq -e --arg sha "$GITHUB_SHA" '
+            .annotations["org.opencontainers.image.revision"] == $sha and
+            ([.manifests[].platform | select(.os == "linux") | .architecture] |
+              (index("amd64") != null and index("arm64") != null))
+          '
