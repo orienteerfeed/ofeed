@@ -61128,7 +61128,7 @@
           "id": "PJKJd",
           "x": 7990,
           "y": 0,
-          "name": "M · 403 · Dark",
+          "name": "M · 403 · Prostor závodu · Dark",
           "theme": {
             "mode": "dark"
           },
@@ -61240,7 +61240,7 @@
                       "type": "text",
                       "id": "cXvAE",
                       "fill": "$s-ink",
-                      "content": "Sem nemáš přístup",
+                      "content": "Prostor závodu",
                       "textAlign": "center",
                       "fontFamily": "$s-font",
                       "fontSize": 28,
@@ -61253,7 +61253,7 @@
                       "fill": "$s-muted",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Tato část je jen pro pořadatele akce nebo administrátory. Přihlas se jiným účtem, nebo se vrať zpět.",
+                      "content": "Do téhle části akce mají přístup jen její pořadatelé. Přihlas se účtem pořadatele, nebo se vrať zpět.",
                       "lineHeight": 1.5,
                       "textAlign": "center",
                       "fontFamily": "$s-font",
@@ -62132,6 +62132,363 @@
             },
             {
               "id": "dhMnx",
+              "type": "ref",
+              "ref": "h9enJ1",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "descendants": {
+                "Imtse": {
+                  "fill": "#00000000"
+                },
+                "MyvS5": {
+                  "fill": "$s-muted"
+                },
+                "MtYEk": {
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                },
+                "sm9TG": {
+                  "fill": "#00000000"
+                },
+                "F0W2K": {
+                  "fill": "$s-muted"
+                },
+                "j6Aii6": {
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                },
+                "MZmQQ": {
+                  "fill": "#00000000"
+                },
+                "KxGUi": {
+                  "fill": "$s-muted"
+                },
+                "Nkrhr": {
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                },
+                "ZcF5s": {
+                  "fill": "#00000000"
+                },
+                "yJn1m": {
+                  "fill": "$s-muted"
+                },
+                "I8H2g": {
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jaJn7",
+          "x": 8930,
+          "y": 0,
+          "name": "M · 403 · Zakázaný prostor · Light",
+          "theme": {
+            "mode": "light"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$s-bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "ENt2o",
+              "type": "ref",
+              "ref": "N1KQK",
+              "name": "Top Bar",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "TSdCG",
+              "width": "fill_container",
+              "height": "fill_container",
+              "padding": 24,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "AP7K8",
+                  "name": "Error Body",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "x1U6Qz",
+                      "name": "Error Art",
+                      "clip": true,
+                      "width": 180,
+                      "height": 180,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/covers/cover-vanocni-sprint-olomouc-light.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 90,
+                      "layout": "vertical",
+                      "gap": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "UVZHL",
+                          "layoutPosition": "absolute",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Out-of-bounds Stripes",
+                          "width": 180,
+                          "height": 180,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "A1F1G",
+                              "x": 4,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Tibx4",
+                              "x": 16,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "KSiQj",
+                              "x": 28,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "bFd7o",
+                              "x": 40,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rHiZ7",
+                              "x": 52,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zZzfe",
+                              "x": 64,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "q85t6",
+                              "x": 76,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "SbgEG",
+                              "x": 88,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Gg23n",
+                              "x": 100,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "eP4Q9",
+                              "x": 112,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "pepvV",
+                              "x": 124,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "s7pSY",
+                              "x": 136,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ogrAz",
+                              "x": 148,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zl0Vx",
+                              "x": 160,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rpbUB",
+                              "x": 172,
+                              "y": 0,
+                              "opacity": 0.9,
+                              "width": 5,
+                              "height": 180,
+                              "fill": "$s-course"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AojWg",
+                          "fill": "$s-ink",
+                          "cornerRadius": 999,
+                          "padding": [
+                            3,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tg9np",
+                              "fill": "$s-bg",
+                              "content": "403",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "B1AQHh",
+                      "fill": "$s-ink",
+                      "content": "Zakázaný prostor",
+                      "textAlign": "center",
+                      "fontFamily": "$s-font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "EnSkh",
+                      "fill": "$s-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Administrace aplikace je jen pro správce OFEED. Vstup do zakázaného prostoru se trestá diskvalifikací.",
+                      "lineHeight": 1.5,
+                      "textAlign": "center",
+                      "fontFamily": "$s-font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d7br12",
+                      "name": "Actions",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "id": "gZpQc",
+                          "type": "ref",
+                          "ref": "gNxCL",
+                          "name": "Button Zpět",
+                          "width": "fill_container",
+                          "descendants": {
+                            "rWt69": {
+                              "content": "Zpět"
+                            }
+                          }
+                        },
+                        {
+                          "id": "L3kE3",
+                          "type": "ref",
+                          "ref": "Myyg1",
+                          "name": "Button Na úvod",
+                          "width": "fill_container",
+                          "descendants": {
+                            "W6ZkL": {
+                              "content": "Na úvod"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "t1bbls",
               "type": "ref",
               "ref": "h9enJ1",
               "name": "Bottom Nav",

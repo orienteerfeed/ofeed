@@ -128,7 +128,12 @@ changes, so they are out of scope for this change:
 - AC-04f: sign-in, registration, Moje akce, profile, notifications and the
   404/403 pages follow the redesign with unchanged fields, actions and
   routes. The 404 and 403 pages get translated copy (hardcoded English today)
-  and keep both actions (back, home). Sign-in and registration show the
+  and keep both actions (back, home). The 403 page has two
+  orienteering-themed variants chosen by context, not at random: "Prostor
+  závodu" (embargoed area, control flag) for event organizer pages guarded by
+  `requireEventAccessOrForbidden`, and "Zakázaný prostor" (out-of-bounds
+  area, ISOM purple vertical stripes) for application administration and any
+  other 403. The guard passes the area on `ForbiddenError`; no API change. Sign-in and registration show the
   existing SSO buttons (`SsoButtons`, providers from `ssoProviders`; today
   Google and ORIS) above the e-mail form, separated by a "nebo e-mailem"
   divider, with provider logos on both pages (registration uses
