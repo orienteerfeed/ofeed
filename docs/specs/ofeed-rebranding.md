@@ -9,7 +9,7 @@
 
 ## Goal
 
-Give OFeed / OrienteerFeed an original, recognizable sports identity and apply
+Give OFeed an original, recognizable sports identity and apply
 it to every client screen without changing behavior: new symbol, wordmark,
 OKLCH palette, typography, design tokens, PWA assets, landing page and a
 redesigned results experience.
@@ -53,7 +53,9 @@ always visible (synchronized, reconnecting, stale).
 
 ## Terminology
 
-The product name in copy is "OFeed" (full name "OrienteerFeed"). "OFEED" in
+The product name in copy is "OFeed"; the long form "OrienteerFeed" is no
+longer used in UI copy or brand material (domain and repository names stay
+as they are). "OFEED" in
 capitals appears only in the logo wordmark (navigation bar, PWA icons, brand
 assets), never in running text, titles or legal lines.
 

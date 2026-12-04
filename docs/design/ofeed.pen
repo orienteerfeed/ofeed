@@ -49533,7 +49533,7 @@
                       "fill": "$s-muted",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "OFeed (OrienteerFeed) synchronizuje data přímo během akce. Pořadatelé mají průběžný přehled o dění na trati i v aréně, startéři vidí pozdní přihlášky a změny okamžitě a závodníci, trenéři i fanoušci mají výsledky, mezičasy a informace o akci na jednom místě.",
+                      "content": "OFeed synchronizuje data přímo během akce. Pořadatelé mají průběžný přehled o dění na trati i v aréně, startéři vidí pozdní přihlášky a změny okamžitě a závodníci, trenéři i fanoušci mají výsledky, mezičasy a informace o akci na jednom místě.",
                       "lineHeight": 1.5,
                       "fontFamily": "$s-font",
                       "fontSize": 17,
