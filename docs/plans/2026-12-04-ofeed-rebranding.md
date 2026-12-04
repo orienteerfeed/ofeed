@@ -94,9 +94,16 @@
   in the event header; Czech copy uses "akce" instead of "závod" on the
   Split pages (Brand Exploration left as a historical record).
 - Map view: full-bleed map with a fading edge (Catch-like), light and dark
-  screens. Open: whether Mapy.cz tiles via `react-mapy` offer a grey/dark map
-  style is unverified; fallback is a CSS filter (grayscale, brightness,
-  invert for dark) on the tile layer only, never on markers.
+  screens. Feasibility (react-mapy 0.2.1, maintained by the project author):
+  `LeafletMap` already takes a `theme` with `tileFilter`/`tileOpacity` and
+  custom objects extending a preset, so the grey and dark looks need no
+  library change (client passes a custom theme; Mapy.com has no grey mapset,
+  only basic/outdoor/winter/aerial/names-overlay, so `basic` plus a filter).
+  Proposed react-mapy addition: `tileMask` theme property (CSS `mask-image`
+  on `.leaflet-tile-pane` only) for the edge fade, so markers stay sharp and
+  no overlay blocks pointer events. Client side: `fitBounds`
+  `paddingTopLeft` equal to the list width so markers never sit under the
+  list. Mapy.com attribution and logo stay visible.
 - Not yet designed: checkout, sign-in/registration, profile, my events,
   notifications, organizer settings, insights, admin, error pages.
 
