@@ -19709,7 +19709,7 @@
                   "fontFamily": "$s-font",
                   "fontSize": 12,
                   "fontWeight": "700",
-                  "letterSpacing": 1.5
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "frame",
@@ -19798,7 +19798,7 @@
                           "content": "OFEED",
                           "fontFamily": "$s-font",
                           "fontSize": 22,
-                          "fontWeight": "900",
+                          "fontWeight": "700",
                           "letterSpacing": -0.6
                         }
                       ]
@@ -19823,7 +19823,7 @@
                   "fontFamily": "$s-font",
                   "fontSize": 12,
                   "fontWeight": "700",
-                  "letterSpacing": 1.5
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "frame",
@@ -19966,7 +19966,7 @@
                   "fontFamily": "$s-font",
                   "fontSize": 12,
                   "fontWeight": "700",
-                  "letterSpacing": 1.5
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "frame",
@@ -20027,7 +20027,7 @@
                               "content": "LIVE",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.8
                             }
                           ]
@@ -20068,7 +20068,7 @@
                               "content": "UPCOMING",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.8
                             }
                           ]
@@ -20109,7 +20109,7 @@
                               "content": "DONE",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.8
                             }
                           ]
@@ -20150,7 +20150,7 @@
                               "content": "DRAFT",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.8
                             }
                           ]
@@ -20191,7 +20191,7 @@
                               "content": "OFFLINE",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.8
                             }
                           ]
@@ -20232,7 +20232,7 @@
                               "content": "RECONNECTING",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.8
                             }
                           ]
@@ -20259,7 +20259,7 @@
                   "fontFamily": "$s-font",
                   "fontSize": 12,
                   "fontWeight": "700",
-                  "letterSpacing": 1.5
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "frame",
@@ -20275,8 +20275,7 @@
                       "reusable": true,
                       "height": 36,
                       "cornerRadius": "$s-radius",
-                      "stroke": "$s-line-strong",
-                      "strokeWidth": 1,
+                      "stroke": "#00000000",
                       "padding": [
                         0,
                         12
@@ -20287,7 +20286,7 @@
                           "type": "text",
                           "id": "RvZMs",
                           "name": "Chip Label",
-                          "fill": "$s-ink",
+                          "fill": "$s-muted",
                           "content": "H21E",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
@@ -20301,8 +20300,10 @@
                       "name": "Category Chip Selected",
                       "reusable": true,
                       "height": 36,
-                      "fill": "$s-ink",
+                      "fill": "$s-surface",
                       "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
                       "padding": [
                         0,
                         12
@@ -20313,7 +20314,7 @@
                           "type": "text",
                           "id": "ysSjh",
                           "name": "Chip Label",
-                          "fill": "$s-bg",
+                          "fill": "$s-ink",
                           "content": "D21E",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
@@ -20428,7 +20429,7 @@
                   "fontFamily": "$s-font",
                   "fontSize": 12,
                   "fontWeight": "700",
-                  "letterSpacing": 1.5
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "frame",
@@ -20465,7 +20466,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 17,
-                          "fontWeight": "900"
+                          "fontWeight": "700"
                         },
                         {
                           "type": "frame",
@@ -20643,8 +20644,8 @@
                               "lineHeight": 1,
                               "fontFamily": "$s-font",
                               "fontSize": 28,
-                              "fontWeight": "900",
-                              "letterSpacing": -1
+                              "fontWeight": "700",
+                              "letterSpacing": -0.5
                             },
                             {
                               "type": "text",
@@ -20654,7 +20655,7 @@
                               "content": "PRO",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 1
                             }
                           ]
@@ -20677,7 +20678,7 @@
                               "content": "Zimní liga Brno – 4. kolo",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -20754,7 +20755,7 @@
                   "fontFamily": "$s-font",
                   "fontSize": 12,
                   "fontWeight": "700",
-                  "letterSpacing": 1.5
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "frame",
@@ -20879,7 +20880,7 @@
                               "name": "Tab Indicator",
                               "width": 48,
                               "height": 28,
-                              "fill": "$s-signal",
+                              "fill": "$s-surface",
                               "cornerRadius": 14,
                               "justifyContent": "center",
                               "alignItems": "center",
@@ -20892,7 +20893,7 @@
                                   "height": 20,
                                   "icon": "radio",
                                   "library": "lucide",
-                                  "fill": "$s-on-signal"
+                                  "fill": "$s-ink"
                                 }
                               ]
                             },
@@ -20904,7 +20905,7 @@
                               "content": "Živě",
                               "fontFamily": "$s-font",
                               "fontSize": 11,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             }
                           ]
                         },
@@ -21095,7 +21096,7 @@
                               "content": "Živě",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -21289,8 +21290,8 @@
                   "content": "OFEED · SPLIT IDENTITY",
                   "fontFamily": "$s-font",
                   "fontSize": 13,
-                  "fontWeight": "800",
-                  "letterSpacing": 2
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "text",
@@ -21299,9 +21300,9 @@
                   "fill": "$s-ink",
                   "content": "Kolo a mezičas.",
                   "fontFamily": "$s-font",
-                  "fontSize": 56,
-                  "fontWeight": "900",
-                  "letterSpacing": -2.2
+                  "fontSize": 44,
+                  "fontWeight": "700",
+                  "letterSpacing": -1.1
                 },
                 {
                   "type": "text",
@@ -21390,9 +21391,9 @@
                       "fill": "#0E0F12",
                       "content": "OFEED",
                       "fontFamily": "$s-font",
-                      "fontSize": 84,
-                      "fontWeight": "900",
-                      "letterSpacing": -3
+                      "fontSize": 66,
+                      "fontWeight": "700",
+                      "letterSpacing": -1.6500000000000001
                     }
                   ]
                 },
@@ -21462,9 +21463,9 @@
                       "fill": "#F5F5F5",
                       "content": "OFEED",
                       "fontFamily": "$s-font",
-                      "fontSize": 84,
-                      "fontWeight": "900",
-                      "letterSpacing": -3
+                      "fontSize": 66,
+                      "fontWeight": "700",
+                      "letterSpacing": -1.6500000000000001
                     }
                   ]
                 },
@@ -21534,9 +21535,9 @@
                       "fill": "#0E0F12",
                       "content": "OFEED",
                       "fontFamily": "$s-font",
-                      "fontSize": 84,
-                      "fontWeight": "900",
-                      "letterSpacing": -3
+                      "fontSize": 66,
+                      "fontWeight": "700",
+                      "letterSpacing": -1.6500000000000001
                     }
                   ]
                 }
@@ -21563,7 +21564,7 @@
                       "content": "OCHRANNÁ ZÓNA = TLOUŠŤKA KRUHU × 2",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
+                      "fontWeight": "600",
                       "letterSpacing": 1.2
                     },
                     {
@@ -21669,7 +21670,7 @@
                       "content": "MINIMÁLNÍ VELIKOST",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
+                      "fontWeight": "600",
                       "letterSpacing": 1.2
                     },
                     {
@@ -22006,7 +22007,7 @@
                           "content": "OFEED",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "900",
+                          "fontWeight": "700",
                           "letterSpacing": -0.4
                         }
                       ]
@@ -22038,7 +22039,7 @@
                       "content": "PWA A IKONY",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
+                      "fontWeight": "600",
                       "letterSpacing": 1.2
                     },
                     {
@@ -22491,7 +22492,7 @@
                   "content": "NESPRÁVNÉ POUŽITÍ",
                   "fontFamily": "$s-font",
                   "fontSize": 12,
-                  "fontWeight": "800",
+                  "fontWeight": "600",
                   "letterSpacing": 1.2
                 },
                 {
@@ -22526,8 +22527,9 @@
                               "fill": "#E5F645",
                               "content": "OFEED",
                               "fontFamily": "$s-font",
-                              "fontSize": 40,
-                              "fontWeight": "900"
+                              "fontSize": 31,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.775
                             }
                           ]
                         },
@@ -22727,8 +22729,9 @@
                               },
                               "content": "OFEED",
                               "fontFamily": "$s-font",
-                              "fontSize": 40,
-                              "fontWeight": "900"
+                              "fontSize": 31,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.775
                             }
                           ]
                         },
@@ -22789,8 +22792,9 @@
                               "fill": "#0E0F12",
                               "content": "OFEED",
                               "fontFamily": "Playfair Display",
-                              "fontSize": 40,
-                              "fontWeight": "700"
+                              "fontSize": 31,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.775
                             }
                           ]
                         },
@@ -22883,9 +22887,9 @@
                   "content": "Každý mezičas\nse počítá.",
                   "lineHeight": 1,
                   "fontFamily": "$s-font",
-                  "fontSize": 40,
-                  "fontWeight": "900",
-                  "letterSpacing": -1.6
+                  "fontSize": 31,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.775
                 },
                 {
                   "type": "text",
@@ -22931,7 +22935,7 @@
                   "cornerRadius": "$s-radius-lg",
                   "stroke": "$s-feature-line",
                   "strokeWidth": {
-                    "left": 4
+                    "left": 2
                   },
                   "layout": "vertical",
                   "gap": 14,
@@ -22968,8 +22972,8 @@
                               "content": "ŽIVĚ TEĎ",
                               "fontFamily": "$s-font",
                               "fontSize": 13,
-                              "fontWeight": "900",
-                              "letterSpacing": 1.5
+                              "fontWeight": "700",
+                              "letterSpacing": 0.8
                             }
                           ]
                         },
@@ -22996,8 +23000,8 @@
                       "lineHeight": 1.05,
                       "fontFamily": "$s-font",
                       "fontSize": 24,
-                      "fontWeight": "900",
-                      "letterSpacing": -0.6
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5
                     },
                     {
                       "type": "text",
@@ -23029,9 +23033,9 @@
                               "fill": "$s-on-feature",
                               "content": "231",
                               "fontFamily": "$s-font",
-                              "fontSize": 26,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontSize": 22,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.3
                             },
                             {
                               "type": "text",
@@ -23059,9 +23063,9 @@
                               "fill": "$s-on-feature",
                               "content": "48",
                               "fontFamily": "$s-font",
-                              "fontSize": 26,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontSize": 22,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.3
                             },
                             {
                               "type": "text",
@@ -23089,9 +23093,9 @@
                               "fill": "$s-on-feature",
                               "content": "33",
                               "fontFamily": "$s-font",
-                              "fontSize": 26,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontSize": 22,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.3
                             },
                             {
                               "type": "text",
@@ -23179,7 +23183,7 @@
                           "content": "Oblastní žebříček Vysočina",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -23246,8 +23250,8 @@
                           "content": "NEJBLIŽŠÍ ZÁVODY",
                           "fontFamily": "$s-font",
                           "fontSize": 12,
-                          "fontWeight": "800",
-                          "letterSpacing": 1.5
+                          "fontWeight": "600",
+                          "letterSpacing": 0.8
                         },
                         {
                           "type": "text",
@@ -23380,8 +23384,8 @@
                       "content": "NEDÁVNÉ VÝSLEDKY",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     },
                     {
                       "type": "text",
@@ -23427,7 +23431,7 @@
                           "content": "Podzimní Praha – 2. etapa",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -23449,7 +23453,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     },
                     {
                       "type": "icon",
@@ -23495,7 +23499,7 @@
                           "content": "Krajský přebor Jižní Morava",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -23517,7 +23521,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     },
                     {
                       "type": "icon",
@@ -23563,7 +23567,7 @@
                           "content": "Noční sprint Zlín",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -23585,7 +23589,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     },
                     {
                       "type": "icon",
@@ -23622,8 +23626,8 @@
                   "content": "PRO ORGANIZÁTORY",
                   "fontFamily": "$s-font",
                   "fontSize": 12,
-                  "fontWeight": "800",
-                  "letterSpacing": 1.5
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "text",
@@ -23636,8 +23640,8 @@
                   "lineHeight": 1.05,
                   "fontFamily": "$s-font",
                   "fontSize": 26,
-                  "fontWeight": "900",
-                  "letterSpacing": -0.8
+                  "fontWeight": "700",
+                  "letterSpacing": -0.5
                 },
                 {
                   "type": "frame",
@@ -23812,10 +23816,10 @@
                   "fontWeight": "600"
                 },
                 "sm9TG": {
-                  "fill": "$s-signal"
+                  "fill": "$s-surface"
                 },
                 "F0W2K": {
-                  "fill": "$s-on-signal"
+                  "fill": "$s-ink"
                 },
                 "j6Aii6": {
                   "fill": "$s-ink",
@@ -23890,9 +23894,9 @@
                   "content": "Každý mezičas\nse počítá.",
                   "lineHeight": 1,
                   "fontFamily": "$s-font",
-                  "fontSize": 40,
-                  "fontWeight": "900",
-                  "letterSpacing": -1.6
+                  "fontSize": 31,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.775
                 },
                 {
                   "type": "text",
@@ -23938,7 +23942,7 @@
                   "cornerRadius": "$s-radius-lg",
                   "stroke": "$s-feature-line",
                   "strokeWidth": {
-                    "left": 4
+                    "left": 2
                   },
                   "layout": "vertical",
                   "gap": 14,
@@ -23975,8 +23979,8 @@
                               "content": "ŽIVĚ TEĎ",
                               "fontFamily": "$s-font",
                               "fontSize": 13,
-                              "fontWeight": "900",
-                              "letterSpacing": 1.5
+                              "fontWeight": "700",
+                              "letterSpacing": 0.8
                             }
                           ]
                         },
@@ -24003,8 +24007,8 @@
                       "lineHeight": 1.05,
                       "fontFamily": "$s-font",
                       "fontSize": 24,
-                      "fontWeight": "900",
-                      "letterSpacing": -0.6
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5
                     },
                     {
                       "type": "text",
@@ -24036,9 +24040,9 @@
                               "fill": "$s-on-feature",
                               "content": "231",
                               "fontFamily": "$s-font",
-                              "fontSize": 26,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontSize": 22,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.3
                             },
                             {
                               "type": "text",
@@ -24066,9 +24070,9 @@
                               "fill": "$s-on-feature",
                               "content": "48",
                               "fontFamily": "$s-font",
-                              "fontSize": 26,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontSize": 22,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.3
                             },
                             {
                               "type": "text",
@@ -24096,9 +24100,9 @@
                               "fill": "$s-on-feature",
                               "content": "33",
                               "fontFamily": "$s-font",
-                              "fontSize": 26,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontSize": 22,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.3
                             },
                             {
                               "type": "text",
@@ -24186,7 +24190,7 @@
                           "content": "Oblastní žebříček Vysočina",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -24253,8 +24257,8 @@
                           "content": "NEJBLIŽŠÍ ZÁVODY",
                           "fontFamily": "$s-font",
                           "fontSize": 12,
-                          "fontWeight": "800",
-                          "letterSpacing": 1.5
+                          "fontWeight": "600",
+                          "letterSpacing": 0.8
                         },
                         {
                           "type": "text",
@@ -24387,8 +24391,8 @@
                       "content": "NEDÁVNÉ VÝSLEDKY",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     },
                     {
                       "type": "text",
@@ -24434,7 +24438,7 @@
                           "content": "Podzimní Praha – 2. etapa",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -24456,7 +24460,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     },
                     {
                       "type": "icon",
@@ -24502,7 +24506,7 @@
                           "content": "Krajský přebor Jižní Morava",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -24524,7 +24528,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     },
                     {
                       "type": "icon",
@@ -24570,7 +24574,7 @@
                           "content": "Noční sprint Zlín",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -24592,7 +24596,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     },
                     {
                       "type": "icon",
@@ -24629,8 +24633,8 @@
                   "content": "PRO ORGANIZÁTORY",
                   "fontFamily": "$s-font",
                   "fontSize": 12,
-                  "fontWeight": "800",
-                  "letterSpacing": 1.5
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8
                 },
                 {
                   "type": "text",
@@ -24643,8 +24647,8 @@
                   "lineHeight": 1.05,
                   "fontFamily": "$s-font",
                   "fontSize": 26,
-                  "fontWeight": "900",
-                  "letterSpacing": -0.8
+                  "fontWeight": "700",
+                  "letterSpacing": -0.5
                 },
                 {
                   "type": "frame",
@@ -24819,10 +24823,10 @@
                   "fontWeight": "600"
                 },
                 "sm9TG": {
-                  "fill": "$s-signal"
+                  "fill": "$s-surface"
                 },
                 "F0W2K": {
-                  "fill": "$s-on-signal"
+                  "fill": "$s-ink"
                 },
                 "j6Aii6": {
                   "fill": "$s-ink",
@@ -24921,7 +24925,7 @@
                       "content": "Mistrovství ČR ve sprintu",
                       "fontFamily": "$s-font",
                       "fontSize": 16,
-                      "fontWeight": "900",
+                      "fontWeight": "700",
                       "letterSpacing": -0.3
                     },
                     {
@@ -25019,9 +25023,9 @@
                   "id": "SryjT",
                   "name": "Tab Výsledky",
                   "height": "fill_container",
-                  "stroke": "$s-ink",
+                  "stroke": "$s-line",
                   "strokeWidth": {
-                    "bottom": 3
+                    "bottom": 1
                   },
                   "alignItems": "center",
                   "children": [
@@ -25033,7 +25037,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -25255,7 +25259,7 @@
                           "content": "Cíl",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -25447,7 +25451,7 @@
                   "name": "Row 2 Petr Svoboda",
                   "width": "fill_container",
                   "fill": "$s-surface",
-                  "stroke": "$s-ink",
+                  "stroke": "$s-line-strong",
                   "strokeWidth": {
                     "bottom": 1,
                     "left": 3
@@ -25767,7 +25771,7 @@
                       "content": "Mistrovství ČR ve sprintu",
                       "fontFamily": "$s-font",
                       "fontSize": 16,
-                      "fontWeight": "900",
+                      "fontWeight": "700",
                       "letterSpacing": -0.3
                     },
                     {
@@ -25865,9 +25869,9 @@
                   "id": "T5sLuZ",
                   "name": "Tab Výsledky",
                   "height": "fill_container",
-                  "stroke": "$s-ink",
+                  "stroke": "$s-line",
                   "strokeWidth": {
-                    "bottom": 3
+                    "bottom": 1
                   },
                   "alignItems": "center",
                   "children": [
@@ -25879,7 +25883,7 @@
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -26101,7 +26105,7 @@
                           "content": "Cíl",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -26293,7 +26297,7 @@
                   "name": "Row 2 Petr Svoboda",
                   "width": "fill_container",
                   "fill": "$s-surface",
-                  "stroke": "$s-ink",
+                  "stroke": "$s-line-strong",
                   "strokeWidth": {
                     "bottom": 1,
                     "left": 3
@@ -26613,7 +26617,7 @@
                       "content": "Mistrovství ČR ve sprintu",
                       "fontFamily": "$s-font",
                       "fontSize": 16,
-                      "fontWeight": "900",
+                      "fontWeight": "700",
                       "letterSpacing": -0.3
                     },
                     {
@@ -26731,9 +26735,9 @@
                   "id": "U4BkkJ",
                   "name": "Tab Mezičasy",
                   "height": "fill_container",
-                  "stroke": "$s-ink",
+                  "stroke": "$s-line",
                   "strokeWidth": {
-                    "bottom": 3
+                    "bottom": 1
                   },
                   "alignItems": "center",
                   "children": [
@@ -26745,7 +26749,7 @@
                       "content": "Mezičasy",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -27141,7 +27145,7 @@
                       "content": "R4 +0:48",
                       "fontFamily": "$s-font",
                       "fontSize": 11,
-                      "fontWeight": "800"
+                      "fontWeight": "600"
                     },
                     {
                       "type": "text",
@@ -27361,7 +27365,7 @@
                           "content": "R1 · 31",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -27413,7 +27417,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -27445,7 +27449,7 @@
                           "content": "R2 · 57",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -27458,7 +27462,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "900"
+                          "fontWeight": "700"
                         },
                         {
                           "type": "text",
@@ -27497,7 +27501,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -27529,7 +27533,7 @@
                           "content": "R3 · 100",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -27581,7 +27585,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -27613,7 +27617,7 @@
                           "content": "R4 · 42",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -27665,7 +27669,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -27697,7 +27701,7 @@
                           "content": "R5 · 66",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -27749,7 +27753,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -27781,7 +27785,7 @@
                           "content": "R6 · 75",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -27833,7 +27837,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -27865,7 +27869,7 @@
                           "content": "Cíl",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -27917,7 +27921,7 @@
                           "textAlign": "right",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     }
@@ -27978,8 +27982,8 @@
                   "content": "Závody",
                   "fontFamily": "$s-font",
                   "fontSize": 32,
-                  "fontWeight": "900",
-                  "letterSpacing": -1
+                  "fontWeight": "700",
+                  "letterSpacing": -0.5
                 },
                 {
                   "id": "T3JJy",
@@ -28027,7 +28031,7 @@
                               "content": "Plánované",
                               "fontFamily": "$s-font",
                               "fontSize": 13,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             }
                           ]
                         },
@@ -28219,8 +28223,8 @@
                       "content": "PROSINEC 2026",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     }
                   ]
                 },
@@ -28335,8 +28339,8 @@
                       "content": "LEDEN 2027",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     }
                   ]
                 },
@@ -28418,10 +28422,10 @@
                   "fontWeight": "600"
                 },
                 "sm9TG": {
-                  "fill": "$s-signal"
+                  "fill": "$s-surface"
                 },
                 "F0W2K": {
-                  "fill": "$s-on-signal"
+                  "fill": "$s-ink"
                 },
                 "j6Aii6": {
                   "fill": "$s-ink",
@@ -28503,9 +28507,9 @@
                       "content": "Každý mezičas\nse počítá.",
                       "lineHeight": 0.98,
                       "fontFamily": "$s-font",
-                      "fontSize": 68,
-                      "fontWeight": "900",
-                      "letterSpacing": -3
+                      "fontSize": 53,
+                      "fontWeight": "700",
+                      "letterSpacing": -1.3250000000000002
                     },
                     {
                       "type": "text",
@@ -28615,8 +28619,8 @@
                               "content": "ŽIVĚ TEĎ · 2 ZÁVODY",
                               "fontFamily": "$s-font",
                               "fontSize": 13,
-                              "fontWeight": "900",
-                              "letterSpacing": 1.5
+                              "fontWeight": "700",
+                              "letterSpacing": 0.8
                             }
                           ]
                         },
@@ -28663,9 +28667,9 @@
                               "content": "Mistrovství ČR ve sprintu",
                               "lineHeight": 1,
                               "fontFamily": "$s-font",
-                              "fontSize": 34,
-                              "fontWeight": "900",
-                              "letterSpacing": -1.2
+                              "fontSize": 28,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.5
                             },
                             {
                               "type": "text",
@@ -28700,9 +28704,9 @@
                                       "fill": "$s-on-feature",
                                       "content": "231",
                                       "fontFamily": "$s-font",
-                                      "fontSize": 30,
-                                      "fontWeight": "900",
-                                      "letterSpacing": -1
+                                      "fontSize": 22,
+                                      "fontWeight": "700",
+                                      "letterSpacing": -0.3
                                     },
                                     {
                                       "type": "text",
@@ -28730,9 +28734,9 @@
                                       "fill": "$s-on-feature",
                                       "content": "48",
                                       "fontFamily": "$s-font",
-                                      "fontSize": 30,
-                                      "fontWeight": "900",
-                                      "letterSpacing": -1
+                                      "fontSize": 22,
+                                      "fontWeight": "700",
+                                      "letterSpacing": -0.3
                                     },
                                     {
                                       "type": "text",
@@ -28760,9 +28764,9 @@
                                       "fill": "$s-on-feature",
                                       "content": "33",
                                       "fontFamily": "$s-font",
-                                      "fontSize": 30,
-                                      "fontWeight": "900",
-                                      "letterSpacing": -1
+                                      "fontSize": 22,
+                                      "fontWeight": "700",
+                                      "letterSpacing": -0.3
                                     },
                                     {
                                       "type": "text",
@@ -28843,7 +28847,7 @@
                                   "content": "H21E · průběžně",
                                   "fontFamily": "$s-font",
                                   "fontSize": 13,
-                                  "fontWeight": "800"
+                                  "fontWeight": "600"
                                 },
                                 {
                                   "type": "text",
@@ -28888,7 +28892,7 @@
                               "name": "LB Petr Svoboda",
                               "width": "fill_container",
                               "fill": "$s-surface",
-                              "stroke": "$s-ink",
+                              "stroke": "$s-line-strong",
                               "strokeWidth": {
                                 "bottom": 1,
                                 "left": 3
@@ -28995,7 +28999,7 @@
                           "content": "Oblastní žebříček Vysočina",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -29017,7 +29021,7 @@
                           "content": "Výsledky →",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     }
@@ -29050,9 +29054,9 @@
                       "id": "y7GFeE",
                       "name": "Program Head",
                       "width": "fill_container",
-                      "stroke": "$s-ink",
+                      "stroke": "$s-line",
                       "strokeWidth": {
-                        "bottom": 2
+                        "bottom": 1
                       },
                       "padding": [
                         0,
@@ -29071,8 +29075,8 @@
                           "content": "Nejbližší závody",
                           "fontFamily": "$s-font",
                           "fontSize": 28,
-                          "fontWeight": "900",
-                          "letterSpacing": -0.8
+                          "fontWeight": "700",
+                          "letterSpacing": -0.5
                         },
                         {
                           "type": "text",
@@ -29248,9 +29252,9 @@
                       "id": "iwyGc",
                       "name": "Recent Head",
                       "width": "fill_container",
-                      "stroke": "$s-ink",
+                      "stroke": "$s-line",
                       "strokeWidth": {
-                        "bottom": 2
+                        "bottom": 1
                       },
                       "padding": [
                         0,
@@ -29269,8 +29273,8 @@
                           "content": "Nedávné výsledky",
                           "fontFamily": "$s-font",
                           "fontSize": 28,
-                          "fontWeight": "900",
-                          "letterSpacing": -0.8
+                          "fontWeight": "700",
+                          "letterSpacing": -0.5
                         },
                         {
                           "type": "text",
@@ -29310,7 +29314,7 @@
                           "content": "30. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -29328,7 +29332,7 @@
                               "content": "Podzimní Praha – 2. etapa",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -29382,7 +29386,7 @@
                           "content": "29. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -29400,7 +29404,7 @@
                               "content": "Krajský přebor Jižní Morava",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -29454,7 +29458,7 @@
                           "content": "28. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -29472,7 +29476,7 @@
                               "content": "Noční sprint Zlín",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -29526,7 +29530,7 @@
                           "content": "23. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -29544,7 +29548,7 @@
                               "content": "Memoriál Jiřího Kubíka",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -29604,8 +29608,8 @@
                       "content": "PRO ORGANIZÁTORY",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     },
                     {
                       "type": "text",
@@ -29617,9 +29621,9 @@
                       "content": "Od přihlášky po cílovou čáru.",
                       "lineHeight": 1,
                       "fontFamily": "$s-font",
-                      "fontSize": 44,
-                      "fontWeight": "900",
-                      "letterSpacing": -1.6
+                      "fontSize": 34,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.8500000000000001
                     },
                     {
                       "id": "we9Ea",
@@ -29676,7 +29680,7 @@
                           "content": "Přihlášky a platby",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -29728,7 +29732,7 @@
                           "content": "Startovní listiny",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -29780,7 +29784,7 @@
                           "content": "Živé výsledky",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -29832,7 +29836,7 @@
                           "content": "OFEED Board",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -29976,9 +29980,9 @@
                           "content": "Mistrovství ČR ve sprintu",
                           "lineHeight": 1,
                           "fontFamily": "$s-font",
-                          "fontSize": 48,
-                          "fontWeight": "900",
-                          "letterSpacing": -2
+                          "fontSize": 37,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.925
                         },
                         {
                           "type": "text",
@@ -30064,9 +30068,9 @@
                       "id": "ntqtP",
                       "name": "Tab Výsledky",
                       "height": "fill_container",
-                      "stroke": "$s-ink",
+                      "stroke": "$s-line",
                       "strokeWidth": {
-                        "bottom": 3
+                        "bottom": 1
                       },
                       "alignItems": "center",
                       "children": [
@@ -30078,7 +30082,7 @@
                           "content": "Výsledky",
                           "fontFamily": "$s-font",
                           "fontSize": 16,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -30214,8 +30218,8 @@
                       "content": "KATEGORIE",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     },
                     {
                       "id": "D6Gvcl",
@@ -30237,7 +30241,7 @@
                       "name": "Rail H21E",
                       "width": "fill_container",
                       "height": 40,
-                      "fill": "$s-ink",
+                      "fill": "$s-surface",
                       "cornerRadius": "$s-radius",
                       "padding": [
                         0,
@@ -30250,17 +30254,17 @@
                           "type": "text",
                           "id": "BBlFd",
                           "name": "Rail Cat",
-                          "fill": "$s-bg",
+                          "fill": "$s-ink",
                           "content": "H21E",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
                           "id": "R8vTX9",
                           "name": "Rail Count",
-                          "fill": "$s-bg",
+                          "fill": "$s-muted",
                           "content": "52",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
@@ -30291,7 +30295,7 @@
                           "content": "D21E",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30328,7 +30332,7 @@
                           "content": "H20",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30365,7 +30369,7 @@
                           "content": "D20",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30402,7 +30406,7 @@
                           "content": "H35",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30439,7 +30443,7 @@
                           "content": "D35",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30476,7 +30480,7 @@
                           "content": "H45",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30513,7 +30517,7 @@
                           "content": "D45",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30550,7 +30554,7 @@
                           "content": "H55",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30587,7 +30591,7 @@
                           "content": "D55",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -30634,8 +30638,8 @@
                               "content": "H21E",
                               "fontFamily": "$s-font",
                               "fontSize": 28,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontWeight": "700",
+                              "letterSpacing": -0.5
                             },
                             {
                               "type": "text",
@@ -30733,7 +30737,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -30746,7 +30750,7 @@
                               "content": "Závodník",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -30759,7 +30763,7 @@
                               "content": "Klub",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -30773,7 +30777,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -30787,7 +30791,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -30801,7 +30805,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -30815,7 +30819,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -30829,7 +30833,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             }
                           ]
@@ -30863,7 +30867,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -30875,7 +30879,7 @@
                               "content": "Jan Novák",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -30939,7 +30943,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -30963,10 +30967,10 @@
                           "width": "fill_container",
                           "height": 48,
                           "fill": "$s-surface",
-                          "stroke": "$s-ink",
+                          "stroke": "$s-line-strong",
                           "strokeWidth": {
                             "bottom": 1,
-                            "left": 3
+                            "left": 2
                           },
                           "gap": 16,
                           "padding": [
@@ -30986,7 +30990,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -30998,7 +31002,7 @@
                               "content": "Petr Svoboda",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31062,7 +31066,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31108,7 +31112,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31120,7 +31124,7 @@
                               "content": "Tomáš Dvořák ★",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31184,7 +31188,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31230,7 +31234,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31242,7 +31246,7 @@
                               "content": "Martin Král",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31306,7 +31310,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31352,7 +31356,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31364,7 +31368,7 @@
                               "content": "Ondřej Beneš",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31428,7 +31432,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31474,7 +31478,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31486,7 +31490,7 @@
                               "content": "Jakub Malý",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31550,7 +31554,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31596,7 +31600,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31608,7 +31612,7 @@
                               "content": "Lukáš Horák",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31672,7 +31676,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31718,7 +31722,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31730,7 +31734,7 @@
                               "content": "Vojtěch Kučera",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31794,7 +31798,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31840,7 +31844,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31852,7 +31856,7 @@
                               "content": "David Černý",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31916,7 +31920,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -31962,7 +31966,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -31974,7 +31978,7 @@
                               "content": "Filip Veselý",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -32038,7 +32042,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -32115,9 +32119,9 @@
                       "content": "Každý mezičas\nse počítá.",
                       "lineHeight": 0.98,
                       "fontFamily": "$s-font",
-                      "fontSize": 68,
-                      "fontWeight": "900",
-                      "letterSpacing": -3
+                      "fontSize": 53,
+                      "fontWeight": "700",
+                      "letterSpacing": -1.3250000000000002
                     },
                     {
                       "type": "text",
@@ -32227,8 +32231,8 @@
                               "content": "ŽIVĚ TEĎ · 2 ZÁVODY",
                               "fontFamily": "$s-font",
                               "fontSize": 13,
-                              "fontWeight": "900",
-                              "letterSpacing": 1.5
+                              "fontWeight": "700",
+                              "letterSpacing": 0.8
                             }
                           ]
                         },
@@ -32275,9 +32279,9 @@
                               "content": "Mistrovství ČR ve sprintu",
                               "lineHeight": 1,
                               "fontFamily": "$s-font",
-                              "fontSize": 34,
-                              "fontWeight": "900",
-                              "letterSpacing": -1.2
+                              "fontSize": 28,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.5
                             },
                             {
                               "type": "text",
@@ -32312,9 +32316,9 @@
                                       "fill": "$s-on-feature",
                                       "content": "231",
                                       "fontFamily": "$s-font",
-                                      "fontSize": 30,
-                                      "fontWeight": "900",
-                                      "letterSpacing": -1
+                                      "fontSize": 22,
+                                      "fontWeight": "700",
+                                      "letterSpacing": -0.3
                                     },
                                     {
                                       "type": "text",
@@ -32342,9 +32346,9 @@
                                       "fill": "$s-on-feature",
                                       "content": "48",
                                       "fontFamily": "$s-font",
-                                      "fontSize": 30,
-                                      "fontWeight": "900",
-                                      "letterSpacing": -1
+                                      "fontSize": 22,
+                                      "fontWeight": "700",
+                                      "letterSpacing": -0.3
                                     },
                                     {
                                       "type": "text",
@@ -32372,9 +32376,9 @@
                                       "fill": "$s-on-feature",
                                       "content": "33",
                                       "fontFamily": "$s-font",
-                                      "fontSize": 30,
-                                      "fontWeight": "900",
-                                      "letterSpacing": -1
+                                      "fontSize": 22,
+                                      "fontWeight": "700",
+                                      "letterSpacing": -0.3
                                     },
                                     {
                                       "type": "text",
@@ -32455,7 +32459,7 @@
                                   "content": "H21E · průběžně",
                                   "fontFamily": "$s-font",
                                   "fontSize": 13,
-                                  "fontWeight": "800"
+                                  "fontWeight": "600"
                                 },
                                 {
                                   "type": "text",
@@ -32500,7 +32504,7 @@
                               "name": "LB Petr Svoboda",
                               "width": "fill_container",
                               "fill": "$s-surface",
-                              "stroke": "$s-ink",
+                              "stroke": "$s-line-strong",
                               "strokeWidth": {
                                 "bottom": 1,
                                 "left": 3
@@ -32607,7 +32611,7 @@
                           "content": "Oblastní žebříček Vysočina",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -32629,7 +32633,7 @@
                           "content": "Výsledky →",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     }
@@ -32662,9 +32666,9 @@
                       "id": "fvg8L",
                       "name": "Program Head",
                       "width": "fill_container",
-                      "stroke": "$s-ink",
+                      "stroke": "$s-line",
                       "strokeWidth": {
-                        "bottom": 2
+                        "bottom": 1
                       },
                       "padding": [
                         0,
@@ -32683,8 +32687,8 @@
                           "content": "Nejbližší závody",
                           "fontFamily": "$s-font",
                           "fontSize": 28,
-                          "fontWeight": "900",
-                          "letterSpacing": -0.8
+                          "fontWeight": "700",
+                          "letterSpacing": -0.5
                         },
                         {
                           "type": "text",
@@ -32860,9 +32864,9 @@
                       "id": "xjjBb",
                       "name": "Recent Head",
                       "width": "fill_container",
-                      "stroke": "$s-ink",
+                      "stroke": "$s-line",
                       "strokeWidth": {
-                        "bottom": 2
+                        "bottom": 1
                       },
                       "padding": [
                         0,
@@ -32881,8 +32885,8 @@
                           "content": "Nedávné výsledky",
                           "fontFamily": "$s-font",
                           "fontSize": 28,
-                          "fontWeight": "900",
-                          "letterSpacing": -0.8
+                          "fontWeight": "700",
+                          "letterSpacing": -0.5
                         },
                         {
                           "type": "text",
@@ -32922,7 +32926,7 @@
                           "content": "30. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -32940,7 +32944,7 @@
                               "content": "Podzimní Praha – 2. etapa",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -32994,7 +32998,7 @@
                           "content": "29. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -33012,7 +33016,7 @@
                               "content": "Krajský přebor Jižní Morava",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -33066,7 +33070,7 @@
                           "content": "28. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -33084,7 +33088,7 @@
                               "content": "Noční sprint Zlín",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -33138,7 +33142,7 @@
                           "content": "23. 11.",
                           "fontFamily": "$s-font",
                           "fontSize": 14,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
@@ -33156,7 +33160,7 @@
                               "content": "Memoriál Jiřího Kubíka",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -33216,8 +33220,8 @@
                       "content": "PRO ORGANIZÁTORY",
                       "fontFamily": "$s-font",
                       "fontSize": 13,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     },
                     {
                       "type": "text",
@@ -33229,9 +33233,9 @@
                       "content": "Od přihlášky po cílovou čáru.",
                       "lineHeight": 1,
                       "fontFamily": "$s-font",
-                      "fontSize": 44,
-                      "fontWeight": "900",
-                      "letterSpacing": -1.6
+                      "fontSize": 34,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.8500000000000001
                     },
                     {
                       "id": "iR4XK",
@@ -33288,7 +33292,7 @@
                           "content": "Přihlášky a platby",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -33340,7 +33344,7 @@
                           "content": "Startovní listiny",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -33392,7 +33396,7 @@
                           "content": "Živé výsledky",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -33444,7 +33448,7 @@
                           "content": "OFEED Board",
                           "fontFamily": "$s-font",
                           "fontSize": 18,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -33588,9 +33592,9 @@
                           "content": "Mistrovství ČR ve sprintu",
                           "lineHeight": 1,
                           "fontFamily": "$s-font",
-                          "fontSize": 48,
-                          "fontWeight": "900",
-                          "letterSpacing": -2
+                          "fontSize": 37,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.925
                         },
                         {
                           "type": "text",
@@ -33676,9 +33680,9 @@
                       "id": "UKnhm",
                       "name": "Tab Výsledky",
                       "height": "fill_container",
-                      "stroke": "$s-ink",
+                      "stroke": "$s-line",
                       "strokeWidth": {
-                        "bottom": 3
+                        "bottom": 1
                       },
                       "alignItems": "center",
                       "children": [
@@ -33690,7 +33694,7 @@
                           "content": "Výsledky",
                           "fontFamily": "$s-font",
                           "fontSize": 16,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         }
                       ]
                     },
@@ -33826,8 +33830,8 @@
                       "content": "KATEGORIE",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
-                      "fontWeight": "800",
-                      "letterSpacing": 1.5
+                      "fontWeight": "600",
+                      "letterSpacing": 0.8
                     },
                     {
                       "id": "ZqheL",
@@ -33849,7 +33853,7 @@
                       "name": "Rail H21E",
                       "width": "fill_container",
                       "height": 40,
-                      "fill": "$s-ink",
+                      "fill": "$s-surface",
                       "cornerRadius": "$s-radius",
                       "padding": [
                         0,
@@ -33862,17 +33866,17 @@
                           "type": "text",
                           "id": "ZQdL0",
                           "name": "Rail Cat",
-                          "fill": "$s-bg",
+                          "fill": "$s-ink",
                           "content": "H21E",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
                           "id": "GXtm9",
                           "name": "Rail Count",
-                          "fill": "$s-bg",
+                          "fill": "$s-muted",
                           "content": "52",
                           "fontFamily": "$s-font",
                           "fontSize": 13,
@@ -33903,7 +33907,7 @@
                           "content": "D21E",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -33940,7 +33944,7 @@
                           "content": "H20",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -33977,7 +33981,7 @@
                           "content": "D20",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -34014,7 +34018,7 @@
                           "content": "H35",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -34051,7 +34055,7 @@
                           "content": "D35",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -34088,7 +34092,7 @@
                           "content": "H45",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -34125,7 +34129,7 @@
                           "content": "D45",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -34162,7 +34166,7 @@
                           "content": "H55",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -34199,7 +34203,7 @@
                           "content": "D55",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
-                          "fontWeight": "800"
+                          "fontWeight": "600"
                         },
                         {
                           "type": "text",
@@ -34246,8 +34250,8 @@
                               "content": "H21E",
                               "fontFamily": "$s-font",
                               "fontSize": 28,
-                              "fontWeight": "900",
-                              "letterSpacing": -0.8
+                              "fontWeight": "700",
+                              "letterSpacing": -0.5
                             },
                             {
                               "type": "text",
@@ -34345,7 +34349,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -34358,7 +34362,7 @@
                               "content": "Závodník",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -34371,7 +34375,7 @@
                               "content": "Klub",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -34385,7 +34389,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -34399,7 +34403,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -34413,7 +34417,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -34427,7 +34431,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             },
                             {
@@ -34441,7 +34445,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
-                              "fontWeight": "800",
+                              "fontWeight": "600",
                               "letterSpacing": 0.6
                             }
                           ]
@@ -34475,7 +34479,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -34487,7 +34491,7 @@
                               "content": "Jan Novák",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34551,7 +34555,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34575,10 +34579,10 @@
                           "width": "fill_container",
                           "height": 48,
                           "fill": "$s-surface",
-                          "stroke": "$s-ink",
+                          "stroke": "$s-line-strong",
                           "strokeWidth": {
                             "bottom": 1,
-                            "left": 3
+                            "left": 2
                           },
                           "gap": 16,
                           "padding": [
@@ -34598,7 +34602,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -34610,7 +34614,7 @@
                               "content": "Petr Svoboda",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34674,7 +34678,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34720,7 +34724,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -34732,7 +34736,7 @@
                               "content": "Tomáš Dvořák ★",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34796,7 +34800,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34842,7 +34846,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -34854,7 +34858,7 @@
                               "content": "Martin Král",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34918,7 +34922,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -34964,7 +34968,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -34976,7 +34980,7 @@
                               "content": "Ondřej Beneš",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35040,7 +35044,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35086,7 +35090,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -35098,7 +35102,7 @@
                               "content": "Jakub Malý",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35162,7 +35166,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35208,7 +35212,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -35220,7 +35224,7 @@
                               "content": "Lukáš Horák",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35284,7 +35288,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35330,7 +35334,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -35342,7 +35346,7 @@
                               "content": "Vojtěch Kučera",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35406,7 +35410,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35452,7 +35456,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -35464,7 +35468,7 @@
                               "content": "David Černý",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35528,7 +35532,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35574,7 +35578,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 18,
-                              "fontWeight": "900"
+                              "fontWeight": "700"
                             },
                             {
                               "type": "text",
@@ -35586,7 +35590,7 @@
                               "content": "Filip Veselý",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35650,7 +35654,7 @@
                               "textAlign": "right",
                               "fontFamily": "$s-font",
                               "fontSize": 15,
-                              "fontWeight": "800"
+                              "fontWeight": "600"
                             },
                             {
                               "type": "text",
@@ -35871,7 +35875,7 @@
           }
         },
         {
-          "value": "#E5F645",
+          "value": "#F5F5F5",
           "theme": {
             "mode": "dark"
           }
@@ -35933,13 +35937,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#F3FCC6",
+          "value": "#F7F9E6",
           "theme": {
             "mode": "light"
           }
         },
         {
-          "value": "#262909",
+          "value": "#1E2010",
           "theme": {
             "mode": "dark"
           }
@@ -36166,7 +36170,7 @@
       "type": "color",
       "value": [
         {
-          "value": "#E5F645",
+          "value": "#F4F3F1",
           "theme": {
             "mode": "light"
           }
@@ -36200,13 +36204,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#0E0F12",
+          "value": "#E2E1DE",
           "theme": {
             "mode": "light"
           }
         },
         {
-          "value": "#E5F645",
+          "value": "#2C2E31",
           "theme": {
             "mode": "dark"
           }

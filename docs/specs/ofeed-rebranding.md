@@ -31,8 +31,9 @@ and similarity risks are recorded on the `Brand Exploration` page.
   mono, at 16 px and as a maskable icon.
 - Palette (OKLCH): Ink `oklch(0.17 0.005 260)`, Paper `oklch(0.99 0 0)`,
   Stone `oklch(0.965 0.003 100)`, Graphite `oklch(0.48 0.01 260)`, Signal
-  `oklch(0.93 0.19 115)`. Signal is a surface and dark-theme accent only, never
-  text on a light background. Overprint magenta `oklch(0.50 0.20 340)` is kept
+  `oklch(0.93 0.19 115)`. Signal is reserved for the symbol's split segment
+  in dark contexts and very small accents; it is never a large surface and
+  never text on a light background. The interface stays neutral and quiet. Overprint magenta `oklch(0.50 0.20 340)` is kept
   as a data colour for course legs in split charts.
 - Status colours are separate from brand colours and always paired with an
   icon and a text label: LIVE, UPCOMING, DONE, DRAFT, OFFLINE, RECONNECTING,
