@@ -18,6 +18,7 @@ import { startIdempotencyCleanup } from './modules/idempotency/idempotency-clean
 import { startBankSyncLogCleanup } from './modules/bank/bank-sync-log-cleanup.js';
 import { startBankPushDelivery } from './modules/bank/bank-push-delivery.js';
 import { createExpoPushSender } from './modules/bank/expo-push.js';
+import { startRegistrationRefresh } from './modules/registration/registration-refresh.js';
 
 import app from './app.js';
 
@@ -62,6 +63,9 @@ const stopBankPushDelivery = startBankPushDelivery(
   createExpoPushSender(env.EXPO_ACCESS_TOKEN || undefined),
   (error) => logger.error('Bank push delivery failed', { error }),
 );
+const stopRegistrationRefresh = startRegistrationRefresh(prisma, (error) =>
+  logger.error('Registration refresh failed', { error }),
+);
 const disposeGraphQLWebSocket = attachGraphQLWebSocketServer(httpServer);
 const gracefulShutdown = createGracefulShutdown({
   server: httpServer,
@@ -76,6 +80,7 @@ const gracefulShutdown = createGracefulShutdown({
     await stopIdempotencyCleanup();
     await stopBankSyncLogCleanup();
     await stopBankPushDelivery();
+    await stopRegistrationRefresh();
     await disposeGraphQLWebSocket();
   },
   prisma,

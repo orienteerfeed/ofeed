@@ -63,3 +63,12 @@ Organizer ARES lookup uses owner/admin-protected `searchOrganizerAres(eventId, n
 and `organizerAres(eventId, companyId)` GraphQL queries. Organizer output adds
 optional `aresVerifiedAt` (server-generated on save after matching ARES); input
 never accepts verification metadata. Club codes are removed from organizer contracts.
+
+
+## Changelog acknowledgement
+
+`PATCH /rest/v1/events/{eventId}/changelog/{protocolId}/processed` is the REST
+counterpart of GraphQL `markChangelogProcessed`. Send
+`{"processedByType":"INTEGRATION","processedBySource":"quickevent"}` to acknowledge
+an entry. The state is returned in `results.data`; retries preserve the timestamp
+and attribution. See `/reference` and the [feature spec](../specs/changelog-processing-rest.md).

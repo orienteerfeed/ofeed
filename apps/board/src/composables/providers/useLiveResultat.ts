@@ -117,9 +117,7 @@ export function useLiveResultat() {
     fetchEnabled: Ref<boolean>
   }) => {
     const lastHash = ref<string>()
-    const enabled = computed(() =>
-      typeof fetchEnabled === 'undefined' ? true : fetchEnabled.value
-    )
+    const enabled = computed(() => fetchEnabled?.value ?? true)
     const { status, data: rawAthletes } = useQuery<RawAthlete[]>({
       queryKey: ['athletes', 'liveResultat', competition.id, category.id],
       queryFn: async () => {

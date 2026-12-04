@@ -18,7 +18,20 @@ Successful pushes to `develop` run CI and deploy the exact build to
 uses image digests and a versioned Helm chart, then updates the GitOps
 `deploy/dev` branch. See [deployment setup](docs/DEPLOYMENT_ARGOCD.md) for the
 required SSH deploy key, read-only Argo CD token and environment prerequisites.
-Stable releases continue to use `main` and `vX.Y.Z` tags.
+Stable releases continue to use `main` and `vX.Y.Z` tags. To publish an RC, run
+the **Release** workflow manually on `develop` after CI succeeds on that commit,
+and choose the intended release type. This publishes a GitHub prerelease with a
+`vX.Y.Z-rc.N` tag without replacing the stable release. Keep the release type
+consistent for candidates of the same version. The regular dev deploy still
+uses its commit-specific images; RC tags do not run the stable image publishing
+workflow or deploy to production.
+
+To protect these tags, configure separate GitHub tag rulesets for `v*-rc.*`
+and `v*` excluding `v*-*`. Protect both from updates and deletions. Before
+restricting tag creation, verify the release token's identity and grant the
+intended release actor a bypass for creation only, in a separate ruleset, so
+existing tags stay protected. Tag patterns do not establish which branch a
+commit comes from; the Release workflow enforces that separation.
 
 ## How It Works
 
@@ -47,10 +60,12 @@ owners of new entry orders and received payments. The bell and `/notifications`
 share read state across devices and retain history for 90 days. Live updates use
 the existing Redis fan-out, with periodic database reconciliation as a fallback.
 
-[Competitor favorites](docs/specs/competitor-favorites.md) add stars in result
-lists and a Favorites tab per event. Signed-in spectators save their selection
-across devices and receive observed start/radio/finish/readout and result changes
-in the inbox; guests keep their selection locally in the browser.
+[Competitor favorites](docs/specs/competitor-favorites.md) are available through
+desktop stars and by tapping a competitor's name on mobile. The event page
+shows Favorites among the event actions once a competitor is selected.
+Signed-in spectators save their selection across devices and receive observed
+start/radio/finish/readout and result changes in the inbox. Guests keep their
+selection locally in the browser.
 
 Registered athlete selections also [persist across events](docs/specs/registration-follows.md)
 by registration number and source. Manage them under Profile → Following, where
@@ -330,62 +345,44 @@ An example Compose-only file is provided as [`.env.example`](./.env.example). Ke
 
 ### Automated versioning and GitHub releases
 
-Releases are automated from `main` via `semantic-release`
-(`.github/workflows/release.yaml`), but only when a release is explicitly
-requested.
+- A green push to `main` (normally a merged PR) automatically publishes
+  `vX.Y.Z` if there is release intent. A docs/chore-only merge does not release
+  by default.
+- Manually run **Release** on `develop` to publish `vX.Y.Z-rc.N` on the tested
+  commit. Use `auto` or an explicit release type. A DEV deployment check can
+  fail separately; the RC still requires passing validation and deployment
+  contract tests for the exact commit.
+- Conventional Commits select the level: `fix` = patch, `feat` = minor, and
+  `!` / `BREAKING CHANGE` = major. The existing `release:patch`,
+  `release:minor`, `release:major` PR labels and `Release-Type:` trailers are
+  fallbacks. If multiple fallback hints apply, the highest wins.
+- CI drafts a GitHub Release, publishes and verifies all four images, then
+  publishes the Release. The stable workflow opens a PR to roll the curated
+  `CHANGELOG.md` Unreleased section into the version and sync `package.json`.
+  It does not push directly to `main`. Merge the sync PR and bring `main`
+  back into `develop`. RCs leave Unreleased intact.
+- If an image job fails, rerun it on the same release; a published version is
+  reused only if provenance points to the same SHA and both platforms exist.
+  Never move a tag. Neither channel deploys production.
 
-You can request a release in three ways:
-
-- label a PR with one of `release:patch`, `release:minor`, `release:major`
-- add `Release-Type: patch|minor|major` to the commit body when pushing directly
-  to `main`
-- use `workflow_dispatch` and select the desired release type manually
-
-You can also use a commit marker like `[release:patch]`, but the
-`Release-Type:` trailer is preferred because it keeps the subject line clean.
-
-When a requested release reaches `main`, the workflow:
-
-- calculates the next version from the requested release type
-- creates git tag `vX.Y.Z`
-- creates GitHub Release
-- if needed, opens or updates a follow-up PR that syncs the root `package.json`
-  version to the released tag
-
-Because `main` is protected and changes must go through a pull request, the
-workflow does not push generated release commits directly back to `main`.
-Automated release notes live on the GitHub Release; keep `CHANGELOG.md`
-maintained manually when you want a repository-local summary.
-
-If no explicit release request is present, the workflow exits without creating a
-new version.
-
-Note:
-
-- set optional secret `RELEASE_PLEASE_TOKEN` (PAT) to allow tag/release events to trigger downstream workflows (for example Docker publish). If it is not set, workflow falls back to `GITHUB_TOKEN`.
-
-Example direct push with explicit patch release:
-
-```bash
-git commit -m "fix(auth): handle invalid refresh token" -m "Release-Type: patch"
-git push origin main
-```
+Before rollout, a repository administrator must activate
+[`protect-release-tags`](.github/rulesets/protect-release-tags.json) in
+**Settings → Rules → Rulesets**. It protects updates and deletions of both tag
+formats, without bypasses. Creation remains available to repository writers
+and automation; to reserve creation for a GitHub App, use a separate ruleset
+and configure a dedicated release identity before turning it on. The pipeline
+uses the built-in token. The optional existing `RELEASE_PLEASE_TOKEN` is used
+only for the metadata PR, to allow its CI to start normally. If omitted, allow
+Actions to create PRs and use the repository approval/CI flow for bot PRs.
 
 ### Docker image publishing
 
-Docker images are published by `.github/workflows/publish-images-ghcr.yaml` only
-for a release tag in the exact form `vX.Y.Z`. Each published image is a
-multi-platform manifest for `linux/amd64` and `linux/arm64`, and has exactly
-one release tag without the `v` prefix:
-
-- `ghcr.io/orienteerfeed/ofeed/server:X.Y.Z`
-- `ghcr.io/orienteerfeed/ofeed/ops:X.Y.Z` for `prisma migrate deploy`
-- `ghcr.io/orienteerfeed/ofeed/client:X.Y.Z`
-- `ghcr.io/orienteerfeed/ofeed/board:X.Y.Z`
-
-The packages are public. Each image carries OCI source/version labels, an SBOM,
-and a build provenance attestation. Set the package visibility to **Public** in
-GitHub Packages after its first publication.
+The release workflow calls `.github/workflows/publish-images-ghcr.yaml`
+directly for either release channel. The public GHCR packages
+`ghcr.io/orienteerfeed/ofeed/{server,ops,client,board}` use tags `X.Y.Z`
+or `X.Y.Z-rc.N` (without `v`), with `linux/amd64`, `linux/arm64`,
+provenance and SBOM. Set new package visibility to **Public** in GitHub
+Packages. See the [GHCR retention policy](docs/specs/ghcr-image-retention.md).
 
 Client and board images are environment-neutral: public browser configuration
 is generated as `/runtime-config.js` when the container starts. Set only the

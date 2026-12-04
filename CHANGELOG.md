@@ -8,6 +8,18 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- Publish stable releases after green main CI and RCs on demand from develop.
+  Publish matching GHCR images, protect release tags, and roll stable release
+  notes into the changelog through a pull request.
+
+- Show provider logos and localized sign-in labels on the sign-in page.
+
+- Open competitor favorites from the event actions after the first selection.
+  Tap a competitor's name on mobile to manage favorites without widening the
+  results table. Refs #293.
+
 ### Fixed
 
 - Run the local development database on MariaDB 11.4 (LTS) in a named Docker
@@ -38,6 +50,20 @@ and this project adheres to
   license server-side from the matching cached federation registration.
 
 ### Added
+
+- Document REST acknowledgement of event changelog entries for integrations in
+  `/reference`, sharing the same processing logic as GraphQL. Refs #370.
+
+- Publish GitHub release candidates from `develop` on demand after green CI.
+  RC tags are separate from stable tags and leave automatic dev deployments unchanged.
+
+- Show read-only ORIS registrations and a verified identity badge in the
+  user profile. Automatically refresh current-season registrations. Refs #694.
+
+- Switch between all split results and a duel with side-by-side leg times,
+  cumulative times, ranks and text highlighting for the largest relative losses.
+  The duel opens with a runner picker and preselects an unambiguous match
+  from the signed-in user's linked ORIS account. Refs #694.
 
 - Enable autonomous Codex Git/GitHub development and network access, including
   feature commits, pushes, PR creation and worktrees, with approval boundaries

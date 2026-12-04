@@ -6,14 +6,16 @@ import {
   hasDisplayableCourseLength,
 } from '@/lib/course-info';
 import { formatDateTime, getLocaleKey } from '@/lib/date';
+import { useUser } from '@/hooks/useAuth';
 import { gql } from '@apollo/client';
 import { useQuery, useSubscription } from '@apollo/client/react';
 import { TFunction } from 'i18next';
-import { Mountain, Route } from 'lucide-react';
+import { ChartLine, Mountain, Route, Swords, Table2 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EventCategorySwitcher } from './EventCategorySwitcher';
 import { SplitChart } from './SplitChart';
+import { SplitDuel } from './SplitDuel';
 import { SplitTable } from './SplitTable';
 
 // GraphQL subscription
@@ -134,6 +136,8 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
   onClassChange,
 }) => {
   const { i18n } = useTranslation();
+  const user = useUser();
+  const [view, setView] = useState('table');
   const [competitors, setCompetitors] = useState<Competitor[]>([]);
 
   const {
@@ -282,6 +286,10 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
       loading &&
       competitors.length === 0);
   const splitDataError = splitPublicationStatus?.isAccessible ? error : null;
+  const courseControlCodes =
+    courseDistancesData?.splitCourseDistances?.controls.map(
+      control => control.controlCode
+    );
 
   const getPublicationAlertTitle = () => {
     if (splitPublicationStatus?.reason === 'DISABLED') {
@@ -340,20 +348,30 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
 
   return (
     <div className="space-y-4">
-      <Tabs defaultValue="table" className="w-full">
+      <Tabs value={view} onValueChange={setView} className="w-full">
         <div className="sticky top-0 z-10 bg-background border-b border-border pb-2 mb-2">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <TabsList className="flex h-7 items-center gap-1 rounded-md bg-muted p-0">
               <TabsTrigger
                 className="h-7 px-2 py-0 gap-1 rounded-md text-xs font-medium transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow data-[state=active]:hover:bg-primary/90 data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground"
                 value="table"
               >
-                {t('Pages.Event.Splits.Table', 'Tabulka')}
+                <Table2 aria-hidden="true" className="size-3.5" />
+                {t('Pages.Event.Splits.AllCompetitors')}
+              </TabsTrigger>
+              <TabsTrigger
+                className="h-7 px-2 py-0 gap-1 rounded-md text-xs font-medium transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow data-[state=active]:hover:bg-primary/90 data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground"
+                value="duel"
+                disabled={!splitPublicationStatus?.isAccessible}
+              >
+                <Swords aria-hidden="true" className="size-3.5" />
+                {t('Pages.Event.Splits.Duel.Title')}
               </TabsTrigger>
               <TabsTrigger
                 className="h-7 px-2 py-0 gap-1 rounded-md text-xs font-medium transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow data-[state=active]:hover:bg-primary/90 data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground"
                 value="chart"
               >
+                <ChartLine aria-hidden="true" className="size-3.5" />
                 {t('Pages.Event.Splits.Chart', 'Graf')}
               </TabsTrigger>
             </TabsList>
@@ -415,12 +433,26 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
             <TabsContent value="table" className="mt-4">
               <SplitTable
                 competitors={competitors}
-                courseControlCodes={courseDistancesData?.splitCourseDistances?.controls.map(
-                  control => control.controlCode
-                )}
+                courseControlCodes={courseControlCodes}
                 isLoading={splitDataLoading}
                 error={splitDataError ?? splitPublicationError}
               />
+            </TabsContent>
+
+            <TabsContent
+              value="duel"
+              forceMount
+              className="mt-4 data-[state=inactive]:hidden"
+            >
+              {splitPublicationStatus?.isAccessible && (
+                <SplitDuel
+                  key={`${selectedClass}:${user?.id ?? 'guest'}`}
+                  competitors={competitors}
+                  courseCodes={courseControlCodes}
+                  classId={selectedClass}
+                  active={view === 'duel'}
+                />
+              )}
             </TabsContent>
 
             <TabsContent value="chart" className="mt-4">

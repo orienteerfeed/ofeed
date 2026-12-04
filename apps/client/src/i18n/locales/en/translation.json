@@ -1490,6 +1490,20 @@
         }
       },
       "Splits": {
+        "AllCompetitors": "All",
+        "Duel": {
+          "LegTime": "Leg time",
+          "CumulativeTime": "Cumulative time",
+          "SelectCompetitors": "Select runners",
+          "NeedsCompetitors": "A duel requires at least two runners in the class.",
+          "ClearSelection": "Clear selection",
+          "Title": "Duel",
+          "Search": "Search by runner or club",
+          "NoMatches": "No matching runners",
+          "SelectAnother": "Select another runner to compare.",
+          "Leg": "Leg",
+          "LargestLoss": "Largest percentage loss"
+        },
         "ChartTitle": "Race progression (time loss to leader)",
         "ChartTitleFastest": "Race progression (time loss to fastest time)",
         "CompareTo": "Compare to",
@@ -1978,6 +1992,23 @@
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Registrations",
+        "Description": "Registration numbers from ORIS.",
+        "VerifiedIdentity": "Verified identity",
+        "Empty": "There are no verified ORIS registrations for the current season.",
+        "LinkOris": "Link your ORIS account under Security to see your registrations.",
+        "Loading": "Loading registrations…",
+        "Error": "Could not load registrations.",
+        "Season": "Season {{year}}",
+        "CheckedAt": "Checked {{date}}",
+        "Sports": {
+          "OB": "Foot orienteering (OB)",
+          "LOB": "Ski orienteering (LOB)",
+          "MTBO": "Mountain bike orienteering (MTBO)",
+          "TRAIL": "Trail orienteering (Trail-O)"
+        }
+      },
       "MyEntries": {
         "Title": "My entries",
         "Description": "Here you can find all your entries and changes made to event registrations. You can view them, edit them, or track their status."
@@ -2346,6 +2377,7 @@
     "RevocationDelay": "Revoked devices can use an existing access token for up to 15 minutes."
   },
   "Sso": {
+    "SignInAction": "Sign in with",
     "ContinueWith": "Continue with {{provider}}",
     "StartFailed": "Could not start sign-in",
     "Completing": "Completing sign-in…",

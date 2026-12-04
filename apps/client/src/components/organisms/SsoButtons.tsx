@@ -1,3 +1,5 @@
+import googleLogo from '@/assets/icons/google-sign-in.png';
+import orisLogo from '@/assets/icons/oris_icon.svg';
 import { Button } from '@/components/ui/button';
 import { useApi } from '@/hooks/useApi';
 import { ENDPOINTS } from '@/lib/api/endpoints';
@@ -22,7 +24,11 @@ export function useSsoProviders() {
   return data?.data.providers ?? [];
 }
 
-export function SsoButtons() {
+export function SsoButtons({
+  showProviderLogos = false,
+}: {
+  showProviderLogos?: boolean;
+}) {
   const { t } = useTranslation(['translation', 'common']);
   const providers = useSsoProviders();
   const [pending, setPending] = useState<string | null>(null);
@@ -58,21 +64,43 @@ export function SsoButtons() {
           </span>
         </div>
       </div>
-      {providers.map(provider => (
-        <Button
-          key={provider}
-          type="button"
-          variant="outline"
-          size="lg"
-          className="w-full"
-          disabled={pending !== null}
-          onClick={() => void start(provider)}
-        >
-          {t('Sso.ContinueWith', {
-            provider: SSO_PROVIDER_LABELS[provider] ?? provider,
-          })}
-        </Button>
-      ))}
+      {providers.map(provider => {
+        const label = t('Sso.ContinueWith', {
+          provider: SSO_PROVIDER_LABELS[provider] ?? provider,
+        });
+        const showOris = showProviderLogos && provider === 'oris';
+        const showGoogle = showProviderLogos && provider === 'google';
+
+        return (
+          <Button
+            key={provider}
+            type="button"
+            variant="outline"
+            size="lg"
+            className="w-full"
+            disabled={pending !== null}
+            onClick={() => void start(provider)}
+          >
+            {showGoogle && (
+              <img
+                src={googleLogo}
+                alt=""
+                className="size-[18px] object-contain"
+              />
+            )}
+            {showOris ? (
+              <>
+                <span>{t('Sso.SignInAction')}</span>
+                <img src={orisLogo} alt="ORIS" className="h-4 w-auto" />
+              </>
+            ) : showGoogle ? (
+              <span>{t('Sso.SignInAction')} Google</span>
+            ) : (
+              label
+            )}
+          </Button>
+        );
+      })}
     </div>
   );
 }

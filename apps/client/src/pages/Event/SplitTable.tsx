@@ -3,11 +3,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import {
   Table,
   TableBody,
   TableCell,
@@ -35,6 +30,7 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { CompetitorName } from './CompetitorName';
 import { FavoriteCompetitorButton } from './FavoriteCompetitorButton';
+import { MobileCompetitorActions } from './ResultCompetitorName';
 import { ResultsViewport } from './ResultsViewport';
 import {
   getResultStatusDisplay,
@@ -45,7 +41,11 @@ import {
   rankByTime,
   type TimedEntry,
 } from './result-ranking.utils';
-import { filterValidSplitResultCompetitors } from './split-results.utils';
+import {
+  filterValidSplitResultCompetitors,
+  getLegTime,
+  isVisibleSplitResultCompetitor,
+} from './split-results.utils';
 
 const mobileResultsTableClassName =
   'overflow-x-auto [&_table]:text-sm [&_th]:h-7 sm:[&_th]:h-8 [&_th]:px-1.5 sm:[&_th]:px-2 [&_th]:text-xs [&_td]:px-1.5 sm:[&_td]:px-2 [&_td]:py-0.5 sm:[&_td]:py-1 [&_td]:text-sm';
@@ -120,14 +120,6 @@ const TIME_LOSS_DEVIATION_THRESHOLDS = {
 };
 
 // Helper functions
-const getLegTime = (splits: Split[], index: number): number | null => {
-  const currentTime = splits[index]?.time ?? null;
-  const previousTime = index === 0 ? 0 : (splits[index - 1]?.time ?? null);
-
-  if (currentTime === null || previousTime === null) return null;
-  return currentTime - previousTime;
-};
-
 const calculatePositions = (runners: Competitor[]): ProcessedCompetitor[] => {
   const clonedRunners: ProcessedCompetitor[] = runners.map(runner => ({
     ...runner,
@@ -480,7 +472,7 @@ export const SplitTable: React.FC<SplitTableProps> = ({
   }, [validProcessedCompetitors, controlCodes]);
 
   const visibleCompetitors = sortedAndProcessedCompetitors.filter(
-    c => !['Active', 'Inactive', 'Finished'].includes(c.status)
+    isVisibleSplitResultCompetitor
   );
   // Sort handler
   const handleSort = (field: SortField) => {
@@ -812,7 +804,6 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
 }) => {
   const { t } = useTranslation();
   const competitorStats = competitorLossStats[competitor.id];
-  const fullName = `${competitor.lastname} ${competitor.firstname}`.trim();
 
   return (
     <TableRow className="group hover:bg-muted/30 transition-colors">
@@ -834,25 +825,12 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
 
       <TableCell>
         <div className="flex items-start gap-1">
-          <FavoriteCompetitorButton competitorId={competitor.id} />
+          <FavoriteCompetitorButton
+            competitorId={competitor.id}
+            className="hidden sm:inline-flex"
+          />
           <div className="flex flex-col min-w-0">
-            <Popover>
-              <PopoverTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={fullName}
-                  className="sm:hidden min-h-11 w-full text-left font-medium rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <CompetitorName competitor={competitor} />
-                </button>
-              </PopoverTrigger>
-              <PopoverContent align="start" className="w-64 whitespace-normal">
-                <p className="font-medium break-words">{fullName}</p>
-                <p className="text-sm text-muted-foreground break-words">
-                  {competitor.organisation}
-                </p>
-              </PopoverContent>
-            </Popover>
+            <MobileCompetitorActions competitor={competitor} />
             <div className="hidden sm:flex items-center gap-2">
               <User className="w-3 h-3 text-muted-foreground flex-shrink-0" />
               <span className="font-medium truncate">

@@ -274,6 +274,11 @@ type Currency {
   name: String!
 }
 
+type CurrentUserRegistrations {
+  orisLinked: Boolean!
+  registrations: [VerifiedUserRegistration!]!
+}
+
 """
 Date scalar type representing a date in format YYYY-MM-DD (no time part).
 """
@@ -1155,6 +1160,7 @@ type Query {
   currentSessions: [DeviceSession!]!
   currentUser: User!
   currentUserCards: [UserCard!]!
+  currentUserRegistrations: CurrentUserRegistrations!
   entryOrderById(accessToken: String, entryId: String!): Entry
   entryOrdersByEvent(eventId: String!): [Entry!]!
   entryPromoQuote(code: String!, eventId: String!, items: [EntryPromoQuoteItemInput!]!): EntryPromoQuote!
@@ -1182,6 +1188,7 @@ type Query {
   myEventFavoriteCompetitorIds(eventId: String!): [Int!]!
   myEvents: [Event!]
   myNotifications(after: String, first: Int = 20): NotificationPage!
+  mySplitDuelCompetitorId(classId: Int!): Int
   organisationNames(eventId: String!): [OrganisationName!]!
   organisations(eventId: String!): [Organisation!]!
   organizerAres(companyId: String!, eventId: String!): OrganizerDetails
@@ -1215,6 +1222,13 @@ input RegistrationFeeDiscountInput {
   allowPromoCode: Boolean
   discountPercent: Float!
   pattern: String!
+}
+
+enum RegistrationSport {
+  LOB
+  MTBO
+  OB
+  TRAIL
 }
 
 type ResetResponse {
@@ -1586,6 +1600,13 @@ type UserNotification {
 enum UserRole {
   ADMIN
   USER
+}
+
+type VerifiedUserRegistration {
+  registration: String!
+  sport: RegistrationSport!
+  syncedAt: DateTime!
+  year: Int!
 }
 
 type WinnerNotification {

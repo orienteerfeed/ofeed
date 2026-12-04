@@ -17,11 +17,24 @@ import { createRoot } from 'react-dom/client';
 import { useTranslation } from 'react-i18next';
 import { ClassIndividualSplit } from '../../src/pages/Event/ClassIndividualSplit';
 import { EventResultsView } from '../../src/pages/Event/EventResultsView';
+import { useAuthStore } from '../../src/stores/auth';
 import type { Event } from '../../src/types/event';
 import i18n from '../../src/i18n/i18n';
 import '../../src/index.css';
 
 const view = new URLSearchParams(location.search).get('view') ?? 'splits';
+const signedInDuel = new URLSearchParams(location.search).has('signedInDuel');
+if (signedInDuel) {
+  useAuthStore.setState({
+    token: 'fixture-token',
+    user: {
+      id: 7,
+      email: 'runner@fixture.invalid',
+      firstname: 'Jan',
+      lastname: 'Runner 7',
+    },
+  });
+}
 const stickyHeaders = new URLSearchParams(location.search).has('sticky');
 const isRelay = view === 'relay';
 const compactResults = new URLSearchParams(location.search).has('compact');
@@ -167,18 +180,20 @@ const client = new ApolloClient({
                   }
                 : name === 'SplitCourseDistances'
                   ? { splitCourseDistances: null }
-                  : name === 'OrganisationNames'
-                    ? { organisationNames: organisations }
-                    : name === 'CompetitorsByOrganisation'
-                      ? {
-                          competitorsByOrganisation: runners.map(row => ({
-                            ...row,
-                            class: { ...row.class, competitors: runners },
-                          })),
-                        }
-                      : name === 'ResultFeedByEvent'
-                        ? { resultFeedByEvent: runners }
-                        : {};
+                  : name === 'MySplitDuelCompetitor'
+                    ? { mySplitDuelCompetitorId: signedInDuel ? 7 : null }
+                    : name === 'OrganisationNames'
+                      ? { organisationNames: organisations }
+                      : name === 'CompetitorsByOrganisation'
+                        ? {
+                            competitorsByOrganisation: runners.map(row => ({
+                              ...row,
+                              class: { ...row.class, competitors: runners },
+                            })),
+                          }
+                        : name === 'ResultFeedByEvent'
+                          ? { resultFeedByEvent: runners }
+                          : {};
           observer.next({ data });
           observer.complete();
         };

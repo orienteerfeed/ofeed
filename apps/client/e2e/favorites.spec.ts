@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import type {} from './fixtures/favorites';
 
 for (const viewport of [
@@ -6,15 +6,51 @@ for (const viewport of [
   { width: 390, height: 844 },
 ]) {
   test.describe(`${viewport.width}px competitor favorites`, () => {
-    test.use({ viewport });
+    const mobile = viewport.width < 640;
+    test.use({ viewport, hasTouch: mobile });
+
+    const addFavorite = async (page: Page, runner: number) => {
+      if (mobile) {
+        await expect(
+          page.getByRole('button', { name: 'Add to favorites' })
+        ).toHaveCount(0);
+        await page.getByRole('button', { name: `Runner ${runner} Test` }).tap();
+      }
+      await page
+        .getByRole('button', { name: 'Add to favorites', exact: true })
+        .nth(mobile ? 0 : runner - 1)
+        .click();
+      if (mobile) await page.keyboard.press('Escape');
+    };
+    const favoritesAction = (page: Page) =>
+      page.getByRole(mobile ? 'menuitem' : 'button', {
+        name: 'Favorites',
+        exact: true,
+      });
+
+    const openFavorites = async (page: Page) => {
+      if (mobile) {
+        await expect(
+          page.getByRole('button', { name: 'Favorites', exact: true })
+        ).toHaveCount(0);
+        await page.getByRole('button', { name: 'Event actions' }).tap();
+      }
+      await favoritesAction(page).click();
+    };
+
+    const expectNoFavoritesAction = async (page: Page) => {
+      if (mobile)
+        await page.getByRole('button', { name: 'Event actions' }).tap();
+      await expect(favoritesAction(page)).toHaveCount(0);
+      if (mobile) await page.keyboard.press('Escape');
+    };
+
     test('manages persistent following from profile, including pause, resume and cancellation', async ({
       page,
     }) => {
       await page.goto('/e2e/fixtures/favorites.html?user=7');
-      await page
-        .getByRole('button', { name: 'Add to favorites', exact: true })
-        .first()
-        .click();
+      await expectNoFavoritesAction(page);
+      await addFavorite(page, 1);
       await page.getByRole('link', { name: 'Manage following' }).click();
       await expect(page).toHaveURL(/\/profile$/);
       await expect(page.getByText('TST9001')).toBeVisible();
@@ -57,15 +93,16 @@ for (const viewport of [
       page,
     }) => {
       await page.goto('/e2e/fixtures/favorites.html');
-      await page
-        .getByRole('button', { name: 'Add to favorites', exact: true })
-        .first()
-        .click();
+      await expectNoFavoritesAction(page);
+      await addFavorite(page, 1);
       await page.reload();
+      await openFavorites(page);
+      await expect(
+        page.getByRole('dialog', { name: 'Favorites' })
+      ).toBeVisible();
       await expect(
         page.getByRole('button', { name: 'Remove from favorites' })
       ).toHaveAttribute('aria-pressed', 'true');
-      await page.getByRole('tab', { name: 'Favorites' }).click();
       await expect(
         page.getByRole('heading', { name: /Runner 1/ })
       ).toBeVisible();
@@ -75,28 +112,24 @@ for (const viewport of [
       await expect(page.getByText(/only in this browser/)).toBeVisible();
       await page.getByRole('button', { name: 'Remove from favorites' }).click();
       await expect(page.getByText(/No favorites yet/)).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expectNoFavoritesAction(page);
     });
     test('keeps guest and account selection separate and opens a competitor notification', async ({
       page,
     }) => {
       await page.goto('/e2e/fixtures/favorites.html');
-      await page
-        .getByRole('button', { name: 'Add to favorites', exact: true })
-        .first()
-        .click();
+      await expectNoFavoritesAction(page);
+      await addFavorite(page, 1);
       await page.evaluate(() => window.favoritesFixture.account(7));
-      await expect(
-        page.getByRole('button', { name: 'Add to favorites', exact: true })
-      ).toHaveCount(2);
-      await page
-        .getByRole('button', { name: 'Add to favorites', exact: true })
-        .nth(1)
-        .click();
-      await page.getByRole('tab', { name: 'Favorites' }).click();
+      await expectNoFavoritesAction(page);
+      await addFavorite(page, 2);
+      await openFavorites(page);
       await expect(
         page.getByRole('heading', { name: /Runner 2/ })
       ).toBeVisible();
       await expect(page.getByText(/followed across events/)).toBeVisible();
+      await page.keyboard.press('Escape');
       await page.evaluate(() => window.favoritesFixture.update(2));
       await page
         .getByRole('button', { name: 'Notifications: 1 unread' })
@@ -105,7 +138,7 @@ for (const viewport of [
         .getByRole('dialog')
         .getByRole('button', { name: /Result changed/ })
         .click();
-      await expect(page).toHaveURL(/\/events\/race\?tab=favorites$/);
+      await expect(page).toHaveURL(/\/events\/race\?view=favorites$/);
       await expect(
         page.getByRole('heading', { name: /Runner 2/ })
       ).toBeVisible();

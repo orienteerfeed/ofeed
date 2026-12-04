@@ -5,6 +5,7 @@ import { SplitPublicationModeRef } from '../event/event.graphql-types.js';
 
 import { SplitRef } from './split.graphql-types.js';
 import {
+  findMySplitDuelCompetitorId,
   findSplitCourseDistances,
   findSplitPublicationStatus,
   findSplitsByCompetitor,
@@ -67,6 +68,16 @@ const SplitCourseDistancesRef = builder
   });
 
 builder.queryFields((t) => ({
+  mySplitDuelCompetitorId: t.int({
+    nullable: true,
+    args: { classId: t.arg.int({ required: true }) },
+    resolve: (_root, args, { prisma, auth }) =>
+      findMySplitDuelCompetitorId(
+        prisma,
+        auth,
+        splitPublicationStatusInputSchema.parse(args).classId,
+      ).catch((err: unknown) => rethrowAuthzOrError(err, 'Failed to find your duel competitor')),
+  }),
   splitCourseDistances: t.field({
     type: SplitCourseDistancesRef,
     nullable: true,
@@ -91,9 +102,7 @@ builder.queryFields((t) => ({
         context.prisma,
         context.auth,
         competitorSplitsInputSchema.parse({ competitorId: args.competitorId }),
-      ).catch((err: unknown) =>
-        rethrowAuthzOrError(err, 'Failed to fetch competitor splits'),
-      ),
+      ).catch((err: unknown) => rethrowAuthzOrError(err, 'Failed to fetch competitor splits')),
   }),
   splitPublicationStatus: t.field({
     type: SplitPublicationStatusRef,
