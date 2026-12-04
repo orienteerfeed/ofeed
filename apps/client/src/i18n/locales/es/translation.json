@@ -748,6 +748,14 @@
           "Club": "Club",
           "Time": "Tiempo",
           "Status": "Estado"
+        },
+        "Synced": "Sincronizado",
+        "SyncedAgo": "Sincronizado · {{ago}}",
+        "Place": "puesto {{rank}}",
+        "Kind": {
+          "Result": "Resultado",
+          "DidNotStart": "No tomó la salida",
+          "StatusChange": "Cambio de estado"
         }
       },
       "Alert": {
@@ -1490,7 +1498,31 @@
           "GenericType": "ranking",
           "TooltipCounts": "Este resultado cuenta para el {{rankingType}} del atleta.",
           "TooltipDoesNotCount": "Este resultado no cuenta para el {{rankingType}} del atleta."
-        }
+        },
+        "View": {
+          "Label": "Vista de resultados",
+          "Category": "Categoría"
+        },
+        "RunnersCount_one": "{{count}} competidor",
+        "RunnersCount_few": "{{count}} competidores",
+        "RunnersCount_other": "{{count}} competidores",
+        "ControlsCount_one": "{{count}} control",
+        "ControlsCount_few": "{{count}} controles",
+        "ControlsCount_other": "{{count}} controles",
+        "ErrorLoading": "Error al cargar los resultados",
+        "Columns": {
+          "Bib": "Dorsal",
+          "Card": "Tarjeta",
+          "Points": "Puntos"
+        },
+        "LateStart": "Salida tardía",
+        "FastestAtControl": "el más rápido en este control",
+        "Running": "en carrera",
+        "Reconnecting": "Reconectando, los datos pueden estar desactualizados",
+        "LiveUpdated": "En directo · actualizado {{ago}}",
+        "Updated": "Actualizado {{ago}}",
+        "FinishedOf": "{{finished}} de {{total}} en meta",
+        "Print": "Imprimir"
       },
       "Splits": {
         "AllCompetitors": "Todos",
@@ -1562,7 +1594,13 @@
           "ScheduledPending": "Los parciales se publicarán en la hora configurada.",
           "ScheduledDescription": "Los parciales se publicarán a las {{datetime}}.",
           "CountdownLabel": "Cuenta atrás hasta la publicación"
-        }
+        },
+        "Loss": "Diferencia",
+        "FinalLeg": "Último tramo",
+        "ErrorLoadingTimes": "Error al cargar los tiempos parciales",
+        "NoClasses": "No hay categorías disponibles para este evento.",
+        "RelayComingSoon": "Los tiempos parciales de relevos llegarán pronto.",
+        "Chart": "Gráfico"
       },
       "Form": {
         "EventName": "Nombre del evento",
@@ -1891,7 +1929,12 @@
       },
       "ClassSelect": {
         "Title": "Seleccionar categoría",
-        "Description": "Elige una categoría para ver los resultados del evento."
+        "Description": "Elige una categoría para ver los resultados del evento.",
+        "AllCategories": "Todas las categorías",
+        "ResizePanel": "Cambiar tamaño del panel",
+        "Categories": "Categorías",
+        "Filter": "Filtrar",
+        "NoMatches": "Ninguna categoría coincide"
       },
       "ClubSelect": {
         "Title": "Seleccionar club",

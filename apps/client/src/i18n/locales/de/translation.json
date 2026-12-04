@@ -884,6 +884,14 @@
           "Club": "Verein",
           "Time": "Zeit",
           "Status": "Status"
+        },
+        "Synced": "Synchronisiert",
+        "SyncedAgo": "Synchronisiert · {{ago}}",
+        "Place": "Platz {{rank}}",
+        "Kind": {
+          "Result": "Ergebnis",
+          "DidNotStart": "Nicht gestartet",
+          "StatusChange": "Statusänderung"
         }
       },
       "EntriesResults": {
@@ -1484,7 +1492,13 @@
           "ScheduledPending": "Die Zwischenzeiten werden zum konfigurierten Zeitpunkt veröffentlicht.",
           "ScheduledDescription": "Die Zwischenzeiten werden um {{datetime}} veröffentlicht.",
           "CountdownLabel": "Countdown bis zur Veröffentlichung"
-        }
+        },
+        "Loss": "Rückstand",
+        "FinalLeg": "Zieleinlauf",
+        "ErrorLoadingTimes": "Zwischenzeiten konnten nicht geladen werden",
+        "NoClasses": "Für diese Veranstaltung sind keine Kategorien verfügbar.",
+        "RelayComingSoon": "Zwischenzeiten für Staffeln folgen in Kürze.",
+        "Chart": "Diagramm"
       },
       "DangerZone": {
         "Title": "Gefahrenzone",
@@ -1529,7 +1543,12 @@
       },
       "ClassSelect": {
         "Title": "Kategorie wählen",
-        "Description": "Wählen Sie eine Kategorie, um die Ergebnisse zu sehen."
+        "Description": "Wählen Sie eine Kategorie, um die Ergebnisse zu sehen.",
+        "AllCategories": "Alle Kategorien",
+        "ResizePanel": "Panelgröße ändern",
+        "Categories": "Kategorien",
+        "Filter": "Filtern",
+        "NoMatches": "Keine passende Kategorie"
       },
       "ClubSelect": {
         "Title": "Klub wählen",
@@ -1551,7 +1570,31 @@
           "LegLoss": "+Abschn.",
           "Cumul": "Kumulativ",
           "ErrorLoading": "Fehler beim Laden der Ergebnisse"
-        }
+        },
+        "View": {
+          "Label": "Ergebnisansicht",
+          "Category": "Kategorie"
+        },
+        "RunnersCount_one": "{{count}} Teilnehmer",
+        "RunnersCount_few": "{{count}} Teilnehmer",
+        "RunnersCount_other": "{{count}} Teilnehmer",
+        "ControlsCount_one": "{{count}} Posten",
+        "ControlsCount_few": "{{count}} Posten",
+        "ControlsCount_other": "{{count}} Posten",
+        "ErrorLoading": "Ergebnisse konnten nicht geladen werden",
+        "Columns": {
+          "Bib": "Startnr.",
+          "Card": "Chip",
+          "Points": "Punkte"
+        },
+        "LateStart": "Verspäteter Start",
+        "FastestAtControl": "schnellste Zeit an diesem Posten",
+        "Running": "läuft",
+        "Reconnecting": "Verbindung wird wiederhergestellt, Daten können veraltet sein",
+        "LiveUpdated": "Live · aktualisiert {{ago}}",
+        "Updated": "Aktualisiert {{ago}}",
+        "FinishedOf": "{{finished}} von {{total}} im Ziel",
+        "Print": "Drucken"
       },
       "Settings": {
         "Loading": "Loading event settings",

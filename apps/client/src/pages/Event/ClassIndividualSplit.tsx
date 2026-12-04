@@ -349,18 +349,18 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
   return (
     <div className="space-y-4">
       <Tabs value={view} onValueChange={setView} className="w-full">
-        <div className="sticky top-0 z-10 bg-background border-b border-border pb-2 mb-2">
+        <div className="sticky top-0 z-10 bg-background border-b border-line pb-2 mb-2 no-print">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <TabsList className="flex h-7 items-center gap-1 rounded-md bg-muted p-0">
+            <TabsList className="flex h-9 w-auto items-center gap-0.5 rounded-md bg-surface p-0.5">
               <TabsTrigger
-                className="h-7 px-2 py-0 gap-1 rounded-md text-xs font-medium transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow data-[state=active]:hover:bg-primary/90 data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground"
+                className="h-8 flex-none px-3 py-0 gap-1.5 rounded-[3px] border-0 text-xs font-medium text-ink-muted shadow-none transition-colors hover:text-ink data-[state=active]:border-transparent data-[state=active]:bg-raised data-[state=active]:text-ink data-[state=active]:shadow-sm"
                 value="table"
               >
                 <Table2 aria-hidden="true" className="size-3.5" />
                 {t('Pages.Event.Splits.AllCompetitors')}
               </TabsTrigger>
               <TabsTrigger
-                className="h-7 px-2 py-0 gap-1 rounded-md text-xs font-medium transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow data-[state=active]:hover:bg-primary/90 data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground"
+                className="h-8 flex-none px-3 py-0 gap-1.5 rounded-[3px] border-0 text-xs font-medium text-ink-muted shadow-none transition-colors hover:text-ink data-[state=active]:border-transparent data-[state=active]:bg-raised data-[state=active]:text-ink data-[state=active]:shadow-sm"
                 value="duel"
                 disabled={!splitPublicationStatus?.isAccessible}
               >
@@ -368,7 +368,7 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
                 {t('Pages.Event.Splits.Duel.Title')}
               </TabsTrigger>
               <TabsTrigger
-                className="h-7 px-2 py-0 gap-1 rounded-md text-xs font-medium transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow data-[state=active]:hover:bg-primary/90 data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground"
+                className="h-8 flex-none px-3 py-0 gap-1.5 rounded-[3px] border-0 text-xs font-medium text-ink-muted shadow-none transition-colors hover:text-ink data-[state=active]:border-transparent data-[state=active]:bg-raised data-[state=active]:text-ink data-[state=active]:shadow-sm"
                 value="chart"
               >
                 <ChartLine aria-hidden="true" className="size-3.5" />

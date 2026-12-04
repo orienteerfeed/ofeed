@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test';
 for (const width of [1280, 390]) {
   test.describe(`${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
-    for (const view of ['splits', 'category', 'club', 'relay', 'live']) {
+    // The live view is a feed list without a table header (Živě design).
+    for (const view of ['splits', 'category', 'club', 'relay']) {
       test(`${view} pins its real header below the navbar`, async ({
         page,
       }) => {
@@ -11,11 +12,8 @@ for (const width of [1280, 390]) {
           `/e2e/fixtures/results-refresh.html?view=${view}&sticky&class=H21`
         );
         await expect(page.locator('tbody tr').first()).toBeVisible();
-        if (view === 'club' || view === 'live') {
-          await page
-            .getByRole('button', { name: view === 'club' ? /Club/ : /Live/ })
-            .first()
-            .click();
+        if (view === 'club') {
+          await page.getByRole('button', { name: /Club/ }).first().click();
         }
         const table = page.locator('table').first();
         const header = table.locator('thead');

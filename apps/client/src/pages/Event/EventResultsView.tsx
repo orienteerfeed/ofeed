@@ -16,12 +16,20 @@ import {
 } from '@/components/ui/table';
 import { formatSecondsToTime, formatTimeToHms } from '@/lib/date';
 import { cn } from '@/lib/utils';
-import { Event } from '@/types/event';
+import { Event, EventClass } from '@/types/event';
 import { gql } from '@apollo/client';
 import { useQuery, useSubscription } from '@apollo/client/react';
 import { useNavigate } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
-import { ChevronDown, Loader2, Radio, Trophy, Users } from 'lucide-react';
+import {
+  ChevronDown,
+  Loader2,
+  Printer,
+  Radio,
+  RefreshCw,
+  Users,
+  WifiOff,
+} from 'lucide-react';
 import React, {
   useCallback,
   useEffect,
@@ -34,7 +42,9 @@ import { Badge, Button, CountryFlag, Tooltip } from '../../components/atoms';
 import { Alert } from '../../components/organisms';
 import { getMobileCompetitorName } from './CompetitorName';
 import { ResultCompetitorName } from './ResultCompetitorName';
+import { ClassSidebar } from './ClassSelect';
 import { EventCategorySwitcher } from './EventCategorySwitcher';
+import { formatLiveFeedAgo } from './live-feed.utils';
 import { LiveResultsView } from './LiveResultsView';
 import { ResultsViewport } from './ResultsViewport';
 import { useRetainedResultData } from './useRetainedResultData';
@@ -109,7 +119,7 @@ const getActiveTimeState = (
       const secondsUntilStart = Math.abs(elapsedSeconds);
       const className =
         secondsUntilStart <= 5
-          ? 'animate-pulse text-orange-600 dark:text-orange-400'
+          ? 'animate-pulse font-semibold text-warning'
           : 'text-muted-foreground';
 
       return {
@@ -120,7 +130,7 @@ const getActiveTimeState = (
 
     const className =
       elapsedSeconds <= 5
-        ? 'animate-pulse text-green-600 dark:text-green-400'
+        ? 'animate-pulse font-semibold text-success'
         : 'text-muted-foreground';
 
     return {
@@ -476,9 +486,33 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
     }
   }, [selectedClass, classFromUrl, navigate]);
 
-  const handleClassChange = (className: string) => {
-    setSelectedClass(className);
+  const handleClassIdChange = (classId: number) => {
+    const classItem = event.classes?.find(cls => cls.id === classId);
+    if (classItem) setSelectedClass(classItem.name);
   };
+
+  const viewOptions: Array<{
+    mode: ViewMode;
+    label: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      mode: 'category',
+      label: t('Pages.Event.Results.View.Category'),
+      icon: null,
+    },
+    { mode: 'club', label: t('Pages.Event.Tabs.Club'), icon: null },
+    {
+      mode: 'live',
+      label: t('Pages.Event.Tabs.Live'),
+      icon: (
+        <span
+          aria-hidden="true"
+          className="size-1.5 shrink-0 rounded-full bg-live"
+        />
+      ),
+    },
+  ];
 
   return (
     <div className="flex flex-col h-full">
@@ -488,181 +522,157 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
           .filter(c => !c.resultListMode || c.resultListMode === 'Default')
           .map(c => c.name)}
       />
-      <div className="sticky top-0 z-10 bg-background border-b border-border pb-2 mb-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1 p-0.5 bg-muted rounded-md">
-            <Button
-              variant={viewMode === 'category' ? 'default' : 'ghost'}
-              size="sm"
-              className="h-7 px-2 gap-1"
-              onClick={() => setViewMode('category')}
-            >
-              <Trophy className="w-3 h-3" />
-              <span className="text-xs font-medium">
-                {t('Pages.Event.Tabs.Cat')}
-              </span>
-            </Button>
-            <Button
-              variant={viewMode === 'club' ? 'default' : 'ghost'}
-              size="sm"
-              className="h-7 px-2 gap-1"
-              onClick={() => setViewMode('club')}
-            >
-              <Users className="w-3 h-3" />
-              <span className="text-xs font-medium">
-                {t('Pages.Event.Tabs.Club')}
-              </span>
-            </Button>
-            <Button
-              variant={viewMode === 'live' ? 'default' : 'ghost'}
-              size="sm"
-              className="h-7 px-2 gap-1"
-              onClick={() => setViewMode('live')}
-            >
-              <Radio className="w-3 h-3" />
-              <span className="text-xs font-medium">
-                {t('Pages.Event.Tabs.Live')}
-              </span>
-            </Button>
+      <div className="no-print sticky top-0 z-10 bg-background pb-2 mb-2">
+        <div className="flex flex-wrap-reverse items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            {viewMode === 'club' && (
+              <Sheet open={isClubSheetOpen} onOpenChange={setIsClubSheetOpen}>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-9 px-3 gap-1.5 min-w-[120px] bg-transparent"
+                    disabled={
+                      organisationsLoading ||
+                      !organisationsData?.organisationNames?.length
+                    }
+                  >
+                    <Users aria-hidden="true" className="size-4 shrink-0" />
+                    <span className="text-sm font-semibold truncate max-w-[14rem]">
+                      {organisationsData?.organisationNames?.find(
+                        org => org.id === selectedClubId
+                      )?.name || tLocal('Pages.Event.ClubSelect.Title')}
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent
+                  side="bottom"
+                  className="w-full rounded-t-2xl flex flex-col overflow-hidden p-0"
+                  style={{
+                    height: clubSheetHeight,
+                    maxHeight: '90vh',
+                    transition: isClubSheetDragging
+                      ? 'none'
+                      : 'height 200ms ease',
+                  }}
+                >
+                  <SheetHeader className="text-left shrink-0 px-6 pt-2">
+                    <div
+                      role="separator"
+                      aria-orientation="horizontal"
+                      aria-label={tLocal('Pages.Event.ClassSelect.ResizePanel')}
+                      onPointerDown={handleClubDragStart}
+                      onPointerMove={handleClubDragMove}
+                      onPointerUp={handleClubDragEnd}
+                      onPointerCancel={handleClubDragEnd}
+                      className={cn(
+                        'group flex w-full touch-none cursor-row-resize select-none flex-col items-center pb-1 pt-1',
+                        isClubSheetDragging && 'cursor-grabbing'
+                      )}
+                    >
+                      <span className="h-1.5 w-12 rounded-full bg-line-strong/60 transition-colors group-hover:bg-line-strong" />
+                    </div>
+                    <SheetTitle className="text-xl font-bold">
+                      {tLocal('Pages.Event.ClubSelect.Title')}
+                    </SheetTitle>
+                    <SheetDescription className="text-muted-foreground mt-1">
+                      {tLocal('Pages.Event.ClubSelect.Description')}
+                    </SheetDescription>
+                  </SheetHeader>
+
+                  <div className="flex-1 overflow-y-auto px-6 pb-6">
+                    {organisationsLoading && (
+                      <div className="flex items-center justify-center py-12">
+                        <Loader2 className="w-6 h-6 animate-spin mr-2" />
+                        <span>{t('Pages.Event.Results.LoadingClubs')}</span>
+                      </div>
+                    )}
+
+                    {!organisationsLoading &&
+                      organisationsData?.organisationNames?.length && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 pb-4">
+                          {organisationsData.organisationNames.map(org => (
+                            <Button
+                              key={org.id}
+                              variant={
+                                selectedClubId === org.id
+                                  ? 'default'
+                                  : 'outline'
+                              }
+                              aria-pressed={selectedClubId === org.id}
+                              className="h-auto min-h-[80px] flex flex-col items-center justify-center p-3 text-center"
+                              onClick={() => {
+                                setSelectedClubId(org.id);
+                                setIsClubSheetOpen(false);
+                              }}
+                            >
+                              <div className="flex flex-col items-center justify-center w-full gap-1">
+                                <span className="text-sm font-semibold leading-tight break-words text-center w-full">
+                                  {org.name}
+                                </span>
+                                <Badge
+                                  variant="secondary"
+                                  className="text-xs font-normal tabular-nums"
+                                >
+                                  {tLocal('Pages.Event.Results.RunnersCount', {
+                                    count: org.competitors,
+                                  })}
+                                </Badge>
+                              </div>
+                            </Button>
+                          ))}
+                        </div>
+                      )}
+
+                    {!organisationsLoading &&
+                      !organisationsData?.organisationNames?.length && (
+                        <div className="text-center py-12 text-muted-foreground">
+                          {tLocal('Pages.Event.ClubSelect.NoClubs')}
+                        </div>
+                      )}
+                  </div>
+
+                  <div className="border-t px-6 pt-4 pb-4 shrink-0">
+                    <Button
+                      variant="ghost"
+                      className="w-full"
+                      onClick={() => setIsClubSheetOpen(false)}
+                    >
+                      {tLocal('Pages.Event.ClubSelect.Cancel')}
+                    </Button>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            )}
           </div>
 
-          {/* Relay keeps its own class switcher next to the leg tabs. */}
-          {viewMode === 'category' &&
-            !isRelay &&
-            event.classes &&
-            currentClass && (
-              <EventCategorySwitcher
-                classes={event.classes}
-                selectedClass={selectedClassId || 0}
-                onClassChange={classId => {
-                  const classItem = event.classes?.find(
-                    cls => cls.id === classId
-                  );
-                  if (classItem) {
-                    handleClassChange(classItem.name);
-                  }
-                }}
-                currentClass={currentClass}
-                competitorsCount={categoryCompetitorsCount}
-                loading={isCategoryLoading}
-              />
-            )}
-
-          {viewMode === 'club' && (
-            <Sheet open={isClubSheetOpen} onOpenChange={setIsClubSheetOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-7 px-2 gap-1 min-w-[120px] bg-transparent"
-                  disabled={
-                    organisationsLoading ||
-                    !organisationsData?.organisationNames?.length
-                  }
-                >
-                  <Users className="w-3 h-3 shrink-0" />
-                  <span className="text-xs font-bold truncate max-w-[120px]">
-                    {organisationsData?.organisationNames?.find(
-                      org => org.id === selectedClubId
-                    )?.name || tLocal('Pages.Event.ClubSelect.Title')}
-                  </span>
-                  <ChevronDown className="h-3 w-3 shrink-0" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent
-                side="bottom"
-                className="w-full rounded-t-2xl flex flex-col overflow-hidden p-0"
-                style={{
-                  height: clubSheetHeight,
-                  maxHeight: '90vh',
-                  transition: isClubSheetDragging
-                    ? 'none'
-                    : 'height 200ms ease',
-                }}
+          <div
+            role="group"
+            aria-label={t('Pages.Event.Results.View.Label')}
+            className="grid w-full grid-cols-3 gap-0.5 rounded-md bg-surface p-0.5 sm:inline-grid sm:w-auto"
+          >
+            {viewOptions.map(option => (
+              <button
+                key={option.mode}
+                type="button"
+                aria-pressed={viewMode === option.mode}
+                onClick={() => setViewMode(option.mode)}
+                className={cn(
+                  'inline-flex h-8 items-center justify-center gap-1.5 rounded-[3px] px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  viewMode === option.mode
+                    ? 'bg-raised font-semibold text-ink shadow-sm'
+                    : 'text-ink-muted hover:text-ink'
+                )}
               >
-                <SheetHeader className="text-left shrink-0 px-6 pt-2">
-                  <div
-                    role="separator"
-                    aria-orientation="horizontal"
-                    aria-label="Resize panel"
-                    onPointerDown={handleClubDragStart}
-                    onPointerMove={handleClubDragMove}
-                    onPointerUp={handleClubDragEnd}
-                    onPointerCancel={handleClubDragEnd}
-                    className={cn(
-                      'group flex w-full touch-none cursor-row-resize select-none flex-col items-center pb-1 pt-1',
-                      isClubSheetDragging && 'cursor-grabbing'
-                    )}
-                  >
-                    <span className="h-1.5 w-12 rounded-full bg-muted-foreground/30 transition-colors group-hover:bg-muted-foreground/50" />
-                  </div>
-                  <SheetTitle className="text-xl font-bold">
-                    {tLocal('Pages.Event.ClubSelect.Title')}
-                  </SheetTitle>
-                  <SheetDescription className="text-muted-foreground mt-1">
-                    {tLocal('Pages.Event.ClubSelect.Description')}
-                  </SheetDescription>
-                </SheetHeader>
-
-                <div className="flex-1 overflow-y-auto px-6 pb-6">
-                  {organisationsLoading && (
-                    <div className="flex items-center justify-center py-12">
-                      <Loader2 className="w-6 h-6 animate-spin mr-2" />
-                      <span>{t('Pages.Event.Results.LoadingClubs')}</span>
-                    </div>
-                  )}
-
-                  {!organisationsLoading &&
-                    organisationsData?.organisationNames?.length && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 pb-4">
-                        {organisationsData.organisationNames.map(org => (
-                          <Button
-                            key={org.id}
-                            variant={
-                              selectedClubId === org.id ? 'default' : 'outline'
-                            }
-                            className="h-auto min-h-[80px] flex flex-col items-center justify-center p-3 text-center"
-                            onClick={() => {
-                              setSelectedClubId(org.id);
-                              setIsClubSheetOpen(false);
-                            }}
-                          >
-                            <div className="flex flex-col items-center justify-center w-full gap-1">
-                              <span className="text-sm font-semibold leading-tight break-words text-center w-full">
-                                {org.name}
-                              </span>
-                              <Badge
-                                variant="secondary"
-                                className="text-xs font-normal"
-                              >
-                                {org.competitors} runners
-                              </Badge>
-                            </div>
-                          </Button>
-                        ))}
-                      </div>
-                    )}
-
-                  {!organisationsLoading &&
-                    !organisationsData?.organisationNames?.length && (
-                      <div className="text-center py-12 text-muted-foreground">
-                        {tLocal('Pages.Event.ClubSelect.NoClubs')}
-                      </div>
-                    )}
-                </div>
-
-                <div className="border-t px-6 pt-4 pb-4 shrink-0">
-                  <Button
-                    variant="ghost"
-                    className="w-full"
-                    onClick={() => setIsClubSheetOpen(false)}
-                  >
-                    {tLocal('Pages.Event.ClubSelect.Cancel')}
-                  </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
-          )}
+                {option.icon}
+                {option.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -676,31 +686,56 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
         />
       )}
       {viewMode === 'category' && !isRelay && selectedClassId && (
-        <CategoryResultsView
-          key={`${event.id}:${selectedClassId}`}
-          t={t}
-          eventId={event.id}
-          classId={selectedClassId}
-          className={selectedClass}
-          resultListMode={currentClass?.resultListMode}
-          rankingType={czechRankingType}
-          onSelectClub={clubId => {
-            if (clubId === null) return;
-            setSelectedClubId(clubId);
-            setViewMode('club');
-          }}
-          showRanking={
-            event.ranking &&
-            event.country?.countryCode === 'CZ' &&
-            isCzechRankingDiscipline &&
-            (selectedClass.startsWith('D20') ||
-              selectedClass.startsWith('D21') ||
-              selectedClass.startsWith('H20') ||
-              selectedClass.startsWith('H21'))
-          }
-          onCompetitorsCountChange={setCategoryCompetitorsCount}
-          onLoadingChange={setIsCategoryLoading}
-        />
+        <div className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block">
+          {event.classes && (
+            <ClassSidebar
+              classes={event.classes}
+              selectedClass={selectedClassId}
+              onClassChange={handleClassIdChange}
+              selectedCount={categoryCompetitorsCount || null}
+              className="no-print hidden lg:flex lg:self-start"
+            />
+          )}
+          <div className="flex min-w-0 flex-col gap-3">
+            {event.classes && currentClass && (
+              <EventCategorySwitcher
+                classes={event.classes}
+                selectedClass={selectedClassId}
+                onClassChange={handleClassIdChange}
+                currentClass={currentClass}
+                loading={isCategoryLoading}
+                className="lg:hidden"
+              />
+            )}
+            <CategoryResultsView
+              key={`${event.id}:${selectedClassId}`}
+              t={t}
+              eventId={event.id}
+              classId={selectedClassId}
+              classInfo={currentClass}
+              isLiveEvent={event.statusSummary?.primary === 'LIVE'}
+              className={selectedClass}
+              resultListMode={currentClass?.resultListMode}
+              rankingType={czechRankingType}
+              onSelectClub={clubId => {
+                if (clubId === null) return;
+                setSelectedClubId(clubId);
+                setViewMode('club');
+              }}
+              showRanking={
+                event.ranking &&
+                event.country?.countryCode === 'CZ' &&
+                isCzechRankingDiscipline &&
+                (selectedClass.startsWith('D20') ||
+                  selectedClass.startsWith('D21') ||
+                  selectedClass.startsWith('H20') ||
+                  selectedClass.startsWith('H21'))
+              }
+              onCompetitorsCountChange={setCategoryCompetitorsCount}
+              onLoadingChange={setIsCategoryLoading}
+            />
+          </div>
+        </div>
       )}
       {viewMode === 'category' && !isRelay && !selectedClassId && (
         <Alert
@@ -758,6 +793,10 @@ interface CategoryResultsViewProps {
   t: TFunction;
   eventId: string;
   classId: number;
+  /** Course facts shown in the class header (length, controls). */
+  classInfo?: EventClass | undefined;
+  /** Whether the event is running now; drives the "Live" wording. */
+  isLiveEvent?: boolean;
   className: string;
   resultListMode?: string | null | undefined;
   rankingType?: CzechRankingType;
@@ -770,6 +809,9 @@ interface CategoryResultsViewProps {
 const CategoryResultsView = ({
   t,
   classId,
+  classInfo,
+  isLiveEvent = false,
+  className: categoryName,
   resultListMode,
   rankingType = null,
   onSelectClub,
@@ -780,7 +822,9 @@ const CategoryResultsView = ({
   const [competitors, setCompetitors] = useState<ProcessedCompetitor[]>([]);
   const [highlightedRows, setHighlightedRows] = useState<string[]>([]);
   const [currentTime, setCurrentTime] = useState<number>(Date.now());
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<number | null>(null);
   const previousCompetitorsRef = React.useRef<Competitor[]>([]);
+  const { i18n } = useTranslation();
 
   const { loading, error, data } =
     useSubscription<CompetitorsByClassUpdatedResponse>(
@@ -845,6 +889,7 @@ const CategoryResultsView = ({
         radioCodes
       );
       setCompetitors(processed);
+      setLastUpdatedAt(Date.now());
       previousCompetitorsRef.current = newCompetitors;
     }
   }, [data, resultListMode, radioCodes]);
@@ -942,266 +987,509 @@ const CategoryResultsView = ({
   const showTimes = shouldDisplayResultTimes(resultListMode);
   const showTimeLoss = shouldDisplayResultTimeLoss(resultListMode);
 
+  const finishedCount = competitors.filter(
+    competitor => competitor.status === 'OK'
+  ).length;
+
+  const header = (
+    <CategoryHeader
+      t={t}
+      language={i18n.language}
+      name={classInfo?.name ?? categoryName}
+      length={classInfo?.course?.length ?? classInfo?.length}
+      controls={classInfo?.controls}
+      competitorsCount={competitors.length}
+      finishedCount={finishedCount}
+      isLiveEvent={isLiveEvent}
+      hasError={Boolean(error)}
+      lastUpdatedAt={lastUpdatedAt}
+      currentTime={currentTime}
+    />
+  );
+
   if (loading && competitors.length === 0) {
     return (
-      <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-6 h-6 animate-spin mr-2" />
-        <span>{t('Pages.Event.Results.Loading')}</span>
+      <div className="flex flex-col gap-3">
+        {header}
+        <div
+          role="status"
+          className="flex items-center justify-center py-12 text-ink-muted"
+        >
+          <Loader2 aria-hidden="true" className="w-6 h-6 animate-spin mr-2" />
+          <span>{t('Pages.Event.Results.Loading')}</span>
+        </div>
       </div>
     );
   }
 
   if (error && competitors.length === 0) {
     return (
-      <Alert severity="error" variant="outlined" title="Error loading results">
-        {error.message}
-      </Alert>
+      <div className="flex flex-col gap-3">
+        {header}
+        <Alert
+          severity="error"
+          variant="outlined"
+          title={t('Pages.Event.Results.ErrorLoading')}
+        >
+          {error.message}
+        </Alert>
+      </div>
     );
   }
 
   if (!loading && competitors.length === 0) {
     return (
-      <Alert
-        severity="info"
-        variant="outlined"
-        title={t('Pages.Event.Alert.EventDataNotAvailableTitle')}
-      >
-        {t('Pages.Event.Alert.EventDataNotAvailableMessage', {
-          view: t('Pages.Event.Alert.ViewResults'),
-        })}
-      </Alert>
+      <div className="flex flex-col gap-3">
+        {header}
+        <Alert
+          severity="info"
+          variant="outlined"
+          title={t('Pages.Event.Alert.EventDataNotAvailableTitle')}
+        >
+          {t('Pages.Event.Alert.EventDataNotAvailableMessage', {
+            view: t('Pages.Event.Alert.ViewResults'),
+          })}
+        </Alert>
+      </div>
     );
   }
 
+  const fastestRadioTimes = new Map<string, number>();
+  for (const competitor of competitors) {
+    for (const code of radioCodes) {
+      if (competitor.radioRankByCode?.get(code) !== 1) continue;
+      const radioTime = getRadioTime(competitor, code);
+      if (radioTime !== undefined) fastestRadioTimes.set(code, radioTime);
+    }
+  }
+
   return (
-    <ResultsViewport
-      error={error}
-      className="border border-border rounded-lg overflow-hidden"
-    >
-      <div className={mobileResultsTableClassName}>
-        <Table
-          data-results-table="category"
-          data-single-radio={showTimes && radioCodes.length === 1}
-          style={
-            {
-              '--radio-count': showTimes ? radioCodes.length : 0,
-            } as React.CSSProperties
-          }
-        >
-          <TableHeader>
-            <TableRow className="bg-muted/50">
-              <TableHead className="h-8 px-2 text-xs">#</TableHead>
-              <TableHead className="h-8 px-2 text-xs">Name</TableHead>
-              <TableHead className="h-8 px-2 text-xs hidden lg:table-cell">
-                Club
-              </TableHead>
-              <TableHead className="h-8 px-2 text-xs hidden 2xl:table-cell">
-                Bib
-              </TableHead>
-              <TableHead className="h-8 px-2 text-xs hidden xl:table-cell">
-                Card
-              </TableHead>
-              <TableHead className="h-8 px-2 text-xs hidden md:table-cell">
-                Start
-              </TableHead>
-              {showTimes &&
-                radioCodes.map(code => (
-                  <TableHead
-                    key={code}
-                    data-col="radio"
-                    className="h-8 px-2 text-right text-xs"
-                  >
-                    {code}
-                  </TableHead>
-                ))}
-              <TableHead
-                data-col="time"
-                className="h-8 px-2 text-right text-xs"
-              >
-                <span className="sm:hidden">Time</span>
-                <span className="hidden sm:inline">Finish</span>
-              </TableHead>
-              <TableHead
-                data-col="diff"
-                className="h-8 px-2 text-xs text-right"
-              >
-                Diff
-              </TableHead>
-              {showRanking && (
-                <TableHead
-                  data-col="points"
-                  className="h-8 whitespace-nowrap px-1 text-right text-xs sm:px-2 lg:table-cell"
-                >
-                  Points
+    <div className="flex flex-col gap-3">
+      {header}
+      <ResultsViewport error={error} className="overflow-hidden">
+        <div className={mobileResultsTableClassName}>
+          <Table
+            data-results-table="category"
+            data-single-radio={showTimes && radioCodes.length === 1}
+            data-radio-count={showTimes ? radioCodes.length : 0}
+            style={
+              {
+                '--radio-count': showTimes ? radioCodes.length : 0,
+              } as React.CSSProperties
+            }
+          >
+            <TableHeader>
+              <TableRow className="border-b-0 bg-surface hover:bg-surface">
+                <TableHead className={headCellClassName}>#</TableHead>
+                <TableHead className={headCellClassName}>
+                  {t('Pages.Event.Splits.Competitor')}
                 </TableHead>
-              )}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {competitors.map((competitor, index) => {
-              const timeState = getCategoryTimeState(competitor);
-              const runningRadioCode = getRunningRadioCode(
-                competitor,
-                radioCodes,
-                currentTime
-              );
-              const lossDisplay =
-                !showTimeLoss || runningRadioCode !== undefined
-                  ? null
-                  : competitor.loss && competitor.loss > 0
-                    ? `+${formatSecondsToTime(competitor.loss)}`
-                    : '-';
-              return (
-                <tr
-                  key={competitor.id}
-                  className={`h-9 ${
-                    highlightedRows.includes(competitor.id)
-                      ? 'bg-orange-200 dark:bg-orange-800'
-                      : index % 2 === 0
-                        ? 'bg-background hover:bg-muted/30'
-                        : 'bg-muted/20 hover:bg-muted/40'
-                  }`}
+                <TableHead
+                  className={cn(headCellClassName, 'hidden lg:table-cell')}
                 >
-                  <TableCell
-                    className="px-2 py-1 text-sm font-bold"
-                    title={competitor.positionTooltip || ''}
-                  >
-                    {formatResultListRank(competitor.position, resultListMode)}
-                  </TableCell>
-                  <TableCell className="px-2 py-1 text-sm font-medium">
-                    <div className="flex flex-col">
-                      <ResultCompetitorName competitor={competitor} />
-                      <MobileClubName
-                        clubName={competitor.organisation}
-                        referenceText={mobileClubWidthReference}
-                        onSelectClub={() =>
-                          onSelectClub(competitor.organisationId ?? null)
-                        }
-                        className="mt-0.5 block truncate rounded-sm text-left text-xs text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
-                      />
-                    </div>
-                  </TableCell>
-                  <TableCell className="px-2 py-1 text-xs text-muted-foreground hidden lg:table-cell">
-                    {renderClubButton(
-                      competitor.organisation,
-                      competitor.organisationId,
-                      'hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm'
+                  {t('Pages.Event.Results.Relay.Club')}
+                </TableHead>
+                <TableHead
+                  className={cn(headCellClassName, 'hidden 2xl:table-cell')}
+                >
+                  {t('Pages.Event.Results.Columns.Bib')}
+                </TableHead>
+                <TableHead
+                  className={cn(headCellClassName, 'hidden xl:table-cell')}
+                >
+                  {t('Pages.Event.Results.Columns.Card')}
+                </TableHead>
+                <TableHead
+                  className={cn(headCellClassName, 'hidden md:table-cell')}
+                >
+                  {t('Pages.Event.Results.Relay.Start')}
+                </TableHead>
+                {showTimes &&
+                  radioCodes.map(code => (
+                    <TableHead
+                      key={code}
+                      data-col="radio"
+                      scope="col"
+                      className={cn(headCellClassName, 'text-right')}
+                    >
+                      {code}
+                    </TableHead>
+                  ))}
+                <TableHead
+                  data-col="time"
+                  className={cn(headCellClassName, 'text-right')}
+                >
+                  <span className="sm:hidden">
+                    {t('Pages.Event.Splits.Finish')}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {t('Pages.Event.Results.Relay.Time')}
+                  </span>
+                </TableHead>
+                <TableHead
+                  data-col="diff"
+                  className={cn(headCellClassName, 'text-right')}
+                >
+                  {t('Pages.Event.Results.Relay.Diff')}
+                </TableHead>
+                {showRanking && (
+                  <TableHead
+                    data-col="points"
+                    className={cn(
+                      headCellClassName,
+                      'whitespace-nowrap px-1 text-right sm:px-2 lg:table-cell'
                     )}
-                  </TableCell>
-                  <TableCell className="px-2 py-1 text-xs font-mono hidden 2xl:table-cell">
-                    {competitor.bibNumber}
-                  </TableCell>
-                  <TableCell className="px-2 py-1 text-xs font-mono hidden xl:table-cell">
-                    {competitor.card}
-                  </TableCell>
-                  <TableCell className="px-2 py-1 text-xs font-mono hidden md:table-cell">
-                    {competitor.startTime &&
-                      formatTimeToHms(competitor.startTime)}
-                    {competitor.lateStart && <span title="Late start">⚠️</span>}
-                  </TableCell>
-                  {showTimes &&
-                    radioCodes.map(code => {
-                      const radioTime = getRadioTime(competitor, code);
-                      const radioRank = competitor.radioRankByCode?.get(code);
-                      const radioLoss = competitor.radioLossByCode?.get(code);
-                      return (
-                        <TableCell
-                          key={code}
-                          data-col="radio"
-                          className="px-2 py-1 text-right text-xs font-mono"
-                        >
-                          {runningRadioCode === code ? (
-                            <span
-                              data-running-time
-                              className={timeState.className}
-                            >
-                              {timeState.value}
-                            </span>
-                          ) : (
-                            radioTime !== undefined && (
-                              <div className="leading-tight">
-                                <span className="font-medium">
-                                  {formatSecondsToTime(radioTime)}
-                                </span>
-                                {radioRank !== undefined && (
-                                  <span className="ml-1 text-[0.625rem] font-normal text-muted-foreground">
-                                    ({radioRank})
-                                  </span>
-                                )}
-                                <span className="block text-[0.625rem] font-normal text-muted-foreground md:ml-1 md:inline">
-                                  {`+${formatSecondsToTime(radioLoss ?? 0)}`}
-                                </span>
-                              </div>
-                            )
-                          )}
-                        </TableCell>
-                      );
-                    })}
-                  <TableCell
-                    data-col="time"
-                    className={`px-2 py-1 text-right font-mono text-sm ${timeState.className}`}
                   >
-                    {!showTimes ||
-                    runningRadioCode !==
-                      undefined ? null : timeState.hideOnDesktop ? (
-                      <>
-                        <span className="md:hidden">{timeState.value}</span>
-                        <span className="hidden md:inline">&nbsp;</span>
-                      </>
-                    ) : competitor.status === 'Active' ? (
-                      <span data-running-time>{timeState.value}</span>
-                    ) : (
-                      timeState.value
+                    {t('Pages.Event.Results.Columns.Points')}
+                  </TableHead>
+                )}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {competitors.map(competitor => {
+                const timeState = getCategoryTimeState(competitor);
+                const runningRadioCode = getRunningRadioCode(
+                  competitor,
+                  radioCodes,
+                  currentTime
+                );
+                const lossDisplay =
+                  !showTimeLoss || runningRadioCode !== undefined
+                    ? null
+                    : competitor.loss && competitor.loss > 0
+                      ? `+${formatSecondsToTime(competitor.loss)}`
+                      : '-';
+                const isUpdated = highlightedRows.includes(competitor.id);
+                return (
+                  <tr
+                    key={competitor.id}
+                    data-updated={isUpdated || undefined}
+                    data-status={competitor.status}
+                    className={cn(
+                      'h-11 border-b border-line transition-colors',
+                      isUpdated
+                        ? 'bg-signal-soft'
+                        : 'bg-background hover:bg-surface'
                     )}
-                    <span className="single-radio-loss text-[0.625rem] font-normal text-muted-foreground">
-                      {lossDisplay}
-                    </span>
-                  </TableCell>
-                  <TableCell
-                    data-col="diff"
-                    className="px-2 py-1 text-sm text-right font-mono font-bold"
                   >
-                    {lossDisplay}
-                  </TableCell>
-                  {showRanking && (
-                    <TableCell className="whitespace-nowrap px-1 py-1 text-right text-xs sm:px-2 lg:table-cell">
-                      {competitor.rankingPoints !== undefined &&
-                        competitor.rankingPoints !== null && (
-                          <Tooltip
-                            content={getRankingTooltipContent(competitor)}
-                            side="top"
-                            align="center"
-                          >
-                            <span className="inline-flex">
-                              <Badge
-                                variant="outline"
-                                className={`cursor-help px-1 py-0 text-xs font-normal leading-tight ${
-                                  competitor.countsTowardsRanking
-                                    ? 'border-green-200 bg-green-100 text-green-700 dark:border-green-800 dark:bg-green-950/40 dark:text-green-300'
-                                    : 'border-red-200 bg-red-100 text-red-700 dark:border-red-800 dark:bg-red-950/40 dark:text-red-300'
-                                }`}
-                                title={
-                                  competitor.countsTowardsRanking
-                                    ? t('Pages.Event.Results.Ranking.Counts')
-                                    : t(
-                                        'Pages.Event.Results.Ranking.DoesNotCount'
-                                      )
-                                }
-                              >
-                                {competitor.rankingPoints}
-                              </Badge>
-                            </span>
-                          </Tooltip>
-                        )}
+                    <TableCell
+                      className="px-2 py-1 text-right text-base font-bold tabular-nums"
+                      title={competitor.positionTooltip || ''}
+                    >
+                      {formatResultListRank(
+                        competitor.position,
+                        resultListMode
+                      )}
                     </TableCell>
-                  )}
-                </tr>
-              );
-            })}
-          </TableBody>
-        </Table>
+                    <TableCell className="px-2 py-1 text-sm font-semibold">
+                      <div className="flex flex-col">
+                        <ResultCompetitorName competitor={competitor} />
+                        <MobileClubName
+                          clubName={competitor.organisation}
+                          referenceText={mobileClubWidthReference}
+                          onSelectClub={() =>
+                            onSelectClub(competitor.organisationId ?? null)
+                          }
+                          className="mt-0.5 block truncate rounded-sm text-left text-xs font-normal text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
+                        />
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-2 py-1 text-sm text-ink hidden lg:table-cell">
+                      {renderClubButton(
+                        competitor.organisation,
+                        competitor.organisationId,
+                        'hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm'
+                      )}
+                    </TableCell>
+                    <TableCell className="px-2 py-1 text-xs tabular-nums text-ink-muted hidden 2xl:table-cell">
+                      {competitor.bibNumber}
+                    </TableCell>
+                    <TableCell className="px-2 py-1 text-xs tabular-nums text-ink-muted hidden xl:table-cell">
+                      {competitor.card}
+                    </TableCell>
+                    <TableCell className="px-2 py-1 text-xs tabular-nums text-ink-muted hidden md:table-cell">
+                      {competitor.startTime &&
+                        formatTimeToHms(competitor.startTime)}
+                      {competitor.lateStart && (
+                        <span
+                          role="img"
+                          aria-label={t('Pages.Event.Results.LateStart')}
+                          title={t('Pages.Event.Results.LateStart')}
+                          className="ml-1 font-semibold text-warning"
+                        >
+                          !
+                        </span>
+                      )}
+                    </TableCell>
+                    {showTimes &&
+                      radioCodes.map(code => {
+                        const radioTime = getRadioTime(competitor, code);
+                        const radioRank = competitor.radioRankByCode?.get(code);
+                        const radioLoss = competitor.radioLossByCode?.get(code);
+                        const isFastest =
+                          radioTime !== undefined &&
+                          radioTime === fastestRadioTimes.get(code);
+                        return (
+                          <TableCell
+                            key={code}
+                            data-col="radio"
+                            data-fastest={isFastest || undefined}
+                            className="px-2 py-1 text-right text-sm tabular-nums"
+                          >
+                            {runningRadioCode === code ? (
+                              <>
+                                <span
+                                  data-running-time
+                                  className={cn(
+                                    timeState.className,
+                                    'font-semibold text-live'
+                                  )}
+                                >
+                                  {timeState.value}
+                                </span>
+                                <span className="block truncate text-[0.6875rem] font-normal text-live">
+                                  {t('Pages.Event.Results.Running')}
+                                </span>
+                              </>
+                            ) : (
+                              radioTime !== undefined && (
+                                <div className="leading-tight">
+                                  <span
+                                    data-radio-time
+                                    title={
+                                      isFastest
+                                        ? t(
+                                            'Pages.Event.Results.FastestAtControl'
+                                          )
+                                        : undefined
+                                    }
+                                    className={
+                                      isFastest
+                                        ? 'font-bold text-ink'
+                                        : 'font-medium text-ink'
+                                    }
+                                  >
+                                    {formatSecondsToTime(radioTime)}
+                                  </span>
+                                  {radioRank !== undefined && (
+                                    <span
+                                      data-radio-rank
+                                      className="ml-1 text-xs font-normal text-muted-foreground"
+                                    >
+                                      ({radioRank})
+                                    </span>
+                                  )}
+                                  <span
+                                    data-radio-loss
+                                    className="block text-[0.6875rem] font-normal text-muted-foreground md:ml-1 md:inline"
+                                  >
+                                    {`+${formatSecondsToTime(radioLoss ?? 0)}`}
+                                  </span>
+                                </div>
+                              )
+                            )}
+                          </TableCell>
+                        );
+                      })}
+                    <TableCell
+                      data-col="time"
+                      className={cn(
+                        'px-2 py-1 text-right text-sm font-bold tabular-nums',
+                        timeState.className
+                      )}
+                    >
+                      {!showTimes ||
+                      runningRadioCode !==
+                        undefined ? null : timeState.hideOnDesktop ? (
+                        <>
+                          <span className="md:hidden">{timeState.value}</span>
+                          <span className="hidden md:inline">&nbsp;</span>
+                        </>
+                      ) : competitor.status === 'Active' ? (
+                        <>
+                          <span data-running-time className="text-live">
+                            {timeState.value}
+                          </span>
+                          {!timeState.value.startsWith('-') && (
+                            <span className="block truncate text-[0.6875rem] font-normal text-live">
+                              {t('Pages.Event.Results.Running')}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        timeState.value
+                      )}
+                      <span className="single-radio-loss text-[0.6875rem] font-normal text-muted-foreground">
+                        {lossDisplay}
+                      </span>
+                    </TableCell>
+                    <TableCell
+                      data-col="diff"
+                      className="px-2 py-1 text-sm text-right tabular-nums text-ink-muted"
+                    >
+                      {lossDisplay}
+                    </TableCell>
+                    {showRanking && (
+                      <TableCell className="whitespace-nowrap px-1 py-1 text-right text-xs sm:px-2 lg:table-cell">
+                        {competitor.rankingPoints !== undefined &&
+                          competitor.rankingPoints !== null && (
+                            <Tooltip
+                              content={getRankingTooltipContent(competitor)}
+                              side="top"
+                              align="center"
+                            >
+                              <span className="inline-flex">
+                                <Badge
+                                  variant="outline"
+                                  data-counts={
+                                    competitor.countsTowardsRanking
+                                      ? 'true'
+                                      : 'false'
+                                  }
+                                  className={cn(
+                                    'cursor-help px-1 py-0 text-xs font-normal leading-tight tabular-nums',
+                                    competitor.countsTowardsRanking
+                                      ? 'border-success/40 bg-success/10 text-success'
+                                      : 'border-error/40 bg-error/10 text-error line-through decoration-1'
+                                  )}
+                                  title={
+                                    competitor.countsTowardsRanking
+                                      ? t('Pages.Event.Results.Ranking.Counts')
+                                      : t(
+                                          'Pages.Event.Results.Ranking.DoesNotCount'
+                                        )
+                                  }
+                                >
+                                  {competitor.rankingPoints}
+                                </Badge>
+                              </span>
+                            </Tooltip>
+                          )}
+                      </TableCell>
+                    )}
+                  </tr>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      </ResultsViewport>
+    </div>
+  );
+};
+
+const headCellClassName =
+  'h-9 px-2 text-xs font-medium text-ink-muted whitespace-nowrap';
+
+interface CategoryHeaderProps {
+  t: TFunction;
+  language: string;
+  name: string;
+  length?: number | null | undefined;
+  controls?: number | undefined;
+  competitorsCount: number;
+  finishedCount: number;
+  isLiveEvent: boolean;
+  hasError: boolean;
+  lastUpdatedAt: number | null;
+  currentTime: number;
+}
+
+/** Class title, course facts, freshness of the live data and print. */
+const CategoryHeader = ({
+  t,
+  language,
+  name,
+  length,
+  controls,
+  competitorsCount,
+  finishedCount,
+  isLiveEvent,
+  hasError,
+  lastUpdatedAt,
+  currentTime,
+}: CategoryHeaderProps) => {
+  const facts = [
+    length && length > 0
+      ? `${new Intl.NumberFormat(language, {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        }).format(length / 1000)} km`
+      : null,
+    controls && controls > 0
+      ? t('Pages.Event.Results.ControlsCount', { count: controls })
+      : null,
+    competitorsCount > 0
+      ? t('Pages.Event.Results.RunnersCount', { count: competitorsCount })
+      : null,
+  ].filter((fact): fact is string => Boolean(fact));
+
+  const ago =
+    lastUpdatedAt !== null
+      ? formatLiveFeedAgo(language, lastUpdatedAt, currentTime)
+      : null;
+
+  return (
+    <div
+      data-results-header
+      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+    >
+      <div className="hidden min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1 sm:flex">
+        <h2 className="text-2xl font-bold tracking-tight text-ink lg:text-3xl">
+          {name}
+        </h2>
+        {facts.length > 0 && (
+          <p className="text-sm text-ink-muted tabular-nums">
+            {facts.join(' · ')}
+          </p>
+        )}
       </div>
-    </ResultsViewport>
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-3 sm:flex-none sm:justify-end">
+        <p
+          role="status"
+          data-freshness={hasError ? 'offline' : isLiveEvent ? 'live' : 'idle'}
+          className={cn(
+            'flex min-w-0 items-center gap-1.5 text-xs font-medium tabular-nums',
+            hasError ? 'text-offline' : 'text-ink-muted'
+          )}
+        >
+          {hasError ? (
+            <WifiOff aria-hidden="true" className="size-3.5 shrink-0" />
+          ) : isLiveEvent ? (
+            <Radio aria-hidden="true" className="size-3.5 shrink-0 text-live" />
+          ) : (
+            <RefreshCw aria-hidden="true" className="size-3.5 shrink-0" />
+          )}
+          <span className="truncate">
+            {hasError
+              ? t('Pages.Event.Results.Reconnecting')
+              : ago === null
+                ? null
+                : isLiveEvent
+                  ? t('Pages.Event.Results.LiveUpdated', { ago })
+                  : t('Pages.Event.Results.Updated', { ago })}
+            {competitorsCount > 0 && (
+              <span className="sm:hidden">
+                {' · '}
+                {t('Pages.Event.Results.FinishedOf', {
+                  finished: finishedCount,
+                  total: competitorsCount,
+                })}
+              </span>
+            )}
+          </span>
+        </p>
+        <Button
+          variant="outline"
+          size="sm"
+          className="no-print hidden h-9 gap-1.5 px-4 sm:inline-flex"
+          onClick={() => window.print()}
+        >
+          <Printer aria-hidden="true" className="size-4" />
+          {t('Pages.Event.Results.Print')}
+        </Button>
+      </div>
+    </div>
   );
 };
 
@@ -1569,17 +1857,14 @@ const ClubResultsView = ({
 
   // Get status text color
   const getStatusColor = (status: string) => {
-    if (status === 'OK') return 'text-green-600 dark:text-green-400';
-    if (status === 'Active') return 'text-blue-600 dark:text-blue-400';
-    if (status === 'Finished') return 'text-orange-600 dark:text-orange-400';
-    if (status === 'Inactive') return 'text-gray-600 dark:text-gray-400';
-    if (status === 'MissingPunch') return 'text-red-600 dark:text-red-400';
-    if (status === 'Disqualified') return 'text-red-600 dark:text-red-400';
-    if (status === 'DidNotFinish') return 'text-red-600 dark:text-red-400';
-    if (status === 'DidNotStart') return 'text-gray-600 dark:text-gray-400';
-    if (status === 'NotCompeting') return 'text-gray-600 dark:text-gray-400';
-    if (status === 'OverTime') return 'text-orange-600 dark:text-orange-400';
-    return 'text-gray-600 dark:text-gray-400';
+    if (status === 'OK') return 'text-success';
+    if (status === 'Active') return 'text-live';
+    if (status === 'Finished') return 'text-warning';
+    if (status === 'MissingPunch') return 'text-error';
+    if (status === 'Disqualified') return 'text-error';
+    if (status === 'DidNotFinish') return 'text-error';
+    if (status === 'OverTime') return 'text-warning';
+    return 'text-ink-muted';
   };
 
   const clubResults = processClubResults();
@@ -1646,7 +1931,7 @@ const ClubResultsView = ({
                     className="w-8 h-6 shrink-0"
                   />
                 )}
-                <h3 className="text-lg font-bold truncate">
+                <h3 className="text-xl font-bold tracking-tight truncate">
                   {clubResult.club}
                 </h3>
                 {clubResult.countryCode && clubResult.country && (
@@ -1659,9 +1944,11 @@ const ClubResultsView = ({
                 )}
                 <Badge
                   variant="secondary"
-                  className="hidden sm:inline-flex text-xs shrink-0"
+                  className="hidden sm:inline-flex text-xs shrink-0 tabular-nums"
                 >
-                  {clubResult.runners.length} runners
+                  {t('Pages.Event.Results.RunnersCount', {
+                    count: clubResult.runners.length,
+                  })}
                 </Badge>
               </div>
 
@@ -1689,31 +1976,45 @@ const ClubResultsView = ({
                   <div className={mobileResultsTableClassName}>
                     <Table data-results-table="club">
                       <TableHeader>
-                        <TableRow className="bg-muted/50">
+                        <TableRow className="bg-surface hover:bg-surface">
                           {!isRelay && (
-                            <TableHead className="h-8 px-2 text-xs w-12">
+                            <TableHead
+                              className={cn(headCellClassName, 'w-12')}
+                            >
                               #
                             </TableHead>
                           )}
-                          <TableHead className="h-8 px-2 text-xs">
-                            Name
+                          <TableHead className={headCellClassName}>
+                            {t('Pages.Event.Results.Relay.Name')}
                           </TableHead>
-                          <TableHead className="h-8 px-2 text-xs w-20">
-                            Class
+                          <TableHead className={cn(headCellClassName, 'w-20')}>
+                            {t('Pages.Event.Live.Columns.Class')}
                           </TableHead>
-                          <TableHead className="h-8 px-2 text-xs w-20 hidden md:table-cell">
-                            Start
+                          <TableHead
+                            className={cn(
+                              headCellClassName,
+                              'w-20 hidden md:table-cell'
+                            )}
+                          >
+                            {t('Pages.Event.Results.Relay.Start')}
                           </TableHead>
-                          <TableHead className="h-8 px-2 text-xs text-right w-24">
-                            Time
+                          <TableHead
+                            className={cn(headCellClassName, 'text-right w-24')}
+                          >
+                            {t('Pages.Event.Results.Relay.Time')}
                           </TableHead>
                           {!isRelay && (
-                            <TableHead className="h-8 px-2 text-xs text-right w-20">
-                              Diff
+                            <TableHead
+                              className={cn(
+                                headCellClassName,
+                                'text-right w-20'
+                              )}
+                            >
+                              {t('Pages.Event.Results.Relay.Diff')}
                             </TableHead>
                           )}
-                          <TableHead className="h-8 px-2 text-xs w-20">
-                            Status
+                          <TableHead className={cn(headCellClassName, 'w-20')}>
+                            {t('Pages.Event.Live.Columns.Status')}
                           </TableHead>
                         </TableRow>
                       </TableHeader>
@@ -1724,13 +2025,10 @@ const ClubResultsView = ({
                               {classGroup.runners.map((runner, index) => (
                                 <TableRow
                                   key={runner.id}
-                                  className={`h-9 ${
-                                    index % 2 === 0
-                                      ? 'bg-background hover:bg-muted/30'
-                                      : 'bg-muted/20 hover:bg-muted/40'
-                                  } ${runner.status !== 'OK' ? 'opacity-70' : ''} ${
+                                  data-status={runner.status}
+                                  className={`h-10 border-b border-line bg-background hover:bg-surface ${runner.status !== 'OK' ? 'text-ink-muted' : ''} ${
                                     groupIndex > 0 && index === 0
-                                      ? '[&>td]:border-t-2 [&>td]:border-border'
+                                      ? '[&>td]:border-t [&>td]:border-line-strong'
                                       : ''
                                   }`}
                                 >
@@ -1771,10 +2069,10 @@ const ClubResultsView = ({
                                       )}
                                     </div>
                                   </TableCell>
-                                  <TableCell className="px-2 py-1 text-xs font-mono hidden md:table-cell">
+                                  <TableCell className="px-2 py-1 text-xs tabular-nums hidden md:table-cell">
                                     {formatStartTime(runner.startTime)}
                                   </TableCell>
-                                  <TableCell className="px-2 py-1 text-sm text-right font-mono font-bold">
+                                  <TableCell className="px-2 py-1 text-sm text-right tabular-nums font-bold">
                                     {shouldDisplayResultTimes(
                                       runner.resultListMode
                                     )
@@ -1782,7 +2080,7 @@ const ClubResultsView = ({
                                       : null}
                                   </TableCell>
                                   {!isRelay && (
-                                    <TableCell className="px-2 py-1 text-sm text-right font-mono">
+                                    <TableCell className="px-2 py-1 text-sm text-right tabular-nums">
                                       {!shouldDisplayResultTimeLoss(
                                         runner.resultListMode
                                       )
@@ -1976,8 +2274,7 @@ const computeRelayOverall = (
   return results;
 };
 
-const bestLegTimeClassName =
-  'rounded bg-green-50 px-1 text-green-700 dark:bg-green-950/30 dark:text-green-300';
+const bestLegTimeClassName = 'rounded-sm bg-success/10 px-1 text-success';
 
 const PositionChange: React.FC<{ change: number }> = ({ change }) => {
   if (change === 0) {
@@ -1989,13 +2286,13 @@ const PositionChange: React.FC<{ change: number }> = ({ change }) => {
   }
   if (change < 0) {
     return (
-      <span className="text-green-500 text-[10px] font-bold leading-none">
+      <span className="text-success text-[10px] font-bold leading-none">
         ▲{Math.abs(change)}
       </span>
     );
   }
   return (
-    <span className="text-red-500 text-[10px] font-bold leading-none">
+    <span className="text-error text-[10px] font-bold leading-none">
       ▼{change}
     </span>
   );
@@ -2012,9 +2309,9 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
       <div className={mobileResultsTableClassName}>
         <Table data-results-table="relay">
           <TableHeader>
-            <TableRow className="bg-muted/50">
-              <TableHead className="h-8 px-2 text-xs">#</TableHead>
-              <TableHead className="h-8 px-2 text-xs">
+            <TableRow className="bg-surface hover:bg-surface">
+              <TableHead className={headCellClassName}>#</TableHead>
+              <TableHead className={headCellClassName}>
                 {t('Pages.Event.Results.Relay.Name')}
               </TableHead>
               <TableHead className="h-8 px-2 text-xs hidden lg:table-cell">
@@ -2035,13 +2332,9 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {teams.map((team, teamIndex) => (
+            {teams.map(team => (
               <React.Fragment key={team.teamId}>
-                <TableRow
-                  className={`border-t-2 border-border ${
-                    teamIndex % 2 === 0 ? 'bg-muted/30' : 'bg-muted/15'
-                  }`}
-                >
+                <TableRow className="border-t border-line-strong bg-surface">
                   <TableCell className="px-2 py-1.5 text-sm font-bold">
                     {team.finalRank != null ? `${team.finalRank}.` : '–'}
                   </TableCell>
@@ -2053,12 +2346,12 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
                   </TableCell>
                   <TableCell />
                   <TableCell className="hidden sm:table-cell" />
-                  <TableCell className="px-2 py-1.5 text-right font-mono text-sm font-bold">
+                  <TableCell className="px-2 py-1.5 text-right tabular-nums text-sm font-bold">
                     {team.totalTime != null
                       ? formatSecondsToTime(team.totalTime)
                       : '–'}
                   </TableCell>
-                  <TableCell className="px-2 py-1.5 text-right font-mono text-sm text-muted-foreground">
+                  <TableCell className="px-2 py-1.5 text-right tabular-nums text-sm text-muted-foreground">
                     {team.timeDiff != null && team.timeDiff > 0
                       ? `+${formatSecondsToTime(team.timeDiff)}`
                       : ''}
@@ -2067,16 +2360,14 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
                 {team.legs.map(leg => (
                   <TableRow
                     key={leg.legNumber}
-                    className={
-                      teamIndex % 2 === 0 ? 'bg-background' : 'bg-muted/5'
-                    }
+                    className="border-b border-line bg-background"
                   >
                     <TableCell />
                     <TableCell className="px-2 py-0.5 text-xs">
                       <ResultCompetitorName competitor={leg.runner} />
                     </TableCell>
                     <TableCell className="hidden lg:table-cell" />
-                    <TableCell className="px-2 py-0.5 text-right font-mono text-xs">
+                    <TableCell className="px-2 py-0.5 text-right tabular-nums text-xs">
                       {leg.legTime != null ? (
                         <>
                           <span
@@ -2103,10 +2394,10 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="px-2 py-0.5 text-right font-mono text-xs text-muted-foreground hidden sm:table-cell">
+                    <TableCell className="px-2 py-0.5 text-right tabular-nums text-xs text-muted-foreground hidden sm:table-cell">
                       {formatSignedLoss(leg.legLoss)}
                     </TableCell>
-                    <TableCell className="px-2 py-0.5 text-right font-mono text-xs">
+                    <TableCell className="px-2 py-0.5 text-right tabular-nums text-xs">
                       {leg.cumulativeTime != null ? (
                         <span className="inline-flex items-center justify-end gap-1">
                           {leg.positionChange != null &&
@@ -2124,7 +2415,7 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
                         '–'
                       )}
                     </TableCell>
-                    <TableCell className="px-2 py-0.5 text-right font-mono text-xs text-muted-foreground">
+                    <TableCell className="px-2 py-0.5 text-right tabular-nums text-xs text-muted-foreground">
                       {formatSignedLoss(leg.cumulativeLoss)}
                     </TableCell>
                   </TableRow>
@@ -2440,9 +2731,9 @@ const RelayResultsView = ({
       {/* Nested below the Cat/Club/Live switcher, which owns `top-0`.
           ponytail: fixed offset matched to that switcher's height; if the two ever
           overlap, hoist both control rows into one sticky wrapper. */}
-      <div className="sticky top-[38px] z-[9] bg-background border-b border-border pb-2 mb-2">
+      <div className="no-print sticky top-[44px] z-[9] bg-background border-b border-line pb-2 mb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1 p-0.5 bg-muted rounded-md">
+          <div className="flex flex-wrap items-center gap-0.5 p-0.5 bg-surface rounded-md">
             {(() => {
               const courseLength =
                 currentClass?.course?.length ?? currentClass?.length ?? 0;
@@ -2557,9 +2848,9 @@ const RelayResultsView = ({
             <div className={mobileResultsTableClassName}>
               <Table data-results-table="relay-leg">
                 <TableHeader>
-                  <TableRow className="bg-muted/50">
-                    <TableHead className="h-8 px-2 text-xs">#</TableHead>
-                    <TableHead className="h-8 px-2 text-xs">
+                  <TableRow className="bg-surface hover:bg-surface">
+                    <TableHead className={headCellClassName}>#</TableHead>
+                    <TableHead className={headCellClassName}>
                       {t('Pages.Event.Results.Relay.Name')}
                     </TableHead>
                     <TableHead className="h-8 px-2 text-xs hidden lg:table-cell">
@@ -2584,16 +2875,12 @@ const RelayResultsView = ({
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {processedLegCompetitors.map((competitor, index) => {
+                  {processedLegCompetitors.map(competitor => {
                     const timeState = getRelayLegTimeState(competitor);
                     return (
                       <tr
                         key={competitor.id}
-                        className={`h-9 ${
-                          index % 2 === 0
-                            ? 'bg-background hover:bg-muted/30'
-                            : 'bg-muted/20 hover:bg-muted/40'
-                        }`}
+                        className="h-10 border-b border-line bg-background hover:bg-surface"
                       >
                         <TableCell
                           className="px-2 py-1 text-sm font-bold"
@@ -2627,14 +2914,14 @@ const RelayResultsView = ({
                           {competitor.organisation}
                         </TableCell>
                         {showFirstLegStartTimes && (
-                          <TableCell className="px-2 py-1 text-right font-mono text-xs hidden md:table-cell">
+                          <TableCell className="px-2 py-1 text-right tabular-nums text-xs hidden md:table-cell">
                             {competitor.startTime
                               ? formatTimeToHms(competitor.startTime)
                               : '-'}
                           </TableCell>
                         )}
                         <TableCell
-                          className={`px-2 py-1 text-right font-mono text-sm ${timeState.className} ${
+                          className={`px-2 py-1 text-right tabular-nums text-sm ${timeState.className} ${
                             competitor.isBestLegTime ? bestLegTimeClassName : ''
                           }`}
                         >
@@ -2650,13 +2937,13 @@ const RelayResultsView = ({
                           )}
                         </TableCell>
                         {selectedLeg != null && selectedLeg > 1 && (
-                          <TableCell className="px-2 py-1 text-right font-mono text-sm hidden sm:table-cell">
+                          <TableCell className="px-2 py-1 text-right tabular-nums text-sm hidden sm:table-cell">
                             {competitor.cumulativeTime != null
                               ? formatSecondsToTime(competitor.cumulativeTime)
                               : '-'}
                           </TableCell>
                         )}
-                        <TableCell className="px-2 py-1 text-sm text-right font-mono font-bold">
+                        <TableCell className="px-2 py-1 text-sm text-right tabular-nums font-bold">
                           {competitor.loss != null
                             ? formatSignedLoss(competitor.loss)
                             : '-'}

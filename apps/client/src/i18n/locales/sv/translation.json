@@ -748,6 +748,14 @@
           "Club": "Klubb",
           "Time": "Tid",
           "Status": "Status"
+        },
+        "Synced": "Synkroniserat",
+        "SyncedAgo": "Synkroniserat · {{ago}}",
+        "Place": "plats {{rank}}",
+        "Kind": {
+          "Result": "Resultat",
+          "DidNotStart": "Ej startat",
+          "StatusChange": "Statusändring"
         }
       },
       "Alert": {
@@ -1490,7 +1498,31 @@
           "GenericType": "rankingen",
           "TooltipCounts": "Detta resultat räknas till löparens {{rankingType}}.",
           "TooltipDoesNotCount": "Detta resultat räknas inte till löparens {{rankingType}}."
-        }
+        },
+        "View": {
+          "Label": "Resultatvy",
+          "Category": "Klass"
+        },
+        "RunnersCount_one": "{{count}} deltagare",
+        "RunnersCount_few": "{{count}} deltagare",
+        "RunnersCount_other": "{{count}} deltagare",
+        "ControlsCount_one": "{{count}} kontroll",
+        "ControlsCount_few": "{{count}} kontroller",
+        "ControlsCount_other": "{{count}} kontroller",
+        "ErrorLoading": "Resultaten kunde inte laddas",
+        "Columns": {
+          "Bib": "Nr",
+          "Card": "Bricka",
+          "Points": "Poäng"
+        },
+        "LateStart": "Sen start",
+        "FastestAtControl": "snabbast vid denna kontroll",
+        "Running": "springer",
+        "Reconnecting": "Återansluter, data kan vara inaktuella",
+        "LiveUpdated": "Live · uppdaterat {{ago}}",
+        "Updated": "Uppdaterat {{ago}}",
+        "FinishedOf": "{{finished}} av {{total}} i mål",
+        "Print": "Skriv ut"
       },
       "Splits": {
         "AllCompetitors": "Alla",
@@ -1562,7 +1594,13 @@
           "ScheduledPending": "Mellantiderna publiceras vid den konfigurerade tiden.",
           "ScheduledDescription": "Mellantiderna publiceras {{datetime}}.",
           "CountdownLabel": "Nedräkning till publicering"
-        }
+        },
+        "Loss": "Tidsförlust",
+        "FinalLeg": "Upplopp",
+        "ErrorLoadingTimes": "Sträcktiderna kunde inte laddas",
+        "NoClasses": "Inga klasser finns för detta arrangemang.",
+        "RelayComingSoon": "Sträcktider för stafetter kommer snart.",
+        "Chart": "Diagram"
       },
       "Form": {
         "EventName": "Tävlingsnamn",
@@ -1891,7 +1929,12 @@
       },
       "ClassSelect": {
         "Title": "Välj klass",
-        "Description": "Välj en klass för att se tävlingens resultat."
+        "Description": "Välj en klass för att se tävlingens resultat.",
+        "AllCategories": "Alla klasser",
+        "ResizePanel": "Ändra panelens storlek",
+        "Categories": "Klasser",
+        "Filter": "Filtrera",
+        "NoMatches": "Ingen matchande klass"
       },
       "ClubSelect": {
         "Title": "Välj klubb",

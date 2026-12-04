@@ -279,6 +279,12 @@ window.resultsRefresh = {
   },
   counts,
 };
+// `catalog` mirrors the designed results screen: several categories with
+// course facts and a running event.
+const catalog = new URLSearchParams(location.search).has('catalog');
+if (new URLSearchParams(location.search).has('dark')) {
+  document.documentElement.classList.add('dark');
+}
 const event = {
   id: 'fixture',
   name: 'Fixture event',
@@ -286,7 +292,16 @@ const event = {
   relay: isRelay,
   ranking: new URLSearchParams(location.search).has('ranking'),
   country: { countryCode: 'CZ' },
-  classes: [{ id: 1, name: 'H21' }],
+  statusSummary: catalog ? { primary: 'LIVE' } : undefined,
+  classes: catalog
+    ? [
+        { id: 1, name: 'H21', length: 3200, controls: 18 },
+        ...['D21', 'H20', 'D20', 'H35', 'D35'].map((name, index) => ({
+          id: 10 + index,
+          name,
+        })),
+      ]
+    : [{ id: 1, name: 'H21' }],
 } as Event;
 function Fixture() {
   const { t } = useTranslation();

@@ -748,6 +748,14 @@
           "Club": "Klub",
           "Time": "Čas",
           "Status": "Stav"
+        },
+        "Synced": "Synchronizováno",
+        "SyncedAgo": "Synchronizováno · {{ago}}",
+        "Place": "{{rank}}. místo",
+        "Kind": {
+          "Result": "Výsledek",
+          "DidNotStart": "Nestartoval",
+          "StatusChange": "Změna stavu"
         }
       },
       "Alert": {
@@ -1492,7 +1500,31 @@
           "GenericType": "rankingu",
           "TooltipCounts": "Výsledek se závodníkovi započítá do {{rankingType}}.",
           "TooltipDoesNotCount": "Výsledek se závodníkovi nezapočítá do {{rankingType}}."
-        }
+        },
+        "View": {
+          "Label": "Zobrazení výsledků",
+          "Category": "Kategorie"
+        },
+        "RunnersCount_one": "{{count}} závodník",
+        "RunnersCount_few": "{{count}} závodníci",
+        "RunnersCount_other": "{{count}} závodníků",
+        "ControlsCount_one": "{{count}} kontrola",
+        "ControlsCount_few": "{{count}} kontroly",
+        "ControlsCount_other": "{{count}} kontrol",
+        "ErrorLoading": "Výsledky se nepodařilo načíst",
+        "Columns": {
+          "Bib": "Číslo",
+          "Card": "Čip",
+          "Points": "Body"
+        },
+        "LateStart": "Pozdní start",
+        "FastestAtControl": "nejrychlejší na této kontrole",
+        "Running": "běží",
+        "Reconnecting": "Obnovuji spojení, data mohou být zastaralá",
+        "LiveUpdated": "Živě · aktualizováno {{ago}}",
+        "Updated": "Aktualizováno {{ago}}",
+        "FinishedOf": "{{finished}} v cíli z {{total}}",
+        "Print": "Tisk"
       },
       "Splits": {
         "AllCompetitors": "Všichni",
@@ -1565,7 +1597,13 @@
           "ScheduledPending": "Mezičasy budou zveřejněné v nastavený čas.",
           "ScheduledDescription": "Mezičasy budou zveřejněné v {{datetime}}.",
           "CountdownLabel": "Odpočet do zveřejnění"
-        }
+        },
+        "Loss": "Ztráta",
+        "FinalLeg": "Doběh",
+        "ErrorLoadingTimes": "Mezičasy se nepodařilo načíst",
+        "NoClasses": "Tato akce nemá žádné kategorie.",
+        "RelayComingSoon": "Mezičasy štafet připravujeme.",
+        "Chart": "Graf"
       },
       "Form": {
         "EventName": "Název akce",
@@ -1894,7 +1932,12 @@
       },
       "ClassSelect": {
         "Title": "Vybrat kategorii",
-        "Description": "Vyberte kategorii pro zobrazení výsledků závodu."
+        "Description": "Vyberte kategorii pro zobrazení výsledků závodu.",
+        "AllCategories": "Všechny kategorie",
+        "ResizePanel": "Změnit velikost panelu",
+        "Categories": "Kategorie",
+        "Filter": "Filtrovat",
+        "NoMatches": "Žádná odpovídající kategorie"
       },
       "ClubSelect": {
         "Title": "Vybrat klub",
