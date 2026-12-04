@@ -128,7 +128,12 @@ changes, so they are out of scope for this change:
 - AC-04f: sign-in, registration, Moje akce, profile, notifications and the
   404/403 pages follow the redesign with unchanged fields, actions and
   routes. The 404 and 403 pages get translated copy (hardcoded English today)
-  and keep both actions (back, home).
+  and keep both actions (back, home). Sign-in and registration show the
+  existing SSO buttons (`SsoButtons`, providers from `ssoProviders`; today
+  Google and ORIS) above the e-mail form, separated by a "nebo e-mailem"
+  divider, with provider logos on both pages (registration uses
+  `Sso.ContinueWith`); the ORIS logo uses the white negative variant in dark
+  mode. The block is hidden when no provider is enabled, as today.
 - AC-05a: the category results table keeps today's primary view on every
   width: all radio controls and the finish side by side, no switching
   between finish and individual controls. Column headers show only the

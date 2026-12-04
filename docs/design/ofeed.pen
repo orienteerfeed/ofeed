@@ -55980,7 +55980,7 @@
               "id": "uLA74",
               "name": "Cover Band",
               "width": "fill_container",
-              "height": 120,
+              "height": 88,
               "fill": {
                 "type": "image",
                 "enabled": true,
@@ -56037,6 +56037,132 @@
                   "fontFamily": "$s-font",
                   "fontSize": 15,
                   "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "kJdQl",
+                  "name": "SSO",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vpwL1",
+                      "name": "SSO Google",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NCn4H",
+                          "name": "Google G",
+                          "width": 18,
+                          "height": 18,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/google-g.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "qbWfE",
+                          "fill": "$s-ink",
+                          "content": "Přihlásit se přes Google",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uY4Ao",
+                      "name": "SSO ORIS",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u3nkK",
+                          "fill": "$s-ink",
+                          "content": "Přihlásit se přes",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CLzTL",
+                          "name": "ORIS Logo",
+                          "width": 85,
+                          "height": 15,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/oris-logo.png",
+                            "mode": "contain"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WTlts",
+                      "width": "fill_container",
+                      "height": 4
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CQEv8",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "OSgWG",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$s-line"
+                        },
+                        {
+                          "type": "text",
+                          "id": "nPJ6M",
+                          "fill": "$s-muted",
+                          "content": "NEBO E-MAILEM",
+                          "fontFamily": "$s-font",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FzjdV",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$s-line"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "id": "MAAZb",
@@ -56151,7 +56277,6 @@
           },
           "clip": true,
           "width": 390,
-          "height": 844,
           "fill": "$s-bg",
           "layout": "vertical",
           "children": [
@@ -56167,7 +56292,6 @@
               "id": "FHOsP",
               "name": "Sign Up Body",
               "width": "fill_container",
-              "height": "fill_container",
               "layout": "vertical",
               "gap": 14,
               "padding": [
@@ -56209,6 +56333,132 @@
                   "fontFamily": "$s-font",
                   "fontSize": 15,
                   "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "EVyTC",
+                  "name": "SSO",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "nf3YN",
+                      "name": "SSO Google",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "n7HBZF",
+                          "name": "Google G",
+                          "width": 18,
+                          "height": 18,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/google-g.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "CsTYT",
+                          "fill": "$s-ink",
+                          "content": "Pokračovat přes Google",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X9zg8m",
+                      "name": "SSO ORIS",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "H2jwkc",
+                          "fill": "$s-ink",
+                          "content": "Pokračovat přes",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hYUZd",
+                          "name": "ORIS Logo",
+                          "width": 85,
+                          "height": 15,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/oris-logo.png",
+                            "mode": "contain"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bh542",
+                      "width": "fill_container",
+                      "height": 4
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YomvZ",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tOevj",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$s-line"
+                        },
+                        {
+                          "type": "text",
+                          "id": "D5q7N",
+                          "fill": "$s-muted",
+                          "content": "NEBO E-MAILEM",
+                          "fontFamily": "$s-font",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "L5ONc",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$s-line"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "type": "frame",
@@ -56346,7 +56596,7 @@
                   "id": "Z1LgXn",
                   "name": "Spacer",
                   "width": "fill_container",
-                  "height": "fill_container"
+                  "height": 4
                 },
                 {
                   "type": "frame",
@@ -56463,6 +56713,132 @@
                           "fontFamily": "$s-font",
                           "fontSize": 16,
                           "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "A5HuK7",
+                          "name": "SSO",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "C6UTQ",
+                              "name": "SSO Google",
+                              "width": "fill_container",
+                              "height": 44,
+                              "fill": "$s-raised",
+                              "cornerRadius": "$s-radius",
+                              "stroke": "$s-line-strong",
+                              "strokeWidth": 1,
+                              "gap": 10,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "w5Uuw",
+                                  "name": "Google G",
+                                  "width": 18,
+                                  "height": 18,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/google-g.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "d3C1f",
+                                  "fill": "$s-ink",
+                                  "content": "Přihlásit se přes Google",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "cYB5R",
+                              "name": "SSO ORIS",
+                              "width": "fill_container",
+                              "height": 44,
+                              "fill": "$s-raised",
+                              "cornerRadius": "$s-radius",
+                              "stroke": "$s-line-strong",
+                              "strokeWidth": 1,
+                              "gap": 10,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "zSpmo",
+                                  "fill": "$s-ink",
+                                  "content": "Přihlásit se přes",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "nLiuV",
+                                  "name": "ORIS Logo",
+                                  "width": 85,
+                                  "height": 15,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/oris-logo.png",
+                                    "mode": "contain"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "gzmAf",
+                              "width": "fill_container",
+                              "height": 4
+                            },
+                            {
+                              "type": "frame",
+                              "id": "d74cHF",
+                              "name": "Divider",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "iNjBV",
+                                  "width": "fill_container",
+                                  "height": 1,
+                                  "fill": "$s-line"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "oCZ6p",
+                                  "fill": "$s-muted",
+                                  "content": "NEBO E-MAILEM",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 11,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.8
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "xTOFd",
+                                  "width": "fill_container",
+                                  "height": 1,
+                                  "fill": "$s-line"
+                                }
+                              ]
+                            }
+                          ]
                         },
                         {
                           "id": "Fawpv",
@@ -56731,6 +57107,132 @@
                           "fontFamily": "$s-font",
                           "fontSize": 16,
                           "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EQTwa",
+                          "name": "SSO",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "n4Qpjk",
+                              "name": "SSO Google",
+                              "width": "fill_container",
+                              "height": 44,
+                              "fill": "$s-raised",
+                              "cornerRadius": "$s-radius",
+                              "stroke": "$s-line-strong",
+                              "strokeWidth": 1,
+                              "gap": 10,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "L5lhq8",
+                                  "name": "Google G",
+                                  "width": 18,
+                                  "height": 18,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/google-g.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "YtvsB",
+                                  "fill": "$s-ink",
+                                  "content": "Přihlásit se přes Google",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "DK22U",
+                              "name": "SSO ORIS",
+                              "width": "fill_container",
+                              "height": 44,
+                              "fill": "$s-raised",
+                              "cornerRadius": "$s-radius",
+                              "stroke": "$s-line-strong",
+                              "strokeWidth": 1,
+                              "gap": 10,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "I8PZY",
+                                  "fill": "$s-ink",
+                                  "content": "Přihlásit se přes",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "O01zWp",
+                                  "name": "ORIS Logo",
+                                  "width": 85,
+                                  "height": 15,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/oris-logo-negative.png",
+                                    "mode": "contain"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dwnk3",
+                              "width": "fill_container",
+                              "height": 4
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xTo1J",
+                              "name": "Divider",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "fGDpM",
+                                  "width": "fill_container",
+                                  "height": 1,
+                                  "fill": "$s-line"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "jDuWL",
+                                  "fill": "$s-muted",
+                                  "content": "NEBO E-MAILEM",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 11,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.8
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "RBiRl",
+                                  "width": "fill_container",
+                                  "height": 1,
+                                  "fill": "$s-line"
+                                }
+                              ]
+                            }
+                          ]
                         },
                         {
                           "id": "F9CQB",
