@@ -1458,7 +1458,10 @@
         },
         "ErrorTitle": "Error loading event",
         "ErrorDescription": "Failed to load event data",
-        "Loading": "Loading event"
+        "Loading": "Loading event",
+        "StartAt": "start {{time}}",
+        "OrganizedByName": "organised by {{organizer}}",
+        "Actions": "Event actions"
       },
       "Results": {
         "Loading": "Loading results",
@@ -1962,6 +1965,18 @@
             "NoMatch": "No matches found"
           }
         }
+      },
+      "Share": {
+        "Title": "Share event",
+        "Trigger": "Event QR code",
+        "QrAlt": "QR code linking to the event",
+        "DownloadPng": "Download PNG",
+        "CopyError": "Could not copy the link.",
+        "DownloadError": "Could not download the QR code."
+      },
+      "Notifications": {
+        "Sound": "Sound",
+        "Push": "Notifications"
       }
     },
     "Home": {

@@ -1458,7 +1458,10 @@
         },
         "ErrorTitle": "Fel vid inläsning av tävling",
         "ErrorDescription": "Kunde inte läsa in tävlingsdata",
-        "Loading": "Läser in tävlingen"
+        "Loading": "Läser in tävlingen",
+        "StartAt": "start {{time}}",
+        "OrganizedByName": "arrangeras av {{organizer}}",
+        "Actions": "Åtgärder för evenemanget"
       },
       "Results": {
         "Loading": "Läser in resultat",
@@ -1962,6 +1965,18 @@
             "NoMatch": "Inga träffar hittades"
           }
         }
+      },
+      "Share": {
+        "Title": "Dela evenemanget",
+        "Trigger": "Evenemangets QR-kod",
+        "QrAlt": "QR-kod som länkar till evenemanget",
+        "DownloadPng": "Ladda ner PNG",
+        "CopyError": "Det gick inte att kopiera länken.",
+        "DownloadError": "Det gick inte att ladda ner QR-koden."
+      },
+      "Notifications": {
+        "Sound": "Ljud",
+        "Push": "Aviseringar"
       }
     },
     "Profile": {

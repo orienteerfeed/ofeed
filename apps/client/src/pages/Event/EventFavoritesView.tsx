@@ -97,7 +97,7 @@ export function EventFavoritesView() {
   if (!favorites) return null;
   return (
     <section className="space-y-4" aria-label={t('Favorites.Title')}>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-ink-muted">
         {favorites.authenticated
           ? t('Favorites.AccountHint')
           : t('Favorites.GuestHint')}
@@ -119,7 +119,7 @@ export function EventFavoritesView() {
         </div>
       )}
       {!favorites.loading && !ids.length && (
-        <p className="rounded-lg border p-6 text-center text-muted-foreground">
+        <p className="rounded-xl border border-dashed border-line-strong p-6 text-center text-ink-muted">
           {t('Favorites.Empty')}
         </p>
       )}
@@ -154,13 +154,13 @@ export function EventFavoritesView() {
           {query.data?.eventFavoriteCompetitors
             .filter(row => favorites.ids.has(Number(row.id)))
             .map(row => (
-              <li key={row.id} className="rounded-lg border bg-card p-4">
+              <li key={row.id} className="rounded-xl border border-line bg-raised p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="font-semibold">
+                    <h3 className="font-semibold text-ink">
                       <CompetitorName competitor={row} />
                     </h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-ink-muted">
                       {row.class.name} · {row.registration || row.organisation}
                     </p>
                   </div>
@@ -169,9 +169,9 @@ export function EventFavoritesView() {
                 <p className="mt-2 text-sm">
                   {formatCompetitorStatus(row.status, t)}
                 </p>
-                <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
+                <dl className="mt-2 grid grid-cols-2 gap-2 text-sm tabular-nums">
                   <div>
-                    <dt className="text-muted-foreground">
+                    <dt className="text-ink-muted">
                       {t('Favorites.Start')}
                     </dt>
                     <dd>
@@ -180,7 +180,7 @@ export function EventFavoritesView() {
                   </div>
                   {shouldDisplayResultTimes(row.class.resultListMode) && (
                     <div>
-                      <dt className="text-muted-foreground">
+                      <dt className="text-ink-muted">
                         {t('Favorites.Time')}
                       </dt>
                       <dd>
@@ -193,7 +193,7 @@ export function EventFavoritesView() {
                 </dl>
                 {shouldDisplayResultTimes(row.class.resultListMode) &&
                   !!row.radioSplits.length && (
-                    <p className="mt-2 text-sm text-muted-foreground">
+                    <p className="mt-2 text-sm text-ink-muted tabular-nums">
                       {row.radioSplits
                         .map(
                           split =>

@@ -1061,7 +1061,10 @@
       },
       "Detail": {
         "OpenBoard": "Board",
-        "EntriesManage": "Einträge"
+        "EntriesManage": "Einträge",
+        "StartAt": "Start {{time}}",
+        "OrganizedByName": "veranstaltet von {{organizer}}",
+        "Actions": "Aktionen zur Veranstaltung"
       },
       "EntriesManage": {
         "Title": "Anmeldungen",
@@ -1971,6 +1974,18 @@
         "Toast": {
           "CopySuccessDescription": "Boom! Der Link ist jetzt in deiner Zwischenablage, teile ihn!"
         }
+      },
+      "Share": {
+        "Title": "Veranstaltung teilen",
+        "Trigger": "QR-Code der Veranstaltung",
+        "QrAlt": "QR-Code mit Link zur Veranstaltung",
+        "DownloadPng": "PNG herunterladen",
+        "CopyError": "Der Link konnte nicht kopiert werden.",
+        "DownloadError": "Der QR-Code konnte nicht heruntergeladen werden."
+      },
+      "Notifications": {
+        "Sound": "Ton",
+        "Push": "Benachrichtigungen"
       }
     },
     "Checkout": {

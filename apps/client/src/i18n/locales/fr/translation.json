@@ -1357,6 +1357,23 @@
           "UpdateSuccess": "Les paramètres des inscriptions et résultats ont été mis à jour.",
           "UpdateFail": "Impossible de mettre à jour les paramètres des inscriptions et résultats."
         }
+      },
+      "Detail": {
+        "StartAt": "départ {{time}}",
+        "OrganizedByName": "organisé par {{organizer}}",
+        "Actions": "Actions de l'événement"
+      },
+      "Share": {
+        "Title": "Partager l'événement",
+        "Trigger": "QR code de l'événement",
+        "QrAlt": "QR code menant à l'événement",
+        "DownloadPng": "Télécharger le PNG",
+        "CopyError": "Impossible de copier le lien.",
+        "DownloadError": "Impossible de télécharger le QR code."
+      },
+      "Notifications": {
+        "Sound": "Son",
+        "Push": "Notifications"
       }
     },
     "Checkout": {
