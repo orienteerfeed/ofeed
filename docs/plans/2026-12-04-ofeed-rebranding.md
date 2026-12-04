@@ -50,6 +50,8 @@
 - e2e specs `split-duel` and `results-mobile` assert palette class names.
 - `src/routes/__root.tsx` error fallback is hardcoded Czech; `AboutPage` is
   hardcoded English.
+- `EventDetailTabs.tsx` hardcodes English mobile tab labels (`Info`,
+  `Results`, `Splits`) instead of i18n keys.
 - Recharts 3 charts ignore `--chart-*` tokens (`SplitChart.tsx` hex palette).
 
 ## Decisions
@@ -80,6 +82,9 @@
 - Added: live sync status and live feed (online punches, late entries,
   start-list and card changes, announcements), event live feed tab, organizer
   event management overview, events page in card, table and map views.
+- Event detail actions and tabs reduced to what the app has today
+  (no Dokumenty, Startovní listina or extra tabs); mobile uses the overflow
+  menu. The design-only "Živě" feed tab stays on the live feed screens.
 - Added: QR badge (popover on desktop, bottom sheet on mobile) and ORIS badge
   in the event header; Czech copy uses "akce" instead of "závod" on the
   Split pages (Brand Exploration left as a historical record).

@@ -21705,7 +21705,7 @@
                       "name": "ORIS Badge",
                       "reusable": true,
                       "height": 28,
-                      "fill": "#FFFFFF",
+                      "fill": "#00000000",
                       "cornerRadius": "$s-radius",
                       "stroke": "$s-line-strong",
                       "strokeWidth": 1,
@@ -21737,7 +21737,7 @@
                           "height": 13,
                           "icon": "arrow-up-right",
                           "library": "lucide",
-                          "fill": "#0E0F12"
+                          "fill": "$s-muted"
                         }
                       ]
                     },
@@ -21871,6 +21871,96 @@
                               }
                             }
                           ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "j6QP3",
+              "name": "Event Actions Section",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "QcdMd",
+                  "name": "Event Actions Title",
+                  "fill": "$s-muted",
+                  "content": "EVENT ACTIONS",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "frame",
+                  "id": "E5Zctq",
+                  "name": "Event Actions Row",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "U3hl7M",
+                      "name": "Action Button",
+                      "reusable": true,
+                      "height": 36,
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Bzj3f",
+                          "name": "Action Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "monitor-up",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "eVUm5",
+                          "name": "Action Label",
+                          "fill": "$s-ink",
+                          "content": "Board",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n30kd",
+                      "name": "Icon Toggle",
+                      "reusable": true,
+                      "width": 36,
+                      "height": 36,
+                      "cornerRadius": "$s-radius",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Vgghw",
+                          "name": "Toggle Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "bell",
+                          "library": "lucide",
+                          "fill": "$s-ink"
                         }
                       ]
                     }
@@ -25486,14 +25576,13 @@
               "id": "XPGQ5",
               "name": "Event Top Bar",
               "width": "fill_container",
-              "height": 56,
               "stroke": "$s-line",
               "strokeWidth": {
                 "bottom": 1
               },
               "gap": 4,
               "padding": [
-                0,
+                8,
                 4
               ],
               "alignItems": "center",
@@ -25598,29 +25687,8 @@
                 },
                 {
                   "type": "frame",
-                  "id": "bHg8D",
-                  "name": "Btn bell",
-                  "width": 44,
-                  "height": 44,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "nflFs",
-                      "name": "Btn Icon",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "bell",
-                      "library": "lucide",
-                      "fill": "$s-ink"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
                   "id": "DuBrK",
-                  "name": "Btn share-2",
+                  "name": "Btn more",
                   "width": 44,
                   "height": 44,
                   "justifyContent": "center",
@@ -25632,7 +25700,7 @@
                       "name": "Btn Icon",
                       "width": 21,
                       "height": 21,
-                      "icon": "share-2",
+                      "icon": "ellipsis",
                       "library": "lucide",
                       "fill": "$s-ink"
                     }
@@ -25657,6 +25725,26 @@
                 16
               ],
               "children": [
+                {
+                  "type": "frame",
+                  "id": "Bkv8P",
+                  "name": "Tab Info",
+                  "height": "fill_container",
+                  "stroke": "#00000000",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "E06Zt0",
+                      "name": "Tab Label",
+                      "fill": "$s-muted",
+                      "content": "Info",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
                 {
                   "type": "frame",
                   "id": "SryjT",
@@ -25694,66 +25782,6 @@
                       "name": "Tab Label",
                       "fill": "$s-muted",
                       "content": "Mezičasy",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Q1JQjA",
-                  "name": "Tab Startovka",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "P7WJdZ",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Startovka",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "qbbxY",
-                  "name": "Tab Oblíbení",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "jSUdl",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Oblíbení",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Bkv8P",
-                  "name": "Tab Info",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "E06Zt0",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Info",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
                       "fontWeight": "600"
@@ -26361,14 +26389,13 @@
               "id": "P4EmJo",
               "name": "Event Top Bar",
               "width": "fill_container",
-              "height": 56,
               "stroke": "$s-line",
               "strokeWidth": {
                 "bottom": 1
               },
               "gap": 4,
               "padding": [
-                0,
+                8,
                 4
               ],
               "alignItems": "center",
@@ -26465,7 +26492,17 @@
                           "type": "ref",
                           "ref": "yPHq8",
                           "name": "ORIS Badge",
-                          "height": 24
+                          "height": 24,
+                          "descendants": {
+                            "L7Fjpe": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/oris-logo-negative.png",
+                                "mode": "contain"
+                              }
+                            }
+                          }
                         }
                       ]
                     }
@@ -26473,29 +26510,8 @@
                 },
                 {
                   "type": "frame",
-                  "id": "O1cQk",
-                  "name": "Btn bell",
-                  "width": 44,
-                  "height": 44,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "fRqgZ",
-                      "name": "Btn Icon",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "bell",
-                      "library": "lucide",
-                      "fill": "$s-ink"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
                   "id": "XTrqH",
-                  "name": "Btn share-2",
+                  "name": "Btn more",
                   "width": 44,
                   "height": 44,
                   "justifyContent": "center",
@@ -26507,7 +26523,7 @@
                       "name": "Btn Icon",
                       "width": 21,
                       "height": 21,
-                      "icon": "share-2",
+                      "icon": "ellipsis",
                       "library": "lucide",
                       "fill": "$s-ink"
                     }
@@ -26532,6 +26548,26 @@
                 16
               ],
               "children": [
+                {
+                  "type": "frame",
+                  "id": "EkKy5",
+                  "name": "Tab Info",
+                  "height": "fill_container",
+                  "stroke": "#00000000",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QLxmp",
+                      "name": "Tab Label",
+                      "fill": "$s-muted",
+                      "content": "Info",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
                 {
                   "type": "frame",
                   "id": "T5sLuZ",
@@ -26569,66 +26605,6 @@
                       "name": "Tab Label",
                       "fill": "$s-muted",
                       "content": "Mezičasy",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "w0aAhH",
-                  "name": "Tab Startovka",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "qvpJV",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Startovka",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "wGgrb",
-                  "name": "Tab Oblíbení",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "PfO2e",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Oblíbení",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "EkKy5",
-                  "name": "Tab Info",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "QLxmp",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Info",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
                       "fontWeight": "600"
@@ -27236,14 +27212,13 @@
               "id": "n7YJb",
               "name": "Event Top Bar",
               "width": "fill_container",
-              "height": 56,
               "stroke": "$s-line",
               "strokeWidth": {
                 "bottom": 1
               },
               "gap": 4,
               "padding": [
-                0,
+                8,
                 4
               ],
               "alignItems": "center",
@@ -27348,29 +27323,8 @@
                 },
                 {
                   "type": "frame",
-                  "id": "JBhfd",
-                  "name": "Btn bell",
-                  "width": 44,
-                  "height": 44,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "App09",
-                      "name": "Btn Icon",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "bell",
-                      "library": "lucide",
-                      "fill": "$s-ink"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
                   "id": "DB4HZ",
-                  "name": "Btn share-2",
+                  "name": "Btn more",
                   "width": 44,
                   "height": 44,
                   "justifyContent": "center",
@@ -27382,7 +27336,7 @@
                       "name": "Btn Icon",
                       "width": 21,
                       "height": 21,
-                      "icon": "share-2",
+                      "icon": "ellipsis",
                       "library": "lucide",
                       "fill": "$s-ink"
                     }
@@ -27407,6 +27361,26 @@
                 16
               ],
               "children": [
+                {
+                  "type": "frame",
+                  "id": "rPYDT",
+                  "name": "Tab Info",
+                  "height": "fill_container",
+                  "stroke": "#00000000",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "n02gqz",
+                      "name": "Tab Label",
+                      "fill": "$s-muted",
+                      "content": "Info",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
                 {
                   "type": "frame",
                   "id": "mgKzE",
@@ -27444,66 +27418,6 @@
                       "name": "Tab Label",
                       "fill": "$s-ink",
                       "content": "Mezičasy",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "WqN6W",
-                  "name": "Tab Startovka",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "Noxt1",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Startovka",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "VfAOm",
-                  "name": "Tab Oblíbení",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "reLcm",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Oblíbení",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "rPYDT",
-                  "name": "Tab Info",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "n02gqz",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Info",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
                       "fontWeight": "600"
@@ -30722,46 +30636,108 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "id": "O715Jw",
+                          "id": "Xf9wT",
                           "type": "ref",
-                          "ref": "gNxCL",
-                          "name": "Action Upozornění",
+                          "ref": "n30kd",
+                          "name": "Toggle Zvuk",
                           "descendants": {
-                            "rWt69": {
-                              "content": "Upozornění"
+                            "Vgghw": {
+                              "icon": "volume-2"
                             }
                           }
                         },
                         {
-                          "id": "J1fOHK",
+                          "id": "mIiV8",
                           "type": "ref",
-                          "ref": "gNxCL",
+                          "ref": "n30kd",
+                          "name": "Toggle Upozornění",
+                          "descendants": {
+                            "Vgghw": {
+                              "icon": "bell"
+                            }
+                          }
+                        },
+                        {
+                          "id": "d9xPmg",
+                          "type": "ref",
+                          "ref": "U3hl7M",
+                          "name": "Action Oblíbení",
+                          "descendants": {
+                            "Bzj3f": {
+                              "icon": "star"
+                            },
+                            "eVUm5": {
+                              "content": "Oblíbení"
+                            }
+                          }
+                        },
+                        {
+                          "id": "AyHR2",
+                          "type": "ref",
+                          "ref": "U3hl7M",
                           "name": "Action Board",
                           "descendants": {
-                            "rWt69": {
+                            "Bzj3f": {
+                              "icon": "monitor-up"
+                            },
+                            "eVUm5": {
                               "content": "Board"
                             }
                           }
                         },
                         {
-                          "id": "Tx5DV",
+                          "id": "Pvrw2",
                           "type": "ref",
-                          "ref": "gNxCL",
-                          "name": "Action Dokumenty",
+                          "ref": "U3hl7M",
+                          "name": "Action Report",
                           "descendants": {
-                            "rWt69": {
-                              "content": "Dokumenty"
+                            "Bzj3f": {
+                              "icon": "file-text"
+                            },
+                            "eVUm5": {
+                              "content": "Report"
                             }
                           }
                         },
                         {
-                          "id": "VktHA",
+                          "id": "Z5sSHq",
                           "type": "ref",
-                          "ref": "Myyg1",
-                          "name": "Action Settings",
+                          "ref": "U3hl7M",
+                          "name": "Action Přehledy",
                           "descendants": {
-                            "W6ZkL": {
-                              "content": "Spravovat akci"
+                            "Bzj3f": {
+                              "icon": "chart-no-axes-combined"
+                            },
+                            "eVUm5": {
+                              "content": "Přehledy"
+                            }
+                          }
+                        },
+                        {
+                          "id": "I64K57",
+                          "type": "ref",
+                          "ref": "U3hl7M",
+                          "name": "Action Přihlášky",
+                          "descendants": {
+                            "Bzj3f": {
+                              "icon": "clipboard-list"
+                            },
+                            "eVUm5": {
+                              "content": "Přihlášky"
+                            }
+                          }
+                        },
+                        {
+                          "id": "x11el",
+                          "type": "ref",
+                          "ref": "U3hl7M",
+                          "name": "Action Nastavení",
+                          "descendants": {
+                            "Bzj3f": {
+                              "icon": "settings"
+                            },
+                            "eVUm5": {
+                              "content": "Nastavení"
                             }
                           }
                         }
@@ -30781,6 +30757,26 @@
                   },
                   "gap": 32,
                   "children": [
+                    {
+                      "type": "frame",
+                      "id": "tIMlI",
+                      "name": "Tab Info",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ddmsL",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Info",
+                          "fontFamily": "$s-font",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
                     {
                       "type": "frame",
                       "id": "ntqtP",
@@ -30818,86 +30814,6 @@
                           "name": "Tab Label",
                           "fill": "$s-muted",
                           "content": "Mezičasy",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "pwiyH",
-                      "name": "Tab Startovní listina",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "b1209Y",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Startovní listina",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "atnE8",
-                      "name": "Tab Oblíbení · 3",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "o6SgJz",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Oblíbení · 3",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "aAjhG",
-                      "name": "Tab Přihlášky",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "xfbj4",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Přihlášky",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "tIMlI",
-                      "name": "Tab Informace",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "ddmsL",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Informace",
                           "fontFamily": "$s-font",
                           "fontSize": 16,
                           "fontWeight": "600"
@@ -34337,7 +34253,17 @@
                               "id": "iPmJn",
                               "type": "ref",
                               "ref": "yPHq8",
-                              "name": "ORIS Badge"
+                              "name": "ORIS Badge",
+                              "descendants": {
+                                "L7Fjpe": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "assets/oris-logo-negative.png",
+                                    "mode": "contain"
+                                  }
+                                }
+                              }
                             }
                           ]
                         },
@@ -34373,46 +34299,108 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "id": "q4ODGf",
+                          "id": "ysCra",
                           "type": "ref",
-                          "ref": "gNxCL",
-                          "name": "Action Upozornění",
+                          "ref": "n30kd",
+                          "name": "Toggle Zvuk",
                           "descendants": {
-                            "rWt69": {
-                              "content": "Upozornění"
+                            "Vgghw": {
+                              "icon": "volume-2"
                             }
                           }
                         },
                         {
-                          "id": "E3Gv9I",
+                          "id": "nof8m",
                           "type": "ref",
-                          "ref": "gNxCL",
+                          "ref": "n30kd",
+                          "name": "Toggle Upozornění",
+                          "descendants": {
+                            "Vgghw": {
+                              "icon": "bell"
+                            }
+                          }
+                        },
+                        {
+                          "id": "fyrhK",
+                          "type": "ref",
+                          "ref": "U3hl7M",
+                          "name": "Action Oblíbení",
+                          "descendants": {
+                            "Bzj3f": {
+                              "icon": "star"
+                            },
+                            "eVUm5": {
+                              "content": "Oblíbení"
+                            }
+                          }
+                        },
+                        {
+                          "id": "Yai5p",
+                          "type": "ref",
+                          "ref": "U3hl7M",
                           "name": "Action Board",
                           "descendants": {
-                            "rWt69": {
+                            "Bzj3f": {
+                              "icon": "monitor-up"
+                            },
+                            "eVUm5": {
                               "content": "Board"
                             }
                           }
                         },
                         {
-                          "id": "Fvrwp",
+                          "id": "mdFvt",
                           "type": "ref",
-                          "ref": "gNxCL",
-                          "name": "Action Dokumenty",
+                          "ref": "U3hl7M",
+                          "name": "Action Report",
                           "descendants": {
-                            "rWt69": {
-                              "content": "Dokumenty"
+                            "Bzj3f": {
+                              "icon": "file-text"
+                            },
+                            "eVUm5": {
+                              "content": "Report"
                             }
                           }
                         },
                         {
-                          "id": "U2jzl",
+                          "id": "qlc1f",
                           "type": "ref",
-                          "ref": "Myyg1",
-                          "name": "Action Settings",
+                          "ref": "U3hl7M",
+                          "name": "Action Přehledy",
                           "descendants": {
-                            "W6ZkL": {
-                              "content": "Spravovat akci"
+                            "Bzj3f": {
+                              "icon": "chart-no-axes-combined"
+                            },
+                            "eVUm5": {
+                              "content": "Přehledy"
+                            }
+                          }
+                        },
+                        {
+                          "id": "cJZDC",
+                          "type": "ref",
+                          "ref": "U3hl7M",
+                          "name": "Action Přihlášky",
+                          "descendants": {
+                            "Bzj3f": {
+                              "icon": "clipboard-list"
+                            },
+                            "eVUm5": {
+                              "content": "Přihlášky"
+                            }
+                          }
+                        },
+                        {
+                          "id": "WBsUm",
+                          "type": "ref",
+                          "ref": "U3hl7M",
+                          "name": "Action Nastavení",
+                          "descendants": {
+                            "Bzj3f": {
+                              "icon": "settings"
+                            },
+                            "eVUm5": {
+                              "content": "Nastavení"
                             }
                           }
                         }
@@ -34432,6 +34420,26 @@
                   },
                   "gap": 32,
                   "children": [
+                    {
+                      "type": "frame",
+                      "id": "Twoaw",
+                      "name": "Tab Info",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Nb3GG",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Info",
+                          "fontFamily": "$s-font",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
                     {
                       "type": "frame",
                       "id": "UKnhm",
@@ -34469,86 +34477,6 @@
                           "name": "Tab Label",
                           "fill": "$s-muted",
                           "content": "Mezičasy",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ELEa6",
-                      "name": "Tab Startovní listina",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "mJ0SP",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Startovní listina",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "racH6",
-                      "name": "Tab Oblíbení · 3",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "jZ26y",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Oblíbení · 3",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "VlJiD",
-                      "name": "Tab Přihlášky",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "qn3sX",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Přihlášky",
-                          "fontFamily": "$s-font",
-                          "fontSize": 16,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "Twoaw",
-                      "name": "Tab Informace",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "Nb3GG",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Informace",
                           "fontFamily": "$s-font",
                           "fontSize": 16,
                           "fontWeight": "600"
@@ -36456,14 +36384,13 @@
               "id": "I3JpEr",
               "name": "Event Top Bar",
               "width": "fill_container",
-              "height": 56,
               "stroke": "$s-line",
               "strokeWidth": {
                 "bottom": 1
               },
               "gap": 4,
               "padding": [
-                0,
+                8,
                 4
               ],
               "alignItems": "center",
@@ -36568,29 +36495,8 @@
                 },
                 {
                   "type": "frame",
-                  "id": "g2TeAx",
-                  "name": "Btn bell",
-                  "width": 44,
-                  "height": 44,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "OJrUZ",
-                      "name": "Btn Icon",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "bell",
-                      "library": "lucide",
-                      "fill": "$s-ink"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
                   "id": "iHrJf",
-                  "name": "Btn share-2",
+                  "name": "Btn more",
                   "width": 44,
                   "height": 44,
                   "justifyContent": "center",
@@ -36602,7 +36508,7 @@
                       "name": "Btn Icon",
                       "width": 21,
                       "height": 21,
-                      "icon": "share-2",
+                      "icon": "ellipsis",
                       "library": "lucide",
                       "fill": "$s-ink"
                     }
@@ -36627,6 +36533,26 @@
                 16
               ],
               "children": [
+                {
+                  "type": "frame",
+                  "id": "FjjOM",
+                  "name": "Tab Info",
+                  "height": "fill_container",
+                  "stroke": "#00000000",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZAjT9",
+                      "name": "Tab Label",
+                      "fill": "$s-muted",
+                      "content": "Info",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
                 {
                   "type": "frame",
                   "id": "MeASs",
@@ -36693,66 +36619,6 @@
                       "name": "Tab Label",
                       "fill": "$s-muted",
                       "content": "Mezičasy",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "ilp3Z",
-                  "name": "Tab Startovka",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "mZx7E",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Startovka",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "WFPQW",
-                  "name": "Tab Oblíbení",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "u4p3sC",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Oblíbení",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "FjjOM",
-                  "name": "Tab Info",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "ZAjT9",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Info",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
                       "fontWeight": "500"
@@ -37187,14 +37053,13 @@
               "id": "GLXN0",
               "name": "Event Top Bar",
               "width": "fill_container",
-              "height": 56,
               "stroke": "$s-line",
               "strokeWidth": {
                 "bottom": 1
               },
               "gap": 4,
               "padding": [
-                0,
+                8,
                 4
               ],
               "alignItems": "center",
@@ -37291,7 +37156,17 @@
                           "type": "ref",
                           "ref": "yPHq8",
                           "name": "ORIS Badge",
-                          "height": 24
+                          "height": 24,
+                          "descendants": {
+                            "L7Fjpe": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/oris-logo-negative.png",
+                                "mode": "contain"
+                              }
+                            }
+                          }
                         }
                       ]
                     }
@@ -37299,29 +37174,8 @@
                 },
                 {
                   "type": "frame",
-                  "id": "QHbYf",
-                  "name": "Btn bell",
-                  "width": 44,
-                  "height": 44,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "WB0iT",
-                      "name": "Btn Icon",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "bell",
-                      "library": "lucide",
-                      "fill": "$s-ink"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
                   "id": "F8wu3H",
-                  "name": "Btn share-2",
+                  "name": "Btn more",
                   "width": 44,
                   "height": 44,
                   "justifyContent": "center",
@@ -37333,7 +37187,7 @@
                       "name": "Btn Icon",
                       "width": 21,
                       "height": 21,
-                      "icon": "share-2",
+                      "icon": "ellipsis",
                       "library": "lucide",
                       "fill": "$s-ink"
                     }
@@ -37358,6 +37212,26 @@
                 16
               ],
               "children": [
+                {
+                  "type": "frame",
+                  "id": "XcSaI",
+                  "name": "Tab Info",
+                  "height": "fill_container",
+                  "stroke": "#00000000",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HIdRa",
+                      "name": "Tab Label",
+                      "fill": "$s-muted",
+                      "content": "Info",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
                 {
                   "type": "frame",
                   "id": "F36Okk",
@@ -37424,66 +37298,6 @@
                       "name": "Tab Label",
                       "fill": "$s-muted",
                       "content": "Mezičasy",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "bM8xm",
-                  "name": "Tab Startovka",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "ebsgA",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Startovka",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "QzVJB",
-                  "name": "Tab Oblíbení",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "I1euX",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Oblíbení",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "XcSaI",
-                  "name": "Tab Info",
-                  "height": "fill_container",
-                  "stroke": "#00000000",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "HIdRa",
-                      "name": "Tab Label",
-                      "fill": "$s-muted",
-                      "content": "Info",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
                       "fontWeight": "500"
@@ -42804,46 +42618,108 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "id": "K0xllG",
+                              "id": "POEyK",
                               "type": "ref",
-                              "ref": "gNxCL",
-                              "name": "Action Upozornění",
+                              "ref": "n30kd",
+                              "name": "Toggle Zvuk",
                               "descendants": {
-                                "rWt69": {
-                                  "content": "Upozornění"
+                                "Vgghw": {
+                                  "icon": "volume-2"
                                 }
                               }
                             },
                             {
-                              "id": "zwPdh",
+                              "id": "C0kdH",
                               "type": "ref",
-                              "ref": "gNxCL",
+                              "ref": "n30kd",
+                              "name": "Toggle Upozornění",
+                              "descendants": {
+                                "Vgghw": {
+                                  "icon": "bell"
+                                }
+                              }
+                            },
+                            {
+                              "id": "d1Cms",
+                              "type": "ref",
+                              "ref": "U3hl7M",
+                              "name": "Action Oblíbení",
+                              "descendants": {
+                                "Bzj3f": {
+                                  "icon": "star"
+                                },
+                                "eVUm5": {
+                                  "content": "Oblíbení"
+                                }
+                              }
+                            },
+                            {
+                              "id": "JsrWl",
+                              "type": "ref",
+                              "ref": "U3hl7M",
                               "name": "Action Board",
                               "descendants": {
-                                "rWt69": {
+                                "Bzj3f": {
+                                  "icon": "monitor-up"
+                                },
+                                "eVUm5": {
                                   "content": "Board"
                                 }
                               }
                             },
                             {
-                              "id": "h31pTy",
+                              "id": "r1azIF",
                               "type": "ref",
-                              "ref": "gNxCL",
-                              "name": "Action Dokumenty",
+                              "ref": "U3hl7M",
+                              "name": "Action Report",
                               "descendants": {
-                                "rWt69": {
-                                  "content": "Dokumenty"
+                                "Bzj3f": {
+                                  "icon": "file-text"
+                                },
+                                "eVUm5": {
+                                  "content": "Report"
                                 }
                               }
                             },
                             {
-                              "id": "r1rqX9",
+                              "id": "n7jCgB",
                               "type": "ref",
-                              "ref": "Myyg1",
-                              "name": "Action Settings",
+                              "ref": "U3hl7M",
+                              "name": "Action Přehledy",
                               "descendants": {
-                                "W6ZkL": {
-                                  "content": "Spravovat akci"
+                                "Bzj3f": {
+                                  "icon": "chart-no-axes-combined"
+                                },
+                                "eVUm5": {
+                                  "content": "Přehledy"
+                                }
+                              }
+                            },
+                            {
+                              "id": "H0j2Hi",
+                              "type": "ref",
+                              "ref": "U3hl7M",
+                              "name": "Action Přihlášky",
+                              "descendants": {
+                                "Bzj3f": {
+                                  "icon": "clipboard-list"
+                                },
+                                "eVUm5": {
+                                  "content": "Přihlášky"
+                                }
+                              }
+                            },
+                            {
+                              "id": "mY2pd",
+                              "type": "ref",
+                              "ref": "U3hl7M",
+                              "name": "Action Nastavení",
+                              "descendants": {
+                                "Bzj3f": {
+                                  "icon": "settings"
+                                },
+                                "eVUm5": {
+                                  "content": "Nastavení"
                                 }
                               }
                             }
@@ -42863,6 +42739,26 @@
                       },
                       "gap": 32,
                       "children": [
+                        {
+                          "type": "frame",
+                          "id": "yWMsQ",
+                          "name": "Tab Info",
+                          "height": "fill_container",
+                          "stroke": "#00000000",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jJmIQ",
+                              "name": "Tab Label",
+                              "fill": "$s-muted",
+                              "content": "Info",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
                         {
                           "type": "frame",
                           "id": "pzlAr",
@@ -42900,86 +42796,6 @@
                               "name": "Tab Label",
                               "fill": "$s-muted",
                               "content": "Mezičasy",
-                              "fontFamily": "$s-font",
-                              "fontSize": 16,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "DU26t",
-                          "name": "Tab Startovní listina",
-                          "height": "fill_container",
-                          "stroke": "#00000000",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "CR0kX",
-                              "name": "Tab Label",
-                              "fill": "$s-muted",
-                              "content": "Startovní listina",
-                              "fontFamily": "$s-font",
-                              "fontSize": 16,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "F7l9gm",
-                          "name": "Tab Oblíbení · 3",
-                          "height": "fill_container",
-                          "stroke": "#00000000",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "cq6gu",
-                              "name": "Tab Label",
-                              "fill": "$s-muted",
-                              "content": "Oblíbení · 3",
-                              "fontFamily": "$s-font",
-                              "fontSize": 16,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "movC3",
-                          "name": "Tab Přihlášky",
-                          "height": "fill_container",
-                          "stroke": "#00000000",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "C4mkb",
-                              "name": "Tab Label",
-                              "fill": "$s-muted",
-                              "content": "Přihlášky",
-                              "fontFamily": "$s-font",
-                              "fontSize": 16,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "yWMsQ",
-                          "name": "Tab Informace",
-                          "height": "fill_container",
-                          "stroke": "#00000000",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "jJmIQ",
-                              "name": "Tab Label",
-                              "fill": "$s-muted",
-                              "content": "Informace",
                               "fontFamily": "$s-font",
                               "fontSize": 16,
                               "fontWeight": "600"
@@ -44909,14 +44725,13 @@
                   "id": "Hfwpw",
                   "name": "Event Top Bar",
                   "width": "fill_container",
-                  "height": 56,
                   "stroke": "$s-line",
                   "strokeWidth": {
                     "bottom": 1
                   },
                   "gap": 4,
                   "padding": [
-                    0,
+                    8,
                     4
                   ],
                   "alignItems": "center",
@@ -45021,29 +44836,8 @@
                     },
                     {
                       "type": "frame",
-                      "id": "xMF4y",
-                      "name": "Btn bell",
-                      "width": 44,
-                      "height": 44,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "kDwvq",
-                          "name": "Btn Icon",
-                          "width": 21,
-                          "height": 21,
-                          "icon": "bell",
-                          "library": "lucide",
-                          "fill": "$s-ink"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
                       "id": "l23rU",
-                      "name": "Btn share-2",
+                      "name": "Btn more",
                       "width": 44,
                       "height": 44,
                       "justifyContent": "center",
@@ -45055,7 +44849,7 @@
                           "name": "Btn Icon",
                           "width": 21,
                           "height": 21,
-                          "icon": "share-2",
+                          "icon": "ellipsis",
                           "library": "lucide",
                           "fill": "$s-ink"
                         }
@@ -45080,6 +44874,26 @@
                     16
                   ],
                   "children": [
+                    {
+                      "type": "frame",
+                      "id": "ouL1O",
+                      "name": "Tab Info",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JOQis",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Info",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
                     {
                       "type": "frame",
                       "id": "z1aS0H",
@@ -45117,66 +44931,6 @@
                           "name": "Tab Label",
                           "fill": "$s-muted",
                           "content": "Mezičasy",
-                          "fontFamily": "$s-font",
-                          "fontSize": 15,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "gvh40",
-                      "name": "Tab Startovka",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "t9uagT",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Startovka",
-                          "fontFamily": "$s-font",
-                          "fontSize": 15,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "jxjLC",
-                      "name": "Tab Oblíbení",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "kQ2kQ",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Oblíbení",
-                          "fontFamily": "$s-font",
-                          "fontSize": 15,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ouL1O",
-                      "name": "Tab Info",
-                      "height": "fill_container",
-                      "stroke": "#00000000",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "JOQis",
-                          "name": "Tab Label",
-                          "fill": "$s-muted",
-                          "content": "Info",
                           "fontFamily": "$s-font",
                           "fontSize": 15,
                           "fontWeight": "600"

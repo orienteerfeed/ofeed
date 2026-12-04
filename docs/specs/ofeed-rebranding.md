@@ -80,7 +80,13 @@ already use the neutral "event" equivalent.
   public event URL, the URL, "copy link" and "download PNG" actions. When
   `externalSource === 'ORIS'` and `externalEventId` is set, an ORIS badge
   next to it links to `buildExternalEventUrl('ORIS', externalEventId)` in a
-  new tab (`rel="noopener noreferrer"`). Both reuse existing data and
+  new tab (`rel="noopener noreferrer"`). In dark mode the ORIS logo uses the white
+  negative variant (`oris-logo-negative.svg`), not the orange one.
+- AC-04c: event detail actions and tabs match the current app; the redesign
+  adds none. Tabs: Info, Výsledky, Mezičasy. Actions: sound and notification
+  toggles, Oblíbení, Board (when a board URL exists) and, for the event owner,
+  Report, Přehledy, Přihlášky, Nastavení. Mobile keeps the single overflow
+  menu. Both reuse existing data and
   `qrcode.react`; no API change.
 - AC-05: results tables keep focus, scroll position and layout stability
   during live updates; print output still works.
