@@ -94,6 +94,12 @@ already use the neutral "event" equivalent.
   Report, Přehledy, Přihlášky, Nastavení. Mobile keeps the single overflow
   menu. Both reuse existing data and
   `qrcode.react`; no API change.
+- AC-04d: the About page (`/about`) is redesigned: intro, key facts,
+  capabilities, an authors section (Martin Křivda, Lukáš Kettner; initials
+  avatars, role, short bio, GitHub link), other contributors and Weblate
+  translators, open source (GPL v3, GitHub, Discord, support) and help links.
+  All copy is translated (the page is hardcoded English today). Roles, bios
+  and GitHub handles are confirmed by the authors before release.
 - AC-05: results tables keep focus, scroll position and layout stability
   during live updates; print output still works.
 - AC-06: new PWA icons (any + maskable, 192/512, apple-touch, favicon SVG/ICO)

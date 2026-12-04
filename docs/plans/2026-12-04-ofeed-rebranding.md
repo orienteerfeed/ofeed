@@ -88,6 +88,8 @@
 - Event cover placeholder: deterministic contour lines from the event id
   (generator in `docs/design/tools/`); hero claim changed to "Každé ražení.
   Každá změna. Živě.".
+- About page (desktop, mobile) with authors section; author roles, bios
+  and GitHub handles are placeholders awaiting confirmation.
 - Added: QR badge (popover on desktop, bottom sheet on mobile) and ORIS badge
   in the event header; Czech copy uses "akce" instead of "závod" on the
   Split pages (Brand Exploration left as a historical record).

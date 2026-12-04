@@ -45753,6 +45753,2132 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "to1AH",
+          "x": 10780,
+          "y": 1100,
+          "name": "D · About · Light",
+          "clip": true,
+          "width": 1440,
+          "fill": "$s-bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "rHtMF",
+              "type": "ref",
+              "ref": "K30dY",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "ApvGk",
+              "name": "About Intro",
+              "width": "fill_container",
+              "gap": 96,
+              "padding": [
+                72,
+                48,
+                56,
+                48
+              ],
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s8uGj",
+                  "name": "Intro Text",
+                  "width": 720,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "x4X8im",
+                      "name": "Eyebrow",
+                      "fill": "$s-muted",
+                      "content": "O PROJEKTU",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "d5xkhV",
+                      "name": "About Title",
+                      "fill": "$s-ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Živá data z orientačních akcí. Na jednom místě.",
+                      "lineHeight": 1.08,
+                      "fontFamily": "$s-font",
+                      "fontSize": 44,
+                      "fontWeight": "700",
+                      "letterSpacing": -1
+                    },
+                    {
+                      "type": "text",
+                      "id": "Y53asj",
+                      "name": "About Lead",
+                      "fill": "$s-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "OFEED (OrienteerFeed) synchronizuje data přímo během akce. Pořadatelé mají průběžný přehled o dění na trati i v aréně, startéři vidí pozdní přihlášky a změny okamžitě a závodníci, trenéři i fanoušci mají výsledky, mezičasy a informace o akci na jednom místě.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$s-font",
+                      "fontSize": 17,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "CcayG",
+                  "name": "Facts",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "bioJ4",
+                      "name": "Fact Licence",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ZUgTB",
+                          "name": "Icon scale",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "scale",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "v0hi43",
+                          "name": "Fact Key",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 90,
+                          "content": "Licence",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tk1Zb",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "Open source · GPL v3",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D3VNck",
+                      "name": "Fact Jazyky",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "m7JaP",
+                          "name": "Icon languages",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "languages",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "x5tSSz",
+                          "name": "Fact Key",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 90,
+                          "content": "Jazyky",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jfXlH",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "6 jazyků · překlady přes Weblate",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JAeXE",
+                      "name": "Fact Napojení",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "CL9EU",
+                          "name": "Icon link",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "link",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "O8sbc",
+                          "name": "Fact Key",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 90,
+                          "content": "Napojení",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "YAdg7",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "Import z ORIS a Eventoru",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QdfPy",
+                      "name": "Fact Board",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "USfsV",
+                          "name": "Icon monitor",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "monitor",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ni7XF",
+                          "name": "Fact Key",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 90,
+                          "content": "Board",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "JPr5g",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "Výsledková obrazovka pro arénu",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DwwfL",
+              "name": "Capabilities",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                48,
+                64,
+                48
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "N3geV",
+                  "name": "Cap Title",
+                  "fill": "$s-ink",
+                  "content": "Co OFEED umí",
+                  "fontFamily": "$s-font",
+                  "fontSize": 28,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.5
+                },
+                {
+                  "type": "frame",
+                  "id": "xUZGu",
+                  "name": "Cap Grid",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ve1KE",
+                      "name": "Cap Row 1",
+                      "width": "fill_container",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "eyXhM",
+                          "name": "Cap Živá synchronizace akce",
+                          "width": "fill_container",
+                          "stroke": "$s-line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            16,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "A4zB6X",
+                              "name": "Icon radio",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "radio",
+                              "library": "lucide",
+                              "fill": "$s-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "qu8NZ",
+                              "name": "Cap Name",
+                              "fill": "$s-ink",
+                              "content": "Živá synchronizace akce",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "r7YBZ1",
+                              "name": "Cap Desc",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Průběžné aktualizace dávají pořadatelům nepřetržitý přehled o dění.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KyMZk",
+                          "name": "Cap Změny na poslední chvíli",
+                          "width": "fill_container",
+                          "stroke": "$s-line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            16,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "kqXO5",
+                              "name": "Icon user-plus",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "user-plus",
+                              "library": "lucide",
+                              "fill": "$s-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "dPvKa",
+                              "name": "Cap Name",
+                              "fill": "$s-ink",
+                              "content": "Změny na poslední chvíli",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Q5jjDd",
+                              "name": "Cap Desc",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Startéři okamžitě vidí pozdní přihlášky a úpravy registrací.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "T8HKs",
+                          "name": "Cap Spolehlivé online výsledky",
+                          "width": "fill_container",
+                          "stroke": "$s-line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            16,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "obuX5",
+                              "name": "Icon shield-check",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "shield-check",
+                              "library": "lucide",
+                              "fill": "$s-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "BcEuY",
+                              "name": "Cap Name",
+                              "fill": "$s-ink",
+                              "content": "Spolehlivé online výsledky",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Z8n7a",
+                              "name": "Cap Desc",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Výsledky sedí, i když závodník startuje s jiným čipem.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "B3c1oH",
+                      "name": "Cap Row 2",
+                      "width": "fill_container",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "CZ7wf",
+                          "name": "Cap Přihlášky a úpravy na místě",
+                          "width": "fill_container",
+                          "stroke": "$s-line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            16,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "VXhg1",
+                              "name": "Icon pencil",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "pencil",
+                              "library": "lucide",
+                              "fill": "$s-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "LB8Sv",
+                              "name": "Cap Name",
+                              "fill": "$s-ink",
+                              "content": "Přihlášky a úpravy na místě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "dllEl",
+                              "name": "Cap Desc",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Přihlášení přímo na akci nebo změna registrace na místě.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KY3Hz",
+                          "name": "Cap Výsledky a analýza mezičasů",
+                          "width": "fill_container",
+                          "stroke": "$s-line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            16,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "V2JI8",
+                              "name": "Icon chart-column",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "chart-column",
+                              "library": "lucide",
+                              "fill": "$s-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "YCkP8",
+                              "name": "Cap Name",
+                              "fill": "$s-ink",
+                              "content": "Výsledky a analýza mezičasů",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Z6D4BZ",
+                              "name": "Cap Desc",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Rozbor po kontrolách, porovnání a odhalení časových ztrát.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vHdcc",
+                          "name": "Cap Výsledkové obrazovky",
+                          "width": "fill_container",
+                          "stroke": "$s-line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            16,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "KsxZg",
+                              "name": "Icon monitor",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "monitor",
+                              "library": "lucide",
+                              "fill": "$s-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "JRnUP",
+                              "name": "Cap Name",
+                              "fill": "$s-ink",
+                              "content": "Výsledkové obrazovky",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "U80hqX",
+                              "name": "Cap Desc",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Dynamické průběžné pořadí promítané v aréně.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FlonS",
+              "name": "Authors",
+              "width": "fill_container",
+              "fill": "$s-surface",
+              "layout": "vertical",
+              "gap": 32,
+              "padding": [
+                64,
+                48
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Y1dC4n",
+                  "name": "Authors Head",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZaND2",
+                      "name": "Authors Eyebrow",
+                      "fill": "$s-muted",
+                      "content": "AUTOŘI",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "wIw9G",
+                      "name": "Authors Title",
+                      "fill": "$s-ink",
+                      "content": "Kdo za OFEED stojí",
+                      "fontFamily": "$s-font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HD8Y4",
+                  "name": "Author Cards",
+                  "width": "fill_container",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Vt9x7",
+                      "name": "Author Martin Křivda",
+                      "width": "fill_container",
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius-lg",
+                      "stroke": "$s-line",
+                      "strokeWidth": 1,
+                      "gap": 20,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ikqM6",
+                          "name": "Avatar",
+                          "width": 72,
+                          "height": 72,
+                          "fill": "$s-ink",
+                          "cornerRadius": 36,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "A4qXl",
+                              "name": "Initials",
+                              "fill": "$s-bg",
+                              "content": "MK",
+                              "fontFamily": "$s-font",
+                              "fontSize": 24,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bYHVP",
+                          "name": "Author Body",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "THFb2",
+                              "name": "Author Name",
+                              "fill": "$s-ink",
+                              "content": "Martin Křivda",
+                              "fontFamily": "$s-font",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "y7ancJ",
+                              "name": "Author Role",
+                              "fill": "$s-muted",
+                              "content": "Autor projektu · vývoj",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "k9WFOr",
+                              "name": "Author Bio",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Krátké představení: vztah k orientačnímu běhu, oddíl, na čem v OFEED pracuje. (doplní autor)",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "AgbcC",
+                              "name": "Author Links",
+                              "gap": 16,
+                              "padding": [
+                                6,
+                                0,
+                                0,
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "SjETS",
+                                  "name": "Link GitHub",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "kOPUa",
+                                      "name": "Icon github",
+                                      "width": 15,
+                                      "height": 15,
+                                      "icon": "github",
+                                      "library": "lucide",
+                                      "fill": "$s-ink"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "TNzcv",
+                                      "name": "Link Text",
+                                      "fill": "$s-ink",
+                                      "content": "github.com/martinkrivda",
+                                      "fontFamily": "$s-font",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E3YizR",
+                      "name": "Author Lukáš Kettner",
+                      "width": "fill_container",
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius-lg",
+                      "stroke": "$s-line",
+                      "strokeWidth": 1,
+                      "gap": 20,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "T4JbD",
+                          "name": "Avatar",
+                          "width": 72,
+                          "height": 72,
+                          "fill": "$s-ink",
+                          "cornerRadius": 36,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "D1KN0",
+                              "name": "Initials",
+                              "fill": "$s-bg",
+                              "content": "LK",
+                              "fontFamily": "$s-font",
+                              "fontSize": 24,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V9JkY",
+                          "name": "Author Body",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "BkrP8",
+                              "name": "Author Name",
+                              "fill": "$s-ink",
+                              "content": "Lukáš Kettner",
+                              "fontFamily": "$s-font",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "e1aio",
+                              "name": "Author Role",
+                              "fill": "$s-muted",
+                              "content": "Spoluautor · vývoj",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "G9Snyc",
+                              "name": "Author Bio",
+                              "fill": "$s-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Krátké představení: vztah k orientačnímu běhu, oddíl, na čem v OFEED pracuje. (doplní autor)",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GvWHI",
+                              "name": "Author Links",
+                              "gap": 16,
+                              "padding": [
+                                6,
+                                0,
+                                0,
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "oyl6n",
+                                  "name": "Link GitHub",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "v416l5",
+                                      "name": "Icon github",
+                                      "width": 15,
+                                      "height": 15,
+                                      "icon": "github",
+                                      "library": "lucide",
+                                      "fill": "$s-ink"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "ylqIS",
+                                      "name": "Link Text",
+                                      "fill": "$s-ink",
+                                      "content": "github.com/lukaskett",
+                                      "fontFamily": "$s-font",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QM2WF",
+                  "name": "Contributors",
+                  "width": "fill_container",
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "gap": 16,
+                  "padding": [
+                    20,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "FzHWE",
+                      "name": "Contributors Text",
+                      "fill": "$s-muted",
+                      "content": "Přispěli také David Duran, Jiri Rydel a překladatelé na Weblate.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "m22LO",
+                      "name": "Contributors Link",
+                      "fill": "$s-ink",
+                      "content": "Všichni přispěvatelé na GitHubu →",
+                      "fontFamily": "$s-font",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qGvNi",
+              "name": "Open Source",
+              "width": "fill_container",
+              "gap": 96,
+              "padding": [
+                64,
+                48
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CMDr4",
+                  "name": "OS Text",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "a7Y4Xb",
+                      "name": "OS Title",
+                      "fill": "$s-ink",
+                      "content": "Open source",
+                      "fontFamily": "$s-font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "PDWFA",
+                      "name": "OS Desc",
+                      "fill": "$s-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "OFEED je svobodný software pod licencí GPL v3. Zdrojový kód, hlášení chyb i návrhy nových funkcí najdete na GitHubu. Zapojit se můžete kódem, překladem nebo zpětnou vazbou z vaší akce.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KuaDm",
+                      "name": "OS Actions",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "id": "h2eaB",
+                          "type": "ref",
+                          "ref": "Myyg1",
+                          "name": "OS GitHub",
+                          "descendants": {
+                            "W6ZkL": {
+                              "content": "GitHub"
+                            }
+                          }
+                        },
+                        {
+                          "id": "M8Ort9",
+                          "type": "ref",
+                          "ref": "gNxCL",
+                          "name": "OS Discord",
+                          "descendants": {
+                            "rWt69": {
+                              "content": "Discord"
+                            }
+                          }
+                        },
+                        {
+                          "id": "sDkmb",
+                          "type": "ref",
+                          "ref": "gNxCL",
+                          "name": "OS Support",
+                          "descendants": {
+                            "rWt69": {
+                              "content": "Podpořit projekt"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zqhiW",
+                  "name": "Help",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lNA6y",
+                      "name": "Help Title",
+                      "fill": "$s-ink",
+                      "content": "Potřebujete pomoc?",
+                      "fontFamily": "$s-font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kY205",
+                      "name": "Help Dokumentace",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "N7zKY",
+                          "name": "Icon book-open",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "x2jMYc",
+                          "name": "Help Body",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "KQlBg",
+                              "name": "Help Name",
+                              "fill": "$s-ink",
+                              "content": "Dokumentace",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "d05zH",
+                              "name": "Help Desc",
+                              "fill": "$s-muted",
+                              "content": "Návody pro pořadatele, napojení časomíry a API.",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "rSulW",
+                          "name": "Icon arrow-right",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "b2JJar",
+                      "name": "Help Řešení potíží",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "I3QTe",
+                          "name": "Icon life-buoy",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "life-buoy",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZLs2Q",
+                          "name": "Help Body",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xJ6xi",
+                              "name": "Help Name",
+                              "fill": "$s-ink",
+                              "content": "Řešení potíží",
+                              "fontFamily": "$s-font",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "bztMw",
+                              "name": "Help Desc",
+                              "fill": "$s-muted",
+                              "content": "Nejčastější problémy se synchronizací a výsledky.",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "dDsNr",
+                          "name": "Icon arrow-right",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "L0YfOw",
+              "name": "Footer",
+              "width": "fill_container",
+              "stroke": "$s-line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                24,
+                48
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "D0CNJq",
+                  "type": "ref",
+                  "ref": "DHsc7",
+                  "name": "Footer Logo"
+                },
+                {
+                  "type": "text",
+                  "id": "cmh82",
+                  "name": "Footer Links",
+                  "fill": "$s-muted",
+                  "content": "O projektu · Dokumentace · GitHub · Discord · Podpořit · GPL v3",
+                  "fontFamily": "$s-font",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "h46z7N",
+          "x": 4230,
+          "y": 0,
+          "name": "M · About · Light",
+          "clip": true,
+          "width": 390,
+          "fill": "$s-bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "P8ouY3",
+              "type": "ref",
+              "ref": "N1KQK",
+              "name": "Top Bar",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "LK7eP",
+              "name": "About Body",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                28,
+                16,
+                32,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ZrC5s",
+                  "name": "Eyebrow",
+                  "fill": "$s-muted",
+                  "content": "O PROJEKTU",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "iJtcf",
+                  "name": "About Title",
+                  "fill": "$s-ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Živá data z orientačních akcí. Na jednom místě.",
+                  "lineHeight": 1.1,
+                  "fontFamily": "$s-font",
+                  "fontSize": 30,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.6
+                },
+                {
+                  "type": "text",
+                  "id": "I7NBVj",
+                  "name": "About Lead",
+                  "fill": "$s-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "OFEED synchronizuje data přímo během akce: výsledky, mezičasy, online ražení, pozdní přihlášky i změny čipů. Pro pořadatele, závodníky, trenéry i fanoušky.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$s-font",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "LA0yv",
+                  "name": "Facts",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "padding": [
+                    8,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LyZMg",
+                      "name": "Fact",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        11,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "UsY77",
+                          "name": "Icon scale",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "scale",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "w5F6Tg",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "Open source · GPL v3",
+                          "fontFamily": "$s-font",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k493H",
+                      "name": "Fact",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        11,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Txxd4",
+                          "name": "Icon languages",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "languages",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Q6qKY9",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "6 jazyků · Weblate",
+                          "fontFamily": "$s-font",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z1rQ8",
+                      "name": "Fact",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        11,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "BvQRD",
+                          "name": "Icon link",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "link",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Cpzhs",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "Import z ORIS a Eventoru",
+                          "fontFamily": "$s-font",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F7xqcf",
+                      "name": "Fact",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 10,
+                      "padding": [
+                        11,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "w4nzd",
+                          "name": "Icon monitor",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "monitor",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "dSu9Z",
+                          "name": "Fact Value",
+                          "fill": "$s-ink",
+                          "content": "Board pro arénu",
+                          "fontFamily": "$s-font",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RiXhd",
+              "name": "Authors",
+              "width": "fill_container",
+              "fill": "$s-surface",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                32,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "S5mtQF",
+                  "name": "Authors Eyebrow",
+                  "fill": "$s-muted",
+                  "content": "AUTOŘI",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "BX40Z",
+                  "name": "Authors Title",
+                  "fill": "$s-ink",
+                  "content": "Kdo za OFEED stojí",
+                  "fontFamily": "$s-font",
+                  "fontSize": 22,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "KkrVl",
+                  "name": "Author Martin Křivda",
+                  "width": "fill_container",
+                  "fill": "$s-raised",
+                  "cornerRadius": "$s-radius-lg",
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tcbHp",
+                      "name": "Author Top",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "iCLEd",
+                          "name": "Avatar",
+                          "width": 52,
+                          "height": 52,
+                          "fill": "$s-ink",
+                          "cornerRadius": 26,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "idu24",
+                              "name": "Initials",
+                              "fill": "$s-bg",
+                              "content": "MK",
+                              "fontFamily": "$s-font",
+                              "fontSize": 18,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EUJx5",
+                          "name": "Author Names",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CwY9Z",
+                              "name": "Author Name",
+                              "fill": "$s-ink",
+                              "content": "Martin Křivda",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "InHax",
+                              "name": "Author Role",
+                              "fill": "$s-muted",
+                              "content": "Autor projektu · vývoj",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "VUC4d",
+                      "name": "Author Bio",
+                      "fill": "$s-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Krátké představení: vztah k orientačnímu běhu, oddíl, na čem v OFEED pracuje. (doplní autor)",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$s-font",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VWbon",
+                      "name": "Link GitHub",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "r91X5f",
+                          "name": "Icon github",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "github",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mzaKk",
+                          "name": "Link Text",
+                          "fill": "$s-ink",
+                          "content": "github.com/martinkrivda",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GUKry",
+                  "name": "Author Lukáš Kettner",
+                  "width": "fill_container",
+                  "fill": "$s-raised",
+                  "cornerRadius": "$s-radius-lg",
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "holNT",
+                      "name": "Author Top",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "eDuuK",
+                          "name": "Avatar",
+                          "width": 52,
+                          "height": 52,
+                          "fill": "$s-ink",
+                          "cornerRadius": 26,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xq0p4",
+                              "name": "Initials",
+                              "fill": "$s-bg",
+                              "content": "LK",
+                              "fontFamily": "$s-font",
+                              "fontSize": 18,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HMl2O",
+                          "name": "Author Names",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "H3eWR4",
+                              "name": "Author Name",
+                              "fill": "$s-ink",
+                              "content": "Lukáš Kettner",
+                              "fontFamily": "$s-font",
+                              "fontSize": 17,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cA8Gf",
+                              "name": "Author Role",
+                              "fill": "$s-muted",
+                              "content": "Spoluautor · vývoj",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "TXfXE",
+                      "name": "Author Bio",
+                      "fill": "$s-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Krátké představení: vztah k orientačnímu běhu, oddíl, na čem v OFEED pracuje. (doplní autor)",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$s-font",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GFAQc",
+                      "name": "Link GitHub",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "evdgJ",
+                          "name": "Icon github",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "github",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "q6HRc",
+                          "name": "Link Text",
+                          "fill": "$s-ink",
+                          "content": "github.com/lukaskett",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "up0w8",
+                  "name": "Contributors Text",
+                  "fill": "$s-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Přispěli také David Duran, Jiri Rydel a překladatelé na Weblate.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$s-font",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "B3gHL",
+                  "name": "Contributors Link",
+                  "fill": "$s-ink",
+                  "content": "Všichni přispěvatelé →",
+                  "fontFamily": "$s-font",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "KPFOW",
+              "name": "Open Source",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": [
+                32,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "DOQzx",
+                  "name": "OS Title",
+                  "fill": "$s-ink",
+                  "content": "Open source",
+                  "fontFamily": "$s-font",
+                  "fontSize": 22,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "VkqJB",
+                  "name": "OS Desc",
+                  "fill": "$s-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Svobodný software pod licencí GPL v3. Kód, chyby i návrhy funkcí najdete na GitHubu.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$s-font",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "hFx2L",
+                  "name": "OS Actions",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "id": "W567sm",
+                      "type": "ref",
+                      "ref": "Myyg1",
+                      "name": "OS GitHub",
+                      "width": "fill_container",
+                      "descendants": {
+                        "W6ZkL": {
+                          "content": "GitHub"
+                        }
+                      }
+                    },
+                    {
+                      "id": "zv1dJ",
+                      "type": "ref",
+                      "ref": "gNxCL",
+                      "name": "OS Discord",
+                      "width": "fill_container",
+                      "descendants": {
+                        "rWt69": {
+                          "content": "Discord"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "T21xF9",
+                  "name": "Link Dokumentace",
+                  "width": "fill_container",
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    13,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "yYiW7",
+                      "name": "Icon book-open",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "book-open",
+                      "library": "lucide",
+                      "fill": "$s-ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "N8YCd",
+                      "name": "Link Name",
+                      "fill": "$s-ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Dokumentace",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "yjBxb",
+                      "name": "Icon chevron-right",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$s-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rRnQJ",
+                  "name": "Link Řešení potíží",
+                  "width": "fill_container",
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    13,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "X3nAEC",
+                      "name": "Icon life-buoy",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "life-buoy",
+                      "library": "lucide",
+                      "fill": "$s-ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "T3Uv9y",
+                      "name": "Link Name",
+                      "fill": "$s-ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Řešení potíží",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "Y0aLBC",
+                      "name": "Icon chevron-right",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$s-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bGG4b",
+                  "name": "Link Podpořit projekt",
+                  "width": "fill_container",
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "gap": 10,
+                  "padding": [
+                    13,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "vpYyW",
+                      "name": "Icon heart",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "heart",
+                      "library": "lucide",
+                      "fill": "$s-ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ENNJ1",
+                      "name": "Link Name",
+                      "fill": "$s-ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Podpořit projekt",
+                      "fontFamily": "$s-font",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "mGOEq",
+                      "name": "Icon chevron-right",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$s-muted"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tdclN",
+              "name": "Footer",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                20,
+                16,
+                12,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nTh6O",
+                  "name": "Footer Text",
+                  "fill": "$s-muted",
+                  "content": "© 2026 OFEED · GPL v3 · Dokumentace · GitHub",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "id": "oyKom",
+              "type": "ref",
+              "ref": "h9enJ1",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "descendants": {
+                "Imtse": {
+                  "fill": "#00000000"
+                },
+                "MyvS5": {
+                  "fill": "$s-muted"
+                },
+                "MtYEk": {
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                },
+                "sm9TG": {
+                  "fill": "$s-surface"
+                },
+                "F0W2K": {
+                  "fill": "$s-ink"
+                },
+                "j6Aii6": {
+                  "fill": "$s-ink",
+                  "fontWeight": "800"
+                },
+                "MZmQQ": {
+                  "fill": "#00000000"
+                },
+                "KxGUi": {
+                  "fill": "$s-muted"
+                },
+                "Nkrhr": {
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                },
+                "ZcF5s": {
+                  "fill": "#00000000"
+                },
+                "yJn1m": {
+                  "fill": "$s-muted"
+                },
+                "I8H2g": {
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                }
+              }
+            }
+          ]
         }
       ]
     }
