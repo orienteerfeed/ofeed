@@ -122,14 +122,31 @@ const createdEntryResponseSchema = zodToOpenApiSchema(
   }),
 );
 
-const changelogProcessingRequestSchema = {
-  ...zodToOpenApiSchema(markProtocolProcessedBodySchema),
-  // OpenAPI 3.0 cannot express a Zod refinement directly.
-  anyOf: [
-    { required: ['processedBySource'] },
-    { required: ['processed'], properties: { processed: { enum: [false] } } },
-    { properties: { processedByType: { enum: ['USER'] } } },
-  ],
+const changelogProcessingRequestBody: NonNullable<OpenApiOperation['requestBody']> = {
+  required: false,
+  content: {
+    'application/json': {
+      schema: {
+        ...zodToOpenApiSchema(markProtocolProcessedBodySchema),
+        // OpenAPI 3.0 cannot express a Zod refinement directly.
+        anyOf: [
+          { required: ['processedBySource'] },
+          { required: ['processed'], properties: { processed: { enum: [false] } } },
+          { properties: { processedByType: { enum: ['USER'] } } },
+        ],
+      },
+      examples: {
+        integration: {
+          summary: 'Acknowledge an entry from an integration',
+          value: { processedByType: 'INTEGRATION', processedBySource: 'quickevent' },
+        },
+        revertUi: {
+          summary: 'Undo an OFeed UI acknowledgement',
+          value: { processed: false },
+        },
+      },
+    },
+  },
 };
 const changelogValidationError = okJson(
   'Invalid protocol ID, malformed JSON, or invalid processing fields',
@@ -1160,24 +1177,7 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
           schema: { type: 'integer', minimum: 1, maximum: 4_294_967_295 },
         },
       ],
-      requestBody: {
-        required: false,
-        content: {
-          'application/json': {
-            schema: changelogProcessingRequestSchema,
-            examples: {
-              integration: {
-                summary: 'Acknowledge an entry from an integration',
-                value: { processedByType: 'INTEGRATION', processedBySource: 'quickevent' },
-              },
-              revertUi: {
-                summary: 'Undo an OFeed UI acknowledgement',
-                value: { processed: false },
-              },
-            },
-          },
-        },
-      },
+      requestBody: changelogProcessingRequestBody,
       responses: {
         200: dataResponse('Current processing state', changelogProcessingResponseSchema),
         401: okJson('Missing, invalid or mismatched credentials'),
