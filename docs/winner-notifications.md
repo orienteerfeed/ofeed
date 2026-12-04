@@ -15,6 +15,6 @@ classes, conventional class names provide a fallback; HDR remains mixed and uses
 the winner's surname, as do other names without a recognized gender prefix.
 
 IOF class start settings use the OFEED extension namespace
-`https://orienteerfeed.com/xml/extensions/1` for `StartMode`, `StartWindow`,
+`https://ofeed.live/xml/extensions/1` for `StartMode`, `StartWindow`,
 `StartTime`, and `EndTime`. Legacy QuickEvent and unqualified settings
 remain readable during the rollout; see the [namespace specification](specs/iof-extension-namespaces.md).

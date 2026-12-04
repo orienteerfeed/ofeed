@@ -4,11 +4,15 @@ Tracking: [#582](https://github.com/orienteerfeed/ofeed/issues/582).
 
 ## Goal
 
-Use `https://orienteerfeed.com/xml/extensions/1` for start settings inside IOF
+Use `https://ofeed.live/xml/extensions/1` for start settings inside IOF
 v3 `Class/Extensions` on StartList and ResultList uploads. Accept namespace
 aliases and inline default namespace declarations.
 
 ## Compatibility and rollout
+
+The namespace uses the primary domain `ofeed.live`. It replaced
+`https://orienteerfeed.com/xml/extensions/1` before any release, so the
+older URI is not accepted.
 
 Keep the existing QuickEvent namespace
 `http://quickevent.cz/datastandard/extensions`, the legacy `qe:` prefix, and
@@ -26,7 +30,7 @@ change does not modify any other repositories, the database, or the upload
 protocol.
 
 ```xml
-<Extensions xmlns:ofeed="https://orienteerfeed.com/xml/extensions/1">
+<Extensions xmlns:ofeed="https://ofeed.live/xml/extensions/1">
   <ofeed:StartMode>WaveStart</ofeed:StartMode>
   <ofeed:StartWindow>
     <ofeed:StartTime>2026-05-01T10:00:00+02:00</ofeed:StartTime>
