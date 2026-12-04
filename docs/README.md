@@ -17,6 +17,7 @@ human-facing project overview and quick start.
 | Development    | Setting up, coding or validating changes         | [Setup](dev/setup.md), [conventions](dev/conventions.md), [testing](dev/testing.md)                                                          |
 | Operations     | Deploying or diagnosing an incident              | [Deployment](ops/deployment.md), [observability](ops/observability.md), [readiness runbook](ops/runbooks/api-not-ready.md)                   |
 | Security       | Changing auth, imports or personal data handling | [Threat model](security/threat-model.md), [data protection](security/data-protection.md)                                                     |
+| Brand          | Changing visuals, copy or icons                  | [Brand guidelines](brand/README.md)                                                                                                          |
 | Plans          | Resuming work across agent sessions              | [Active plans directory](plans/)                                                                                                             |
 
 ## Agent workflow
