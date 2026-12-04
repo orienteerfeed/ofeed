@@ -60300,7 +60300,7 @@
                               "x": 0,
                               "y": 0,
                               "name": "Flag Orange",
-                              "geometry": "M0 0l100 0 0 100z",
+                              "geometry": "M100 0l0 100-100 0z",
                               "viewBox": [
                                 0,
                                 0,
@@ -60473,7 +60473,7 @@
                               "x": 0,
                               "y": 0,
                               "name": "Flag Orange",
-                              "geometry": "M0 0l100 0 0 100z",
+                              "geometry": "M100 0l0 100-100 0z",
                               "viewBox": [
                                 0,
                                 0,
@@ -60698,7 +60698,7 @@
                               "x": 0,
                               "y": 0,
                               "name": "Flag Orange",
-                              "geometry": "M0 0l100 0 0 100z",
+                              "geometry": "M100 0l0 100-100 0z",
                               "viewBox": [
                                 0,
                                 0,
