@@ -47,7 +47,7 @@ and similarity risks are recorded on the `Brand Exploration` page.
 The primary message is live synchronization of the whole event in one place,
 not only results or splits: results, splits, online punches, late entries,
 start-list changes, card changes, organizer announcements and event
-management. The landing claim is "Celá akce. Živě." with the existing
+management. The landing claim is "Každé ražení. Každá změna. Živě." with the existing
 subtitle (`Pages.Home.Hero.Subtitle`). Data freshness and sync state are
 always visible (synchronized, reconnecting, stale).
 
@@ -68,7 +68,13 @@ already use the neutral "event" equivalent.
   automated checks, with manual review recorded separately.
 - AC-03: random event placeholders and `Math.random()` visual fallbacks are
   removed; events without a `featuredImage`, or whose image fails to load,
-  render a deterministic image-less variant of equal quality.
+  render a generated cover: contour lines derived from the event id
+  (FNV-1a hash seeding mulberry32; centre, stretch, rotation, harmonics and
+  line spacing), every fifth line emphasised as an index contour. The same
+  event always gets the same cover; colours come from theme tokens
+  (`--surface` background, `--muted` lines) so light and dark both work. It
+  is an inline SVG, not a network image, and is `aria-hidden`. Reference
+  generator: `docs/design/tools/cover-placeholder.mjs`.
 - AC-04: event discovery keeps the card, table and map views (map behind
   `ENABLE_MAP_VIEW`); map markers and popups follow the brand.
 - AC-04a: the landing page prioritises LIVE events, then upcoming events and

@@ -21967,6 +21967,147 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "frame",
+              "id": "wrtv1",
+              "name": "Event Cover Placeholder Section",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "v0ewU0",
+                  "name": "Cover Title",
+                  "fill": "$s-muted",
+                  "content": "EVENT COVER PLACEHOLDER",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "eAI4G",
+                  "name": "Cover Note",
+                  "fill": "$s-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 680,
+                  "content": "Bez featureImage nebo při chybě načtení: vrstevnice generované z hashe ID akce (FNV-1a → mulberry32). Stejná akce = stejný obrázek. Barvy z tématu, žádný Math.random().",
+                  "fontFamily": "$s-font",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "vGhvB",
+                  "name": "Cover Grid",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tHeQ6",
+                      "name": "Covers light",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WEme3",
+                          "name": "Cover zimni-liga-brno light",
+                          "width": 220,
+                          "height": 100,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-zimni-liga-brno-light.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$s-radius"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "W7wSL",
+                          "name": "Cover vanocni-sprint-olomouc light",
+                          "width": 220,
+                          "height": 100,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-vanocni-sprint-olomouc-light.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$s-radius"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "aMQQK",
+                          "name": "Cover halovy-sprint-praha light",
+                          "width": 220,
+                          "height": 100,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-halovy-sprint-praha-light.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$s-radius"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WdVgf",
+                      "name": "Covers dark",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fUieT",
+                          "name": "Cover zimni-liga-brno dark",
+                          "width": 220,
+                          "height": 100,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-zimni-liga-brno-dark.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$s-radius"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xLuFk",
+                          "name": "Cover vanocni-sprint-olomouc dark",
+                          "width": 220,
+                          "height": 100,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-vanocni-sprint-olomouc-dark.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$s-radius"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jSvoZ",
+                          "name": "Cover halovy-sprint-praha dark",
+                          "width": 220,
+                          "height": 100,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-halovy-sprint-praha-dark.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": "$s-radius"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -23594,7 +23735,7 @@
                   "fill": "$s-ink",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "Celá akce.\nŽivě.",
+                  "content": "Každé ražení.\nKaždá změna. Živě.",
                   "lineHeight": 1,
                   "fontFamily": "$s-font",
                   "fontSize": 31,
@@ -24596,7 +24737,7 @@
                   "fill": "$s-ink",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "Celá akce.\nŽivě.",
+                  "content": "Každé ražení.\nKaždá změna. Živě.",
                   "lineHeight": 1,
                   "fontFamily": "$s-font",
                   "fontSize": 31,
@@ -29097,7 +29238,7 @@
                       "fill": "$s-ink",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Celá akce.\nŽivě.",
+                      "content": "Každé ražení.\nKaždá změna. Živě.",
                       "lineHeight": 0.98,
                       "fontFamily": "$s-font",
                       "fontSize": 46,
@@ -32750,7 +32891,7 @@
                       "fill": "$s-ink",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Celá akce.\nŽivě.",
+                      "content": "Každé ražení.\nKaždá změna. Živě.",
                       "lineHeight": 0.98,
                       "fontFamily": "$s-font",
                       "fontSize": 46,
@@ -39802,7 +39943,13 @@
                       "width": "fill_container",
                       "descendants": {
                         "hFOea": {
-                          "enabled": false
+                          "enabled": true,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-zimni-liga-brno-light.png",
+                            "mode": "cover"
+                          }
                         },
                         "gZ55o": {
                           "content": "14"
@@ -39834,7 +39981,13 @@
                       "width": "fill_container",
                       "descendants": {
                         "hFOea": {
-                          "enabled": false
+                          "enabled": true,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-vanocni-sprint-olomouc-light.png",
+                            "mode": "cover"
+                          }
                         },
                         "gZ55o": {
                           "content": "21"
@@ -39866,7 +40019,13 @@
                       "width": "fill_container",
                       "descendants": {
                         "hFOea": {
-                          "enabled": false
+                          "enabled": true,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-silvestrovsky-beh-hradec-light.png",
+                            "mode": "cover"
+                          }
                         },
                         "gZ55o": {
                           "content": "28"
@@ -39939,7 +40098,13 @@
                       "width": "fill_container",
                       "descendants": {
                         "hFOea": {
-                          "enabled": false
+                          "enabled": true,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-zimni-pohar-ostrava-light.png",
+                            "mode": "cover"
+                          }
                         },
                         "gZ55o": {
                           "content": "16"
@@ -39971,7 +40136,13 @@
                       "width": "fill_container",
                       "descendants": {
                         "hFOea": {
-                          "enabled": false
+                          "enabled": true,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-lyzarsky-ob-jizerky-light.png",
+                            "mode": "cover"
+                          }
                         },
                         "gZ55o": {
                           "content": "23"
@@ -40003,7 +40174,13 @@
                       "width": "fill_container",
                       "descendants": {
                         "hFOea": {
-                          "enabled": false
+                          "enabled": true,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/covers/cover-halovy-sprint-praha-light.png",
+                            "mode": "cover"
+                          }
                         },
                         "gZ55o": {
                           "content": "30"
