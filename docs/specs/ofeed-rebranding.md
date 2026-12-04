@@ -125,6 +125,16 @@ changes, so they are out of scope for this change:
   translators, open source (GPL v3, GitHub, Discord, support) and help links.
   All copy is translated (the page is hardcoded English today). Roles, bios
   and GitHub handles are confirmed by the authors before release.
+- AC-05a: the category results table keeps today's primary view on every
+  width: all radio controls and the finish side by side, no switching
+  between finish and individual controls. Column headers show only the
+  control code (`31`, `57`, `100`), never `R1`-style labels, here and in
+  live feed texts. Radio cells show time, rank in parentheses and loss; the
+  fastest time at a control is emphasised; a running competitor shows the
+  running time at the next control. On mobile the finish time and loss share
+  one column (as the existing single-radio layout does); with more controls
+  than fit, the table scrolls horizontally with rank and name pinned. The
+  `Kategorie | Klub | Živě` view switch stays.
 - AC-05: results tables keep focus, scroll position and layout stability
   during live updates; print output still works.
 - AC-06: new PWA icons (any + maskable, 192/512, apple-touch, favicon SVG/ICO)
