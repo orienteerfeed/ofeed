@@ -245,6 +245,13 @@
         "Failed": "Échec de la vérification",
         "FailedDescription": "Le lien de vérification est invalide. Veuillez en demander un nouveau depuis votre profil.",
         "BackToSignIn": "Retour à la connexion"
+      },
+      "Eyebrow": {
+        "SignIn": "Connexion",
+        "SignUp": "Inscription",
+        "PasswordReset": "Réinitialisation du mot de passe",
+        "VerifyEmail": "Vérification de l’e-mail",
+        "Sso": "Connexion externe"
       }
     },
     "Admin": {
@@ -349,6 +356,12 @@
           "DeletedDescription": "Votre compte a été supprimé.",
           "DeleteError": "Échec de la suppression du compte. Veuillez réessayer."
         }
+      },
+      "Nav": {
+        "Label": "Sections du profil"
+      },
+      "Cards": {
+        "Add": "Ajouter une puce"
       }
     },
     "Event": {
@@ -1429,6 +1442,123 @@
       "Hero": {
         "Claim": "Chaque poinçon. Chaque changement. En direct."
       }
+    },
+    "About": {
+      "Eyebrow": "À propos du projet",
+      "Title": "Les données en direct des événements de course d’orientation. Au même endroit.",
+      "Lead": "OFeed synchronise les données pendant l’événement. Les organisateurs gardent une vue continue de ce qui se passe sur le parcours et dans l’aréna, les starters voient immédiatement les inscriptions tardives et les modifications, et coureurs, entraîneurs et supporters retrouvent résultats, temps intermédiaires et informations au même endroit.",
+      "Facts": {
+        "License": {
+          "Label": "Licence",
+          "Value": "Open source · GPL v3"
+        },
+        "Languages": {
+          "Label": "Langues",
+          "Value": "6 langues · traduites sur Weblate"
+        },
+        "Integrations": {
+          "Label": "Intégrations",
+          "Value": "Import depuis ORIS et Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Écran de résultats pour l’aréna"
+        }
+      },
+      "Capabilities": {
+        "Title": "Ce que fait OFeed",
+        "LiveSync": {
+          "Title": "Synchronisation en direct",
+          "Description": "Des mises à jour continues donnent aux organisateurs une vue permanente."
+        },
+        "LateChanges": {
+          "Title": "Changements de dernière minute",
+          "Description": "Les starters voient instantanément les inscriptions tardives et les modifications."
+        },
+        "ReliableResults": {
+          "Title": "Résultats en ligne fiables",
+          "Description": "Les résultats restent justes même si un coureur part avec une autre puce."
+        },
+        "OnSiteEntries": {
+          "Title": "Inscriptions et modifications sur place",
+          "Description": "Inscrivez-vous sur place ou modifiez votre inscription."
+        },
+        "SplitAnalysis": {
+          "Title": "Résultats et analyse des temps intermédiaires",
+          "Description": "Analyse poste par poste, comparaisons et détection des pertes de temps."
+        },
+        "ResultBoards": {
+          "Title": "Écrans de résultats",
+          "Description": "Classements dynamiques projetés dans l’aréna."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Auteurs",
+        "Title": "Qui est derrière OFeed",
+        "MartinKrivda": {
+          "Role": "Auteur du projet · développement",
+          "Bio": "A lancé OFeed et en dirige la conception et le développement."
+        },
+        "LukasKettner": {
+          "Role": "Co-auteur · développement",
+          "Bio": "Participe au développement d’OFeed."
+        },
+        "Others": "Ont aussi contribué : {{names}} et les traducteurs sur Weblate.",
+        "AllContributors": "Tous les contributeurs sur GitHub"
+      },
+      "OpenSource": {
+        "Title": "Open source",
+        "Description": "OFeed est un logiciel libre sous licence GPL v3. Le code source, les rapports de bugs et les demandes de fonctionnalités sont sur GitHub. Vous pouvez contribuer par du code, des traductions ou vos retours d’événement."
+      },
+      "Help": {
+        "Title": "Besoin d’aide ?",
+        "Docs": {
+          "Title": "Documentation",
+          "Description": "Guides pour les organisateurs, le chronométrage et l’API."
+        },
+        "Troubleshooting": {
+          "Title": "Dépannage",
+          "Description": "Signalez un problème ou consultez les problèmes connus sur GitHub."
+        },
+        "Support": {
+          "Title": "Soutenir le projet",
+          "Description": "Aidez à financer l’hébergement et le développement."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Accueil",
+      "Generic": "Une erreur s’est produite",
+      "NotFound": {
+        "Title": "Ce poste n’est pas sur la carte",
+        "Description": "La page n’existe pas ou a été déplacée. Vérifie l’adresse ou reviens à l’accueil."
+      },
+      "EventArea": {
+        "Title": "Zone d’embargo",
+        "Description": "Seuls les organisateurs ont accès à cette partie de l’événement. Connecte-toi avec un compte organisateur ou reviens en arrière."
+      },
+      "OutOfBounds": {
+        "Title": "Zone interdite",
+        "Description": "L’administration est réservée aux administrateurs d’OFeed. Entrer dans une zone interdite entraîne la disqualification."
+      }
+    },
+    "MyEvents": {
+      "Search": "Rechercher dans mes événements",
+      "Count_one": "{{count}} événement",
+      "Count_few": "{{count}} événements",
+      "Count_many": "{{count}} événements",
+      "Count_other": "{{count}} événements",
+      "Format": {
+        "Individual": "Individuel",
+        "Relay": "Relais"
+      },
+      "ViewEvent": "Voir l’événement",
+      "ActionsFor": "Actions pour {{name}}",
+      "AddShort": "Ajouter",
+      "Loading": "Chargement des événements…",
+      "LoadError": "Impossible de charger les événements : {{message}}",
+      "Empty": "Tu n’as encore aucun événement.",
+      "NoMatch": "Aucun événement ne correspond à la recherche."
     }
   },
   "Components": {
@@ -1559,7 +1689,9 @@
       "NotLinked": "Non associé",
       "UnlinkSuccess": "Compte dissocié",
       "UnlinkFailed": "Échec de la dissociation"
-    }
+    },
+    "SignInWith": "Se connecter avec {{provider}}",
+    "OrWithEmail": "ou par e-mail"
   },
   "EntryPaymentExpiry": {
     "Label": "Délai de paiement (heures)",
@@ -1659,7 +1791,12 @@
     "BellLabel": "Notifications : {{count}} non lues",
     "ViewAll": "Voir toutes les notifications",
     "Previous": "Précédent",
-    "Next": "Suivant"
+    "Next": "Suivant",
+    "Pagination": "Pages de notifications",
+    "UnreadCount_one": "{{count}} non lue",
+    "UnreadCount_few": "{{count}} non lues",
+    "UnreadCount_many": "{{count}} non lues",
+    "UnreadCount_other": "{{count}} non lues"
   },
   "Favorites": {
     "Title": "Favoris",

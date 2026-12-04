@@ -670,6 +670,13 @@
         "NewPassword": "Nytt lösenord",
         "ResettingPassword": "Återställer lösenordet…",
         "ResetPassword": "Återställ lösenord"
+      },
+      "Eyebrow": {
+        "SignIn": "Inloggning",
+        "SignUp": "Registrering",
+        "PasswordReset": "Återställ lösenord",
+        "VerifyEmail": "Verifiering av e-post",
+        "Sso": "Extern inloggning"
       }
     },
     "Event": {
@@ -2011,7 +2018,8 @@
         "EditDescription": "Uppdatera brickinställningar för vald sport",
         "SportRequired": "Sport är obligatorisk",
         "CardNumberRequired": "Bricknummer är obligatoriskt",
-        "SaveSuccess": "Brickan har sparats"
+        "SaveSuccess": "Brickan har sparats",
+        "Add": "Lägg till bricka"
       },
       "OAuth2": {
         "Title": "OAuth2 API-åtkomst",
@@ -2102,6 +2110,9 @@
         "Security": "Säkerhet",
         "Notifications": "Aviseringar",
         "billing": "Fakturering"
+      },
+      "Nav": {
+        "Label": "Profilavsnitt"
       }
     },
     "Home": {
@@ -2197,6 +2208,123 @@
           "LastnameRequired": "Efternamn krävs"
         }
       }
+    },
+    "About": {
+      "Eyebrow": "Om projektet",
+      "Title": "Livedata från orienteringsevenemang. På ett ställe.",
+      "Lead": "OFeed synkroniserar data under evenemanget. Arrangörer har en löpande överblick över vad som händer i banan och på arenan, startfunktionärer ser efteranmälningar och ändringar direkt, och löpare, tränare och fans får resultat, sträcktider och information om evenemanget på ett ställe.",
+      "Facts": {
+        "License": {
+          "Label": "Licens",
+          "Value": "Öppen källkod · GPL v3"
+        },
+        "Languages": {
+          "Label": "Språk",
+          "Value": "6 språk · översatta via Weblate"
+        },
+        "Integrations": {
+          "Label": "Integrationer",
+          "Value": "Import från ORIS och Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Resultatskärm för arenan"
+        }
+      },
+      "Capabilities": {
+        "Title": "Vad OFeed kan",
+        "LiveSync": {
+          "Title": "Livesynkronisering",
+          "Description": "Löpande uppdateringar ger arrangörer ständig överblick."
+        },
+        "LateChanges": {
+          "Title": "Ändringar i sista minuten",
+          "Description": "Startfunktionärer ser efteranmälningar och ändringar direkt."
+        },
+        "ReliableResults": {
+          "Title": "Pålitliga onlineresultat",
+          "Description": "Resultaten stämmer även om en löpare startar med en annan bricka."
+        },
+        "OnSiteEntries": {
+          "Title": "Anmälan och ändringar på plats",
+          "Description": "Anmäl dig på evenemanget eller ändra anmälan på plats."
+        },
+        "SplitAnalysis": {
+          "Title": "Resultat och sträcktidsanalys",
+          "Description": "Analys kontroll för kontroll, jämförelser och upptäckt av tidsförluster."
+        },
+        "ResultBoards": {
+          "Title": "Resultatskärmar",
+          "Description": "Dynamiska ställningar som visas på arenan."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Upphovspersoner",
+        "Title": "Vilka som står bakom OFeed",
+        "MartinKrivda": {
+          "Role": "Projektets upphovsman · utveckling",
+          "Bio": "Startade OFeed och leder dess design och utveckling."
+        },
+        "LukasKettner": {
+          "Role": "Medförfattare · utveckling",
+          "Bio": "Är med och utvecklar OFeed."
+        },
+        "Others": "Bidrog gjorde även {{names}} och översättarna på Weblate.",
+        "AllContributors": "Alla bidragsgivare på GitHub"
+      },
+      "OpenSource": {
+        "Title": "Öppen källkod",
+        "Description": "OFeed är fri programvara under licensen GPL v3. Källkod, felrapporter och förslag finns på GitHub. Du kan bidra med kod, översättningar eller återkoppling från ditt evenemang."
+      },
+      "Help": {
+        "Title": "Behöver du hjälp?",
+        "Docs": {
+          "Title": "Dokumentation",
+          "Description": "Guider för arrangörer, tidtagningsintegration och API."
+        },
+        "Troubleshooting": {
+          "Title": "Felsökning",
+          "Description": "Rapportera ett problem eller se kända fel på GitHub."
+        },
+        "Support": {
+          "Title": "Stöd projektet",
+          "Description": "Hjälp till att täcka drift och utveckling."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Till start",
+      "Generic": "Något gick fel",
+      "NotFound": {
+        "Title": "Den här kontrollen finns inte på kartan",
+        "Description": "Sidan finns inte eller har flyttats. Kontrollera adressen eller gå tillbaka till start."
+      },
+      "EventArea": {
+        "Title": "Tävlingsområde",
+        "Description": "Bara arrangörerna har åtkomst till den här delen av evenemanget. Logga in med ett arrangörskonto eller gå tillbaka."
+      },
+      "OutOfBounds": {
+        "Title": "Förbjudet område",
+        "Description": "Administrationen är bara för OFeed-administratörer. Den som går in i förbjudet område diskvalificeras."
+      }
+    },
+    "MyEvents": {
+      "Search": "Sök bland mina evenemang",
+      "Count_one": "{{count}} evenemang",
+      "Count_few": "{{count}} evenemang",
+      "Count_many": "{{count}} evenemang",
+      "Count_other": "{{count}} evenemang",
+      "Format": {
+        "Individual": "Individuell",
+        "Relay": "Stafett"
+      },
+      "ViewEvent": "Visa evenemang",
+      "ActionsFor": "Åtgärder för {{name}}",
+      "AddShort": "Lägg till",
+      "Loading": "Läser in evenemang…",
+      "LoadError": "Evenemangen kunde inte läsas in: {{message}}",
+      "Empty": "Du har inga evenemang än.",
+      "NoMatch": "Inga evenemang matchar sökningen."
     }
   },
   "Organisms": {
@@ -2421,7 +2549,9 @@
       "NotLinked": "Inte kopplat",
       "UnlinkSuccess": "Konto frånkopplat",
       "UnlinkFailed": "Frånkopplingen misslyckades"
-    }
+    },
+    "SignInWith": "Logga in med {{provider}}",
+    "OrWithEmail": "eller med e-post"
   },
   "EntryPaymentExpiry": {
     "Label": "Betalningsfrist (timmar)",
@@ -2521,7 +2651,12 @@
     "BellLabel": "Aviseringar: {{count}} olästa",
     "ViewAll": "Visa alla aviseringar",
     "Previous": "Föregående",
-    "Next": "Nästa"
+    "Next": "Nästa",
+    "Pagination": "Aviseringssidor",
+    "UnreadCount_one": "{{count}} oläst",
+    "UnreadCount_few": "{{count}} olästa",
+    "UnreadCount_many": "{{count}} olästa",
+    "UnreadCount_other": "{{count}} olästa"
   },
   "Favorites": {
     "Title": "Favoriter",
