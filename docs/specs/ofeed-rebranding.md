@@ -2,7 +2,7 @@
 
 - Status: in progress (brand direction selected, implementation not started)
 - Scope: `apps/client` presentation layer only
-- Issue: not yet created (required before the PR leaves draft)
+- Issue: [#705](https://github.com/orienteerfeed/ofeed/issues/705)
 - Design source: [`docs/design/ofeed.pen`](../design/ofeed.pen) (pages `As-is`,
   `Brand Exploration`)
 - Plan: [2026-12-04 rebranding plan](../plans/2026-12-04-ofeed-rebranding.md)
@@ -85,6 +85,5 @@ and similarity risks are recorded on the `Brand Exploration` page.
 
 ## Open items
 
-- Create the GitHub issue and link it here and in the PR.
 - Trademark search for the symbol and wordmark has not been done.
 - ADR for self-hosted fonts and the semantic token layer.

@@ -2,6 +2,7 @@
 
 - Branch: `feature/ofeed-rebranding` (from `develop`; the requested `feat/`
   prefix is not an approved branch prefix in this repository)
+- Issue: [#705](https://github.com/orienteerfeed/ofeed/issues/705)
 - Spec: [ofeed-rebranding](../specs/ofeed-rebranding.md)
 - Design: `docs/design/ofeed.pen`
 
@@ -11,7 +12,8 @@
 | --- | ------------------------------------------ | ------- |
 | 1   | Audit of `apps/client`                     | done    |
 | 2–4 | Brand exploration, 3 directions, selection | done    |
-| 5   | Logo and graphic system (final SVG)        | next    |
+| 5   | Visual design in pen.dev (key screens)     | done, awaiting review |
+| 5b  | Logo and graphic system (final SVG)        | pending |
 | 6–7 | Design system and tokens                   | pending |
 | 8   | shadcn/ui component restyle                | pending |
 | 9   | Global navigation (header, bottom nav)     | pending |
@@ -59,7 +61,6 @@
 
 ## Open questions
 
-- GitHub issue to link (none exists yet).
 - Should PWA `manifest.json` in `public/` be removed in favour of the
   generated manifest? It changes the PWA `id` source, so it must keep
   `id: "/?utm_source=pwa"` to preserve existing installs.
@@ -67,6 +68,17 @@
 ## Checks run
 
 - None on code yet (no code changed).
+
+## Design state
+
+- `Split · Design System`: themed tokens (`s-*`, light/dark), components
+  (symbol, lockup, buttons, status badge, chips, input, search, result row,
+  event row, top bar, bottom nav, desktop header) and the brand identity board
+  (lockups, clear space, minimum sizes, PWA icons, misuse).
+- `Split · Screens`: mobile landing, live results, splits and event discovery;
+  desktop landing and event results; light and dark.
+- Not yet designed: checkout, sign-in/registration, profile, my events,
+  notifications, organizer settings, insights, admin, error pages.
 
 ## Next action
 
