@@ -58,6 +58,6 @@ export class AuthPage {
   }
 
   getSuccessCheckIcon() {
-    return this.page.locator('svg.text-green-500, [class*="text-green"]').first();
+    return this.page.getByTestId('reset-link-sent');
   }
 }

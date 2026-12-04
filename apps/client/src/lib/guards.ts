@@ -25,11 +25,19 @@ const GET_EVENT_AUTH_USERS = gql`
   }
 `;
 
+/**
+ * Which kind of restricted area a 403 refers to. `event`: organizer-only event
+ * pages; `admin`: application administration and any other 403 (default).
+ */
+export type ForbiddenArea = 'event' | 'admin';
+
 export class ForbiddenError extends Error {
   status = 403 as const;
-  constructor(message = 'Forbidden') {
+  area: ForbiddenArea;
+  constructor(message = 'Forbidden', area: ForbiddenArea = 'admin') {
     super(message);
     this.name = 'ForbiddenError';
+    this.area = area;
   }
 }
 
@@ -75,7 +83,7 @@ export async function requireEventAccess({
     evt.authorId === session.user.id ||
     (evt.teamUserIds ?? []).includes(session.user.id);
   if (!allowed) {
-    throw new ForbiddenError();
+    throw new ForbiddenError('Forbidden', 'event');
   }
   return { session, event: evt };
 }
@@ -87,7 +95,7 @@ export async function requireEventAccessOrForbidden({
 }) {
   const session = await getSession();
   if (!session) {
-    throw new ForbiddenError();
+    throw new ForbiddenError('Forbidden', 'event');
   }
 
   const evt = await getEventAuthUsers(params.eventId);
@@ -96,7 +104,7 @@ export async function requireEventAccessOrForbidden({
     evt.authorId === session.user.id ||
     (evt.teamUserIds ?? []).includes(session.user.id);
   if (!allowed) {
-    throw new ForbiddenError();
+    throw new ForbiddenError('Forbidden', 'event');
   }
   return { session, event: evt };
 }

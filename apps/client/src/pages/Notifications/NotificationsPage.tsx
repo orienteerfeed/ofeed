@@ -13,21 +13,23 @@ export function NotificationsPage() {
   );
   return (
     <MainPageLayout t={t}>
-      <div className="mx-auto max-w-3xl px-4 py-8">
-        <h1 className="mb-4 text-2xl font-bold">{t('Notifications.Title')}</h1>
-        <div className="overflow-hidden rounded-lg border">
-          <NotificationInbox
-            data={data}
-            loading={loading}
-            failed={!!error}
-            retry={() => {
-              void refetch().catch(() => {});
-            }}
-          />
-        </div>
-        <div className="mt-4 flex justify-between gap-2">
+      <div className="mx-auto max-w-3xl px-0 py-6 md:px-4 md:py-10">
+        <NotificationInbox
+          variant="page"
+          data={data}
+          loading={loading}
+          failed={!!error}
+          retry={() => {
+            void refetch().catch(() => {});
+          }}
+        />
+        <nav
+          aria-label={t('Notifications.Pagination')}
+          className="mt-6 grid grid-cols-2 gap-3 px-4 md:px-0"
+        >
           <Button
             variant="outline"
+            size="lg"
             disabled={loading || cursors.length === 1}
             onClick={() => setCursors(values => values.slice(0, -1))}
           >
@@ -35,6 +37,7 @@ export function NotificationsPage() {
           </Button>
           <Button
             variant="outline"
+            size="lg"
             disabled={loading || !data?.hasNextPage}
             onClick={() => {
               if (data?.endCursor)
@@ -43,7 +46,7 @@ export function NotificationsPage() {
           >
             {t('Notifications.Next')}
           </Button>
-        </div>
+        </nav>
       </div>
     </MainPageLayout>
   );

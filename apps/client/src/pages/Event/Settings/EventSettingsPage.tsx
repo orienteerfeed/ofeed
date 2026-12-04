@@ -191,7 +191,7 @@ export const EventSettingsPage = () => {
     !!data?.event && (user?.id === data.event.authorId || isAdmin());
 
   if (!data?.event || !hasEventOwnerAccess) {
-    return <NotAuthorizedPage />;
+    return <NotAuthorizedPage area="event" />;
   }
 
   return (

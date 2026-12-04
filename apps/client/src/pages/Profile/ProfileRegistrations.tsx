@@ -54,7 +54,7 @@ export function VerifiedIdentityBadge() {
     <Badge
       variant="secondary"
       icon={<ShieldCheck aria-hidden="true" className="size-3.5" />}
-      className="border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+      className="border-success/40 bg-surface text-success"
     >
       {t('Pages.Profile.Registrations.VerifiedIdentity')}
     </Badge>
@@ -112,7 +112,7 @@ export function ProfileRegistrations({
                     </p>
                   </div>
                   <div className="min-[360px]:text-right">
-                    <p className="font-mono text-sm font-semibold">
+                    <p className="text-sm font-semibold tabular-nums">
                       {registration}
                     </p>
                     <p className="text-xs text-muted-foreground">

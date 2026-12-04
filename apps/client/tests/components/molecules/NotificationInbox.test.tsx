@@ -2,7 +2,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NotificationPage } from '@repo/shared';
 import en from '@/i18n/locales/en/translation.json';
-import { NotificationInbox } from '@/components/molecules/NotificationInbox';
+import {
+  formatNotificationTime,
+  NotificationInbox,
+} from '@/components/molecules/NotificationInbox';
 
 const state = vi.hoisted(() => ({
   navigate: vi.fn(),
@@ -203,5 +206,40 @@ describe('notification inbox', () => {
     );
     expect(screen.getByText(/100\.29.*Cash/)).toBeInTheDocument();
     expect(screen.getByText('Payment received')).toBeInTheDocument();
+  });
+  it('renders the page variant with a heading, unread summary and marker', () => {
+    render(
+      <NotificationInbox
+        variant="page"
+        data={page}
+        loading={false}
+        failed={false}
+        retry={vi.fn()}
+      />
+    );
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Notifications' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Notifications.UnreadCount')).toBeInTheDocument();
+    const item = screen.getByRole('button', { name: /New entry order/ });
+    expect(item).toHaveAttribute('data-unread', 'true');
+    expect(screen.getByRole('img', { name: 'Unread' })).toBeInTheDocument();
+  });
+});
+
+describe('formatNotificationTime', () => {
+  const now = Date.parse('2026-12-04T12:00:00Z');
+  it('uses relative minutes and hours within a day', () => {
+    expect(formatNotificationTime('2026-12-04T11:58:00Z', 'en', now)).toMatch(
+      /2 min/
+    );
+    expect(formatNotificationTime('2026-12-04T09:00:00Z', 'en', now)).toMatch(
+      /3 hr/
+    );
+  });
+  it('falls back to a short date for older notifications', () => {
+    expect(formatNotificationTime('2026-12-01T10:00:00Z', 'en', now)).toMatch(
+      /12\/1\/26/
+    );
   });
 });

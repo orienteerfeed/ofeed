@@ -670,6 +670,13 @@
         "NewPassword": "Nové heslo",
         "ResettingPassword": "Obnovuji heslo...",
         "ResetPassword": "Obnovit heslo"
+      },
+      "Eyebrow": {
+        "SignIn": "Přihlášení",
+        "SignUp": "Registrace",
+        "PasswordReset": "Obnova hesla",
+        "VerifyEmail": "Ověření e-mailu",
+        "Sso": "Externí přihlášení"
       }
     },
     "Event": {
@@ -2224,7 +2231,8 @@
         "EditDescription": "Uprav nastavení čipu pro vybraný sport",
         "SportRequired": "Sport je povinný",
         "CardNumberRequired": "Číslo čipu je povinné",
-        "SaveSuccess": "Čip byl úspěšně uložen"
+        "SaveSuccess": "Čip byl úspěšně uložen",
+        "Add": "Přidat čip"
       },
       "Notifications": {
         "Title": "Notifikace",
@@ -2239,6 +2247,9 @@
         "Description": "Spravuj fakturační údaje a platební metody.",
         "NoPaymentMethods": "Zatím nemáš přidané žádné platební metody.",
         "AddPaymentMethod": "Přidat platební metodu"
+      },
+      "Nav": {
+        "Label": "Sekce profilu"
       }
     },
     "Checkout": {
@@ -2306,6 +2317,123 @@
           "LastnameRequired": "Příjmení je povinné"
         }
       }
+    },
+    "About": {
+      "Eyebrow": "O projektu",
+      "Title": "Živá data z orientačních akcí. Na jednom místě.",
+      "Lead": "OFeed synchronizuje data přímo během akce. Pořadatelé mají průběžný přehled o dění na trati i v aréně, startéři vidí pozdní přihlášky a změny okamžitě a závodníci, trenéři i fanoušci mají výsledky, mezičasy a informace o akci na jednom místě.",
+      "Facts": {
+        "License": {
+          "Label": "Licence",
+          "Value": "Open source · GPL v3"
+        },
+        "Languages": {
+          "Label": "Jazyky",
+          "Value": "6 jazyků · překlady přes Weblate"
+        },
+        "Integrations": {
+          "Label": "Napojení",
+          "Value": "Import z ORIS a Eventoru"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Výsledková obrazovka pro arénu"
+        }
+      },
+      "Capabilities": {
+        "Title": "Co OFeed umí",
+        "LiveSync": {
+          "Title": "Živá synchronizace akce",
+          "Description": "Průběžné aktualizace dávají pořadatelům nepřetržitý přehled o dění."
+        },
+        "LateChanges": {
+          "Title": "Změny na poslední chvíli",
+          "Description": "Startéři okamžitě vidí pozdní přihlášky a úpravy registrací."
+        },
+        "ReliableResults": {
+          "Title": "Spolehlivé online výsledky",
+          "Description": "Výsledky sedí, i když závodník startuje s jiným čipem."
+        },
+        "OnSiteEntries": {
+          "Title": "Přihlášky a úpravy na místě",
+          "Description": "Přihlášení přímo na akci nebo změna registrace na místě."
+        },
+        "SplitAnalysis": {
+          "Title": "Výsledky a analýza mezičasů",
+          "Description": "Rozbor po kontrolách, porovnání a odhalení časových ztrát."
+        },
+        "ResultBoards": {
+          "Title": "Výsledkové obrazovky",
+          "Description": "Dynamické průběžné pořadí promítané v aréně."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Autoři",
+        "Title": "Kdo za OFeed stojí",
+        "MartinKrivda": {
+          "Role": "Autor projektu · vývoj",
+          "Bio": "Založil OFeed a vede jeho návrh a vývoj."
+        },
+        "LukasKettner": {
+          "Role": "Spoluautor · vývoj",
+          "Bio": "Podílí se na vývoji OFeed."
+        },
+        "Others": "Přispěli také {{names}} a překladatelé na Weblate.",
+        "AllContributors": "Všichni přispěvatelé na GitHubu"
+      },
+      "OpenSource": {
+        "Title": "Open source",
+        "Description": "OFeed je svobodný software pod licencí GPL v3. Zdrojový kód, hlášení chyb i návrhy nových funkcí najdete na GitHubu. Zapojit se můžete kódem, překladem nebo zpětnou vazbou z vaší akce."
+      },
+      "Help": {
+        "Title": "Potřebujete pomoc?",
+        "Docs": {
+          "Title": "Dokumentace",
+          "Description": "Návody pro pořadatele, napojení časomíry a API."
+        },
+        "Troubleshooting": {
+          "Title": "Řešení potíží",
+          "Description": "Nahlaste problém nebo projděte známé chyby na GitHubu."
+        },
+        "Support": {
+          "Title": "Podpořit projekt",
+          "Description": "Pomozte pokrýt provoz a vývoj."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Na úvod",
+      "Generic": "Něco se pokazilo",
+      "NotFound": {
+        "Title": "Tahle kontrola na mapě není",
+        "Description": "Stránka neexistuje nebo byla přesunuta. Zkontroluj adresu, nebo se vrať na úvod."
+      },
+      "EventArea": {
+        "Title": "Prostor závodu",
+        "Description": "Do téhle části akce mají přístup jen její pořadatelé. Přihlas se účtem pořadatele, nebo se vrať zpět."
+      },
+      "OutOfBounds": {
+        "Title": "Zakázaný prostor",
+        "Description": "Administrace aplikace je jen pro správce OFeed. Vstup do zakázaného prostoru se trestá diskvalifikací."
+      }
+    },
+    "MyEvents": {
+      "Search": "Hledat v mých akcích",
+      "Count_one": "{{count}} akce",
+      "Count_few": "{{count}} akce",
+      "Count_many": "{{count}} akcí",
+      "Count_other": "{{count}} akcí",
+      "Format": {
+        "Individual": "Jednotlivci",
+        "Relay": "Štafety"
+      },
+      "ViewEvent": "Zobrazit akci",
+      "ActionsFor": "Akce pro {{name}}",
+      "AddShort": "Přidat",
+      "Loading": "Načítám akce…",
+      "LoadError": "Akce se nepodařilo načíst: {{message}}",
+      "Empty": "Zatím nemáš žádné akce.",
+      "NoMatch": "Hledání neodpovídá žádná akce."
     }
   },
   "Organisms": {
@@ -2528,7 +2656,9 @@
       "NotLinked": "Nepropojeno",
       "UnlinkSuccess": "Účet odpojen",
       "UnlinkFailed": "Odpojení selhalo"
-    }
+    },
+    "SignInWith": "Přihlásit se přes {{provider}}",
+    "OrWithEmail": "nebo e-mailem"
   },
   "EntryPaymentExpiry": {
     "Label": "Lhůta pro zaplacení (hodiny)",
@@ -2628,7 +2758,12 @@
     "BellLabel": "Notifikace: {{count}} nepřečtených",
     "ViewAll": "Zobrazit všechny notifikace",
     "Previous": "Předchozí",
-    "Next": "Další"
+    "Next": "Další",
+    "Pagination": "Stránky notifikací",
+    "UnreadCount_one": "{{count}} nepřečtená",
+    "UnreadCount_few": "{{count}} nepřečtené",
+    "UnreadCount_many": "{{count}} nepřečtených",
+    "UnreadCount_other": "{{count}} nepřečtených"
   },
   "Favorites": {
     "Title": "Oblíbení",

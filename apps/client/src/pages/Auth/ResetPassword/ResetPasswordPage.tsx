@@ -1,12 +1,4 @@
 import { logoutSession } from '@/stores/auth/session-manager';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
@@ -19,6 +11,7 @@ import {
 } from '../../../components/molecules';
 import { Field } from '../../../components/organisms';
 import { AuthPageLayout } from '../../../templates';
+import { AuthHeading } from '../AuthHeading';
 import { toast } from '../../../utils';
 
 interface PasswordResetFormValues {
@@ -158,114 +151,98 @@ export const ResetPasswordPage = () => {
 
   return (
     <AuthPageLayout t={t}>
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold">
-            {t('Pages.Auth.PasswordResetPage.ResetYourPassword')}
-          </CardTitle>
-          <CardDescription>
-            {t('Pages.Auth.PasswordResetPage.EnterYourNewPassword')}
-          </CardDescription>
-        </CardHeader>
+      <AuthHeading
+        eyebrow={t('Pages.Auth.Eyebrow.PasswordReset')}
+        title={t('Pages.Auth.PasswordResetPage.ResetYourPassword')}
+        description={t('Pages.Auth.PasswordResetPage.EnterYourNewPassword')}
+      />
 
-        <form
-          onSubmit={e => {
-            e.preventDefault();
-            e.stopPropagation();
-            form.handleSubmit();
-          }}
-        >
-          <CardContent className="space-y-4">
-            {/* Password field */}
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-sm font-medium">
-                {t('Pages.Auth.PasswordResetPage.NewPassword')}
-              </Label>
-              <Field
-                form={form}
-                name="password"
-                type="password"
-                placeholder={t('Pages.Auth.User.Placeholder.NewPassword')}
-                autoCapitalize="none"
-                autoCorrect="off"
-                autoComplete="new-password"
-                disabled={isLoadingMutation}
-                validate={validatePassword}
-                className="w-full"
-              />
-              <form.Subscribe selector={state => state.values.password}>
-                {password =>
-                  password && <PasswordStrengthIndicator password={password} />
-                }
-              </form.Subscribe>
-            </div>
+      <form
+        onSubmit={e => {
+          e.preventDefault();
+          e.stopPropagation();
+          form.handleSubmit();
+        }}
+      >
+        <div className="space-y-4">
+          {/* Password field */}
+          <div className="space-y-2">
+            <Label htmlFor="password" className="text-sm font-semibold">
+              {t('Pages.Auth.PasswordResetPage.NewPassword')}
+            </Label>
+            <Field
+              form={form}
+              name="password"
+              type="password"
+              placeholder={t('Pages.Auth.User.Placeholder.NewPassword')}
+              autoCapitalize="none"
+              autoCorrect="off"
+              autoComplete="new-password"
+              disabled={isLoadingMutation}
+              validate={validatePassword}
+              className="h-11 w-full"
+            />
+            <form.Subscribe selector={state => state.values.password}>
+              {password =>
+                password && <PasswordStrengthIndicator password={password} />
+              }
+            </form.Subscribe>
+          </div>
 
-            {/* Password confirmation field */}
-            <div className="space-y-2">
-              <Label
-                htmlFor="passwordConfirmation"
-                className="text-sm font-medium"
-              >
-                {t('Pages.Auth.User.Placeholder.PasswordConfirmation')}
-              </Label>
-              <Field
-                form={form}
-                name="passwordConfirmation"
-                type="password"
-                placeholder={t(
-                  'Pages.Auth.User.Placeholder.PasswordConfirmation'
-                )}
-                autoCapitalize="none"
-                autoCorrect="off"
-                autoComplete="new-password"
-                disabled={isLoadingMutation}
-                validate={value =>
-                  validatePasswordConfirmation(
-                    value,
-                    form.getFieldValue('password')
-                  )
-                }
-                className="w-full"
-              />
-            </div>
-          </CardContent>
-
-          <CardFooter className="flex flex-col space-y-4">
-            <ButtonWithSpinner
-              type="submit"
-              className="w-full"
-              disabled={!form.state.canSubmit || isLoadingMutation}
-              isSubmitting={isLoadingMutation}
-              size="lg"
+          {/* Password confirmation field */}
+          <div className="space-y-2">
+            <Label
+              htmlFor="passwordConfirmation"
+              className="text-sm font-semibold"
             >
-              {isLoadingMutation
-                ? t('Pages.Auth.PasswordResetPage.ResettingPassword')
-                : t('Pages.Auth.PasswordResetPage.ResetPassword')}
-            </ButtonWithSpinner>
+              {t('Pages.Auth.User.Placeholder.PasswordConfirmation')}
+            </Label>
+            <Field
+              form={form}
+              name="passwordConfirmation"
+              type="password"
+              placeholder={t(
+                'Pages.Auth.User.Placeholder.PasswordConfirmation'
+              )}
+              autoCapitalize="none"
+              autoCorrect="off"
+              autoComplete="new-password"
+              disabled={isLoadingMutation}
+              validate={value =>
+                validatePasswordConfirmation(
+                  value,
+                  form.getFieldValue('password')
+                )
+              }
+              className="h-11 w-full"
+            />
+          </div>
+        </div>
 
-            <div className="relative my-2">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">
-                  {t('Or', { ns: 'common' })}
-                </span>
-              </div>
-            </div>
+        <div className="mt-5 flex flex-col space-y-4">
+          <ButtonWithSpinner
+            type="submit"
+            className="w-full"
+            disabled={!form.state.canSubmit || isLoadingMutation}
+            isSubmitting={isLoadingMutation}
+            size="lg"
+          >
+            {isLoadingMutation
+              ? t('Pages.Auth.PasswordResetPage.ResettingPassword')
+              : t('Pages.Auth.PasswordResetPage.ResetPassword')}
+          </ButtonWithSpinner>
 
-            <p className="text-center text-sm text-muted-foreground">
-              {t('Pages.Auth.SignInUpPage.DontHaveAnAccount')}{' '}
-              <Link
-                to="/auth/signup"
-                className="text-foreground hover:underline font-medium transition-colors"
-              >
-                {t('Pages.Auth.SignInUpPage.SignUp')}
-              </Link>
-            </p>
-          </CardFooter>
-        </form>
-      </Card>
+          <p className="border-t border-line pt-5 text-center text-sm text-ink-muted">
+            {t('Pages.Auth.SignInUpPage.DontHaveAnAccount')}{' '}
+            <Link
+              to="/auth/signup"
+              className="rounded-sm font-semibold text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t('Pages.Auth.SignInUpPage.SignUp')}
+            </Link>
+          </p>
+        </div>
+      </form>
     </AuthPageLayout>
   );
 };

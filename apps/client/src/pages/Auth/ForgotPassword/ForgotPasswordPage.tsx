@@ -1,11 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import PATHNAMES from '@/lib/paths/pathnames';
 import { gql } from '@apollo/client';
@@ -19,6 +11,7 @@ import { Button } from '../../../components/atoms';
 import { ButtonWithSpinner } from '../../../components/molecules';
 import { Field } from '../../../components/organisms';
 import { AuthPageLayout } from '../../../templates';
+import { AuthHeading } from '../AuthHeading';
 import { toast } from '../../../utils';
 
 const REQUEST_PASSWORD_RESET_MUTATION = gql`
@@ -87,93 +80,91 @@ export const ForgotPasswordPage = () => {
   if (isSubmitted) {
     return (
       <AuthPageLayout t={t}>
-        <Card className="w-full max-w-md mx-auto">
-          <CardHeader className="space-y-1 text-center">
-            <div className="flex justify-center mb-4">
-              <CheckCircle2 className="h-12 w-12 text-green-500" />
-            </div>
-            <CardTitle className="text-2xl font-bold">
-              {t('Pages.Auth.RequestPasswordResetPage.CheckYourEmail')}
-            </CardTitle>
-            <CardDescription>
+        <AuthHeading
+          eyebrow={t('Pages.Auth.Eyebrow.PasswordReset')}
+          title={t('Pages.Auth.RequestPasswordResetPage.CheckYourEmail')}
+          icon={
+            <CheckCircle2
+              data-testid="reset-link-sent"
+              aria-hidden
+              className="size-10 text-success"
+            />
+          }
+          description={
+            <>
               {t('Pages.Auth.RequestPasswordResetPage.PasswordResetLinkSent')}{' '}
-              <strong>{form.getFieldValue('email')}</strong>
-            </CardDescription>
-          </CardHeader>
-          <CardFooter className="flex flex-col space-y-4">
-            <Link to="/auth/signin" className="w-full">
-              <Button variant="outline" className="w-full bg-transparent">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                {t('Pages.Auth.RequestPasswordResetPage.BackToSignIn')}
-              </Button>
-            </Link>
-          </CardFooter>
-        </Card>
+              <strong className="font-semibold text-ink">
+                {form.getFieldValue('email')}
+              </strong>
+            </>
+          }
+          descriptionRole="status"
+        />
+        <Button asChild variant="outline" size="lg" className="w-full">
+          <Link to="/auth/signin">
+            <ArrowLeft aria-hidden />
+            {t('Pages.Auth.RequestPasswordResetPage.BackToSignIn')}
+          </Link>
+        </Button>
       </AuthPageLayout>
     );
   }
 
   return (
     <AuthPageLayout t={t}>
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold">
-            {t('Pages.Auth.RequestPasswordResetPage.ResetPassword')}
-          </CardTitle>
-          <CardDescription>
-            {t('Pages.Auth.RequestPasswordResetPage.EnterYourEmail')}
-          </CardDescription>
-        </CardHeader>
+      <AuthHeading
+        eyebrow={t('Pages.Auth.Eyebrow.PasswordReset')}
+        title={t('Pages.Auth.RequestPasswordResetPage.ResetPassword')}
+        description={t('Pages.Auth.RequestPasswordResetPage.EnterYourEmail')}
+      />
 
-        <form
-          onSubmit={e => {
-            e.preventDefault();
-            e.stopPropagation();
-            form.handleSubmit();
-          }}
+      <form
+        className="space-y-4"
+        onSubmit={e => {
+          e.preventDefault();
+          e.stopPropagation();
+          form.handleSubmit();
+        }}
+      >
+        <div className="space-y-2">
+          <Label htmlFor="email" className="text-sm font-semibold">
+            {t('Pages.Auth.User.Email')}
+          </Label>
+          <Field
+            form={form}
+            name="email"
+            type="email"
+            placeholder={t('Pages.Auth.User.Placeholder.Email')}
+            autoCapitalize="none"
+            autoComplete="email"
+            autoCorrect="off"
+            disabled={isLoadingMutation}
+            validate={validateEmail}
+            className="h-11 w-full"
+          />
+        </div>
+
+        <ButtonWithSpinner
+          type="submit"
+          className="w-full"
+          disabled={!form.state.canSubmit || isLoadingMutation}
+          isSubmitting={isLoadingMutation}
+          size="lg"
         >
-          <CardContent className="space-y-4">
-            {/* Email field */}
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium">
-                {t('Pages.Auth.User.Email')}
-              </Label>
-              <Field
-                form={form}
-                name="email"
-                type="email"
-                placeholder={t('Pages.Auth.User.Placeholder.Email')}
-                autoCapitalize="none"
-                autoComplete="email"
-                autoCorrect="off"
-                disabled={isLoadingMutation}
-                validate={validateEmail}
-                className="w-full"
-              />
-            </div>
-          </CardContent>
+          {isLoadingMutation
+            ? t('Pages.Auth.RequestPasswordResetPage.Sending')
+            : t('Pages.Auth.RequestPasswordResetPage.ResetPassword')}
+        </ButtonWithSpinner>
+      </form>
 
-          <CardFooter className="flex flex-col space-y-4">
-            <ButtonWithSpinner
-              type="submit"
-              className="w-full"
-              disabled={!form.state.canSubmit || isLoadingMutation}
-              isSubmitting={isLoadingMutation}
-              size="lg"
-            >
-              {isLoadingMutation
-                ? t('Pages.Auth.RequestPasswordResetPage.Sending')
-                : t('Pages.Auth.RequestPasswordResetPage.ResetPassword')}
-            </ButtonWithSpinner>
-
-            <Link to="/auth/signin" className="w-full">
-              <Button variant="ghost" className="w-full">
-                {t('Pages.Auth.RequestPasswordResetPage.BackToSignIn')}
-              </Button>
-            </Link>
-          </CardFooter>
-        </form>
-      </Card>
+      <p className="mt-5 border-t border-line pt-5 text-center text-sm">
+        <Link
+          to="/auth/signin"
+          className="rounded-sm font-semibold text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {t('Pages.Auth.RequestPasswordResetPage.BackToSignIn')}
+        </Link>
+      </p>
     </AuthPageLayout>
   );
 };

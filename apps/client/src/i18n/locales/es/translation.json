@@ -670,6 +670,13 @@
         "NewPassword": "Nueva contraseña",
         "ResettingPassword": "Restableciendo la contraseña...",
         "ResetPassword": "Restablecer contraseña"
+      },
+      "Eyebrow": {
+        "SignIn": "Inicio de sesión",
+        "SignUp": "Registro",
+        "PasswordReset": "Restablecer contraseña",
+        "VerifyEmail": "Verificación del correo",
+        "Sso": "Inicio de sesión externo"
       }
     },
     "Event": {
@@ -2220,7 +2227,8 @@
         "EditDescription": "Actualiza la configuración de la tarjeta para el deporte seleccionado",
         "SportRequired": "El deporte es obligatorio",
         "CardNumberRequired": "El número de tarjeta es obligatorio",
-        "SaveSuccess": "Tarjeta guardada correctamente"
+        "SaveSuccess": "Tarjeta guardada correctamente",
+        "Add": "Añadir tarjeta"
       },
       "Notifications": {
         "Title": "Notificaciones",
@@ -2235,6 +2243,9 @@
         "Description": "Gestiona tu facturación y métodos de pago.",
         "NoPaymentMethods": "Aún no hay métodos de pago añadidos.",
         "AddPaymentMethod": "Añadir método de pago"
+      },
+      "Nav": {
+        "Label": "Secciones del perfil"
       }
     },
     "Checkout": {
@@ -2302,6 +2313,123 @@
           "LastnameRequired": "Los apellidos son obligatorios"
         }
       }
+    },
+    "About": {
+      "Eyebrow": "Sobre el proyecto",
+      "Title": "Datos en vivo de eventos de orientación. En un solo lugar.",
+      "Lead": "OFeed sincroniza los datos durante el evento. Los organizadores tienen una visión continua de lo que ocurre en el recorrido y en la arena, los jueces de salida ven al instante las inscripciones tardías y los cambios, y corredores, entrenadores y aficionados tienen resultados, parciales e información del evento en un solo lugar.",
+      "Facts": {
+        "License": {
+          "Label": "Licencia",
+          "Value": "Código abierto · GPL v3"
+        },
+        "Languages": {
+          "Label": "Idiomas",
+          "Value": "6 idiomas · traducidos en Weblate"
+        },
+        "Integrations": {
+          "Label": "Integraciones",
+          "Value": "Importación desde ORIS y Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Pantalla de resultados para la arena"
+        }
+      },
+      "Capabilities": {
+        "Title": "Qué hace OFeed",
+        "LiveSync": {
+          "Title": "Sincronización en vivo",
+          "Description": "Las actualizaciones continuas dan a los organizadores una visión constante."
+        },
+        "LateChanges": {
+          "Title": "Cambios de última hora",
+          "Description": "Los jueces de salida ven al instante inscripciones tardías y cambios."
+        },
+        "ReliableResults": {
+          "Title": "Resultados en línea fiables",
+          "Description": "Los resultados son correctos aunque un corredor salga con otra tarjeta."
+        },
+        "OnSiteEntries": {
+          "Title": "Inscripciones y cambios in situ",
+          "Description": "Inscríbete en el evento o cambia tu inscripción allí mismo."
+        },
+        "SplitAnalysis": {
+          "Title": "Resultados y análisis de parciales",
+          "Description": "Desglose por controles, comparaciones y detección de pérdidas de tiempo."
+        },
+        "ResultBoards": {
+          "Title": "Pantallas de resultados",
+          "Description": "Clasificaciones dinámicas proyectadas en la arena."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Autores",
+        "Title": "Quién está detrás de OFeed",
+        "MartinKrivda": {
+          "Role": "Autor del proyecto · desarrollo",
+          "Bio": "Creó OFeed y dirige su diseño y desarrollo."
+        },
+        "LukasKettner": {
+          "Role": "Coautor · desarrollo",
+          "Bio": "Participa en el desarrollo de OFeed."
+        },
+        "Others": "También contribuyeron {{names}} y los traductores de Weblate.",
+        "AllContributors": "Todos los colaboradores en GitHub"
+      },
+      "OpenSource": {
+        "Title": "Código abierto",
+        "Description": "OFeed es software libre con licencia GPL v3. El código fuente, los informes de errores y las propuestas están en GitHub. Puedes colaborar con código, traducciones o comentarios de tu evento."
+      },
+      "Help": {
+        "Title": "¿Necesitas ayuda?",
+        "Docs": {
+          "Title": "Documentación",
+          "Description": "Guías para organizadores, cronometraje y la API."
+        },
+        "Troubleshooting": {
+          "Title": "Solución de problemas",
+          "Description": "Informa de un problema o consulta los errores conocidos en GitHub."
+        },
+        "Support": {
+          "Title": "Apoyar el proyecto",
+          "Description": "Ayuda a cubrir el alojamiento y el desarrollo."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Inicio",
+      "Generic": "Algo salió mal",
+      "NotFound": {
+        "Title": "Este control no está en el mapa",
+        "Description": "La página no existe o se ha movido. Revisa la dirección o vuelve al inicio."
+      },
+      "EventArea": {
+        "Title": "Zona de embargo",
+        "Description": "Solo los organizadores pueden acceder a esta parte del evento. Inicia sesión con una cuenta de organizador o vuelve atrás."
+      },
+      "OutOfBounds": {
+        "Title": "Zona prohibida",
+        "Description": "La administración es solo para los administradores de OFeed. Entrar en una zona prohibida supone la descalificación."
+      }
+    },
+    "MyEvents": {
+      "Search": "Buscar en mis eventos",
+      "Count_one": "{{count}} evento",
+      "Count_few": "{{count}} eventos",
+      "Count_many": "{{count}} eventos",
+      "Count_other": "{{count}} eventos",
+      "Format": {
+        "Individual": "Individual",
+        "Relay": "Relevos"
+      },
+      "ViewEvent": "Ver evento",
+      "ActionsFor": "Acciones para {{name}}",
+      "AddShort": "Añadir",
+      "Loading": "Cargando eventos…",
+      "LoadError": "No se pudieron cargar los eventos: {{message}}",
+      "Empty": "Todavía no tienes eventos.",
+      "NoMatch": "Ningún evento coincide con la búsqueda."
     }
   },
   "Organisms": {
@@ -2524,7 +2652,9 @@
       "NotLinked": "No vinculada",
       "UnlinkSuccess": "Cuenta desvinculada",
       "UnlinkFailed": "Error al desvincular"
-    }
+    },
+    "SignInWith": "Iniciar sesión con {{provider}}",
+    "OrWithEmail": "o con correo"
   },
   "EntryPaymentExpiry": {
     "Label": "Plazo de pago (horas)",
@@ -2624,7 +2754,12 @@
     "BellLabel": "Notificaciones: {{count}} sin leer",
     "ViewAll": "Ver todas las notificaciones",
     "Previous": "Anterior",
-    "Next": "Siguiente"
+    "Next": "Siguiente",
+    "Pagination": "Páginas de notificaciones",
+    "UnreadCount_one": "{{count}} sin leer",
+    "UnreadCount_few": "{{count}} sin leer",
+    "UnreadCount_many": "{{count}} sin leer",
+    "UnreadCount_other": "{{count}} sin leer"
   },
   "Favorites": {
     "Title": "Favoritos",
