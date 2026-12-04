@@ -114,7 +114,25 @@
 - About page: no navigation item is active (About is not a main section).
 - Not yet designed: checkout, organizer settings, report, insights, admin.
 
+## Implementation phases (started 2026-12-04)
+
+Goal set by the user: implement the whole redesign from `docs/design/ofeed.pen`
+in `apps/client` (Atomic Design, shadcn/ui, Tailwind CSS v4, TypeScript), with
+at least 80 % unit test line coverage of `src/` and Playwright coverage of at
+least 80 % of the designed screens.
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| A | Tokens (`index.css`), Archivo, brand symbol/logo atoms, status colours | in progress |
+| B | App shell: desktop header, mobile top bar, bottom nav, footer | pending |
+| C1 | Landing, event discovery (cards, table, map), cover placeholder | pending |
+| C2 | Event detail header, QR/ORIS badges, actions, tabs | pending |
+| C3 | Results and splits restyle (AC-05a), live mode | pending |
+| C4 | About, auth (SSO), My events, profile, notifications, 404/403 | pending |
+| D | PWA assets and manifest | pending |
+| E | Unit tests to 80 % lines, Playwright screen specs, e2e palette fixes | pending |
+| F | Docs: `docs/brand/`, CHANGELOG, README | pending |
+
 ## Next action
 
-Export the final symbol and wordmark as SVG into `apps/client/public/brand/`
-and `docs/brand/assets/`, then implement tokens and fonts (steps 6–7).
+Phase A: tokens and fonts in `apps/client/src/index.css`, brand atoms.

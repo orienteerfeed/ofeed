@@ -1974,7 +1974,8 @@
         "Subtitle": "Živý přehled ze sportovních akcí. Sledování běžců, průběžné změny a nepřetržitý tok informací na jednom místě.",
         "LiveEventSynchronization": "Synchronizace akce živě",
         "LastMinuteChanges": "Last-minute změny",
-        "DetailedSplitAnalysis": "Detailní analýza mezičasů"
+        "DetailedSplitAnalysis": "Detailní analýza mezičasů",
+        "Claim": "Každé ražení. Každá změna. Živě."
       },
       "Infinite": {
         "LoadingInitial": "Načítám akce...",
@@ -2228,7 +2229,11 @@
       "LogOut": "Odhlásit",
       "MyProfile": "Můj profil",
       "AdminZone": "Admin zóna",
-      "Pages": "Stránky"
+      "Pages": "Stránky",
+      "Menu": "Menu",
+      "MenuDescription": "Hlavní navigace a nastavení účtu.",
+      "MainNavigation": "Hlavní navigace",
+      "Home": "OFeed – úvod"
     },
     "Footer": {
       "Collaborate": "Spolupracovat",
@@ -2242,6 +2247,15 @@
       "Empty": "Tabulka neobsahuje žádná data.",
       "Loading": "Načítání dat...",
       "Error": "Nepodařilo se načíst data."
+    },
+    "BottomNav": {
+      "Label": "Sekce aplikace",
+      "Events": "Akce",
+      "MyEvents": "Moje akce",
+      "Notifications": "Notifikace",
+      "Profile": "Profil",
+      "About": "O nás",
+      "SignIn": "Přihlásit"
     }
   },
   "Molecules": {
@@ -2307,6 +2321,9 @@
       "Contact": "Kontakty",
       "Board": "Board",
       "GitHub": "GitHub"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Živá synchronizace"
     }
   },
   "Validations": {

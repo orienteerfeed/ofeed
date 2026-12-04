@@ -1424,6 +1424,11 @@
           "LastnameRequired": "Le nom est obligatoire"
         }
       }
+    },
+    "Home": {
+      "Hero": {
+        "Claim": "Chaque poinçon. Chaque changement. En direct."
+      }
     }
   },
   "Components": {
@@ -1469,6 +1474,9 @@
   "Templates": {
     "Routes": {
       "Board": "Board"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Synchronisation en direct"
     }
   },
   "Organisms": {
@@ -1493,6 +1501,21 @@
       "Empty": "Aucune donnée disponible.",
       "Loading": "Chargement des données...",
       "Error": "Échec du chargement des données."
+    },
+    "Navbar": {
+      "Menu": "Menu",
+      "MenuDescription": "Navigation principale et actions du compte.",
+      "MainNavigation": "Navigation principale",
+      "Home": "Accueil OFeed"
+    },
+    "BottomNav": {
+      "Label": "Sections de l’application",
+      "Events": "Événements",
+      "MyEvents": "Mes événements",
+      "Notifications": "Alertes",
+      "Profile": "Profil",
+      "About": "À propos",
+      "SignIn": "Connexion"
     }
   },
   "Sessions": {

@@ -1969,7 +1969,8 @@
         "Subtitle": "Live overview of sport events. Runner tracking, continuous updates, and a steady stream of information in one place.",
         "LiveEventSynchronization": "Live event synchronization",
         "LastMinuteChanges": "Last-minute changes",
-        "DetailedSplitAnalysis": "Deep Split Analysis"
+        "DetailedSplitAnalysis": "Deep Split Analysis",
+        "Claim": "Every punch. Every change. Live."
       },
       "Infinite": {
         "LoadingInitial": "Loading events...",
@@ -2223,7 +2224,11 @@
       "LogOut": "Log out",
       "MyProfile": "My Profile",
       "AdminZone": "Admin Zone",
-      "Pages": "Pages"
+      "Pages": "Pages",
+      "Menu": "Menu",
+      "MenuDescription": "Main navigation and account actions.",
+      "MainNavigation": "Main navigation",
+      "Home": "OFeed home"
     },
     "Footer": {
       "Collaborate": "Collaborate",
@@ -2237,6 +2242,15 @@
       "Empty": "No data available.",
       "Loading": "Loading data...",
       "Error": "Failed to load data."
+    },
+    "BottomNav": {
+      "Label": "App sections",
+      "Events": "Events",
+      "MyEvents": "My events",
+      "Notifications": "Alerts",
+      "Profile": "Profile",
+      "About": "About",
+      "SignIn": "Sign in"
     }
   },
   "Molecules": {
@@ -2302,6 +2316,9 @@
       "Contact": "Contact",
       "Board": "Board",
       "GitHub": "GitHub"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Live synchronization"
     }
   },
   "Validations": {

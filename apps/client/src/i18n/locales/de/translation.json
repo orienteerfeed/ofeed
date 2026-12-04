@@ -788,7 +788,8 @@
         "Subtitle": "Live-Überblick über Sportevents. Läufer-Tracking, kontinuierliche Updates und ein stetiger Informationsfluss an einem Ort.",
         "LiveEventSynchronization": "Live-Event-Synchronisierung",
         "LastMinuteChanges": "Änderungen in letzter Minute",
-        "DetailedSplitAnalysis": "Detaillierte Zwischenzeitanalyse"
+        "DetailedSplitAnalysis": "Detaillierte Zwischenzeitanalyse",
+        "Claim": "Jeder Stempel. Jede Änderung. Live."
       },
       "Infinite": {
         "MapNoCoordinates": "Keine Events mit gültigen Koordinaten sind für die Kartenansicht verfügbar.",
@@ -2042,7 +2043,11 @@
   "Organisms": {
     "Navbar": {
       "AdminZone": "Adminbereich",
-      "Pages": "Seiten"
+      "Pages": "Seiten",
+      "Menu": "Menü",
+      "MenuDescription": "Hauptnavigation und Kontoaktionen.",
+      "MainNavigation": "Hauptnavigation",
+      "Home": "OFeed Startseite"
     },
     "Footer": {
       "Docs": "Dokumente",
@@ -2072,6 +2077,15 @@
         "ProcessingError": "Fehler bei der Dateiverarbeitung",
         "TryAgain": "Bitte versuche es erneut"
       }
+    },
+    "BottomNav": {
+      "Label": "App-Bereiche",
+      "Events": "Events",
+      "MyEvents": "Meine Events",
+      "Notifications": "Hinweise",
+      "Profile": "Profil",
+      "About": "Über uns",
+      "SignIn": "Anmelden"
     }
   },
   "Molecules": {
@@ -2125,6 +2139,9 @@
   "Templates": {
     "Routes": {
       "Board": "Board"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Live-Synchronisierung"
     }
   },
   "Sessions": {

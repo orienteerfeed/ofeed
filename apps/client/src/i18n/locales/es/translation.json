@@ -1970,7 +1970,8 @@
         "Subtitle": "Panorama en vivo de eventos deportivos. Seguimiento de corredores, actualizaciones continuas y un flujo constante de información en un solo lugar.",
         "LiveEventSynchronization": "Sincronización de eventos en vivo",
         "LastMinuteChanges": "Cambios de última hora",
-        "DetailedSplitAnalysis": "Análisis detallado de parciales"
+        "DetailedSplitAnalysis": "Análisis detallado de parciales",
+        "Claim": "Cada picada. Cada cambio. En directo."
       },
       "Infinite": {
         "LoadingInitial": "Cargando eventos...",
@@ -2224,7 +2225,11 @@
       "LogOut": "Cerrar sesión",
       "MyProfile": "Mi perfil",
       "AdminZone": "Zona admin",
-      "Pages": "Páginas"
+      "Pages": "Páginas",
+      "Menu": "Menú",
+      "MenuDescription": "Navegación principal y acciones de la cuenta.",
+      "MainNavigation": "Navegación principal",
+      "Home": "Inicio de OFeed"
     },
     "Footer": {
       "Collaborate": "Colaborar",
@@ -2238,6 +2243,15 @@
       "Empty": "No hay datos disponibles.",
       "Loading": "Cargando datos...",
       "Error": "No se pudieron cargar los datos."
+    },
+    "BottomNav": {
+      "Label": "Secciones de la aplicación",
+      "Events": "Eventos",
+      "MyEvents": "Mis eventos",
+      "Notifications": "Avisos",
+      "Profile": "Perfil",
+      "About": "Acerca de",
+      "SignIn": "Entrar"
     }
   },
   "Molecules": {
@@ -2303,6 +2317,9 @@
       "Contact": "Contacto",
       "Board": "Board",
       "GitHub": "GitHub"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Sincronización en directo"
     }
   },
   "Validations": {

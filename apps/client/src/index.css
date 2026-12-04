@@ -1,57 +1,133 @@
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
+@import '@fontsource-variable/archivo/index.css';
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * OFeed "Split" design tokens (docs/design/ofeed.pen, page "Split · Design System").
+ * Brand tokens (--surface, --live, ...) are the source; shadcn/ui variables
+ * (--background, --primary, ...) are mapped onto them so every primitive follows
+ * the brand without per-component colour classes.
+ */
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Brand surfaces and text */
+  --bg: oklch(0.991 0 0);
+  --surface: oklch(0.964 0.003 84.6);
+  --raised: oklch(1 0 0);
+  --sunk: oklch(0.945 0.004 106.5);
+  --ink: oklch(0.169 0.006 271);
+  --ink-muted: oklch(0.48 0.009 253.9);
+  --line: oklch(0.91 0.004 91.4);
+  --line-strong: oklch(0.659 0.01 264.5);
+
+  /* Signal is an accent only: never a large surface, never text on light. */
+  --signal: oklch(0.931 0.19 115);
+  --on-signal: oklch(0.169 0.006 271);
+  --signal-soft: oklch(0.976 0.025 111.7);
+  --symbol-accent: oklch(0.169 0.006 271);
+
+  /* Status colours: always paired with an icon and a text label. */
+  --live: oklch(0.561 0.21 27);
+  --live-soft: oklch(0.947 0.027 26.2);
+  --upcoming: oklch(0.5 0.15 255.1);
+  --done: oklch(0.48 0.009 253.9);
+  --draft: oklch(0.521 0.11 69.9);
+  --offline: oklch(0.48 0.009 253.9);
+  --success: oklch(0.52 0.13 150.1);
+  --warning: oklch(0.55 0.119 70);
+  --error: oklch(0.561 0.21 27);
+  --info: oklch(0.5 0.15 255.1);
+  /* Overprint magenta: data colour for course legs. */
+  --course: oklch(0.5 0.2 339.9);
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
+/* Re-evaluated in every themed subtree, so a nested `.dark` panel works. */
+:root,
+.dark {
+  --radius: 0.375rem;
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--raised);
+  --card-foreground: var(--ink);
+  --popover: var(--raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--bg);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface);
+  --accent-foreground: var(--ink);
+  --destructive: var(--error);
+  --destructive-foreground: var(--bg);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--ink);
+  --chart-1: var(--ink);
+  --chart-2: var(--course);
+  --chart-3: var(--upcoming);
+  --chart-4: var(--success);
+  --chart-5: var(--draft);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--bg);
+  --sidebar-accent: var(--sunk);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--ink);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: oklch(0.159 0.005 264.4);
+  --surface: oklch(0.209 0.006 271.1);
+  --raised: oklch(0.231 0.004 264.5);
+  --sunk: oklch(0.13 0.005 285.7);
+  --ink: oklch(0.97 0 0);
+  --ink-muted: oklch(0.74 0.01 258.3);
+  --line: oklch(0.3 0.006 258.4);
+  --line-strong: oklch(0.499 0.01 264.5);
+
+  --on-signal: oklch(0.159 0.005 264.4);
+  --signal-soft: oklch(0.236 0.029 114.4);
+  --symbol-accent: oklch(0.931 0.19 115);
+
+  --live: oklch(0.699 0.18 27);
+  --live-soft: oklch(0.261 0.05 26.8);
+  --upcoming: oklch(0.74 0.12 254.5);
+  --done: oklch(0.74 0.01 258.3);
+  --draft: oklch(0.8 0.12 80.3);
+  --offline: oklch(0.74 0.01 258.3);
+  --success: oklch(0.759 0.15 149.8);
+  --warning: oklch(0.8 0.13 80.3);
+  --error: oklch(0.699 0.18 27);
+  --info: oklch(0.74 0.12 254.5);
+  --course: oklch(0.739 0.171 340);
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans:
+    'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -67,6 +143,7 @@ body {
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -83,66 +160,106 @@ body {
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-}
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Brand utilities: bg-surface, text-live, border-line, ... */
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-symbol-accent: var(--symbol-accent);
+  --color-live: var(--live);
+  --color-live-soft: var(--live-soft);
+  --color-upcoming: var(--upcoming);
+  --color-done: var(--done);
+  --color-draft: var(--draft);
+  --color-offline: var(--offline);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-course: var(--course);
+
+  --animate-live-pulse: live-pulse 1.6s ease-out infinite;
+  --animate-fade-in: fade-in 180ms ease-out both;
+
+  @keyframes live-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--live) 45%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground;
+    margin: 0;
+    min-height: 100vh;
+  }
+  /* Times, ranks and losses line up in columns. */
+  time,
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* PWA specific enhancements */
-@media (display-mode: standalone) {
-  body {
-    background-color: white;
-    height: 100vh;
-    height: 100dvh; /* Dynamic viewport height for mobile */
-  }
-
-  /* Add safe area insets for notched devices */
+@layer utilities {
   .safe-area-top {
     padding-top: env(safe-area-inset-top);
   }
-
   .safe-area-bottom {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* Feathered edge of the full-bleed map behind the event list (AC-04e). */
+  .map-fade-left {
+    mask-image: linear-gradient(to right, transparent 0, black 30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* PWA standalone mode keeps the theme background (no forced white). */
+@media (display-mode: standalone) {
+  body {
+    height: 100vh;
+    height: 100dvh;
   }
 }
 

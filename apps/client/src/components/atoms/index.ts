@@ -17,3 +17,7 @@ export * from './Testing';
 export * from './ToggleSwitch';
 export * from './Tooltip';
 export * from './VisibilityBadge';
+export * from './BrandLogo';
+export * from './BrandSymbol';
+export * from './EventCover';
+export * from './StatusBadge';

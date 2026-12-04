@@ -2109,7 +2109,8 @@
         "Subtitle": "Liveöversikt över sportevenemang. Löparspårning, kontinuerliga uppdateringar och ett stadigt informationsflöde på ett ställe.",
         "LiveEventSynchronization": "Live-synkronisering av tävling",
         "LastMinuteChanges": "Sista-minuten-ändringar",
-        "DetailedSplitAnalysis": "Detaljerad analys av mellantider"
+        "DetailedSplitAnalysis": "Detaljerad analys av mellantider",
+        "Claim": "Varje stämpling. Varje ändring. Live."
       },
       "Infinite": {
         "MapNoCoordinates": "Det finns inga t�vlingar med giltiga koordinater f�r kartvyn.",
@@ -2206,7 +2207,11 @@
       "SignUp": "Registrera dig",
       "LogOut": "Logga ut",
       "MyProfile": "Min profil",
-      "Pages": "Sidor"
+      "Pages": "Sidor",
+      "Menu": "Meny",
+      "MenuDescription": "Huvudnavigering och kontoåtgärder.",
+      "MainNavigation": "Huvudnavigering",
+      "Home": "OFeed startsida"
     },
     "DragDrop": {
       "UploadIofXml": {
@@ -2237,6 +2242,15 @@
       "Empty": "Inga data tillgängliga.",
       "Loading": "Hämtar data...",
       "Error": "Det gick inte att hämta data."
+    },
+    "BottomNav": {
+      "Label": "Appens avsnitt",
+      "Events": "Evenemang",
+      "MyEvents": "Mina evenemang",
+      "Notifications": "Aviseringar",
+      "Profile": "Profil",
+      "About": "Om oss",
+      "SignIn": "Logga in"
     }
   },
   "Errors": {
@@ -2337,6 +2351,9 @@
       "MRB": "Mina resultat",
       "Board": "Board",
       "GitHub": "GitHub"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Live-synkronisering"
     }
   },
   "Validations": {
