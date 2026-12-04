@@ -1,0 +1,90 @@
+# OFEED rebranding and client redesign
+
+- Status: in progress (brand direction selected, implementation not started)
+- Scope: `apps/client` presentation layer only
+- Issue: not yet created (required before the PR leaves draft)
+- Design source: [`docs/design/ofeed.pen`](../design/ofeed.pen) (pages `As-is`,
+  `Brand Exploration`)
+- Plan: [2026-12-04 rebranding plan](../plans/2026-12-04-ofeed-rebranding.md)
+
+## Goal
+
+Give OFEED / OrienteerFeed an original, recognizable sports identity and apply
+it to every client screen without changing behavior: new symbol, wordmark,
+OKLCH palette, typography, design tokens, PWA assets, landing page and a
+redesigned results experience.
+
+## Non-goals
+
+- No changes to the backend, database, API contracts, GraphQL operations,
+  business logic, result or split calculations, entries, payments,
+  notifications, auth, feature flags, routing/deep links or PWA caching
+  strategy.
+- No parallel UI framework: shadcn/ui and Radix remain the technical base.
+
+## Selected direction: Split
+
+Chosen from three explored directions (Split, Overprint, Broadcast); scoring
+and similarity risks are recorded on the `Brand Exploration` page.
+
+- Symbol: open ring (a lap) with a detached segment (the split). Works in
+  mono, at 16 px and as a maskable icon.
+- Palette (OKLCH): Ink `oklch(0.17 0.005 260)`, Paper `oklch(0.99 0 0)`,
+  Stone `oklch(0.965 0.003 100)`, Graphite `oklch(0.48 0.01 260)`, Signal
+  `oklch(0.93 0.19 115)`. Signal is a surface and dark-theme accent only, never
+  text on a light background. Overprint magenta `oklch(0.50 0.20 340)` is kept
+  as a data colour for course legs in split charts.
+- Status colours are separate from brand colours and always paired with an
+  icon and a text label: LIVE, UPCOMING, DONE, DRAFT, OFFLINE, RECONNECTING,
+  success, warning, error, info.
+- Typography: Archivo (variable, self-hosted, latin + latin-ext subsets),
+  tabular numbers for all times, ranks and losses. Monospace is not used as a
+  primary font.
+
+## Acceptance criteria
+
+- AC-01: all colours come from semantic CSS custom properties defined in
+  `src/index.css` with `@theme inline`; light and dark are designed
+  separately; `system` theme remains the default and selectable.
+- AC-02: text contrast is at least 4.5:1 (3:1 for large text) and non-text UI
+  contrast at least 3:1 in both themes; verified by calculation and by
+  automated checks, with manual review recorded separately.
+- AC-03: random event placeholders and `Math.random()` visual fallbacks are
+  removed; events without a `featuredImage`, or whose image fails to load,
+  render a deterministic image-less variant of equal quality.
+- AC-04: the landing page prioritises LIVE events, then upcoming events and
+  recent results; the HeroScene illustration is removed; existing list, card
+  and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag keep
+  working.
+- AC-05: results tables keep focus, scroll position and layout stability
+  during live updates; print output still works.
+- AC-06: new PWA icons (any + maskable, 192/512, apple-touch, favicon SVG/ICO)
+  and theme colours; PWA id, scope, service worker and offline behaviour are
+  unchanged; the hardcoded white standalone background is removed.
+- AC-07: all new user-facing strings exist in en, cs, de, fr, es and sv.
+- AC-08: brand guidelines are published in `docs/brand/`.
+
+## Edge cases
+
+- No, one or many LIVE events on the landing page.
+- Very long event names and translations (de, fr) at 320 px width.
+- Broken or slow `featuredImage` URLs.
+- Offline or reconnecting live data: stale data must be visually distinct.
+- `prefers-reduced-motion` and 200 % text zoom.
+
+## Test plan
+
+- `pnpm --filter ./apps/client lint`, `type-check`, `test`, `build`, `e2e`.
+- Update e2e specs that assert palette class names
+  (`e2e/split-duel.spec.ts`, `e2e/results-mobile.spec.ts`) to assert semantic
+  state instead.
+- Before/after screenshots at 320, 375, 390, 430, 768, 1024, 1280, 1440 and
+  1920 px in both themes.
+- Automated accessibility checks plus a recorded manual keyboard and screen
+  reader pass.
+
+## Open items
+
+- Create the GitHub issue and link it here and in the PR.
+- Trademark search for the symbol and wordmark has not been done.
+- ADR for self-hosted fonts and the semantic token layer.

@@ -1,0 +1,74 @@
+# 2026-12-04 OFEED rebranding
+
+- Branch: `feature/ofeed-rebranding` (from `develop`; the requested `feat/`
+  prefix is not an approved branch prefix in this repository)
+- Spec: [ofeed-rebranding](../specs/ofeed-rebranding.md)
+- Design: `docs/design/ofeed.pen`
+
+## Status
+
+| #   | Step                                       | Status  |
+| --- | ------------------------------------------ | ------- |
+| 1   | Audit of `apps/client`                     | done    |
+| 2–4 | Brand exploration, 3 directions, selection | done    |
+| 5   | Logo and graphic system (final SVG)        | next    |
+| 6–7 | Design system and tokens                   | pending |
+| 8   | shadcn/ui component restyle                | pending |
+| 9   | Global navigation (header, bottom nav)     | pending |
+| 10  | Landing page                               | pending |
+| 11  | Event discovery                            | pending |
+| 12  | Event detail                               | pending |
+| 13  | Results and splits                         | pending |
+| 14  | Remaining screens                          | pending |
+| 15  | PWA assets                                 | pending |
+| 16  | Responsive and accessibility audit         | pending |
+| 17  | Tests and regressions                      | pending |
+| 18  | Brand guidelines and docs                  | pending |
+
+## Audit findings that shape the work
+
+- Tokens live only in `apps/client/src/index.css` (stock shadcn neutral).
+  `tailwind.config.js` is a dead v3 config; `components.json` still points to
+  it.
+- Inter is declared but never loaded; `font-mono` is used 74 times.
+- 472 named palette classes (`bg-green-500` etc.) in 50 files; worst:
+  `Alert.tsx`, `EventResultsView.tsx`, `SplitTable.tsx`, `DangerZoneCard.tsx`.
+  About 58 hex literals, mostly in print popups.
+- `EventCard.tsx` picks a random placeholder with `Math.random()` on every
+  render; no image error fallback exists for event images.
+- `HeroScene` in `HomePage.tsx` fakes dark mode with `invert`; the
+  `animate-fade-in` class is undefined.
+- Header uses a right-side sheet on mobile; there is no bottom navigation.
+- Two manifests disagree (`vite.config.ts` and `public/manifest.json`); no
+  maskable icon, no 192 icon in the generated manifest, shortcuts point to
+  non-existent routes; standalone CSS forces a white background; there is no
+  install/update UI.
+- `ThemeToggleButton` cannot return to `system`.
+- Locales are out of sync (de and fr miss whole sections).
+- e2e specs `split-duel` and `results-mobile` assert palette class names.
+- `src/routes/__root.tsx` error fallback is hardcoded Czech; `AboutPage` is
+  hardcoded English.
+- Recharts 3 charts ignore `--chart-*` tokens (`SplitChart.tsx` hex palette).
+
+## Decisions
+
+- Direction "Split" selected (score 37/40 vs 32 and 29), symbol refined to
+  avoid resemblance to the power icon. Remaining risk: it can read as a
+  progress ring; trademark search not done.
+- Signal yellow is a surface/dark accent only; status colours are separate.
+
+## Open questions
+
+- GitHub issue to link (none exists yet).
+- Should PWA `manifest.json` in `public/` be removed in favour of the
+  generated manifest? It changes the PWA `id` source, so it must keep
+  `id: "/?utm_source=pwa"` to preserve existing installs.
+
+## Checks run
+
+- None on code yet (no code changed).
+
+## Next action
+
+Export the final symbol and wordmark as SVG into `apps/client/public/brand/`
+and `docs/brand/assets/`, then implement tokens and fonts (steps 6–7).
