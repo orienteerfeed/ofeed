@@ -1,121 +1,104 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { formatTimeToHms } from '@/lib/date';
+import { EventCover, StatusBadge } from '@/components/atoms';
 import { resolveFeaturedImageUrl } from '@/lib/images';
-import { cn } from '@/lib/utils';
 import { Link } from '@tanstack/react-router';
 import { t } from 'i18next';
-import { Calendar, Clock, MapPin } from 'lucide-react';
-import { Button, CountryFlag } from '../../components/atoms';
-import {
-  getEventLocationLabel,
-  getEventStatusClassName,
-} from './eventListUtils';
+import { ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { EventEntriesStatus, EventMeta } from './EventListParts';
+import { canEnterEvent, getEventDateParts } from './eventListUtils';
 import type { HomeEventListItem } from './types';
 
 interface EventCardProps {
   event: HomeEventListItem;
 }
 
+/** Event card (d-events-cards): cover, date block, status, entries, actions. */
 export const EventCard = ({ event }: EventCardProps) => {
-  const locationLabel = getEventLocationLabel(event);
-  const canEnter =
-    !event.relay && event.entriesConfigured && event.entriesStatus === 'OPEN';
-
-  const getRandomEventPlaceholder = () => {
-    const randomNum = Math.floor(Math.random() * 5) + 1; // 1-5
-    return `/images/placeholders/placeholder-event-${String(randomNum).padStart(2, '0')}.png`;
-  };
+  const { i18n } = useTranslation();
+  const canEnter = canEnterEvent(event);
+  const parts = getEventDateParts(
+    event,
+    i18n.resolvedLanguage ?? i18n.language
+  );
+  const statusLabel = t(`Pages.Event.Detail.Status.Primary.${event.status}`);
 
   return (
-    <Card className="overflow-hidden border-border bg-card group hover:shadow-lg transition-shadow duration-300">
+    <article
+      data-testid="event-card"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-raised transition-shadow hover:shadow-md focus-within:shadow-md"
+    >
       <Link
         to="/events/$eventId"
         params={{ eventId: event.id }}
+        tabIndex={-1}
+        aria-hidden
         className="block"
       >
-        <div className="relative aspect-[3/2] overflow-hidden">
-          <img
-            src={resolveFeaturedImageUrl(event.featuredImage) ?? getRandomEventPlaceholder()}
-            alt={event.name}
-            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-
-          {/* Status Badge */}
-          <Badge
-            className={cn(
-              'absolute top-4 left-4 font-mono text-xs',
-              getEventStatusClassName(event.status)
-            )}
-          >
-            {t(`Pages.Event.Detail.Status.Primary.${event.status}`)}
-          </Badge>
-
-          {/* User Entry & Country Flag */}
-          <div className="absolute top-4 right-4 flex items-center gap-2">
-            {event.country?.countryCode ? (
-              <CountryFlag
-                countryCode={event.country.countryCode.toLowerCase()}
-                className="w-8 h-6 shadow-lg rounded"
-              />
-            ) : null}
-          </div>
-
-          {/* Event Info Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
-            <div className="flex items-center gap-2 text-white text-xs md:text-sm mb-2">
-              <Calendar className="w-4 h-4 shrink-0" />
-              <span className="font-mono">{event.date}</span>
-              {event.zeroTime && (
-                <>
-                  <Clock className="w-4 h-4 shrink-0 ml-1" />
-                  <span className="font-mono">
-                    {formatTimeToHms(event.zeroTime, { dropZeroSeconds: true })}
-                  </span>
-                </>
-              )}
-            </div>
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight line-clamp-2">
-              {event.name}
-            </h3>
-            <div className="flex items-center gap-2 text-white text-sm">
-              <MapPin className="w-4 h-4" />
-              <span className="line-clamp-1">{locationLabel}</span>
-            </div>
-          </div>
-        </div>
+        <EventCover
+          eventId={event.id}
+          imageUrl={resolveFeaturedImageUrl(event.featuredImage)}
+          className="aspect-[2/1] w-full border-b border-line"
+          imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+        />
       </Link>
 
-      {/* Action Buttons */}
-      <CardContent className="p-4 flex gap-2">
-        <Button asChild variant="outline" className="flex-1 bg-transparent">
-          <Link
-            to="/events/$eventId"
-            params={{ eventId: event.id }}
-            search={{ tab: 'results' }}
-          >
-            {t('View', { ns: 'common' })} {t('Pages.Event.Tabs.Results')}
-          </Link>
-        </Button>
-        <Button asChild variant="default" className="flex-1">
-          <Link
-            to="/events/$eventId"
-            params={{ eventId: event.id }}
-            search={{ tab: 'info' }}
-            hash={canEnter ? 'entries' : ''}
-            hashScrollIntoView={false}
-          >
-            {canEnter ? (
-              t('Pages.Event.Entries.Enter')
-            ) : (
-              <>
-                {t('View', { ns: 'common' })} {t('Pages.Event.Tabs.Detail')}
-              </>
-            )}
-          </Link>
-        </Button>
-      </CardContent>
-    </Card>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex items-start justify-between gap-3">
+          {parts ? (
+            <time dateTime={event.dateValue} title={event.date}>
+              <span className="tabular block text-[34px] leading-none font-bold tracking-tight">
+                {parts.day}
+              </span>
+              <span className="mt-1.5 block text-[11px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
+                {parts.month} · {parts.weekday}
+              </span>
+            </time>
+          ) : (
+            <time className="tabular text-sm font-semibold">{event.date}</time>
+          )}
+          <StatusBadge status={event.status} label={statusLabel} />
+        </div>
+
+        <div className="min-w-0 space-y-1">
+          <h3 className="text-lg leading-snug font-bold tracking-tight break-words">
+            <Link
+              to="/events/$eventId"
+              params={{ eventId: event.id }}
+              className="rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {event.name}
+            </Link>
+          </h3>
+          <EventMeta event={event} t={t} />
+        </div>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3 text-sm">
+          <EventEntriesStatus event={event} t={t} />
+          <span className="ml-auto flex items-center gap-4">
+            <Link
+              to="/events/$eventId"
+              params={{ eventId: event.id }}
+              search={{ tab: 'results' }}
+              className="rounded-sm text-ink-muted hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t('Pages.Event.Tabs.Results')}
+            </Link>
+            <Link
+              to="/events/$eventId"
+              params={{ eventId: event.id }}
+              search={{ tab: 'info' }}
+              hash={canEnter ? 'entries' : ''}
+              hashScrollIntoView={false}
+              className="inline-flex items-center gap-1 rounded-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {canEnter
+                ? t('Pages.Event.Entries.Enter')
+                : t('Pages.Event.Tabs.Detail')}
+              <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
+          </span>
+        </div>
+      </div>
+    </article>
   );
 };

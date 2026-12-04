@@ -342,8 +342,8 @@ export const EventList: FC<EventListProps> = ({ t, filter }) => {
   return (
     <div ref={scrollContainerRef} className="space-y-6">
       {/* Display switch */}
-      <div className="flex justify-between items-center">
-        <div className="text-xs font-mono text-muted-foreground">
+      <div className="relative z-10 flex items-center justify-between gap-3">
+        <div className="tabular text-sm text-ink-muted">
           {t('Pages.Home.Infinite.EventsCount', {
             count: loadedEvents.length,
           })}

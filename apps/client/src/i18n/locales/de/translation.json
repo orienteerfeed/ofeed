@@ -789,7 +789,17 @@
         "LiveEventSynchronization": "Live-Event-Synchronisierung",
         "LastMinuteChanges": "Änderungen in letzter Minute",
         "DetailedSplitAnalysis": "Detaillierte Zwischenzeitanalyse",
-        "Claim": "Jeder Stempel. Jede Änderung. Live."
+        "Claim": "Jeder Stempel. Jede Änderung. Live.",
+        "LiveNow": "Jetzt live",
+        "NoLiveNow": "Gerade läuft keine Veranstaltung",
+        "NextEvent": "Nächste Veranstaltung",
+        "WatchLive": "Live verfolgen",
+        "EventDetail": "Veranstaltungsdetails",
+        "OtherLive": "Weitere Live-Veranstaltungen",
+        "QuickLinks": "Schnellzugriff",
+        "Calendar": "Veranstaltungskalender",
+        "ResultsArchive": "Ergebnisarchiv",
+        "ForOrganizers": "Für Veranstalter"
       },
       "Infinite": {
         "MapNoCoordinates": "Keine Events mit gültigen Koordinaten sind für die Kartenansicht verfügbar.",
@@ -797,6 +807,42 @@
         "MapZoomIn": "Vergrößern",
         "MapZoomOut": "Verkleinern",
         "MapAttributionOthers": "und andere"
+      },
+      "Sections": {
+        "Upcoming": "Nächste Veranstaltungen",
+        "Recent": "Aktuelle Ergebnisse",
+        "Calendar": "Kalender",
+        "Archive": "Archiv",
+        "Events": "Veranstaltungen"
+      },
+      "Organizers": {
+        "Eyebrow": "Für Veranstalter",
+        "Title": "Von der Anmeldung bis ins Ziel.",
+        "Cta": "Veranstaltung erstellen",
+        "Entries": {
+          "Title": "Anmeldungen und Zahlungen",
+          "Text": "Online-Anmeldungen, Zahlungen per Überweisung mit QR-Code und Promo-Codes."
+        },
+        "Management": {
+          "Title": "Veranstaltungsverwaltung",
+          "Text": "Kategorien, Startlisten, Nachmeldungen und Chipwechsel an einem Ort, sofort für die Teilnehmenden sichtbar."
+        },
+        "Sync": {
+          "Title": "Live-Synchronisierung",
+          "Text": "Ergebnisse, Zwischenzeiten und Online-Stempel direkt aus der Zeitnahme, ohne manuelles Hochladen."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "Ein eigenständiger Ergebnisbildschirm für das Wettkampfzentrum."
+        }
+      },
+      "ViewMode": "Ansicht",
+      "Map": {
+        "SearchArea": "In diesem Bereich suchen",
+        "ShowAll": "Alle Veranstaltungen anzeigen",
+        "Locate": "Meinen Standort anzeigen",
+        "LocateError": "Dein Standort ist nicht verfügbar.",
+        "ListLabel": "Veranstaltungen auf der Karte"
       }
     },
     "Event": {

@@ -1986,7 +1986,17 @@
         "LiveEventSynchronization": "Sincronización de eventos en vivo",
         "LastMinuteChanges": "Cambios de última hora",
         "DetailedSplitAnalysis": "Análisis detallado de parciales",
-        "Claim": "Cada picada. Cada cambio. En directo."
+        "Claim": "Cada picada. Cada cambio. En directo.",
+        "LiveNow": "En directo ahora",
+        "NoLiveNow": "Ahora no hay ningún evento en directo",
+        "NextEvent": "Próximo evento",
+        "WatchLive": "Seguir en directo",
+        "EventDetail": "Detalle del evento",
+        "OtherLive": "Otros eventos en directo",
+        "QuickLinks": "Accesos rápidos",
+        "Calendar": "Calendario de eventos",
+        "ResultsArchive": "Archivo de resultados",
+        "ForOrganizers": "Para organizadores"
       },
       "Infinite": {
         "LoadingInitial": "Cargando eventos...",
@@ -2006,6 +2016,42 @@
         "MapZoomIn": "Acercar",
         "MapZoomOut": "Alejar",
         "MapAttributionOthers": "y otros"
+      },
+      "Sections": {
+        "Upcoming": "Próximos eventos",
+        "Recent": "Resultados recientes",
+        "Calendar": "Calendario",
+        "Archive": "Archivo",
+        "Events": "Eventos"
+      },
+      "Organizers": {
+        "Eyebrow": "Para organizadores",
+        "Title": "De la inscripción a la línea de meta.",
+        "Cta": "Crear evento",
+        "Entries": {
+          "Title": "Inscripciones y pagos",
+          "Text": "Inscripciones en línea, pagos por transferencia con código QR y códigos promocionales."
+        },
+        "Management": {
+          "Title": "Gestión del evento",
+          "Text": "Categorías, listas de salida, inscripciones tardías y cambios de chip en un solo lugar, visibles al instante para los corredores."
+        },
+        "Sync": {
+          "Title": "Sincronización en directo",
+          "Text": "Resultados, parciales y picadas en línea directamente desde el cronometraje, sin cargas manuales."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "Una pantalla de resultados independiente para la arena."
+        }
+      },
+      "ViewMode": "Vista",
+      "Map": {
+        "SearchArea": "Buscar en esta zona",
+        "ShowAll": "Mostrar todos los eventos",
+        "Locate": "Mostrar mi ubicación",
+        "LocateError": "Tu ubicación no está disponible.",
+        "ListLabel": "Eventos en el mapa"
       }
     },
     "Profile": {

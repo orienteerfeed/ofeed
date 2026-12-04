@@ -1,0 +1,258 @@
+{
+  "Pages.Home.Hero.LiveNow": {
+    "en": "Live now",
+    "cs": "Živě teď",
+    "de": "Jetzt live",
+    "fr": "En direct",
+    "es": "En directo ahora",
+    "sv": "Live nu"
+  },
+  "Pages.Home.Hero.NoLiveNow": {
+    "en": "No event is live right now",
+    "cs": "Právě neprobíhá žádná akce",
+    "de": "Gerade läuft keine Veranstaltung",
+    "fr": "Aucun événement en direct pour le moment",
+    "es": "Ahora no hay ningún evento en directo",
+    "sv": "Inget evenemang pågår just nu"
+  },
+  "Pages.Home.Hero.NextEvent": {
+    "en": "Next event",
+    "cs": "Nejbližší akce",
+    "de": "Nächste Veranstaltung",
+    "fr": "Prochain événement",
+    "es": "Próximo evento",
+    "sv": "Nästa evenemang"
+  },
+  "Pages.Home.Hero.WatchLive": {
+    "en": "Watch live",
+    "cs": "Sledovat živě",
+    "de": "Live verfolgen",
+    "fr": "Suivre en direct",
+    "es": "Seguir en directo",
+    "sv": "Följ live"
+  },
+  "Pages.Home.Hero.EventDetail": {
+    "en": "Event detail",
+    "cs": "Detail akce",
+    "de": "Veranstaltungsdetails",
+    "fr": "Détail de l’événement",
+    "es": "Detalle del evento",
+    "sv": "Evenemangsdetaljer"
+  },
+  "Pages.Home.Hero.OtherLive": {
+    "en": "Other live events",
+    "cs": "Další živé akce",
+    "de": "Weitere Live-Veranstaltungen",
+    "fr": "Autres événements en direct",
+    "es": "Otros eventos en directo",
+    "sv": "Fler evenemang live"
+  },
+  "Pages.Home.Hero.QuickLinks": {
+    "en": "Quick links",
+    "cs": "Rychlé odkazy",
+    "de": "Schnellzugriff",
+    "fr": "Liens rapides",
+    "es": "Accesos rápidos",
+    "sv": "Snabblänkar"
+  },
+  "Pages.Home.Hero.Calendar": {
+    "en": "Event calendar",
+    "cs": "Kalendář akcí",
+    "de": "Veranstaltungskalender",
+    "fr": "Calendrier des événements",
+    "es": "Calendario de eventos",
+    "sv": "Evenemangskalender"
+  },
+  "Pages.Home.Hero.ResultsArchive": {
+    "en": "Results archive",
+    "cs": "Archiv výsledků",
+    "de": "Ergebnisarchiv",
+    "fr": "Archives des résultats",
+    "es": "Archivo de resultados",
+    "sv": "Resultatarkiv"
+  },
+  "Pages.Home.Hero.ForOrganizers": {
+    "en": "For organisers",
+    "cs": "Pro organizátory",
+    "de": "Für Veranstalter",
+    "fr": "Pour les organisateurs",
+    "es": "Para organizadores",
+    "sv": "För arrangörer"
+  },
+  "Pages.Home.Sections.Upcoming": {
+    "en": "Upcoming events",
+    "cs": "Nejbližší akce",
+    "de": "Nächste Veranstaltungen",
+    "fr": "Prochains événements",
+    "es": "Próximos eventos",
+    "sv": "Kommande evenemang"
+  },
+  "Pages.Home.Sections.Recent": {
+    "en": "Recent results",
+    "cs": "Nedávné výsledky",
+    "de": "Aktuelle Ergebnisse",
+    "fr": "Résultats récents",
+    "es": "Resultados recientes",
+    "sv": "Senaste resultat"
+  },
+  "Pages.Home.Sections.Calendar": {
+    "en": "Calendar",
+    "cs": "Kalendář",
+    "de": "Kalender",
+    "fr": "Calendrier",
+    "es": "Calendario",
+    "sv": "Kalender"
+  },
+  "Pages.Home.Sections.Archive": {
+    "en": "Archive",
+    "cs": "Archiv",
+    "de": "Archiv",
+    "fr": "Archives",
+    "es": "Archivo",
+    "sv": "Arkiv"
+  },
+  "Pages.Home.Sections.Events": {
+    "en": "Events",
+    "cs": "Akce",
+    "de": "Veranstaltungen",
+    "fr": "Événements",
+    "es": "Eventos",
+    "sv": "Evenemang"
+  },
+  "Pages.Home.Organizers.Eyebrow": {
+    "en": "For organisers",
+    "cs": "Pro organizátory",
+    "de": "Für Veranstalter",
+    "fr": "Pour les organisateurs",
+    "es": "Para organizadores",
+    "sv": "För arrangörer"
+  },
+  "Pages.Home.Organizers.Title": {
+    "en": "From entry to the finish line.",
+    "cs": "Od přihlášky po cílovou čáru.",
+    "de": "Von der Anmeldung bis ins Ziel.",
+    "fr": "De l’inscription à la ligne d’arrivée.",
+    "es": "De la inscripción a la línea de meta.",
+    "sv": "Från anmälan till mållinjen."
+  },
+  "Pages.Home.Organizers.Cta": {
+    "en": "Create event",
+    "cs": "Vytvořit akci",
+    "de": "Veranstaltung erstellen",
+    "fr": "Créer un événement",
+    "es": "Crear evento",
+    "sv": "Skapa evenemang"
+  },
+  "Pages.Home.Organizers.Entries.Title": {
+    "en": "Entries and payments",
+    "cs": "Přihlášky a platby",
+    "de": "Anmeldungen und Zahlungen",
+    "fr": "Inscriptions et paiements",
+    "es": "Inscripciones y pagos",
+    "sv": "Anmälningar och betalningar"
+  },
+  "Pages.Home.Organizers.Entries.Text": {
+    "en": "Online entries, bank transfer payments with a QR code and promo codes.",
+    "cs": "Online přihlášky, platby převodem s QR kódem a promo kódy.",
+    "de": "Online-Anmeldungen, Zahlungen per Überweisung mit QR-Code und Promo-Codes.",
+    "fr": "Inscriptions en ligne, paiements par virement avec QR code et codes promo.",
+    "es": "Inscripciones en línea, pagos por transferencia con código QR y códigos promocionales.",
+    "sv": "Anmälningar online, betalning via banköverföring med QR-kod och kampanjkoder."
+  },
+  "Pages.Home.Organizers.Management.Title": {
+    "en": "Event management",
+    "cs": "Správa akce",
+    "de": "Veranstaltungsverwaltung",
+    "fr": "Gestion de l’événement",
+    "es": "Gestión del evento",
+    "sv": "Evenemangshantering"
+  },
+  "Pages.Home.Organizers.Management.Text": {
+    "en": "Classes, start lists, late entries and card changes in one place, instantly visible to competitors.",
+    "cs": "Kategorie, startovky, pozdní přihlášky a změny čipů na jednom místě, okamžitě viditelné závodníkům.",
+    "de": "Kategorien, Startlisten, Nachmeldungen und Chipwechsel an einem Ort, sofort für die Teilnehmenden sichtbar.",
+    "fr": "Catégories, listes de départ, inscriptions tardives et changements de puce au même endroit, visibles immédiatement par les concurrents.",
+    "es": "Categorías, listas de salida, inscripciones tardías y cambios de chip en un solo lugar, visibles al instante para los corredores.",
+    "sv": "Klasser, startlistor, efteranmälningar och brickbyten på ett ställe, direkt synliga för deltagarna."
+  },
+  "Pages.Home.Organizers.Sync.Title": {
+    "en": "Live synchronisation",
+    "cs": "Živá synchronizace",
+    "de": "Live-Synchronisierung",
+    "fr": "Synchronisation en direct",
+    "es": "Sincronización en directo",
+    "sv": "Livesynkronisering"
+  },
+  "Pages.Home.Organizers.Sync.Text": {
+    "en": "Results, splits and online punches straight from the timing system, no manual uploads.",
+    "cs": "Výsledky, mezičasy a online ražení přímo z časomíry, bez ručního nahrávání.",
+    "de": "Ergebnisse, Zwischenzeiten und Online-Stempel direkt aus der Zeitnahme, ohne manuelles Hochladen.",
+    "fr": "Résultats, temps intermédiaires et poinçons en ligne directement depuis le chronométrage, sans import manuel.",
+    "es": "Resultados, parciales y picadas en línea directamente desde el cronometraje, sin cargas manuales.",
+    "sv": "Resultat, sträcktider och onlinestämplingar direkt från tidtagningen, utan manuell uppladdning."
+  },
+  "Pages.Home.Organizers.Board.Title": {
+    "en": "OFeed Board",
+    "cs": "OFeed Board",
+    "de": "OFeed Board",
+    "fr": "OFeed Board",
+    "es": "OFeed Board",
+    "sv": "OFeed Board"
+  },
+  "Pages.Home.Organizers.Board.Text": {
+    "en": "A standalone results screen for the arena.",
+    "cs": "Samostatná výsledková obrazovka pro arénu.",
+    "de": "Ein eigenständiger Ergebnisbildschirm für das Wettkampfzentrum.",
+    "fr": "Un écran de résultats autonome pour l’aréna.",
+    "es": "Una pantalla de resultados independiente para la arena.",
+    "sv": "En fristående resultatskärm för arenan."
+  },
+  "Pages.Home.ViewMode": {
+    "en": "View",
+    "cs": "Zobrazení",
+    "de": "Ansicht",
+    "fr": "Affichage",
+    "es": "Vista",
+    "sv": "Visning"
+  },
+  "Pages.Home.Map.SearchArea": {
+    "en": "Search this area",
+    "cs": "Hledat v této oblasti",
+    "de": "In diesem Bereich suchen",
+    "fr": "Rechercher dans cette zone",
+    "es": "Buscar en esta zona",
+    "sv": "Sök i det här området"
+  },
+  "Pages.Home.Map.ShowAll": {
+    "en": "Show all events",
+    "cs": "Zobrazit všechny akce",
+    "de": "Alle Veranstaltungen anzeigen",
+    "fr": "Afficher tous les événements",
+    "es": "Mostrar todos los eventos",
+    "sv": "Visa alla evenemang"
+  },
+  "Pages.Home.Map.Locate": {
+    "en": "Show my location",
+    "cs": "Zobrazit moji polohu",
+    "de": "Meinen Standort anzeigen",
+    "fr": "Afficher ma position",
+    "es": "Mostrar mi ubicación",
+    "sv": "Visa min position"
+  },
+  "Pages.Home.Map.LocateError": {
+    "en": "Your location is not available.",
+    "cs": "Polohu se nepodařilo zjistit.",
+    "de": "Dein Standort ist nicht verfügbar.",
+    "fr": "Votre position n’est pas disponible.",
+    "es": "Tu ubicación no está disponible.",
+    "sv": "Din position är inte tillgänglig."
+  },
+  "Pages.Home.Map.ListLabel": {
+    "en": "Events on the map",
+    "cs": "Akce na mapě",
+    "de": "Veranstaltungen auf der Karte",
+    "fr": "Événements sur la carte",
+    "es": "Eventos en el mapa",
+    "sv": "Evenemang på kartan"
+  }
+}

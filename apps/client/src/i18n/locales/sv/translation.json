@@ -2125,7 +2125,17 @@
         "LiveEventSynchronization": "Live-synkronisering av tävling",
         "LastMinuteChanges": "Sista-minuten-ändringar",
         "DetailedSplitAnalysis": "Detaljerad analys av mellantider",
-        "Claim": "Varje stämpling. Varje ändring. Live."
+        "Claim": "Varje stämpling. Varje ändring. Live.",
+        "LiveNow": "Live nu",
+        "NoLiveNow": "Inget evenemang pågår just nu",
+        "NextEvent": "Nästa evenemang",
+        "WatchLive": "Följ live",
+        "EventDetail": "Evenemangsdetaljer",
+        "OtherLive": "Fler evenemang live",
+        "QuickLinks": "Snabblänkar",
+        "Calendar": "Evenemangskalender",
+        "ResultsArchive": "Resultatarkiv",
+        "ForOrganizers": "För arrangörer"
       },
       "Infinite": {
         "MapNoCoordinates": "Det finns inga t�vlingar med giltiga koordinater f�r kartvyn.",
@@ -2145,6 +2155,42 @@
         "LoadError": "Fel vid inläsning av tävlingar: {{message}}",
         "NoEvents": "Inga tävlingar hittades",
         "NoEventsHint": "Prova att byta filter eller kom tillbaka senare."
+      },
+      "Sections": {
+        "Upcoming": "Kommande evenemang",
+        "Recent": "Senaste resultat",
+        "Calendar": "Kalender",
+        "Archive": "Arkiv",
+        "Events": "Evenemang"
+      },
+      "Organizers": {
+        "Eyebrow": "För arrangörer",
+        "Title": "Från anmälan till mållinjen.",
+        "Cta": "Skapa evenemang",
+        "Entries": {
+          "Title": "Anmälningar och betalningar",
+          "Text": "Anmälningar online, betalning via banköverföring med QR-kod och kampanjkoder."
+        },
+        "Management": {
+          "Title": "Evenemangshantering",
+          "Text": "Klasser, startlistor, efteranmälningar och brickbyten på ett ställe, direkt synliga för deltagarna."
+        },
+        "Sync": {
+          "Title": "Livesynkronisering",
+          "Text": "Resultat, sträcktider och onlinestämplingar direkt från tidtagningen, utan manuell uppladdning."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "En fristående resultatskärm för arenan."
+        }
+      },
+      "ViewMode": "Visning",
+      "Map": {
+        "SearchArea": "Sök i det här området",
+        "ShowAll": "Visa alla evenemang",
+        "Locate": "Visa min position",
+        "LocateError": "Din position är inte tillgänglig.",
+        "ListLabel": "Evenemang på kartan"
       }
     },
     "Checkout": {

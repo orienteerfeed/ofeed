@@ -1985,7 +1985,17 @@
         "LiveEventSynchronization": "Live event synchronization",
         "LastMinuteChanges": "Last-minute changes",
         "DetailedSplitAnalysis": "Deep Split Analysis",
-        "Claim": "Every punch. Every change. Live."
+        "Claim": "Every punch. Every change. Live.",
+        "LiveNow": "Live now",
+        "NoLiveNow": "No event is live right now",
+        "NextEvent": "Next event",
+        "WatchLive": "Watch live",
+        "EventDetail": "Event detail",
+        "OtherLive": "Other live events",
+        "QuickLinks": "Quick links",
+        "Calendar": "Event calendar",
+        "ResultsArchive": "Results archive",
+        "ForOrganizers": "For organisers"
       },
       "Infinite": {
         "LoadingInitial": "Loading events...",
@@ -2005,6 +2015,42 @@
         "MapZoomIn": "Zoom in",
         "MapZoomOut": "Zoom out",
         "MapAttributionOthers": "and others"
+      },
+      "Sections": {
+        "Upcoming": "Upcoming events",
+        "Recent": "Recent results",
+        "Calendar": "Calendar",
+        "Archive": "Archive",
+        "Events": "Events"
+      },
+      "Organizers": {
+        "Eyebrow": "For organisers",
+        "Title": "From entry to the finish line.",
+        "Cta": "Create event",
+        "Entries": {
+          "Title": "Entries and payments",
+          "Text": "Online entries, bank transfer payments with a QR code and promo codes."
+        },
+        "Management": {
+          "Title": "Event management",
+          "Text": "Classes, start lists, late entries and card changes in one place, instantly visible to competitors."
+        },
+        "Sync": {
+          "Title": "Live synchronisation",
+          "Text": "Results, splits and online punches straight from the timing system, no manual uploads."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "A standalone results screen for the arena."
+        }
+      },
+      "ViewMode": "View",
+      "Map": {
+        "SearchArea": "Search this area",
+        "ShowAll": "Show all events",
+        "Locate": "Show my location",
+        "LocateError": "Your location is not available.",
+        "ListLabel": "Events on the map"
       }
     },
     "Profile": {
