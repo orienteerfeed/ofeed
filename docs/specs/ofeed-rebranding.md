@@ -55,7 +55,8 @@ always visible (synchronized, reconnecting, stale).
 
 The product name in copy is "OFeed"; the long form "OrienteerFeed" is no
 longer used in UI copy or brand material (domain and repository names stay
-as they are). "OFEED" in
+as they are). The primary domain is `ofeed.live`, `orienteerfeed.com` is
+secondary; public links, QR codes and brand material use `ofeed.live`. "OFEED" in
 capitals appears only in the logo wordmark (navigation bar, PWA icons, brand
 assets), never in running text, titles or legal lines.
 
