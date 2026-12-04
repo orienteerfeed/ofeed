@@ -58,6 +58,18 @@ In Czech UI copy an event is "akce", not "závod" ("Akce", "Nejbližší akce",
 is unchanged. The cs locale strings are updated accordingly; other languages
 already use the neutral "event" equivalent.
 
+## Designed here, delivered separately
+
+These are part of the visual design in `docs/design/ofeed.pen` but need API
+changes, so they are out of scope for this change:
+
+- Live timeline in `Výsledky` → `Živě`:
+  [#706](https://github.com/orienteerfeed/ofeed/issues/706).
+- Spectator reactions on result rows (long-press picker, row summary, emoji
+  flight animation): [#707](https://github.com/orienteerfeed/ofeed/issues/707).
+  Emoji images in `docs/design/assets/reactions/` are rendered from Noto
+  Color Emoji (open licence).
+
 ## Acceptance criteria
 
 - AC-01: all colours come from semantic CSS custom properties defined in

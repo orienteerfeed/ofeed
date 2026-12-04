@@ -22108,6 +22108,1151 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "frame",
+              "id": "u16XV",
+              "name": "Reactions Section",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "FikP4",
+                  "name": "Reactions Title",
+                  "fill": "$s-muted",
+                  "content": "REACTIONS",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "frame",
+                  "id": "IVVpv",
+                  "name": "Reactions Row",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qW2is",
+                      "name": "Reaction Picker",
+                      "reusable": true,
+                      "height": 50,
+                      "fill": "$s-raised",
+                      "cornerRadius": 26,
+                      "stroke": "$s-line",
+                      "strokeWidth": 1,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#00000033",
+                        "offset": {
+                          "x": 0,
+                          "y": 10
+                        },
+                        "blur": 28
+                      },
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        10
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "hSj4P",
+                          "name": "Emoji like",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/like.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ovgbp",
+                          "name": "Emoji heart",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/heart.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JgPiI",
+                          "name": "Emoji fire",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/fire.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GVE8u",
+                          "name": "Emoji rocket",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/rocket.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "M2PXt",
+                          "name": "Emoji bomb",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/bomb.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xcEhl",
+                          "name": "Emoji poop",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/poop.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "E7aPz",
+                          "name": "Emoji see-no-evil",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/see-no-evil.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SglT3",
+                          "name": "Emoji dislike",
+                          "width": 30,
+                          "height": 30,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/dislike.png",
+                            "mode": "contain"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xTaSR",
+                      "name": "Reaction Chip",
+                      "reusable": true,
+                      "height": 22,
+                      "fill": "$s-surface",
+                      "cornerRadius": 11,
+                      "gap": 4,
+                      "padding": [
+                        0,
+                        7,
+                        0,
+                        5
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "hpgSz",
+                          "name": "Emoji fire",
+                          "width": 14,
+                          "height": 14,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/fire.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "dkE54",
+                          "name": "Chip Count",
+                          "fill": "$s-muted",
+                          "content": "12",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XbTih",
+                      "name": "Result Row · Reactions",
+                      "reusable": true,
+                      "width": 390,
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        9,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mviG0",
+                          "name": "Rank",
+                          "fill": "$s-ink",
+                          "textGrowth": "fixed-width",
+                          "width": 24,
+                          "content": "2",
+                          "textAlign": "right",
+                          "fontFamily": "$s-font",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uKTtE",
+                          "name": "Athlete",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 1,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "gjMqR",
+                              "name": "Athlete Line",
+                              "gap": 5,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "P6QzKN",
+                                  "name": "Athlete Name",
+                                  "fill": "$s-ink",
+                                  "content": "Petr Svoboda",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 15,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "e1knD4",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "Favorite Star",
+                                  "enabled": false,
+                                  "width": 13,
+                                  "height": 13,
+                                  "icon": "star",
+                                  "library": "lucide",
+                                  "fill": "$s-ink"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "XfYXz",
+                              "name": "Athlete Club",
+                              "fill": "$s-muted",
+                              "content": "OK Lokomotiva Pardubice",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Wjp3T",
+                              "name": "Reactions Strip",
+                              "gap": 4,
+                              "padding": [
+                                5,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "id": "oBPUb",
+                                  "type": "ref",
+                                  "ref": "xTaSR",
+                                  "name": "Chip fire",
+                                  "descendants": {
+                                    "hpgSz": {
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "assets/reactions/fire.png",
+                                        "mode": "contain"
+                                      }
+                                    },
+                                    "dkE54": {
+                                      "content": "12"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "JBKOD",
+                                  "type": "ref",
+                                  "ref": "xTaSR",
+                                  "name": "Chip rocket",
+                                  "descendants": {
+                                    "hpgSz": {
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "assets/reactions/rocket.png",
+                                        "mode": "contain"
+                                      }
+                                    },
+                                    "dkE54": {
+                                      "content": "4"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "PxWxh",
+                                  "type": "ref",
+                                  "ref": "xTaSR",
+                                  "name": "Chip heart",
+                                  "descendants": {
+                                    "hpgSz": {
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "assets/reactions/heart.png",
+                                        "mode": "contain"
+                                      }
+                                    },
+                                    "dkE54": {
+                                      "content": "3"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "oaJOE",
+                                  "name": "Strip More",
+                                  "fill": "$s-muted",
+                                  "content": "+5",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "urer6",
+                          "name": "Time Column",
+                          "layout": "vertical",
+                          "gap": 1,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XXdpc",
+                              "name": "Result Time",
+                              "fill": "$s-ink",
+                              "content": "14:41",
+                              "fontFamily": "$s-font",
+                              "fontSize": 16,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "IIcVv",
+                              "name": "Result Loss",
+                              "fill": "$s-muted",
+                              "content": "+0:34",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yoVyw",
+              "name": "Reaction Motion Spec",
+              "width": 980,
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "peTpc",
+                  "name": "Motion Title",
+                  "fill": "$s-muted",
+                  "content": "REACTION MOTION",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "frame",
+                  "id": "k6k4j",
+                  "name": "Keyframes",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aDqzP",
+                      "name": "KF 0 ms",
+                      "width": 184,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "kvePh",
+                          "name": "KF Stage",
+                          "clip": true,
+                          "width": 184,
+                          "height": 180,
+                          "fill": "$s-surface",
+                          "cornerRadius": "$s-radius",
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "y3WEve",
+                              "x": 0,
+                              "y": 140,
+                              "name": "KF Row",
+                              "width": 184,
+                              "height": 40,
+                              "fill": "$s-raised",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hHikV",
+                                  "name": "KF Row Text",
+                                  "fill": "$s-ink",
+                                  "content": "4  Martin Král",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "U4d5g",
+                              "x": 123,
+                              "y": 147,
+                              "name": "KF Origin",
+                              "fill": "$s-line-strong",
+                              "width": 6,
+                              "height": 6
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "x1YVr",
+                          "name": "KF Time",
+                          "fill": "$s-ink",
+                          "content": "0 ms",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "adaAm",
+                          "name": "KF Desc",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 184,
+                          "content": "Start na řádku",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hPBKe",
+                      "name": "KF 180 ms",
+                      "width": 184,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "q4CWU6",
+                          "name": "KF Stage",
+                          "clip": true,
+                          "width": 184,
+                          "height": 180,
+                          "fill": "$s-surface",
+                          "cornerRadius": "$s-radius",
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "a7FYyT",
+                              "x": 0,
+                              "y": 140,
+                              "name": "KF Row",
+                              "width": 184,
+                              "height": 40,
+                              "fill": "$s-raised",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "keBT4",
+                                  "name": "KF Row Text",
+                                  "fill": "$s-ink",
+                                  "content": "4  Martin Král",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rWTM5",
+                              "x": 111,
+                              "y": 107,
+                              "name": "Emoji rocket",
+                              "width": 38,
+                              "height": 38,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/reactions/rocket.png",
+                                "mode": "contain"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "KlLCQ",
+                          "name": "KF Time",
+                          "fill": "$s-ink",
+                          "content": "180 ms",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "MfjGP",
+                          "name": "KF Desc",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 184,
+                          "content": "Objevení + overshoot 1.15",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aRnDB",
+                      "name": "KF 700 ms",
+                      "width": 184,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "qvFwN",
+                          "name": "KF Stage",
+                          "clip": true,
+                          "width": 184,
+                          "height": 180,
+                          "fill": "$s-surface",
+                          "cornerRadius": "$s-radius",
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ox5A0",
+                              "x": 0,
+                              "y": 140,
+                              "name": "KF Row",
+                              "width": 184,
+                              "height": 40,
+                              "fill": "$s-raised",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "H28Qlu",
+                                  "name": "KF Row Text",
+                                  "fill": "$s-ink",
+                                  "content": "4  Martin Král",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TyQdz",
+                              "x": 128,
+                              "y": 58,
+                              "name": "Emoji rocket",
+                              "opacity": 0.9,
+                              "width": 32,
+                              "height": 32,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/reactions/rocket.png",
+                                "mode": "contain"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "bHsrC",
+                          "name": "KF Time",
+                          "fill": "$s-ink",
+                          "content": "700 ms",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "JN2Nl",
+                          "name": "KF Desc",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 184,
+                          "content": "Stoupání, drift ±16 px",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "e22pEK",
+                      "name": "KF 1100 ms",
+                      "width": 184,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ScuRT",
+                          "name": "KF Stage",
+                          "clip": true,
+                          "width": 184,
+                          "height": 180,
+                          "fill": "$s-surface",
+                          "cornerRadius": "$s-radius",
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "HoVIx",
+                              "x": 0,
+                              "y": 140,
+                              "name": "KF Row",
+                              "width": 184,
+                              "height": 40,
+                              "fill": "$s-raised",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "K1UvmL",
+                                  "name": "KF Row Text",
+                                  "fill": "$s-ink",
+                                  "content": "4  Martin Král",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Lhkhc",
+                              "x": 117,
+                              "y": 25,
+                              "name": "Emoji rocket",
+                              "opacity": 0.5,
+                              "width": 30,
+                              "height": 30,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/reactions/rocket.png",
+                                "mode": "contain"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "L9LhoI",
+                          "name": "KF Time",
+                          "fill": "$s-ink",
+                          "content": "1100 ms",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "J5Zjs8",
+                          "name": "KF Desc",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 184,
+                          "content": "Fade-out začíná",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HAdzq",
+                      "name": "KF 1500 ms",
+                      "width": 184,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "km822",
+                          "name": "KF Stage",
+                          "clip": true,
+                          "width": 184,
+                          "height": 180,
+                          "fill": "$s-surface",
+                          "cornerRadius": "$s-radius",
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "I4FRWf",
+                              "x": 0,
+                              "y": 140,
+                              "name": "KF Row",
+                              "width": 184,
+                              "height": 40,
+                              "fill": "$s-raised",
+                              "stroke": "$s-line",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "N88Oc",
+                                  "name": "KF Row Text",
+                                  "fill": "$s-ink",
+                                  "content": "4  Martin Král",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "WsbxP",
+                              "x": 137,
+                              "y": 11,
+                              "name": "KF Origin",
+                              "fill": "$s-line-strong",
+                              "width": 6,
+                              "height": 6
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "o3sRC",
+                          "name": "KF Time",
+                          "fill": "$s-ink",
+                          "content": "1500 ms",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HtHRw",
+                          "name": "KF Desc",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": 184,
+                          "content": "Zmizí, odstraní se z DOM",
+                          "fontFamily": "$s-font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hp89X",
+                  "name": "Motion Rules",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vzxZA",
+                      "name": "Rule Pohyb",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "lXNM7",
+                          "name": "Rule Key",
+                          "fill": "$s-ink",
+                          "textGrowth": "fixed-width",
+                          "width": 130,
+                          "content": "Pohyb",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LwUUC",
+                          "name": "Rule Value",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "translateY −160 px, translateX drift ±16 px (sin), scale 0.6 → 1.15 → 1 → 0.9, opacity 0 → 1 (120 ms) → 0 (posledních 400 ms). Celkem 1500 ms, easing cubic-bezier(0.22, 1, 0.36, 1).",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LyJah",
+                      "name": "Rule Výkon",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "D8r3RF",
+                          "name": "Rule Key",
+                          "fill": "$s-ink",
+                          "textGrowth": "fixed-width",
+                          "width": 130,
+                          "content": "Výkon",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "um1lS",
+                          "name": "Rule Value",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Jen transform a opacity (GPU), vrstva nad tabulkou s pointer-events: none a aria-hidden, žádný posun layoutu ani ztráta focusu či scrollu. Max 12 letících emoji naráz, nárazy se slučují do ×N.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dWqYf",
+                      "name": "Rule Viditelnost",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZQNLB",
+                          "name": "Rule Key",
+                          "fill": "$s-ink",
+                          "textGrowth": "fixed-width",
+                          "width": 130,
+                          "content": "Viditelnost",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Sw2Ch",
+                          "name": "Rule Value",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Animace jen u řádků ve viewportu a při viditelné záložce. Řádek mimo obrazovku: jen se zvýší počet.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aS6eo",
+                      "name": "Rule Reduced motion",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WxiTl",
+                          "name": "Rule Key",
+                          "fill": "$s-ink",
+                          "textGrowth": "fixed-width",
+                          "width": 130,
+                          "content": "Reduced motion",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "j5eMB",
+                          "name": "Rule Value",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "prefers-reduced-motion: žádný let, jen 150 ms zvýraznění čipu s počtem.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gLZet",
+                      "name": "Rule Gesto",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "FO7KU",
+                          "name": "Rule Key",
+                          "fill": "$s-ink",
+                          "textGrowth": "fixed-width",
+                          "width": 130,
+                          "content": "Gesto",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "RnCrS",
+                          "name": "Rule Value",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Long-press 450 ms (contextmenu potlačen), posun prstu > 8 px zruší a scrolluje. Přejetím vybrat, puštěním odeslat. Haptika jen kde je podporovaná.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jZqzf",
+                      "name": "Rule Přístupnost",
+                      "width": "fill_container",
+                      "stroke": "$s-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DQPEH",
+                          "name": "Rule Key",
+                          "fill": "$s-ink",
+                          "textGrowth": "fixed-width",
+                          "width": 130,
+                          "content": "Přístupnost",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Trgou",
+                          "name": "Rule Value",
+                          "fill": "$s-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Klávesnice a desktop: tlačítko „Reagovat“ v řádku (menu s 8 volbami, šipky, Enter). Čtečka: název reakce, ne emoji; počty v aria-label, nové reakce se neohlašují.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -50934,6 +52079,2298 @@
               "width": 1440,
               "x": 0,
               "y": 0
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "W0Hjnk",
+          "x": 4700,
+          "y": 0,
+          "name": "M · Results · Reaction Picker · Light",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$s-bg",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "urc6Z",
+              "x": 0,
+              "y": 0,
+              "name": "Base Screen",
+              "theme": {
+                "mode": "light"
+              },
+              "clip": true,
+              "width": 390,
+              "height": 844,
+              "fill": "$s-bg",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sAE5o",
+                  "name": "Event Top Bar",
+                  "width": "fill_container",
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 4,
+                  "padding": [
+                    8,
+                    4
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "e79oT",
+                      "name": "Btn arrow-left",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "FVYRo",
+                          "name": "Btn Icon",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NU5DL",
+                      "name": "Event Title Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LpeYh",
+                          "name": "Event Title",
+                          "fill": "$s-ink",
+                          "content": "Mistrovství ČR ve sprintu",
+                          "fontFamily": "$s-font",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.3
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Cy2YC",
+                          "name": "Event Sub",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "m30RUB",
+                              "name": "Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "j1cmG7",
+                              "name": "Event Sub Text",
+                              "fill": "$s-muted",
+                              "content": "ŽIVĚ · Brno, Lesná · 4. 12.",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dvj3c",
+                          "name": "Event Links",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "k3OMtv",
+                              "type": "ref",
+                              "ref": "Lyaqp",
+                              "name": "QR Badge",
+                              "height": 24
+                            },
+                            {
+                              "id": "ACMEe",
+                              "type": "ref",
+                              "ref": "yPHq8",
+                              "name": "ORIS Badge",
+                              "height": 24
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DrbZX",
+                      "name": "Btn more",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "t6Ls7k",
+                          "name": "Btn Icon",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "ellipsis",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kVwoQ",
+                  "name": "Event Tabs",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 22,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "H0Uy9",
+                      "name": "Tab Info",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NRLPQ",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Info",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gtZwe",
+                      "name": "Tab Výsledky",
+                      "height": "fill_container",
+                      "stroke": "$s-ink",
+                      "strokeWidth": {
+                        "bottom": 2
+                      },
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u81yNL",
+                          "name": "Tab Label",
+                          "fill": "$s-ink",
+                          "content": "Výsledky",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zqpxS",
+                      "name": "Tab Mezičasy",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "h2u5se",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Mezičasy",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "X8EVeS",
+                  "name": "Results Mode Bar",
+                  "width": "fill_container",
+                  "padding": [
+                    10,
+                    16,
+                    0,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ez9eQ",
+                      "name": "Results Mode",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "gap": 2,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QJKCF",
+                          "name": "Mode Kategorie",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "cGgqg",
+                              "name": "Mode Label",
+                              "fill": "$s-ink",
+                              "content": "Kategorie",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "p5YhWj",
+                          "name": "Mode Klub",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "cxtS5",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Klub",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kdW5W",
+                          "name": "Mode Živě",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "awkQu",
+                              "name": "Mode Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "QnQYX",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Živě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RQ97d",
+                  "name": "Category Bar",
+                  "clip": true,
+                  "width": "fill_container",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "id": "r9sN4",
+                      "type": "ref",
+                      "ref": "f1whKo",
+                      "name": "Cat H21E",
+                      "descendants": {
+                        "ysSjh": {
+                          "content": "H21E"
+                        }
+                      }
+                    },
+                    {
+                      "id": "A1YMf",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D21E",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D21E"
+                        }
+                      }
+                    },
+                    {
+                      "id": "WDuku",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H20",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "j9Hb9J",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D20",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "qYcFm",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H35",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H35"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Th7Ca",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D35",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D35"
+                        }
+                      }
+                    },
+                    {
+                      "id": "j4hVlA",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H45",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H45"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qb6Dv",
+                  "name": "Split Control",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    16,
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NxCfF",
+                      "name": "Split Selector",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cxVPF",
+                          "name": "Seg Cíl",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": 3,
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m5JUj",
+                              "name": "Seg Label",
+                              "fill": "$s-ink",
+                              "content": "Cíl",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yRKzK",
+                          "name": "Seg R1",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gAJUq",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R1",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "P7uL4",
+                          "name": "Seg R2",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "IEz6s",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R2",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GH29C",
+                          "name": "Seg R3",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F7XgZ",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R3",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RLZTR",
+                      "name": "Filter",
+                      "width": 36,
+                      "height": 36,
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Xotri",
+                          "name": "Filter Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "sliders-horizontal",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qx4No",
+                  "name": "Freshness Bar",
+                  "width": "fill_container",
+                  "fill": "$s-surface",
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "srNzF",
+                      "name": "Fresh Icon",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "radio",
+                      "library": "lucide",
+                      "fill": "$s-live"
+                    },
+                    {
+                      "type": "text",
+                      "id": "AhYCn",
+                      "name": "Fresh Text",
+                      "fill": "$s-muted",
+                      "content": "Živě · aktualizováno před 4 s · 38 v cíli z 52",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "id": "L1EBOu",
+                  "type": "ref",
+                  "ref": "UnJHk",
+                  "name": "Results Header",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "bIccp",
+                  "name": "Results List",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "ceX74",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 1 Jan Novák",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "1"
+                        },
+                        "YzHSf": {
+                          "content": "Jan Novák"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "SK Praga"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "14:07"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": " "
+                        }
+                      }
+                    },
+                    {
+                      "id": "oDC7W",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 2 Petr Svoboda",
+                      "width": "fill_container",
+                      "fill": "$s-surface",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": {
+                        "bottom": 1,
+                        "left": 3
+                      },
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "2"
+                        },
+                        "YzHSf": {
+                          "content": "Petr Svoboda"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OK Lokomotiva Pardubice"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "14:41"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+0:34"
+                        }
+                      }
+                    },
+                    {
+                      "id": "U02e5",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 3 Tomáš Dvořák",
+                      "width": "fill_container",
+                      "fill": "$s-signal-soft",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "3"
+                        },
+                        "YzHSf": {
+                          "content": "Tomáš Dvořák"
+                        },
+                        "f8Itjd": {
+                          "enabled": true
+                        },
+                        "LzVpr": {
+                          "content": "SKOB Zlín"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "14:52"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+0:45"
+                        }
+                      }
+                    },
+                    {
+                      "id": "yP1Uo",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 4 Martin Král",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "4"
+                        },
+                        "YzHSf": {
+                          "content": "Martin Král"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "TJ Turnov"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:03"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+0:56"
+                        }
+                      }
+                    },
+                    {
+                      "id": "yL4MZ",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 5 Ondřej Beneš",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "5"
+                        },
+                        "YzHSf": {
+                          "content": "Ondřej Beneš"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OOB TJ Třinec"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:19"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "lncdl",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 6 Jakub Malý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "6"
+                        },
+                        "YzHSf": {
+                          "content": "Jakub Malý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "SK Žabovřesky Brno"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:27"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "EBxNI",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 7 Lukáš Horák",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "7"
+                        },
+                        "YzHSf": {
+                          "content": "Lukáš Horák"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OK Kamenice"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:40"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:33"
+                        }
+                      }
+                    },
+                    {
+                      "id": "K6H7Sq",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row – David Černý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-muted",
+                          "content": "–"
+                        },
+                        "YzHSf": {
+                          "content": "David Černý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "USK Praha"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "R2 9:58"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-live",
+                          "content": "na trati"
+                        }
+                      }
+                    },
+                    {
+                      "id": "haV7m",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row – Filip Veselý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-muted",
+                          "content": "–"
+                        },
+                        "YzHSf": {
+                          "content": "Filip Veselý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "Slavia Hradec Králové"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-error",
+                          "content": "DISK"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": " "
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "HB9rA",
+                  "type": "ref",
+                  "ref": "h9enJ1",
+                  "name": "Bottom Nav",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "GKejP",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "fill": "#0E0F1273",
+              "width": 390,
+              "height": 844
+            },
+            {
+              "id": "eX6Q0",
+              "type": "ref",
+              "ref": "gBTfa",
+              "name": "Lifted Row Martin Král",
+              "x": 8,
+              "y": 484,
+              "width": 374,
+              "height": 56,
+              "cornerRadius": 14,
+              "fill": "$s-raised",
+              "stroke": "#00000000",
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000040",
+                "offset": {
+                  "x": 0,
+                  "y": 12
+                },
+                "blur": 30
+              },
+              "descendants": {
+                "pRZ0G": {
+                  "content": "4",
+                  "fill": "$s-ink"
+                },
+                "YzHSf": {
+                  "content": "Martin Král"
+                },
+                "f8Itjd": {
+                  "enabled": false
+                },
+                "LzVpr": {
+                  "content": "TJ Turnov"
+                },
+                "cQoy1": {
+                  "content": "15:03"
+                },
+                "PVI0K": {
+                  "content": "+0:56"
+                }
+              }
+            },
+            {
+              "id": "Y4U1cF",
+              "type": "ref",
+              "ref": "qW2is",
+              "name": "Reaction Picker",
+              "x": 43,
+              "y": 414,
+              "descendants": {
+                "GVE8u": {
+                  "width": 46,
+                  "height": 46
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "vnrdf",
+              "x": 146,
+              "y": 380,
+              "name": "Picker Label",
+              "height": 24,
+              "fill": "$s-ink",
+              "cornerRadius": 12,
+              "padding": [
+                0,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hoVTO",
+                  "name": "Label",
+                  "fill": "$s-bg",
+                  "content": "Raketa",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "J2Cbg",
+              "x": 95,
+              "y": 552,
+              "name": "Gesture Hint",
+              "width": 200,
+              "height": 28,
+              "fill": "#0E0F12CC",
+              "cornerRadius": 14,
+              "padding": [
+                0,
+                12
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Bie70",
+                  "name": "Hint",
+                  "fill": "#FFFFFF",
+                  "content": "Přejeďte na reakci a pusťte",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "QweBW",
+          "x": 5170,
+          "y": 0,
+          "name": "M · Results · Reactions · Light",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$s-bg",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "MBUuY",
+              "x": 0,
+              "y": 0,
+              "name": "Base Screen",
+              "theme": {
+                "mode": "light"
+              },
+              "clip": true,
+              "width": 390,
+              "height": 844,
+              "fill": "$s-bg",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "krFz2",
+                  "name": "Event Top Bar",
+                  "width": "fill_container",
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 4,
+                  "padding": [
+                    8,
+                    4
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "hl8ZM",
+                      "name": "Btn arrow-left",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Y3CQw4",
+                          "name": "Btn Icon",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kWzX4",
+                      "name": "Event Title Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "M4rzOZ",
+                          "name": "Event Title",
+                          "fill": "$s-ink",
+                          "content": "Mistrovství ČR ve sprintu",
+                          "fontFamily": "$s-font",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.3
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JRyeq",
+                          "name": "Event Sub",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "MzOfN",
+                              "name": "Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "gCzY2",
+                              "name": "Event Sub Text",
+                              "fill": "$s-muted",
+                              "content": "ŽIVĚ · Brno, Lesná · 4. 12.",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "I2Rrw",
+                          "name": "Event Links",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "IEZwW",
+                              "type": "ref",
+                              "ref": "Lyaqp",
+                              "name": "QR Badge",
+                              "height": 24
+                            },
+                            {
+                              "id": "nae7u",
+                              "type": "ref",
+                              "ref": "yPHq8",
+                              "name": "ORIS Badge",
+                              "height": 24
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QjeUT",
+                      "name": "Btn more",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Y1jmr",
+                          "name": "Btn Icon",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "ellipsis",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SbATL",
+                  "name": "Event Tabs",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": 46,
+                  "stroke": "$s-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 22,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ELxvE",
+                      "name": "Tab Info",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "sPw2G",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Info",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CGtjM",
+                      "name": "Tab Výsledky",
+                      "height": "fill_container",
+                      "stroke": "$s-ink",
+                      "strokeWidth": {
+                        "bottom": 2
+                      },
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hQCKm",
+                          "name": "Tab Label",
+                          "fill": "$s-ink",
+                          "content": "Výsledky",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "y3VMJA",
+                      "name": "Tab Mezičasy",
+                      "height": "fill_container",
+                      "stroke": "#00000000",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "z6QeYU",
+                          "name": "Tab Label",
+                          "fill": "$s-muted",
+                          "content": "Mezičasy",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uA1cJ",
+                  "name": "Results Mode Bar",
+                  "width": "fill_container",
+                  "padding": [
+                    10,
+                    16,
+                    0,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "U29ye8",
+                      "name": "Results Mode",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "gap": 2,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "xmZ66",
+                          "name": "Mode Kategorie",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "eFojS",
+                              "name": "Mode Label",
+                              "fill": "$s-ink",
+                              "content": "Kategorie",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xNG1D",
+                          "name": "Mode Klub",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jYjxc",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Klub",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s8nBcf",
+                          "name": "Mode Živě",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "jRNCB",
+                              "name": "Mode Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "h4caYs",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Živě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qFpe2",
+                  "name": "Category Bar",
+                  "clip": true,
+                  "width": "fill_container",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "id": "CVyTL",
+                      "type": "ref",
+                      "ref": "f1whKo",
+                      "name": "Cat H21E",
+                      "descendants": {
+                        "ysSjh": {
+                          "content": "H21E"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Oa6nr",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D21E",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D21E"
+                        }
+                      }
+                    },
+                    {
+                      "id": "BtLFn",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H20",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "RO185",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D20",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "x34PE6",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H35",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H35"
+                        }
+                      }
+                    },
+                    {
+                      "id": "w54W5",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat D35",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "D35"
+                        }
+                      }
+                    },
+                    {
+                      "id": "WJKCE",
+                      "type": "ref",
+                      "ref": "bugHw",
+                      "name": "Cat H45",
+                      "descendants": {
+                        "RvZMs": {
+                          "content": "H45"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UsWRo",
+                  "name": "Split Control",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    16,
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "iEfNJ",
+                      "name": "Split Selector",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "KiYBk",
+                          "name": "Seg Cíl",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": 3,
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mNYhV",
+                              "name": "Seg Label",
+                              "fill": "$s-ink",
+                              "content": "Cíl",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "guFLI",
+                          "name": "Seg R1",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VahJX",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R1",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Uqd9U",
+                          "name": "Seg R2",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "AI6zU",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R2",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Cih00",
+                          "name": "Seg R3",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Bw830",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "R3",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LfCoo",
+                      "name": "Filter",
+                      "width": 36,
+                      "height": 36,
+                      "cornerRadius": "$s-radius",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Ziuke",
+                          "name": "Filter Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "sliders-horizontal",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oELfX",
+                  "name": "Freshness Bar",
+                  "width": "fill_container",
+                  "fill": "$s-surface",
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "NIJfr",
+                      "name": "Fresh Icon",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "radio",
+                      "library": "lucide",
+                      "fill": "$s-live"
+                    },
+                    {
+                      "type": "text",
+                      "id": "U0dY0",
+                      "name": "Fresh Text",
+                      "fill": "$s-muted",
+                      "content": "Živě · aktualizováno před 4 s · 38 v cíli z 52",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "id": "LU6oG",
+                  "type": "ref",
+                  "ref": "UnJHk",
+                  "name": "Results Header",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "A2lpO",
+                  "name": "Results List",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "YAcnH",
+                      "type": "ref",
+                      "ref": "XbTih",
+                      "name": "Row 1 Jan Novák",
+                      "width": "fill_container",
+                      "descendants": {
+                        "mviG0": {
+                          "content": "1",
+                          "fill": "$s-ink"
+                        },
+                        "P6QzKN": {
+                          "content": "Jan Novák"
+                        },
+                        "e1knD4": {
+                          "enabled": false
+                        },
+                        "XfYXz": {
+                          "content": "SK Praga"
+                        },
+                        "oBPUb": {
+                          "enabled": true
+                        },
+                        "oBPUb/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/fire.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "oBPUb/dkE54": {
+                          "content": "24"
+                        },
+                        "JBKOD": {
+                          "enabled": true
+                        },
+                        "JBKOD/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/rocket.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "JBKOD/dkE54": {
+                          "content": "9"
+                        },
+                        "PxWxh": {
+                          "enabled": true
+                        },
+                        "PxWxh/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/heart.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "PxWxh/dkE54": {
+                          "content": "6"
+                        },
+                        "oaJOE": {
+                          "enabled": true,
+                          "content": "+11"
+                        },
+                        "XXdpc": {
+                          "content": "14:07"
+                        },
+                        "IIcVv": {
+                          "content": " "
+                        }
+                      }
+                    },
+                    {
+                      "id": "k18zln",
+                      "type": "ref",
+                      "ref": "XbTih",
+                      "name": "Row 2 Petr Svoboda",
+                      "width": "fill_container",
+                      "fill": "$s-surface",
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": {
+                        "bottom": 1,
+                        "left": 3
+                      },
+                      "descendants": {
+                        "mviG0": {
+                          "content": "2",
+                          "fill": "$s-ink"
+                        },
+                        "P6QzKN": {
+                          "content": "Petr Svoboda"
+                        },
+                        "e1knD4": {
+                          "enabled": false
+                        },
+                        "XfYXz": {
+                          "content": "OK Lokomotiva Pardubice"
+                        },
+                        "oBPUb": {
+                          "enabled": true
+                        },
+                        "oBPUb/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/like.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "oBPUb/dkE54": {
+                          "content": "7"
+                        },
+                        "JBKOD": {
+                          "enabled": true,
+                          "stroke": "$s-ink",
+                          "strokeWidth": 1
+                        },
+                        "JBKOD/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/fire.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "JBKOD/dkE54": {
+                          "content": "5"
+                        },
+                        "PxWxh": {
+                          "enabled": false
+                        },
+                        "oaJOE": {
+                          "enabled": false,
+                          "content": ""
+                        },
+                        "XXdpc": {
+                          "content": "14:41"
+                        },
+                        "IIcVv": {
+                          "content": "+0:34"
+                        }
+                      }
+                    },
+                    {
+                      "id": "LuAUK",
+                      "type": "ref",
+                      "ref": "XbTih",
+                      "name": "Row 3 Tomáš Dvořák",
+                      "width": "fill_container",
+                      "fill": "$s-signal-soft",
+                      "descendants": {
+                        "mviG0": {
+                          "content": "3",
+                          "fill": "$s-ink"
+                        },
+                        "P6QzKN": {
+                          "content": "Tomáš Dvořák"
+                        },
+                        "e1knD4": {
+                          "enabled": true
+                        },
+                        "XfYXz": {
+                          "content": "SKOB Zlín"
+                        },
+                        "oBPUb": {
+                          "enabled": true
+                        },
+                        "oBPUb/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/heart.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "oBPUb/dkE54": {
+                          "content": "14"
+                        },
+                        "JBKOD": {
+                          "enabled": true
+                        },
+                        "JBKOD/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/rocket.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "JBKOD/dkE54": {
+                          "content": "3"
+                        },
+                        "PxWxh": {
+                          "enabled": false
+                        },
+                        "oaJOE": {
+                          "enabled": false,
+                          "content": ""
+                        },
+                        "XXdpc": {
+                          "content": "14:52"
+                        },
+                        "IIcVv": {
+                          "content": "+0:45"
+                        }
+                      }
+                    },
+                    {
+                      "id": "rdw07",
+                      "type": "ref",
+                      "ref": "XbTih",
+                      "name": "Row 4 Martin Král",
+                      "width": "fill_container",
+                      "descendants": {
+                        "mviG0": {
+                          "content": "4",
+                          "fill": "$s-ink"
+                        },
+                        "P6QzKN": {
+                          "content": "Martin Král"
+                        },
+                        "e1knD4": {
+                          "enabled": false
+                        },
+                        "XfYXz": {
+                          "content": "TJ Turnov"
+                        },
+                        "oBPUb": {
+                          "enabled": true,
+                          "fill": "$s-signal-soft",
+                          "stroke": "$s-line-strong",
+                          "strokeWidth": 1
+                        },
+                        "oBPUb/hpgSz": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/reactions/rocket.png",
+                            "mode": "contain"
+                          }
+                        },
+                        "oBPUb/dkE54": {
+                          "content": "2"
+                        },
+                        "JBKOD": {
+                          "enabled": false
+                        },
+                        "PxWxh": {
+                          "enabled": false
+                        },
+                        "oaJOE": {
+                          "enabled": false,
+                          "content": ""
+                        },
+                        "XXdpc": {
+                          "content": "15:03"
+                        },
+                        "IIcVv": {
+                          "content": "+0:56"
+                        }
+                      }
+                    },
+                    {
+                      "id": "JW7Uh",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 5 Ondřej Beneš",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "5"
+                        },
+                        "YzHSf": {
+                          "content": "Ondřej Beneš"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OOB TJ Třinec"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:19"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "J4Shz",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 6 Jakub Malý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "6"
+                        },
+                        "YzHSf": {
+                          "content": "Jakub Malý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "SK Žabovřesky Brno"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:27"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:20"
+                        }
+                      }
+                    },
+                    {
+                      "id": "b9COlw",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row 7 Lukáš Horák",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-ink",
+                          "content": "7"
+                        },
+                        "YzHSf": {
+                          "content": "Lukáš Horák"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "OK Kamenice"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "15:40"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": "+1:33"
+                        }
+                      }
+                    },
+                    {
+                      "id": "BiieS",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row – David Černý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-muted",
+                          "content": "–"
+                        },
+                        "YzHSf": {
+                          "content": "David Černý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "USK Praha"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-ink",
+                          "content": "R2 9:58"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-live",
+                          "content": "na trati"
+                        }
+                      }
+                    },
+                    {
+                      "id": "PKObV",
+                      "type": "ref",
+                      "ref": "gBTfa",
+                      "name": "Row – Filip Veselý",
+                      "width": "fill_container",
+                      "descendants": {
+                        "pRZ0G": {
+                          "fill": "$s-muted",
+                          "content": "–"
+                        },
+                        "YzHSf": {
+                          "content": "Filip Veselý"
+                        },
+                        "f8Itjd": {
+                          "enabled": false
+                        },
+                        "LzVpr": {
+                          "content": "Slavia Hradec Králové"
+                        },
+                        "cQoy1": {
+                          "fill": "$s-error",
+                          "content": "DISK"
+                        },
+                        "PVI0K": {
+                          "fill": "$s-muted",
+                          "content": " "
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "TLzAI",
+                  "type": "ref",
+                  "ref": "h9enJ1",
+                  "name": "Bottom Nav",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IS8Zn",
+              "x": 0,
+              "y": 0,
+              "name": "Reaction Flights",
+              "width": 390,
+              "height": 844,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "OQkWV",
+                  "x": 226,
+                  "y": 588,
+                  "name": "Emoji rocket",
+                  "opacity": 0.35,
+                  "width": 20,
+                  "height": 20,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/rocket.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "EWIFY",
+                  "x": 228,
+                  "y": 532,
+                  "name": "Emoji rocket",
+                  "width": 32,
+                  "height": 32,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/rocket.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "VflGQ",
+                  "x": 217,
+                  "y": 471,
+                  "name": "Emoji rocket",
+                  "opacity": 0.8,
+                  "width": 30,
+                  "height": 30,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/rocket.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "b2oRN",
+                  "x": 232,
+                  "y": 410,
+                  "name": "Emoji rocket",
+                  "opacity": 0.5,
+                  "width": 28,
+                  "height": 28,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/rocket.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "DEs6v",
+                  "x": 223,
+                  "y": 353,
+                  "name": "Emoji rocket",
+                  "opacity": 0.2,
+                  "width": 26,
+                  "height": 26,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/rocket.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "tggsX",
+                  "x": 193,
+                  "y": 499,
+                  "name": "Emoji heart",
+                  "opacity": 0.9,
+                  "width": 26,
+                  "height": 26,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/heart.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "hu7kc",
+                  "x": 184,
+                  "y": 444,
+                  "name": "Emoji heart",
+                  "opacity": 0.5,
+                  "width": 24,
+                  "height": 24,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/heart.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "jJVms",
+                  "x": 197,
+                  "y": 393,
+                  "name": "Emoji heart",
+                  "opacity": 0.2,
+                  "width": 22,
+                  "height": 22,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/heart.png",
+                    "mode": "contain"
+                  }
+                }
+              ]
             }
           ]
         }
