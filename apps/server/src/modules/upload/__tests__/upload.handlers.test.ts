@@ -146,8 +146,8 @@ describe('parseClassStartExtension', () => {
     ['qe', 'http://quickevent.cz/datastandard/extensions'],
     ['legacy', 'http://quickevent.cz/datastandard/extensions'],
     ['qe', 'urn:previous-quickevent-client'],
-    ['ofeed', 'https://orienteerfeed.com/xml/extensions/1'],
-    ['vendor', 'https://orienteerfeed.com/xml/extensions/1'],
+    ['ofeed', 'https://ofeed.live/xml/extensions/1'],
+    ['vendor', 'https://ofeed.live/xml/extensions/1'],
   ])(
     'reads nested times from real XML with prefix %s and URI %s',
     async (prefix, namespace) => {
@@ -177,13 +177,13 @@ describe('parseClassStartExtension', () => {
   it('accepts inline default namespaces and resolves shadowed aliases locally', async () => {
     const parsed = await parseXml(Buffer.from(`
       <Class xmlns="http://www.orienteering.org/datastandard/3.0"
-             xmlns:e="https://orienteerfeed.com/xml/extensions/1">
+             xmlns:e="https://ofeed.live/xml/extensions/1">
         <Extensions>
           <e:StartMode xmlns:e="urn:unrelated">MassStart</e:StartMode>
-          <StartMode xmlns="https://orienteerfeed.com/xml/extensions/1">FreeStart</StartMode>
+          <StartMode xmlns="https://ofeed.live/xml/extensions/1">FreeStart</StartMode>
           <e:StartWindow>
             <e:StartTime xmlns:e="urn:unrelated">2026-05-01T22:00:00Z</e:StartTime>
-            <StartTime xmlns="https://orienteerfeed.com/xml/extensions/1">2026-05-01T10:00:00+02:00</StartTime>
+            <StartTime xmlns="https://ofeed.live/xml/extensions/1">2026-05-01T10:00:00+02:00</StartTime>
             <e:EndTime>2026-05-01T11:30:00+02:00</e:EndTime>
           </e:StartWindow>
         </Extensions>
@@ -203,7 +203,7 @@ describe('parseClassStartExtension', () => {
       <qe:StartWindow><qe:StartTime>2026-05-01T08:00:00Z</qe:StartTime>
       <qe:EndTime>2026-05-01T10:00:00Z</qe:EndTime></qe:StartWindow>`;
     const parsed = await parseXml(Buffer.from(`
-      <Class xmlns:ofeed="https://orienteerfeed.com/xml/extensions/1"
+      <Class xmlns:ofeed="https://ofeed.live/xml/extensions/1"
              xmlns:qe="http://quickevent.cz/datastandard/extensions">
         <Extensions>${reverse ? legacy + canonical : canonical + legacy}</Extensions>
       </Class>`));
@@ -934,7 +934,7 @@ describe('processClassStarts — updated class deduplication', () => {
   ] as const)('persists canonical namespace fields from a real %s document', async (root, group, process) => {
     const parsed = await parseXml(Buffer.from(`
       <${root} xmlns="http://www.orienteering.org/datastandard/3.0"
-        xmlns:x="https://orienteerfeed.com/xml/extensions/1" xmlns:other="urn:other">
+        xmlns:x="https://ofeed.live/xml/extensions/1" xmlns:other="urn:other">
         <${group}><Class><Id>C10</Id><Name>H21E</Name><Extensions>
           <x:StartMode>WaveStart</x:StartMode>
           <x:StartWindow>

@@ -1,4 +1,4 @@
-const OFEED_NAMESPACE = 'https://orienteerfeed.com/xml/extensions/1';
+const OFEED_NAMESPACE = 'https://ofeed.live/xml/extensions/1';
 const IOF_NAMESPACE = 'http://www.orienteering.org/datastandard/3.0';
 // TODO(#582): Remove the QuickEvent namespace and qe: fallback after all
 // affected clients have migrated to the OFEED extension namespace.
