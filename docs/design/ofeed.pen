@@ -22314,13 +22314,14 @@
                       "name": "Result Row · Reactions",
                       "reusable": true,
                       "width": 390,
+                      "height": 52,
                       "stroke": "$s-line",
                       "strokeWidth": {
                         "bottom": 1
                       },
                       "gap": 12,
                       "padding": [
-                        9,
+                        0,
                         16
                       ],
                       "alignItems": "center",
@@ -22379,93 +22380,96 @@
                               ]
                             },
                             {
-                              "type": "text",
-                              "id": "XfYXz",
-                              "name": "Athlete Club",
-                              "fill": "$s-muted",
-                              "content": "OK Lokomotiva Pardubice",
-                              "fontFamily": "$s-font",
-                              "fontSize": 12,
-                              "fontWeight": "normal"
-                            },
-                            {
                               "type": "frame",
-                              "id": "Wjp3T",
-                              "name": "Reactions Strip",
-                              "gap": 4,
-                              "padding": [
-                                5,
-                                0,
-                                0,
-                                0
-                              ],
+                              "id": "uNru4",
+                              "name": "Meta Line",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "id": "oBPUb",
-                                  "type": "ref",
-                                  "ref": "xTaSR",
-                                  "name": "Chip fire",
-                                  "descendants": {
-                                    "hpgSz": {
-                                      "fill": {
-                                        "type": "image",
-                                        "enabled": true,
-                                        "url": "assets/reactions/fire.png",
-                                        "mode": "contain"
-                                      }
-                                    },
-                                    "dkE54": {
-                                      "content": "12"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "JBKOD",
-                                  "type": "ref",
-                                  "ref": "xTaSR",
-                                  "name": "Chip rocket",
-                                  "descendants": {
-                                    "hpgSz": {
-                                      "fill": {
-                                        "type": "image",
-                                        "enabled": true,
-                                        "url": "assets/reactions/rocket.png",
-                                        "mode": "contain"
-                                      }
-                                    },
-                                    "dkE54": {
-                                      "content": "4"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "PxWxh",
-                                  "type": "ref",
-                                  "ref": "xTaSR",
-                                  "name": "Chip heart",
-                                  "descendants": {
-                                    "hpgSz": {
-                                      "fill": {
-                                        "type": "image",
-                                        "enabled": true,
-                                        "url": "assets/reactions/heart.png",
-                                        "mode": "contain"
-                                      }
-                                    },
-                                    "dkE54": {
-                                      "content": "3"
-                                    }
-                                  }
-                                },
-                                {
                                   "type": "text",
-                                  "id": "oaJOE",
-                                  "name": "Strip More",
+                                  "id": "XfYXz",
+                                  "name": "Athlete Club",
                                   "fill": "$s-muted",
-                                  "content": "+5",
+                                  "content": "OK Lokomotiva Pardubice",
                                   "fontFamily": "$s-font",
                                   "fontSize": 12,
-                                  "fontWeight": "600"
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "L1HcLt",
+                                  "name": "Reaction Stack",
+                                  "gap": 4,
+                                  "padding": [
+                                    0,
+                                    2
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "bVoXe",
+                                      "name": "Stack Emoji",
+                                      "gap": -3,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "eHUrQ",
+                                          "name": "Stack 1",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "assets/reactions/fire.png",
+                                            "mode": "contain"
+                                          },
+                                          "stroke": "#00000000"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "QB4DY",
+                                          "name": "Stack 2",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "assets/reactions/rocket.png",
+                                            "mode": "contain"
+                                          },
+                                          "stroke": "#00000000"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "frQcB",
+                                          "name": "Stack 3",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "assets/reactions/heart.png",
+                                            "mode": "contain"
+                                          },
+                                          "stroke": "#00000000"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "o1kLN",
+                                      "name": "Stack Count",
+                                      "fill": "$s-muted",
+                                      "content": "43",
+                                      "fontFamily": "$s-font",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -22504,6 +22508,19 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "text",
+                  "id": "v7WpM",
+                  "name": "Reactions Note",
+                  "fill": "$s-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 680,
+                  "content": "Souhrn v řádku: max. 3 nejčastější emoji lehce přes sebe (−3 px, bez ohraničení) + celkový počet, na řádku s klubem, výška řádku zůstává 52 px. Vlastní reakce: počet tučně. Bez reakcí se souhrn nezobrazuje.",
+                  "lineHeight": 1.45,
+                  "fontFamily": "$s-font",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
                 }
               ]
             },
@@ -23200,7 +23217,7 @@
                           "fill": "$s-muted",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "Long-press 450 ms (contextmenu potlačen), posun prstu > 8 px zruší a scrolluje. Přejetím vybrat, puštěním odeslat. Haptika jen kde je podporovaná.",
+                          "content": "Klepnutí na souhrn reakcí v řádku nebo podržení řádku (450 ms) vždy otevře popup nabídku nad řádkem (jako Facebook), zarovnanou k místu dotyku a držící se ve viewportu. Přejetím vybrat, puštěním odeslat, klepnutím mimo zavřít. Posun prstu > 8 px před podržením zruší a scrolluje.",
                           "lineHeight": 1.45,
                           "fontFamily": "$s-font",
                           "fontSize": 13,
@@ -53037,9 +53054,9 @@
               "height": 844
             },
             {
-              "id": "eX6Q0",
+              "id": "pUWJQ",
               "type": "ref",
-              "ref": "gBTfa",
+              "ref": "XbTih",
               "name": "Lifted Row Martin Král",
               "x": 8,
               "y": 484,
@@ -53059,23 +53076,43 @@
                 "blur": 30
               },
               "descendants": {
-                "pRZ0G": {
+                "mviG0": {
                   "content": "4",
                   "fill": "$s-ink"
                 },
-                "YzHSf": {
+                "P6QzKN": {
                   "content": "Martin Král"
                 },
-                "f8Itjd": {
+                "e1knD4": {
                   "enabled": false
                 },
-                "LzVpr": {
+                "XfYXz": {
                   "content": "TJ Turnov"
                 },
-                "cQoy1": {
+                "eHUrQ": {
+                  "enabled": true,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/reactions/rocket.png",
+                    "mode": "contain"
+                  }
+                },
+                "QB4DY": {
+                  "enabled": false
+                },
+                "frQcB": {
+                  "enabled": false
+                },
+                "o1kLN": {
+                  "content": "1",
+                  "fill": "$s-muted",
+                  "fontWeight": "600"
+                },
+                "XXdpc": {
                   "content": "15:03"
                 },
-                "PVI0K": {
+                "IIcVv": {
                   "content": "+0:56"
                 }
               }
@@ -53085,8 +53122,8 @@
               "type": "ref",
               "ref": "qW2is",
               "name": "Reaction Picker",
-              "x": 43,
-              "y": 414,
+              "x": 16,
+              "y": 426,
               "descendants": {
                 "GVE8u": {
                   "width": 46,
@@ -53097,8 +53134,8 @@
             {
               "type": "frame",
               "id": "vnrdf",
-              "x": 146,
-              "y": 380,
+              "x": 111,
+              "y": 392,
               "name": "Picker Label",
               "height": 24,
               "fill": "$s-ink",
@@ -53124,10 +53161,10 @@
             {
               "type": "frame",
               "id": "J2Cbg",
-              "x": 95,
+              "x": 70,
               "y": 552,
               "name": "Gesture Hint",
-              "width": 200,
+              "width": 250,
               "height": 28,
               "fill": "#0E0F12CC",
               "cornerRadius": 14,
@@ -53143,12 +53180,24 @@
                   "id": "Bie70",
                   "name": "Hint",
                   "fill": "#FFFFFF",
-                  "content": "Přejeďte na reakci a pusťte",
+                  "content": "Klepněte na reakce nebo podržte řádek",
                   "fontFamily": "$s-font",
                   "fontSize": 12,
                   "fontWeight": "600"
                 }
               ]
+            },
+            {
+              "type": "ellipse",
+              "id": "pKhzl",
+              "x": 112,
+              "y": 510,
+              "name": "Tap Indicator",
+              "fill": "#0E0F1222",
+              "width": 30,
+              "height": 30,
+              "stroke": "#0E0F1255",
+              "strokeWidth": 1.5
             }
           ]
         },
@@ -53828,10 +53877,8 @@
                         "XfYXz": {
                           "content": "SK Praga"
                         },
-                        "oBPUb": {
-                          "enabled": true
-                        },
-                        "oBPUb/hpgSz": {
+                        "eHUrQ": {
+                          "enabled": true,
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -53839,13 +53886,8 @@
                             "mode": "contain"
                           }
                         },
-                        "oBPUb/dkE54": {
-                          "content": "24"
-                        },
-                        "JBKOD": {
-                          "enabled": true
-                        },
-                        "JBKOD/hpgSz": {
+                        "QB4DY": {
+                          "enabled": true,
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -53853,13 +53895,8 @@
                             "mode": "contain"
                           }
                         },
-                        "JBKOD/dkE54": {
-                          "content": "9"
-                        },
-                        "PxWxh": {
-                          "enabled": true
-                        },
-                        "PxWxh/hpgSz": {
+                        "frQcB": {
+                          "enabled": true,
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -53867,12 +53904,10 @@
                             "mode": "contain"
                           }
                         },
-                        "PxWxh/dkE54": {
-                          "content": "6"
-                        },
-                        "oaJOE": {
-                          "enabled": true,
-                          "content": "+11"
+                        "o1kLN": {
+                          "content": "43",
+                          "fill": "$s-muted",
+                          "fontWeight": "600"
                         },
                         "XXdpc": {
                           "content": "14:07"
@@ -53908,10 +53943,8 @@
                         "XfYXz": {
                           "content": "OK Lokomotiva Pardubice"
                         },
-                        "oBPUb": {
-                          "enabled": true
-                        },
-                        "oBPUb/hpgSz": {
+                        "eHUrQ": {
+                          "enabled": true,
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -53919,15 +53952,8 @@
                             "mode": "contain"
                           }
                         },
-                        "oBPUb/dkE54": {
-                          "content": "7"
-                        },
-                        "JBKOD": {
+                        "QB4DY": {
                           "enabled": true,
-                          "stroke": "$s-ink",
-                          "strokeWidth": 1
-                        },
-                        "JBKOD/hpgSz": {
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -53935,15 +53961,13 @@
                             "mode": "contain"
                           }
                         },
-                        "JBKOD/dkE54": {
-                          "content": "5"
-                        },
-                        "PxWxh": {
+                        "frQcB": {
                           "enabled": false
                         },
-                        "oaJOE": {
-                          "enabled": false,
-                          "content": ""
+                        "o1kLN": {
+                          "content": "12",
+                          "fill": "$s-ink",
+                          "fontWeight": "700"
                         },
                         "XXdpc": {
                           "content": "14:41"
@@ -53974,10 +53998,8 @@
                         "XfYXz": {
                           "content": "SKOB Zlín"
                         },
-                        "oBPUb": {
-                          "enabled": true
-                        },
-                        "oBPUb/hpgSz": {
+                        "eHUrQ": {
+                          "enabled": true,
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -53985,13 +54007,8 @@
                             "mode": "contain"
                           }
                         },
-                        "oBPUb/dkE54": {
-                          "content": "14"
-                        },
-                        "JBKOD": {
-                          "enabled": true
-                        },
-                        "JBKOD/hpgSz": {
+                        "QB4DY": {
+                          "enabled": true,
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -53999,15 +54016,13 @@
                             "mode": "contain"
                           }
                         },
-                        "JBKOD/dkE54": {
-                          "content": "3"
-                        },
-                        "PxWxh": {
+                        "frQcB": {
                           "enabled": false
                         },
-                        "oaJOE": {
-                          "enabled": false,
-                          "content": ""
+                        "o1kLN": {
+                          "content": "17",
+                          "fill": "$s-muted",
+                          "fontWeight": "600"
                         },
                         "XXdpc": {
                           "content": "14:52"
@@ -54037,13 +54052,8 @@
                         "XfYXz": {
                           "content": "TJ Turnov"
                         },
-                        "oBPUb": {
+                        "eHUrQ": {
                           "enabled": true,
-                          "fill": "$s-signal-soft",
-                          "stroke": "$s-line-strong",
-                          "strokeWidth": 1
-                        },
-                        "oBPUb/hpgSz": {
                           "fill": {
                             "type": "image",
                             "enabled": true,
@@ -54051,18 +54061,16 @@
                             "mode": "contain"
                           }
                         },
-                        "oBPUb/dkE54": {
-                          "content": "2"
-                        },
-                        "JBKOD": {
+                        "QB4DY": {
                           "enabled": false
                         },
-                        "PxWxh": {
+                        "frQcB": {
                           "enabled": false
                         },
-                        "oaJOE": {
-                          "enabled": false,
-                          "content": ""
+                        "o1kLN": {
+                          "content": "2",
+                          "fill": "$s-muted",
+                          "fontWeight": "600"
                         },
                         "XXdpc": {
                           "content": "15:03"
@@ -54246,12 +54254,12 @@
                 {
                   "type": "frame",
                   "id": "OQkWV",
-                  "x": 226,
-                  "y": 588,
+                  "x": 128,
+                  "y": 498,
                   "name": "Emoji rocket",
-                  "opacity": 0.35,
-                  "width": 20,
-                  "height": 20,
+                  "opacity": 0.3,
+                  "width": 16,
+                  "height": 16,
                   "fill": {
                     "type": "image",
                     "enabled": true,
@@ -54262,11 +54270,11 @@
                 {
                   "type": "frame",
                   "id": "EWIFY",
-                  "x": 228,
-                  "y": 532,
+                  "x": 145,
+                  "y": 471,
                   "name": "Emoji rocket",
-                  "width": 32,
-                  "height": 32,
+                  "width": 30,
+                  "height": 30,
                   "fill": {
                     "type": "image",
                     "enabled": true,
@@ -54277,8 +54285,8 @@
                 {
                   "type": "frame",
                   "id": "VflGQ",
-                  "x": 217,
-                  "y": 471,
+                  "x": 181,
+                  "y": 425,
                   "name": "Emoji rocket",
                   "opacity": 0.8,
                   "width": 30,
@@ -54293,8 +54301,8 @@
                 {
                   "type": "frame",
                   "id": "b2oRN",
-                  "x": 232,
-                  "y": 410,
+                  "x": 200,
+                  "y": 374,
                   "name": "Emoji rocket",
                   "opacity": 0.5,
                   "width": 28,
@@ -54309,8 +54317,8 @@
                 {
                   "type": "frame",
                   "id": "DEs6v",
-                  "x": 223,
-                  "y": 353,
+                  "x": 213,
+                  "y": 329,
                   "name": "Emoji rocket",
                   "opacity": 0.2,
                   "width": 26,
@@ -54325,12 +54333,12 @@
                 {
                   "type": "frame",
                   "id": "tggsX",
-                  "x": 193,
-                  "y": 499,
+                  "x": 141,
+                  "y": 443,
                   "name": "Emoji heart",
-                  "opacity": 0.9,
-                  "width": 26,
-                  "height": 26,
+                  "opacity": 0.5,
+                  "width": 18,
+                  "height": 18,
                   "fill": {
                     "type": "image",
                     "enabled": true,
@@ -54341,8 +54349,8 @@
                 {
                   "type": "frame",
                   "id": "hu7kc",
-                  "x": 184,
-                  "y": 444,
+                  "x": 158,
+                  "y": 418,
                   "name": "Emoji heart",
                   "opacity": 0.5,
                   "width": 24,
@@ -54357,8 +54365,8 @@
                 {
                   "type": "frame",
                   "id": "jJVms",
-                  "x": 197,
-                  "y": 393,
+                  "x": 175,
+                  "y": 377,
                   "name": "Emoji heart",
                   "opacity": 0.2,
                   "width": 22,
