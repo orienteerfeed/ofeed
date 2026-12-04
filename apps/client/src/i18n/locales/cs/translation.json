@@ -1975,7 +1975,17 @@
         "LiveEventSynchronization": "Synchronizace akce živě",
         "LastMinuteChanges": "Last-minute změny",
         "DetailedSplitAnalysis": "Detailní analýza mezičasů",
-        "Claim": "Každé ražení. Každá změna. Živě."
+        "Claim": "Každé ražení. Každá změna. Živě.",
+        "LiveNow": "Živě teď",
+        "NoLiveNow": "Právě neprobíhá žádná akce",
+        "NextEvent": "Nejbližší akce",
+        "WatchLive": "Sledovat živě",
+        "EventDetail": "Detail akce",
+        "OtherLive": "Další živé akce",
+        "QuickLinks": "Rychlé odkazy",
+        "Calendar": "Kalendář akcí",
+        "ResultsArchive": "Archiv výsledků",
+        "ForOrganizers": "Pro organizátory"
       },
       "Infinite": {
         "LoadingInitial": "Načítám akce...",
@@ -1995,6 +2005,42 @@
         "MapZoomIn": "Přiblížit",
         "MapZoomOut": "Oddálit",
         "MapAttributionOthers": "a další"
+      },
+      "Sections": {
+        "Upcoming": "Nejbližší akce",
+        "Recent": "Nedávné výsledky",
+        "Calendar": "Kalendář",
+        "Archive": "Archiv",
+        "Events": "Akce"
+      },
+      "Organizers": {
+        "Eyebrow": "Pro organizátory",
+        "Title": "Od přihlášky po cílovou čáru.",
+        "Cta": "Vytvořit akci",
+        "Entries": {
+          "Title": "Přihlášky a platby",
+          "Text": "Online přihlášky, platby převodem s QR kódem a promo kódy."
+        },
+        "Management": {
+          "Title": "Správa akce",
+          "Text": "Kategorie, startovky, pozdní přihlášky a změny čipů na jednom místě, okamžitě viditelné závodníkům."
+        },
+        "Sync": {
+          "Title": "Živá synchronizace",
+          "Text": "Výsledky, mezičasy a online ražení přímo z časomíry, bez ručního nahrávání."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "Samostatná výsledková obrazovka pro arénu."
+        }
+      },
+      "ViewMode": "Zobrazení",
+      "Map": {
+        "SearchArea": "Hledat v této oblasti",
+        "ShowAll": "Zobrazit všechny akce",
+        "Locate": "Zobrazit moji polohu",
+        "LocateError": "Polohu se nepodařilo zjistit.",
+        "ListLabel": "Akce na mapě"
       }
     },
     "Profile": {

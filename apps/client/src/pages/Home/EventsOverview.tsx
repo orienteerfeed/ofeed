@@ -1,4 +1,5 @@
 import { config } from '@/config';
+import { ArrowRight } from 'lucide-react';
 import { useQuery } from '@apollo/client/react';
 import { TFunction } from 'i18next';
 import { useCallback, useEffect, useRef, useState, type FC } from 'react';
@@ -16,6 +17,7 @@ import {
   appendUniqueEvents,
   mapGraphQLEventsToHomeEvents,
   mergeUniqueEvents,
+  splitLiveEvents,
 } from './eventListUtils';
 import {
   EVENTS_QUERY,
@@ -56,10 +58,7 @@ export const EventsOverview: FC<EventsOverviewProps> = ({ t, onTabChange }) => {
     data: todayData,
     loading: todayLoading,
     error: todayError,
-  } = useQuery<
-    EventsData,
-    EventsVariables
-  >(EVENTS_QUERY, {
+  } = useQuery<EventsData, EventsVariables>(EVENTS_QUERY, {
     variables: { filter: 'TODAY', first: 50, after: null },
     fetchPolicy: 'network-only',
   });
@@ -69,10 +68,7 @@ export const EventsOverview: FC<EventsOverviewProps> = ({ t, onTabChange }) => {
     data: upcomingData,
     loading: upcomingLoading,
     error: upcomingError,
-  } = useQuery<
-    EventsData,
-    EventsVariables
-  >(EVENTS_QUERY, {
+  } = useQuery<EventsData, EventsVariables>(EVENTS_QUERY, {
     variables: { filter: 'UPCOMING', first: 8, after: null },
     fetchPolicy: 'network-only',
   });
@@ -178,12 +174,11 @@ export const EventsOverview: FC<EventsOverviewProps> = ({ t, onTabChange }) => {
   const todayEvents = mapGraphQLEventsToHomeEvents(todayData?.events);
   const upcomingEvents = mapGraphQLEventsToHomeEvents(upcomingData?.events);
 
-  // Flat merged list: today → upcoming → recent (deduplicated)
-  const allEvents = mergeUniqueEvents([
-    ...todayEvents,
-    ...upcomingEvents,
-    ...recentEvents,
-  ]);
+  // Flat merged list: LIVE first, then today → upcoming → recent (deduplicated)
+  const { live, other } = splitLiveEvents(
+    mergeUniqueEvents([...todayEvents, ...upcomingEvents, ...recentEvents])
+  );
+  const allEvents = [...live, ...other];
 
   const isInitialLoading =
     (todayLoading && todayEvents.length === 0) ||
@@ -200,14 +195,16 @@ export const EventsOverview: FC<EventsOverviewProps> = ({ t, onTabChange }) => {
   return (
     <div className="space-y-4">
       {/* Toolbar: "see all" links left, view mode switcher right — matches EventList layout */}
-      <div className="flex justify-between items-center">
+      <div className="relative z-10 flex items-center justify-between gap-3">
         <div className="flex gap-4">
           {showAllLink && (
             <button
+              type="button"
               onClick={() => onTabChange('all')}
-              className="text-xs font-mono text-muted-foreground hover:underline cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {t('Pages.Event.Overview.SeeAll')} →
+              {t('Pages.Event.Overview.SeeAll')}
+              <ArrowRight aria-hidden className="size-3.5" />
             </button>
           )}
         </div>

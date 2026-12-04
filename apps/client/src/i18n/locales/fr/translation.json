@@ -1427,7 +1427,53 @@
     },
     "Home": {
       "Hero": {
-        "Claim": "Chaque poinçon. Chaque changement. En direct."
+        "Claim": "Chaque poinçon. Chaque changement. En direct.",
+        "LiveNow": "En direct",
+        "NoLiveNow": "Aucun événement en direct pour le moment",
+        "NextEvent": "Prochain événement",
+        "WatchLive": "Suivre en direct",
+        "EventDetail": "Détail de l’événement",
+        "OtherLive": "Autres événements en direct",
+        "QuickLinks": "Liens rapides",
+        "Calendar": "Calendrier des événements",
+        "ResultsArchive": "Archives des résultats",
+        "ForOrganizers": "Pour les organisateurs"
+      },
+      "Sections": {
+        "Upcoming": "Prochains événements",
+        "Recent": "Résultats récents",
+        "Calendar": "Calendrier",
+        "Archive": "Archives",
+        "Events": "Événements"
+      },
+      "Organizers": {
+        "Eyebrow": "Pour les organisateurs",
+        "Title": "De l’inscription à la ligne d’arrivée.",
+        "Cta": "Créer un événement",
+        "Entries": {
+          "Title": "Inscriptions et paiements",
+          "Text": "Inscriptions en ligne, paiements par virement avec QR code et codes promo."
+        },
+        "Management": {
+          "Title": "Gestion de l’événement",
+          "Text": "Catégories, listes de départ, inscriptions tardives et changements de puce au même endroit, visibles immédiatement par les concurrents."
+        },
+        "Sync": {
+          "Title": "Synchronisation en direct",
+          "Text": "Résultats, temps intermédiaires et poinçons en ligne directement depuis le chronométrage, sans import manuel."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "Un écran de résultats autonome pour l’aréna."
+        }
+      },
+      "ViewMode": "Affichage",
+      "Map": {
+        "SearchArea": "Rechercher dans cette zone",
+        "ShowAll": "Afficher tous les événements",
+        "Locate": "Afficher ma position",
+        "LocateError": "Votre position n’est pas disponible.",
+        "ListLabel": "Événements sur la carte"
       }
     }
   },
