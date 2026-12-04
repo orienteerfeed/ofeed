@@ -77,6 +77,15 @@ already use the neutral "event" equivalent.
   generator: `docs/design/tools/cover-placeholder.mjs`.
 - AC-04: event discovery keeps the card, table and map views (map behind
   `ENABLE_MAP_VIEW`); map markers and popups follow the brand.
+- AC-04e: the map view is full-bleed: the map fills the page behind the
+  header, filters and event list; the list sits on the page background and
+  the map fades in from it (horizontal gradient from `--background`) and
+  under the toolbar (vertical gradient). Base map is desaturated: pale grey
+  with white streets in light theme, near-black with muted streets in dark
+  theme. Markers are round dots with a contrasting ring; the selected event
+  is a larger ring marker with its name; LIVE events use the live colour;
+  clusters show a count; the user's location is a blue dot with a halo.
+  A "search this area" action sits at the bottom of the map.
 - AC-04a: the landing page prioritises LIVE events, then upcoming events and
   recent results; the HeroScene illustration is removed; existing list, card
   and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag keep

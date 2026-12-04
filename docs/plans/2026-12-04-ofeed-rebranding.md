@@ -93,8 +93,10 @@
 - Added: QR badge (popover on desktop, bottom sheet on mobile) and ORIS badge
   in the event header; Czech copy uses "akce" instead of "závod" on the
   Split pages (Brand Exploration left as a historical record).
-- Open: map style reference ("Catch" app) requested from the user; Mapy.cz
-  tile styling options via `react-mapy` not yet verified.
+- Map view: full-bleed map with a fading edge (Catch-like), light and dark
+  screens. Open: whether Mapy.cz tiles via `react-mapy` offer a grey/dark map
+  style is unverified; fallback is a CSS filter (grayscale, brightness,
+  invert for dark) on the tile layer only, never on markers.
 - Not yet designed: checkout, sign-in/registration, profile, my events,
   notifications, organizer settings, insights, admin, error pages.
 

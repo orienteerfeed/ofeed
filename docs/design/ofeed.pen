@@ -41680,20 +41680,1118 @@
           "width": 1440,
           "height": 1080,
           "fill": "$s-bg",
-          "layout": "vertical",
+          "layout": "none",
           "children": [
             {
-              "id": "EYfzL",
-              "type": "ref",
-              "ref": "K30dY",
-              "name": "Header",
-              "width": "fill_container"
+              "type": "frame",
+              "id": "Gh2Re",
+              "x": 0,
+              "y": 64,
+              "name": "Map Canvas",
+              "clip": true,
+              "width": 1440,
+              "height": 1016,
+              "fill": "#F1F1F0",
+              "stroke": "$s-line",
+              "strokeWidth": {
+                "top": 1,
+                "right": 1,
+                "bottom": 1
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "D5SFRq",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Park",
+                  "geometry": "M40 60l210-20 50 150-180 40z",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "fill": "#E4E8E3",
+                  "width": 1440,
+                  "height": 1016
+                },
+                {
+                  "type": "path",
+                  "id": "g2K0W",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Park",
+                  "geometry": "M620 520l240-20 40 200-260 30z",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "fill": "#E4E8E3",
+                  "width": 1440,
+                  "height": 1016
+                },
+                {
+                  "type": "path",
+                  "id": "TIgUl",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Forest",
+                  "geometry": "M720 40l260-20 20 180-240 30z",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "fill": "#E1E6E0",
+                  "width": 1440,
+                  "height": 1016
+                },
+                {
+                  "type": "path",
+                  "id": "klNFs",
+                  "x": 0,
+                  "y": 0,
+                  "name": "River",
+                  "geometry": "M0 330c200-30 300 50 520 20s300-60 480-10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#D8E0E8",
+                  "strokeWidth": 14
+                },
+                {
+                  "type": "path",
+                  "id": "cAKSN",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 120l1000-20",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "f4XGZn",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 240l1000-10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "KcwML",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 470l1000-20",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "T9q1u2",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 600l1000 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "GyQoG",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 720l1000-20",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "pHTkh",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M140 0l-20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "dPENo",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M300 0l20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "svOIM",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M460 0l-20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "hC9Gz",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M620 0l20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "AFXZk",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M780 0l-20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "ZsrEN",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M900 0l30 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 7
+                },
+                {
+                  "type": "path",
+                  "id": "ClWhi",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Main Road",
+                  "geometry": "M0 420c250-20 420 10 600-20s280-20 400-10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 13
+                },
+                {
+                  "type": "path",
+                  "id": "uk5Co",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Main Road",
+                  "geometry": "M380 0c20 200-20 420 40 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 13
+                },
+                {
+                  "type": "text",
+                  "id": "fOg0z",
+                  "x": 677,
+                  "y": 526,
+                  "name": "Street Label",
+                  "rotation": -2,
+                  "fill": "#9A9DA2",
+                  "content": "BYSTRCKÁ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "F24iAf",
+                  "x": 569,
+                  "y": 156,
+                  "name": "Street Label",
+                  "rotation": -84,
+                  "fill": "#9A9DA2",
+                  "content": "KOMÍNSKÁ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "u501z",
+                  "x": 230,
+                  "y": 406,
+                  "name": "Street Label",
+                  "rotation": 4,
+                  "fill": "#9A9DA2",
+                  "content": "SVRATKA",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "Akmdq",
+                  "x": 922,
+                  "y": 307,
+                  "name": "Street Label",
+                  "fill": "#9A9DA2",
+                  "content": "PŘÍSTAVNÍ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "KDJIb",
+                  "x": 1220,
+                  "y": 300,
+                  "name": "Street Label",
+                  "fill": "#9A9DA2",
+                  "content": "LESNÁ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "frame",
+                  "id": "SZWr8",
+                  "x": 245,
+                  "y": 261,
+                  "name": "Pin Pražský žebříček",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cWb0N",
+                      "name": "Pin Label",
+                      "fill": "#0E0F12",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFFF",
+                        "blur": 4
+                      },
+                      "content": "7. 12.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Hjp70",
+                      "name": "Pin Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#0E0F12",
+                      "cornerRadius": 8,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AquTh",
+                  "x": 380,
+                  "y": 0,
+                  "name": "Route To Event",
+                  "width": 1440,
+                  "height": 1016,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "dP0WS",
+                      "x": 374.4,
+                      "y": 857.0871794871795,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "I6Ip7",
+                      "x": 374.4,
+                      "y": 845.2456876456877,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "yJeV7",
+                      "x": 374.4,
+                      "y": 833.4041958041959,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "RXoqO",
+                      "x": 374.4,
+                      "y": 821.5627039627041,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "xtvhZ",
+                      "x": 374.4,
+                      "y": 809.7212121212121,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "KqB1J",
+                      "x": 374.4,
+                      "y": 797.8797202797202,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "s1lYOf",
+                      "x": 374.4,
+                      "y": 786.0382284382285,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "n5UzLi",
+                      "x": 374.4,
+                      "y": 774.1967365967366,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "NTV6D",
+                      "x": 374.4,
+                      "y": 762.3552447552447,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "TvZpJ",
+                      "x": 374.4,
+                      "y": 750.5137529137529,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "geMWd",
+                      "x": 374.4,
+                      "y": 738.6722610722611,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "LuFI4",
+                      "x": 374.4,
+                      "y": 726.8307692307693,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "b0tEzm",
+                      "x": 388.08,
+                      "y": 721.9461538461538,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "SszFI",
+                      "x": 401.76,
+                      "y": 717.0615384615385,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "mKtea",
+                      "x": 415.44,
+                      "y": 712.1769230769231,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "kBXLN",
+                      "x": 429.12,
+                      "y": 707.2923076923078,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "gXzp9",
+                      "x": 434.15999999999997,
+                      "y": 692.3128205128205,
+                      "name": "Route Dot",
+                      "fill": "#0E0F12",
+                      "width": 4,
+                      "height": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vptrV",
+                  "x": 1008,
+                  "y": 195,
+                  "name": "Pin Silvestrovský běh",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NWDwd",
+                      "name": "Pin Label",
+                      "fill": "#0E0F12",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFFF",
+                        "blur": 4
+                      },
+                      "content": "28. 12.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k2qCqj",
+                      "name": "Pin Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#0E0F12",
+                      "cornerRadius": 8,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cEld6",
+                  "x": 1195,
+                  "y": 729,
+                  "name": "Pin Zimní pohár",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "IIsrO",
+                      "name": "Pin Label",
+                      "fill": "#0E0F12",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFFF",
+                        "blur": 4
+                      },
+                      "content": "16. 1.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wmiKi",
+                      "name": "Pin Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#0E0F12",
+                      "cornerRadius": 8,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kOdUQ",
+                  "x": 812,
+                  "y": 651,
+                  "name": "Pin Live Mistrovství",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tr99E",
+                      "name": "Pin Label",
+                      "fill": "#0E0F12",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFFF",
+                        "blur": 4
+                      },
+                      "content": "ŽIVĚ · 4. 12.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uBr8L",
+                      "name": "Pin Dot",
+                      "width": 18,
+                      "height": 18,
+                      "fill": "#E5484D",
+                      "cornerRadius": 9,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jF3qc",
+                  "x": 1007,
+                  "y": 781,
+                  "name": "Cluster 3",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qfb2y",
+                      "name": "Pin Dot",
+                      "width": 32,
+                      "height": 32,
+                      "fill": "#0E0F12",
+                      "cornerRadius": 16,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "evJAs",
+                          "name": "Pin Count",
+                          "fill": "#FFFFFF",
+                          "content": "3",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FaIdC",
+                  "x": 786,
+                  "y": 414,
+                  "name": "Pin Selected Zimní liga",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c3abk",
+                      "name": "Pin Label",
+                      "fill": "#0E0F12",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#FFFFFFFF",
+                        "blur": 4
+                      },
+                      "content": "Zimní liga Brno",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oNjC2",
+                      "name": "Pin Dot",
+                      "width": 26,
+                      "height": 26,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 13,
+                      "stroke": "#0E0F12",
+                      "strokeWidth": 5,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "B3VlER",
+                          "name": "Pin Core",
+                          "width": 8,
+                          "height": 8,
+                          "fill": "#0E0F12",
+                          "cornerRadius": 4
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KVup7",
+                  "x": 726,
+                  "y": 834,
+                  "name": "My Location",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "#1F6FEB26",
+                  "cornerRadius": 22,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zgDLB",
+                      "name": "Me Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#1F6FEB",
+                      "cornerRadius": 8,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 3
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ijhMz",
+                  "x": 864,
+                  "y": 482,
+                  "name": "Map Popup",
+                  "width": 300,
+                  "fill": "$s-raised",
+                  "cornerRadius": "$s-radius-lg",
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#0000001A",
+                    "offset": {
+                      "x": 0,
+                      "y": 4
+                    },
+                    "blur": 16
+                  },
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "id": "Y8Ley",
+                      "type": "ref",
+                      "ref": "qTsk0",
+                      "variant": {
+                        "state": "upcoming"
+                      },
+                      "name": "Popup Status"
+                    },
+                    {
+                      "type": "text",
+                      "id": "q42Ajc",
+                      "name": "Popup Name",
+                      "fill": "$s-ink",
+                      "content": "Zimní liga Brno – 4. kolo",
+                      "fontFamily": "$s-font",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lZyln",
+                      "name": "Popup Meta",
+                      "fill": "$s-muted",
+                      "content": "So 14. 12. · Brno, Bystrc · klasika",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Meapd",
+                      "name": "Popup Link",
+                      "fill": "$s-ink",
+                      "content": "Detail akce →",
+                      "fontFamily": "$s-font",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Jolh6",
+                  "x": 1368,
+                  "y": 876,
+                  "name": "Zoom Controls",
+                  "fill": "$s-raised",
+                  "cornerRadius": "$s-radius",
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Tp8Ep",
+                      "name": "Zoom plus",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "kFvwc",
+                          "name": "Zoom Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "B2nr7",
+                      "name": "Zoom minus",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "MKkqX",
+                          "name": "Zoom Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "minus",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tPBFS",
+                      "name": "Zoom locate",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "D6fFN",
+                          "name": "Zoom Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "locate",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "jIWDB",
+                  "x": 600,
+                  "y": 986,
+                  "name": "Map Attribution",
+                  "fill": "$s-muted",
+                  "content": "© Seznam.cz, OpenStreetMap",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "id": "S9yfsZ",
+                  "type": "ref",
+                  "ref": "gNxCL",
+                  "name": "Search This Area",
+                  "x": 1010,
+                  "y": 960,
+                  "height": 38,
+                  "cornerRadius": 19,
+                  "fill": "$s-raised",
+                  "stroke": "$s-line",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#0000001F",
+                    "offset": {
+                      "x": 0,
+                      "y": 4
+                    },
+                    "blur": 14
+                  },
+                  "descendants": {
+                    "rWt69": {
+                      "content": "Hledat v této oblasti",
+                      "fontSize": 13
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aiUIf",
+              "x": 0,
+              "y": 64,
+              "name": "Map Fade Left",
+              "width": 820,
+              "height": 1016,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 270,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#FCFCFCFF",
+                    "position": 0
+                  },
+                  {
+                    "color": "#FCFCFCFF",
+                    "position": 0.6
+                  },
+                  {
+                    "color": "#FCFCFCD9",
+                    "position": 0.72
+                  },
+                  {
+                    "color": "#FCFCFC00",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "frame",
+              "id": "CtEgM",
+              "x": 0,
+              "y": 64,
+              "name": "Map Fade Top",
+              "width": 1440,
+              "height": 200,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#FCFCFCFF",
+                    "position": 0
+                  },
+                  {
+                    "color": "#FCFCFCF0",
+                    "position": 0.55
+                  },
+                  {
+                    "color": "#FCFCFC00",
+                    "position": 1
+                  }
+                ]
+              }
             },
             {
               "type": "frame",
               "id": "u7Cj93",
+              "x": 0,
+              "y": 64,
               "name": "Events Head",
-              "width": "fill_container",
+              "width": 1440,
               "layout": "vertical",
               "gap": 20,
               "padding": [
@@ -42015,648 +43113,150 @@
             },
             {
               "type": "frame",
-              "id": "DUbVQ",
-              "name": "View Area",
-              "clip": true,
-              "width": "fill_container",
-              "height": "fill_container",
-              "padding": [
-                8,
-                48,
-                32,
-                48
-              ],
+              "id": "f878fA",
+              "x": 48,
+              "y": 232,
+              "name": "Map List",
+              "width": 440,
+              "fill": "#00000000",
+              "stroke": "#00000000",
+              "layout": "vertical",
               "children": [
                 {
-                  "type": "frame",
-                  "id": "f878fA",
-                  "name": "Map List",
-                  "clip": true,
-                  "width": 360,
-                  "height": "fill_container",
-                  "stroke": "$s-line",
-                  "strokeWidth": 1,
-                  "layout": "vertical",
-                  "children": [
-                    {
-                      "id": "Sk6d2",
-                      "type": "ref",
-                      "ref": "eCVMM",
-                      "name": "Map Row Pražský žebříček – noční",
-                      "width": "fill_container",
-                      "fill": "#00000000",
-                      "descendants": {
-                        "TZjrZ": {
-                          "content": "07"
-                        },
-                        "lUh6w": {
-                          "content": "PRO"
-                        },
-                        "SDTSr": {
-                          "content": "Pražský žebříček – noční"
-                        },
-                        "MFMOM": {
-                          "content": "Praha, Hostivař · sprint"
-                        },
-                        "wwJro": {
-                          "enabled": false
-                        }
-                      }
+                  "id": "Sk6d2",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Pražský žebříček – noční",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "07"
                     },
-                    {
-                      "id": "pIl1Q",
-                      "type": "ref",
-                      "ref": "eCVMM",
-                      "name": "Map Row Zimní liga Brno – 4. kolo",
-                      "width": "fill_container",
-                      "fill": "$s-surface",
-                      "descendants": {
-                        "TZjrZ": {
-                          "content": "14"
-                        },
-                        "lUh6w": {
-                          "content": "PRO"
-                        },
-                        "SDTSr": {
-                          "content": "Zimní liga Brno – 4. kolo"
-                        },
-                        "MFMOM": {
-                          "content": "Brno, Bystrc · klasika"
-                        },
-                        "wwJro": {
-                          "enabled": false
-                        }
-                      }
+                    "lUh6w": {
+                      "content": "PRO"
                     },
-                    {
-                      "id": "S5M4fa",
-                      "type": "ref",
-                      "ref": "eCVMM",
-                      "name": "Map Row Vánoční sprint Olomouc",
-                      "width": "fill_container",
-                      "fill": "#00000000",
-                      "descendants": {
-                        "TZjrZ": {
-                          "content": "21"
-                        },
-                        "lUh6w": {
-                          "content": "PRO"
-                        },
-                        "SDTSr": {
-                          "content": "Vánoční sprint Olomouc"
-                        },
-                        "MFMOM": {
-                          "content": "Olomouc · sprint"
-                        },
-                        "wwJro": {
-                          "enabled": false
-                        }
-                      }
+                    "SDTSr": {
+                      "content": "Pražský žebříček – noční"
                     },
-                    {
-                      "id": "KVS2q",
-                      "type": "ref",
-                      "ref": "eCVMM",
-                      "name": "Map Row Silvestrovský běh Hradec",
-                      "width": "fill_container",
-                      "fill": "#00000000",
-                      "descendants": {
-                        "TZjrZ": {
-                          "content": "28"
-                        },
-                        "lUh6w": {
-                          "content": "PRO"
-                        },
-                        "SDTSr": {
-                          "content": "Silvestrovský běh Hradec"
-                        },
-                        "MFMOM": {
-                          "content": "Hradec Králové"
-                        },
-                        "wwJro": {
-                          "enabled": false
-                        }
-                      }
+                    "MFMOM": {
+                      "content": "Praha, Hostivař · sprint"
                     },
-                    {
-                      "id": "P1olO",
-                      "type": "ref",
-                      "ref": "eCVMM",
-                      "name": "Map Row Zimní pohár Ostrava",
-                      "width": "fill_container",
-                      "fill": "#00000000",
-                      "descendants": {
-                        "TZjrZ": {
-                          "content": "16"
-                        },
-                        "lUh6w": {
-                          "content": "LED"
-                        },
-                        "SDTSr": {
-                          "content": "Zimní pohár Ostrava"
-                        },
-                        "MFMOM": {
-                          "content": "Ostrava, Bělský les"
-                        },
-                        "wwJro": {
-                          "enabled": false
-                        }
-                      }
+                    "wwJro": {
+                      "enabled": false
                     }
-                  ]
+                  }
                 },
                 {
-                  "type": "frame",
-                  "id": "Gh2Re",
-                  "name": "Map Canvas",
-                  "clip": true,
+                  "id": "pIl1Q",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Zimní liga Brno – 4. kolo",
                   "width": "fill_container",
-                  "height": "fill_container",
-                  "fill": "$s-sunk",
-                  "stroke": "$s-line",
-                  "strokeWidth": {
-                    "top": 1,
-                    "right": 1,
-                    "bottom": 1
-                  },
-                  "layout": "none",
-                  "children": [
-                    {
-                      "type": "ellipse",
-                      "id": "dQpLu",
-                      "x": 60,
-                      "y": 80,
-                      "name": "Forest Area",
-                      "fill": "$s-surface",
-                      "width": 260,
-                      "height": 180
+                  "fill": "$s-surface",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "14"
                     },
-                    {
-                      "type": "ellipse",
-                      "id": "kqm57",
-                      "x": 520,
-                      "y": 40,
-                      "name": "Forest Area",
-                      "fill": "$s-surface",
-                      "width": 300,
-                      "height": 220
+                    "lUh6w": {
+                      "content": "PRO"
                     },
-                    {
-                      "type": "ellipse",
-                      "id": "r0LesA",
-                      "x": 200,
-                      "y": 420,
-                      "name": "Forest Area",
-                      "fill": "$s-surface",
-                      "width": 340,
-                      "height": 240
+                    "SDTSr": {
+                      "content": "Zimní liga Brno – 4. kolo"
                     },
-                    {
-                      "type": "ellipse",
-                      "id": "IWErx",
-                      "x": 700,
-                      "y": 460,
-                      "name": "Forest Area",
-                      "fill": "$s-surface",
-                      "width": 260,
-                      "height": 200
+                    "MFMOM": {
+                      "content": "Brno, Bystrc · klasika"
                     },
-                    {
-                      "type": "path",
-                      "id": "b80I6",
-                      "x": 0,
-                      "y": 300,
-                      "name": "River",
-                      "geometry": "M0 120c200-60 320 30 520-30s300-70 480-20",
-                      "viewBox": [
-                        0,
-                        0,
-                        1000,
-                        160
-                      ],
-                      "width": 1000,
-                      "height": 160,
-                      "stroke": "$s-line-strong",
-                      "strokeWidth": 3
-                    },
-                    {
-                      "type": "path",
-                      "id": "dNilf",
-                      "x": 0,
-                      "y": 0,
-                      "name": "Road",
-                      "geometry": "M0 220l1000 140",
-                      "viewBox": [
-                        0,
-                        0,
-                        1000,
-                        780
-                      ],
-                      "width": 1000,
-                      "height": 780,
-                      "stroke": "$s-line",
-                      "strokeWidth": 2
-                    },
-                    {
-                      "type": "path",
-                      "id": "jJ8ke",
-                      "x": 0,
-                      "y": 0,
-                      "name": "Road",
-                      "geometry": "M380 0l80 780",
-                      "viewBox": [
-                        0,
-                        0,
-                        1000,
-                        780
-                      ],
-                      "width": 1000,
-                      "height": 780,
-                      "stroke": "$s-line",
-                      "strokeWidth": 2
-                    },
-                    {
-                      "type": "path",
-                      "id": "ZDQ1u",
-                      "x": 0,
-                      "y": 0,
-                      "name": "Road",
-                      "geometry": "M0 600c300-40 600 80 1000 0",
-                      "viewBox": [
-                        0,
-                        0,
-                        1000,
-                        780
-                      ],
-                      "width": 1000,
-                      "height": 780,
-                      "stroke": "$s-line",
-                      "strokeWidth": 2
-                    },
-                    {
-                      "type": "path",
-                      "id": "H6q0w",
-                      "x": 0,
-                      "y": 0,
-                      "name": "Road",
-                      "geometry": "M760 0l-120 780",
-                      "viewBox": [
-                        0,
-                        0,
-                        1000,
-                        780
-                      ],
-                      "width": 1000,
-                      "height": 780,
-                      "stroke": "$s-line",
-                      "strokeWidth": 2
-                    },
-                    {
-                      "type": "frame",
-                      "id": "wRiDI",
-                      "x": 180,
-                      "y": 220,
-                      "name": "Pin 7. 12.",
-                      "height": 30,
-                      "fill": "$s-raised",
-                      "cornerRadius": 15,
-                      "stroke": "$s-line-strong",
-                      "strokeWidth": 1,
-                      "gap": 6,
-                      "padding": [
-                        0,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "JGapm",
-                          "name": "Pin Label",
-                          "fill": "$s-ink",
-                          "content": "7. 12.",
-                          "fontFamily": "$s-font",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "b3Pno",
-                      "x": 560,
-                      "y": 330,
-                      "name": "Pin 14. 12.",
-                      "height": 30,
-                      "fill": "$s-ink",
-                      "cornerRadius": 15,
-                      "stroke": "$s-ink",
-                      "strokeWidth": 1,
-                      "gap": 6,
-                      "padding": [
-                        0,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "N0Ud7i",
-                          "name": "Pin Label",
-                          "fill": "$s-bg",
-                          "content": "14. 12.",
-                          "fontFamily": "$s-font",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "OfJ2R",
-                      "x": 700,
-                      "y": 170,
-                      "name": "Pin 21. 12.",
-                      "height": 30,
-                      "fill": "$s-raised",
-                      "cornerRadius": 15,
-                      "stroke": "$s-line-strong",
-                      "strokeWidth": 1,
-                      "gap": 6,
-                      "padding": [
-                        0,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "skecN",
-                          "name": "Pin Label",
-                          "fill": "$s-ink",
-                          "content": "21. 12.",
-                          "fontFamily": "$s-font",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "fcPLt",
-                      "x": 320,
-                      "y": 520,
-                      "name": "Pin 4. 12.",
-                      "height": 30,
-                      "fill": "$s-raised",
-                      "cornerRadius": 15,
-                      "stroke": "$s-line-strong",
-                      "strokeWidth": 1,
-                      "gap": 6,
-                      "padding": [
-                        0,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "ellipse",
-                          "id": "oYVIq",
-                          "name": "Pin Live",
-                          "fill": "$s-live",
-                          "width": 8,
-                          "height": 8
-                        },
-                        {
-                          "type": "text",
-                          "id": "VdTSO",
-                          "name": "Pin Label",
-                          "fill": "$s-ink",
-                          "content": "4. 12.",
-                          "fontFamily": "$s-font",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "EkUMo",
-                      "x": 820,
-                      "y": 560,
-                      "name": "Pin 16. 1.",
-                      "height": 30,
-                      "fill": "$s-raised",
-                      "cornerRadius": 15,
-                      "stroke": "$s-line-strong",
-                      "strokeWidth": 1,
-                      "gap": 6,
-                      "padding": [
-                        0,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "zakru",
-                          "name": "Pin Label",
-                          "fill": "$s-ink",
-                          "content": "16. 1.",
-                          "fontFamily": "$s-font",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ONsKp",
-                      "x": 470,
-                      "y": 640,
-                      "name": "Pin 3",
-                      "height": 30,
-                      "fill": "$s-raised",
-                      "cornerRadius": 15,
-                      "stroke": "$s-line-strong",
-                      "strokeWidth": 1,
-                      "gap": 6,
-                      "padding": [
-                        0,
-                        10
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "EPhcR",
-                          "name": "Pin Label",
-                          "fill": "$s-ink",
-                          "content": "3",
-                          "fontFamily": "$s-font",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ijhMz",
-                      "x": 600,
-                      "y": 380,
-                      "name": "Map Popup",
-                      "width": 300,
-                      "fill": "$s-raised",
-                      "cornerRadius": "$s-radius-lg",
-                      "stroke": "$s-line",
-                      "strokeWidth": 1,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#0000001A",
-                        "offset": {
-                          "x": 0,
-                          "y": 4
-                        },
-                        "blur": 16
-                      },
-                      "layout": "vertical",
-                      "gap": 8,
-                      "padding": 16,
-                      "children": [
-                        {
-                          "id": "Y8Ley",
-                          "type": "ref",
-                          "ref": "qTsk0",
-                          "variant": {
-                            "state": "upcoming"
-                          },
-                          "name": "Popup Status"
-                        },
-                        {
-                          "type": "text",
-                          "id": "q42Ajc",
-                          "name": "Popup Name",
-                          "fill": "$s-ink",
-                          "content": "Zimní liga Brno – 4. kolo",
-                          "fontFamily": "$s-font",
-                          "fontSize": 17,
-                          "fontWeight": "700"
-                        },
-                        {
-                          "type": "text",
-                          "id": "lZyln",
-                          "name": "Popup Meta",
-                          "fill": "$s-muted",
-                          "content": "So 14. 12. · Brno, Bystrc · klasika",
-                          "fontFamily": "$s-font",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "text",
-                          "id": "Meapd",
-                          "name": "Popup Link",
-                          "fill": "$s-ink",
-                          "content": "Detail akce →",
-                          "fontFamily": "$s-font",
-                          "fontSize": 14,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "Jolh6",
-                      "x": 940,
-                      "y": 20,
-                      "name": "Zoom Controls",
-                      "fill": "$s-raised",
-                      "cornerRadius": "$s-radius",
-                      "stroke": "$s-line",
-                      "strokeWidth": 1,
-                      "layout": "vertical",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "Tp8Ep",
-                          "name": "Zoom plus",
-                          "width": 40,
-                          "height": 40,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "kFvwc",
-                              "name": "Zoom Icon",
-                              "width": 17,
-                              "height": 17,
-                              "icon": "plus",
-                              "library": "lucide",
-                              "fill": "$s-ink"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "B2nr7",
-                          "name": "Zoom minus",
-                          "width": 40,
-                          "height": 40,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "MKkqX",
-                              "name": "Zoom Icon",
-                              "width": 17,
-                              "height": 17,
-                              "icon": "minus",
-                              "library": "lucide",
-                              "fill": "$s-ink"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "tPBFS",
-                          "name": "Zoom locate",
-                          "width": 40,
-                          "height": 40,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "D6fFN",
-                              "name": "Zoom Icon",
-                              "width": 17,
-                              "height": 17,
-                              "icon": "locate",
-                              "library": "lucide",
-                              "fill": "$s-ink"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "text",
-                      "id": "jIWDB",
-                      "x": 12,
-                      "y": 750,
-                      "name": "Map Attribution",
-                      "fill": "$s-muted",
-                      "content": "© Seznam.cz, OpenStreetMap",
-                      "fontFamily": "$s-font",
-                      "fontSize": 11,
-                      "fontWeight": "normal"
+                    "wwJro": {
+                      "enabled": false
                     }
-                  ]
+                  }
+                },
+                {
+                  "id": "S5M4fa",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Vánoční sprint Olomouc",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "21"
+                    },
+                    "lUh6w": {
+                      "content": "PRO"
+                    },
+                    "SDTSr": {
+                      "content": "Vánoční sprint Olomouc"
+                    },
+                    "MFMOM": {
+                      "content": "Olomouc · sprint"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "KVS2q",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Silvestrovský běh Hradec",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "28"
+                    },
+                    "lUh6w": {
+                      "content": "PRO"
+                    },
+                    "SDTSr": {
+                      "content": "Silvestrovský běh Hradec"
+                    },
+                    "MFMOM": {
+                      "content": "Hradec Králové"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "P1olO",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Zimní pohár Ostrava",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "16"
+                    },
+                    "lUh6w": {
+                      "content": "LED"
+                    },
+                    "SDTSr": {
+                      "content": "Zimní pohár Ostrava"
+                    },
+                    "MFMOM": {
+                      "content": "Ostrava, Bělský les"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
                 }
               ]
+            },
+            {
+              "id": "EYfzL",
+              "type": "ref",
+              "ref": "K30dY",
+              "name": "Header",
+              "width": 1440,
+              "x": 0,
+              "y": 0
             }
           ]
         },
@@ -47877,6 +48477,1599 @@
                   "fontWeight": "600"
                 }
               }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ZFyBq",
+          "x": 7700,
+          "y": 2700,
+          "name": "D · Events · Map · Dark",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 1080,
+          "fill": "$s-bg",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lQ3O5",
+              "x": 0,
+              "y": 64,
+              "name": "Map Canvas",
+              "clip": true,
+              "width": 1440,
+              "height": 1016,
+              "fill": "#17191D",
+              "stroke": "$s-line",
+              "strokeWidth": {
+                "top": 1,
+                "right": 1,
+                "bottom": 1
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "eifx6",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Park",
+                  "geometry": "M40 60l210-20 50 150-180 40z",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "fill": "#1C2620",
+                  "width": 1440,
+                  "height": 1016
+                },
+                {
+                  "type": "path",
+                  "id": "V4bz6",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Park",
+                  "geometry": "M620 520l240-20 40 200-260 30z",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "fill": "#1C2620",
+                  "width": 1440,
+                  "height": 1016
+                },
+                {
+                  "type": "path",
+                  "id": "o1LZ7",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Forest",
+                  "geometry": "M720 40l260-20 20 180-240 30z",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "fill": "#1A231D",
+                  "width": 1440,
+                  "height": 1016
+                },
+                {
+                  "type": "path",
+                  "id": "NHXvZ",
+                  "x": 0,
+                  "y": 0,
+                  "name": "River",
+                  "geometry": "M0 330c200-30 300 50 520 20s300-60 480-10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#1E2A38",
+                  "strokeWidth": 14
+                },
+                {
+                  "type": "path",
+                  "id": "tQ3DT",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 120l1000-20",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "qTjMg",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 240l1000-10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "tqQQ9",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 470l1000-20",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "R48HD",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 600l1000 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "I2dcn",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M0 720l1000-20",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "E8PFAM",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M140 0l-20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "R6lLk",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M300 0l20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "M0QWFR",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M460 0l-20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "ZnqR5",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M620 0l20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "rBsMJ",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M780 0l-20 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "j2FgW",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Street",
+                  "geometry": "M900 0l30 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#262930",
+                  "strokeWidth": 6
+                },
+                {
+                  "type": "path",
+                  "id": "E9USjo",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Main Road",
+                  "geometry": "M0 420c250-20 420 10 600-20s280-20 400-10",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#33363D",
+                  "strokeWidth": 11
+                },
+                {
+                  "type": "path",
+                  "id": "kZJIJ",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Main Road",
+                  "geometry": "M380 0c20 200-20 420 40 780",
+                  "viewBox": [
+                    0,
+                    0,
+                    1000,
+                    780
+                  ],
+                  "width": 1440,
+                  "height": 1016,
+                  "stroke": "#33363D",
+                  "strokeWidth": 11
+                },
+                {
+                  "type": "text",
+                  "id": "C1S0Km",
+                  "x": 677,
+                  "y": 526,
+                  "name": "Street Label",
+                  "rotation": -2,
+                  "fill": "#8C9097",
+                  "content": "BYSTRCKÁ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "LMlkD",
+                  "x": 569,
+                  "y": 156,
+                  "name": "Street Label",
+                  "rotation": -84,
+                  "fill": "#8C9097",
+                  "content": "KOMÍNSKÁ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "iIEvj",
+                  "x": 230,
+                  "y": 406,
+                  "name": "Street Label",
+                  "rotation": 4,
+                  "fill": "#8C9097",
+                  "content": "SVRATKA",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "ICeG9",
+                  "x": 922,
+                  "y": 307,
+                  "name": "Street Label",
+                  "fill": "#8C9097",
+                  "content": "PŘÍSTAVNÍ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "naSXu",
+                  "x": 1220,
+                  "y": 300,
+                  "name": "Street Label",
+                  "fill": "#8C9097",
+                  "content": "LESNÁ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "frame",
+                  "id": "V25rY",
+                  "x": 245,
+                  "y": 261,
+                  "name": "Pin Pražský žebříček",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kd53B",
+                      "name": "Pin Label",
+                      "fill": "#F5F5F5",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#000000CC",
+                        "blur": 4
+                      },
+                      "content": "7. 12.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R4ybux",
+                      "name": "Pin Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 8,
+                      "stroke": "#17191D",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "L6Qej8",
+                  "x": 380,
+                  "y": 0,
+                  "name": "Route To Event",
+                  "width": 1440,
+                  "height": 1016,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "m1MUs",
+                      "x": 374.4,
+                      "y": 857.0871794871795,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "okbTU",
+                      "x": 374.4,
+                      "y": 845.2456876456877,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "tiOfg",
+                      "x": 374.4,
+                      "y": 833.4041958041959,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "BxmgG",
+                      "x": 374.4,
+                      "y": 821.5627039627041,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "a9346W",
+                      "x": 374.4,
+                      "y": 809.7212121212121,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "eBFAQ",
+                      "x": 374.4,
+                      "y": 797.8797202797202,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "ARD08",
+                      "x": 374.4,
+                      "y": 786.0382284382285,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "u6Qj2",
+                      "x": 374.4,
+                      "y": 774.1967365967366,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "u9T0B",
+                      "x": 374.4,
+                      "y": 762.3552447552447,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "efEuq",
+                      "x": 374.4,
+                      "y": 750.5137529137529,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "lONzw",
+                      "x": 374.4,
+                      "y": 738.6722610722611,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "uahqk",
+                      "x": 374.4,
+                      "y": 726.8307692307693,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "HTkdV",
+                      "x": 388.08,
+                      "y": 721.9461538461538,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "j9WWVX",
+                      "x": 401.76,
+                      "y": 717.0615384615385,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "llLum",
+                      "x": 415.44,
+                      "y": 712.1769230769231,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "IyFGZ",
+                      "x": 429.12,
+                      "y": 707.2923076923078,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "WXZIt",
+                      "x": 434.15999999999997,
+                      "y": 692.3128205128205,
+                      "name": "Route Dot",
+                      "fill": "#F5F5F5",
+                      "width": 4,
+                      "height": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LogBF",
+                  "x": 1008,
+                  "y": 195,
+                  "name": "Pin Silvestrovský běh",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Kywnn",
+                      "name": "Pin Label",
+                      "fill": "#F5F5F5",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#000000CC",
+                        "blur": 4
+                      },
+                      "content": "28. 12.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EWNTg",
+                      "name": "Pin Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 8,
+                      "stroke": "#17191D",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vdLTW",
+                  "x": 1195,
+                  "y": 729,
+                  "name": "Pin Zimní pohár",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G7cSpS",
+                      "name": "Pin Label",
+                      "fill": "#F5F5F5",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#000000CC",
+                        "blur": 4
+                      },
+                      "content": "16. 1.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aplSp",
+                      "name": "Pin Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 8,
+                      "stroke": "#17191D",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "H4TRX",
+                  "x": 812,
+                  "y": 651,
+                  "name": "Pin Live Mistrovství",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sUT39",
+                      "name": "Pin Label",
+                      "fill": "#F5F5F5",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#000000CC",
+                        "blur": 4
+                      },
+                      "content": "ŽIVĚ · 4. 12.",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gkwZb",
+                      "name": "Pin Dot",
+                      "width": 18,
+                      "height": 18,
+                      "fill": "#E5484D",
+                      "cornerRadius": 9,
+                      "stroke": "#F5F5F5",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "U8PHLB",
+                  "x": 1007,
+                  "y": 781,
+                  "name": "Cluster 3",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qEE1J",
+                      "name": "Pin Dot",
+                      "width": 32,
+                      "height": 32,
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 16,
+                      "stroke": "#17191D",
+                      "strokeWidth": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oJuEJ",
+                          "name": "Pin Count",
+                          "fill": "#0E0F12",
+                          "content": "3",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eUmnf",
+                  "x": 786,
+                  "y": 414,
+                  "name": "Pin Selected Zimní liga",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "b9626C",
+                      "name": "Pin Label",
+                      "fill": "#F5F5F5",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#000000CC",
+                        "blur": 4
+                      },
+                      "content": "Zimní liga Brno",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W4ASE9",
+                      "name": "Pin Dot",
+                      "width": 26,
+                      "height": 26,
+                      "fill": "#17191D",
+                      "cornerRadius": 13,
+                      "stroke": "#F5F5F5",
+                      "strokeWidth": 5,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "y95JBF",
+                          "name": "Pin Core",
+                          "width": 8,
+                          "height": 8,
+                          "fill": "#F5F5F5",
+                          "cornerRadius": 4
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "n0N2d",
+                  "x": 726,
+                  "y": 834,
+                  "name": "My Location",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "#4C8DFF33",
+                  "cornerRadius": 22,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BDgf3",
+                      "name": "Me Dot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#4C8DFF",
+                      "cornerRadius": 8,
+                      "stroke": "#F5F5F5",
+                      "strokeWidth": 3
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tHw5b",
+                  "x": 864,
+                  "y": 482,
+                  "name": "Map Popup",
+                  "width": 300,
+                  "fill": "$s-raised",
+                  "cornerRadius": "$s-radius-lg",
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#0000001A",
+                    "offset": {
+                      "x": 0,
+                      "y": 4
+                    },
+                    "blur": 16
+                  },
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "id": "g98qc",
+                      "type": "ref",
+                      "ref": "qTsk0",
+                      "name": "Popup Status",
+                      "variant": {
+                        "state": "upcoming"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "Mj7CL",
+                      "name": "Popup Name",
+                      "fill": "$s-ink",
+                      "content": "Zimní liga Brno – 4. kolo",
+                      "fontFamily": "$s-font",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "bTk2b",
+                      "name": "Popup Meta",
+                      "fill": "$s-muted",
+                      "content": "So 14. 12. · Brno, Bystrc · klasika",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sv8ia",
+                      "name": "Popup Link",
+                      "fill": "$s-ink",
+                      "content": "Detail akce →",
+                      "fontFamily": "$s-font",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "R355C",
+                  "x": 1368,
+                  "y": 876,
+                  "name": "Zoom Controls",
+                  "fill": "#1F2126",
+                  "cornerRadius": "$s-radius",
+                  "stroke": "#33363D",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "B9uFiH",
+                      "name": "Zoom plus",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "mpoBf",
+                          "name": "Zoom Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "#F5F5F5"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "P14GI",
+                      "name": "Zoom minus",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "aaiWZ",
+                          "name": "Zoom Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "minus",
+                          "library": "lucide",
+                          "fill": "#F5F5F5"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hMqHo",
+                      "name": "Zoom locate",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "WjP04",
+                          "name": "Zoom Icon",
+                          "width": 17,
+                          "height": 17,
+                          "icon": "locate",
+                          "library": "lucide",
+                          "fill": "#F5F5F5"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "dEKv1",
+                  "x": 600,
+                  "y": 986,
+                  "name": "Map Attribution",
+                  "fill": "#8C9097",
+                  "content": "© Seznam.cz, OpenStreetMap",
+                  "fontFamily": "$s-font",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "id": "E6wpH",
+                  "type": "ref",
+                  "ref": "gNxCL",
+                  "name": "Search This Area",
+                  "x": 1010,
+                  "y": 960,
+                  "height": 38,
+                  "cornerRadius": 19,
+                  "fill": "$s-raised",
+                  "stroke": "$s-line",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#0000001F",
+                    "offset": {
+                      "x": 0,
+                      "y": 4
+                    },
+                    "blur": 14
+                  },
+                  "descendants": {
+                    "rWt69": {
+                      "content": "Hledat v této oblasti",
+                      "fontSize": 13
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FVII4",
+              "x": 0,
+              "y": 64,
+              "name": "Map Fade Left",
+              "width": 820,
+              "height": 1016,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 270,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#0C0D0FFF",
+                    "position": 0
+                  },
+                  {
+                    "color": "#0C0D0FFF",
+                    "position": 0.6
+                  },
+                  {
+                    "color": "#0C0D0FD9",
+                    "position": 0.72
+                  },
+                  {
+                    "color": "#0C0D0F00",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "frame",
+              "id": "tlOl8",
+              "x": 0,
+              "y": 64,
+              "name": "Map Fade Top",
+              "width": 1440,
+              "height": 200,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#0C0D0FFF",
+                    "position": 0
+                  },
+                  {
+                    "color": "#0C0D0FF0",
+                    "position": 0.55
+                  },
+                  {
+                    "color": "#0C0D0F00",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "frame",
+              "id": "lzYmi",
+              "x": 0,
+              "y": 64,
+              "name": "Events Head",
+              "width": 1440,
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                32,
+                48,
+                20,
+                48
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ErISv",
+                  "name": "Events Title",
+                  "fill": "$s-ink",
+                  "content": "Akce",
+                  "fontFamily": "$s-font",
+                  "fontSize": 40,
+                  "fontWeight": "700",
+                  "letterSpacing": -1.2
+                },
+                {
+                  "type": "frame",
+                  "id": "gIQ38",
+                  "name": "Events Toolbar",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "EXbQK",
+                      "type": "ref",
+                      "ref": "t4ReBv",
+                      "name": "Search",
+                      "width": 360
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RomJw",
+                      "name": "Time Filter",
+                      "height": 40,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "D1F6q",
+                          "name": "Seg Přehled",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u9H2ZG",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "Přehled",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "j0uHK",
+                          "name": "Seg Plánované",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": 3,
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "RaOCQ",
+                              "name": "Seg Label",
+                              "fill": "$s-ink",
+                              "content": "Plánované",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "me4U3",
+                          "name": "Seg Živě",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SvywP",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "Živě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WPU9k",
+                          "name": "Seg Nedávné",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UWtBg",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "Nedávné",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e9Hqza",
+                          "name": "Seg Vše",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LDZ6u",
+                              "name": "Seg Label",
+                              "fill": "$s-muted",
+                              "content": "Vše",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M3ti7",
+                      "name": "Toolbar Spacer",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c1vhaz",
+                      "name": "View Switch",
+                      "height": 40,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mkzxg",
+                          "name": "View Karty",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "D2BDW",
+                              "name": "View Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "layout-grid",
+                              "library": "lucide",
+                              "fill": "$s-muted"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cKwts",
+                              "name": "View Label",
+                              "fill": "$s-muted",
+                              "content": "Karty",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "j3J22d",
+                          "name": "View Tabulka",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 3,
+                          "stroke": "#00000000",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "oUaJ2",
+                              "name": "View Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "table-2",
+                              "library": "lucide",
+                              "fill": "$s-muted"
+                            },
+                            {
+                              "type": "text",
+                              "id": "vt1Ca",
+                              "name": "View Label",
+                              "fill": "$s-muted",
+                              "content": "Tabulka",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "eBy02",
+                          "name": "View Mapa",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": 3,
+                          "stroke": "$s-line",
+                          "strokeWidth": 1,
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "zoEIM",
+                              "name": "View Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "map",
+                              "library": "lucide",
+                              "fill": "$s-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "KrS1M",
+                              "name": "View Label",
+                              "fill": "$s-ink",
+                              "content": "Mapa",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cwEY4",
+              "x": 48,
+              "y": 232,
+              "name": "Map List",
+              "width": 440,
+              "fill": "#00000000",
+              "stroke": "#00000000",
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "f9v93g",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Pražský žebříček – noční",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "07"
+                    },
+                    "lUh6w": {
+                      "content": "PRO"
+                    },
+                    "SDTSr": {
+                      "content": "Pražský žebříček – noční"
+                    },
+                    "MFMOM": {
+                      "content": "Praha, Hostivař · sprint"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "sK2ZA",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Zimní liga Brno – 4. kolo",
+                  "width": "fill_container",
+                  "fill": "$s-surface",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "14"
+                    },
+                    "lUh6w": {
+                      "content": "PRO"
+                    },
+                    "SDTSr": {
+                      "content": "Zimní liga Brno – 4. kolo"
+                    },
+                    "MFMOM": {
+                      "content": "Brno, Bystrc · klasika"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "xUR6J",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Vánoční sprint Olomouc",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "21"
+                    },
+                    "lUh6w": {
+                      "content": "PRO"
+                    },
+                    "SDTSr": {
+                      "content": "Vánoční sprint Olomouc"
+                    },
+                    "MFMOM": {
+                      "content": "Olomouc · sprint"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "zNk42",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Silvestrovský běh Hradec",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "28"
+                    },
+                    "lUh6w": {
+                      "content": "PRO"
+                    },
+                    "SDTSr": {
+                      "content": "Silvestrovský běh Hradec"
+                    },
+                    "MFMOM": {
+                      "content": "Hradec Králové"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "J4Gkxb",
+                  "type": "ref",
+                  "ref": "eCVMM",
+                  "name": "Map Row Zimní pohár Ostrava",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "descendants": {
+                    "TZjrZ": {
+                      "content": "16"
+                    },
+                    "lUh6w": {
+                      "content": "LED"
+                    },
+                    "SDTSr": {
+                      "content": "Zimní pohár Ostrava"
+                    },
+                    "MFMOM": {
+                      "content": "Ostrava, Bělský les"
+                    },
+                    "wwJro": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "Onl4f",
+              "type": "ref",
+              "ref": "K30dY",
+              "name": "Header",
+              "width": 1440,
+              "x": 0,
+              "y": 0
             }
           ]
         }
