@@ -411,7 +411,12 @@
       },
       "ClassSelect": {
         "Title": "Sélectionner une catégorie",
-        "Description": "Choisissez une catégorie pour voir les résultats de l'événement."
+        "Description": "Choisissez une catégorie pour voir les résultats de l'événement.",
+        "AllCategories": "Toutes les catégories",
+        "ResizePanel": "Redimensionner le panneau",
+        "Categories": "Catégories",
+        "Filter": "Filtrer",
+        "NoMatches": "Aucune catégorie correspondante"
       },
       "ClubSelect": {
         "Title": "Sélectionner un club",
@@ -433,7 +438,31 @@
           "LegLoss": "+Relais",
           "Cumul": "Cumul.",
           "ErrorLoading": "Erreur lors du chargement des résultats"
-        }
+        },
+        "View": {
+          "Label": "Vue des résultats",
+          "Category": "Catégorie"
+        },
+        "RunnersCount_one": "{{count}} concurrent",
+        "RunnersCount_few": "{{count}} concurrents",
+        "RunnersCount_other": "{{count}} concurrents",
+        "ControlsCount_one": "{{count}} poste",
+        "ControlsCount_few": "{{count}} postes",
+        "ControlsCount_other": "{{count}} postes",
+        "ErrorLoading": "Impossible de charger les résultats",
+        "Columns": {
+          "Bib": "Dossard",
+          "Card": "Puce",
+          "Points": "Points"
+        },
+        "LateStart": "Départ tardif",
+        "FastestAtControl": "le plus rapide à ce poste",
+        "Running": "en course",
+        "Reconnecting": "Reconnexion, les données peuvent être obsolètes",
+        "LiveUpdated": "En direct · mis à jour {{ago}}",
+        "Updated": "Mis à jour {{ago}}",
+        "FinishedOf": "{{finished}} arrivés sur {{total}}",
+        "Print": "Imprimer"
       },
       "Splits": {
         "AllCompetitors": "Tous",
@@ -463,7 +492,14 @@
         "TooltipMajorDeviation": "Écart important : +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Écart significativement supérieur à la moyenne : +{{time}} ({{deviation}}σ)",
         "TooltipTimeLoss": "Perte de temps : +{{time}}",
-        "TooltipTimeLossDeviation": "Perte de temps : +{{time}} ({{deviation}}σ)"
+        "TooltipTimeLossDeviation": "Perte de temps : +{{time}} ({{deviation}}σ)",
+        "Finish": "Arrivée",
+        "Loss": "Écart",
+        "FinalLeg": "Dernier tronçon",
+        "ErrorLoadingTimes": "Impossible de charger les temps intermédiaires",
+        "NoClasses": "Aucune catégorie n'est disponible pour cet événement.",
+        "RelayComingSoon": "Les temps intermédiaires des relais arrivent bientôt.",
+        "Chart": "Graphique"
       },
       "Settings": {
         "Loading": "Loading event settings",
@@ -1007,6 +1043,14 @@
           "Club": "Club",
           "Time": "Temps",
           "Status": "Statut"
+        },
+        "Synced": "Synchronisé",
+        "SyncedAgo": "Synchronisé · {{ago}}",
+        "Place": "{{rank}}e place",
+        "Kind": {
+          "Result": "Résultat",
+          "DidNotStart": "Non partant",
+          "StatusChange": "Changement de statut"
         }
       },
       "Entries": {

@@ -60,7 +60,8 @@ test('pending runners keep status emojis while placed among confirmed finishers'
 for (const width of [320, 390, 402]) {
   test.describe(`${width}px compact results`, () => {
     test.use({ viewport: { width, height: 874 } });
-    for (const view of ['category', 'club', 'relay', 'live']) {
+    // The live feed list has its own mobile checks in results.spec.ts.
+    for (const view of ['category', 'club', 'relay']) {
       test(`${view} fits every mobile column inside the padded display`, async ({
         page,
       }) => {
@@ -68,11 +69,8 @@ for (const width of [320, 390, 402]) {
           `/e2e/fixtures/results-refresh.html?view=${view}&sticky&compact&ranking&class=H21`
         );
         await expect(page.locator('tbody tr').first()).toBeVisible();
-        if (view === 'club' || view === 'live') {
-          await page
-            .getByRole('button', { name: view === 'club' ? /Club/ : /Live/ })
-            .first()
-            .click();
+        if (view === 'club') {
+          await page.getByRole('button', { name: /Club/ }).first().click();
         }
         const table = page.locator('table').first();
         const geometry = await table.evaluate(element => {
@@ -116,32 +114,6 @@ for (const width of [320, 390, 402]) {
               .locator('[title]')
               .first()
           ).toHaveAttribute('title', 'Verylongsurnamewithmanycharacters Jan');
-        }
-        if (view === 'live') {
-          const categoryCell = table
-            .locator('tbody tr')
-            .first()
-            .locator('td')
-            .nth(2);
-          const categoryButton = categoryCell.getByRole('button', {
-            name: 'D35C',
-            exact: true,
-          });
-          await expect(categoryButton).toBeVisible();
-          const badgeFits = await categoryButton.evaluate(button => {
-            const cell = button.closest('td')!;
-            const badge = button.firstElementChild!;
-            const cellRect = cell.getBoundingClientRect();
-            const badgeRect = badge.getBoundingClientRect();
-            const styles = getComputedStyle(cell);
-            return (
-              badgeRect.left >=
-                cellRect.left + parseFloat(styles.paddingLeft) - 1 &&
-              badgeRect.right <=
-                cellRect.right - parseFloat(styles.paddingRight) + 1
-            );
-          });
-          expect(badgeFits).toBe(true);
         }
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth)
@@ -244,14 +216,23 @@ test('radio split shows subdued rank and loss to the control leader', async ({
     .locator('td[data-col="radio"]');
   await expect(leader).toHaveText('1:01(1)+0:00');
   await expect(runnerUp).toHaveText('1:02(2)+0:01');
-  await expect(runnerUp.locator('span').first()).toHaveClass(/font-medium/);
-  await expect(runnerUp.locator('span').nth(1)).toHaveClass(
-    /font-normal.*text-muted-foreground/
+  // The control leader is emphasised by weight and labelled, not by colour.
+  await expect(leader).toHaveAttribute('data-fastest', 'true');
+  await expect(leader.locator('[data-radio-time]')).toHaveAttribute(
+    'title',
+    'fastest at this control'
   );
-  await expect(runnerUp.locator('span').nth(2)).toHaveClass(
-    /md:ml-1.*md:inline/
+  await expect(runnerUp).not.toHaveAttribute('data-fastest');
+  const weight = (locator: typeof leader) =>
+    locator
+      .locator('[data-radio-time]')
+      .evaluate(span => Number(getComputedStyle(span).fontWeight));
+  expect(await weight(leader)).toBeGreaterThan(await weight(runnerUp));
+  await expect(runnerUp.locator('[data-radio-rank]')).toHaveText('(2)');
+  await expect(runnerUp.locator('[data-radio-loss]')).toHaveCSS(
+    'display',
+    'inline'
   );
-  await expect(runnerUp.locator('span').nth(2)).toHaveCSS('display', 'inline');
 
   // Long times and a three-digit rank must fit the actual visible cell,
   // not merely exist in textContent behind overflow:hidden.
@@ -287,7 +268,10 @@ test('radio split shows subdued rank and loss to the control leader', async ({
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
-    table.locator('tbody tr').nth(1).locator('td[data-col="radio"] span').nth(2)
+    table
+      .locator('tbody tr')
+      .nth(1)
+      .locator('td[data-col="radio"] [data-radio-loss]')
   ).toHaveCSS('display', 'block');
 });
 

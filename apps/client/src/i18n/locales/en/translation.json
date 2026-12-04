@@ -748,6 +748,14 @@
           "Club": "Club",
           "Time": "Time",
           "Status": "Status"
+        },
+        "Synced": "Synchronised",
+        "SyncedAgo": "Synchronised · {{ago}}",
+        "Place": "place {{rank}}",
+        "Kind": {
+          "Result": "Result",
+          "DidNotStart": "Did not start",
+          "StatusChange": "Status change"
         }
       },
       "Alert": {
@@ -1487,7 +1495,31 @@
           "GenericType": "ranking",
           "TooltipCounts": "This result counts towards the athlete's {{rankingType}}.",
           "TooltipDoesNotCount": "This result does not count towards the athlete's {{rankingType}}."
-        }
+        },
+        "View": {
+          "Label": "Results view",
+          "Category": "Category"
+        },
+        "RunnersCount_one": "{{count}} competitor",
+        "RunnersCount_few": "{{count}} competitors",
+        "RunnersCount_other": "{{count}} competitors",
+        "ControlsCount_one": "{{count}} control",
+        "ControlsCount_few": "{{count}} controls",
+        "ControlsCount_other": "{{count}} controls",
+        "ErrorLoading": "Error loading results",
+        "Columns": {
+          "Bib": "Bib",
+          "Card": "Card",
+          "Points": "Points"
+        },
+        "LateStart": "Late start",
+        "FastestAtControl": "fastest at this control",
+        "Running": "running",
+        "Reconnecting": "Reconnecting, data may be outdated",
+        "LiveUpdated": "Live · updated {{ago}}",
+        "Updated": "Updated {{ago}}",
+        "FinishedOf": "{{finished}} of {{total}} finished",
+        "Print": "Print"
       },
       "Splits": {
         "AllCompetitors": "All",
@@ -1559,7 +1591,13 @@
           "ScheduledPending": "Split times will be published at the configured time.",
           "ScheduledDescription": "Split times will be published at {{datetime}}.",
           "CountdownLabel": "Countdown to publication"
-        }
+        },
+        "Loss": "Loss",
+        "FinalLeg": "Final leg",
+        "ErrorLoadingTimes": "Error loading split times",
+        "NoClasses": "No categories are available for this event.",
+        "RelayComingSoon": "Relay split times are coming soon.",
+        "Chart": "Chart"
       },
       "Form": {
         "EventName": "Event name",
@@ -1888,7 +1926,12 @@
       },
       "ClassSelect": {
         "Title": "Select Class",
-        "Description": "Choose a class to view event results."
+        "Description": "Choose a class to view event results.",
+        "AllCategories": "All categories",
+        "ResizePanel": "Resize panel",
+        "Categories": "Categories",
+        "Filter": "Filter",
+        "NoMatches": "No matching category"
       },
       "ClubSelect": {
         "Title": "Select Club",

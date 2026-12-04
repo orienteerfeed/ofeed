@@ -249,13 +249,13 @@ const getLossDeviationLevel = (
 const getLossColorClass = (lossLevel: string): string => {
   switch (lossLevel) {
     case 'significant':
-      return 'bg-orange-50 border-orange-200 text-orange-800 dark:bg-orange-950/20 dark:border-orange-800 dark:text-orange-300';
+      return 'bg-warning/10 border-warning/40 text-warning';
     case 'major':
-      return 'bg-red-50 border-red-200 text-red-800 dark:bg-red-950/20 dark:border-red-800 dark:text-red-300';
+      return 'bg-error/10 border-error/40 text-error';
     case 'critical':
-      return 'bg-red-100 border-red-300 text-red-900 dark:bg-red-950/40 dark:border-red-900 dark:text-red-200';
+      return 'bg-error/20 border-error/70 text-error font-semibold';
     default:
-      return 'bg-muted/40 border-muted';
+      return 'bg-surface border-line';
   }
 };
 
@@ -559,7 +559,7 @@ export const SplitTable: React.FC<SplitTableProps> = ({
       <Alert
         severity="error"
         variant="outlined"
-        title="Error loading split times"
+        title={t('Pages.Event.Splits.ErrorLoadingTimes')}
       >
         {error instanceof Error ? error.message : String(error)}
       </Alert>
@@ -581,7 +581,7 @@ export const SplitTable: React.FC<SplitTableProps> = ({
       <TooltipProvider>
         <Card className="w-full">
           {/* Sorting Controls */}
-          <div className="p-2 sm:p-4 border-b bg-muted/20 flex flex-wrap items-center justify-between gap-2">
+          <div className="p-2 sm:p-4 border-b border-line bg-surface flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="hidden sm:inline text-sm text-muted-foreground">
                 {t('Pages.Event.Splits.SortedBy')}
@@ -643,7 +643,7 @@ export const SplitTable: React.FC<SplitTableProps> = ({
                 <col style={{ width: 'var(--split-data-width)' }} />
               </colgroup>
               <TableHeader>
-                <TableRow className="bg-muted/50">
+                <TableRow className="bg-surface">
                   {/* Position Column */}
                   <TableHead className="w-12 text-center">
                     <Button
@@ -669,7 +669,9 @@ export const SplitTable: React.FC<SplitTableProps> = ({
                       onClick={() => handleSort('time')}
                       className="h-8 font-medium hover:bg-muted"
                     >
-                      <span className="mr-1">Finish</span>
+                      <span className="mr-1">
+                        {t('Pages.Event.Splits.Finish')}
+                      </span>
                       {getSortIcon('time')}
                     </Button>
                   </TableHead>
@@ -682,7 +684,9 @@ export const SplitTable: React.FC<SplitTableProps> = ({
                       onClick={() => handleSort('loss')}
                       className="h-8 font-medium hover:bg-muted"
                     >
-                      <span className="mr-1">Loss</span>
+                      <span className="mr-1">
+                        {t('Pages.Event.Splits.Loss')}
+                      </span>
                       {getSortIcon('loss')}
                     </Button>
                   </TableHead>
@@ -696,8 +700,13 @@ export const SplitTable: React.FC<SplitTableProps> = ({
                         onClick={() => handleSort(`leg-${i}`)}
                         className="h-8 font-medium hover:bg-muted p-1"
                       >
-                        <span className="mr-1 text-xs">
-                          {i + 1} ({code})
+                        <span
+                          className="mr-1 text-xs tabular-nums"
+                          title={t('Pages.Event.Splits.SortFieldLeg', {
+                            number: i + 1,
+                          })}
+                        >
+                          {code}
                         </span>
                         {getSortIcon(`leg-${i}`)}
                       </Button>
@@ -713,11 +722,13 @@ export const SplitTable: React.FC<SplitTableProps> = ({
                         onClick={() => handleSort('final-leg')}
                         className="h-8 font-medium hover:bg-muted p-1"
                       >
-                        <span className="mr-1 text-xs">Final</span>
+                        <span className="mr-1 text-xs">
+                          {t('Pages.Event.Splits.FinalLeg')}
+                        </span>
                         {getSortIcon('final-leg')}
                       </Button>
                       <span className="text-muted-foreground font-normal">
-                        (Finish)
+                        ({t('Pages.Event.Splits.Finish')})
                       </span>
                     </div>
                   </TableHead>
@@ -742,28 +753,28 @@ export const SplitTable: React.FC<SplitTableProps> = ({
           </div>
 
           {/* Legend */}
-          <div className="p-4 border-t bg-muted/20">
+          <div className="p-4 border-t border-line bg-surface">
             <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-green-100 border border-green-300 rounded" />
+                <div className="w-3 h-3 bg-success/10 border border-success/40 rounded-sm" />
                 <span>{t('Pages.Event.Splits.LegendFastestLegTime')}</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-blue-100 border border-blue-300 rounded" />
+                <div className="w-3 h-3 bg-info/10 border border-info/40 rounded-sm" />
                 <span>{t('Pages.Event.Splits.LegendBestCumulativeTime')}</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-orange-100 border border-orange-300 rounded" />
+                <div className="w-3 h-3 bg-warning/10 border border-warning/40 rounded-sm" />
                 <span>
                   {t('Pages.Event.Splits.LegendSignificantDeviation')}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-red-100 border border-red-300 rounded" />
+                <div className="w-3 h-3 bg-error/10 border border-error/40 rounded-sm" />
                 <span>{t('Pages.Event.Splits.LegendMajorDeviation')}</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-red-200 border border-red-400 rounded" />
+                <div className="w-3 h-3 bg-error/20 border border-error/70 rounded-sm" />
                 <span>{t('Pages.Event.Splits.LegendCriticalDeviation')}</span>
               </div>
             </div>
@@ -806,7 +817,7 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
   const competitorStats = competitorLossStats[competitor.id];
 
   return (
-    <TableRow className="group hover:bg-muted/30 transition-colors">
+    <TableRow className="group hover:bg-surface transition-colors">
       <TableCell className="text-center font-medium">
         <Tooltip>
           <TooltipTrigger asChild>
@@ -847,11 +858,11 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
         </div>
       </TableCell>
 
-      <TableCell className="text-center font-mono text-sm font-medium">
+      <TableCell className="text-center tabular-nums text-sm font-semibold">
         {competitor.time ? formatSecondsToTime(competitor.time) : '-'}
       </TableCell>
 
-      <TableCell className="text-center font-mono text-sm">
+      <TableCell className="text-center tabular-nums text-sm">
         {competitor.loss && competitor.loss > 0 ? (
           <Badge variant="outline" className="text-xs font-medium">
             +{formatSecondsToTime(competitor.loss)}
@@ -895,15 +906,23 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div
+                    data-split-time="leg"
+                    data-state={
+                      isBestLeg
+                        ? 'fastest'
+                        : showLossWarning
+                          ? `loss-${lossLevel}`
+                          : undefined
+                    }
                     className={`
-                      flex flex-wrap items-baseline justify-center gap-x-1 font-mono text-sm whitespace-normal tabular-nums px-1.5 py-1 rounded border font-medium sm:px-2 sm:py-1.5
+                      flex flex-wrap items-baseline justify-center gap-x-1 text-sm whitespace-normal tabular-nums px-1.5 py-1 rounded-md border font-medium sm:px-2 sm:py-1.5
                       transition-colors
                       ${
                         isBestLeg
-                          ? 'bg-green-50 border-green-200 text-green-700 dark:bg-green-950/20 dark:border-green-800 dark:text-green-300'
+                          ? 'bg-success/10 border-success/40 text-success font-semibold'
                           : showLossWarning
                             ? getLossColorClass(lossLevel)
-                            : 'bg-muted/40 border-muted'
+                            : 'bg-surface border-line'
                       }
                     `}
                   >
@@ -922,12 +941,12 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
                     })}
                   </p>
                   {isBestLeg && (
-                    <p className="text-xs mt-1 text-green-600">
+                    <p className="text-xs mt-1 font-semibold">
                       {t('Pages.Event.Splits.TooltipFastestLeg')}
                     </p>
                   )}
                   {showLossWarning && competitorStats && (
-                    <p className="text-xs mt-1 text-red-600">
+                    <p className="text-xs mt-1 font-semibold">
                       {getLossTooltip(
                         t,
                         legLoss!,
@@ -956,13 +975,15 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div
+                    data-split-time="cumulative"
+                    data-state={isBestSplit ? 'leading' : undefined}
                     className={`
-                      flex flex-wrap items-baseline justify-center gap-x-1 font-mono text-sm whitespace-normal tabular-nums px-1.5 py-1 rounded border sm:px-2 sm:py-1.5
+                      flex flex-wrap items-baseline justify-center gap-x-1 text-sm whitespace-normal tabular-nums px-1.5 py-1 rounded-md border sm:px-2 sm:py-1.5
                       transition-colors
                       ${
                         isBestSplit
-                          ? 'bg-blue-50 border-blue-200 text-blue-700 dark:bg-blue-950/20 dark:border-blue-800 dark:text-blue-300'
-                          : 'bg-muted/20 border-muted/60'
+                          ? 'bg-info/10 border-info/40 text-info font-semibold'
+                          : 'bg-background border-line'
                       }
                     `}
                   >
@@ -983,7 +1004,7 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
                     })}
                   </p>
                   {isBestSplit && (
-                    <p className="text-xs mt-1 text-blue-600">
+                    <p className="text-xs mt-1 font-semibold">
                       {t('Pages.Event.Splits.TooltipLeadingAtPoint')}
                     </p>
                   )}
@@ -996,7 +1017,10 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
 
       {/* Final Leg */}
       <TableCell className="text-center p-2">
-        <div className="rounded border border-muted bg-muted/40 px-1.5 py-1 font-mono text-sm font-medium sm:px-2 sm:py-1.5">
+        <div
+          data-split-time="final"
+          className="rounded-md border border-line bg-surface px-1.5 py-1 tabular-nums text-sm font-medium sm:px-2 sm:py-1.5"
+        >
           {(() => {
             const lastSplitTime = competitor.splits.at(-1)?.time;
             const finishTime = competitor.time;
