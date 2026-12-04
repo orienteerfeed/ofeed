@@ -1,6 +1,12 @@
 import { cn } from '@/lib/utils';
 import type { UploadedFile } from '@/types/upload';
-import { Loader2, Upload, X } from 'lucide-react';
+import {
+  File as FileIcon,
+  Image as ImageIcon,
+  Loader2,
+  Upload,
+  X,
+} from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from '../../utils/toast';
@@ -296,18 +302,22 @@ export const DragDropContainer = ({
           {uploadedFiles.map((item, index) => (
             <div
               key={`${item.name}-${index}`}
-              className="space-y-3 rounded-md bg-slate-200 px-3 py-3.5"
+              className="space-y-3 rounded-xl border border-line bg-surface px-3 py-3.5"
             >
               <div className="flex justify-between">
                 <div className="flex w-[70%] items-center gap-2">
-                  <div className="text-[32px] text-[#5E62FF]">
-                    {item.type?.match(/^image\//i) ? 'image' : 'file'}
+                  <div className="text-ink-muted">
+                    {item.type?.match(/^image\//i) ? (
+                      <ImageIcon className="h-6 w-6" aria-hidden />
+                    ) : (
+                      <FileIcon className="h-6 w-6" aria-hidden />
+                    )}
                   </div>
                   <div className="space-y-1">
-                    <div className="text-xs font-medium text-gray-600 dark:text-gray-300">
+                    <div className="text-xs font-medium text-ink">
                       {item.name}
                     </div>
-                    <div className="text-[10px] font-medium text-gray-500">
+                    <div className="text-[10px] font-medium text-ink-muted tabular-nums">
                       {`${Math.floor(item.size / 1024)} KB`}
                     </div>
                   </div>
@@ -317,14 +327,14 @@ export const DragDropContainer = ({
                   <div className="space-y-1 text-right">
                     <button
                       type="button"
-                      className="text-[17px] text-gray-600 hover:text-gray-900 dark:text-gray-300"
+                      className="rounded-md text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ring"
                       onClick={() => onDelete(index)}
                       aria-label={t('Molecules.DragDrop.Delete') as string}
                       title={t('Molecules.DragDrop.Delete') as string}
                     >
                       <X className="h-4 w-4" aria-hidden />
                     </button>
-                    <div className="text-[10px] font-medium text-gray-500">
+                    <div className="text-[10px] font-medium text-success">
                       {t('Molecules.DragDrop.Done')}
                     </div>
                   </div>

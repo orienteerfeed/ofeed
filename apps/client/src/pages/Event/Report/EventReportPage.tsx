@@ -23,6 +23,7 @@ import type {
 import { useApi, useEvent } from '@/hooks';
 import { ENDPOINTS } from '@/lib/api/endpoints';
 import { applyTimeToDate } from '@/lib/date';
+import { buildPrintTableCss } from '@/lib/print-palette';
 import { MainPageLayout } from '@/templates/MainPageLayout';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
@@ -135,7 +136,7 @@ const presetFilterConfig: ReportFilterConfig[] = [
 ];
 
 export const EventReportPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { eventId } = useParams({ from: '/events/$eventId/report' });
   const api = useApi();
   const { event } = useEvent(eventId);
@@ -769,18 +770,12 @@ export const EventReportPage = () => {
         .replace(/'/g, '&#39;');
 
     const html = `<!doctype html>
-<html lang="cs">
+<html lang="${escapeHtml(i18n.language)}">
   <head>
     <meta charset="UTF-8" />
     <title>${escapeHtml(t('Pages.Event.Report.Title'))}</title>
     <style>
-      body { font-family: Arial, sans-serif; color: #111827; padding: 24px; }
-      h1 { font-size: 20px; margin-bottom: 8px; }
-      p { font-size: 12px; color: #4b5563; margin: 0 0 16px; }
-      table { width: 100%; border-collapse: collapse; font-size: 12px; }
-      th, td { border: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; }
-      th { background: #f3f4f6; font-weight: 600; }
-      tr:nth-child(even) td { background: #fafafa; }
+      ${buildPrintTableCss()}
       @media print { body { padding: 0; } }
     </style>
   </head>
@@ -937,14 +932,12 @@ export const EventReportPage = () => {
           <BackLink to={`/events/${eventId}`} />
           <div>
             {event?.name && (
-              <p className="text-sm font-medium text-muted-foreground">
-                {event.name}
-              </p>
+              <p className="text-sm font-medium text-ink-muted">{event.name}</p>
             )}
-            <h1 className="text-2xl font-semibold">
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
               {t('Pages.Event.Report.Title')}
             </h1>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-ink-muted">
               {t('Pages.Event.Report.Description')}
             </p>
           </div>
@@ -1028,7 +1021,12 @@ export const EventReportPage = () => {
                 <div className="sm:hidden">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button type="button" variant="outline" size="icon">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        aria-label={t('Pages.Event.Report.Buttons.MoreActions')}
+                      >
                         <MoreHorizontal className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
@@ -1057,7 +1055,9 @@ export const EventReportPage = () => {
           }
         />
 
-        <div className="text-sm text-muted-foreground">{lastUpdatedLabel}</div>
+        <div className="text-sm text-ink-muted tabular-nums">
+          {lastUpdatedLabel}
+        </div>
 
         <Dialog
           open={selectedCompetitorId !== null}
@@ -1112,7 +1112,7 @@ export const EventReportPage = () => {
                     columnOrder={dialogColumnOrder}
                     sortConfig={dialogSort}
                     onSort={handleDialogSort}
-                    headerClassName="bg-transparent"
+                    headerClassName="bg-surface"
                   />
                   <TableBody>
                     {selectedCompetitorChanges.map(item => {
@@ -1131,7 +1131,7 @@ export const EventReportPage = () => {
 
                       return (
                         <TableRow key={item.id}>
-                          <TableCell>
+                          <TableCell className="tabular-nums">
                             {new Date(item.createdAt).toLocaleString()}
                           </TableCell>
                           <TableCell>{typeLabel}</TableCell>

@@ -233,7 +233,8 @@
     "Admin": {
       "Common": {
         "Zone": "Admin Zone",
-        "Navigation": "Navigation"
+        "Navigation": "Navigation",
+        "ToggleSidebar": "Toggle sidebar"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -776,7 +777,8 @@
           "ExportPdf": "Export PDF",
           "ClearFilters": "Clear filters",
           "ShowProcessed": "Show processed",
-          "HideProcessed": "Hide processed"
+          "HideProcessed": "Hide processed",
+          "MoreActions": "More actions"
         },
         "Presets": {
           "CardChanges": "Card changes",
@@ -840,7 +842,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Page {{page}} of {{total}}",
           "Previous": "Previous page",
-          "Next": "Next page"
+          "Next": "Next page",
+          "Label": "Pagination"
         },
         "Table": {
           "Id": "ID",
@@ -851,7 +854,8 @@
           "Firstname": "Firstname",
           "PreviousValue": "Previous value",
           "NewValue": "New value",
-          "Origin": "Origin"
+          "Origin": "Origin",
+          "Processed": "Processed"
         },
         "ProcessedToast": {
           "Title": "Marked as processed",
@@ -865,7 +869,8 @@
           "Integration": "Processed by {{source}}",
           "System": "Processed by system: {{source}}",
           "Unknown": "Processed"
-        }
+        },
+        "RemoveFilter": "Remove filter {{filter}}"
       },
       "EntriesManage": {
         "Title": "Entry orders",
@@ -1397,7 +1402,10 @@
             "CopyHash": "Copy hash",
             "HashCopied": "Hash copied!"
           }
-        }
+        },
+        "Title": "Event settings",
+        "ErrorLoading": "Event settings could not be loaded: {{message}}",
+        "ShareUnsupported": "Sharing is not supported in this browser."
       },
       "Detail": {
         "EventInformation": "Event Information",
@@ -1818,7 +1826,11 @@
               "DeleteSuccess": "MeOS binding removed."
             }
           },
-          "ViewProject": "View project"
+          "ViewProject": "View project",
+          "CopyApiBaseUrl": "Copy API base URL",
+          "CopyEventId": "Copy event ID",
+          "ShowPassword": "Show password",
+          "HidePassword": "Hide password"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -2251,6 +2263,28 @@
       "Profile": "Profile",
       "About": "About",
       "SignIn": "Sign in"
+    },
+    "SportIdentReader": {
+      "Title": "SportIdent reader",
+      "Status": {
+        "Connected": "Connected to SportIdent reader",
+        "Connecting": "Connecting…",
+        "Error": "Connection failed",
+        "Disconnected": "Disconnected"
+      },
+      "Errors": {
+        "NotSupported": "WebUSB API is not supported in this browser. Please use Chrome, Edge or Opera."
+      },
+      "Connect": "Connect reader",
+      "Disconnect": "Disconnect reader",
+      "NotSupported": "WebUSB not supported",
+      "LatestPunch": "Latest punch"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Failed to load suggestions",
+      "Placeholder": "Start typing a club name…",
+      "Clear": "Clear",
+      "Selected": "Selected:"
     }
   },
   "Molecules": {
@@ -2298,6 +2332,21 @@
     },
     "SearchBox": {
       "SearchResults": "Search results"
+    },
+    "PasswordStrength": {
+      "Label": "Password strength",
+      "Levels": {
+        "VeryWeak": "Very weak",
+        "Weak": "Weak",
+        "Fair": "Fair",
+        "Good": "Good",
+        "Strong": "Strong",
+        "VeryStrong": "Very strong"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar of {{name}}",
+      "Image": "Profile picture of {{name}}"
     }
   },
   "Route": {

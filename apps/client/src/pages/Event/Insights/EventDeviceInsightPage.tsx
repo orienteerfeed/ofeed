@@ -268,7 +268,7 @@ function EventDevicePanel({
             {label('SettingsTitle')}
           </h2>
         ) : (
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             {label('Title')}
           </h1>
         )}

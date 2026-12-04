@@ -297,6 +297,9 @@
         "SaveDevice": "Enregistrer l’appareil",
         "DeviceHelp": "Configurez la connexion de l’unité. Son identifiant est réservé sur toute la plateforme.",
         "Error": "Impossible de terminer l’opération."
+      },
+      "Common": {
+        "ToggleSidebar": "Afficher ou masquer la barre latérale"
       }
     },
     "Profile": {
@@ -801,7 +804,10 @@
             "CopyHash": "Copier le hash",
             "HashCopied": "Hash copié !"
           }
-        }
+        },
+        "Title": "Paramètres de l'événement",
+        "ErrorLoading": "Impossible de charger les paramètres de l'événement : {{message}}",
+        "ShareUnsupported": "Le partage n'est pas pris en charge par ce navigateur."
       },
       "Integration": {
         "Card": {
@@ -847,7 +853,11 @@
             "Title": "Code QR OFeed",
             "Text": "Voici le code QR de l'événement OFeed pour associer votre application mobile O Checklist !"
           },
-          "ViewProject": "Voir le projet"
+          "ViewProject": "Voir le projet",
+          "CopyApiBaseUrl": "Copier l'URL de base de l'API",
+          "CopyEventId": "Copier l'identifiant de l'événement",
+          "ShowPassword": "Afficher le mot de passe",
+          "HidePassword": "Masquer le mot de passe"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -1357,6 +1367,18 @@
           "UpdateSuccess": "Les paramètres des inscriptions et résultats ont été mis à jour.",
           "UpdateFail": "Impossible de mettre à jour les paramètres des inscriptions et résultats."
         }
+      },
+      "Report": {
+        "Table": {
+          "Processed": "Traité"
+        },
+        "Pagination": {
+          "Label": "Pagination"
+        },
+        "RemoveFilter": "Supprimer le filtre {{filter}}",
+        "Buttons": {
+          "MoreActions": "Plus d’actions"
+        }
       }
     },
     "Checkout": {
@@ -1516,6 +1538,28 @@
       "Profile": "Profil",
       "About": "À propos",
       "SignIn": "Connexion"
+    },
+    "SportIdentReader": {
+      "Title": "Lecteur SportIdent",
+      "Status": {
+        "Connected": "Connecté au lecteur SportIdent",
+        "Connecting": "Connexion…",
+        "Error": "Échec de la connexion",
+        "Disconnected": "Déconnecté"
+      },
+      "Errors": {
+        "NotSupported": "Ce navigateur ne prend pas en charge l'API WebUSB. Utilisez Chrome, Edge ou Opera."
+      },
+      "Connect": "Connecter le lecteur",
+      "Disconnect": "Déconnecter le lecteur",
+      "NotSupported": "WebUSB non pris en charge",
+      "LatestPunch": "Dernier poinçonnage"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Impossible de charger les suggestions",
+      "Placeholder": "Commencez à saisir le nom du club…",
+      "Clear": "Effacer",
+      "Selected": "Sélectionné :"
     }
   },
   "Sessions": {
@@ -1745,5 +1789,22 @@
     "AresHint": "Recherchez par nom ou saisissez un identifiant d’entreprise tchèque à huit chiffres.",
     "AresResults": "Organisations ARES",
     "CountriesFailed": "Impossible de charger les pays. Veuillez recharger la page."
+  },
+  "Molecules": {
+    "PasswordStrength": {
+      "Label": "Robustesse du mot de passe",
+      "Levels": {
+        "VeryWeak": "Très faible",
+        "Weak": "Faible",
+        "Fair": "Moyen",
+        "Good": "Bon",
+        "Strong": "Fort",
+        "VeryStrong": "Très fort"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar de {{name}}",
+      "Image": "Photo de profil de {{name}}"
+    }
   }
 }

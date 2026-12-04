@@ -233,7 +233,8 @@
     "Admin": {
       "Common": {
         "Zone": "Adminbereich",
-        "Navigation": "Navigation"
+        "Navigation": "Navigation",
+        "ToggleSidebar": "Seitenleiste umschalten"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -1034,7 +1035,11 @@
           "Navigator": {
             "Title": "OFeed-QR-Code",
             "Text": "Hier ist der QR-Code für das OFeed-Event, um deine mobile App O Checklist zu koppeln!"
-          }
+          },
+          "CopyApiBaseUrl": "API-Basis-URL kopieren",
+          "CopyEventId": "Veranstaltungs-ID kopieren",
+          "ShowPassword": "Passwort anzeigen",
+          "HidePassword": "Passwort verbergen"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -1274,7 +1279,8 @@
           "ExportPdf": "PDF exportieren",
           "ClearFilters": "Filter zurücksetzen",
           "ShowProcessed": "Bearbeitete anzeigen",
-          "HideProcessed": "Bearbeitete ausblenden"
+          "HideProcessed": "Bearbeitete ausblenden",
+          "MoreActions": "Weitere Aktionen"
         },
         "Presets": {
           "CardChanges": "Chipänderungen",
@@ -1338,7 +1344,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Seite {{page}} von {{total}}",
           "Previous": "Vorherige Seite",
-          "Next": "Nächste Seite"
+          "Next": "Nächste Seite",
+          "Label": "Seitennavigation"
         },
         "Table": {
           "Id": "ID",
@@ -1349,7 +1356,8 @@
           "Firstname": "Vorname",
           "PreviousValue": "Vorheriger Wert",
           "NewValue": "Neuer Wert",
-          "Origin": "Herkunft"
+          "Origin": "Herkunft",
+          "Processed": "Bearbeitet"
         },
         "ProcessedToast": {
           "Title": "Als bearbeitet markiert",
@@ -1363,7 +1371,8 @@
           "Integration": "Bearbeitet von {{source}}",
           "System": "Vom System bearbeitet: {{source}}",
           "Unknown": "Bearbeitet"
-        }
+        },
+        "RemoveFilter": "Filter {{filter}} entfernen"
       },
       "Splits": {
         "AllCompetitors": "Alle",
@@ -1840,7 +1849,10 @@
             "CopyHash": "Hash kopieren",
             "HashCopied": "Hash kopiert!"
           }
-        }
+        },
+        "Title": "Veranstaltungseinstellungen",
+        "ErrorLoading": "Die Veranstaltungseinstellungen konnten nicht geladen werden: {{message}}",
+        "ShareUnsupported": "Teilen wird in diesem Browser nicht unterstützt."
       },
       "Entries": {
         "Enter": "Nachmelden",
@@ -2086,6 +2098,28 @@
       "Profile": "Profil",
       "About": "Über uns",
       "SignIn": "Anmelden"
+    },
+    "SportIdentReader": {
+      "Title": "SportIdent-Lesegerät",
+      "Status": {
+        "Connected": "Mit SportIdent-Lesegerät verbunden",
+        "Connecting": "Verbindung wird hergestellt…",
+        "Error": "Verbindung fehlgeschlagen",
+        "Disconnected": "Getrennt"
+      },
+      "Errors": {
+        "NotSupported": "Dieser Browser unterstützt die WebUSB-API nicht. Bitte verwende Chrome, Edge oder Opera."
+      },
+      "Connect": "Lesegerät verbinden",
+      "Disconnect": "Lesegerät trennen",
+      "NotSupported": "WebUSB nicht unterstützt",
+      "LatestPunch": "Letzter Stempel"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Vorschläge konnten nicht geladen werden",
+      "Placeholder": "Vereinsnamen eingeben…",
+      "Clear": "Leeren",
+      "Selected": "Ausgewählt:"
     }
   },
   "Molecules": {
@@ -2095,6 +2129,21 @@
       "Delete": "Löschen",
       "OrdDragAndDrop": "oder drag and drop",
       "Processing": "Wird verarbeitet..."
+    },
+    "PasswordStrength": {
+      "Label": "Passwortstärke",
+      "Levels": {
+        "VeryWeak": "Sehr schwach",
+        "Weak": "Schwach",
+        "Fair": "Mittel",
+        "Good": "Gut",
+        "Strong": "Stark",
+        "VeryStrong": "Sehr stark"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar von {{name}}",
+      "Image": "Profilbild von {{name}}"
     }
   },
   "Errors": {

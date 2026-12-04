@@ -4,11 +4,7 @@ import { motion } from 'motion/react';
 import React, { useEffect, useRef, useState } from 'react';
 
 type BadgeVariant =
-  | 'default'
-  | 'primary'
-  | 'success'
-  | 'warning'
-  | 'destructive';
+  'default' | 'primary' | 'success' | 'warning' | 'destructive';
 
 interface FloatingBadgeProps {
   title: string;
@@ -25,8 +21,8 @@ interface FloatingBadgeProps {
 const variantStyles: Record<BadgeVariant, string> = {
   default: 'bg-background/95 text-foreground border-border',
   primary: 'bg-primary/95 text-primary-foreground border-primary/20',
-  success: 'bg-green-500/95 text-white border-green-500/20',
-  warning: 'bg-amber-500/95 text-white border-amber-500/20',
+  success: 'bg-raised/95 text-success border-success/40',
+  warning: 'bg-raised/95 text-warning border-warning/40',
   destructive:
     'bg-destructive/95 text-destructive-foreground border-destructive/20',
 };
@@ -156,7 +152,7 @@ export const FloatingBadge: React.FC<FloatingBadgeProps> = ({
       className={cn(
         'fixed left-1/2 z-50',
         'backdrop-blur supports-[backdrop-filter]:bg-background/80',
-        'border shadow-lg shadow-black/5',
+        'border shadow-lg shadow-ink/5',
         'text-xs font-medium',
         'px-3 py-2 rounded-full',
         'flex items-center gap-2',

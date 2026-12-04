@@ -233,7 +233,8 @@
     "Admin": {
       "Common": {
         "Zone": "Admin zóna",
-        "Navigation": "Navigace"
+        "Navigation": "Navigace",
+        "ToggleSidebar": "Přepnout postranní panel"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -776,7 +777,8 @@
           "ExportPdf": "Export PDF",
           "ClearFilters": "Vyčistit filtry",
           "ShowProcessed": "Zobrazit zpracované",
-          "HideProcessed": "Skrýt zpracované"
+          "HideProcessed": "Skrýt zpracované",
+          "MoreActions": "Další akce"
         },
         "Presets": {
           "CardChanges": "Změny čipů",
@@ -840,7 +842,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Strana {{page}} z {{total}}",
           "Previous": "Předchozí stránka",
-          "Next": "Další stránka"
+          "Next": "Další stránka",
+          "Label": "Stránkování"
         },
         "Table": {
           "Id": "ID",
@@ -851,7 +854,8 @@
           "Firstname": "Jméno",
           "PreviousValue": "Původní hodnota",
           "NewValue": "Nová hodnota",
-          "Origin": "Původ"
+          "Origin": "Původ",
+          "Processed": "Zpracováno"
         },
         "ProcessedToast": {
           "Title": "Označeno jako zpracované",
@@ -865,7 +869,8 @@
           "Integration": "Zpracovala integrace {{source}}",
           "System": "Zpracoval systém: {{source}}",
           "Unknown": "Zpracováno"
-        }
+        },
+        "RemoveFilter": "Odebrat filtr {{filter}}"
       },
       "EntriesManage": {
         "Title": "Přihlášky",
@@ -1399,7 +1404,10 @@
             "CopyHash": "Kopírovat hash",
             "HashCopied": "Hash zkopírován!"
           }
-        }
+        },
+        "Title": "Nastavení akce",
+        "ErrorLoading": "Nastavení akce se nepodařilo načíst: {{message}}",
+        "ShareUnsupported": "Tento prohlížeč sdílení nepodporuje."
       },
       "Detail": {
         "EventInformation": "Informace o akci",
@@ -1821,7 +1829,11 @@
               "DeleteSuccess": "MeOS vazba byla odstraněna."
             }
           },
-          "ViewProject": "Zobrazit projekt"
+          "ViewProject": "Zobrazit projekt",
+          "CopyApiBaseUrl": "Kopírovat základní URL API",
+          "CopyEventId": "Kopírovat ID akce",
+          "ShowPassword": "Zobrazit heslo",
+          "HidePassword": "Skrýt heslo"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -2256,6 +2268,28 @@
       "Profile": "Profil",
       "About": "O nás",
       "SignIn": "Přihlásit"
+    },
+    "SportIdentReader": {
+      "Title": "Čtečka SportIdent",
+      "Status": {
+        "Connected": "Připojeno ke čtečce SportIdent",
+        "Connecting": "Připojování…",
+        "Error": "Připojení se nezdařilo",
+        "Disconnected": "Odpojeno"
+      },
+      "Errors": {
+        "NotSupported": "Tento prohlížeč nepodporuje WebUSB API. Použijte Chrome, Edge nebo Operu."
+      },
+      "Connect": "Připojit čtečku",
+      "Disconnect": "Odpojit čtečku",
+      "NotSupported": "WebUSB není podporováno",
+      "LatestPunch": "Poslední ražení"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Nepodařilo se načíst návrhy",
+      "Placeholder": "Začněte psát název klubu…",
+      "Clear": "Vymazat",
+      "Selected": "Vybráno:"
     }
   },
   "Molecules": {
@@ -2303,6 +2337,21 @@
     },
     "SearchBox": {
       "SearchResults": "Výsledky hledání"
+    },
+    "PasswordStrength": {
+      "Label": "Síla hesla",
+      "Levels": {
+        "VeryWeak": "Velmi slabé",
+        "Weak": "Slabé",
+        "Fair": "Průměrné",
+        "Good": "Dobré",
+        "Strong": "Silné",
+        "VeryStrong": "Velmi silné"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar uživatele {{name}}",
+      "Image": "Profilový obrázek {{name}}"
     }
   },
   "Route": {

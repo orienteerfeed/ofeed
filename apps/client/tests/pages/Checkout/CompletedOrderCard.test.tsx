@@ -73,7 +73,9 @@ describe('free order confirmation', () => {
         screen.queryByText('Pages.Checkout.CashPayment.Title')
       ).not.toBeInTheDocument();
       expect(screen.queryByRole('link')).not.toBeInTheDocument();
-      expect(document.querySelector('canvas, svg')).toBeNull();
+      expect(
+        document.querySelector('canvas, svg:not([aria-hidden="true"])')
+      ).toBeNull();
     }
   );
 

@@ -226,7 +226,7 @@ export function EntryReportDetails({
             </div>
           )}
           <Table aria-label={r('PaymentMethods')}>
-            <TableHeader>
+            <TableHeader className="bg-surface">
               <TableRow>
                 <TableHead>{r('PaymentMethod')}</TableHead>
                 <TableHead>{r('Orders')}</TableHead>
@@ -290,7 +290,7 @@ export function EntryReportDetails({
             </div>
           )}
           <Table aria-label={r('Categories')}>
-            <TableHeader>
+            <TableHeader className="bg-surface">
               <TableRow>
                 <TableHead>{r('Class')}</TableHead>
                 <TableHead>{r('Competitors')}</TableHead>
@@ -315,7 +315,7 @@ export function EntryReportDetails({
         </h2>
         <p className="text-sm text-muted-foreground">{r('PriceNote')}</p>
         <Table aria-label={r('EntryList')}>
-          <TableHeader>
+          <TableHeader className="bg-surface">
             <TableRow>
               {[
                 'ReceivedAt',
@@ -365,7 +365,7 @@ export function EntryReportDetails({
                     </div>
                   )}
                 </TableCell>
-                <TableCell className="font-mono">
+                <TableCell className="tabular-nums">
                   {row.order.paymentReference}
                 </TableCell>
               </TableRow>
