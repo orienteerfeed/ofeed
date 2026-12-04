@@ -114,6 +114,17 @@ describe('SignInPage', () => {
     expect(state.navigate).toHaveBeenCalledWith({ to: '/' });
   });
 
+  it('associates the e-mail and password labels with their inputs', async () => {
+    await renderWithRouter(<SignInPage />, { initialPath: '/auth/signin' });
+    const email = screen.getByLabelText('Email');
+    expect(email).toBe(screen.getByPlaceholderText('newman@example.com'));
+    type(email, 'a@b.cz');
+    expect(await screen.findByLabelText('Password')).toHaveAttribute(
+      'type',
+      'password'
+    );
+  });
+
   it('shows a toast when sign-in fails', async () => {
     state.mutate.mockRejectedValue(new Error('Bad credentials'));
     await renderWithRouter(<SignInPage />, { initialPath: '/auth/signin' });
@@ -202,6 +213,15 @@ describe('ForgotPasswordPage', () => {
     expect(
       screen.getByRole('link', { name: 'Back to sign in' })
     ).toHaveAttribute('href', '/auth/signin');
+  });
+
+  it('labels the e-mail input', async () => {
+    await renderWithRouter(<ForgotPasswordPage />, {
+      initialPath: '/auth/forgot-password',
+    });
+    expect(screen.getByLabelText('Email')).toBe(
+      screen.getByPlaceholderText('newman@example.com')
+    );
   });
 
   it('shows a toast when the request fails', async () => {

@@ -197,6 +197,7 @@ export const SignInPage = () => {
           <Field
             form={form}
             name="email"
+            id="email"
             type="email"
             placeholder={t('Pages.Auth.User.Placeholder.Email')}
             autoCapitalize="none"
@@ -217,6 +218,7 @@ export const SignInPage = () => {
             <Field
               form={form}
               name="password"
+              id="password"
               type="password"
               placeholder={t('Pages.Auth.User.Placeholder.Password')}
               autoCapitalize="none"

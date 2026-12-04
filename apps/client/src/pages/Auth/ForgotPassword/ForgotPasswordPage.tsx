@@ -133,6 +133,7 @@ export const ForgotPasswordPage = () => {
           <Field
             form={form}
             name="email"
+            id="email"
             type="email"
             placeholder={t('Pages.Auth.User.Placeholder.Email')}
             autoCapitalize="none"

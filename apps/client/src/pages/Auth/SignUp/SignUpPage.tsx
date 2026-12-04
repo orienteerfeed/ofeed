@@ -232,6 +232,7 @@ export const SignUpPage = () => {
               <Field
                 form={form}
                 name="firstName"
+                id="firstName"
                 type="text"
                 placeholder={t('Pages.Auth.User.Placeholder.Firstname')}
                 autoComplete="given-name"
@@ -247,6 +248,7 @@ export const SignUpPage = () => {
               <Field
                 form={form}
                 name="lastName"
+                id="lastName"
                 type="text"
                 placeholder={t('Pages.Auth.User.Placeholder.Lastname')}
                 autoComplete="family-name"
@@ -265,6 +267,7 @@ export const SignUpPage = () => {
             <Field
               form={form}
               name="email"
+              id="email"
               type="email"
               placeholder={t('Pages.Auth.User.Placeholder.Email')}
               autoCapitalize="none"
@@ -284,6 +287,7 @@ export const SignUpPage = () => {
             <Field
               form={form}
               name="club"
+              id="club"
               type="text"
               placeholder={t('Pages.Auth.User.Placeholder.Club')}
               autoComplete="organization"
@@ -303,6 +307,7 @@ export const SignUpPage = () => {
                     <Field
                       form={form}
                       name="password"
+                      id="password"
                       type="password"
                       placeholder={t('Pages.Auth.User.Placeholder.Password')}
                       autoCapitalize="none"
@@ -330,6 +335,7 @@ export const SignUpPage = () => {
               <Field
                 form={form}
                 name="confirmPassword"
+                id="confirmPassword"
                 type="password"
                 placeholder={t(
                   'Pages.Auth.User.Placeholder.PasswordConfirmation'

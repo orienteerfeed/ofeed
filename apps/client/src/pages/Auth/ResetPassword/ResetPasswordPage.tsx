@@ -173,6 +173,7 @@ export const ResetPasswordPage = () => {
             <Field
               form={form}
               name="password"
+              id="password"
               type="password"
               placeholder={t('Pages.Auth.User.Placeholder.NewPassword')}
               autoCapitalize="none"
@@ -200,6 +201,7 @@ export const ResetPasswordPage = () => {
             <Field
               form={form}
               name="passwordConfirmation"
+              id="passwordConfirmation"
               type="password"
               placeholder={t(
                 'Pages.Auth.User.Placeholder.PasswordConfirmation'
