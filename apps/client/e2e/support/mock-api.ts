@@ -82,6 +82,12 @@ export async function mockApi(page: Page, options: MockApiOptions = {}) {
     { theme: options.theme ?? 'light', language: options.language ?? 'cs' }
   );
 
+  // Third-party analytics: never send real hits from tests, and do not let a
+  // slow external script delay the page load event.
+  await page.route(/^https:\/\/analytics\./, route =>
+    route.fulfill({ status: 204, body: '' })
+  );
+
   await page.route(/\/graphql(\?.*)?$/, async route => {
     const request = route.request();
     if (request.method() !== 'POST') return route.fulfill({ status: 204 });
@@ -122,7 +128,9 @@ export async function mockApi(page: Page, options: MockApiOptions = {}) {
     }
     if (path === '/auth/logout') return json(route, { results: { data: {} } });
     if (path === '/auth/sso/providers') {
-      return json(route, { data: { providers: ['google', 'oris'] } });
+      return json(route, {
+        results: { data: { providers: ['google', 'oris'] } },
+      });
     }
     return json(route, { results: { data: null } });
   });
