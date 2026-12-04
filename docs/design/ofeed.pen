@@ -25891,9 +25891,9 @@
                   "id": "SryjT",
                   "name": "Tab Výsledky",
                   "height": "fill_container",
-                  "stroke": "$s-line",
+                  "stroke": "$s-ink",
                   "strokeWidth": {
-                    "bottom": 1
+                    "bottom": 2
                   },
                   "alignItems": "center",
                   "children": [
@@ -25926,6 +25926,125 @@
                       "fontFamily": "$s-font",
                       "fontSize": 15,
                       "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "e94nP",
+              "name": "Results Mode Bar",
+              "width": "fill_container",
+              "padding": [
+                10,
+                16,
+                0,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "V4aBGm",
+                  "name": "Results Mode",
+                  "width": "fill_container",
+                  "height": 36,
+                  "fill": "$s-surface",
+                  "cornerRadius": "$s-radius",
+                  "gap": 2,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L46XOr",
+                      "name": "Mode Kategorie",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aIe2B",
+                          "name": "Mode Label",
+                          "fill": "$s-ink",
+                          "content": "Kategorie",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NQpo1",
+                      "name": "Mode Klub",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZsGcF",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Klub",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ID0zf",
+                      "name": "Mode Živě",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "Kl4ZF",
+                          "name": "Mode Live Dot",
+                          "fill": "$s-live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "A4IM3",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Živě",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -26714,9 +26833,9 @@
                   "id": "T5sLuZ",
                   "name": "Tab Výsledky",
                   "height": "fill_container",
-                  "stroke": "$s-line",
+                  "stroke": "$s-ink",
                   "strokeWidth": {
-                    "bottom": 1
+                    "bottom": 2
                   },
                   "alignItems": "center",
                   "children": [
@@ -26749,6 +26868,125 @@
                       "fontFamily": "$s-font",
                       "fontSize": 15,
                       "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gGdOj",
+              "name": "Results Mode Bar",
+              "width": "fill_container",
+              "padding": [
+                10,
+                16,
+                0,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GgjTm",
+                  "name": "Results Mode",
+                  "width": "fill_container",
+                  "height": 36,
+                  "fill": "$s-surface",
+                  "cornerRadius": "$s-radius",
+                  "gap": 2,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ftMM5",
+                      "name": "Mode Kategorie",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "r7MZRL",
+                          "name": "Mode Label",
+                          "fill": "$s-ink",
+                          "content": "Kategorie",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "T4PoXA",
+                      "name": "Mode Klub",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "vu0DN",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Klub",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "PW8RI",
+                      "name": "Mode Živě",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "MirRv",
+                          "name": "Mode Live Dot",
+                          "fill": "$s-live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "Nkkpg",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Živě",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -27547,9 +27785,9 @@
                   "id": "U4BkkJ",
                   "name": "Tab Mezičasy",
                   "height": "fill_container",
-                  "stroke": "$s-line",
+                  "stroke": "$s-ink",
                   "strokeWidth": {
-                    "bottom": 1
+                    "bottom": 2
                   },
                   "alignItems": "center",
                   "children": [
@@ -30897,6 +31135,7 @@
                     "bottom": 1
                   },
                   "gap": 32,
+                  "alignItems": "center",
                   "children": [
                     {
                       "type": "frame",
@@ -30923,9 +31162,9 @@
                       "id": "ntqtP",
                       "name": "Tab Výsledky",
                       "height": "fill_container",
-                      "stroke": "$s-line",
+                      "stroke": "$s-ink",
                       "strokeWidth": {
-                        "bottom": 1
+                        "bottom": 2
                       },
                       "alignItems": "center",
                       "children": [
@@ -30958,6 +31197,114 @@
                           "fontFamily": "$s-font",
                           "fontSize": 16,
                           "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sNLpU",
+                      "name": "Tabs Spacer",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DgcvK",
+                      "name": "Results Mode",
+                      "height": 34,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "gap": 2,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "yy9rX",
+                          "name": "Mode Kategorie",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "A1vxW",
+                              "name": "Mode Label",
+                              "fill": "$s-ink",
+                              "content": "Kategorie",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "b8oqV",
+                          "name": "Mode Klub",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "NiFlP",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Klub",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AIpc3",
+                          "name": "Mode Živě",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "WRufe",
+                              "name": "Mode Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "bdMtq",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Živě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -34560,6 +34907,7 @@
                     "bottom": 1
                   },
                   "gap": 32,
+                  "alignItems": "center",
                   "children": [
                     {
                       "type": "frame",
@@ -34586,9 +34934,9 @@
                       "id": "UKnhm",
                       "name": "Tab Výsledky",
                       "height": "fill_container",
-                      "stroke": "$s-line",
+                      "stroke": "$s-ink",
                       "strokeWidth": {
-                        "bottom": 1
+                        "bottom": 2
                       },
                       "alignItems": "center",
                       "children": [
@@ -34621,6 +34969,114 @@
                           "fontFamily": "$s-font",
                           "fontSize": 16,
                           "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KHU7p",
+                      "name": "Tabs Spacer",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ynbIs",
+                      "name": "Results Mode",
+                      "height": 34,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "gap": 2,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ZnTQA",
+                          "name": "Mode Kategorie",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ofBZu",
+                              "name": "Mode Label",
+                              "fill": "$s-ink",
+                              "content": "Kategorie",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Mjx5w",
+                          "name": "Mode Klub",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UYyl2",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Klub",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ISYiE",
+                          "name": "Mode Živě",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "UPr5B",
+                              "name": "Mode Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "vPHTx",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Živě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -36510,7 +36966,7 @@
           "id": "Hy7V3",
           "x": 2820,
           "y": 0,
-          "name": "M · Event Live Feed · Light",
+          "name": "M · Results · Živě · Light",
           "theme": {
             "mode": "light"
           },
@@ -36690,38 +37146,6 @@
                       "content": "Info",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "MeASs",
-                  "name": "Tab Živě",
-                  "height": "fill_container",
-                  "stroke": "$s-ink",
-                  "strokeWidth": {
-                    "bottom": 2
-                  },
-                  "gap": 6,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "ellipse",
-                      "id": "ENuh4",
-                      "name": "Tab Live Dot",
-                      "fill": "$s-live",
-                      "width": 7,
-                      "height": 7
-                    },
-                    {
-                      "type": "text",
-                      "id": "AygST",
-                      "name": "Tab Label",
-                      "fill": "$s-ink",
-                      "content": "Živě",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
                       "fontWeight": "600"
                     }
                   ]
@@ -36731,18 +37155,21 @@
                   "id": "c0N9kX",
                   "name": "Tab Výsledky",
                   "height": "fill_container",
-                  "stroke": "#00000000",
+                  "stroke": "$s-ink",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
                   "alignItems": "center",
                   "children": [
                     {
                       "type": "text",
                       "id": "cOJ9f",
                       "name": "Tab Label",
-                      "fill": "$s-muted",
+                      "fill": "$s-ink",
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "500"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -36762,7 +37189,126 @@
                       "content": "Mezičasy",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "500"
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MVwxv",
+              "name": "Results Mode Bar",
+              "width": "fill_container",
+              "padding": [
+                10,
+                16,
+                0,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "R8NSO",
+                  "name": "Results Mode",
+                  "width": "fill_container",
+                  "height": 36,
+                  "fill": "$s-surface",
+                  "cornerRadius": "$s-radius",
+                  "gap": 2,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "kSyDu",
+                      "name": "Mode Kategorie",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RYHzr",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Kategorie",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "PUL3N",
+                      "name": "Mode Klub",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "B6QMSv",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Klub",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Hd2aI",
+                      "name": "Mode Živě",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "m1ml9f",
+                          "name": "Mode Live Dot",
+                          "fill": "$s-live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "mgatz",
+                          "name": "Mode Label",
+                          "fill": "$s-ink",
+                          "content": "Živě",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -37179,7 +37725,7 @@
           "id": "Z7qz1Z",
           "x": 3290,
           "y": 0,
-          "name": "M · Event Live Feed · Dark",
+          "name": "M · Results · Živě · Dark",
           "theme": {
             "mode": "dark"
           },
@@ -37369,38 +37915,6 @@
                       "content": "Info",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "F36Okk",
-                  "name": "Tab Živě",
-                  "height": "fill_container",
-                  "stroke": "$s-ink",
-                  "strokeWidth": {
-                    "bottom": 2
-                  },
-                  "gap": 6,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "ellipse",
-                      "id": "WpNwq",
-                      "name": "Tab Live Dot",
-                      "fill": "$s-live",
-                      "width": 7,
-                      "height": 7
-                    },
-                    {
-                      "type": "text",
-                      "id": "C6pDzj",
-                      "name": "Tab Label",
-                      "fill": "$s-ink",
-                      "content": "Živě",
-                      "fontFamily": "$s-font",
-                      "fontSize": 15,
                       "fontWeight": "600"
                     }
                   ]
@@ -37410,18 +37924,21 @@
                   "id": "kM7Xn",
                   "name": "Tab Výsledky",
                   "height": "fill_container",
-                  "stroke": "#00000000",
+                  "stroke": "$s-ink",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
                   "alignItems": "center",
                   "children": [
                     {
                       "type": "text",
                       "id": "An5Va",
                       "name": "Tab Label",
-                      "fill": "$s-muted",
+                      "fill": "$s-ink",
                       "content": "Výsledky",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "500"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -37441,7 +37958,126 @@
                       "content": "Mezičasy",
                       "fontFamily": "$s-font",
                       "fontSize": 15,
-                      "fontWeight": "500"
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "uI85X",
+              "name": "Results Mode Bar",
+              "width": "fill_container",
+              "padding": [
+                10,
+                16,
+                0,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lKIjm",
+                  "name": "Results Mode",
+                  "width": "fill_container",
+                  "height": 36,
+                  "fill": "$s-surface",
+                  "cornerRadius": "$s-radius",
+                  "gap": 2,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NQsB5",
+                      "name": "Mode Kategorie",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RTdgi",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Kategorie",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "B5M8Qf",
+                      "name": "Mode Klub",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "GgUOU",
+                          "name": "Mode Label",
+                          "fill": "$s-muted",
+                          "content": "Klub",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n5cge",
+                      "name": "Mode Živě",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$s-raised",
+                      "cornerRadius": "$s-radius",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "gn5Cn",
+                          "name": "Mode Live Dot",
+                          "fill": "$s-live",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "Rxvfw",
+                          "name": "Mode Label",
+                          "fill": "$s-ink",
+                          "content": "Živě",
+                          "fontFamily": "$s-font",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -43515,6 +44151,7 @@
                         "bottom": 1
                       },
                       "gap": 32,
+                      "alignItems": "center",
                       "children": [
                         {
                           "type": "frame",
@@ -43541,9 +44178,9 @@
                           "id": "pzlAr",
                           "name": "Tab Výsledky",
                           "height": "fill_container",
-                          "stroke": "$s-line",
+                          "stroke": "$s-ink",
                           "strokeWidth": {
-                            "bottom": 1
+                            "bottom": 2
                           },
                           "alignItems": "center",
                           "children": [
@@ -43576,6 +44213,114 @@
                               "fontFamily": "$s-font",
                               "fontSize": 16,
                               "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CSkBZ",
+                          "name": "Tabs Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qFVeI",
+                          "name": "Results Mode",
+                          "height": 34,
+                          "fill": "$s-surface",
+                          "cornerRadius": "$s-radius",
+                          "gap": 2,
+                          "padding": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Y6GU9k",
+                              "name": "Mode Kategorie",
+                              "height": "fill_container",
+                              "fill": "$s-raised",
+                              "cornerRadius": "$s-radius",
+                              "gap": 6,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "S8cGq",
+                                  "name": "Mode Label",
+                                  "fill": "$s-ink",
+                                  "content": "Kategorie",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Tyq9o",
+                              "name": "Mode Klub",
+                              "height": "fill_container",
+                              "fill": "#00000000",
+                              "cornerRadius": "$s-radius",
+                              "gap": 6,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "fTWy9",
+                                  "name": "Mode Label",
+                                  "fill": "$s-muted",
+                                  "content": "Klub",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "k0A3Ll",
+                              "name": "Mode Živě",
+                              "height": "fill_container",
+                              "fill": "#00000000",
+                              "cornerRadius": "$s-radius",
+                              "gap": 6,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "fGzSn",
+                                  "name": "Mode Live Dot",
+                                  "fill": "$s-live",
+                                  "width": 7,
+                                  "height": 7
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "b2Mga",
+                                  "name": "Mode Label",
+                                  "fill": "$s-muted",
+                                  "content": "Živě",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
                             }
                           ]
                         }
@@ -45676,9 +46421,9 @@
                       "id": "z1aS0H",
                       "name": "Tab Výsledky",
                       "height": "fill_container",
-                      "stroke": "$s-line",
+                      "stroke": "$s-ink",
                       "strokeWidth": {
-                        "bottom": 1
+                        "bottom": 2
                       },
                       "alignItems": "center",
                       "children": [
@@ -45711,6 +46456,125 @@
                           "fontFamily": "$s-font",
                           "fontSize": 15,
                           "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e7ywlY",
+                  "name": "Results Mode Bar",
+                  "width": "fill_container",
+                  "padding": [
+                    10,
+                    16,
+                    0,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "m6ipI",
+                      "name": "Results Mode",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$s-surface",
+                      "cornerRadius": "$s-radius",
+                      "gap": 2,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "E1dug",
+                          "name": "Mode Kategorie",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$s-raised",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VfBE2",
+                              "name": "Mode Label",
+                              "fill": "$s-ink",
+                              "content": "Kategorie",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SH06s",
+                          "name": "Mode Klub",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pvzHP",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Klub",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a8zFI",
+                          "name": "Mode Živě",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": "$s-radius",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "FETny",
+                              "name": "Mode Live Dot",
+                              "fill": "$s-live",
+                              "width": 7,
+                              "height": 7
+                            },
+                            {
+                              "type": "text",
+                              "id": "e5gAH",
+                              "name": "Mode Label",
+                              "fill": "$s-muted",
+                              "content": "Živě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
                         }
                       ]
                     }

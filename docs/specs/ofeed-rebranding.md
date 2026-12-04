@@ -98,10 +98,11 @@ already use the neutral "event" equivalent.
   new tab (`rel="noopener noreferrer"`). In dark mode the ORIS logo uses the white
   negative variant (`oris-logo-negative.svg`), not the orange one.
 - AC-04c: event detail actions and tabs match the current app; the redesign
-  adds none. Exception: the "Živě" (live timeline) tab is kept in the design
-  but delivered separately in
-  [#706](https://github.com/orienteerfeed/ofeed/issues/706) because it needs
-  API changes. Tabs: Info, Výsledky, Mezičasy. Actions: sound and notification
+  adds none. The live timeline is not a new tab: it extends the existing
+  `Výsledky` → `Kategorie | Klub | Živě` mode (`LiveResultsView`) and is
+  delivered in [#706](https://github.com/orienteerfeed/ofeed/issues/706)
+  because it needs API changes; the rebrand only restyles the current mode
+  switch and live results. Tabs: Info, Výsledky, Mezičasy. Actions: sound and notification
   toggles, Oblíbení, Board (when a board URL exists) and, for the event owner,
   Report, Přehledy, Přihlášky, Nastavení. Mobile keeps the single overflow
   menu. Both reuse existing data and
