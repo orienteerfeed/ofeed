@@ -77,6 +77,11 @@
   (lockups, clear space, minimum sizes, PWA icons, misuse).
 - `Split · Screens`: mobile landing, live results, splits and event discovery;
   desktop landing and event results; light and dark.
+- Added: live sync status and live feed (online punches, late entries,
+  start-list and card changes, announcements), event live feed tab, organizer
+  event management overview, events page in card, table and map views.
+- Open: map style reference ("Catch" app) requested from the user; Mapy.cz
+  tile styling options via `react-mapy` not yet verified.
 - Not yet designed: checkout, sign-in/registration, profile, my events,
   notifications, organizer settings, insights, admin, error pages.
 

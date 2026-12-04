@@ -42,6 +42,15 @@ and similarity risks are recorded on the `Brand Exploration` page.
   tabular numbers for all times, ranks and losses. Monospace is not used as a
   primary font.
 
+## Product emphasis
+
+The primary message is live synchronization of the whole event in one place,
+not only results or splits: results, splits, online punches, late entries,
+start-list changes, card changes, organizer announcements and event
+management. The landing claim is "Celý závod. Živě." with the existing
+subtitle (`Pages.Home.Hero.Subtitle`). Data freshness and sync state are
+always visible (synchronized, reconnecting, stale).
+
 ## Acceptance criteria
 
 - AC-01: all colours come from semantic CSS custom properties defined in
@@ -53,7 +62,9 @@ and similarity risks are recorded on the `Brand Exploration` page.
 - AC-03: random event placeholders and `Math.random()` visual fallbacks are
   removed; events without a `featuredImage`, or whose image fails to load,
   render a deterministic image-less variant of equal quality.
-- AC-04: the landing page prioritises LIVE events, then upcoming events and
+- AC-04: event discovery keeps the card, table and map views (map behind
+  `ENABLE_MAP_VIEW`); map markers and popups follow the brand.
+- AC-04a: the landing page prioritises LIVE events, then upcoming events and
   recent results; the HeroScene illustration is removed; existing list, card
   and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag keep
   working.
