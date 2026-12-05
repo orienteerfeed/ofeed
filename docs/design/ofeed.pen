@@ -66662,7 +66662,7 @@
                               "id": "wLHnk",
                               "name": "Attachments Hint",
                               "fill": "$s-muted",
-                              "content": "PNG, JPG, WebP, PDF · max 5 souborů po 8 MB",
+                              "content": "PNG, JPG, WebP, GIF, PDF, TXT · max 5 souborů po 8 MB, celkem 20 MB",
                               "fontFamily": "$s-font",
                               "fontSize": 12,
                               "fontWeight": "normal"
