@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { Hono } from 'hono';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { AppBindings } from '../../../types/index.js';
 import db from '../../../db/prisma.js';
+import { CLASSES_UPDATED, pubsub } from '../../../lib/pubsub.js';
 import routes from '../course-definition.routes.js';
 import upload from '../../upload/upload.routes.js';
 import {
@@ -23,6 +24,20 @@ it('requires a revision and an explicit flag for an empty sync', () => {
       allowEmpty: true,
     }).success,
   ).toBe(true);
+});
+
+it('accepts omitted, null and positive team sizes, but rejects zero', () => {
+  const parse = (settings: object) =>
+    courseImportSchema.safeParse({
+      source: 'quickevent',
+      classes: [{ externalId: 'a', name: 'A', settings }],
+    }).success;
+
+  expect(parse({})).toBe(true);
+  expect(parse({ minTeamMembers: null, maxTeamMembers: null })).toBe(true);
+  expect(parse({ minTeamMembers: 1, maxTeamMembers: 4 })).toBe(true);
+  expect(parse({ minTeamMembers: 0 })).toBe(false);
+  expect(parse({ maxTeamMembers: 0 })).toBe(false);
 });
 
 describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
@@ -243,9 +258,14 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
     });
 
     it('previews, imports idempotently, reuses the IOF category and renders per-map positions', async () => {
+      using published = vi.spyOn(pubsub, 'publish');
+      const classUpdates = () =>
+        published.mock.calls.filter(([topic]) => topic === CLASSES_UPDATED(eventId));
+
       const preview = await post({ ...fixture, dryRun: true });
       expect(preview.status, await preview.clone().text()).toBe(200);
       expect(await db.course.count({ where: { eventId } })).toBe(0);
+      expect(classUpdates()).toHaveLength(0);
       expect((await post(fixture, true)).status).toBe(403);
       const [first, second] = await Promise.all([post(fixture), post(fixture)]);
       expect(first.status, await first.clone().text()).toBe(200);
@@ -254,6 +274,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
         .map((r) => r.results.data.counts.created)
         .sort();
       expect(counts).toEqual([0, 7]);
+      expect(classUpdates()).toEqual([[CLASSES_UPDATED(eventId), { classesUpdated: eventId }]]);
       expect(await db.class.count({ where: { eventId } })).toBe(1);
       expect(await db.classCourseVariant.count({ where: { classId } })).toBe(2);
       expect((await db.class.findUniqueOrThrow({ where: { id: classId } })).fee?.toString()).toBe(
@@ -290,9 +311,14 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
             mode: 'sync',
             revision: 1,
             courses: [fixture.courses[0]],
+            classes: [{ ...fixture.classes[0], settings: { awardedPlaces: 5 } }],
           })
         ).status,
       ).toBe(409);
+      expect(classUpdates()).toHaveLength(1);
+      expect((await db.class.findUniqueOrThrow({ where: { id: classId } })).awardedPlaces).not.toBe(
+        5,
+      );
       const sync = await post({
         source: 'quickevent',
         mode: 'sync',
@@ -302,6 +328,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       });
       expect(sync.status, await sync.clone().text()).toBe(200);
       expect((await sync.json()).results.data.counts.archived).toBe(1);
+      expect(classUpdates()).toHaveLength(2);
       expect((await app.request(`${eventPath}/b`)).status).toBe(404);
       expect(
         (

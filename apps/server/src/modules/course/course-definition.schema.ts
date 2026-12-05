@@ -6,6 +6,7 @@ const code = z.string().trim().min(1).max(32);
 const unit = z.enum(['PX', 'MM']);
 const type = z.enum(['CONTROL', 'START', 'FINISH', 'CROSSING_POINT', 'END_OF_MARKED_ROUTE']);
 const quantity = z.number().int().min(0).max(2147483647);
+const teamSize = z.number().int().min(1).max(2147483647);
 const distance = z.number().nonnegative();
 
 export const courseMapSchema = z.strictObject({
@@ -115,8 +116,8 @@ const classSettings = z.strictObject({
   maxNumberOfCompetitors: quantity.nullable().optional(),
   minAge: quantity.nullable().optional(),
   maxAge: quantity.nullable().optional(),
-  minTeamMembers: quantity.nullable().optional(),
-  maxTeamMembers: quantity.nullable().optional(),
+  minTeamMembers: teamSize.nullable().optional(),
+  maxTeamMembers: teamSize.nullable().optional(),
   sex: z.enum(['B', 'M', 'F']).optional(),
   awardedPlaces: z.number().int().min(0).max(32767).nullable().optional(),
 });

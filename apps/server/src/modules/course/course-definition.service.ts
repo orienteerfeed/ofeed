@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Prisma } from '../../generated/prisma/client.js';
 import prisma from '../../db/prisma.js';
+import { publishClassesUpdated } from '../../lib/pubsub.js';
 import { RESULT_BEARING_STATUSES } from './course.service.js';
 import type { CourseImport } from './course-definition.schema.js';
 import {
@@ -125,6 +126,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
 
   const counts = { created: 0, updated: 0, unchanged: 0, archived: 0 };
   const courseIds: { externalId: string; id: number }[] = [];
+  let classesChanged = false;
   const classIds: { externalId: string; id: number }[] = [];
   const missingPositions: { externalId: string; mapExternalId: string | null; code: string }[] = [];
   const maps = new Map(
@@ -472,6 +474,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
             },
           })
         : existing;
+    classesChanged ||= action !== 'unchanged';
     usedClasses.add(row.id);
     classIds.push({ externalId: category.externalId, id: row.id });
     counts[action]++;
@@ -514,16 +517,19 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
     revision = updated.courseDefinitionRevision;
   }
   return {
-    counts,
-    revision: data.dryRun ? event.courseDefinitionRevision : revision,
-    courseIds,
-    classIds,
-    missingPositions,
+    classesChanged,
+    response: {
+      counts,
+      revision: data.dryRun ? event.courseDefinitionRevision : revision,
+      courseIds,
+      classIds,
+      missingPositions,
+    },
   };
 }
 
 class Preview extends Error {
-  constructor(public readonly result: Awaited<ReturnType<typeof applyDefinitions>>) {
+  constructor(public readonly result: Awaited<ReturnType<typeof applyDefinitions>>['response']) {
     super('Preview');
   }
 }
@@ -534,14 +540,16 @@ export async function importCourseDefinitions(
   deleteId?: string,
 ) {
   try {
-    return await prisma.$transaction(
+    const { classesChanged, response } = await prisma.$transaction(
       async (tx) => {
         const result = await applyDefinitions(tx, eventId, data, deleteId);
-        if (data.dryRun) throw new Preview({ ...result, courseIds: [], classIds: [] });
+        if (data.dryRun) throw new Preview({ ...result.response, courseIds: [], classIds: [] });
         return result;
       },
       { timeout: 60000 },
     );
+    if (classesChanged) publishClassesUpdated(eventId);
+    return response;
   } catch (error) {
     if (error instanceof Preview) return error.result;
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
