@@ -75,7 +75,7 @@ describe('AdminPageLayout', () => {
     const sidebar = container.querySelector('[data-state]');
     expect(sidebar).toHaveAttribute('data-state', 'expanded');
     fireEvent.click(
-      screen.getAllByRole('button', { name: /toggle sidebar/i })[0]!
+      screen.getAllByRole('button', { name: /Components.Sidebar.Toggle/ })[0]!
     );
     await waitFor(() =>
       expect(container.querySelector('[data-state]')).toHaveAttribute(
