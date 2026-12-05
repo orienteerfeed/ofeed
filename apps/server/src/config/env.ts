@@ -194,6 +194,35 @@ const envSchema = z.object({
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(600),
   GRAPHQL_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(600),
   UPLOAD_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(60),
+  // Public feedback form. Secrets come from Vault; the endpoint answers 503 while they are unset.
+  TURNSTILE_SECRET_KEY: z.string().optional(),
+  DISCORD_FEEDBACK_WEBHOOK_URL: z
+    .string()
+    .url()
+    .refine(
+      (value) => {
+        const url = new URL(value);
+        return (
+          url.protocol === 'https:' &&
+          /^(?:[a-z0-9-]+\.)?(?:discord|discordapp)\.com$/i.test(url.hostname) &&
+          url.pathname.startsWith('/api/webhooks/')
+        );
+      },
+      { message: 'Must be an https://discord.com/api/webhooks/... URL' },
+    )
+    .optional(),
+  FEEDBACK_RATE_LIMIT_HOURLY: z.coerce.number().int().positive().default(5),
+  FEEDBACK_RATE_LIMIT_DAILY: z.coerce.number().int().positive().default(20),
+  // Public roadmap (GitHub milestones). The token is optional and read-only; inject from Vault.
+  GITHUB_ROADMAP_OWNER: z
+    .string()
+    .regex(/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/)
+    .default('orienteerfeed'),
+  GITHUB_ROADMAP_REPO: z
+    .string()
+    .regex(/^[A-Za-z0-9._-]{1,100}$/)
+    .default('ofeed'),
+  GITHUB_ROADMAP_TOKEN: z.string().optional(),
   YAROC_BROKER_PROFILES: z
     .string()
     .optional()
