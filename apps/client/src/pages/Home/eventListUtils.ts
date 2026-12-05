@@ -85,16 +85,113 @@ export function getEventLocationLabel(event: HomeEventListItem): string {
   );
 }
 
-export function getEventStatusClassName(
-  status: HomeEventListItem['status']
-): string {
-  switch (status) {
-    case 'LIVE':
-      return 'bg-primary text-primary-foreground';
-    case 'UPCOMING':
-      return 'bg-secondary text-secondary-foreground';
-    case 'DONE':
-    case 'DRAFT':
-      return 'bg-muted text-muted-foreground';
+export interface EventDateParts {
+  /** Two-digit day of month, e.g. `07`. */
+  day: string;
+  /** Short weekday, e.g. `so` / `Sat`. */
+  weekday: string;
+  /** Standalone month name, e.g. `prosinec`. */
+  month: string;
+  /** Month and year heading, e.g. `prosinec 2026`. */
+  monthYear: string;
+  /** Short numeric date, e.g. `7. 12.` (cs) or `07/12` (en). */
+  short: string;
+  /** Stable month key for grouping, e.g. `2026-12`. */
+  monthKey: string;
+}
+
+/**
+ * Splits the event date into the parts used by the date blocks. Falls back to
+ * `null` when the raw API date is missing or invalid; callers then show the
+ * preformatted `event.date`.
+ */
+export function getEventDateParts(
+  event: Pick<HomeEventListItem, 'dateValue'>,
+  language: string
+): EventDateParts | null {
+  if (!event.dateValue) return null;
+  const value = new Date(event.dateValue);
+  if (Number.isNaN(value.getTime())) return null;
+
+  const locale = language || 'en';
+  const format = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, options).format(value);
+
+  return {
+    day: String(value.getDate()).padStart(2, '0'),
+    weekday: format({ weekday: 'short' }).replace(/\.$/, ''),
+    month: format({ month: 'long' }),
+    monthYear: format({ month: 'long', year: 'numeric' }),
+    short: format({ day: 'numeric', month: 'numeric' }),
+    monthKey: `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}`,
+  };
+}
+
+export interface EventMonthGroup {
+  key: string;
+  label: string;
+  events: HomeEventListItem[];
+}
+
+/** Groups consecutive events by month, keeping the incoming order. */
+export function groupEventsByMonth(
+  events: readonly HomeEventListItem[],
+  language: string
+): EventMonthGroup[] {
+  const groups: EventMonthGroup[] = [];
+  for (const event of events) {
+    const parts = getEventDateParts(event, language);
+    const key = parts?.monthKey ?? 'unknown';
+    const last = groups.at(-1);
+    if (last && last.key === key) {
+      last.events.push(event);
+    } else {
+      groups.push({ key, label: parts?.monthYear ?? '', events: [event] });
+    }
   }
+  return groups;
+}
+
+/** LIVE events first (AC-04a); order inside each group is preserved. */
+export function splitLiveEvents(events: readonly HomeEventListItem[]): {
+  live: HomeEventListItem[];
+  other: HomeEventListItem[];
+} {
+  const live: HomeEventListItem[] = [];
+  const other: HomeEventListItem[] = [];
+  for (const event of events) {
+    (event.status === 'LIVE' ? live : other).push(event);
+  }
+  return { live, other };
+}
+
+/** Whether the event can be entered online from the list. */
+export function canEnterEvent(event: HomeEventListItem): boolean {
+  return (
+    !event.relay && event.entriesConfigured && event.entriesStatus === 'OPEN'
+  );
+}
+
+export interface GeoBoundsLike {
+  south: number;
+  west: number;
+  north: number;
+  east: number;
+}
+
+/** Events with coordinates inside the given bounds ("search this area"). */
+export function filterEventsInBounds(
+  events: readonly HomeEventListItem[],
+  bounds: GeoBoundsLike | null
+): HomeEventListItem[] {
+  if (!bounds) return [...events];
+  return events.filter(
+    event =>
+      typeof event.latitude === 'number' &&
+      typeof event.longitude === 'number' &&
+      event.latitude >= bounds.south &&
+      event.latitude <= bounds.north &&
+      event.longitude >= bounds.west &&
+      event.longitude <= bounds.east
+  );
 }

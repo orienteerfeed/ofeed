@@ -30,7 +30,7 @@ export function DeviceStatusTable({
   return (
     <div className="overflow-hidden rounded-md border">
       <Table>
-        <TableHeader>
+        <TableHeader className="bg-surface">
           <TableRow>
             {[
               'Name',
@@ -90,11 +90,11 @@ export function DeviceStatusTable({
                     aria-hidden
                     className={
                       d.status === 'online'
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-success'
                         : d.status === 'offline'
                           ? 'text-destructive-foreground'
                           : d.status === 'delayed'
-                            ? 'text-amber-600 dark:text-amber-400'
+                            ? 'text-warning'
                             : 'text-muted-foreground'
                     }
                   >

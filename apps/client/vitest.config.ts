@@ -24,7 +24,13 @@ export default defineConfig({
 
     coverage: {
       reporter: ['text', 'html', 'lcov'],
+      // Measure every source file, not only those a test happens to import.
+      include: ['src/**/*.{ts,tsx}'],
       exclude: [
+        'src/routeTree.gen.ts',
+        'src/generated/**',
+        'src/i18n/pending/**',
+        'src/**/*.d.ts',
         'src/main.tsx',
         'src/vite-env.d.ts',
         'tests/**',

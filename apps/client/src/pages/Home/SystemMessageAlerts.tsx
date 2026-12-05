@@ -58,7 +58,7 @@ export const SystemMessageAlerts = () => {
   }
 
   return (
-    <div className="container mx-auto px-4 pt-4 pb-2 md:pt-6 md:pb-0">
+    <div className="mx-auto max-w-[1440px] px-4 pt-4 pb-2 md:px-8 md:pt-6 md:pb-0 lg:px-12">
       <div className="space-y-3">
         {messages.map(message => {
           const titleProps = message.title ? { title: message.title } : {};
@@ -68,7 +68,7 @@ export const SystemMessageAlerts = () => {
               key={message.id}
               severity={mapSeverityToAlertSeverity(message.severity)}
               variant="outlined"
-              className="border-current/20 bg-background/85 shadow-sm backdrop-blur"
+              className="border-current/20 bg-raised"
               {...titleProps}
             >
               <span className="whitespace-pre-line">{message.message}</span>

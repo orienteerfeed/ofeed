@@ -504,9 +504,10 @@ export const ClassesSettingsTab = ({
                           min={0}
                           aria-label={`${row.name} maxNumberOfCompetitors`}
                           value={row.maxNumberOfCompetitors ?? ''}
+                          aria-invalid={overCapacity || undefined}
                           className={cn(
                             overCapacity &&
-                              'border-orange-400 bg-orange-50 focus-visible:ring-orange-400 dark:border-orange-500 dark:bg-orange-500/10'
+                              'border-warning bg-warning/10 focus-visible:ring-warning'
                           )}
                           onChange={e =>
                             updateLocal(row.id, {
@@ -578,9 +579,10 @@ export const ClassesSettingsTab = ({
                     type="number"
                     aria-label={`${row.name} birthYearFrom`}
                     value={birthYearFrom ?? ''}
+                    aria-invalid={hasError || undefined}
                     className={cn(
                       hasError &&
-                        'border-destructive bg-red-50 focus-visible:ring-destructive dark:bg-red-500/10'
+                        'border-destructive bg-live-soft focus-visible:ring-destructive'
                     )}
                     onChange={e =>
                       updateLocal(row.id, {
@@ -642,9 +644,10 @@ export const ClassesSettingsTab = ({
                     type="number"
                     aria-label={`${row.name} birthYearTo`}
                     value={birthYearTo ?? ''}
+                    aria-invalid={hasError || undefined}
                     className={cn(
                       hasError &&
-                        'border-destructive bg-red-50 focus-visible:ring-destructive dark:bg-red-500/10'
+                        'border-destructive bg-live-soft focus-visible:ring-destructive'
                     )}
                     onChange={e =>
                       updateLocal(row.id, {

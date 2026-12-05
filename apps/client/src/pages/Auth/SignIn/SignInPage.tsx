@@ -3,14 +3,6 @@ import {
   getDeviceMetadata,
   withSessionLock,
 } from '@/stores/auth/session-manager';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { useForm, useStore } from '@tanstack/react-form';
 import { Link, useRouter } from '@tanstack/react-router';
@@ -22,6 +14,7 @@ import { ButtonWithSpinner } from '../../../components/molecules';
 import { Field } from '../../../components/organisms';
 import { SsoButtons } from '../../../components/organisms/SsoButtons';
 import { AuthPageLayout } from '../../../templates';
+import { AuthHeading } from '../AuthHeading';
 import { toast } from '../../../utils';
 
 interface LoginFormValues {
@@ -179,98 +172,93 @@ export const SignInPage = () => {
 
   return (
     <AuthPageLayout t={t}>
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold">
-            {t('Pages.Auth.SignInUpPage.WelcomeBack')}
-          </CardTitle>
-          <CardDescription>
-            {t('Pages.Auth.SignInUpPage.EnterYourEmailToSignIn')}
-          </CardDescription>
-        </CardHeader>
+      <AuthHeading
+        eyebrow={t('Pages.Auth.Eyebrow.SignIn')}
+        title={t('Pages.Auth.SignInUpPage.WelcomeBack')}
+        description={t('Pages.Auth.SignInUpPage.EnterYourEmailToSignIn')}
+      />
 
-        <form
-          onSubmit={e => {
-            e.preventDefault();
-            e.stopPropagation();
-            form.handleSubmit();
-          }}
-        >
-          <CardContent className="space-y-4">
-            {/* Email field */}
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium">
-                {t('Pages.Auth.User.Email')}
-              </Label>
-              <Field
-                form={form}
-                name="email"
-                type="email"
-                placeholder={t('Pages.Auth.User.Placeholder.Email')}
-                autoCapitalize="none"
-                autoComplete="email"
-                autoCorrect="off"
-                disabled={isLoadingMutation}
-                validate={validateEmail}
-                className="w-full"
-              />
-            </div>
+      <div className="mb-5">
+        <SsoButtons mode="signin" />
+      </div>
 
-            {/* Password field - only shown when email is filled */}
-            {showPasswordField && (
-              <div className="space-y-2 animate-in fade-in-50 duration-300">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password" className="text-sm font-medium">
-                    {t('Pages.Auth.User.Password')}
-                  </Label>
-                  <Link
-                    to="/auth/forgot-password"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {t('Pages.Auth.RequestPasswordResetPage.ForgottenPassword')}
-                  </Link>
-                </div>
-                <Field
-                  form={form}
-                  name="password"
-                  type="password"
-                  placeholder={t('Pages.Auth.User.Placeholder.Password')}
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  autoComplete="current-password"
-                  disabled={isLoadingMutation}
-                  validate={validatePassword}
-                  className="w-full"
-                />
-              </div>
-            )}
-          </CardContent>
+      <form
+        className="space-y-4"
+        onSubmit={e => {
+          e.preventDefault();
+          e.stopPropagation();
+          form.handleSubmit();
+        }}
+      >
+        <div className="space-y-2">
+          <Label htmlFor="email" className="text-sm font-semibold">
+            {t('Pages.Auth.User.Email')}
+          </Label>
+          <Field
+            form={form}
+            name="email"
+            id="email"
+            type="email"
+            placeholder={t('Pages.Auth.User.Placeholder.Email')}
+            autoCapitalize="none"
+            autoComplete="email"
+            autoCorrect="off"
+            disabled={isLoadingMutation}
+            validate={validateEmail}
+            className="h-11 w-full"
+          />
+        </div>
 
-          <CardFooter className="flex flex-col space-y-4">
-            <ButtonWithSpinner
-              type="submit"
-              className="w-full"
-              disabled={isSubmitDisabled}
-              isSubmitting={isLoadingMutation}
-              size="lg"
-            >
-              {t('Pages.Auth.SignInUpPage.SignInWithEmail')}
-            </ButtonWithSpinner>
-
-            <SsoButtons showProviderLogos />
-
-            <p className="text-center text-sm text-muted-foreground">
-              {t('Pages.Auth.SignInUpPage.DontHaveAnAccount')}{' '}
+        {/* Password field - only shown when email is filled */}
+        {showPasswordField && (
+          <div className="space-y-2 animate-in fade-in-50 duration-300">
+            <Label htmlFor="password" className="text-sm font-semibold">
+              {t('Pages.Auth.User.Password')}
+            </Label>
+            <Field
+              form={form}
+              name="password"
+              id="password"
+              type="password"
+              placeholder={t('Pages.Auth.User.Placeholder.Password')}
+              autoCapitalize="none"
+              autoCorrect="off"
+              autoComplete="current-password"
+              disabled={isLoadingMutation}
+              validate={validatePassword}
+              className="h-11 w-full"
+            />
+            <div className="flex justify-end">
               <Link
-                to="/auth/signup"
-                className="text-foreground hover:underline font-medium transition-colors"
+                to="/auth/forgot-password"
+                className="rounded-sm text-sm font-semibold text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {t('Pages.Auth.SignInUpPage.SignUp')}
+                {t('Pages.Auth.RequestPasswordResetPage.ForgottenPassword')}
               </Link>
-            </p>
-          </CardFooter>
-        </form>
-      </Card>
+            </div>
+          </div>
+        )}
+
+        <ButtonWithSpinner
+          type="submit"
+          className="w-full"
+          disabled={isSubmitDisabled}
+          isSubmitting={isLoadingMutation}
+          size="lg"
+        >
+          {t('Pages.Auth.SignInUpPage.SignInWithEmail')}
+        </ButtonWithSpinner>
+      </form>
+
+      <p className="mt-5 border-t border-line pt-5 text-center text-sm text-ink-muted">
+        {t('Pages.Auth.SignInUpPage.DontHaveAnAccount')}{' '}
+        <Link
+          to="/auth/signup"
+          className="rounded-sm font-semibold text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {t('Pages.Auth.SignInUpPage.SignUp')}
+        </Link>
+      </p>
     </AuthPageLayout>
   );
 };

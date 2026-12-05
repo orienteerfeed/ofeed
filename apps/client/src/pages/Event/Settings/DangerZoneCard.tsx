@@ -189,48 +189,27 @@ export const DangerZoneCard: React.FC<DangerZoneCardProps> = ({
     },
   ];
 
-  const getSeverityStyles = (severity: 'medium' | 'high' | 'critical') => {
-    const styles = {
-      medium:
-        'border-orange-200 bg-orange-50 dark:bg-orange-950/20 dark:border-orange-800',
-      high: 'border-red-200 bg-red-50 dark:bg-red-950/20 dark:border-red-800',
-      critical:
-        'border-red-300 bg-red-100 dark:bg-red-950/30 dark:border-red-700',
-    };
-    return styles[severity];
-  };
-
-  const getTextColor = (severity: 'medium' | 'high' | 'critical') => {
-    const styles = {
-      medium: 'text-orange-700 dark:text-orange-300',
-      high: 'text-red-700 dark:text-red-300',
-      critical: 'text-red-800 dark:text-red-200',
-    };
-    return styles[severity];
-  };
-
-  const getIconColor = (severity: 'medium' | 'high' | 'critical') => {
-    const styles = {
-      medium: 'text-orange-600',
-      high: 'text-red-600',
-      critical: 'text-red-700',
-    };
-    return styles[severity];
+  // Severity is conveyed by the action icon, its title and the button
+  // variant; colour only reinforces it.
+  const severityStyles: Record<'medium' | 'high' | 'critical', string> = {
+    medium: 'border-line bg-raised',
+    high: 'border-error/30 bg-raised',
+    critical: 'border-error/50 bg-live-soft',
   };
 
   return (
     <>
-      <Card className="w-full border-red-200 dark:border-red-800 bg-gradient-to-br from-white to-red-50/30 dark:from-gray-950 dark:to-red-950/10">
+      <Card className="w-full rounded-xl border-error/40 bg-raised">
         <CardHeader className="pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 bg-red-100 dark:bg-red-900/30 rounded-lg">
-              <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-live-soft">
+              <AlertTriangle aria-hidden className="h-5 w-5 text-error" />
             </div>
             <div>
-              <CardTitle className="text-red-600 dark:text-red-400 text-lg">
+              <CardTitle className="text-lg text-error">
                 {t('Pages.Event.DangerZone.Title')}
               </CardTitle>
-              <CardDescription className="text-sm mt-1">
+              <CardDescription className="mt-1 text-sm">
                 {t('Pages.Event.DangerZone.Description')}
               </CardDescription>
             </div>
@@ -238,19 +217,20 @@ export const DangerZoneCard: React.FC<DangerZoneCardProps> = ({
         </CardHeader>
 
         <CardContent className="space-y-4">
-          {/* Destructive Actions */}
-          <div className="space-y-3">
-            {destructiveActions.map((action, index) => (
-              <div
-                key={index}
-                className={`p-4 border-2 rounded-lg transition-all duration-200 hover:shadow-sm ${getSeverityStyles(action.severity)}`}
+          <ul className="space-y-3">
+            {destructiveActions.map(action => (
+              <li
+                key={action.title}
+                data-severity={action.severity}
+                className={`rounded-xl border p-4 transition-colors ${severityStyles[action.severity]}`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className={`flex-shrink-0 ${getIconColor(action.severity)}`}>
-                      <action.icon className="h-5 w-5" />
-                    </div>
-                    <h3 className={`font-semibold text-base truncate ${getTextColor(action.severity)}`}>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <action.icon
+                      aria-hidden
+                      className="h-5 w-5 shrink-0 text-error"
+                    />
+                    <h3 className="truncate text-base font-semibold text-ink">
                       {action.title}
                     </h3>
                   </div>
@@ -258,40 +238,38 @@ export const DangerZoneCard: React.FC<DangerZoneCardProps> = ({
                     variant={action.variant}
                     onClick={action.onClick}
                     disabled={action.request.isLoading}
-                    className={`
-                      flex-shrink-0 transition-all duration-200
-                      ${
-                        action.severity === 'critical'
-                          ? 'bg-red-600 hover:bg-red-700 text-white'
-                          : 'border-current text-current hover:bg-current/10 hover:shadow-sm'
-                      }
-                      ${action.request.isLoading ? 'opacity-70 cursor-not-allowed' : ''}
-                    `}
+                    className={
+                      action.severity === 'critical'
+                        ? 'shrink-0'
+                        : 'shrink-0 border-error/50 text-error hover:bg-live-soft hover:text-error'
+                    }
                     size="sm"
                   >
                     {action.request.isLoading ? (
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                        <span>{t('Operations.Deleting', { ns: 'common' })}</span>
-                      </div>
+                      <span className="flex items-center gap-2">
+                        <span
+                          aria-hidden
+                          className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent"
+                        />
+                        <span>
+                          {t('Operations.Deleting', { ns: 'common' })}
+                        </span>
+                      </span>
                     ) : (
                       action.buttonText
                     )}
                   </Button>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-sm leading-relaxed text-ink-muted">
                   {action.description}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Warning Footer */}
-          <div className="text-center">
-            <p className="text-xs text-muted-foreground italic">
-              {t('Pages.Event.DangerZone.Footer')}
-            </p>
-          </div>
+          <p className="text-center text-xs italic text-ink-muted">
+            {t('Pages.Event.DangerZone.Footer')}
+          </p>
         </CardContent>
       </Card>
 

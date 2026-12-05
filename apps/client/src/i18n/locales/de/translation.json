@@ -233,7 +233,8 @@
     "Admin": {
       "Common": {
         "Zone": "Adminbereich",
-        "Navigation": "Navigation"
+        "Navigation": "Navigation",
+        "ToggleSidebar": "Seitenleiste umschalten"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -641,6 +642,13 @@
         "Failed": "Verifizierung fehlgeschlagen",
         "FailedDescription": "Der Verifizierungslink ist ungültig. Bitte fordere einen neuen in deinem Profil an.",
         "BackToSignIn": "Zurück zur Anmeldung"
+      },
+      "Eyebrow": {
+        "SignIn": "Anmeldung",
+        "SignUp": "Registrierung",
+        "PasswordReset": "Passwort zurücksetzen",
+        "VerifyEmail": "E-Mail-Bestätigung",
+        "Sso": "Externe Anmeldung"
       }
     },
     "Profile": {
@@ -690,7 +698,8 @@
         "EditDescription": "Chip-Einstellungen für die ausgewählte Sportart aktualisieren",
         "SportRequired": "Sport ist erforderlich",
         "CardNumberRequired": "Chipnummer ist erforderlich",
-        "SaveSuccess": "Chip erfolgreich gespeichert"
+        "SaveSuccess": "Chip erfolgreich gespeichert",
+        "Add": "Chip hinzufügen"
       },
       "OAuth2": {
         "Title": "OAuth2 API-Zugriff",
@@ -781,6 +790,9 @@
         "Security": "Sicherheit",
         "Notifications": "Benachrichtigungen",
         "billing": "Abrechnung"
+      },
+      "Nav": {
+        "Label": "Profilbereiche"
       }
     },
     "Home": {
@@ -788,7 +800,18 @@
         "Subtitle": "Live-Überblick über Sportevents. Läufer-Tracking, kontinuierliche Updates und ein stetiger Informationsfluss an einem Ort.",
         "LiveEventSynchronization": "Live-Event-Synchronisierung",
         "LastMinuteChanges": "Änderungen in letzter Minute",
-        "DetailedSplitAnalysis": "Detaillierte Zwischenzeitanalyse"
+        "DetailedSplitAnalysis": "Detaillierte Zwischenzeitanalyse",
+        "Claim": "Jeder Stempel. Jede Änderung. Live.",
+        "LiveNow": "Jetzt live",
+        "NoLiveNow": "Gerade läuft keine Veranstaltung",
+        "NextEvent": "Nächste Veranstaltung",
+        "WatchLive": "Live verfolgen",
+        "EventDetail": "Veranstaltungsdetails",
+        "OtherLive": "Weitere Live-Veranstaltungen",
+        "QuickLinks": "Schnellzugriff",
+        "Calendar": "Veranstaltungskalender",
+        "ResultsArchive": "Ergebnisarchiv",
+        "ForOrganizers": "Für Veranstalter"
       },
       "Infinite": {
         "MapNoCoordinates": "Keine Events mit gültigen Koordinaten sind für die Kartenansicht verfügbar.",
@@ -796,6 +819,42 @@
         "MapZoomIn": "Vergrößern",
         "MapZoomOut": "Verkleinern",
         "MapAttributionOthers": "und andere"
+      },
+      "Sections": {
+        "Upcoming": "Nächste Veranstaltungen",
+        "Recent": "Aktuelle Ergebnisse",
+        "Calendar": "Kalender",
+        "Archive": "Archiv",
+        "Events": "Veranstaltungen"
+      },
+      "Organizers": {
+        "Eyebrow": "Für Veranstalter",
+        "Title": "Von der Anmeldung bis ins Ziel.",
+        "Cta": "Veranstaltung erstellen",
+        "Entries": {
+          "Title": "Anmeldungen und Zahlungen",
+          "Text": "Online-Anmeldungen, Zahlungen per Überweisung mit QR-Code und Promo-Codes."
+        },
+        "Management": {
+          "Title": "Veranstaltungsverwaltung",
+          "Text": "Kategorien, Startlisten, Nachmeldungen und Chipwechsel an einem Ort, sofort für die Teilnehmenden sichtbar."
+        },
+        "Sync": {
+          "Title": "Live-Synchronisierung",
+          "Text": "Ergebnisse, Zwischenzeiten und Online-Stempel direkt aus der Zeitnahme, ohne manuelles Hochladen."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "Ein eigenständiger Ergebnisbildschirm für das Wettkampfzentrum."
+        }
+      },
+      "ViewMode": "Ansicht",
+      "Map": {
+        "SearchArea": "In diesem Bereich suchen",
+        "ShowAll": "Alle Veranstaltungen anzeigen",
+        "Locate": "Meinen Standort anzeigen",
+        "LocateError": "Dein Standort ist nicht verfügbar.",
+        "ListLabel": "Veranstaltungen auf der Karte"
       }
     },
     "Event": {
@@ -837,6 +896,14 @@
           "Club": "Verein",
           "Time": "Zeit",
           "Status": "Status"
+        },
+        "Synced": "Synchronisiert",
+        "SyncedAgo": "Synchronisiert · {{ago}}",
+        "Place": "Platz {{rank}}",
+        "Kind": {
+          "Result": "Ergebnis",
+          "DidNotStart": "Nicht gestartet",
+          "StatusChange": "Statusänderung"
         }
       },
       "EntriesResults": {
@@ -1033,7 +1100,11 @@
           "Navigator": {
             "Title": "OFeed-QR-Code",
             "Text": "Hier ist der QR-Code für das OFeed-Event, um deine mobile App O Checklist zu koppeln!"
-          }
+          },
+          "CopyApiBaseUrl": "API-Basis-URL kopieren",
+          "CopyEventId": "Veranstaltungs-ID kopieren",
+          "ShowPassword": "Passwort anzeigen",
+          "HidePassword": "Passwort verbergen"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -1060,7 +1131,10 @@
       },
       "Detail": {
         "OpenBoard": "Board",
-        "EntriesManage": "Einträge"
+        "EntriesManage": "Einträge",
+        "StartAt": "Start {{time}}",
+        "OrganizedByName": "veranstaltet von {{organizer}}",
+        "Actions": "Aktionen zur Veranstaltung"
       },
       "EntriesManage": {
         "Title": "Anmeldungen",
@@ -1273,7 +1347,8 @@
           "ExportPdf": "PDF exportieren",
           "ClearFilters": "Filter zurücksetzen",
           "ShowProcessed": "Bearbeitete anzeigen",
-          "HideProcessed": "Bearbeitete ausblenden"
+          "HideProcessed": "Bearbeitete ausblenden",
+          "MoreActions": "Weitere Aktionen"
         },
         "Presets": {
           "CardChanges": "Chipänderungen",
@@ -1337,7 +1412,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Seite {{page}} von {{total}}",
           "Previous": "Vorherige Seite",
-          "Next": "Nächste Seite"
+          "Next": "Nächste Seite",
+          "Label": "Seitennavigation"
         },
         "Table": {
           "Id": "ID",
@@ -1348,7 +1424,8 @@
           "Firstname": "Vorname",
           "PreviousValue": "Vorheriger Wert",
           "NewValue": "Neuer Wert",
-          "Origin": "Herkunft"
+          "Origin": "Herkunft",
+          "Processed": "Bearbeitet"
         },
         "ProcessedToast": {
           "Title": "Als bearbeitet markiert",
@@ -1362,7 +1439,8 @@
           "Integration": "Bearbeitet von {{source}}",
           "System": "Vom System bearbeitet: {{source}}",
           "Unknown": "Bearbeitet"
-        }
+        },
+        "RemoveFilter": "Filter {{filter}} entfernen"
       },
       "Splits": {
         "AllCompetitors": "Alle",
@@ -1434,7 +1512,13 @@
           "ScheduledPending": "Die Zwischenzeiten werden zum konfigurierten Zeitpunkt veröffentlicht.",
           "ScheduledDescription": "Die Zwischenzeiten werden um {{datetime}} veröffentlicht.",
           "CountdownLabel": "Countdown bis zur Veröffentlichung"
-        }
+        },
+        "Loss": "Rückstand",
+        "FinalLeg": "Zieleinlauf",
+        "ErrorLoadingTimes": "Zwischenzeiten konnten nicht geladen werden",
+        "NoClasses": "Für diese Veranstaltung sind keine Kategorien verfügbar.",
+        "RelayComingSoon": "Zwischenzeiten für Staffeln folgen in Kürze.",
+        "Chart": "Diagramm"
       },
       "DangerZone": {
         "Title": "Gefahrenzone",
@@ -1479,7 +1563,12 @@
       },
       "ClassSelect": {
         "Title": "Kategorie wählen",
-        "Description": "Wählen Sie eine Kategorie, um die Ergebnisse zu sehen."
+        "Description": "Wählen Sie eine Kategorie, um die Ergebnisse zu sehen.",
+        "AllCategories": "Alle Kategorien",
+        "ResizePanel": "Panelgröße ändern",
+        "Categories": "Kategorien",
+        "Filter": "Filtern",
+        "NoMatches": "Keine passende Kategorie"
       },
       "ClubSelect": {
         "Title": "Klub wählen",
@@ -1501,7 +1590,31 @@
           "LegLoss": "+Abschn.",
           "Cumul": "Kumulativ",
           "ErrorLoading": "Fehler beim Laden der Ergebnisse"
-        }
+        },
+        "View": {
+          "Label": "Ergebnisansicht",
+          "Category": "Kategorie"
+        },
+        "RunnersCount_one": "{{count}} Teilnehmer",
+        "RunnersCount_few": "{{count}} Teilnehmer",
+        "RunnersCount_other": "{{count}} Teilnehmer",
+        "ControlsCount_one": "{{count}} Posten",
+        "ControlsCount_few": "{{count}} Posten",
+        "ControlsCount_other": "{{count}} Posten",
+        "ErrorLoading": "Ergebnisse konnten nicht geladen werden",
+        "Columns": {
+          "Bib": "Startnr.",
+          "Card": "Chip",
+          "Points": "Punkte"
+        },
+        "LateStart": "Verspäteter Start",
+        "FastestAtControl": "schnellste Zeit an diesem Posten",
+        "Running": "läuft",
+        "Reconnecting": "Verbindung wird wiederhergestellt, Daten können veraltet sein",
+        "LiveUpdated": "Live · aktualisiert {{ago}}",
+        "Updated": "Aktualisiert {{ago}}",
+        "FinishedOf": "{{finished}} von {{total}} im Ziel",
+        "Print": "Drucken"
       },
       "Settings": {
         "Loading": "Loading event settings",
@@ -1839,7 +1952,10 @@
             "CopyHash": "Hash kopieren",
             "HashCopied": "Hash kopiert!"
           }
-        }
+        },
+        "Title": "Veranstaltungseinstellungen",
+        "ErrorLoading": "Die Veranstaltungseinstellungen konnten nicht geladen werden: {{message}}",
+        "ShareUnsupported": "Teilen wird in diesem Browser nicht unterstützt."
       },
       "Entries": {
         "Enter": "Nachmelden",
@@ -1970,6 +2086,18 @@
         "Toast": {
           "CopySuccessDescription": "Boom! Der Link ist jetzt in deiner Zwischenablage, teile ihn!"
         }
+      },
+      "Share": {
+        "Title": "Veranstaltung teilen",
+        "Trigger": "QR-Code der Veranstaltung",
+        "QrAlt": "QR-Code mit Link zur Veranstaltung",
+        "DownloadPng": "PNG herunterladen",
+        "CopyError": "Der Link konnte nicht kopiert werden.",
+        "DownloadError": "Der QR-Code konnte nicht heruntergeladen werden."
+      },
+      "Notifications": {
+        "Sound": "Ton",
+        "Push": "Benachrichtigungen"
       }
     },
     "Checkout": {
@@ -2037,12 +2165,133 @@
           "LastnameRequired": "Nachname ist erforderlich"
         }
       }
+    },
+    "About": {
+      "Eyebrow": "Über das Projekt",
+      "Title": "Live-Daten von Orientierungslauf-Veranstaltungen. An einem Ort.",
+      "Lead": "OFeed synchronisiert die Daten während der Veranstaltung. Veranstalter behalten laufend den Überblick über das Geschehen auf der Strecke und in der Arena, Starter sehen Nachmeldungen und Änderungen sofort, und Läufer, Trainer und Fans finden Ergebnisse, Zwischenzeiten und Veranstaltungsinfos an einem Ort.",
+      "Facts": {
+        "License": {
+          "Label": "Lizenz",
+          "Value": "Open Source · GPL v3"
+        },
+        "Languages": {
+          "Label": "Sprachen",
+          "Value": "6 Sprachen · übersetzt mit Weblate"
+        },
+        "Integrations": {
+          "Label": "Anbindung",
+          "Value": "Import aus ORIS und Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Ergebnisbildschirm für die Arena"
+        }
+      },
+      "Capabilities": {
+        "Title": "Was OFeed kann",
+        "LiveSync": {
+          "Title": "Live-Synchronisierung",
+          "Description": "Laufende Aktualisierungen geben Veranstaltern stets den Überblick."
+        },
+        "LateChanges": {
+          "Title": "Änderungen in letzter Minute",
+          "Description": "Starter sehen Nachmeldungen und Änderungen sofort."
+        },
+        "ReliableResults": {
+          "Title": "Verlässliche Online-Ergebnisse",
+          "Description": "Ergebnisse stimmen auch, wenn jemand mit einem anderen Chip startet."
+        },
+        "OnSiteEntries": {
+          "Title": "Anmeldung und Änderungen vor Ort",
+          "Description": "Direkt bei der Veranstaltung anmelden oder die Anmeldung vor Ort ändern."
+        },
+        "SplitAnalysis": {
+          "Title": "Ergebnisse und Zwischenzeitanalyse",
+          "Description": "Auswertung je Posten, Vergleiche und Erkennung von Zeitverlusten."
+        },
+        "ResultBoards": {
+          "Title": "Ergebnisbildschirme",
+          "Description": "Dynamische Zwischenstände, in der Arena projiziert."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Autoren",
+        "Title": "Wer hinter OFeed steht",
+        "MartinKrivda": {
+          "Role": "Projektautor · Entwicklung",
+          "Bio": "Hat OFeed gegründet und leitet Konzept und Entwicklung."
+        },
+        "LukasKettner": {
+          "Role": "Mitautor · Entwicklung",
+          "Bio": "Entwickelt OFeed mit."
+        },
+        "Others": "Ebenfalls beigetragen haben {{names}} und die Übersetzer auf Weblate.",
+        "AllContributors": "Alle Mitwirkenden auf GitHub"
+      },
+      "OpenSource": {
+        "Title": "Open Source",
+        "Description": "OFeed ist freie Software unter der Lizenz GPL v3. Quellcode, Fehlermeldungen und Funktionswünsche finden Sie auf GitHub. Helfen Sie mit Code, Übersetzungen oder Feedback von Ihrer Veranstaltung."
+      },
+      "Help": {
+        "Title": "Brauchen Sie Hilfe?",
+        "Docs": {
+          "Title": "Dokumentation",
+          "Description": "Anleitungen für Veranstalter, Zeitmessungsanbindung und API."
+        },
+        "Troubleshooting": {
+          "Title": "Fehlerbehebung",
+          "Description": "Problem melden oder bekannte Fehler auf GitHub ansehen."
+        },
+        "Support": {
+          "Title": "Projekt unterstützen",
+          "Description": "Helfen Sie, Betrieb und Entwicklung zu finanzieren."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Zur Startseite",
+      "Generic": "Etwas ist schiefgelaufen",
+      "NotFound": {
+        "Title": "Dieser Posten ist nicht auf der Karte",
+        "Description": "Die Seite existiert nicht oder wurde verschoben. Prüfe die Adresse oder kehre zur Startseite zurück."
+      },
+      "EventArea": {
+        "Title": "Wettkampfgebiet",
+        "Description": "Auf diesen Teil der Veranstaltung haben nur die Veranstalter Zugriff. Melde dich mit einem Veranstalterkonto an oder geh zurück."
+      },
+      "OutOfBounds": {
+        "Title": "Verbotenes Gebiet",
+        "Description": "Die Administration ist nur für OFeed-Administratoren. Wer verbotenes Gebiet betritt, wird disqualifiziert."
+      }
+    },
+    "MyEvents": {
+      "Search": "Meine Veranstaltungen durchsuchen",
+      "Count_one": "{{count}} Veranstaltung",
+      "Count_few": "{{count}} Veranstaltungen",
+      "Count_many": "{{count}} Veranstaltungen",
+      "Count_other": "{{count}} Veranstaltungen",
+      "Format": {
+        "Individual": "Einzel",
+        "Relay": "Staffel"
+      },
+      "ViewEvent": "Veranstaltung anzeigen",
+      "ActionsFor": "Aktionen für {{name}}",
+      "AddShort": "Hinzufügen",
+      "Loading": "Veranstaltungen werden geladen…",
+      "LoadError": "Veranstaltungen konnten nicht geladen werden: {{message}}",
+      "Empty": "Du hast noch keine Veranstaltungen.",
+      "NoMatch": "Keine Veranstaltung entspricht der Suche."
     }
   },
   "Organisms": {
     "Navbar": {
       "AdminZone": "Adminbereich",
-      "Pages": "Seiten"
+      "Pages": "Seiten",
+      "Menu": "Menü",
+      "MenuDescription": "Hauptnavigation und Kontoaktionen.",
+      "MainNavigation": "Hauptnavigation",
+      "Home": "OFeed Startseite"
     },
     "Footer": {
       "Docs": "Dokumente",
@@ -2072,6 +2321,37 @@
         "ProcessingError": "Fehler bei der Dateiverarbeitung",
         "TryAgain": "Bitte versuche es erneut"
       }
+    },
+    "BottomNav": {
+      "Label": "App-Bereiche",
+      "Events": "Events",
+      "MyEvents": "Meine Events",
+      "Notifications": "Hinweise",
+      "Profile": "Profil",
+      "About": "Über uns",
+      "SignIn": "Anmelden"
+    },
+    "SportIdentReader": {
+      "Title": "SportIdent-Lesegerät",
+      "Status": {
+        "Connected": "Mit SportIdent-Lesegerät verbunden",
+        "Connecting": "Verbindung wird hergestellt…",
+        "Error": "Verbindung fehlgeschlagen",
+        "Disconnected": "Getrennt"
+      },
+      "Errors": {
+        "NotSupported": "Dieser Browser unterstützt die WebUSB-API nicht. Bitte verwende Chrome, Edge oder Opera."
+      },
+      "Connect": "Lesegerät verbinden",
+      "Disconnect": "Lesegerät trennen",
+      "NotSupported": "WebUSB nicht unterstützt",
+      "LatestPunch": "Letzter Stempel"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Vorschläge konnten nicht geladen werden",
+      "Placeholder": "Vereinsnamen eingeben…",
+      "Clear": "Leeren",
+      "Selected": "Ausgewählt:"
     }
   },
   "Molecules": {
@@ -2081,6 +2361,21 @@
       "Delete": "Löschen",
       "OrdDragAndDrop": "oder drag and drop",
       "Processing": "Wird verarbeitet..."
+    },
+    "PasswordStrength": {
+      "Label": "Passwortstärke",
+      "Levels": {
+        "VeryWeak": "Sehr schwach",
+        "Weak": "Schwach",
+        "Fair": "Mittel",
+        "Good": "Gut",
+        "Strong": "Stark",
+        "VeryStrong": "Sehr stark"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar von {{name}}",
+      "Image": "Profilbild von {{name}}"
     }
   },
   "Errors": {
@@ -2095,6 +2390,12 @@
   "Components": {
     "EmailVerifiedBadge": {
       "Tooltip": "Verifizierte E-Mail-Adresse"
+    },
+    "Sidebar": {
+      "Toggle": "Seitenleiste umschalten"
+    },
+    "Table": {
+      "DragColumn": "Spalte ziehen"
     }
   },
   "validation": {
@@ -2125,6 +2426,9 @@
   "Templates": {
     "Routes": {
       "Board": "Board"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Live-Synchronisierung"
     }
   },
   "Sessions": {
@@ -2168,7 +2472,9 @@
       "NotLinked": "Nicht verknüpft",
       "UnlinkSuccess": "Konto getrennt",
       "UnlinkFailed": "Trennen fehlgeschlagen"
-    }
+    },
+    "SignInWith": "Mit {{provider}} anmelden",
+    "OrWithEmail": "oder per E-Mail"
   },
   "EntryPaymentExpiry": {
     "Label": "Zahlungsfrist (Stunden)",
@@ -2268,7 +2574,12 @@
     "BellLabel": "Benachrichtigungen: {{count}} ungelesen",
     "ViewAll": "Alle Benachrichtigungen anzeigen",
     "Previous": "Zurück",
-    "Next": "Weiter"
+    "Next": "Weiter",
+    "Pagination": "Benachrichtigungsseiten",
+    "UnreadCount_one": "{{count}} ungelesen",
+    "UnreadCount_few": "{{count}} ungelesen",
+    "UnreadCount_many": "{{count}} ungelesen",
+    "UnreadCount_other": "{{count}} ungelesen"
   },
   "Favorites": {
     "Title": "Favoriten",

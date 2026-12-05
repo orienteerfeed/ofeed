@@ -83,13 +83,13 @@ export const SearchBox = ({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <div className={className}>
-          <div className="flex h-10 items-center rounded-full bg-blue-50 px-3 text-zinc-700 dark:bg-zinc-800 dark:text-white xl:w-[225px]">
+          <div className="flex h-10 items-center rounded-md bg-sunk px-3 text-ink xl:w-[225px]">
             <Input
               value={input}
               onChange={e => setInput(e.currentTarget.value)}
               onFocus={() => setOpen(Boolean(input))}
-              placeholder="Search..."
-              className="h-8 w-full rounded-full border-0 bg-transparent px-0 text-sm font-medium placeholder:text-gray-400 focus-visible:ring-0 dark:placeholder:text-white/70"
+              placeholder={t('Search', { ns: 'common' })}
+              className="h-8 w-full rounded-md border-0 bg-transparent px-0 text-sm font-medium placeholder:text-ink-muted focus-visible:ring-0"
               aria-label={t('Search', { ns: 'common' })}
             />
           </div>
@@ -100,17 +100,17 @@ export const SearchBox = ({
         align="start"
         side="bottom"
         sideOffset={8}
-        className="w-[360px] sm:w-[460px] rounded-2xl p-0"
+        className="w-[360px] rounded-xl border-line bg-raised p-0 sm:w-[460px]"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 pb-2 pt-3">
-          <p className="text-base font-bold text-zinc-700 dark:text-white">
+          <p className="text-base font-bold text-ink">
             {t('Molecules.SearchBox.SearchResults')}
           </p>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="p-1 text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+            className="rounded-md p-1 text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ring"
             aria-label={t('Close', { ns: 'common' }) as string}
           >
             <X className="h-4 w-4" aria-hidden />
@@ -118,7 +118,7 @@ export const SearchBox = ({
         </div>
 
         {/* Body */}
-        <div className="border-t px-2 py-2 dark:border-white/10">
+        <div className="border-t border-line px-2 py-2">
           {loading ? (
             <div className="px-2 py-6 text-center">
               <TableLoadingProgress />
@@ -132,13 +132,13 @@ export const SearchBox = ({
                   {...PATHNAMES.eventDetail(event.id)}
                   // zavře popover po kliknutí
                   onClick={() => setOpen(false)}
-                  className="flex w-full items-center rounded-md p-2 text-left hover:bg-gray-100 dark:hover:bg-zinc-700"
+                  className="flex w-full items-center rounded-md p-2 text-left hover:bg-surface"
                 >
                   <div className="ml-1 flex w-full flex-col px-1 text-sm">
-                    <p className="mb-1 text-left text-base font-bold text-gray-900 dark:text-white">
+                    <p className="mb-1 text-left text-base font-bold text-ink">
                       {event.name}
                     </p>
-                    <p className="text-left text-xs text-gray-700 dark:text-gray-200">
+                    <p className="text-left text-xs text-ink-muted tabular-nums">
                       {event.location} <span aria-hidden>|</span>{' '}
                       {formatDate(new Date(Number(event.date)))}
                     </p>
@@ -147,7 +147,7 @@ export const SearchBox = ({
               ))}
             </div>
           ) : (
-            <p className="px-2 py-6 text-center text-sm text-muted-foreground">
+            <p className="px-2 py-6 text-center text-sm text-ink-muted">
               {input.trim().length < minChars
                 ? t('TypeAtLeastNCharacters', {
                     ns: 'common',

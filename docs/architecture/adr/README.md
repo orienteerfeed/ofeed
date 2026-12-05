@@ -36,3 +36,5 @@ inventing approvers. Link replacement records in both directions.
 - [0015](0015-entry-settlement-pdf.md): proposed current server-generated entry settlement PDFs.
 
 - [0016](0016-organizer-ares-lookup.md): proposed server-owned organizer ARES lookup and verification.
+
+- [0017](0017-client-design-tokens-and-fonts.md): proposed semantic OKLCH design tokens with shadcn/ui mapping and self-hosted Archivo.

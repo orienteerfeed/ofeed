@@ -130,6 +130,7 @@ export const convertGraphQLEventToHomeEvent = (
     slug,
     name: graphqlEvent.name,
     date: formattedDate,
+    dateValue: graphqlEvent.date,
     ...(zeroTime ? { zeroTime } : {}),
     ...(graphqlEvent.organizer ? { organizer: graphqlEvent.organizer } : {}),
     ...(graphqlEvent.location ? { location: graphqlEvent.location } : {}),

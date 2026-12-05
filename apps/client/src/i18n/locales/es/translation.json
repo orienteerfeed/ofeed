@@ -233,7 +233,8 @@
     "Admin": {
       "Common": {
         "Zone": "Zona de administración",
-        "Navigation": "Navegación"
+        "Navigation": "Navegación",
+        "ToggleSidebar": "Mostrar u ocultar la barra lateral"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -670,6 +671,13 @@
         "NewPassword": "Nueva contraseña",
         "ResettingPassword": "Restableciendo la contraseña...",
         "ResetPassword": "Restablecer contraseña"
+      },
+      "Eyebrow": {
+        "SignIn": "Inicio de sesión",
+        "SignUp": "Registro",
+        "PasswordReset": "Restablecer contraseña",
+        "VerifyEmail": "Verificación del correo",
+        "Sso": "Inicio de sesión externo"
       }
     },
     "Event": {
@@ -748,6 +756,14 @@
           "Club": "Club",
           "Time": "Tiempo",
           "Status": "Estado"
+        },
+        "Synced": "Sincronizado",
+        "SyncedAgo": "Sincronizado · {{ago}}",
+        "Place": "puesto {{rank}}",
+        "Kind": {
+          "Result": "Resultado",
+          "DidNotStart": "No tomó la salida",
+          "StatusChange": "Cambio de estado"
         }
       },
       "Alert": {
@@ -776,7 +792,8 @@
           "ExportPdf": "Exportar PDF",
           "ClearFilters": "Limpiar filtros",
           "ShowProcessed": "Mostrar procesados",
-          "HideProcessed": "Ocultar procesados"
+          "HideProcessed": "Ocultar procesados",
+          "MoreActions": "Más acciones"
         },
         "Presets": {
           "CardChanges": "Cambios de tarjeta",
@@ -840,7 +857,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Página {{page}} de {{total}}",
           "Previous": "Página anterior",
-          "Next": "Página siguiente"
+          "Next": "Página siguiente",
+          "Label": "Paginación"
         },
         "Table": {
           "Id": "ID",
@@ -851,7 +869,8 @@
           "Firstname": "Nombre",
           "PreviousValue": "Valor anterior",
           "NewValue": "Valor nuevo",
-          "Origin": "Origen"
+          "Origin": "Origen",
+          "Processed": "Procesado"
         },
         "ProcessedToast": {
           "Title": "Marcado como procesado",
@@ -865,7 +884,8 @@
           "Integration": "Procesado por {{source}}",
           "System": "Procesado por el sistema: {{source}}",
           "Unknown": "Procesado"
-        }
+        },
+        "RemoveFilter": "Quitar el filtro {{filter}}"
       },
       "EntriesManage": {
         "Title": "Inscripciones",
@@ -1397,7 +1417,10 @@
             "CopyHash": "Copiar hash",
             "HashCopied": "¡Hash copiado!"
           }
-        }
+        },
+        "Title": "Configuración del evento",
+        "ErrorLoading": "No se pudo cargar la configuración del evento: {{message}}",
+        "ShareUnsupported": "Este navegador no admite compartir."
       },
       "Detail": {
         "EventInformation": "Información del evento",
@@ -1458,7 +1481,10 @@
         },
         "ErrorTitle": "Error al cargar el evento",
         "ErrorDescription": "No se pudieron cargar los datos del evento",
-        "Loading": "Cargando evento"
+        "Loading": "Cargando evento",
+        "StartAt": "salida {{time}}",
+        "OrganizedByName": "organizado por {{organizer}}",
+        "Actions": "Acciones del evento"
       },
       "Results": {
         "Loading": "Cargando resultados",
@@ -1487,7 +1513,31 @@
           "GenericType": "ranking",
           "TooltipCounts": "Este resultado cuenta para el {{rankingType}} del atleta.",
           "TooltipDoesNotCount": "Este resultado no cuenta para el {{rankingType}} del atleta."
-        }
+        },
+        "View": {
+          "Label": "Vista de resultados",
+          "Category": "Categoría"
+        },
+        "RunnersCount_one": "{{count}} competidor",
+        "RunnersCount_few": "{{count}} competidores",
+        "RunnersCount_other": "{{count}} competidores",
+        "ControlsCount_one": "{{count}} control",
+        "ControlsCount_few": "{{count}} controles",
+        "ControlsCount_other": "{{count}} controles",
+        "ErrorLoading": "Error al cargar los resultados",
+        "Columns": {
+          "Bib": "Dorsal",
+          "Card": "Tarjeta",
+          "Points": "Puntos"
+        },
+        "LateStart": "Salida tardía",
+        "FastestAtControl": "el más rápido en este control",
+        "Running": "en carrera",
+        "Reconnecting": "Reconectando, los datos pueden estar desactualizados",
+        "LiveUpdated": "En directo · actualizado {{ago}}",
+        "Updated": "Actualizado {{ago}}",
+        "FinishedOf": "{{finished}} de {{total}} en meta",
+        "Print": "Imprimir"
       },
       "Splits": {
         "AllCompetitors": "Todos",
@@ -1559,7 +1609,13 @@
           "ScheduledPending": "Los parciales se publicarán en la hora configurada.",
           "ScheduledDescription": "Los parciales se publicarán a las {{datetime}}.",
           "CountdownLabel": "Cuenta atrás hasta la publicación"
-        }
+        },
+        "Loss": "Diferencia",
+        "FinalLeg": "Último tramo",
+        "ErrorLoadingTimes": "Error al cargar los tiempos parciales",
+        "NoClasses": "No hay categorías disponibles para este evento.",
+        "RelayComingSoon": "Los tiempos parciales de relevos llegarán pronto.",
+        "Chart": "Gráfico"
       },
       "Form": {
         "EventName": "Nombre del evento",
@@ -1818,7 +1874,11 @@
               "DeleteSuccess": "Vinculación MeOS eliminada."
             }
           },
-          "ViewProject": "Ver proyecto"
+          "ViewProject": "Ver proyecto",
+          "CopyApiBaseUrl": "Copiar la URL base de la API",
+          "CopyEventId": "Copiar el ID del evento",
+          "ShowPassword": "Mostrar contraseña",
+          "HidePassword": "Ocultar contraseña"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -1888,7 +1948,12 @@
       },
       "ClassSelect": {
         "Title": "Seleccionar categoría",
-        "Description": "Elige una categoría para ver los resultados del evento."
+        "Description": "Elige una categoría para ver los resultados del evento.",
+        "AllCategories": "Todas las categorías",
+        "ResizePanel": "Cambiar tamaño del panel",
+        "Categories": "Categorías",
+        "Filter": "Filtrar",
+        "NoMatches": "Ninguna categoría coincide"
       },
       "ClubSelect": {
         "Title": "Seleccionar club",
@@ -1963,6 +2028,18 @@
             "NoMatch": "No se encontraron resultados"
           }
         }
+      },
+      "Share": {
+        "Title": "Compartir evento",
+        "Trigger": "Código QR del evento",
+        "QrAlt": "Código QR con enlace al evento",
+        "DownloadPng": "Descargar PNG",
+        "CopyError": "No se pudo copiar el enlace.",
+        "DownloadError": "No se pudo descargar el código QR."
+      },
+      "Notifications": {
+        "Sound": "Sonido",
+        "Push": "Notificaciones"
       }
     },
     "Home": {
@@ -1970,7 +2047,18 @@
         "Subtitle": "Panorama en vivo de eventos deportivos. Seguimiento de corredores, actualizaciones continuas y un flujo constante de información en un solo lugar.",
         "LiveEventSynchronization": "Sincronización de eventos en vivo",
         "LastMinuteChanges": "Cambios de última hora",
-        "DetailedSplitAnalysis": "Análisis detallado de parciales"
+        "DetailedSplitAnalysis": "Análisis detallado de parciales",
+        "Claim": "Cada picada. Cada cambio. En directo.",
+        "LiveNow": "En directo ahora",
+        "NoLiveNow": "Ahora no hay ningún evento en directo",
+        "NextEvent": "Próximo evento",
+        "WatchLive": "Seguir en directo",
+        "EventDetail": "Detalle del evento",
+        "OtherLive": "Otros eventos en directo",
+        "QuickLinks": "Accesos rápidos",
+        "Calendar": "Calendario de eventos",
+        "ResultsArchive": "Archivo de resultados",
+        "ForOrganizers": "Para organizadores"
       },
       "Infinite": {
         "LoadingInitial": "Cargando eventos...",
@@ -1990,6 +2078,42 @@
         "MapZoomIn": "Acercar",
         "MapZoomOut": "Alejar",
         "MapAttributionOthers": "y otros"
+      },
+      "Sections": {
+        "Upcoming": "Próximos eventos",
+        "Recent": "Resultados recientes",
+        "Calendar": "Calendario",
+        "Archive": "Archivo",
+        "Events": "Eventos"
+      },
+      "Organizers": {
+        "Eyebrow": "Para organizadores",
+        "Title": "De la inscripción a la línea de meta.",
+        "Cta": "Crear evento",
+        "Entries": {
+          "Title": "Inscripciones y pagos",
+          "Text": "Inscripciones en línea, pagos por transferencia con código QR y códigos promocionales."
+        },
+        "Management": {
+          "Title": "Gestión del evento",
+          "Text": "Categorías, listas de salida, inscripciones tardías y cambios de chip en un solo lugar, visibles al instante para los corredores."
+        },
+        "Sync": {
+          "Title": "Sincronización en directo",
+          "Text": "Resultados, parciales y picadas en línea directamente desde el cronometraje, sin cargas manuales."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "Una pantalla de resultados independiente para la arena."
+        }
+      },
+      "ViewMode": "Vista",
+      "Map": {
+        "SearchArea": "Buscar en esta zona",
+        "ShowAll": "Mostrar todos los eventos",
+        "Locate": "Mostrar mi ubicación",
+        "LocateError": "Tu ubicación no está disponible.",
+        "ListLabel": "Eventos en el mapa"
       }
     },
     "Profile": {
@@ -2115,7 +2239,8 @@
         "EditDescription": "Actualiza la configuración de la tarjeta para el deporte seleccionado",
         "SportRequired": "El deporte es obligatorio",
         "CardNumberRequired": "El número de tarjeta es obligatorio",
-        "SaveSuccess": "Tarjeta guardada correctamente"
+        "SaveSuccess": "Tarjeta guardada correctamente",
+        "Add": "Añadir tarjeta"
       },
       "Notifications": {
         "Title": "Notificaciones",
@@ -2130,6 +2255,9 @@
         "Description": "Gestiona tu facturación y métodos de pago.",
         "NoPaymentMethods": "Aún no hay métodos de pago añadidos.",
         "AddPaymentMethod": "Añadir método de pago"
+      },
+      "Nav": {
+        "Label": "Secciones del perfil"
       }
     },
     "Checkout": {
@@ -2197,6 +2325,123 @@
           "LastnameRequired": "Los apellidos son obligatorios"
         }
       }
+    },
+    "About": {
+      "Eyebrow": "Sobre el proyecto",
+      "Title": "Datos en vivo de eventos de orientación. En un solo lugar.",
+      "Lead": "OFeed sincroniza los datos durante el evento. Los organizadores tienen una visión continua de lo que ocurre en el recorrido y en la arena, los jueces de salida ven al instante las inscripciones tardías y los cambios, y corredores, entrenadores y aficionados tienen resultados, parciales e información del evento en un solo lugar.",
+      "Facts": {
+        "License": {
+          "Label": "Licencia",
+          "Value": "Código abierto · GPL v3"
+        },
+        "Languages": {
+          "Label": "Idiomas",
+          "Value": "6 idiomas · traducidos en Weblate"
+        },
+        "Integrations": {
+          "Label": "Integraciones",
+          "Value": "Importación desde ORIS y Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Pantalla de resultados para la arena"
+        }
+      },
+      "Capabilities": {
+        "Title": "Qué hace OFeed",
+        "LiveSync": {
+          "Title": "Sincronización en vivo",
+          "Description": "Las actualizaciones continuas dan a los organizadores una visión constante."
+        },
+        "LateChanges": {
+          "Title": "Cambios de última hora",
+          "Description": "Los jueces de salida ven al instante inscripciones tardías y cambios."
+        },
+        "ReliableResults": {
+          "Title": "Resultados en línea fiables",
+          "Description": "Los resultados son correctos aunque un corredor salga con otra tarjeta."
+        },
+        "OnSiteEntries": {
+          "Title": "Inscripciones y cambios in situ",
+          "Description": "Inscríbete en el evento o cambia tu inscripción allí mismo."
+        },
+        "SplitAnalysis": {
+          "Title": "Resultados y análisis de parciales",
+          "Description": "Desglose por controles, comparaciones y detección de pérdidas de tiempo."
+        },
+        "ResultBoards": {
+          "Title": "Pantallas de resultados",
+          "Description": "Clasificaciones dinámicas proyectadas en la arena."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Autores",
+        "Title": "Quién está detrás de OFeed",
+        "MartinKrivda": {
+          "Role": "Autor del proyecto · desarrollo",
+          "Bio": "Creó OFeed y dirige su diseño y desarrollo."
+        },
+        "LukasKettner": {
+          "Role": "Coautor · desarrollo",
+          "Bio": "Participa en el desarrollo de OFeed."
+        },
+        "Others": "También contribuyeron {{names}} y los traductores de Weblate.",
+        "AllContributors": "Todos los colaboradores en GitHub"
+      },
+      "OpenSource": {
+        "Title": "Código abierto",
+        "Description": "OFeed es software libre con licencia GPL v3. El código fuente, los informes de errores y las propuestas están en GitHub. Puedes colaborar con código, traducciones o comentarios de tu evento."
+      },
+      "Help": {
+        "Title": "¿Necesitas ayuda?",
+        "Docs": {
+          "Title": "Documentación",
+          "Description": "Guías para organizadores, cronometraje y la API."
+        },
+        "Troubleshooting": {
+          "Title": "Solución de problemas",
+          "Description": "Informa de un problema o consulta los errores conocidos en GitHub."
+        },
+        "Support": {
+          "Title": "Apoyar el proyecto",
+          "Description": "Ayuda a cubrir el alojamiento y el desarrollo."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Inicio",
+      "Generic": "Algo salió mal",
+      "NotFound": {
+        "Title": "Este control no está en el mapa",
+        "Description": "La página no existe o se ha movido. Revisa la dirección o vuelve al inicio."
+      },
+      "EventArea": {
+        "Title": "Zona de embargo",
+        "Description": "Solo los organizadores pueden acceder a esta parte del evento. Inicia sesión con una cuenta de organizador o vuelve atrás."
+      },
+      "OutOfBounds": {
+        "Title": "Zona prohibida",
+        "Description": "La administración es solo para los administradores de OFeed. Entrar en una zona prohibida supone la descalificación."
+      }
+    },
+    "MyEvents": {
+      "Search": "Buscar en mis eventos",
+      "Count_one": "{{count}} evento",
+      "Count_few": "{{count}} eventos",
+      "Count_many": "{{count}} eventos",
+      "Count_other": "{{count}} eventos",
+      "Format": {
+        "Individual": "Individual",
+        "Relay": "Relevos"
+      },
+      "ViewEvent": "Ver evento",
+      "ActionsFor": "Acciones para {{name}}",
+      "AddShort": "Añadir",
+      "Loading": "Cargando eventos…",
+      "LoadError": "No se pudieron cargar los eventos: {{message}}",
+      "Empty": "Todavía no tienes eventos.",
+      "NoMatch": "Ningún evento coincide con la búsqueda."
     }
   },
   "Organisms": {
@@ -2224,7 +2469,11 @@
       "LogOut": "Cerrar sesión",
       "MyProfile": "Mi perfil",
       "AdminZone": "Zona admin",
-      "Pages": "Páginas"
+      "Pages": "Páginas",
+      "Menu": "Menú",
+      "MenuDescription": "Navegación principal y acciones de la cuenta.",
+      "MainNavigation": "Navegación principal",
+      "Home": "Inicio de OFeed"
     },
     "Footer": {
       "Collaborate": "Colaborar",
@@ -2238,6 +2487,37 @@
       "Empty": "No hay datos disponibles.",
       "Loading": "Cargando datos...",
       "Error": "No se pudieron cargar los datos."
+    },
+    "BottomNav": {
+      "Label": "Secciones de la aplicación",
+      "Events": "Eventos",
+      "MyEvents": "Mis eventos",
+      "Notifications": "Avisos",
+      "Profile": "Perfil",
+      "About": "Acerca de",
+      "SignIn": "Entrar"
+    },
+    "SportIdentReader": {
+      "Title": "Lector SportIdent",
+      "Status": {
+        "Connected": "Conectado al lector SportIdent",
+        "Connecting": "Conectando…",
+        "Error": "La conexión ha fallado",
+        "Disconnected": "Desconectado"
+      },
+      "Errors": {
+        "NotSupported": "Este navegador no admite la API WebUSB. Usa Chrome, Edge u Opera."
+      },
+      "Connect": "Conectar lector",
+      "Disconnect": "Desconectar lector",
+      "NotSupported": "WebUSB no compatible",
+      "LatestPunch": "Última picada"
+    },
+    "AutoCompleteField": {
+      "LoadError": "No se pudieron cargar las sugerencias",
+      "Placeholder": "Empieza a escribir el nombre del club…",
+      "Clear": "Borrar",
+      "Selected": "Seleccionado:"
     }
   },
   "Molecules": {
@@ -2285,6 +2565,21 @@
     },
     "SearchBox": {
       "SearchResults": "Resultados de búsqueda"
+    },
+    "PasswordStrength": {
+      "Label": "Seguridad de la contraseña",
+      "Levels": {
+        "VeryWeak": "Muy débil",
+        "Weak": "Débil",
+        "Fair": "Aceptable",
+        "Good": "Buena",
+        "Strong": "Fuerte",
+        "VeryStrong": "Muy fuerte"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar de {{name}}",
+      "Image": "Foto de perfil de {{name}}"
     }
   },
   "Route": {
@@ -2303,6 +2598,9 @@
       "Contact": "Contacto",
       "Board": "Board",
       "GitHub": "GitHub"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Sincronización en directo"
     }
   },
   "Validations": {
@@ -2335,6 +2633,12 @@
   "Components": {
     "EmailVerifiedBadge": {
       "Tooltip": "Correo electrónico verificado"
+    },
+    "Sidebar": {
+      "Toggle": "Alternar barra lateral"
+    },
+    "Table": {
+      "DragColumn": "Arrastrar columna"
     }
   },
   "validation": {
@@ -2403,7 +2707,9 @@
       "NotLinked": "No vinculada",
       "UnlinkSuccess": "Cuenta desvinculada",
       "UnlinkFailed": "Error al desvincular"
-    }
+    },
+    "SignInWith": "Iniciar sesión con {{provider}}",
+    "OrWithEmail": "o con correo"
   },
   "EntryPaymentExpiry": {
     "Label": "Plazo de pago (horas)",
@@ -2503,7 +2809,12 @@
     "BellLabel": "Notificaciones: {{count}} sin leer",
     "ViewAll": "Ver todas las notificaciones",
     "Previous": "Anterior",
-    "Next": "Siguiente"
+    "Next": "Siguiente",
+    "Pagination": "Páginas de notificaciones",
+    "UnreadCount_one": "{{count}} sin leer",
+    "UnreadCount_few": "{{count}} sin leer",
+    "UnreadCount_many": "{{count}} sin leer",
+    "UnreadCount_other": "{{count}} sin leer"
   },
   "Favorites": {
     "Title": "Favoritos",

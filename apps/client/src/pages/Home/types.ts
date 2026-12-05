@@ -10,7 +10,10 @@ export interface HomeEventListItem {
   id: string;
   slug: string;
   name: string;
+  /** Display date (d. M. yyyy). */
   date: string;
+  /** Raw ISO date from the API, used for the day/month/weekday blocks. */
+  dateValue?: string;
   /** Local time in the event's timezone, formatted as HH:mm:ss. */
   zeroTime?: string;
   organizer?: string;

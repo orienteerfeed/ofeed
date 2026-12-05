@@ -286,3 +286,64 @@
     display: block;
   }
 }
+
+/* AC-05a: every radio control stays next to the finish; when they do not fit,
+   the table scrolls horizontally with rank and competitor pinned. Sticky
+   cells inherit the row background so highlights and hover stay intact. */
+.results-viewport [data-results-table='category'] {
+  --category-rank-width: 4rem;
+}
+
+.results-viewport [data-results-table='category'] th:first-child {
+  width: var(--category-rank-width);
+}
+
+.results-viewport
+  [data-results-table='category']
+  :is(th, td):nth-child(-n + 2) {
+  position: sticky;
+  z-index: 5;
+  background-color: inherit;
+}
+
+.results-viewport [data-results-table='category'] :is(th, td):first-child {
+  left: 0;
+}
+
+.results-viewport [data-results-table='category'] :is(th, td):nth-child(2) {
+  left: var(--category-rank-width);
+  box-shadow: inset -1px 0 0 var(--line);
+}
+
+@media (max-width: 639px) {
+  .results-viewport [data-results-table='category'] {
+    --category-rank-width: 2.25rem;
+  }
+}
+
+/* Print the whole table: no scroll containers, pinned cells or moved headers. */
+@media print {
+  .results-viewport,
+  .results-viewport [data-slot='table-container'],
+  .results-viewport [data-result-scroll] {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  .results-viewport thead {
+    transform: none !important;
+  }
+
+  .results-viewport table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+  }
+
+  .results-viewport :is(th, td) {
+    position: static !important;
+    box-shadow: none !important;
+    width: auto !important;
+    white-space: normal !important;
+  }
+}

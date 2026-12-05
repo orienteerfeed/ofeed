@@ -26,11 +26,11 @@ export function FavoriteCompetitorButton({
       title={showLabel ? undefined : label}
       disabled={favorites.loading || favorites.pending}
       className={cn(
-        'inline-flex shrink-0 items-center rounded-md hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50',
+        'inline-flex shrink-0 items-center rounded-md text-ink-muted hover:bg-sunk hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50',
         showLabel
           ? 'min-h-11 w-full gap-2 px-2 text-left text-sm'
           : 'h-9 w-9 justify-center',
-        selected && 'text-amber-600 dark:text-amber-400',
+        selected && 'text-ink',
         className
       )}
       onClick={event => {

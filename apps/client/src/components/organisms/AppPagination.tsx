@@ -23,7 +23,10 @@ export const AppPagination = ({
   const pages = buildPagination(page, totalPages);
 
   return (
-    <div className="flex items-center justify-end gap-2 text-sm">
+    <nav
+      aria-label={t('Pages.Event.Report.Pagination.Label')}
+      className="flex items-center justify-end gap-2 text-sm tabular-nums"
+    >
       <Button
         type="button"
         variant="outline"
@@ -32,16 +35,13 @@ export const AppPagination = ({
         disabled={!canGoBack}
         aria-label={t('Pages.Event.Report.Pagination.Previous')}
       >
-        <ChevronLeft className="h-4 w-4" />
+        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
       </Button>
 
       <div className="flex items-center gap-1">
         {pages.map((item, index) =>
           item === 'ellipsis' ? (
-            <span
-              key={`ellipsis-${index}`}
-              className="px-1 text-muted-foreground"
-            >
+            <span key={`ellipsis-${index}`} className="px-1 text-ink-muted">
               …
             </span>
           ) : (
@@ -51,7 +51,11 @@ export const AppPagination = ({
               variant="ghost"
               size="icon"
               onClick={() => onPageChange(item)}
-              className={item === page ? 'bg-accent text-accent-foreground' : ''}
+              className={
+                item === page
+                  ? 'bg-ink text-background hover:bg-ink/90 hover:text-background'
+                  : 'text-ink-muted hover:text-ink'
+              }
               aria-current={item === page ? 'page' : undefined}
             >
               {item}
@@ -68,9 +72,9 @@ export const AppPagination = ({
         disabled={!canGoNext}
         aria-label={t('Pages.Event.Report.Pagination.Next')}
       >
-        <ChevronRight className="h-4 w-4" />
+        <ChevronRight className="h-4 w-4" aria-hidden="true" />
       </Button>
-    </div>
+    </nav>
   );
 };
 

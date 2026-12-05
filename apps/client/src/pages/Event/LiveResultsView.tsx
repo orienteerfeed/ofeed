@@ -1,30 +1,22 @@
 import { Input } from '@/components/ui/input';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 import { formatSecondsToTime, formatTimeToHms } from '@/lib/date';
+import { cn } from '@/lib/utils';
 import { TFunction } from 'i18next';
-import { Loader2, Radio, Search } from 'lucide-react';
+import { Ban, Flag, Loader2, Radio, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Badge, Button } from '../../components/atoms';
+import { useTranslation } from 'react-i18next';
+import { Button } from '../../components/atoms';
 import { Alert } from '../../components/organisms';
-import { getMobileCompetitorName } from './CompetitorName';
-import { ResultCompetitorName } from './ResultCompetitorName';
+import { CompetitorName } from './CompetitorName';
 import {
   compareByFinishDesc,
+  formatLiveFeedAgo,
   matchesLiveFeedQuery,
   rankFeedRows,
 } from './live-feed.utils';
-import { MobileClubName } from './MobileClubName';
 import { ResultsViewport } from './ResultsViewport';
 import {
-  formatResultListRank,
-  getResultStatusDisplay,
+  isUnorderedResultListMode,
   getResultStatusLabel,
   shouldDisplayResultTimes,
 } from './result-list.utils';
@@ -53,12 +45,25 @@ const EventLiveResultsView = ({
   onSelectClass,
   onSelectClub,
 }: LiveResultsViewProps) => {
+  const { i18n } = useTranslation();
   const { rows, highlighted, loading, error } = useLiveResultFeed(eventId);
   const [search, setSearch] = useState('');
   const [revealed, setRevealed] = useState(PAGE_SIZE);
+  const [syncedAt, setSyncedAt] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
 
   // A narrower query should start from the top of its own result set.
   useEffect(() => setRevealed(PAGE_SIZE), [search]);
+
+  // Every merged backfill or subscription row counts as a successful sync.
+  useEffect(() => {
+    if (!loading && !error) setSyncedAt(Date.now());
+  }, [rows, loading, error]);
+
+  useEffect(() => {
+    const interval = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   const allRows = useMemo(() => [...rows.values()], [rows]);
   const ranks = useMemo(
@@ -75,15 +80,13 @@ const EventLiveResultsView = ({
   );
   const visible = matched.slice(0, revealed);
 
-  const mobileClubWidthReference = visible.reduce((longest, row) => {
-    const name = getMobileCompetitorName(row);
-    return name.length > longest.length ? name : longest;
-  }, '');
-
   if (loading && allRows.length === 0) {
     return (
-      <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-6 h-6 animate-spin mr-2" />
+      <div
+        role="status"
+        className="flex items-center justify-center py-12 text-ink-muted"
+      >
+        <Loader2 aria-hidden="true" className="w-6 h-6 animate-spin mr-2" />
         <span>{t('Pages.Event.Results.Loading')}</span>
       </div>
     );
@@ -105,10 +108,37 @@ const EventLiveResultsView = ({
     <ResultsViewport
       resetKey={search}
       error={error}
-      className="flex flex-col gap-2"
+      className="flex flex-col gap-3"
     >
+      <p
+        role="status"
+        data-sync={error ? 'offline' : 'synced'}
+        className={cn(
+          'inline-flex w-fit items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold tabular-nums',
+          error ? 'text-offline' : 'text-ink'
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            'size-2 shrink-0 rounded-full',
+            error ? 'bg-offline' : 'bg-success'
+          )}
+        />
+        {error
+          ? t('Pages.Event.Results.Reconnecting')
+          : syncedAt === null
+            ? t('Pages.Event.Live.Synced')
+            : t('Pages.Event.Live.SyncedAgo', {
+                ago: formatLiveFeedAgo(i18n.language, syncedAt, now),
+              })}
+      </p>
+
       <div className="relative">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+        />
         <Input
           value={search}
           onChange={event => setSearch(event.target.value)}
@@ -119,8 +149,11 @@ const EventLiveResultsView = ({
       </div>
 
       {allRows.length === 0 && (
-        <div className="border border-border rounded-lg p-8 text-center">
-          <Radio className="w-12 h-12 mx-auto mb-4 text-muted-foreground animate-pulse" />
+        <div className="rounded-xl border border-line p-8 text-center">
+          <Radio
+            aria-hidden="true"
+            className="w-10 h-10 mx-auto mb-4 text-live"
+          />
           <h3 className="text-xl font-bold mb-2">
             {t('Pages.Event.Live.Title')}
           </h3>
@@ -141,154 +174,130 @@ const EventLiveResultsView = ({
       )}
 
       {visible.length > 0 && (
-        <div className="border border-border rounded-lg overflow-hidden">
-          <div className="overflow-x-auto [&_table]:text-sm [&_th]:h-7 sm:[&_th]:h-8 [&_th]:px-1.5 sm:[&_th]:px-2 [&_th]:text-xs [&_td]:px-1.5 sm:[&_td]:px-2 [&_td]:py-0.5 sm:[&_td]:py-1 [&_td]:text-sm">
-            <Table data-results-table="live">
-              <TableHeader>
-                <TableRow className="bg-muted/50">
-                  <TableHead className="h-8 px-2 text-xs">
-                    {t('Pages.Event.Live.Columns.Finish')}
-                  </TableHead>
-                  <TableHead className="h-8 px-2 text-xs">
-                    {t('Pages.Event.Live.Columns.Name')}
-                  </TableHead>
-                  <TableHead className="h-8 px-2 text-xs">
-                    {t('Pages.Event.Live.Columns.Class')}
-                  </TableHead>
-                  <TableHead className="h-8 px-2 text-xs">
-                    {t('Pages.Event.Live.Columns.Rank')}
-                  </TableHead>
-                  <TableHead className="h-8 px-2 text-xs hidden lg:table-cell">
-                    {t('Pages.Event.Live.Columns.Club')}
-                  </TableHead>
-                  <TableHead className="h-8 px-2 text-right text-xs">
-                    {t('Pages.Event.Live.Columns.Time')}
-                  </TableHead>
-                  <TableHead className="h-8 px-2 text-xs hidden md:table-cell">
-                    {t('Pages.Event.Live.Columns.Status')}
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {visible.map((row, index) => {
-                  const rank = ranks.get(row.id);
-                  const readoutFallback = !row.finishTime;
-                  const finishLabel = formatTimeToHms(
-                    row.finishTime ?? row.updatedAt
-                  );
-                  // No rank yet (non-OK status, or a relay team still missing an
-                  // earlier leg) falls back to the status marker used elsewhere.
-                  const statusDisplay = getResultStatusDisplay(row.status);
-                  const rankValue: number | string =
-                    rank ?? statusDisplay.emoji;
-                  const rankTooltip =
-                    rank == null
-                      ? statusDisplay.tooltip
-                      : isRelay && row.leg != null
-                        ? t('Pages.Event.Live.RelayRankHint', { leg: row.leg })
-                        : '';
+        <ol
+          data-live-feed
+          aria-label={t('Pages.Event.Live.Title')}
+          className="flex flex-col border-t border-line"
+        >
+          {visible.map(row => {
+            const rank = ranks.get(row.id);
+            const readoutFallback = !row.finishTime;
+            const finishLabel = formatTimeToHms(
+              row.finishTime ?? row.updatedAt
+            );
+            const isResult = row.status === 'OK';
+            const showTime =
+              shouldDisplayResultTimes(row.class.resultListMode) &&
+              row.time != null;
+            const rankLabel =
+              rank == null
+                ? null
+                : isUnorderedResultListMode(row.class.resultListMode)
+                  ? null
+                  : t('Pages.Event.Live.Place', { rank });
+            const rankHint =
+              rank != null && isRelay && row.leg != null
+                ? t('Pages.Event.Live.RelayRankHint', { leg: row.leg })
+                : undefined;
+            const summary = [
+              showTime ? formatSecondsToTime(row.time as number) : null,
+              rankLabel ?? (isResult ? null : getResultStatusLabel(row.status)),
+            ].filter((part): part is string => Boolean(part));
 
-                  return (
-                    <TableRow
-                      key={row.id}
-                      className={`h-9 ${
-                        highlighted.has(row.id)
-                          ? 'bg-orange-200 dark:bg-orange-800'
-                          : index % 2 === 0
-                            ? 'bg-background hover:bg-muted/30'
-                            : 'bg-muted/20 hover:bg-muted/40'
-                      }`}
+            return (
+              <li
+                key={row.id}
+                data-feed-item
+                data-status={row.status}
+                data-updated={highlighted.has(row.id) || undefined}
+                className={cn(
+                  'grid grid-cols-[4.25rem_2.25rem_minmax(0,1fr)] items-start gap-x-3 border-b border-line px-1 py-3 transition-colors',
+                  highlighted.has(row.id)
+                    ? 'animate-fade-in bg-signal-soft'
+                    : 'bg-background'
+                )}
+              >
+                <time
+                  className={cn(
+                    'pt-0.5 text-sm tabular-nums',
+                    readoutFallback ? 'text-ink-muted' : 'text-ink'
+                  )}
+                  title={
+                    readoutFallback
+                      ? t('Pages.Event.Live.ReadoutTimeHint')
+                      : undefined
+                  }
+                >
+                  {finishLabel}
+                </time>
+                <span
+                  aria-hidden="true"
+                  className="flex size-9 items-center justify-center rounded-full bg-surface text-ink"
+                >
+                  {isResult ? (
+                    <Flag className="size-4" />
+                  ) : (
+                    <Ban className="size-4 text-ink-muted" />
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <p className="flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-ink-muted">
+                    <span>
+                      {isResult
+                        ? t('Pages.Event.Live.Kind.Result')
+                        : row.status === 'DidNotStart'
+                          ? t('Pages.Event.Live.Kind.DidNotStart')
+                          : t('Pages.Event.Live.Kind.StatusChange')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onSelectClass(row.class.name)}
+                      className="rounded-sm font-semibold text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      title={row.class.name}
                     >
-                      <TableCell
-                        className={`px-2 py-1 font-mono text-xs ${
-                          readoutFallback ? 'text-muted-foreground' : ''
-                        }`}
-                        title={
-                          readoutFallback
-                            ? t('Pages.Event.Live.ReadoutTimeHint')
-                            : ''
-                        }
+                      {row.class.name}
+                    </button>
+                    {row.leg != null && (
+                      <span className="whitespace-nowrap">
+                        {t('Pages.Event.Live.Leg', { leg: row.leg })}
+                      </span>
+                    )}
+                  </p>
+                  <p className="flex min-w-0 items-baseline gap-1 text-sm font-semibold text-ink sm:text-base">
+                    <span className="min-w-0 truncate">
+                      <CompetitorName competitor={row} />
+                    </span>
+                    {summary.length > 0 && (
+                      <span
+                        data-feed-summary
+                        className="shrink-0 whitespace-nowrap tabular-nums"
+                        title={rankHint}
                       >
-                        {finishLabel}
-                      </TableCell>
-                      <TableCell className="px-2 py-1 text-sm font-medium">
-                        <div className="flex flex-col">
-                          <ResultCompetitorName competitor={row} />
-                          <MobileClubName
-                            clubName={row.organisation ?? ''}
-                            referenceText={mobileClubWidthReference}
-                            onSelectClub={() =>
-                              onSelectClub(row.organisationId ?? null)
-                            }
-                            className="mt-0.5 block truncate rounded-sm text-left text-xs text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
-                          />
-                        </div>
-                      </TableCell>
-                      <TableCell className="px-2 py-1">
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => onSelectClass(row.class.name)}
-                            className="inline-flex cursor-pointer rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                            title={row.class.name}
-                          >
-                            <Badge
-                              variant="secondary"
-                              className="text-xs hover:bg-secondary/80"
-                            >
-                              {row.class.name}
-                            </Badge>
-                          </button>
-                          {row.leg != null && (
-                            <span className="whitespace-nowrap text-xs text-muted-foreground">
-                              {t('Pages.Event.Live.Leg', { leg: row.leg })}
-                            </span>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="px-2 py-1 text-sm font-bold">
-                        <span
-                          title={rankTooltip}
-                          className={rankTooltip ? 'cursor-help' : ''}
-                        >
-                          {formatResultListRank(
-                            rankValue,
-                            row.class.resultListMode
-                          )}
-                        </span>
-                      </TableCell>
-                      <TableCell className="px-2 py-1 text-xs text-muted-foreground hidden lg:table-cell">
-                        {row.organisation && row.organisationId ? (
-                          <button
-                            type="button"
-                            onClick={() => onSelectClub(row.organisationId!)}
-                            className="rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                            title={row.organisation}
-                          >
-                            {row.organisation}
-                          </button>
-                        ) : (
-                          row.organisation
-                        )}
-                      </TableCell>
-                      <TableCell className="px-2 py-1 text-right font-mono text-sm">
-                        {shouldDisplayResultTimes(row.class.resultListMode) &&
-                        row.time != null
-                          ? formatSecondsToTime(row.time)
-                          : null}
-                      </TableCell>
-                      <TableCell className="px-2 py-1 hidden md:table-cell">
-                        <span className="text-xs font-medium text-muted-foreground">
-                          {getResultStatusLabel(row.status)}
-                        </span>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </div>
-        </div>
+                        {' · '}
+                        {summary.join(' · ')}
+                      </span>
+                    )}
+                  </p>
+                  {row.organisation &&
+                    (row.organisationId ? (
+                      <button
+                        type="button"
+                        onClick={() => onSelectClub(row.organisationId ?? null)}
+                        className="block max-w-full truncate rounded-sm text-left text-xs text-ink-muted hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        title={row.organisation}
+                      >
+                        {row.organisation}
+                      </button>
+                    ) : (
+                      <span className="block truncate text-xs text-ink-muted">
+                        {row.organisation}
+                      </span>
+                    ))}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       )}
 
       {matched.length > visible.length && (

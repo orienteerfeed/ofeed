@@ -338,10 +338,10 @@ export function AdminSystemMessagesPage() {
     >
       <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
         <section className="px-4 lg:px-6">
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             {t('Pages.Admin.SystemMessages.Title')}
           </h1>
-          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+          <p className="mt-2 max-w-3xl text-sm text-ink-muted">
             {t('Pages.Admin.SystemMessages.Description', {
               count: data?.total ?? 0,
             })}
@@ -366,7 +366,7 @@ export function AdminSystemMessagesPage() {
               </Button>
             }
             renderHeader={
-              <TableHeader>
+              <TableHeader className="bg-surface">
                 <TableRow>
                   <TableHead>
                     {t('Pages.Admin.SystemMessages.Table.TitleMessage')}
@@ -393,7 +393,7 @@ export function AdminSystemMessagesPage() {
                         {item.title ||
                           t('Pages.Admin.SystemMessages.Dialog.Untitled')}
                       </div>
-                      <div className="line-clamp-2 whitespace-pre-line text-sm text-muted-foreground">
+                      <div className="line-clamp-2 whitespace-pre-line text-sm text-ink-muted">
                         {item.message}
                       </div>
                     </div>
@@ -556,7 +556,7 @@ export function AdminSystemMessagesPage() {
                   }))
                 }
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-ink-muted">
                 {t('Pages.Admin.SystemMessages.Fields.ExpiresAtHelp')}
               </p>
             </div>
@@ -566,7 +566,7 @@ export function AdminSystemMessagesPage() {
                 <Label htmlFor="system-message-published">
                   {t('Pages.Admin.SystemMessages.Fields.Published')}
                 </Label>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-ink-muted">
                   {t('Pages.Admin.SystemMessages.Fields.PublishedHelp')}
                 </p>
               </div>

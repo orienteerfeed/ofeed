@@ -68,12 +68,12 @@ export function DeviceSessions() {
     }
   };
   return (
-    <Card>
+    <Card className="rounded-xl border-line bg-raised">
       <CardHeader>
         <CardTitle>{t('Sessions.Title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink-muted">
           {t('Sessions.RevocationDelay')}
         </p>
         {loading && <p role="status">{t('Sessions.Loading')}</p>}
@@ -83,24 +83,24 @@ export function DeviceSessions() {
             key={session.id}
             role="group"
             aria-label={session.deviceName}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-md border p-3"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3"
           >
             <div className="space-y-1">
               <p className="font-medium">
                 {session.deviceName}{' '}
                 {session.current && (
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-ink-muted">
                     ({t('Sessions.Current')})
                   </span>
                 )}
               </p>
-              <p className="text-sm">
+              <p className="text-sm tabular-nums text-ink-muted">
                 {t('Sessions.Created')}: {format(session.createdAt)}
               </p>
-              <p className="text-sm">
+              <p className="text-sm tabular-nums text-ink-muted">
                 {t('Sessions.LastRefresh')}: {format(session.lastRefreshedAt)}
               </p>
-              <p className="text-sm">
+              <p className="text-sm tabular-nums text-ink-muted">
                 {t('Sessions.Expires')}: {format(session.expiresAt)}
               </p>
             </div>

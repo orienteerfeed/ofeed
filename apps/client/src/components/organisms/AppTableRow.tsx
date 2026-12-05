@@ -30,8 +30,11 @@ export const AppTableRow = ({
   return (
     <TableRow
       className={cn(
+        'border-line',
         rowClassName,
-        onRowClick ? 'cursor-pointer hover:bg-muted/50' : undefined
+        onRowClick
+          ? 'cursor-pointer hover:bg-surface/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
+          : undefined
       )}
       onClick={onRowClick}
       onKeyDown={handleKeyDown}

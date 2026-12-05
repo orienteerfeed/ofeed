@@ -54,8 +54,18 @@ export function AdminEventsPage() {
     discipline: disciplineFilters.join(',') || undefined,
     published: publishedFilters.join(',') || undefined,
     ranking: rankingFilters.join(',') || undefined,
-    dateFrom: dateRange.range?.from ? applyTimeToDate(dateRange.range.from, dateRange.fromTime || '00:00:00').toISOString() : undefined,
-    dateTo: dateRange.range?.to ? applyTimeToDate(dateRange.range.to, dateRange.toTime || '23:59:59').toISOString() : undefined,
+    dateFrom: dateRange.range?.from
+      ? applyTimeToDate(
+          dateRange.range.from,
+          dateRange.fromTime || '00:00:00'
+        ).toISOString()
+      : undefined,
+    dateTo: dateRange.range?.to
+      ? applyTimeToDate(
+          dateRange.range.to,
+          dateRange.toTime || '23:59:59'
+        ).toISOString()
+      : undefined,
     sortBy: sortConfig.column,
     sortDirection: sortConfig.direction,
   });
@@ -69,7 +79,16 @@ export function AdminEventsPage() {
     );
   };
 
-  useEffect(() => setPage(1), [textFilters, dateRange, disciplineFilters, publishedFilters, rankingFilters]);
+  useEffect(
+    () => setPage(1),
+    [
+      textFilters,
+      dateRange,
+      disciplineFilters,
+      publishedFilters,
+      rankingFilters,
+    ]
+  );
 
   const updateTextFilter = (
     column: AdminEventTextFilterColumn,
@@ -96,9 +115,7 @@ export function AdminEventsPage() {
       }
       if (
         textFilters.authorName &&
-        !(event.authorName ?? '')
-          .toLowerCase()
-          .includes(textFilters.authorName)
+        !(event.authorName ?? '').toLowerCase().includes(textFilters.authorName)
       ) {
         return false;
       }
@@ -184,10 +201,10 @@ export function AdminEventsPage() {
     >
       <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
         <section className="px-4 lg:px-6">
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             {t('Pages.Admin.Events.Title')}
           </h1>
-          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+          <p className="mt-2 max-w-3xl text-sm text-ink-muted">
             {t('Pages.Admin.Events.Description', { count: data?.total ?? 0 })}
           </p>
         </section>
@@ -237,7 +254,7 @@ export function AdminEventsPage() {
                 <TableCell className="font-medium">
                   <Link
                     {...PATHNAMES.eventDetail(event.id)}
-                    className="transition-colors hover:text-primary"
+                    className="underline-offset-4 hover:underline"
                   >
                     {event.name}
                   </Link>

@@ -1,76 +1,141 @@
-.event-map-view .react-mapy-marker-icon {
-  cursor: pointer;
-}
+/* Leaflet renders markers and tooltips as raw HTML, so their brand styling
+   lives here; colours come from the theme tokens in src/index.css. */
 
-.event-map-view .event-map-cluster-icon-wrapper {
+.event-map-view .event-map-marker-wrapper,
+.event-map-view .event-map-cluster-icon-wrapper,
+.event-map-view .event-map-user-wrapper {
   background: transparent;
   border: 0;
 }
 
+.event-map-view .event-map-marker-wrapper {
+  cursor: pointer;
+}
+
+.event-map-view .event-map-marker {
+  display: block;
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+
+.event-map-view .event-map-marker__dot {
+  background: var(--ink);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px var(--raised),
+    0 1px 3px color-mix(in oklch, var(--ink) 30%, transparent);
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.event-map-view .event-map-marker--live .event-map-marker__dot {
+  background: var(--live);
+}
+
+.event-map-view .event-map-marker--selected .event-map-marker__dot {
+  background: var(--raised);
+  box-shadow:
+    inset 0 0 0 4px var(--ink),
+    inset 0 0 0 9px var(--raised),
+    inset 0 0 0 15px var(--ink),
+    0 2px 6px color-mix(in oklch, var(--ink) 30%, transparent);
+}
+
+.event-map-view
+  .event-map-marker--selected.event-map-marker--live
+  .event-map-marker__dot {
+  box-shadow:
+    inset 0 0 0 4px var(--live),
+    inset 0 0 0 9px var(--raised),
+    inset 0 0 0 15px var(--live),
+    0 2px 6px color-mix(in oklch, var(--ink) 30%, transparent);
+}
+
+.event-map-view .event-map-marker__label {
+  bottom: calc(100% + 4px);
+  color: var(--ink);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  left: 50%;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  position: absolute;
+  text-shadow:
+    0 0 2px var(--background),
+    0 0 4px var(--background);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.event-map-view .event-map-marker--live .event-map-marker__label {
+  text-transform: uppercase;
+}
+
+.event-map-view .event-map-marker--selected .event-map-marker__label {
+  font-size: 12px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .event-map-view .event-map-cluster-icon {
   align-items: center;
-  backdrop-filter: blur(8px);
+  background: var(--ink);
   border-radius: 999px;
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
-  display: inline-flex;
-  font-size: 0.8rem;
+  box-shadow:
+    0 0 0 2px var(--raised),
+    0 2px 6px color-mix(in oklch, var(--ink) 30%, transparent);
+  color: var(--background);
+  display: flex;
+  font-size: 0.75rem;
   font-weight: 700;
-  height: 44px;
+  height: 100%;
   justify-content: center;
-  min-width: 44px;
-  padding: 0 10px;
-  transition:
-    transform 160ms ease,
-    width 160ms ease,
-    height 160ms ease;
+  width: 100%;
 }
 
-.event-map-view .event-map-cluster-icon--light {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  color: #0f172a;
+.event-map-view .event-map-user {
+  background: color-mix(in oklch, var(--info) 22%, transparent);
+  border-radius: 999px;
+  display: block;
+  height: 100%;
+  position: relative;
+  width: 100%;
 }
 
-.event-map-view .event-map-cluster-icon--dark {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-}
-
-.event-map-view .event-map-cluster-icon--medium {
-  height: 48px;
-  min-width: 48px;
-}
-
-.event-map-view .event-map-cluster-icon--large {
-  height: 54px;
-  min-width: 54px;
-}
-
-.event-map-view .event-map-cluster-icon--far {
-  transform: scale(0.92);
-}
-
-.event-map-view .event-map-cluster-icon--zoomed {
-  transform: scale(1);
+.event-map-view .event-map-user::after {
+  background: var(--info);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--raised);
+  content: '';
+  height: 14px;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
 }
 
 .event-map-view .leaflet-tooltip.event-map-tooltip {
-  background: var(--popover);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 12px 28px rgba(2, 8, 23, 0.28);
-  color: var(--popover-foreground);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px color-mix(in oklch, var(--ink) 18%, transparent);
+  color: var(--ink);
+  font-family: inherit;
   padding: 0;
 }
 
 .event-map-view .leaflet-tooltip-top.event-map-tooltip::before {
-  border-top-color: var(--popover);
+  border-top-color: var(--raised);
 }
 
 .event-map-view .event-map-tooltip-card {
   overflow: hidden;
-  width: 220px;
+  width: 260px;
 }
 
 .event-map-view .event-map-tooltip-card__image {
@@ -83,29 +148,52 @@
 .event-map-view .event-map-tooltip-card__body {
   display: grid;
   gap: 4px;
-  padding: 12px;
+  justify-items: start;
+  padding: 14px 16px;
+  white-space: normal;
+}
+
+.event-map-view .event-map-tooltip-card__status {
+  border: 1px solid color-mix(in oklch, var(--upcoming) 40%, transparent);
+  border-radius: 4px;
+  color: var(--upcoming);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  text-transform: uppercase;
+}
+
+.event-map-view .event-map-tooltip-card__status--live {
+  background: var(--live-soft);
+  border-color: color-mix(in oklch, var(--live) 40%, transparent);
+  color: var(--live);
+}
+
+.event-map-view .event-map-tooltip-card__status--done {
+  border-color: var(--line);
+  color: var(--done);
+}
+
+.event-map-view .event-map-tooltip-card__status--draft {
+  border-color: color-mix(in oklch, var(--draft) 40%, transparent);
+  color: var(--draft);
 }
 
 .event-map-view .event-map-tooltip-card__title {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .event-map-view .event-map-tooltip-card__meta {
-  align-items: center;
-  color: var(--muted-foreground);
-  display: flex;
+  color: var(--ink-muted);
   font-size: 0.75rem;
-  gap: 4px;
   line-height: 1.35;
 }
 
-.event-map-view .event-map-tooltip-card__meta svg {
-  flex-shrink: 0;
-  opacity: 0.7;
-}
-
-.event-map-view .event-map-tooltip-card__meta-sep {
-  opacity: 0.5;
+.event-map-view .event-map-tooltip-card__action {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-top: 2px;
 }

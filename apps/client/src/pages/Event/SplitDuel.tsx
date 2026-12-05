@@ -194,9 +194,12 @@ export function SplitDuel({
             {t('Pages.Event.Splits.Duel.CumulativeTime')}
           </p>
           <Table aria-label={t('Pages.Event.Splits.Duel.Title')}>
-            <TableHeader className="bg-muted/40">
+            <TableHeader className="bg-surface">
               <TableRow>
-                <TableHead scope="col" className="sticky left-0 z-10 bg-muted">
+                <TableHead
+                  scope="col"
+                  className="sticky left-0 z-10 bg-surface"
+                >
                   {t('Pages.Event.Splits.Duel.Leg')}
                 </TableHead>
                 {selected.map(competitor => (
@@ -235,18 +238,24 @@ export function SplitDuel({
                     ) => (
                       <TableCell
                         key={selected[column]!.id}
-                        className="text-center font-mono tabular-nums"
+                        className="text-center tabular-nums"
                       >
                         <div className="flex flex-wrap items-baseline justify-center gap-x-1.5">
                           <span className="sr-only">
                             {t('Pages.Event.Splits.Duel.LegTime')}{' '}
                           </span>
                           <span
+                            data-state={
+                              largestLoss
+                                ? 'largest-loss'
+                                : rank === 1
+                                  ? 'fastest'
+                                  : undefined
+                            }
                             className={cn(
                               'font-medium',
-                              rank === 1 &&
-                                'text-green-700 dark:text-green-300',
-                              largestLoss && 'text-red-700 dark:text-red-300'
+                              rank === 1 && 'font-semibold text-success',
+                              largestLoss && 'text-error'
                             )}
                           >
                             {time === null ? '—' : formatSecondsToTime(time)}
@@ -256,12 +265,17 @@ export function SplitDuel({
                               ({rank})
                             </span>
                           )}
+                          {rank === 1 && (
+                            <span className="sr-only">
+                              {t('Pages.Event.Splits.LegendFastestLegTime')}
+                            </span>
+                          )}
                           {loss !== null && loss > 0 && (
                             <span
                               className={cn(
                                 'text-xs whitespace-nowrap',
                                 largestLoss
-                                  ? 'font-medium text-red-700 dark:text-red-300'
+                                  ? 'font-medium text-error'
                                   : 'text-muted-foreground'
                               )}
                             >
@@ -280,9 +294,11 @@ export function SplitDuel({
                             {t('Pages.Event.Splits.Duel.CumulativeTime')}{' '}
                           </span>
                           <span
+                            data-state={
+                              cumulativeRank === 1 ? 'leading' : undefined
+                            }
                             className={cn(
-                              cumulativeRank === 1 &&
-                                'font-medium text-blue-700 dark:text-blue-300'
+                              cumulativeRank === 1 && 'font-medium text-info'
                             )}
                           >
                             {cumulativeTime === null
@@ -291,6 +307,11 @@ export function SplitDuel({
                           </span>
                           {cumulativeRank !== undefined && (
                             <span>({cumulativeRank})</span>
+                          )}
+                          {cumulativeRank === 1 && (
+                            <span className="sr-only">
+                              {t('Pages.Event.Splits.LegendBestCumulativeTime')}
+                            </span>
                           )}
                         </div>
                       </TableCell>
@@ -301,13 +322,13 @@ export function SplitDuel({
             </TableBody>
           </Table>
           <p className="flex flex-wrap gap-x-4 gap-y-1 border-t px-3 py-2 text-xs text-muted-foreground">
-            <span className="text-green-700 dark:text-green-300">
+            <span className="font-semibold text-success">
               {t('Pages.Event.Splits.LegendFastestLegTime')}
             </span>
-            <span className="text-blue-700 dark:text-blue-300">
+            <span className="font-medium text-info">
               {t('Pages.Event.Splits.LegendBestCumulativeTime')}
             </span>
-            <span className="text-red-700 dark:text-red-300">
+            <span className="font-medium text-error">
               {t('Pages.Event.Splits.Duel.LargestLoss')}
             </span>
           </p>
