@@ -230,7 +230,7 @@ describe('AppTableHeader and AppTableRow', () => {
     expect(onSort.mock.calls).toEqual([['a'], ['b']]);
     expect(screen.getByText('Col C')).toBeInTheDocument();
 
-    const handles = screen.getAllByLabelText('Drag column');
+    const handles = screen.getAllByLabelText('Components.Table.DragColumn');
     const headers = screen.getAllByRole('columnheader');
     const dataTransfer = {
       setData: vi.fn(),

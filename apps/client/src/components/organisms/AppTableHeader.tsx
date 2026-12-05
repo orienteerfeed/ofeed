@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import {
@@ -38,9 +39,11 @@ export const AppTableHeader = <K extends string = string>({
   onSort,
   leadingCell,
   leadingCellClassName,
-  dragHandleLabel = 'Drag column',
+  dragHandleLabel,
   headerClassName,
 }: AppTableHeaderProps<K>) => {
+  const { t } = useTranslation();
+  const resolvedDragLabel = dragHandleLabel ?? t('Components.Table.DragColumn');
   const dragSourceRef = useRef<K | null>(null);
   const canReorder = Boolean(onColumnOrderChange);
 
@@ -130,7 +133,7 @@ export const AppTableHeader = <K extends string = string>({
                       onDragStart={handleDragStart(column.id)}
                       onDragEnd={handleDragEnd}
                       className="cursor-grab text-ink-muted hover:text-ink"
-                      aria-label={dragHandleLabel}
+                      aria-label={resolvedDragLabel}
                     >
                       <GripVertical className="h-3.5 w-3.5" />
                     </button>

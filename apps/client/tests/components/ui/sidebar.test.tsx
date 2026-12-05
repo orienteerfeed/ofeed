@@ -156,7 +156,7 @@ function renderLayout(
 /** The header trigger; the rail shares its accessible name but has a title. */
 function trigger(): HTMLElement {
   const button = screen
-    .getAllByRole('button', { name: 'Toggle Sidebar' })
+    .getAllByRole('button', { name: 'Components.Sidebar.Toggle' })
     .find(element => !element.hasAttribute('title'));
   if (!button) throw new Error('Sidebar trigger not found');
   return button;
@@ -199,7 +199,7 @@ describe('Sidebar', () => {
     expect(localStorage.getItem('sidebar_state')).toBe('false');
     expect(document.cookie).toContain('sidebar_state=false');
 
-    fireEvent.click(screen.getByTitle('Toggle Sidebar'));
+    fireEvent.click(screen.getByTitle('Components.Sidebar.Toggle'));
     expect(sidebarState()).toBe('expanded');
     expect(localStorage.getItem('sidebar_state')).toBe('true');
   });

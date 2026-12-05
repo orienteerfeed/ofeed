@@ -2637,6 +2637,12 @@
   "Components": {
     "EmailVerifiedBadge": {
       "Tooltip": "Ověřená e-mailová adresa"
+    },
+    "Sidebar": {
+      "Toggle": "Přepnout postranní panel"
+    },
+    "Table": {
+      "DragColumn": "Přetáhnout sloupec"
     }
   },
   "validation": {

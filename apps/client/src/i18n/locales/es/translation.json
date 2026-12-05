@@ -2633,6 +2633,12 @@
   "Components": {
     "EmailVerifiedBadge": {
       "Tooltip": "Correo electrónico verificado"
+    },
+    "Sidebar": {
+      "Toggle": "Alternar barra lateral"
+    },
+    "Table": {
+      "DragColumn": "Arrastrar columna"
     }
   },
   "validation": {

@@ -2659,6 +2659,12 @@
     "EmailVerifiedBadge": {
       "Tooltip": "Verifierad e-postadress",
       "Label": "Verifierad e-postadress"
+    },
+    "Sidebar": {
+      "Toggle": "Växla sidofält"
+    },
+    "Table": {
+      "DragColumn": "Dra kolumn"
     }
   },
   "Sessions": {

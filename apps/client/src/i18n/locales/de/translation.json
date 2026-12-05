@@ -2390,6 +2390,12 @@
   "Components": {
     "EmailVerifiedBadge": {
       "Tooltip": "Verifizierte E-Mail-Adresse"
+    },
+    "Sidebar": {
+      "Toggle": "Seitenleiste umschalten"
+    },
+    "Table": {
+      "DragColumn": "Spalte ziehen"
     }
   },
   "validation": {
