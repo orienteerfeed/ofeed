@@ -38,3 +38,5 @@ inventing approvers. Link replacement records in both directions.
 - [0016](0016-organizer-ares-lookup.md): proposed server-owned organizer ARES lookup and verification.
 
 - [0017](0017-client-design-tokens-and-fonts.md): proposed semantic OKLCH design tokens with shadcn/ui mapping and self-hosted Archivo.
+
+- [0018](0018-feedback-via-discord-webhook.md): proposed anonymous feedback delivery through a Discord webhook with Turnstile, and a roadmap from GitHub milestones.
