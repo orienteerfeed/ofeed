@@ -126,10 +126,10 @@ for (const viewport of viewports) {
       await expect(
         page.getByRole('link', { name: 'Mistrovství ČR ve sprintu' })
       ).toBeVisible();
-      const toggle = page.getByRole('button', {
-        name: 'Toggle sidebar',
-        exact: true,
-      });
+      // The header trigger and the sidebar rail share the accessible name.
+      const toggle = page
+        .getByRole('button', { name: 'Toggle sidebar', exact: true })
+        .first();
       await expect(toggle).toBeVisible();
       if (viewport.width >= 1024) {
         await expect(
