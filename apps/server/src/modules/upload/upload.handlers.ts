@@ -1,3 +1,5 @@
+import { ValidationError } from '../../exceptions/index.js';
+import { checkCourseSource, CourseDefinitionError, IOF_COURSE_SOURCE, lockCourseEvent } from '../course/course-definition.source.js';
 import { registerUploadSource } from '../live-status/live-status.external.js';
 import type { LiveMetrics } from '@repo/shared';
 import { z } from '@hono/zod-openapi';
@@ -337,6 +339,7 @@ function parseStartFields(fields: ReturnType<typeof readClassStartFields>, timeZ
 
 
 type ClassListEntry = {
+  courseImportExternalId?: string | null;
   id: number;
   externalId: string | null;
   name: string;
@@ -355,6 +358,7 @@ async function getClassLists(eventId: string): Promise<ClassListEntry[]> {
       select: {
         id: true,
         externalId: true,
+        courseImportExternalId: true,
         name: true,
         sex: true,
         maxNumberOfCompetitors: true,
@@ -385,7 +389,8 @@ function findExistingClass(
   dbClassLists: ClassListEntry[],
 ): ClassListEntry | undefined {
   if (sourceClassId) {
-    return dbClassLists.find((cls) => cls.externalId === sourceClassId);
+    return dbClassLists.find((cls) => cls.externalId === sourceClassId)
+      ?? dbClassLists.find((cls) => cls.courseImportExternalId === sourceClassId);
   }
   return dbClassLists.find((cls) => cls.name === className);
 }
@@ -419,6 +424,8 @@ async function upsertClass(
   const sourceClassId = classDetails.Id?.shift() ?? null;
   const className = classDetails.Name.shift() ?? sourceClassId ?? '';
   const existingClass = findExistingClass(sourceClassId, className, dbClassLists);
+  // Start lists and results reuse the API-defined category without changing its settings.
+  if (existingClass?.courseImportExternalId) return existingClass.id;
 
   const classSex = toSex(classDetails.ATTR?.sex, inferClassSex(className));
   const classAttr = classDetails.ATTR ?? {};
@@ -455,6 +462,10 @@ async function upsertClass(
     : existingClass?.startWindowTo ?? null;
 
   if (!existingClass) {
+    if (dbClassLists.some(c => c.courseImportExternalId &&
+      c.name.trim().toLowerCase() === className.trim().toLowerCase())) {
+      throw new CourseDefinitionError(409, `Category ${className} has a different external ID. Reuse its configured IOF ID.`);
+    }
     const dbClassInsert = await prisma.class.create({
       data: {
         eventId: eventId,
@@ -1234,8 +1245,13 @@ async function handleIofXmlUpload(
   }
 
   // Early return: skip identical re-uploads before expensive XML parsing
-  const rawHash = computeRawHash(xmlBuffer);
   const detectedPayloadType = detectXmlRootElement(xmlBuffer);
+  // Files imported before coordinate support must be accepted once again,
+  // even when identical bytes already have an import state.
+  const hashInput = detectedPayloadType === 'CourseData'
+    ? Buffer.concat([Buffer.from('ofeed-course-positions-v1\0'), xmlBuffer])
+    : xmlBuffer;
+  const rawHash = computeRawHash(hashInput);
 
   if (detectedPayloadType !== null && isIofPayloadType(detectedPayloadType)) {
     const isIdentical = await findImportStateByHash(
@@ -1425,6 +1441,13 @@ async function handleIofXmlUpload(
             });
           }
         } else if (type.jsonKey === 'CourseData') {
+          await prisma.$transaction(async tx => {
+            const event = await lockCourseEvent(tx, eventId);
+            checkCourseSource(event.courseDefinitionSource, IOF_COURSE_SOURCE);
+            if (!event.courseDefinitionSource) {
+              await tx.event.update({ where: { id: eventId }, data: { courseDefinitionSource: IOF_COURSE_SOURCE } });
+            }
+          });
           // Process CourseData
           let dbClassLists: ClassListEntry[];
           try {
@@ -1552,6 +1575,8 @@ async function handleIofXmlUpload(
       }),
     );
   } catch (err) {
+    if (err instanceof CourseDefinitionError) return c.json(error(err.message, err.status), err.status);
+    if (err instanceof ValidationError) return c.json(validation(err.message, 422), 422);
     const message = err instanceof Error ? err.message : 'Upload processing failed';
     logUploadEvent(c, 'error', 'IOF upload failed during processing', {
       ...uploadDetails,

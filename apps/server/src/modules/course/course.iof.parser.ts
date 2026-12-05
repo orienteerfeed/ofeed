@@ -84,6 +84,7 @@ export type ParsedControl = {
   mapX: number | null;
   mapY: number | null;
   mapUnit: MapPositionUnit;
+  positions: { mapExternalId: string; x: number; y: number }[];
 };
 
 export type ParsedCourseControl = {
@@ -146,10 +147,7 @@ function getAttr(node: XmlNode | undefined): Record<string, string | undefined> 
   return attr && typeof attr === 'object' ? (attr as Record<string, string | undefined>) : {};
 }
 
-function parseMap(raceCourseData: XmlNode): ParsedCourseMap | null {
-  const map = firstNode(raceCourseData.Map);
-  if (!map) return null;
-
+function parseMap(map: XmlNode): ParsedCourseMap {
   const topLeft = getAttr(firstNode(map.MapPositionTopLeft));
   const bottomRight = getAttr(firstNode(map.MapPositionBottomRight));
   const unit = topLeft.unit ?? bottomRight.unit;
@@ -165,34 +163,68 @@ function parseMap(raceCourseData: XmlNode): ParsedCourseMap | null {
   };
 }
 
-function parseControl(node: XmlNode): ParsedControl {
+function finiteCoordinate(raw?: string): number | null {
+  const normalized = raw?.trim();
+  if (!normalized || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) {
+    return null;
+  }
+  const value = Number(normalized);
+  return Number.isFinite(value) ? value : null;
+}
+
+function parseControl(node: XmlNode, map: ParsedCourseMap | undefined): ParsedControl {
   const code = getIofTextValue(node.Id);
   if (!code) {
     throw new ValidationError('IOF CourseData: <Control> is missing required <Id>.');
   }
 
-  const attr = getAttr(node);
-  /*
-   * Prepared for future development of control position handling.
-   * Keep the data structures in place, but do not persist IOF control
-   * coordinates or map positions until the feature is ready.
-   *
-   * const { latitude, longitude, altitude } = parsePosition(node);
-   *
-   * const position = getAttr(firstNode(node.Position));
-   * const mapPosition = getAttr(firstNode(node.MapPosition));
-   */
+  const geo = firstNode(node.Position);
+  const position = getAttr(geo);
+  const mapNode = firstNode(node.MapPosition);
+  const mapPosition = getAttr(mapNode);
+  const lat = finiteCoordinate(position.lat);
+  const lng = finiteCoordinate(position.lng);
+  const altitude = finiteCoordinate(position.alt);
+  const x = finiteCoordinate(mapPosition.x);
+  const y = finiteCoordinate(mapPosition.y);
+  if (
+    node.Position !== undefined &&
+    (lat === null ||
+      lng === null ||
+      Math.abs(lat) > 90 ||
+      Math.abs(lng) > 180 ||
+      (position.alt !== undefined && altitude === null))
+  ) {
+    throw new ValidationError(`IOF CourseData: invalid GPS Position for control "${code}".`);
+  }
+  if (
+    node.MapPosition !== undefined &&
+    (x === null ||
+      y === null ||
+      (mapPosition.unit !== undefined && mapPosition.unit !== 'mm' && mapPosition.unit !== 'px'))
+  ) {
+    throw new ValidationError(`IOF CourseData: invalid MapPosition for control "${code}".`);
+  }
+  const mapUnit = mapPosition.unit
+    ? mapMapPositionUnit(mapPosition.unit)
+    : (map?.mapPositionUnit ?? 'MM');
 
   return {
     code,
-    type: mapControlType(attr.type),
+    type: mapControlType(getAttr(node).type),
     name: getIofTextValue(node.Name) ?? null,
-    latitude: null,
-    longitude: null,
-    altitude: null,
-    mapX: null,
-    mapY: null,
-    mapUnit: 'MM',
+    latitude: lat,
+    longitude: lng,
+    altitude,
+    mapX: x,
+    mapY: y,
+    mapUnit,
+    // IOF MapPosition has no map reference. Associate it only when the map
+    // can be resolved unambiguously and the coordinate units agree.
+    positions:
+      map?.externalId && map.mapPositionUnit === mapUnit && x !== null && y !== null
+        ? [{ mapExternalId: map.externalId, x, y }]
+        : [],
   };
 }
 
@@ -274,9 +306,9 @@ function parseAssignment(node: XmlNode): ParsedClassCourseAssignment {
 /**
  * Transforms a parsed IOF CourseData document into the structured intermediate
  * representation. Aggregates across every `RaceCourseData` block while ignoring
- * raceNumber. Controls are de-duplicated by code (first occurrence wins) so the
- * per-event unique `(eventId, code)` constraint cannot be violated when the same
- * control appears in multiple races.
+ * raceNumber. Shared controls are de-duplicated by code while retaining their
+ * explicit per-map coordinates. Conflicting positions are rejected rather than
+ * guessing which value belongs to the physical control.
  */
 export function parseCourseData(parsedXml: unknown): ParsedCourseData {
   const root = parsedXml && typeof parsedXml === 'object' ? (parsedXml as XmlNode) : {};
@@ -287,29 +319,95 @@ export function parseCourseData(parsedXml: unknown): ParsedCourseData {
 
   const maps: ParsedCourseMap[] = [];
   const controls: ParsedControl[] = [];
-  const seenControlCodes = new Set<string>();
+  const controlByCode = new Map<string, ParsedControl>();
+  const mapsById = new Map<string, ParsedCourseMap>();
+  const conflictingFlatPositions = new Set<string>();
   const courses: ParsedCourse[] = [];
   const assignments: ParsedClassCourseAssignment[] = [];
 
   for (const raceRaw of asArray(courseData.RaceCourseData)) {
     const race = raceRaw as XmlNode;
 
-    const map = parseMap(race);
-    if (map) {
+    const raceMaps = asArray(race.Map).map((map) => parseMap(map as XmlNode));
+    const raceCourses = asArray(race.Course).map((course) => parseCourse(course as XmlNode));
+
+    for (const map of raceMaps) {
+      const known = map.externalId ? mapsById.get(map.externalId) : undefined;
+      if (known) {
+        if (JSON.stringify(known) !== JSON.stringify(map)) {
+          throw new ValidationError(
+            `IOF CourseData: map "${map.externalId}" has conflicting definitions.`,
+          );
+        }
+        continue;
+      }
       maps.push(map);
+      if (map.externalId) mapsById.set(map.externalId, map);
     }
 
     for (const controlRaw of asArray(race.Control)) {
-      const control = parseControl(controlRaw as XmlNode);
-      if (!seenControlCodes.has(control.code)) {
-        seenControlCodes.add(control.code);
+      const node = controlRaw as XmlNode;
+      const code = getIofTextValue(node.Id);
+      const uses = raceCourses.filter((course) =>
+        course.courseControls.some((step) => step.controlCode === code),
+      );
+      const declaredMap = uses[0]?.externalMapId;
+      const soleMap = raceMaps.length === 1 ? raceMaps[0] : undefined;
+      const linkedMap =
+        soleMap &&
+        uses.every((course) => !course.externalMapId || course.externalMapId === soleMap.externalId)
+          ? soleMap
+          : declaredMap && uses.every((course) => course.externalMapId === declaredMap)
+            ? raceMaps.find((map) => map.externalId === declaredMap)
+            : undefined;
+      const control = parseControl(node, linkedMap);
+      const existing = controlByCode.get(control.code);
+      if (!existing) {
+        controlByCode.set(control.code, control);
         controls.push(control);
+        continue;
+      }
+
+      if (existing.latitude === null && control.latitude !== null) {
+        existing.latitude = control.latitude;
+        existing.longitude = control.longitude;
+        existing.altitude = control.altitude;
+      } else if (existing.latitude !== null && control.latitude !== null) {
+        if (existing.latitude !== control.latitude || existing.longitude !== control.longitude) {
+          throw new ValidationError(
+            `IOF CourseData: control "${control.code}" has conflicting GPS positions.`,
+          );
+        }
+        existing.altitude ??= control.altitude;
+      }
+      for (const position of control.positions) {
+        const previous = existing.positions.find((p) => p.mapExternalId === position.mapExternalId);
+        if (!previous) existing.positions.push(position);
+        else if (previous.x !== position.x || previous.y !== position.y) {
+          throw new ValidationError(
+            `IOF CourseData: control "${control.code}" has conflicting positions on map "${position.mapExternalId}".`,
+          );
+        }
+      }
+      if (control.mapX !== null && !conflictingFlatPositions.has(control.code)) {
+        if (existing.mapX === null) {
+          existing.mapX = control.mapX;
+          existing.mapY = control.mapY;
+          existing.mapUnit = control.mapUnit;
+        } else if (
+          existing.mapX !== control.mapX ||
+          existing.mapY !== control.mapY ||
+          existing.mapUnit !== control.mapUnit
+        ) {
+          // A single coordinate pair is not sufficient across different maps.
+          existing.mapX = null;
+          existing.mapY = null;
+          conflictingFlatPositions.add(control.code);
+        }
       }
     }
 
-    for (const courseRaw of asArray(race.Course)) {
-      courses.push(parseCourse(courseRaw as XmlNode));
-    }
+    courses.push(...raceCourses);
 
     for (const assignmentRaw of asArray(race.ClassCourseAssignment)) {
       assignments.push(parseAssignment(assignmentRaw as XmlNode));

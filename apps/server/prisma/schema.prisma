@@ -345,6 +345,8 @@ model Currency {
 }
 
 model Event {
+  courseDefinitionSource       String?                        @db.VarChar(72)
+  courseDefinitionRevision     Int                            @default(0)
   settlementEnabled            Boolean                        @default(false)
   organizerDetails             Json?
   yarocSettings                Json?
@@ -423,14 +425,14 @@ model Event {
 }
 
 model Class {
-  id                     Int                @id @default(autoincrement()) @db.UnsignedInt
-  event                  Event              @relation(fields: [eventId], references: [id])
+  id                     Int                  @id @default(autoincrement()) @db.UnsignedInt
+  event                  Event                @relation(fields: [eventId], references: [id])
   eventId                String
-  externalId             String?            @db.VarChar(64)
+  externalId             String?              @db.VarChar(64)
   name                   String
   startName              String?
-  course                 Course?            @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  courseId               Int?               @db.UnsignedInt
+  course                 Course?              @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  courseId               Int?                 @db.UnsignedInt
   length                 Int?
   climb                  Int?
   controlsCount          Int?
@@ -439,20 +441,23 @@ model Class {
   maxAge                 Int?
   minTeamMembers         Int?
   maxTeamMembers         Int?
-  sex                    Sex                @default(B)
+  sex                    Sex                  @default(B)
   resultListMode         ResultListMode?
   startMode              StartMode?
   startWindowFrom        DateTime?
   startWindowTo          DateTime?
-  fee                    Decimal?           @db.Decimal(10, 2)
-  lateEntryFeeDisabled   Boolean            @default(false)
-  awardedPlaces          Int?               @default(3) @db.SmallInt
-  status                 ClassStatus        @default(NORMAL)
+  fee                    Decimal?             @db.Decimal(10, 2)
+  lateEntryFeeDisabled   Boolean              @default(false)
+  awardedPlaces          Int?                 @default(3) @db.SmallInt
+  status                 ClassStatus          @default(NORMAL)
+  courseImportExternalId String?              @db.VarChar(64)
+  courseVariants         ClassCourseVariant[]
   competitors            Competitor[]
   teams                  Team[]
   startSlotVacancies     StartSlotVacancy[]
   entryItems             EntryItem[]
 
+  @@unique([eventId, courseImportExternalId], map: "Class_event_course_import_uq")
   @@unique([eventId, externalId], map: "Class_event_external_uq")
   @@index([courseId], map: "Class_course_idx")
 }
@@ -872,7 +877,8 @@ model CourseMap {
 
   externalId String? @db.VarChar(64)
 
-  scale Float?
+  scale     Float?
+  rendering Json?
 
   mapTopLeftX     Float?
   mapTopLeftY     Float?
@@ -902,7 +908,10 @@ model Control {
   // Used to show split times in the UI.
   // Managed manually in administration.
   // Must be preserved by default during IOF CourseData reimport.
-  radio Boolean @default(false)
+  radio       Boolean @default(false)
+  radioManual Boolean @default(false)
+  positions   Json?
+  description String? @db.Text
 
   name String? @db.VarChar(128)
 
@@ -946,16 +955,30 @@ model Course {
   map   CourseMap? @relation(fields: [mapId], references: [id], onDelete: SetNull)
   mapId Int?       @db.UnsignedInt
 
+  importSource   String?              @db.VarChar(64)
+  archivedAt     DateTime?
+  classVariants  ClassCourseVariant[]
   classes        Class[]
   courseControls CourseControl[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([eventId, importSource, externalId], map: "Course_event_source_external_uq")
   @@unique([eventId, name], map: "Course_event_name_uq")
   @@index([eventId], map: "Course_event_idx")
   @@index([courseFamily], map: "Course_family_idx")
   @@index([mapId], map: "Course_map_idx")
+}
+
+model ClassCourseVariant {
+  classId  Int    @db.UnsignedInt
+  courseId Int    @db.UnsignedInt
+  category Class  @relation(fields: [classId], references: [id], onDelete: Cascade)
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([classId, courseId])
+  @@index([courseId])
 }
 
 model CourseControl {
