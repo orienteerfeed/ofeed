@@ -67,10 +67,6 @@
   generated manifest? It changes the PWA `id` source, so it must keep
   `id: "/?utm_source=pwa"` to preserve existing installs.
 
-## Checks run
-
-- None on code yet (no code changed).
-
 ## Design state
 
 - `Split · Design System`: themed tokens (`s-*`, light/dark), components
@@ -123,16 +119,42 @@ least 80 % of the designed screens.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| A | Tokens (`index.css`), Archivo, brand symbol/logo atoms, status colours | in progress |
-| B | App shell: desktop header, mobile top bar, bottom nav, footer | pending |
-| C1 | Landing, event discovery (cards, table, map), cover placeholder | pending |
-| C2 | Event detail header, QR/ORIS badges, actions, tabs | pending |
-| C3 | Results and splits restyle (AC-05a), live mode | pending |
-| C4 | About, auth (SSO), My events, profile, notifications, 404/403 | pending |
-| D | PWA assets and manifest | pending |
-| E | Unit tests to 80 % lines, Playwright screen specs, e2e palette fixes | pending |
+| A | Tokens (`index.css`), Archivo, brand symbol/logo atoms, status colours | done |
+| B | App shell: desktop header, mobile top bar, bottom nav, footer | done |
+| C1 | Landing, event discovery (cards, table, map), cover placeholder | done |
+| C2 | Event detail header, QR/ORIS badges, actions, tabs | done |
+| C3 | Results and splits restyle (AC-05a), live mode | done |
+| C4 | About, auth (SSO), My events, profile, notifications, 404/403 | done |
+| C5 | Organizer (settings, entries, report, insights), admin, checkout | done |
+| D | PWA assets and manifest | done |
+| E | Unit tests to 80 % lines, Playwright screen specs, e2e palette fixes | in progress (admin e2e pending) |
 | F | Docs: `docs/brand/`, CHANGELOG, README | pending |
+
+## Checks run (2026-12-05)
+
+- `tsc --noEmit` and ESLint on `src` and `tests`: clean.
+- Vitest: 1328 passed, 3 skipped (the skipped tests wait for the bugfix in
+  PR #711). Full-`src` coverage (`coverage.include = src/**`, generated files
+  excluded): lines 89.7 %, statements 88.4 %, branches 79.6 %,
+  functions 88.3 %.
+- Playwright (Chromium, mocked API): about 150 tests pass.
+  `sessions.spec.ts` needs a real backend and is excluded. Firefox and WebKit
+  not run yet.
+
+## Open follow-ups
+
+- Admin sub-routes (users, events, registrations, system messages, devices,
+  ranking) have no e2e spec yet (in progress).
+- Add `coverage.include` for `src/**` to `vitest.config.ts` so the reported
+  number is the real one.
+- Un-skip the 3 tests after PR #711 lands in `develop`.
+- About page author roles and bios are placeholders.
+- Stray floating button at the right edge of the landing page and auth layout.
+- Feedback feature (Roadmap, report a bug, contact form) is designed in
+  `ofeed.pen` but not specified; decision: Discord webhook (URL in Vault),
+  reporter's e-mail included, replies sent manually by e-mail, no database.
 
 ## Next action
 
-Phase A: tokens and fonts in `apps/client/src/index.css`, brand atoms.
+Merge the admin e2e spec, run Firefox and WebKit, update CHANGELOG and README,
+open a draft PR for #705.
