@@ -2422,7 +2422,8 @@
       "OutOfBounds": {
         "Title": "Out-of-bounds area",
         "Description": "Application administration is for OFeed administrators only. Entering an out-of-bounds area means disqualification."
-      }
+      },
+      "ReportProblem": "Report a problem"
     },
     "MyEvents": {
       "Search": "Search my events",
@@ -2441,6 +2442,200 @@
       "LoadError": "Events could not be loaded: {{message}}",
       "Empty": "You have no events yet.",
       "NoMatch": "No events match your search."
+    },
+    "Roadmap": {
+      "Eyebrow": "Roadmap",
+      "Title": "What we are building",
+      "Lead": "The OFeed plan comes from GitHub milestones. Report an issue, leave a comment or tell us what you are missing.",
+      "Fetched": "Loaded from GitHub · {{when}}",
+      "Loading": "Loading roadmap",
+      "Actions": {
+        "Report": "Report a bug",
+        "Suggest": "Suggest a feature",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "Building now",
+        "Next": "Up next",
+        "Done": "Recently done",
+        "NowShort": "Now",
+        "NextShort": "Next",
+        "DoneShort": "Done"
+      },
+      "Empty": {
+        "Now": "Nothing is scheduled right now.",
+        "Next": "No upcoming milestones yet.",
+        "Done": "Nothing finished in the last 90 days."
+      },
+      "Card": {
+        "Due": "Due {{date}}",
+        "NoDue": "No due date",
+        "Released": "Released {{date}}",
+        "Tasks": "{{closed}} / {{total}} tasks",
+        "NoTasks": "No tasks yet",
+        "ViewOnGitHub": "View on GitHub",
+        "ProgressLabel": "{{title}}: {{percent}} % complete"
+      },
+      "Stale": {
+        "Title": "Showing the last known state",
+        "Text": "GitHub could not be reached just now, so this data may be out of date.",
+        "Link": "Open milestones on GitHub"
+      },
+      "Error": {
+        "Title": "The roadmap could not be loaded",
+        "Text": "Try again, or follow the plan directly on GitHub.",
+        "Retry": "Try again",
+        "OpenGitHub": "Open milestones on GitHub"
+      },
+      "Cta": {
+        "Title": "Found a bug or missing something?",
+        "Text": "Report it from the app, with a screenshot. The development team reads every report.",
+        "Report": "Report a bug",
+        "Contact": "Contact us"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Support",
+      "Lead": "Reports go straight to the development team. The more precise the description and screenshot, the faster we can fix it.",
+      "Title": {
+        "Page": "Report a bug or write to us",
+        "Label": "Short title",
+        "Placeholder": {
+          "bug": "Results do not update after switching category",
+          "feature": "Notify me when a start list is published",
+          "contact": "Question about organising an event"
+        }
+      },
+      "Dialog": {
+        "Title": "Report a bug or write to us",
+        "Description": "The report goes to the OFeed development team."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Where the report goes",
+          "Text": "To a private channel of the development team (Discord). We reply by e-mail."
+        },
+        "Roadmap": {
+          "Title": "Roadmap",
+          "Text": "See what we are building now and what is planned."
+        },
+        "Docs": {
+          "Title": "Documentation",
+          "Text": "Guides for organisers and solutions to common problems."
+        },
+        "Privacy": {
+          "Title": "Privacy",
+          "Text": "A screenshot may contain personal data. Cover it before sending. We delete reports once resolved, within 12 months at the latest."
+        }
+      },
+      "Type": {
+        "Bug": "Bug",
+        "Feature": "Feature idea",
+        "Contact": "Contact"
+      },
+      "Message": {
+        "Label": {
+          "bug": "What happened and how to reproduce it",
+          "feature": "What should OFeed do, and why",
+          "contact": "Your message"
+        },
+        "Placeholder": {
+          "bug": "1. I opened the results\n2. I switched the category\n3. The table did not change",
+          "feature": "Describe the situation and what would help.",
+          "contact": "Write what you need."
+        }
+      },
+      "Attachments": {
+        "Label": "Attachments",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · up to {{count}} files, {{size}} MB each",
+        "Drop": "Drag files here or choose them",
+        "Choose": "Choose files",
+        "AddFile": "Add a file",
+        "Remove": "Remove {{name}}",
+        "Error": {
+          "type": "This file type is not allowed",
+          "size": "The file is larger than {{size}} MB",
+          "count": "At most {{count}} files can be attached",
+          "empty": "The file is empty"
+        },
+        "FormError": {
+          "blocked": "Remove the files marked above before sending.",
+          "total": "The attachments together are larger than {{size}} MB.",
+          "count": "At most {{count}} files can be attached, including the screenshot."
+        }
+      },
+      "Screenshot": {
+        "Title": "Screenshot attached",
+        "Hint": "Cover names and other sensitive data before sending.",
+        "Cover": "Cover",
+        "Highlight": "Highlight",
+        "Undo": "Undo",
+        "Remove": "Remove screenshot",
+        "CanvasLabel": "Screenshot preview. Drag to draw a rectangle.",
+        "Capture": "Take a screenshot",
+        "PickImage": "Choose or take an image",
+        "Notice": {
+          "denied": "The browser did not allow screen sharing. Choose an image from a file or camera instead.",
+          "failed": "The screenshot could not be taken. Choose an image from a file or camera instead.",
+          "invalid": "This image cannot be used. Use PNG, JPG, WebP or GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Include technical data",
+        "Summary": "Page address {{route}}, OFeed version {{version}}, browser, window size {{width}} × {{height}}, language {{locale}}, theme."
+      },
+      "Email": {
+        "Label": "E-mail for the reply",
+        "Placeholder": "name@example.com",
+        "Hint": "We reply to this address."
+      },
+      "Consent": {
+        "Label": "I agree to my report, including my e-mail address, being sent to Discord (USA), where the development team reads it. Reports are deleted once resolved, within 12 months at the latest."
+      },
+      "Spam": {
+        "Verified": "Verified",
+        "Loading": "Loading spam protection",
+        "Waiting": "Complete the spam check",
+        "Unavailable": {
+          "Title": "The spam check did not load",
+          "Unconfigured": "The report form is not fully set up on this server, so it cannot be submitted from here.",
+          "Failed": "A browser extension, network filter or content blocker probably blocked it. Reload the page and try again, or contact us another way.",
+          "Mailto": "Write to us by e-mail",
+          "GitHub": "Open an issue on GitHub"
+        }
+      },
+      "Validation": {
+        "Required": "This field is required.",
+        "TooShort": "Enter at least {{min}} characters.",
+        "TooLong": "Use at most {{max}} characters.",
+        "InvalidEmail": "Enter a valid e-mail address.",
+        "ConsentRequired": "Without consent the report cannot be sent.",
+        "Server": "The server did not accept this value.",
+        "Verify": "Wait for the spam check to finish, then send again."
+      },
+      "Error": {
+        "Validation": "The server rejected some of the data. Check the marked fields.",
+        "Turnstile": "The spam check failed. Complete it again and resend.",
+        "TooLarge": "The attachments are too large. Make them smaller or remove some.",
+        "UnsupportedType": "An attachment has an unsupported type. Remove it and try again.",
+        "RateLimited": "Too many reports were sent from this connection. Try again later.",
+        "Unavailable": "The report could not be delivered right now. Your text is still in the form; try again.",
+        "Network": "Could not reach the server. Check your connection; your text is still in the form.",
+        "Unknown": "The report could not be sent. Your text is still in the form; try again.",
+        "Retry": "Try again"
+      },
+      "Actions": {
+        "Cancel": "Cancel",
+        "Submit": "Send report",
+        "Submitting": "Sending…"
+      },
+      "Sent": {
+        "Title": "Report sent",
+        "Text": "Thank you. We will reply to {{email}}. Follow the fixes on the roadmap.",
+        "Close": "Close",
+        "Another": "Send another report",
+        "OpenRoadmap": "Open the roadmap"
+      }
     }
   },
   "Organisms": {
@@ -2472,7 +2667,8 @@
       "Menu": "Menu",
       "MenuDescription": "Main navigation and account actions.",
       "MainNavigation": "Main navigation",
-      "Home": "OFeed home"
+      "Home": "OFeed home",
+      "ReportIssue": "Report a bug"
     },
     "Footer": {
       "Collaborate": "Collaborate",
@@ -2480,7 +2676,10 @@
       "Donate": "Donate",
       "Blog": "Blog",
       "MadeWith": "Made with",
-      "ForOrienteering": "for orienteering"
+      "ForOrienteering": "for orienteering",
+      "Roadmap": "Roadmap",
+      "ReportIssue": "Report a bug",
+      "SupportNav": "Roadmap and feedback"
     },
     "AppDataTable": {
       "Empty": "No data available.",

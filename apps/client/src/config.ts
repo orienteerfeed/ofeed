@@ -75,6 +75,11 @@ export const config = {
     runtimeValue('VITE_GITHUB_REPO_URL'),
     'https://github.com/orienteerfeed/ofeed'
   ),
+  // Cloudflare Turnstile site key (public). Empty = widget unavailable and the
+  // report form shows its explained fallback.
+  TURNSTILE_SITE_KEY: optional(runtimeValue('VITE_TURNSTILE_SITE_KEY'), ''),
+  // Optional public mailbox for the report form fallback (no default).
+  FEEDBACK_EMAIL: optional(runtimeValue('VITE_FEEDBACK_EMAIL'), ''),
   ENABLE_MAP_VIEW: optionalBool(runtimeValue('VITE_ENABLE_MAP_VIEW'), true),
 
   // Debug flags - all controlled by VITE_DEBUG_LOGGING

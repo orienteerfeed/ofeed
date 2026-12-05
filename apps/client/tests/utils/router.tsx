@@ -12,6 +12,8 @@ import type { ReactNode } from 'react';
 /** Paths the app links to; each renders an empty page so `<Link>` resolves. */
 const KNOWN_PATHS = [
   '/about',
+  '/roadmap',
+  '/report',
   '/auth/signin',
   '/auth/signup',
   '/auth/forgot-password',

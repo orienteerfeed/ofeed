@@ -21,3 +21,4 @@ export * from './BrandLogo';
 export * from './BrandSymbol';
 export * from './EventCover';
 export * from './StatusBadge';
+export * from './ProgressBar';

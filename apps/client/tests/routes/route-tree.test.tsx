@@ -71,7 +71,9 @@ vi.mock('@/pages', () => {
     'NotAuthorizedPage',
     'NotFoundPage',
     'ProfilePage',
+    'ReportPage',
     'ResetPasswordPage',
+    'RoadmapPage',
     'SignInPage',
     'SignUpPage',
     'SsoCallbackPage',
@@ -139,10 +141,29 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe('report route', () => {
+  it('passes a sanitized origin route and type to the page', async () => {
+    await visit('/report?from=/events/e1&type=feature');
+    expect((await renderedPage()).props).toEqual({
+      from: '/events/e1',
+      type: 'feature',
+    });
+  });
+
+  it.each([
+    '/report?from=//evil.example&type=spam',
+    '/report?from=https://evil.example',
+  ])('drops an external origin and an unknown type (%s)', async path => {
+    await visit(path);
+    expect((await renderedPage()).props).toEqual({});
+  });
+});
+
 describe('route tree', () => {
   it.each([
     ['/', 'HomePage'],
     ['/about', 'AboutPage'],
+    ['/roadmap', 'RoadmapPage'],
     ['/checkout', 'CheckoutPage'],
     ['/auth/signin', 'SignInPage'],
     ['/auth/signup', 'SignUpPage'],
