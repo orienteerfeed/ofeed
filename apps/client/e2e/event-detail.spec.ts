@@ -64,7 +64,10 @@ test.describe('Event detail header (1440 px)', () => {
   test('QR popover shows the public URL with copy and download', async ({
     page,
     context,
+    browserName,
   }) => {
+    // WebKit has no clipboard permissions in Playwright.
+    test.skip(browserName === 'webkit', 'clipboard permissions unsupported');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await openEvent(page);
     await header(page).getByRole('button', { name: 'QR kód akce' }).click();

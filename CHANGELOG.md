@@ -10,6 +10,12 @@ and this project adheres to
 
 ### Changed
 
+- Redesign the whole client with the "Split" visual identity: design tokens
+  and Archivo font, new app shell with bottom navigation, landing page, event
+  discovery, event detail, results and splits, account, organizer and admin
+  screens. Rename the product to OFeed in all copy. Associate form labels with
+  their inputs and localize sidebar and table labels. Refs #705.
+
 - Publish stable releases after green main CI and RCs on demand from develop.
   Publish matching GHCR images, protect release tags, and roll stable release
   notes into the changelog through a pull request.
