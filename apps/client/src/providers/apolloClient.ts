@@ -7,6 +7,7 @@ import { useAuthStore } from '@/stores/auth';
 import {
   ApolloClient,
   ApolloLink,
+  CombinedGraphQLErrors,
   HttpLink,
   InMemoryCache,
 } from '@apollo/client';
@@ -204,24 +205,18 @@ function createApolloLink(urls: ApolloUrls, getToken: GetTokenFn) {
   });
 
   // --- Error handling using ErrorLink
-  const errorLink = new ErrorLink(error => {
-    if (error && typeof error === 'object' && 'graphQLErrors' in error) {
-      const graphQLErrors = (error as { graphQLErrors?: unknown })
-        .graphQLErrors;
+  const errorLink = new ErrorLink(({ error, operation }) => {
+    if (CombinedGraphQLErrors.is(error)) {
       console.warn(
-        `[GQL errors] ${
-          (error as { operation?: { operationName?: string } }).operation
-            ?.operationName ?? 'unknown'
-        }`,
-        graphQLErrors
+        `[GQL errors] ${operation.operationName ?? 'unknown'}`,
+        error.errors
       );
+      return;
     }
-    if (error && typeof error === 'object' && 'networkError' in error) {
-      console.error(
-        '[Network error]',
-        (error as { networkError?: unknown }).networkError
-      );
-    }
+    console.error(
+      `[Network error] ${operation.operationName ?? 'unknown'}`,
+      error
+    );
   });
 
   // --- WS link (subscriptions) – only in browser
