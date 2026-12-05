@@ -1,6 +1,6 @@
 # Feedback and public roadmap
 
-Status: proposed. Issue: [#713](https://github.com/orienteerfeed/ofeed/issues/713). Decision: [ADR 0018](../architecture/adr/0018-feedback-via-discord-webhook.md). Design: `docs/design/ofeed.pen` (Split · Screens: Roadmap, Report, Report dialog, Report sheet, Sent). Depends on the rebranding ([#705](https://github.com/orienteerfeed/ofeed/issues/705)).
+Status: in implementation (legal basis for the transfer to the United States confirmed by the operator on 2026-12-05). Issue: [#713](https://github.com/orienteerfeed/ofeed/issues/713). Decision: [ADR 0018](../architecture/adr/0018-feedback-via-discord-webhook.md). Design: `docs/design/ofeed.pen` (Split · Screens: Roadmap, Report, Report dialog, Report sheet, Sent). Depends on the rebranding ([#705](https://github.com/orienteerfeed/ofeed/issues/705)).
 
 ## Goal
 
@@ -24,7 +24,7 @@ Signed-in users: the user id is **not** sent. Only the e-mail field, which they 
 
 ### Attachments and screenshot
 
-- Max 5 files, 8 MB each. Allowed: PNG, JPEG, WebP, GIF, PDF, plain text/log (`.txt`, `.log`). Rejected: SVG, HTML, archives, executables, office macros.
+- Max 5 files, 8 MiB each and 20 MiB in total (Discord rejects a request above 25 MiB; its default per-file limit is 20 MiB, verified in the Discord docs on 2026-12-05). Allowed: PNG, JPEG, WebP, GIF, PDF, plain text/log (`.txt`, `.log`). Rejected: SVG, HTML, archives, executables, office macros.
 - Server validates by magic bytes, not by the client MIME type or extension; filename is sanitized (basename only, no path separators or control characters, max 100 chars, extension from the detected type).
 - Streaming: the body is parsed as a stream and forwarded to Discord; files are never written to our disk or database. Body limit set per route (5 x 8 MB + fields), not by the global defaults.
 - Screenshot: the client captures with `getDisplayMedia` (the user picks the tab; nothing is captured silently), draws to a canvas, and offers **Cover** (opaque rectangles, burned into the pixels before upload) and **Highlight**. Where `getDisplayMedia` is unavailable (most mobile browsers) the button falls back to a file/camera picker. The screenshot is sent as a normal PNG attachment.
@@ -58,7 +58,7 @@ Order: rate limit, Turnstile `siteverify` (server-side, with the visitor IP), sc
 
 ### Discord message
 
-One embed: type (colour), title, message (truncated to Discord limits with "(truncated)"), reporter e-mail, route, app version, optional technical data, attachment count; files attached to the same message. Embed and field length limits and the per-message file limit come from the Discord docs and must be re-checked at implementation time (not assumed here).
+One embed: type (colour), title, message (truncated to Discord limits with "(truncated)"), reporter e-mail, route, app version, optional technical data, attachment count; files attached to the same message. Limits verified in the Discord docs on 2026-12-05: `content` 2000, up to 10 embeds, embed title 256, description 4096, up to 25 fields, field name 256 and value 1024, 6000 characters across one embed. The docs state no maximum attachment count per message; our cap of 5 stays below any plausible limit. Requests use `payload_json` plus `files[n]` and `allowed_mentions: { parse: [] }`.
 
 ## Replying
 
