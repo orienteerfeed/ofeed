@@ -1,5 +1,8 @@
 import type { FeedbackTechnicalData } from '@repo/shared';
 
+// Vite injects this constant from the workspace package version.
+declare const __APP_VERSION__: string;
+
 /** Route path without query string or hash, capped to the shared limit. */
 export function sanitizeRoute(route: string): string {
   const path = route.split(/[?#]/, 1)[0] ?? '';
