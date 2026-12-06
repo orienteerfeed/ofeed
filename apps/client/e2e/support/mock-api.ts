@@ -1,4 +1,5 @@
 import type { Page, Route } from '@playwright/test';
+import { roadmapFixture } from './feedback-fixtures';
 
 /**
  * Deterministic API for screen-level e2e tests: the real app runs against
@@ -131,6 +132,12 @@ export async function mockApi(page: Page, options: MockApiOptions = {}) {
       return json(route, {
         results: { data: { providers: ['google', 'oris'] } },
       });
+    }
+    if (path === '/roadmap') {
+      return json(route, { results: { data: roadmapFixture() } });
+    }
+    if (path === '/feedback' && route.request().method() === 'POST') {
+      return json(route, { results: { data: { delivered: true } } }, 201);
     }
     return json(route, { results: { data: null } });
   });

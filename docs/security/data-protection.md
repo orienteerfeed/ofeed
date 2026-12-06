@@ -120,3 +120,19 @@ are removed when the account is anonymized. The short-lived SSO state cookie
 holds only a random state, installation metadata and mode. The provider client
 secret is server-only configuration injected from Vault. See
 [external sign-in](../specs/external-sign-in.md).
+
+## Feedback reports (proposed)
+
+Reports sent from the in-app form (type, title, message, reporter e-mail,
+optional technical data, attachments including an optional screenshot) are
+forwarded to a Discord channel through a webhook and are not stored by OFeed.
+Discord Inc. (United States) is the recipient and Cloudflare Turnstile verifies
+the submission; the IP address is processed transiently for Turnstile and rate
+limiting only. The form requires explicit consent naming Discord. Retention is
+manual: maintainers delete messages when resolved or after 12 months, and delete
+on request by searching the channel for the reporter's e-mail. The webhook URL
+and the Turnstile secret are injected from Vault and never logged. Open item:
+the operator must confirm the legal basis for the transfer to the United States
+and any processing agreement. See
+[feedback and roadmap](../specs/feedback-and-roadmap.md) and
+[ADR 0018](../architecture/adr/0018-feedback-via-discord-webhook.md).

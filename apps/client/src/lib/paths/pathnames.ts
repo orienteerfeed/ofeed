@@ -1,6 +1,8 @@
 export const PATHNAMES = {
   home: () => ({ to: '/', params: {} as const }),
   about: () => ({ to: '/about', params: {} as const }),
+  roadmap: () => ({ to: '/roadmap', params: {} as const }),
+  report: () => ({ to: '/report', params: {} as const }),
   contact: () => ({ to: '/contact', params: {} as const }),
   event: () => ({ to: '/event', params: {} as const }),
   myEvents: () => ({ to: '/my-events', params: {} as const }),

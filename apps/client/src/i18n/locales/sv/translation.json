@@ -2422,7 +2422,8 @@
       "OutOfBounds": {
         "Title": "Förbjudet område",
         "Description": "Administrationen är bara för OFeed-administratörer. Den som går in i förbjudet område diskvalificeras."
-      }
+      },
+      "ReportProblem": "Rapportera ett problem"
     },
     "MyEvents": {
       "Search": "Sök bland mina evenemang",
@@ -2441,6 +2442,200 @@
       "LoadError": "Evenemangen kunde inte läsas in: {{message}}",
       "Empty": "Du har inga evenemang än.",
       "NoMatch": "Inga evenemang matchar sökningen."
+    },
+    "Roadmap": {
+      "Eyebrow": "Roadmap",
+      "Title": "Vad vi bygger just nu",
+      "Lead": "OFeeds plan bygger på milstolpar på GitHub. Rapportera fel, kommentera eller berätta vad du saknar.",
+      "Fetched": "Hämtat från GitHub · {{when}}",
+      "Loading": "Laddar roadmap",
+      "Actions": {
+        "Report": "Rapportera fel",
+        "Suggest": "Föreslå en funktion",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "Pågår nu",
+        "Next": "Nästa",
+        "Done": "Nyligen klart",
+        "NowShort": "Pågår",
+        "NextShort": "Nästa",
+        "DoneShort": "Klart"
+      },
+      "Empty": {
+        "Now": "Just nu finns inget planerat med fast datum.",
+        "Next": "Inga kommande milstolpar ännu.",
+        "Done": "Inget har blivit klart de senaste 90 dagarna."
+      },
+      "Card": {
+        "Due": "Datum {{date}}",
+        "NoDue": "Inget datum",
+        "Released": "Släppt {{date}}",
+        "Tasks": "{{closed}} / {{total}} uppgifter",
+        "NoTasks": "Inga uppgifter ännu",
+        "ViewOnGitHub": "Visa på GitHub",
+        "ProgressLabel": "{{title}}: {{percent}} % klart"
+      },
+      "Stale": {
+        "Title": "Visar senast kända läge",
+        "Text": "GitHub kunde inte nås just nu, så uppgifterna kan vara inaktuella.",
+        "Link": "Öppna milstolpar på GitHub"
+      },
+      "Error": {
+        "Title": "Roadmapen kunde inte laddas",
+        "Text": "Försök igen eller följ planen direkt på GitHub.",
+        "Retry": "Försök igen",
+        "OpenGitHub": "Öppna milstolpar på GitHub"
+      },
+      "Cta": {
+        "Title": "Hittat ett fel eller saknar du något?",
+        "Text": "Rapportera direkt i appen, gärna med skärmdump. Utvecklingsteamet läser allt.",
+        "Report": "Rapportera fel",
+        "Contact": "Kontakta oss"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Support",
+      "Lead": "Rapporter går direkt till utvecklingsteamet. Ju tydligare beskrivning och skärmdump, desto snabbare åtgärdar vi felet.",
+      "Title": {
+        "Page": "Rapportera fel eller skriv till oss",
+        "Label": "Kort rubrik",
+        "Placeholder": {
+          "bug": "Resultaten uppdateras inte efter byte av klass",
+          "feature": "Avisera mig när en startlista publiceras",
+          "contact": "Fråga om att arrangera en tävling"
+        }
+      },
+      "Dialog": {
+        "Title": "Rapportera fel eller skriv till oss",
+        "Description": "Rapporten går till OFeeds utvecklingsteam."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Vart rapporten går",
+          "Text": "Till en privat kanal hos utvecklingsteamet (Discord). Vi svarar via e-post."
+        },
+        "Roadmap": {
+          "Title": "Roadmap",
+          "Text": "Se vad vi bygger nu och vad som är planerat."
+        },
+        "Docs": {
+          "Title": "Dokumentation",
+          "Text": "Guider för arrangörer och lösningar på vanliga problem."
+        },
+        "Privacy": {
+          "Title": "Integritet",
+          "Text": "En skärmdump kan innehålla personuppgifter. Dölj dem före sändning. Vi raderar rapporter när de är lösta, senast efter 12 månader."
+        }
+      },
+      "Type": {
+        "Bug": "Fel",
+        "Feature": "Funktionsidé",
+        "Contact": "Kontakt"
+      },
+      "Message": {
+        "Label": {
+          "bug": "Vad hände och hur det kan återskapas",
+          "feature": "Vad OFeed bör kunna och varför",
+          "contact": "Ditt meddelande"
+        },
+        "Placeholder": {
+          "bug": "1. Jag öppnade resultaten\n2. Jag bytte klass\n3. Tabellen ändrades inte",
+          "feature": "Beskriv situationen och vad som skulle hjälpa.",
+          "contact": "Skriv vad du behöver hjälp med."
+        }
+      },
+      "Attachments": {
+        "Label": "Bilagor",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · högst {{count}} filer à {{size}} MB",
+        "Drop": "Dra filer hit eller välj dem",
+        "Choose": "Välj filer",
+        "AddFile": "Lägg till fil",
+        "Remove": "Ta bort {{name}}",
+        "Error": {
+          "type": "Den här filtypen är inte tillåten",
+          "size": "Filen är större än {{size}} MB",
+          "count": "Högst {{count}} filer kan bifogas",
+          "empty": "Filen är tom"
+        },
+        "FormError": {
+          "blocked": "Ta bort filerna som markerats ovan innan du skickar.",
+          "total": "Bilagorna tillsammans är större än {{size}} MB.",
+          "count": "Högst {{count}} filer får bifogas, skärmdumpen inräknad."
+        }
+      },
+      "Screenshot": {
+        "Title": "Skärmdump bifogad",
+        "Hint": "Dölj namn och andra känsliga uppgifter före sändning.",
+        "Cover": "Dölj",
+        "Highlight": "Markera",
+        "Undo": "Ångra",
+        "Remove": "Ta bort skärmdump",
+        "CanvasLabel": "Förhandsvisning av skärmdump. Dra för att rita en rektangel.",
+        "Capture": "Ta skärmdump",
+        "PickImage": "Välj eller ta en bild",
+        "Notice": {
+          "denied": "Webbläsaren tillät inte skärmdelning. Välj i stället en bild från fil eller kamera.",
+          "failed": "Skärmdumpen kunde inte tas. Välj i stället en bild från fil eller kamera.",
+          "invalid": "Bilden kan inte användas. Använd PNG, JPG, WebP eller GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Bifoga tekniska uppgifter",
+        "Summary": "Sidadress {{route}}, OFeed-version {{version}}, webbläsare, fönsterstorlek {{width}} × {{height}}, språk {{locale}}, tema."
+      },
+      "Email": {
+        "Label": "E-post för svar",
+        "Placeholder": "namn@exempel.se",
+        "Hint": "Vi svarar till den här adressen."
+      },
+      "Consent": {
+        "Label": "Jag samtycker till att min rapport, inklusive e-postadress, skickas till Discord (USA), där utvecklingsteamet läser den. Rapporter raderas när de är lösta, senast efter 12 månader."
+      },
+      "Spam": {
+        "Verified": "Verifierad",
+        "Loading": "Laddar spamskydd",
+        "Waiting": "Slutför spamkontrollen",
+        "Unavailable": {
+          "Title": "Spamkontrollen laddades inte",
+          "Unconfigured": "Rapportformuläret är inte helt konfigurerat på den här servern och kan inte skickas härifrån.",
+          "Failed": "Troligen blockerades den av ett tillägg, ett nätverksfilter eller en innehållsblockerare. Ladda om sidan och försök igen, eller kontakta oss på annat sätt.",
+          "Mailto": "Skriv till oss via e-post",
+          "GitHub": "Skapa ett ärende på GitHub"
+        }
+      },
+      "Validation": {
+        "Required": "Fältet är obligatoriskt.",
+        "TooShort": "Ange minst {{min}} tecken.",
+        "TooLong": "Använd högst {{max}} tecken.",
+        "InvalidEmail": "Ange en giltig e-postadress.",
+        "ConsentRequired": "Utan samtycke kan rapporten inte skickas.",
+        "Server": "Servern godtog inte värdet.",
+        "Verify": "Vänta tills spamkontrollen är klar och skicka igen."
+      },
+      "Error": {
+        "Validation": "Servern avvisade vissa uppgifter. Kontrollera de markerade fälten.",
+        "Turnstile": "Spamkontrollen misslyckades. Gör om den och skicka igen.",
+        "TooLarge": "Bilagorna är för stora. Gör dem mindre eller ta bort några.",
+        "UnsupportedType": "En bilaga har en filtyp som inte stöds. Ta bort den och försök igen.",
+        "RateLimited": "För många rapporter har skickats från den här anslutningen. Försök igen senare.",
+        "Unavailable": "Rapporten kunde inte levereras just nu. Din text finns kvar i formuläret; försök igen.",
+        "Network": "Kunde inte nå servern. Kontrollera anslutningen; din text finns kvar i formuläret.",
+        "Unknown": "Rapporten kunde inte skickas. Din text finns kvar i formuläret; försök igen.",
+        "Retry": "Försök igen"
+      },
+      "Actions": {
+        "Cancel": "Avbryt",
+        "Submit": "Skicka rapport",
+        "Submitting": "Skickar…"
+      },
+      "Sent": {
+        "Title": "Rapport skickad",
+        "Text": "Tack. Vi svarar till {{email}}. Följ åtgärderna i roadmapen.",
+        "Close": "Stäng",
+        "Another": "Skicka en ny rapport",
+        "OpenRoadmap": "Öppna roadmapen"
+      }
     }
   },
   "Organisms": {
@@ -2455,7 +2650,8 @@
       "Menu": "Meny",
       "MenuDescription": "Huvudnavigering och kontoåtgärder.",
       "MainNavigation": "Huvudnavigering",
-      "Home": "OFeed startsida"
+      "Home": "OFeed startsida",
+      "ReportIssue": "Rapportera fel"
     },
     "DragDrop": {
       "UploadIofXml": {
@@ -2480,7 +2676,10 @@
       "Donate": "Donera",
       "Blog": "Blog",
       "MadeWith": "Skapad med",
-      "ForOrienteering": "för orientering"
+      "ForOrienteering": "för orientering",
+      "Roadmap": "Roadmap",
+      "ReportIssue": "Rapportera fel",
+      "SupportNav": "Roadmap och feedback"
     },
     "AppDataTable": {
       "Empty": "Inga data tillgängliga.",

@@ -8,6 +8,13 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Add a public roadmap built from GitHub milestones and an in-app report form
+  (bug, feature request, contact) with attachments, a screenshot editor and
+  opt-in technical data. Reports are protected by Cloudflare Turnstile and sent
+  to a Discord channel through a webhook; replies are sent by e-mail. Refs #713.
+
 ### Changed
 
 - Redesign the whole client with the "Split" visual identity: design tokens

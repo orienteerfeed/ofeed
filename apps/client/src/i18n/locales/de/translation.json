@@ -2263,7 +2263,8 @@
       "OutOfBounds": {
         "Title": "Verbotenes Gebiet",
         "Description": "Die Administration ist nur für OFeed-Administratoren. Wer verbotenes Gebiet betritt, wird disqualifiziert."
-      }
+      },
+      "ReportProblem": "Problem melden"
     },
     "MyEvents": {
       "Search": "Meine Veranstaltungen durchsuchen",
@@ -2282,6 +2283,200 @@
       "LoadError": "Veranstaltungen konnten nicht geladen werden: {{message}}",
       "Empty": "Du hast noch keine Veranstaltungen.",
       "NoMatch": "Keine Veranstaltung entspricht der Suche."
+    },
+    "Roadmap": {
+      "Eyebrow": "Roadmap",
+      "Title": "Woran wir gerade arbeiten",
+      "Lead": "Der OFeed-Plan basiert auf GitHub-Meilensteinen. Melden Sie Fehler, kommentieren Sie oder schreiben Sie uns, was fehlt.",
+      "Fetched": "Von GitHub geladen · {{when}}",
+      "Loading": "Roadmap wird geladen",
+      "Actions": {
+        "Report": "Fehler melden",
+        "Suggest": "Funktion vorschlagen",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "In Arbeit",
+        "Next": "Als Nächstes",
+        "Done": "Kürzlich erledigt",
+        "NowShort": "In Arbeit",
+        "NextShort": "Nächste",
+        "DoneShort": "Erledigt"
+      },
+      "Empty": {
+        "Now": "Aktuell ist nichts mit festem Termin geplant.",
+        "Next": "Noch keine weiteren Meilensteine.",
+        "Done": "In den letzten 90 Tagen wurde nichts abgeschlossen."
+      },
+      "Card": {
+        "Due": "Fällig {{date}}",
+        "NoDue": "Ohne Termin",
+        "Released": "Veröffentlicht {{date}}",
+        "Tasks": "{{closed}} / {{total}} Aufgaben",
+        "NoTasks": "Noch keine Aufgaben",
+        "ViewOnGitHub": "Auf GitHub ansehen",
+        "ProgressLabel": "{{title}}: {{percent}} % erledigt"
+      },
+      "Stale": {
+        "Title": "Letzter bekannter Stand",
+        "Text": "GitHub war gerade nicht erreichbar, die Daten sind möglicherweise veraltet.",
+        "Link": "Meilensteine auf GitHub öffnen"
+      },
+      "Error": {
+        "Title": "Die Roadmap konnte nicht geladen werden",
+        "Text": "Versuchen Sie es erneut oder verfolgen Sie den Plan direkt auf GitHub.",
+        "Retry": "Erneut versuchen",
+        "OpenGitHub": "Meilensteine auf GitHub öffnen"
+      },
+      "Cta": {
+        "Title": "Fehler gefunden oder etwas vermisst?",
+        "Text": "Melden Sie es direkt in der App, auch mit Screenshot. Das Entwicklungsteam liest jede Meldung.",
+        "Report": "Fehler melden",
+        "Contact": "Kontakt aufnehmen"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Support",
+      "Lead": "Meldungen gehen direkt ans Entwicklungsteam. Je genauer Beschreibung und Screenshot, desto schneller beheben wir den Fehler.",
+      "Title": {
+        "Page": "Fehler melden oder uns schreiben",
+        "Label": "Kurzer Titel",
+        "Placeholder": {
+          "bug": "Ergebnisse aktualisieren sich nach Kategoriewechsel nicht",
+          "feature": "Benachrichtigung bei veröffentlichter Startliste",
+          "contact": "Frage zur Organisation einer Veranstaltung"
+        }
+      },
+      "Dialog": {
+        "Title": "Fehler melden oder uns schreiben",
+        "Description": "Die Meldung geht an das OFeed-Entwicklungsteam."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Wohin die Meldung geht",
+          "Text": "In einen nicht öffentlichen Kanal des Entwicklungsteams (Discord). Wir antworten per E-Mail."
+        },
+        "Roadmap": {
+          "Title": "Roadmap",
+          "Text": "Sehen Sie, woran wir arbeiten und was geplant ist."
+        },
+        "Docs": {
+          "Title": "Dokumentation",
+          "Text": "Anleitungen für Veranstalter und Lösungen für häufige Probleme."
+        },
+        "Privacy": {
+          "Title": "Datenschutz",
+          "Text": "Ein Screenshot kann personenbezogene Daten enthalten. Verdecken Sie sie vor dem Senden. Meldungen löschen wir nach der Klärung, spätestens nach 12 Monaten."
+        }
+      },
+      "Type": {
+        "Bug": "Fehler",
+        "Feature": "Funktionsidee",
+        "Contact": "Kontakt"
+      },
+      "Message": {
+        "Label": {
+          "bug": "Was passiert ist und wie man es nachstellt",
+          "feature": "Was OFeed können sollte und warum",
+          "contact": "Ihre Nachricht"
+        },
+        "Placeholder": {
+          "bug": "1. Ich habe die Ergebnisse geöffnet\n2. Ich habe die Kategorie gewechselt\n3. Die Tabelle blieb unverändert",
+          "feature": "Beschreiben Sie die Situation und was helfen würde.",
+          "contact": "Schreiben Sie, wobei wir helfen können."
+        }
+      },
+      "Attachments": {
+        "Label": "Anhänge",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · bis zu {{count}} Dateien à {{size}} MB",
+        "Drop": "Dateien hierher ziehen oder auswählen",
+        "Choose": "Dateien wählen",
+        "AddFile": "Datei hinzufügen",
+        "Remove": "{{name}} entfernen",
+        "Error": {
+          "type": "Dieser Dateityp ist nicht erlaubt",
+          "size": "Die Datei ist größer als {{size}} MB",
+          "count": "Es sind höchstens {{count}} Dateien möglich",
+          "empty": "Die Datei ist leer"
+        },
+        "FormError": {
+          "blocked": "Entfernen Sie vor dem Senden die oben markierten Dateien.",
+          "total": "Die Anhänge sind zusammen größer als {{size}} MB.",
+          "count": "Es sind höchstens {{count}} Dateien inklusive Screenshot möglich."
+        }
+      },
+      "Screenshot": {
+        "Title": "Screenshot angehängt",
+        "Hint": "Verdecken Sie Namen und andere sensible Daten vor dem Senden.",
+        "Cover": "Verdecken",
+        "Highlight": "Markieren",
+        "Undo": "Rückgängig",
+        "Remove": "Screenshot entfernen",
+        "CanvasLabel": "Screenshot-Vorschau. Ziehen, um ein Rechteck zu zeichnen.",
+        "Capture": "Screenshot aufnehmen",
+        "PickImage": "Bild wählen oder aufnehmen",
+        "Notice": {
+          "denied": "Der Browser hat die Bildschirmfreigabe nicht erlaubt. Wählen Sie stattdessen ein Bild aus Datei oder Kamera.",
+          "failed": "Der Screenshot konnte nicht aufgenommen werden. Wählen Sie stattdessen ein Bild aus Datei oder Kamera.",
+          "invalid": "Dieses Bild kann nicht verwendet werden. Nutzen Sie PNG, JPG, WebP oder GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Technische Daten anhängen",
+        "Summary": "Seitenadresse {{route}}, OFeed-Version {{version}}, Browser, Fenstergröße {{width}} × {{height}}, Sprache {{locale}}, Design."
+      },
+      "Email": {
+        "Label": "E-Mail für die Antwort",
+        "Placeholder": "name@beispiel.de",
+        "Hint": "Wir antworten an diese Adresse."
+      },
+      "Consent": {
+        "Label": "Ich stimme zu, dass meine Meldung samt E-Mail-Adresse an Discord (USA) gesendet wird, wo das Entwicklungsteam sie liest. Meldungen werden nach der Klärung gelöscht, spätestens nach 12 Monaten."
+      },
+      "Spam": {
+        "Verified": "Bestätigt",
+        "Loading": "Spamschutz wird geladen",
+        "Waiting": "Schließen Sie die Spam-Prüfung ab",
+        "Unavailable": {
+          "Title": "Die Spam-Prüfung wurde nicht geladen",
+          "Unconfigured": "Das Meldeformular ist auf diesem Server nicht vollständig eingerichtet und kann von hier nicht gesendet werden.",
+          "Failed": "Vermutlich blockiert eine Browser-Erweiterung, ein Netzwerkfilter oder ein Inhaltsblocker. Laden Sie die Seite neu oder kontaktieren Sie uns anders.",
+          "Mailto": "Per E-Mail schreiben",
+          "GitHub": "Issue auf GitHub eröffnen"
+        }
+      },
+      "Validation": {
+        "Required": "Dieses Feld ist erforderlich.",
+        "TooShort": "Geben Sie mindestens {{min}} Zeichen ein.",
+        "TooLong": "Verwenden Sie höchstens {{max}} Zeichen.",
+        "InvalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "ConsentRequired": "Ohne Einwilligung kann die Meldung nicht gesendet werden.",
+        "Server": "Der Server hat diesen Wert nicht akzeptiert.",
+        "Verify": "Warten Sie, bis die Spam-Prüfung abgeschlossen ist, und senden Sie erneut."
+      },
+      "Error": {
+        "Validation": "Der Server hat einige Angaben abgelehnt. Prüfen Sie die markierten Felder.",
+        "Turnstile": "Die Spam-Prüfung ist fehlgeschlagen. Wiederholen Sie sie und senden Sie erneut.",
+        "TooLarge": "Die Anhänge sind zu groß. Verkleinern Sie sie oder entfernen Sie einige.",
+        "UnsupportedType": "Ein Anhang hat einen nicht unterstützten Typ. Entfernen Sie ihn und versuchen Sie es erneut.",
+        "RateLimited": "Von dieser Verbindung wurden zu viele Meldungen gesendet. Versuchen Sie es später erneut.",
+        "Unavailable": "Die Meldung konnte gerade nicht zugestellt werden. Ihr Text steht noch im Formular, versuchen Sie es erneut.",
+        "Network": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung; Ihr Text steht noch im Formular.",
+        "Unknown": "Die Meldung konnte nicht gesendet werden. Ihr Text steht noch im Formular, versuchen Sie es erneut.",
+        "Retry": "Erneut versuchen"
+      },
+      "Actions": {
+        "Cancel": "Abbrechen",
+        "Submit": "Meldung senden",
+        "Submitting": "Wird gesendet…"
+      },
+      "Sent": {
+        "Title": "Meldung gesendet",
+        "Text": "Danke. Wir antworten an {{email}}. Den Stand der Korrekturen sehen Sie in der Roadmap.",
+        "Close": "Schließen",
+        "Another": "Weitere Meldung senden",
+        "OpenRoadmap": "Roadmap öffnen"
+      }
     }
   },
   "Organisms": {
@@ -2291,14 +2486,18 @@
       "Menu": "Menü",
       "MenuDescription": "Hauptnavigation und Kontoaktionen.",
       "MainNavigation": "Hauptnavigation",
-      "Home": "OFeed Startseite"
+      "Home": "OFeed Startseite",
+      "ReportIssue": "Fehler melden"
     },
     "Footer": {
       "Docs": "Dokumente",
       "Donate": "Spenden",
       "Blog": "Blog",
       "MadeWith": "Gemacht mit",
-      "ForOrienteering": "für orientierungslauf"
+      "ForOrienteering": "für orientierungslauf",
+      "Roadmap": "Roadmap",
+      "ReportIssue": "Fehler melden",
+      "SupportNav": "Roadmap und Feedback"
     },
     "AppDataTable": {
       "Empty": "Es gibt keine Daten.",
