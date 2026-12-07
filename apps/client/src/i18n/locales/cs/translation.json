@@ -2644,6 +2644,24 @@
     },
     "Table": {
       "DragColumn": "Přetáhnout sloupec"
+    },
+    "DatePicker": {
+      "Placeholder": "Vyberte datum",
+      "PlaceholderTime": "Vyberte čas",
+      "PlaceholderDateTime": "Vyberte datum a čas",
+      "PlaceholderMonth": "Vyberte měsíc",
+      "Clear": "Vymazat",
+      "Today": "Dnes",
+      "Now": "Nyní",
+      "Done": "Hotovo",
+      "Hours": "Hodiny",
+      "Minutes": "Minuty",
+      "Seconds": "Sekundy",
+      "Time": "Čas",
+      "TypeHint": "Napsat lze také {{example}}",
+      "OpenTime": "Vybrat čas",
+      "PreviousYear": "Předchozí rok",
+      "NextYear": "Další rok"
     }
   },
   "validation": {

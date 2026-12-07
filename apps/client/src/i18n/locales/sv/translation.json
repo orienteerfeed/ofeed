@@ -2666,6 +2666,24 @@
     },
     "Table": {
       "DragColumn": "Dra kolumn"
+    },
+    "DatePicker": {
+      "Placeholder": "Välj datum",
+      "PlaceholderTime": "Välj tid",
+      "PlaceholderDateTime": "Välj datum och tid",
+      "PlaceholderMonth": "Välj månad",
+      "Clear": "Rensa",
+      "Today": "Idag",
+      "Now": "Nu",
+      "Done": "Klar",
+      "Hours": "Timmar",
+      "Minutes": "Minuter",
+      "Seconds": "Sekunder",
+      "Time": "Tid",
+      "TypeHint": "Du kan också skriva {{example}}",
+      "OpenTime": "Välj tid",
+      "PreviousYear": "Föregående år",
+      "NextYear": "Nästa år"
     }
   },
   "Sessions": {

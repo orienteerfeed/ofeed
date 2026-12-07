@@ -102,6 +102,7 @@ vi.mock('@/components/atoms', async importOriginal => {
 });
 
 import { EventForm } from '@/pages/Event/Settings/EventForm';
+import { pickDate, typeTime } from '../../../utils/pickers';
 
 const t = ((key: string, def?: unknown) => {
   if (typeof def === 'string') return def;
@@ -122,17 +123,17 @@ const ph = (key: string) =>
   screen.getByPlaceholderText(`${P}Placeholders.${key}`);
 const sel = (key: string) => screen.getByLabelText(`${P}Placeholders.${key}`);
 
-function fillRequired(container: HTMLElement) {
+const dateTrigger = () =>
+  screen.getByText('Components.DatePicker.Placeholder').closest('button')!;
+const zeroTimeInput = () => screen.getByPlaceholderText('HH:mm:ss');
+
+async function fillRequired() {
   fireEvent.change(ph('EventName'), { target: { value: 'Night Sprint' } });
   fireEvent.change(sel('Sport'), { target: { value: '3' } });
-  fireEvent.change(container.querySelector('input[type="date"]')!, {
-    target: { value: '2026-12-10' },
-  });
+  await pickDate(dateTrigger(), '2026-12-10');
   fireEvent.change(ph('Organizer'), { target: { value: 'OOB' } });
   fireEvent.change(ph('Location'), { target: { value: 'Brno' } });
-  fireEvent.change(container.querySelector('input[type="time"]')!, {
-    target: { value: '10:00' },
-  });
+  typeTime(zeroTimeInput(), '10:00:00');
 }
 
 const editData = {
@@ -177,8 +178,8 @@ function lastRequestBody(url: string): Record<string, unknown> {
 
 describe('EventForm create', () => {
   it('creates an event and navigates to its settings', async () => {
-    const { container } = renderForm();
-    fillRequired(container);
+    renderForm();
+    await fillRequired();
     fireEvent.change(ph('Latitude'), { target: { value: '49.2' } });
     fireEvent.change(ph('Longitude'), { target: { value: '16.6' } });
     fireEvent.change(sel('Country'), { target: { value: 'CZ' } });
@@ -240,12 +241,9 @@ describe('EventForm create', () => {
   });
 
   it('rejects an unparsable zero time', async () => {
-    const { container } = renderForm();
-    fillRequired(container);
-    fireEvent.change(container.querySelector('input[type="time"]')!, {
-      target: { value: '' },
-    });
-    fireEvent.blur(container.querySelector('input[type="time"]')!);
+    renderForm();
+    await fillRequired();
+    typeTime(zeroTimeInput(), '');
     expect(
       await screen.findByText('Zero time is required')
     ).toBeInTheDocument();

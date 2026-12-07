@@ -8,6 +8,7 @@ export * from './ExternalLink';
 export * from './FlagIcon';
 export * from './Input';
 export * from './LoadingDots';
+export * from './PickerTrigger';
 export * from './TimePickerInput';
 export * from './Select';
 export * from './TableFetchError';

@@ -124,6 +124,7 @@ vi.mock('@/components/molecules', () => ({
 }));
 
 import { ServicesSettingsTab } from '@/pages/Event/Settings/ServicesSettingsTab';
+import { pickDateTime } from '../../../utils/pickers';
 
 const t = ((key: string, def?: unknown) => {
   if (typeof def === 'string') return def;
@@ -421,8 +422,7 @@ describe('ServicesSettingsTab entries window', () => {
   it('saves the window on blur', async () => {
     state.request.mockResolvedValue(undefined);
     const { onUpdated } = renderTab();
-    fireEvent.change(openAt(), { target: { value: '2026-12-01T08:00' } });
-    fireEvent.blur(openAt());
+    await pickDateTime(openAt(), '2026-12-01T08:00');
 
     await waitFor(() => expect(onUpdated).toHaveBeenCalled());
     const [, options] = state.request.mock.calls[0] as [
@@ -442,24 +442,24 @@ describe('ServicesSettingsTab entries window', () => {
     expect(state.request).not.toHaveBeenCalled();
   });
 
-  it('rejects a close time before the open time', () => {
+  it('rejects a close time before the open time', async () => {
     renderTab();
-    fireEvent.change(openAt(), { target: { value: '2026-12-05T08:00' } });
-    fireEvent.change(closeAt(), { target: { value: '2026-12-01T08:00' } });
+    await pickDateTime(openAt(), '2026-12-05T08:00');
+    await waitFor(() => expect(closeAt()).toBeEnabled());
+    state.request.mockClear();
+    await pickDateTime(closeAt(), '2026-12-01T08:00');
     expect(
       screen.getAllByText('Entries close must be after entries open.').length
     ).toBeGreaterThan(0);
-    fireEvent.blur(closeAt());
     expect(state.request).not.toHaveBeenCalled();
     expect(state.toast).toHaveBeenCalledWith(
       expect.objectContaining({ variant: 'error' })
     );
   });
 
-  it('refuses to save for incomplete events', () => {
+  it('refuses to save for incomplete events', async () => {
     renderTab({ location: '' } as Partial<Event>);
-    fireEvent.change(openAt(), { target: { value: '2026-12-01T08:00' } });
-    fireEvent.blur(openAt());
+    await pickDateTime(openAt(), '2026-12-01T08:00');
     expect(state.request).not.toHaveBeenCalled();
     expect(state.toast).toHaveBeenCalledWith(
       expect.objectContaining({ description: 'Something went wrong' })
@@ -477,8 +477,7 @@ describe('ServicesSettingsTab entries window', () => {
       }
     );
     renderTab();
-    fireEvent.change(closeAt(), { target: { value: '2026-12-09T08:00' } });
-    fireEvent.blur(closeAt());
+    await pickDateTime(closeAt(), '2026-12-09T08:00');
     await waitFor(() =>
       expect(state.toast).toHaveBeenCalledWith(
         expect.objectContaining({ description: 'bad' })

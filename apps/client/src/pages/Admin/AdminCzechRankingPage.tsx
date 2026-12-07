@@ -6,6 +6,7 @@ import type {
   CzechRankingCategory,
   CzechRankingType,
 } from '@repo/shared';
+import { MonthPicker } from '@/components/molecules/MonthPicker';
 import { Link } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
@@ -45,7 +46,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
@@ -894,11 +894,10 @@ export function AdminCzechRankingPage() {
                   'Pages.Admin.CzechRanking.UploadDialog.Help.ValidForMonth'
                 )}
               />
-              <Input
+              <MonthPicker
                 id="valid-for-month"
-                type="month"
                 value={uploadValidForMonth}
-                onChange={event => setUploadValidForMonth(event.target.value)}
+                onValueChange={setUploadValidForMonth}
               />
             </div>
           </div>

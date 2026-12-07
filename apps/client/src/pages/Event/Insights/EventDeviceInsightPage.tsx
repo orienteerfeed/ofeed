@@ -1,4 +1,5 @@
 import { yarocActionState } from './yaroc-actions';
+import { DateTimePicker } from '@/components/molecules/DateTimePicker';
 import { useMutation, useQuery, useSubscription } from '@apollo/client/react';
 import { Link, useParams } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
@@ -825,19 +826,11 @@ function EventDevicePanel({
                   <div className="flex flex-wrap gap-3">
                     <label className="block space-y-2 text-sm font-medium">
                       {label('From')}
-                      <Input
-                        type="datetime-local"
-                        value={from}
-                        onChange={e => setFrom(e.target.value)}
-                      />
+                      <DateTimePicker value={from} onValueChange={setFrom} />
                     </label>
                     <label className="block space-y-2 text-sm font-medium">
                       {label('To')}
-                      <Input
-                        type="datetime-local"
-                        value={to}
-                        onChange={e => setTo(e.target.value)}
-                      />
+                      <DateTimePicker value={to} onValueChange={setTo} />
                     </label>
                   </div>
                 )}

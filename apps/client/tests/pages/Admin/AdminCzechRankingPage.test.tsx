@@ -101,6 +101,7 @@ vi.mock('@/pages/Admin/admin.hooks', () => ({
 }));
 
 import { AdminCzechRankingPage } from '@/pages/Admin/AdminCzechRankingPage';
+import { pickMonth } from '../../utils/pickers';
 
 const snapshot = {
   rankingType: 'FOREST' as const,
@@ -318,11 +319,11 @@ describe('AdminCzechRankingPage', () => {
 
     fireEvent.click(screen.getByRole('option', { name: 'SPRINT' }));
     fireEvent.click(screen.getByRole('option', { name: 'F' }));
-    fireEvent.change(
+    await pickMonth(
       screen.getByLabelText(
         'Pages.Admin.CzechRanking.UploadDialog.ValidForMonth'
       ),
-      { target: { value: '2026-11' } }
+      '2026-11'
     );
     fireEvent.click(screen.getByRole('button', { name: 'add file' }));
     clickLast('Pages.Admin.CzechRanking.Actions.UploadSnapshot');
