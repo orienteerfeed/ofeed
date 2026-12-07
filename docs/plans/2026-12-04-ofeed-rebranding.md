@@ -108,6 +108,10 @@
   Error pages use an orienteering control flag on a contour disc; their copy
   is hardcoded English today and needs i18n keys.
 - About page: no navigation item is active (About is not a main section).
+- Date and time pickers: frame `Date and Time Pickers` on the Design System page
+  (calendar with app dropdowns, localized labels, hour/minute lists inside the
+  same popover). Entries status: frame `Entries Status` with the orange
+  `s-closing` token (open, closing within 3 h, closed; light and dark).
 - Not yet designed: checkout, organizer settings, report, insights, admin.
 
 ## Implementation phases (started 2026-12-04)
@@ -149,7 +153,9 @@ least 80 % of the designed screens.
   number is the real one.
 - Un-skip the 3 tests after PR #711 lands in `develop`.
 - About page author roles and bios are placeholders.
-- Stray floating button at the right edge of the landing page and auth layout.
+- Stray floating button at the right edge: traced to the React Query Devtools
+  toggle (`AppProviders.tsx`); it is not rendered in production builds. Open
+  decision: leave it or gate it behind an env flag.
 - Feedback feature (Roadmap, report a bug, contact form) is designed in
   `ofeed.pen` but not specified; decision: Discord webhook (URL in Vault),
   reporter's e-mail included, replies sent manually by e-mail, no database.

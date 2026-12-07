@@ -27383,6 +27383,373 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "MJJwj",
+          "x": 3928,
+          "y": 0,
+          "name": "Entries Status",
+          "width": 760,
+          "fill": "#EEF0F2",
+          "cornerRadius": 16,
+          "layout": "vertical",
+          "gap": 24,
+          "padding": 32,
+          "children": [
+            {
+              "type": "text",
+              "id": "TjeY0",
+              "name": "Entries Status Title",
+              "fill": "#16181B",
+              "content": "Stav přihlášek",
+              "fontFamily": "Archivo",
+              "fontSize": 24,
+              "fontWeight": "800"
+            },
+            {
+              "type": "text",
+              "id": "UlXOs",
+              "name": "Entries Status Rule",
+              "fill": "#5A5E63",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Posledních 3 hodiny před uzávěrkou se místo zelené „Přihlášky otevřeny“ zobrazí oranžové „Blíží se konec přihlášek“. Platí na landing stránce (karta akce) i na detailu akce. Stav se přepne sám bez obnovení stránky. Oranžová je samostatný token, ne žlutá varování.",
+              "lineHeight": 1.4,
+              "fontFamily": "Archivo",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "iixHT",
+              "name": "Entries Status Themes",
+              "width": "fill_container",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H303f",
+                  "name": "Entries Status light",
+                  "theme": {
+                    "mode": "light"
+                  },
+                  "width": "fill_container",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "d5dkOg",
+                      "name": "Theme Label light",
+                      "fill": "#5A5E63",
+                      "content": "Světlý",
+                      "fontFamily": "Archivo",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XxkDU",
+                      "name": "Entry Open light",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "zfWtG",
+                          "name": "Entry Open Icon light",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "pen-line",
+                          "library": "lucide",
+                          "fill": "$s-success"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ot3XC",
+                          "name": "Entry Open Text light",
+                          "fill": "$s-success",
+                          "content": "Přihlášky do 10. 12.",
+                          "fontFamily": "Archivo",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "C1oTy",
+                      "name": "Entry Closing light",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "AdRAB",
+                          "name": "Entry Closing Icon light",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "hourglass",
+                          "library": "lucide",
+                          "fill": "$s-closing"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jxCf5",
+                          "name": "Entry Closing Text light",
+                          "fill": "$s-closing",
+                          "content": "Blíží se konec přihlášek",
+                          "fontFamily": "Archivo",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JACZa",
+                      "name": "Entry Closed light",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "DIfZr",
+                          "name": "Entry Closed Icon light",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "lock",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "e3npmS",
+                          "name": "Entry Closed Text light",
+                          "fill": "$s-muted",
+                          "content": "Přihlášky uzavřeny",
+                          "fontFamily": "Archivo",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rlj4H",
+                      "name": "Entry Closing Pill light",
+                      "fill": "$s-closing-soft",
+                      "cornerRadius": 999,
+                      "stroke": "$s-closing",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "JPWzC",
+                          "name": "Pill Icon light",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "hourglass",
+                          "library": "lucide",
+                          "fill": "$s-closing"
+                        },
+                        {
+                          "type": "text",
+                          "id": "o6rxC6",
+                          "name": "Pill Text light",
+                          "fill": "$s-closing",
+                          "content": "Blíží se konec přihlášek",
+                          "fontFamily": "Archivo",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "aaqST",
+                      "name": "Token Note light",
+                      "fill": "#5A5E63",
+                      "content": "s-closing #B4570F",
+                      "fontFamily": "Archivo",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J4wqE",
+                  "name": "Entries Status dark",
+                  "theme": {
+                    "mode": "dark"
+                  },
+                  "width": "fill_container",
+                  "fill": "#14171A",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "j5lhEU",
+                      "name": "Theme Label dark",
+                      "fill": "#A7ABB1",
+                      "content": "Tmavý",
+                      "fontFamily": "Archivo",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TiJmy",
+                      "name": "Entry Open dark",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "L51JTl",
+                          "name": "Entry Open Icon dark",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "pen-line",
+                          "library": "lucide",
+                          "fill": "$s-success"
+                        },
+                        {
+                          "type": "text",
+                          "id": "P005g1",
+                          "name": "Entry Open Text dark",
+                          "fill": "$s-success",
+                          "content": "Přihlášky do 10. 12.",
+                          "fontFamily": "Archivo",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h0HeK7",
+                      "name": "Entry Closing dark",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "AXJtJ",
+                          "name": "Entry Closing Icon dark",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "hourglass",
+                          "library": "lucide",
+                          "fill": "$s-closing"
+                        },
+                        {
+                          "type": "text",
+                          "id": "aDKru",
+                          "name": "Entry Closing Text dark",
+                          "fill": "$s-closing",
+                          "content": "Blíží se konec přihlášek",
+                          "fontFamily": "Archivo",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xb4j4",
+                      "name": "Entry Closed dark",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "k4VFBw",
+                          "name": "Entry Closed Icon dark",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "lock",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZFmCb",
+                          "name": "Entry Closed Text dark",
+                          "fill": "$s-muted",
+                          "content": "Přihlášky uzavřeny",
+                          "fontFamily": "Archivo",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W1wTk",
+                      "name": "Entry Closing Pill dark",
+                      "fill": "$s-closing-soft",
+                      "cornerRadius": 999,
+                      "stroke": "$s-closing",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "BmRkW",
+                          "name": "Pill Icon dark",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "hourglass",
+                          "library": "lucide",
+                          "fill": "$s-closing"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FoMJE",
+                          "name": "Pill Text dark",
+                          "fill": "$s-closing",
+                          "content": "Blíží se konec přihlášek",
+                          "fontFamily": "Archivo",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Dkf2f",
+                      "name": "Token Note dark",
+                      "fill": "#A7ABB1",
+                      "content": "s-closing #F59E4A",
+                      "fontFamily": "Archivo",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -74704,6 +75071,40 @@
         },
         {
           "value": "#2C2E31",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "s-closing": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#B4570F",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#F59E4A",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "s-closing-soft": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FBEBDD",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#3A2412",
           "theme": {
             "mode": "dark"
           }
