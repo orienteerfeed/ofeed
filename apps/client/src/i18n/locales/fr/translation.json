@@ -783,6 +783,8 @@
           "Missing": "Non disponible",
           "Locked": "Import non disponible pour l'instant",
           "CoursesDisabledHint": "Importez d'abord une liste de départ ou des résultats pour pouvoir importer les données de circuits.",
+          "CoursesSource": "Seule la source {{source}} peut importer les circuits. Les imports d’autres sources sont refusés.",
+          "CoursesSourceUnset": "Aucune source de circuits n’est encore définie. Le premier import de circuits fixe la seule source autorisée.",
           "RadioControls": {
             "Title": "Sélectionnez les postes à afficher comme temps intermédiaires en ligne",
             "Helper": "Les concurrents et les spectateurs verront les temps intermédiaires aux postes sélectionnés.",

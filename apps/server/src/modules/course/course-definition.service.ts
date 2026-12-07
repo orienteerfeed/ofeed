@@ -1,9 +1,16 @@
+import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { Prisma } from '../../generated/prisma/client.js';
 import prisma from '../../db/prisma.js';
 import { publishClassesUpdated } from '../../lib/pubsub.js';
 import { RESULT_BEARING_STATUSES } from './course.service.js';
+import logger from '../../utils/logger.js';
 import type { CourseImport } from './course-definition.schema.js';
+import {
+  ImportSourceType,
+  recordSkippedImport,
+  upsertImportState,
+} from '../upload/upload.import-state.js';
 import {
   checkCourseSource,
   CourseDefinitionError,
@@ -43,25 +50,6 @@ function ensureRange(min: number | Date | null, max: number | Date | null, label
 const variantIds = (ids: number[]) => [...ids].sort((a, b) => a - b);
 const group = <T extends { id: number }>(row: T | null, data: Partial<T>) =>
   !row ? 'created' : differs(row, data) ? 'updated' : 'unchanged';
-
-const resultFields = {
-  OR: [
-    { time: { not: null } },
-    { finishTime: { not: null } },
-    { splits: { some: {} } },
-    { status: { in: RESULT_BEARING_STATUSES } },
-  ],
-} satisfies Prisma.CompetitorWhereInput;
-
-async function protectsResults(tx: Tx, courseId: number) {
-  return !!(await tx.competitor.findFirst({
-    where: {
-      ...resultFields,
-      class: { OR: [{ courseId }, { courseVariants: { some: { courseId } } }] },
-    },
-    select: { id: true },
-  }));
-}
 
 const includeCourse = {
   courseControls: { orderBy: { sequence: 'asc' } as const, include: { control: true } },
@@ -250,13 +238,13 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
     }
     const map = course.mapExternalId ? maps.get(key(course.mapExternalId)) : undefined;
     if (course.mapExternalId && !map)
-      invalid(`Unknown map ${course.mapExternalId} for course ${course.externalId}.`);
+      invalid(`Unknown map ${course.mapExternalId} for course ${course.name}.`);
     const mapExternalId =
       course.mapExternalId === undefined ? (old?.externalMapId ?? null) : (map?.externalId ?? null);
     const steps = course.controls.map((step, i) => {
       const control =
         controls.get(key(step.code)) ??
-        invalid(`Unknown control ${step.code} in course ${course.externalId}.`);
+        invalid(`Unknown control ${step.code} in course ${course.name}.`);
       if (
         (i === 0 && control.type !== 'START') ||
         (i === course.controls.length - 1 && control.type !== 'FINISH') ||
@@ -264,7 +252,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
           i < course.controls.length - 1 &&
           (control.type === 'START' || control.type === 'FINISH'))
       ) {
-        invalid(`Course ${course.externalId} must run from START to FINISH.`);
+        invalid(`Course ${course.name} must run from START to FINISH.`);
       }
       const positions = control.positions;
       if (
@@ -308,15 +296,6 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
       mapId: course.mapExternalId === undefined ? undefined : (map?.id ?? null),
       externalMapId: course.mapExternalId === undefined ? undefined : (map?.externalId ?? null),
     };
-    if (
-      old &&
-      (stepsChanged || differs(old, { length: patch.length, climb: patch.climb })) &&
-      (await protectsResults(tx, old.id))
-    ) {
-      conflict(
-        `Course ${course.externalId} already has results; its definition cannot be changed.`,
-      );
-    }
     const action = !old ? 'created' : stepsChanged || differs(old, patch) ? 'updated' : 'unchanged';
     const row = !old
       ? await tx.course.create({
@@ -398,11 +377,11 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
     const ids = category.courseExternalIds?.map((externalId) => {
       const row = courses.get(key(externalId));
       if (!row || row.archivedAt)
-        return invalid(`Unknown course ${externalId} for category ${category.externalId}.`);
+        return invalid(`Unknown course ${externalId} for category ${category.name}.`);
       return row.id;
     });
     if (category.courseExternalIds)
-      ensureUnique(category.courseExternalIds, `variant in category ${category.externalId}`);
+      ensureUnique(category.courseExternalIds, `variant in category ${category.name}`);
     const previousIds = existing?.courseVariants.length
       ? existing.courseVariants.map((v) => v.courseId)
       : existing?.courseId != null
@@ -410,17 +389,6 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
         : [];
     const assign =
       ids !== undefined && !isDeepStrictEqual(variantIds(ids), variantIds(previousIds));
-    if (
-      assign &&
-      existing &&
-      (await tx.competitor.findFirst({
-        where: { ...resultFields, classId: existing.id },
-        select: { id: true },
-      }))
-    )
-      conflict(
-        `Category ${category.externalId} already has results; its variants cannot be changed.`,
-      );
     const settings = category.settings ?? {};
     const date = (value: string | null | undefined): Date | null | undefined =>
       value === null ? null : value === undefined ? undefined : new Date(value);
@@ -459,7 +427,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
         },
       });
       if (settings.maxNumberOfCompetitors < active + pending)
-        conflict(`Category ${category.externalId} capacity is below current entries.`);
+        conflict(`Category ${category.name} capacity is below current entries.`);
     }
     const action = !existing
       ? 'created'
@@ -514,7 +482,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
         select: { id: true },
       })
     )
-      conflict(`Course ${course.externalId} is still assigned to a category.`);
+      conflict(`Course ${course.name} is still assigned to a category.`);
     // course controls and category variants are removed by the cascade
     await tx.course.delete({ where: { id: course.id } });
     counts.deleted++;
@@ -565,6 +533,19 @@ export async function importCourseDefinitions(
       { timeout: 60000 },
     );
     if (classesChanged) publishClassesUpdated(eventId);
+    // the Files settings show the last API import like the file uploads
+    const rawHash = createHash('sha256').update(JSON.stringify({ data, deleteId })).digest('hex');
+    const { created, updated, deleted } = response.counts;
+    await (
+      created + updated + deleted > 0
+        ? upsertImportState(eventId, ImportSourceType.API, { payloadType: 'CourseData', rawHash })
+        : recordSkippedImport(eventId, ImportSourceType.API, 'CourseData', rawHash)
+    ).catch((err: unknown) =>
+      logger.error('Course import failed to persist import state', {
+        eventId,
+        reason: err instanceof Error ? err.message : String(err),
+      }),
+    );
     return response;
   } catch (error) {
     if (error instanceof Preview) return error.result;

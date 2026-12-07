@@ -230,9 +230,78 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
         expect(rows).toMatchObject([{ id: course.id, externalId: '10' }]);
         const category = await db.class.findFirstOrThrow({ where: { eventId: reimportId } });
         expect(category.courseId).toBe(course.id);
+        const state = await db.eventImportState.findFirstOrThrow({
+          where: { eventId: reimportId, sourceType: 'API', payloadType: 'CourseData' },
+        });
+        expect(state).toMatchObject({ successCount: 2, skippedCount: 0 });
+        expect(state.lastSuccessfulImportAt).not.toBeNull();
       } finally {
         await db.class.deleteMany({ where: { eventId: reimportId } });
         await db.event.delete({ where: { id: reimportId } });
+      }
+    });
+
+    it('changes the course and the course of a category that already have results', async () => {
+      const resultsId = randomUUID();
+      await db.event.create({
+        data: { id: resultsId, sportId, currencyId, authorId: userId, date: new Date(), name },
+      });
+      const sync = (codes: string[], revision: number) =>
+        app.request(`${base}/${resultsId}/courses/import`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            source: 'quickevent',
+            mode: 'sync',
+            revision,
+            controls: [
+              { code: 'S1', type: 'START' },
+              { code: '31', type: 'CONTROL' },
+              { code: '32', type: 'CONTROL' },
+              { code: 'F1', type: 'FINISH' },
+            ],
+            courses: [
+              {
+                externalId: '1',
+                name: 'H21',
+                length: 5000,
+                controls: [{ code: 'S1' }, ...codes.map((code) => ({ code })), { code: 'F1' }],
+              },
+            ],
+            classes: [{ externalId: '7', name: 'H21', courseExternalIds: ['1'] }],
+          }),
+        });
+      try {
+        const category = await db.class.create({ data: { eventId: resultsId, name: 'H21' } });
+        await db.competitor.create({
+          data: {
+            classId: category.id,
+            firstname: 'Course',
+            lastname: 'Tester',
+            registration: 'TEST',
+            time: 1800,
+            status: 'OK',
+            splits: { create: [{ controlCode: 31, time: 600 }] },
+          },
+        });
+        const first = await sync(['31'], 0);
+        expect(first.status, await first.clone().text()).toBe(200);
+        const second = await sync(['32', '31'], 1);
+        expect(second.status, await second.clone().text()).toBe(200);
+        const course = await db.course.findFirstOrThrow({
+          where: { eventId: resultsId },
+          include: { courseControls: { orderBy: { sequence: 'asc' } } },
+        });
+        expect((await db.class.findUniqueOrThrow({ where: { id: category.id } })).courseId).toBe(
+          course.id,
+        );
+        expect(course.controlsCount).toBe(2);
+        expect(await db.split.count({ where: { competitor: { classId: category.id } } })).toBe(1);
+      } finally {
+        await db.split.deleteMany({ where: { competitor: { class: { eventId: resultsId } } } });
+        await db.competitor.deleteMany({ where: { class: { eventId: resultsId } } });
+        await db.class.deleteMany({ where: { eventId: resultsId } });
+        await db.event.delete({ where: { id: resultsId } });
       }
     });
 

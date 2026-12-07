@@ -251,6 +251,8 @@ export type EventFilesCoursesStatus = {
   controlsCount: number;
   courseControlsCount: number;
   source: EventFilesSectionSource;
+  /** the only source allowed to upload the courses, null until the first course import */
+  definitionSource: string | null;
 };
 
 export type EventFilesResultsStatus = {
@@ -287,9 +289,10 @@ export async function getEventFilesStatus(
 ): Promise<EventFilesStatus> {
   // Resolve owning class / course ids first so competitor and course-control
   // counts can use simple `in` filters (no relation-filter dependency).
-  const [classes, courses] = await Promise.all([
+  const [classes, courses, event] = await Promise.all([
     prisma.class.findMany({ where: { eventId }, select: { id: true } }),
     prisma.course.findMany({ where: { eventId, archivedAt: null }, select: { id: true } }),
+    prisma.event.findUnique({ where: { id: eventId }, select: { courseDefinitionSource: true } }),
   ]);
   const classIds = classes.map((cls) => cls.id);
   const courseIds = courses.map((course) => course.id);
@@ -361,6 +364,7 @@ export async function getEventFilesStatus(
       controlsCount,
       courseControlsCount,
       source: coursesAvailable ? 'data' : null,
+      definitionSource: event?.courseDefinitionSource ?? null,
     },
     results: {
       available: resultsAvailable,
