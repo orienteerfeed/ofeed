@@ -1428,7 +1428,12 @@
       "Detail": {
         "StartAt": "départ {{time}}",
         "OrganizedByName": "organisé par {{organizer}}",
-        "Actions": "Actions de l'événement"
+        "Actions": "Actions de l'événement",
+        "Status": {
+          "Entries": {
+            "CLOSING_SOON": "Clôture des inscriptions imminente"
+          }
+        }
       },
       "Share": {
         "Title": "Partager l'événement",

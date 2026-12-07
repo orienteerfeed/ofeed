@@ -1461,7 +1461,8 @@
           },
           "Entries": {
             "OPEN": "Přihlášky otevřeny",
-            "CLOSED": "Přihlášky uzavřeny"
+            "CLOSED": "Přihlášky uzavřeny",
+            "CLOSING_SOON": "Blíží se konec přihlášek"
           }
         },
         "StatusText": {

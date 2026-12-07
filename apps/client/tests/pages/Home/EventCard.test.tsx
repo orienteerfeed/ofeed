@@ -166,4 +166,20 @@ describe('EventCard entry action', () => {
       screen.queryByRole('link', { name: 'Pages.Event.Entries.Enter' })
     ).toBeNull();
   });
+
+  it.each([
+    [2 * 60 * 60 * 1000, 'CLOSING_SOON', 'text-closing'],
+    [3 * 60 * 60 * 1000 + 60_000, 'OPEN', 'text-success'],
+  ])(
+    'shows the entries phase for a deadline in %i ms',
+    async (offset, phase, colour) => {
+      mountCard({
+        entriesCloseAt: new Date(Date.now() + offset).toISOString(),
+      });
+      const label = await screen.findByText(
+        `Pages.Event.Detail.Status.Entries.${phase}`
+      );
+      expect(label.closest('span')).toHaveClass(colour);
+    }
+  );
 });

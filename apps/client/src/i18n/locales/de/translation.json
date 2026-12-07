@@ -1134,7 +1134,12 @@
         "EntriesManage": "Einträge",
         "StartAt": "Start {{time}}",
         "OrganizedByName": "veranstaltet von {{organizer}}",
-        "Actions": "Aktionen zur Veranstaltung"
+        "Actions": "Aktionen zur Veranstaltung",
+        "Status": {
+          "Entries": {
+            "CLOSING_SOON": "Anmeldeschluss naht"
+          }
+        }
       },
       "EntriesManage": {
         "Title": "Anmeldungen",

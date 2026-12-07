@@ -1,8 +1,9 @@
 import { CountryFlag } from '@/components/atoms';
+import { useEntriesPhase } from '@/hooks/useEntriesPhase';
 import { cn } from '@/lib/utils';
 import { Link } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
-import { ChevronRight, Lock, PenLine } from 'lucide-react';
+import { ChevronRight, Hourglass, Lock, PenLine } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getEventDateParts } from './eventListUtils';
@@ -115,19 +116,22 @@ export function EventEntriesStatus({
   t: TFunction;
   className?: string;
 }) {
+  const phase = useEntriesPhase(event.entriesStatus, event.entriesCloseAt);
   if (!event.entriesConfigured) return null;
-  const open = event.entriesStatus === 'OPEN';
-  const Icon = open ? PenLine : Lock;
+  const Icon =
+    phase === 'OPEN' ? PenLine : phase === 'CLOSING_SOON' ? Hourglass : Lock;
   return (
     <span
       className={cn(
         'inline-flex items-center gap-1.5 text-xs font-semibold',
-        open ? 'text-success' : 'text-ink-muted',
+        phase === 'OPEN' && 'text-success',
+        phase === 'CLOSING_SOON' && 'text-closing',
+        phase === 'CLOSED' && 'text-ink-muted',
         className
       )}
     >
       <Icon aria-hidden className="size-3.5 shrink-0" />
-      {t(`Pages.Event.Detail.Status.Entries.${event.entriesStatus}`)}
+      {t(`Pages.Event.Detail.Status.Entries.${phase}`)}
     </span>
   );
 }

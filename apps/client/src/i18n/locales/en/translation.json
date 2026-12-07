@@ -1459,7 +1459,8 @@
           },
           "Entries": {
             "OPEN": "Entries open",
-            "CLOSED": "Entries closed"
+            "CLOSED": "Entries closed",
+            "CLOSING_SOON": "Entries closing soon"
           }
         },
         "StatusText": {
