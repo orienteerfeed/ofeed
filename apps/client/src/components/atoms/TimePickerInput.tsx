@@ -111,6 +111,42 @@ export function TimeColumn({
   onPick: (value: number) => void;
 }): React.JSX.Element {
   const listRef = React.useRef<HTMLDivElement>(null);
+  const enabled = values.filter(value => !isDisabled?.(value));
+  const [lastFocused, setLastFocused] = React.useState<number>();
+  const tabStop =
+    lastFocused !== undefined && enabled.includes(lastFocused)
+      ? lastFocused
+      : selected !== undefined && enabled.includes(selected)
+        ? selected
+        : enabled[0];
+  const navigate = (event: React.KeyboardEvent<HTMLDivElement>): void => {
+    const focused = Number(
+      (event.target as HTMLElement).getAttribute('data-time-option')
+    );
+    const index = enabled.indexOf(focused);
+    if (index < 0) return;
+    let next: number | undefined;
+    switch (event.key) {
+      case 'ArrowDown':
+        next = enabled[Math.min(index + 1, enabled.length - 1)];
+        break;
+      case 'ArrowUp':
+        next = enabled[Math.max(index - 1, 0)];
+        break;
+      case 'Home':
+        next = enabled[0];
+        break;
+      case 'End':
+        next = enabled[enabled.length - 1];
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    listRef.current
+      ?.querySelector<HTMLButtonElement>(`[data-time-option="${next}"]`)
+      ?.focus();
+  };
   React.useEffect(() => {
     const list = listRef.current;
     const active = list?.querySelector<HTMLElement>('[aria-selected="true"]');
@@ -128,6 +164,7 @@ export function TimeColumn({
         ref={listRef}
         role="listbox"
         aria-label={label}
+        onKeyDown={navigate}
         className={cn(
           'flex max-h-56 w-16 flex-col gap-0.5 overflow-y-auto pr-1',
           className
@@ -139,6 +176,9 @@ export function TimeColumn({
             type="button"
             role="option"
             aria-selected={selected === value}
+            data-time-option={value}
+            tabIndex={value === tabStop ? 0 : -1}
+            onFocus={() => setLastFocused(value)}
             disabled={isDisabled?.(value) ?? false}
             onClick={() => onPick(value)}
             className={cn(

@@ -155,7 +155,9 @@ test.describe('Event detail header (390 px)', () => {
 
   test('QR opens a bottom sheet', async ({ page }) => {
     await openEvent(page);
-    await header(page).getByRole('button', { name: 'QR kód akce' }).tap();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'cs');
+    const trigger = header(page).getByRole('button', { name: 'QR kód akce' });
+    await trigger.tap();
     const sheet = page.getByRole('dialog', { name: 'Sdílet akci' });
     await expect(sheet).toBeVisible();
     // Anchored to the bottom edge once the slide-in animation settles.
@@ -170,6 +172,7 @@ test.describe('Event detail header (390 px)', () => {
     ).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
+    await expect(trigger).toBeFocused();
   });
 
   test('dark theme renders the header', async ({ page }) => {

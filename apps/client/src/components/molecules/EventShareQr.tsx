@@ -4,7 +4,12 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { Sheet, SheetOverlay, SheetPortal } from '@/components/ui/sheet';
+import {
+  Sheet,
+  SheetOverlay,
+  SheetPortal,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { toast } from '@/utils';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
@@ -165,7 +170,6 @@ export function EventShareQr({
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-label={t('Pages.Event.Share.Trigger')}
-      onClick={isSmall ? () => setOpen(true) : undefined}
       className={cn(
         'inline-flex h-6 shrink-0 items-center gap-1 rounded-md border border-line-strong bg-raised px-2 text-xs font-bold text-ink transition-colors hover:bg-sunk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         className
@@ -178,30 +182,28 @@ export function EventShareQr({
 
   if (isSmall) {
     return (
-      <>
-        {trigger}
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetPortal>
-            <SheetOverlay className="bg-ink/40" />
-            <DialogPrimitive.Content
-              aria-describedby={undefined}
-              className="fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border-t border-line bg-raised px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom"
-            >
-              <div
-                aria-hidden="true"
-                className="mx-auto mb-3 h-1 w-10 rounded-full bg-line-strong"
-              />
-              <SharePanel
-                url={url}
-                fileName={fileName}
-                titleId={titleId}
-                title={<DialogPrimitive.Title>{title}</DialogPrimitive.Title>}
-                onClose={() => setOpen(false)}
-              />
-            </DialogPrimitive.Content>
-          </SheetPortal>
-        </Sheet>
-      </>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>{trigger}</SheetTrigger>
+        <SheetPortal>
+          <SheetOverlay className="bg-ink/40" />
+          <DialogPrimitive.Content
+            aria-describedby={undefined}
+            className="fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border-t border-line bg-raised px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom"
+          >
+            <div
+              aria-hidden="true"
+              className="mx-auto mb-3 h-1 w-10 rounded-full bg-line-strong"
+            />
+            <SharePanel
+              url={url}
+              fileName={fileName}
+              titleId={titleId}
+              title={<DialogPrimitive.Title>{title}</DialogPrimitive.Title>}
+              onClose={() => setOpen(false)}
+            />
+          </DialogPrimitive.Content>
+        </SheetPortal>
+      </Sheet>
     );
   }
 

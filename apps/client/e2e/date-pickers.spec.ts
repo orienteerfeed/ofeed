@@ -177,6 +177,30 @@ test.describe('app date and time pickers', () => {
     await expect(trigger).toContainText('14:45');
   });
 
+  test('keyboard moves through hours and tabs directly to minutes', async ({
+    page,
+  }) => {
+    await mockApi(page, adminOptions('en'));
+    const dialog = await openSystemMessageDialog(page, 'Add message');
+    await dialog.getByLabel('Expires at').click();
+
+    const hours = popover(page).getByRole('listbox', { name: 'Hours' });
+    const minutes = popover(page).getByRole('listbox', { name: 'Minutes' });
+    await hours.getByRole('option', { name: '00' }).focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(hours.getByRole('option', { name: '01' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(hours.getByRole('option', { name: '01' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    await page.keyboard.press('Tab');
+    await expect(minutes.getByRole('option', { name: '00' })).toBeFocused();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Space');
+    await expect(popover(page).getByRole('textbox')).toHaveValue('01:59');
+  });
+
   test('dark theme renders an opaque popover card', async ({ page }) => {
     await mockApi(page, adminOptions('en', 'dark'));
     const dialog = await openSystemMessageDialog(page, 'Add message');
