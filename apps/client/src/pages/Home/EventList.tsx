@@ -58,6 +58,9 @@ export const EventList: FC<EventListProps> = ({ t, filter }) => {
   // Controlling concurrent loading
   const loadingRef = useRef(false);
   const lastLoadTimeRef = useRef(0);
+  const paginationRef = useRef<{
+    timer: ReturnType<typeof setTimeout> | undefined;
+  } | null>(null);
 
   // Scroll anchor and position restoration
   const anchorIdRef = useRef<string | null>(null);
@@ -80,6 +83,10 @@ export const EventList: FC<EventListProps> = ({ t, filter }) => {
 
   // Responds to filter change – resets status
   useEffect(() => {
+    const pagination: NonNullable<typeof paginationRef.current> = {
+      timer: undefined,
+    };
+    paginationRef.current = pagination;
     setLoadedEvents([]);
     setEndCursor(null);
     setHasMore(true);
@@ -89,6 +96,11 @@ export const EventList: FC<EventListProps> = ({ t, filter }) => {
     loadingRef.current = false;
     restoringRef.current = false;
     anchorIdRef.current = null;
+
+    return () => {
+      paginationRef.current = null;
+      clearTimeout(pagination.timer);
+    };
   }, [filter]);
 
   useEffect(() => {
@@ -293,10 +305,12 @@ export const EventList: FC<EventListProps> = ({ t, filter }) => {
   }, [viewMode, loading, error, fetchMorePage]);
 
   const handleLoadMore = async () => {
+    const pagination = paginationRef.current;
     const timeSinceLastLoad = Date.now() - lastLoadTimeRef.current;
     const minTimeBetweenLoads = 250;
 
     if (
+      !pagination ||
       !hasMore ||
       loading ||
       isLoadingMore ||
@@ -321,13 +335,18 @@ export const EventList: FC<EventListProps> = ({ t, filter }) => {
     try {
       await fetchMorePage(endCursor);
     } catch (err) {
-      console.error('Error loading more events:', err);
-      restoringRef.current = false;
+      if (paginationRef.current === pagination) {
+        console.error('Error loading more events:', err);
+        restoringRef.current = false;
+      }
     } finally {
-      setTimeout(() => {
-        setIsLoadingMore(false);
-        loadingRef.current = false;
-      }, 300);
+      if (paginationRef.current === pagination) {
+        pagination.timer = setTimeout(() => {
+          pagination.timer = undefined;
+          setIsLoadingMore(false);
+          loadingRef.current = false;
+        }, 300);
+      }
     }
   };
 
