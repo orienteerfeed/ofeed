@@ -190,6 +190,52 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       }
     });
 
+    it('moves the course row to the new ID when a sync re-imports a course of the same name', async () => {
+      const reimportId = randomUUID();
+      await db.event.create({
+        data: { id: reimportId, sportId, currencyId, authorId: userId, date: new Date(), name },
+      });
+      const sync = (courseId: string, revision: number) =>
+        app.request(`${base}/${reimportId}/courses/import`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            source: 'quickevent',
+            mode: 'sync',
+            revision,
+            controls: [
+              { code: 'S1', type: 'START' },
+              { code: '31', type: 'CONTROL' },
+              { code: 'F1', type: 'FINISH' },
+            ],
+            courses: [
+              {
+                externalId: courseId,
+                name: 'D21C',
+                controls: [{ code: 'S1' }, { code: '31' }, { code: 'F1' }],
+              },
+            ],
+            classes: [{ externalId: '7', name: 'D21C', courseExternalIds: [courseId] }],
+          }),
+        });
+      try {
+        const first = await sync('1', 0);
+        expect(first.status, await first.clone().text()).toBe(200);
+        const course = await db.course.findFirstOrThrow({ where: { eventId: reimportId } });
+        const second = await sync('10', 1);
+        expect(second.status, await second.clone().text()).toBe(200);
+        const counts = (await second.json()).results.data.counts;
+        expect(counts).toMatchObject({ created: 0, deleted: 0 });
+        const rows = await db.course.findMany({ where: { eventId: reimportId } });
+        expect(rows).toMatchObject([{ id: course.id, externalId: '10' }]);
+        const category = await db.class.findFirstOrThrow({ where: { eventId: reimportId } });
+        expect(category.courseId).toBe(course.id);
+      } finally {
+        await db.class.deleteMany({ where: { eventId: reimportId } });
+        await db.event.delete({ where: { id: reimportId } });
+      }
+    });
+
     it('stores IOF v3 GPS and map positions through the existing upload route', async () => {
       const iofId = randomUUID();
       await db.event.create({
@@ -327,7 +373,8 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
         classes: [{ ...fixture.classes[0], courseExternalIds: ['a'] }],
       });
       expect(sync.status, await sync.clone().text()).toBe(200);
-      expect((await sync.json()).results.data.counts.archived).toBe(1);
+      expect((await sync.json()).results.data.counts.deleted).toBe(1);
+      expect(await db.course.count({ where: { eventId, externalId: 'b' } })).toBe(0);
       expect(classUpdates()).toHaveLength(2);
       expect((await app.request(`${eventPath}/b`)).status).toBe(404);
       expect(

@@ -124,7 +124,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
     'IOF category ID',
   );
 
-  const counts = { created: 0, updated: 0, unchanged: 0, archived: 0 };
+  const counts = { created: 0, updated: 0, unchanged: 0, deleted: 0 };
   const courseIds: { externalId: string; id: number }[] = [];
   let classesChanged = false;
   const classIds: { externalId: string; id: number }[] = [];
@@ -228,8 +228,23 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
         : [],
     ),
   );
+  const included = new Set(data.courses.map((c) => key(c.externalId)));
   for (const course of data.courses) {
-    const old = courses.get(key(course.externalId)) ?? null;
+    let old = courses.get(key(course.externalId)) ?? null;
+    if (!old) {
+      // A re-import in the source system can give a course a new ID. The course of the same
+      // name that the sync leaves out (or archived by an older import) keeps its row and takes
+      // the new ID, so the name stays unique and the competitors keep their course.
+      const renamed = [...courses.values()].find(
+        (c) =>
+          key(c.name) === key(course.name) &&
+          (c.archivedAt || (data.mode === 'sync' && !included.has(key(c.externalId!)))),
+      );
+      if (renamed) {
+        courses.delete(key(renamed.externalId!));
+        old = renamed;
+      }
+    }
     if (allCourses.some((c) => c.id !== old?.id && key(c.name) === key(course.name))) {
       conflict(`Course name already belongs to a different ID: ${course.name}.`);
     }
@@ -283,6 +298,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
       steps.length !== old.courseControls.length ||
       steps.some((s, i) => differs(old.courseControls[i]!, s));
     const patch = {
+      externalId: course.externalId,
       name: course.name,
       courseFamily: course.family,
       length: course.length,
@@ -480,16 +496,15 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
     counts[action]++;
   }
 
-  const included = new Set(data.courses.map((c) => key(c.externalId)));
-  const archives = [...courses.values()].filter(
+  // Courses left out of a sync are deleted, archived ones of an older import included.
+  const deletes = [...courses.values()].filter(
     (c) =>
-      !c.archivedAt &&
       c.externalId &&
       (deleteId
         ? key(c.externalId) === key(deleteId)
         : data.mode === 'sync' && !included.has(key(c.externalId))),
   );
-  for (const course of archives) {
+  for (const course of deletes) {
     if (
       await tx.class.findFirst({
         where: {
@@ -500,10 +515,11 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
       })
     )
       conflict(`Course ${course.externalId} is still assigned to a category.`);
-    await tx.course.update({ where: { id: course.id }, data: { archivedAt: new Date() } });
-    counts.archived++;
+    // course controls and category variants are removed by the cascade
+    await tx.course.delete({ where: { id: course.id } });
+    counts.deleted++;
   }
-  const changed = counts.created + counts.updated + counts.archived > 0;
+  const changed = counts.created + counts.updated + counts.deleted > 0;
   let revision = event.courseDefinitionRevision;
   if (changed) {
     const updated = await tx.event.update({
