@@ -41,6 +41,7 @@ vi.mock('@/pages/Admin/admin.hooks', () => ({
 }));
 
 import { AdminSystemMessagesPage } from '@/pages/Admin/AdminSystemMessagesPage';
+import { pickDateTime } from '../../utils/pickers';
 
 const base = {
   createdAt: '2026-11-01T10:00:00.000Z',
@@ -153,9 +154,9 @@ describe('AdminSystemMessagesPage', () => {
       screen.getByLabelText('Pages.Admin.SystemMessages.Fields.Message'),
       { target: { value: 'Hello runners' } }
     );
-    fireEvent.change(
+    await pickDateTime(
       screen.getByLabelText('Pages.Admin.SystemMessages.Fields.ExpiresAt'),
-      { target: { value: '2099-05-01T10:00' } }
+      '2099-05-01T10:00'
     );
     fireEvent.click(
       screen.getByRole('option', {

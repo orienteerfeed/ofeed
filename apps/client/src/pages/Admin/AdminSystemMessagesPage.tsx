@@ -3,6 +3,7 @@ import type {
   AdminSystemMessageUpsertInput,
   SystemMessageSeverity,
 } from '@repo/shared';
+import { DateTimePicker } from '@/components/molecules/DateTimePicker';
 import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { Eye, EyeOff, Megaphone, Pencil, Plus, Trash2 } from 'lucide-react';
@@ -545,15 +546,12 @@ export function AdminSystemMessagesPage() {
               <Label htmlFor="system-message-expires-at">
                 {t('Pages.Admin.SystemMessages.Fields.ExpiresAt')}
               </Label>
-              <Input
+              <DateTimePicker
                 id="system-message-expires-at"
-                type="datetime-local"
                 value={formState.expiresAt}
-                onChange={event =>
-                  setFormState(current => ({
-                    ...current,
-                    expiresAt: event.target.value,
-                  }))
+                clearable
+                onValueChange={expiresAt =>
+                  setFormState(current => ({ ...current, expiresAt }))
                 }
               />
               <p className="text-xs text-ink-muted">

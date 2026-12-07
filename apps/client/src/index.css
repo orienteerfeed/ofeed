@@ -45,6 +45,7 @@
   --offline: oklch(0.48 0.009 253.9);
   --success: oklch(0.52 0.13 150.1);
   --warning: oklch(0.55 0.119 70);
+  --closing: oklch(0.55 0.15 48);
   --error: oklch(0.561 0.21 27);
   --info: oklch(0.5 0.15 255.1);
   /* Overprint magenta: data colour for course legs. */
@@ -113,6 +114,7 @@
   --offline: oklch(0.74 0.01 258.3);
   --success: oklch(0.759 0.15 149.8);
   --warning: oklch(0.8 0.13 80.3);
+  --closing: oklch(0.75 0.16 52);
   --error: oklch(0.699 0.18 27);
   --info: oklch(0.74 0.12 254.5);
   --course: oklch(0.739 0.171 340);
@@ -181,6 +183,7 @@
   --color-offline: var(--offline);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-closing: var(--closing);
   --color-error: var(--error);
   --color-info: var(--info);
   --color-course: var(--course);

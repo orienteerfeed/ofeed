@@ -3,6 +3,7 @@ import { EventCover } from '@/components/atoms/EventCover';
 import { StatusBadge } from '@/components/atoms/StatusBadge';
 import { OrisLogo } from '@/components/molecules/OrisBadge';
 import { Button } from '@/components/ui/button';
+import { useEntriesPhase } from '@/hooks/useEntriesPhase';
 import {
   formatDate,
   formatStoredUtcTimeForTimezone,
@@ -26,6 +27,7 @@ import {
   Calendar,
   CircleCheck,
   CircleDashed,
+  Hourglass,
   Clock,
   Info,
   MapPin,
@@ -178,7 +180,10 @@ export function EventInfoView({ event }: EventInfoViewProps) {
         ? 'ORIS'
         : null;
   const showResultsBadge = event.statusSummary.results === 'LIVE';
-  const entriesOpen = event.statusSummary.entries === 'OPEN';
+  const entriesPhase = useEntriesPhase(
+    event.statusSummary.entries,
+    event.entriesCloseAt
+  );
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -358,19 +363,20 @@ export function EventInfoView({ event }: EventInfoViewProps) {
             <span
               className={cn(
                 pillClass,
-                entriesOpen
-                  ? 'border-success/40 text-success'
-                  : 'border-line text-ink-muted'
+                entriesPhase === 'OPEN' && 'border-success/40 text-success',
+                entriesPhase === 'CLOSING_SOON' &&
+                  'border-closing/50 bg-closing/10 text-closing',
+                entriesPhase === 'CLOSED' && 'border-line text-ink-muted'
               )}
             >
-              {entriesOpen ? (
+              {entriesPhase === 'OPEN' ? (
                 <CircleCheck aria-hidden="true" className="size-3.5" />
+              ) : entriesPhase === 'CLOSING_SOON' ? (
+                <Hourglass aria-hidden="true" className="size-3.5" />
               ) : (
                 <CircleDashed aria-hidden="true" className="size-3.5" />
               )}
-              {t(
-                `Pages.Event.Detail.Status.Entries.${event.statusSummary.entries}`
-              )}
+              {t(`Pages.Event.Detail.Status.Entries.${entriesPhase}`)}
             </span>
           )}
         </div>

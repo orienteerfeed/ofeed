@@ -1,4 +1,5 @@
 import { Link, useParams } from '@tanstack/react-router';
+import { DatePicker } from '@/components/molecules/DatePicker';
 import { Download, Printer, RefreshCw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -229,20 +230,20 @@ export function EventPaymentInsightPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               <div className="space-y-2">
                 <Label htmlFor="insight-from">{t('Pages.Insights.From')}</Label>
-                <Input
+                <DatePicker
                   id="insight-from"
-                  type="date"
                   value={filters.from}
-                  onChange={e => setFilter('from', e.target.value)}
+                  clearable
+                  onValueChange={value => setFilter('from', value)}
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="insight-to">{t('Pages.Insights.To')}</Label>
-                <Input
+                <DatePicker
                   id="insight-to"
-                  type="date"
                   value={filters.to}
-                  onChange={e => setFilter('to', e.target.value)}
+                  clearable
+                  onValueChange={value => setFilter('to', value)}
                 />
               </div>
               <div className="space-y-2">

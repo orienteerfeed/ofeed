@@ -28,4 +28,5 @@ export interface HomeEventListItem {
   status: EventStatusPrimary;
   entriesStatus: EventEntriesStatus;
   entriesConfigured: boolean;
+  entriesCloseAt?: string;
 }

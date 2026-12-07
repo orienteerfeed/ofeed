@@ -40,6 +40,7 @@ vi.mock('@/components/atoms', async importOriginal => {
 });
 
 import { EventPublishingScheduleCard } from '@/pages/Event/Settings/EventPublishingScheduleCard';
+import { pickDateTime } from '../../../utils/pickers';
 
 const t = ((key: string, def?: unknown) =>
   typeof def === 'string' ? def : key) as unknown as TFunction;
@@ -109,9 +110,10 @@ describe('EventPublishingScheduleCard', () => {
     fireEvent.change(screen.getByLabelText('mode'), {
       target: { value: 'SCHEDULED' },
     });
-    fireEvent.change(screen.getByLabelText('Split publication time'), {
-      target: { value: '2026-12-05T10:30' },
-    });
+    await pickDateTime(
+      screen.getByLabelText('Split publication time'),
+      '2026-12-05T10:30'
+    );
     fireEvent.click(saveButton());
 
     await waitFor(() => expect(onUpdated).toHaveBeenCalledTimes(1));

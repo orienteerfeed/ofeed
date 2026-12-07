@@ -200,4 +200,25 @@ describe('EventInfoView', () => {
       ).toBeInTheDocument();
     }
   );
+
+  it.each([
+    [2 * 60 * 60 * 1000, 'CLOSING_SOON', 'text-closing'],
+    [4 * 60 * 60 * 1000, 'OPEN', 'text-success'],
+  ])(
+    'shows the entries phase for a deadline in %i ms',
+    async (offset, phase, colour) => {
+      await renderWithRouter(
+        <EventInfoView
+          event={buildEvent({
+            entriesCloseAt: new Date(Date.now() + offset).toISOString(),
+          })}
+        />,
+        { initialPath: '/events/event-1' }
+      );
+      const label = screen.getByText(
+        `Pages.Event.Detail.Status.Entries.${phase}`
+      );
+      expect(label.closest('span')).toHaveClass(colour);
+    }
+  );
 });

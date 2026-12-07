@@ -56,9 +56,9 @@ describe('Calendar', () => {
   it('navigates between months', () => {
     render(<Calendar defaultMonth={may2026} />);
     expect(screen.getByText('May 2026')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /next month/i }));
+    fireEvent.click(screen.getByRole('button', { name: /next ?month/i }));
     expect(screen.getByText('June 2026')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /previous month/i }));
+    fireEvent.click(screen.getByRole('button', { name: /previous ?month/i }));
     expect(screen.getByText('May 2026')).toBeInTheDocument();
   });
 
@@ -74,10 +74,10 @@ describe('Calendar', () => {
     );
     const month = screen.getByRole('combobox', { name: /month/i });
     // Month labels use the runtime default locale (short month name).
-    expect(month).toHaveDisplayValue(
+    expect(month).toHaveTextContent(
       may2026.toLocaleString('default', { month: 'short' })
     );
-    expect(screen.getByRole('combobox', { name: /year/i })).toHaveDisplayValue(
+    expect(screen.getByRole('combobox', { name: /year/i })).toHaveTextContent(
       '2026'
     );
     expect(screen.getAllByRole('rowheader').length).toBeGreaterThan(3);

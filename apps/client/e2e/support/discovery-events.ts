@@ -17,6 +17,7 @@ export interface MockEventNode {
   sport: { id: number; name: string };
   relay: boolean;
   discipline: string;
+  entriesCloseAt?: string | null;
   statusSummary: {
     primary: 'LIVE' | 'UPCOMING' | 'DONE' | 'DRAFT';
     entries: 'OPEN' | 'CLOSED';

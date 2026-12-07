@@ -105,7 +105,10 @@ beforeEach(() => {
   window.scrollBy = vi.fn();
   window.scrollTo = vi.fn();
 });
-afterEach(() => localStorage.clear());
+afterEach(() => {
+  localStorage.clear();
+  vi.useRealTimers();
+});
 
 describe('EventList', () => {
   it('loads the next page when the sentinel is in view', async () => {
@@ -119,6 +122,47 @@ describe('EventList', () => {
     await act(async () => {
       fireEvent.scroll(window);
     });
+  });
+
+  it('does not schedule the pagination delay if the fetch settles after unmount', async () => {
+    vi.useFakeTimers();
+    const page = Promise.withResolvers<{ data: EventsData }>();
+    query.fetchMore = vi.fn(() => page.promise);
+    const { unmount } = render(<EventList t={t} filter="upcoming" />);
+    expect(query.fetchMore).toHaveBeenCalledOnce();
+    unmount();
+
+    const pending = vi.getTimerCount();
+    await act(async () => page.resolve({ data: connection([UPCOMING_2]) }));
+    expect(vi.getTimerCount()).toBe(pending);
+  });
+
+  it('cancels the scheduled pagination delay on unmount', async () => {
+    vi.useFakeTimers();
+    const { unmount } = render(<EventList t={t} filter="upcoming" />);
+    await act(async () => {});
+    const pending = vi.getTimerCount();
+    expect(pending).toBeGreaterThan(0);
+
+    unmount();
+    expect(vi.getTimerCount()).toBe(pending - 1);
+  });
+
+  it('keeps the pagination indicator visible for 300 ms while mounted', async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<EventList t={t} filter="upcoming" />);
+    await act(async () => {});
+    view.inView = false;
+    rerender(<EventList t={t} filter="upcoming" />);
+
+    act(() => vi.advanceTimersByTime(299));
+    expect(
+      screen.getByText('Pages.Home.Infinite.LoadingMore')
+    ).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(1));
+    expect(
+      screen.getByText('Pages.Home.Infinite.ScrollMore')
+    ).toBeInTheDocument();
   });
 
   it('preloads every page in map mode', async () => {

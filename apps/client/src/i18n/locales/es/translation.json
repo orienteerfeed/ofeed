@@ -1459,7 +1459,8 @@
           },
           "Entries": {
             "OPEN": "Inscripciones abiertas",
-            "CLOSED": "Inscripciones cerradas"
+            "CLOSED": "Inscripciones cerradas",
+            "CLOSING_SOON": "Cierre de inscripciones próximo"
           }
         },
         "StatusText": {
@@ -2838,6 +2839,28 @@
     },
     "Table": {
       "DragColumn": "Arrastrar columna"
+    },
+    "DatePicker": {
+      "Placeholder": "Seleccionar fecha",
+      "PlaceholderTime": "Seleccionar hora",
+      "PlaceholderDateTime": "Seleccionar fecha y hora",
+      "PlaceholderMonth": "Seleccionar mes",
+      "Clear": "Borrar",
+      "Today": "Hoy",
+      "Now": "Ahora",
+      "Done": "Hecho",
+      "Hours": "Horas",
+      "Minutes": "Minutos",
+      "Seconds": "Segundos",
+      "Time": "Hora",
+      "TypeHint": "También puede escribir {{example}}",
+      "OpenTime": "Elegir hora",
+      "PreviousYear": "Año anterior",
+      "NextYear": "Año siguiente",
+      "PreviousMonth": "Mes anterior",
+      "NextMonth": "Mes siguiente",
+      "MonthLabel": "Mes",
+      "YearLabel": "Año"
     }
   },
   "validation": {

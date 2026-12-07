@@ -1428,7 +1428,12 @@
       "Detail": {
         "StartAt": "départ {{time}}",
         "OrganizedByName": "organisé par {{organizer}}",
-        "Actions": "Actions de l'événement"
+        "Actions": "Actions de l'événement",
+        "Status": {
+          "Entries": {
+            "CLOSING_SOON": "Clôture des inscriptions imminente"
+          }
+        }
       },
       "Share": {
         "Title": "Partager l'événement",
@@ -1895,6 +1900,28 @@
     },
     "Table": {
       "DragColumn": "Déplacer la colonne"
+    },
+    "DatePicker": {
+      "Placeholder": "Choisir une date",
+      "PlaceholderTime": "Choisir une heure",
+      "PlaceholderDateTime": "Choisir date et heure",
+      "PlaceholderMonth": "Choisir un mois",
+      "Clear": "Effacer",
+      "Today": "Aujourd'hui",
+      "Now": "Maintenant",
+      "Done": "Terminé",
+      "Hours": "Heures",
+      "Minutes": "Minutes",
+      "Seconds": "Secondes",
+      "Time": "Heure",
+      "TypeHint": "Vous pouvez aussi saisir {{example}}",
+      "OpenTime": "Choisir l'heure",
+      "PreviousYear": "Année précédente",
+      "NextYear": "Année suivante",
+      "PreviousMonth": "Mois précédent",
+      "NextMonth": "Mois suivant",
+      "MonthLabel": "Mois",
+      "YearLabel": "Année"
     }
   },
   "Errors": {

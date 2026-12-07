@@ -1134,7 +1134,12 @@
         "EntriesManage": "Einträge",
         "StartAt": "Start {{time}}",
         "OrganizedByName": "veranstaltet von {{organizer}}",
-        "Actions": "Aktionen zur Veranstaltung"
+        "Actions": "Aktionen zur Veranstaltung",
+        "Status": {
+          "Entries": {
+            "CLOSING_SOON": "Anmeldeschluss naht"
+          }
+        }
       },
       "EntriesManage": {
         "Title": "Anmeldungen",
@@ -2595,6 +2600,28 @@
     },
     "Table": {
       "DragColumn": "Spalte ziehen"
+    },
+    "DatePicker": {
+      "Placeholder": "Datum wählen",
+      "PlaceholderTime": "Uhrzeit wählen",
+      "PlaceholderDateTime": "Datum und Uhrzeit wählen",
+      "PlaceholderMonth": "Monat wählen",
+      "Clear": "Löschen",
+      "Today": "Heute",
+      "Now": "Jetzt",
+      "Done": "Fertig",
+      "Hours": "Stunden",
+      "Minutes": "Minuten",
+      "Seconds": "Sekunden",
+      "Time": "Uhrzeit",
+      "TypeHint": "Sie können auch {{example}} eingeben",
+      "OpenTime": "Uhrzeit auswählen",
+      "PreviousYear": "Vorheriges Jahr",
+      "NextYear": "Nächstes Jahr",
+      "PreviousMonth": "Vorheriger Monat",
+      "NextMonth": "Nächster Monat",
+      "MonthLabel": "Monat",
+      "YearLabel": "Jahr"
     }
   },
   "validation": {

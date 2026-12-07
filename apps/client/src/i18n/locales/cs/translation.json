@@ -1461,7 +1461,8 @@
           },
           "Entries": {
             "OPEN": "Přihlášky otevřeny",
-            "CLOSED": "Přihlášky uzavřeny"
+            "CLOSED": "Přihlášky uzavřeny",
+            "CLOSING_SOON": "Blíží se konec přihlášek"
           }
         },
         "StatusText": {
@@ -2842,6 +2843,28 @@
     },
     "Table": {
       "DragColumn": "Přetáhnout sloupec"
+    },
+    "DatePicker": {
+      "Placeholder": "Vyberte datum",
+      "PlaceholderTime": "Vyberte čas",
+      "PlaceholderDateTime": "Vyberte datum a čas",
+      "PlaceholderMonth": "Vyberte měsíc",
+      "Clear": "Vymazat",
+      "Today": "Dnes",
+      "Now": "Nyní",
+      "Done": "Hotovo",
+      "Hours": "Hodiny",
+      "Minutes": "Minuty",
+      "Seconds": "Sekundy",
+      "Time": "Čas",
+      "TypeHint": "Napsat lze také {{example}}",
+      "OpenTime": "Vybrat čas",
+      "PreviousYear": "Předchozí rok",
+      "NextYear": "Další rok",
+      "PreviousMonth": "Předchozí měsíc",
+      "NextMonth": "Další měsíc",
+      "MonthLabel": "Měsíc",
+      "YearLabel": "Rok"
     }
   },
   "validation": {

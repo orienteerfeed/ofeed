@@ -25065,6 +25065,2324 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "PhWK3",
+          "x": 2464,
+          "y": 0,
+          "name": "Date and Time Pickers",
+          "fill": "$s-bg",
+          "gap": 56,
+          "padding": 48,
+          "children": [
+            {
+              "type": "frame",
+              "id": "l4JXi",
+              "name": "Trigger States",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nWB67",
+                  "name": "Trigger States Title",
+                  "fill": "$s-muted",
+                  "content": "TRIGGER",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "kA1Nq",
+                  "name": "Field Datum",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Pv3aZ",
+                      "name": "Label Datum",
+                      "fill": "$s-ink",
+                      "content": "Datum",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "U7ADkZ",
+                      "name": "Trigger Datum",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ewdnx",
+                          "name": "Trigger Icon Datum",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "lS5rM",
+                          "name": "Trigger Value Datum",
+                          "fill": "$s-muted",
+                          "content": "Vyberte datum",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "w896b",
+                  "name": "Field Datum (vyplněno)",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "o3tws",
+                      "name": "Label Datum (vyplněno)",
+                      "fill": "$s-ink",
+                      "content": "Datum (vyplněno)",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S9Lqyd",
+                      "name": "Trigger Datum (vyplněno)",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "YzqbZ",
+                          "name": "Trigger Icon Datum (vyplněno)",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "v53LRB",
+                          "name": "Trigger Value Datum (vyplněno)",
+                          "fill": "$s-ink",
+                          "content": "pá 5. 12. 2026",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v5AVu",
+                  "name": "Field Datum (fokus)",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tAfl8",
+                      "name": "Label Datum (fokus)",
+                      "fill": "$s-ink",
+                      "content": "Datum (fokus)",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QXykp",
+                      "name": "Trigger Datum (fokus)",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-primary",
+                      "strokeWidth": 2,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "NqfLV",
+                          "name": "Trigger Icon Datum (fokus)",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "IUkLI",
+                          "name": "Trigger Value Datum (fokus)",
+                          "fill": "$s-ink",
+                          "content": "pá 5. 12. 2026",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "X9pAF",
+                  "name": "Field Datum (chyba)",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c2xHJ7",
+                      "name": "Label Datum (chyba)",
+                      "fill": "$s-ink",
+                      "content": "Datum (chyba)",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AVwRI",
+                      "name": "Trigger Datum (chyba)",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-error",
+                      "strokeWidth": 2,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "cWRsO",
+                          "name": "Trigger Icon Datum (chyba)",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "cfDz2",
+                          "name": "Trigger Value Datum (chyba)",
+                          "fill": "$s-ink",
+                          "content": "po 1. 12. 2025",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "t328gP",
+                      "name": "Error Datum (chyba)",
+                      "fill": "$s-error",
+                      "content": "Datum musí být dnes nebo později",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PJ24i",
+                  "name": "Field Datum a čas",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZzLZU",
+                      "name": "Label Datum a čas",
+                      "fill": "$s-ink",
+                      "content": "Datum a čas",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mI0ic",
+                      "name": "Trigger Datum a čas",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "SQzLM",
+                          "name": "Trigger Icon Datum a čas",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar-clock",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "SVjQ4",
+                          "name": "Trigger Value Datum a čas",
+                          "fill": "$s-ink",
+                          "content": "pá 5. 12. 2026 · 14:30",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oSiZb",
+                  "name": "Field Čas",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "o2iieo",
+                      "name": "Label Čas",
+                      "fill": "$s-ink",
+                      "content": "Čas",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G2ml0",
+                      "name": "Trigger Čas",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "yIEu4",
+                          "name": "Trigger Icon Čas",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "clock-3",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "z7BuL",
+                          "name": "Trigger Value Čas",
+                          "fill": "$s-ink",
+                          "content": "14:30",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ocVSy",
+                  "name": "Field Měsíc",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "x3zQtb",
+                      "name": "Label Měsíc",
+                      "fill": "$s-ink",
+                      "content": "Měsíc",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BJBWC",
+                      "name": "Trigger Měsíc",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "xlzFn",
+                          "name": "Trigger Icon Měsíc",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar-days",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "M4KJFC",
+                          "name": "Trigger Value Měsíc",
+                          "fill": "$s-ink",
+                          "content": "prosinec 2026",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "N32fyz",
+                  "name": "Field Datum (zakázáno)",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dAGbI",
+                      "name": "Label Datum (zakázáno)",
+                      "fill": "$s-ink",
+                      "content": "Datum (zakázáno)",
+                      "fontFamily": "$s-font",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JIhdl",
+                      "name": "Trigger Datum (zakázáno)",
+                      "opacity": 0.5,
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$s-raised",
+                      "cornerRadius": 8,
+                      "stroke": "$s-line-strong",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "HCo1z",
+                          "name": "Trigger Icon Datum (zakázáno)",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar",
+                          "library": "lucide",
+                          "fill": "$s-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iKHkU",
+                          "name": "Trigger Value Datum (zakázáno)",
+                          "fill": "$s-ink",
+                          "content": "pá 5. 12. 2026",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Lb5Yr",
+              "name": "Calendar Popover",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "rX8sH",
+                  "name": "Calendar Popover Title",
+                  "fill": "$s-muted",
+                  "content": "KALENDÁŘ",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "fn1wj",
+                  "name": "Calendar Card",
+                  "width": 320,
+                  "fill": "$s-raised",
+                  "cornerRadius": 12,
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MDW3C",
+                      "name": "Calendar Header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "iYJTf",
+                          "name": "Prev Month",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-left",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Nr73A",
+                          "name": "Month Caption",
+                          "fill": "$s-ink",
+                          "content": "prosinec 2026",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "hHbi8",
+                          "name": "Next Month",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aa2nP",
+                      "name": "Weekdays",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "x4QS5J",
+                          "name": "Weekday Po",
+                          "width": 40,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hcudM",
+                              "name": "Weekday Label Po",
+                              "fill": "$s-muted",
+                              "content": "Po",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VcUOW",
+                          "name": "Weekday Út",
+                          "width": 40,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hkDKj",
+                              "name": "Weekday Label Út",
+                              "fill": "$s-muted",
+                              "content": "Út",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "f7U6S",
+                          "name": "Weekday St",
+                          "width": 40,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Tgo2C",
+                              "name": "Weekday Label St",
+                              "fill": "$s-muted",
+                              "content": "St",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ThgtH",
+                          "name": "Weekday Čt",
+                          "width": 40,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YcvOz",
+                              "name": "Weekday Label Čt",
+                              "fill": "$s-muted",
+                              "content": "Čt",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "TFqs2",
+                          "name": "Weekday Pá",
+                          "width": 40,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Z8tQ1c",
+                              "name": "Weekday Label Pá",
+                              "fill": "$s-muted",
+                              "content": "Pá",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "D5xej9",
+                          "name": "Weekday So",
+                          "width": 40,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jwVUd",
+                              "name": "Weekday Label So",
+                              "fill": "$s-muted",
+                              "content": "So",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nbVfK",
+                          "name": "Weekday Ne",
+                          "width": 40,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "M7HTSu",
+                              "name": "Weekday Label Ne",
+                              "fill": "$s-muted",
+                              "content": "Ne",
+                              "fontFamily": "$s-font",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "T0f33",
+                      "name": "Week 1",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HsuKg",
+                          "name": "Day ",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FocpU",
+                          "name": "Day 1",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FoWmF",
+                              "name": "Day Label 1",
+                              "opacity": 0.45,
+                              "fill": "$s-muted",
+                              "content": "1",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s7Frnq",
+                          "name": "Day 2",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "J2xd1W",
+                              "name": "Day Label 2",
+                              "opacity": 0.45,
+                              "fill": "$s-muted",
+                              "content": "2",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CUZiA",
+                          "name": "Day 3",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "K3GYM",
+                              "name": "Day Label 3",
+                              "opacity": 0.45,
+                              "fill": "$s-muted",
+                              "content": "3",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VcPiw",
+                          "name": "Day 4",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ZGZcT",
+                              "name": "Day Label 4",
+                              "opacity": 0.45,
+                              "fill": "$s-muted",
+                              "content": "4",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BAbsN",
+                          "name": "Day 5",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$s-primary",
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "abtwq",
+                              "name": "Day Label 5",
+                              "fill": "$s-on-primary",
+                              "content": "5",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "r1M0JJ",
+                          "name": "Day 6",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "K5OH8",
+                              "name": "Day Label 6",
+                              "fill": "$s-ink",
+                              "content": "6",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z3flj",
+                      "name": "Week 2",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "b42a1W",
+                          "name": "Day 7",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "stroke": "$s-primary",
+                          "strokeWidth": 1.5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "fKRrQ",
+                              "name": "Day Label 7",
+                              "fill": "$s-ink",
+                              "content": "7",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OZVqZ",
+                          "name": "Day 8",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LA2L7",
+                              "name": "Day Label 8",
+                              "fill": "$s-ink",
+                              "content": "8",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V58rf",
+                          "name": "Day 9",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Dp568",
+                              "name": "Day Label 9",
+                              "fill": "$s-ink",
+                              "content": "9",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Cg5Bg",
+                          "name": "Day 10",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xWUrE",
+                              "name": "Day Label 10",
+                              "fill": "$s-ink",
+                              "content": "10",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pru6y",
+                          "name": "Day 11",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "lCgpK",
+                              "name": "Day Label 11",
+                              "fill": "$s-ink",
+                              "content": "11",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ijL9M",
+                          "name": "Day 12",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FdV2c",
+                              "name": "Day Label 12",
+                              "fill": "$s-ink",
+                              "content": "12",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "H0B7tv",
+                          "name": "Day 13",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vrj8B",
+                              "name": "Day Label 13",
+                              "fill": "$s-ink",
+                              "content": "13",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cIO8L",
+                      "name": "Week 3",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "jgTkS",
+                          "name": "Day 14",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dgc2h",
+                              "name": "Day Label 14",
+                              "fill": "$s-ink",
+                              "content": "14",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZzNM1",
+                          "name": "Day 15",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TuIYk",
+                              "name": "Day Label 15",
+                              "fill": "$s-ink",
+                              "content": "15",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "euRLk",
+                          "name": "Day 16",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "P7s5J",
+                              "name": "Day Label 16",
+                              "fill": "$s-ink",
+                              "content": "16",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "I21F9I",
+                          "name": "Day 17",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "bHIj4",
+                              "name": "Day Label 17",
+                              "fill": "$s-ink",
+                              "content": "17",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a5ZCjX",
+                          "name": "Day 18",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "bNvOm",
+                              "name": "Day Label 18",
+                              "fill": "$s-ink",
+                              "content": "18",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "S8fi8T",
+                          "name": "Day 19",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MYmTL",
+                              "name": "Day Label 19",
+                              "fill": "$s-ink",
+                              "content": "19",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NMgpi",
+                          "name": "Day 20",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UmEwU",
+                              "name": "Day Label 20",
+                              "fill": "$s-ink",
+                              "content": "20",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Rs7bn",
+                      "name": "Week 4",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "KEEd8",
+                          "name": "Day 21",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "x5thA",
+                              "name": "Day Label 21",
+                              "fill": "$s-ink",
+                              "content": "21",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YgFDO",
+                          "name": "Day 22",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mhrEA",
+                              "name": "Day Label 22",
+                              "fill": "$s-ink",
+                              "content": "22",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pUIW2",
+                          "name": "Day 23",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "opqkd",
+                              "name": "Day Label 23",
+                              "fill": "$s-ink",
+                              "content": "23",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "agnPk",
+                          "name": "Day 24",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "BqAh6",
+                              "name": "Day Label 24",
+                              "fill": "$s-ink",
+                              "content": "24",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "XYeKc",
+                          "name": "Day 25",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FBnZ7",
+                              "name": "Day Label 25",
+                              "fill": "$s-ink",
+                              "content": "25",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "D0KvCX",
+                          "name": "Day 26",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SUxO7",
+                              "name": "Day Label 26",
+                              "fill": "$s-ink",
+                              "content": "26",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CUBUk",
+                          "name": "Day 27",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F26UNs",
+                              "name": "Day Label 27",
+                              "fill": "$s-ink",
+                              "content": "27",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kVPdd",
+                      "name": "Week 5",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "K3Qs8X",
+                          "name": "Day 28",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GgvOC",
+                              "name": "Day Label 28",
+                              "fill": "$s-ink",
+                              "content": "28",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uWTql",
+                          "name": "Day 29",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "z2flPf",
+                              "name": "Day Label 29",
+                              "fill": "$s-ink",
+                              "content": "29",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AF6rk",
+                          "name": "Day 30",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "zssNu",
+                              "name": "Day Label 30",
+                              "fill": "$s-ink",
+                              "content": "30",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "MNiaM",
+                          "name": "Day 31",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "P0emwk",
+                              "name": "Day Label 31",
+                              "fill": "$s-ink",
+                              "content": "31",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FCRQt",
+                          "name": "Day ",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YPNDN",
+                          "name": "Day ",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cpIN7",
+                          "name": "Day ",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YldqC",
+                      "name": "Calendar Footer",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "AqBwf",
+                          "name": "Clear Action",
+                          "fill": "$s-muted",
+                          "content": "Vymazat",
+                          "fontFamily": "$s-font",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u1jwY",
+                          "name": "Today Action",
+                          "fill": "$s-primary",
+                          "content": "Dnes",
+                          "fontFamily": "$s-font",
+                          "fontSize": 14,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "E0Ove",
+              "name": "Time Popover",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Gwysc",
+                  "name": "Time Popover Title",
+                  "fill": "$s-muted",
+                  "content": "ČAS",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "tqTW7",
+                  "name": "Time Card",
+                  "width": 220,
+                  "fill": "$s-raised",
+                  "cornerRadius": 12,
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TVS36",
+                      "name": "Time Columns",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "dgI6S",
+                          "name": "Time Column Hodiny",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xepZn",
+                              "name": "Time Column Label Hodiny",
+                              "fill": "$s-muted",
+                              "content": "Hodiny",
+                              "fontFamily": "$s-font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lcq7s",
+                              "name": "Time Hodiny 11",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "vvbBE",
+                                  "name": "Time Label Hodiny 11",
+                                  "fill": "$s-ink",
+                                  "content": "11",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BqfyH",
+                              "name": "Time Hodiny 12",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NpPMb",
+                                  "name": "Time Label Hodiny 12",
+                                  "fill": "$s-ink",
+                                  "content": "12",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "I9rCB7",
+                              "name": "Time Hodiny 13",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ETia9",
+                                  "name": "Time Label Hodiny 13",
+                                  "fill": "$s-ink",
+                                  "content": "13",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xaRnO",
+                              "name": "Time Hodiny 14",
+                              "width": "fill_container",
+                              "height": 36,
+                              "fill": "$s-primary",
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iVmdA",
+                                  "name": "Time Label Hodiny 14",
+                                  "fill": "$s-on-primary",
+                                  "content": "14",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "cN7pP",
+                              "name": "Time Hodiny 15",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cNOdN",
+                                  "name": "Time Label Hodiny 15",
+                                  "fill": "$s-ink",
+                                  "content": "15",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BvCPA",
+                              "name": "Time Hodiny 16",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "j0QLEO",
+                                  "name": "Time Label Hodiny 16",
+                                  "fill": "$s-ink",
+                                  "content": "16",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "OD130",
+                              "name": "Time Hodiny 17",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "v6GRD",
+                                  "name": "Time Label Hodiny 17",
+                                  "fill": "$s-ink",
+                                  "content": "17",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ch7CH",
+                          "name": "Time Column Minuty",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "fMJfK",
+                              "name": "Time Column Label Minuty",
+                              "fill": "$s-muted",
+                              "content": "Minuty",
+                              "fontFamily": "$s-font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "pYqwq",
+                              "name": "Time Minuty 27",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "DdL5U",
+                                  "name": "Time Label Minuty 27",
+                                  "fill": "$s-ink",
+                                  "content": "27",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "QpK8n",
+                              "name": "Time Minuty 28",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "L8SSJq",
+                                  "name": "Time Label Minuty 28",
+                                  "fill": "$s-ink",
+                                  "content": "28",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Z6vZgA",
+                              "name": "Time Minuty 29",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ppFyh",
+                                  "name": "Time Label Minuty 29",
+                                  "fill": "$s-ink",
+                                  "content": "29",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "bPDcF",
+                              "name": "Time Minuty 30",
+                              "width": "fill_container",
+                              "height": 36,
+                              "fill": "$s-primary",
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "aBDtX",
+                                  "name": "Time Label Minuty 30",
+                                  "fill": "$s-on-primary",
+                                  "content": "30",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HAEo8",
+                              "name": "Time Minuty 31",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "AVmAR",
+                                  "name": "Time Label Minuty 31",
+                                  "fill": "$s-ink",
+                                  "content": "31",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YrAca",
+                              "name": "Time Minuty 32",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "b6c0b",
+                                  "name": "Time Label Minuty 32",
+                                  "fill": "$s-ink",
+                                  "content": "32",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HwBhm",
+                              "name": "Time Minuty 33",
+                              "width": "fill_container",
+                              "height": 36,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "tiDTQ",
+                                  "name": "Time Label Minuty 33",
+                                  "fill": "$s-ink",
+                                  "content": "33",
+                                  "fontFamily": "$s-font",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "B0EkN",
+                      "name": "Time Hint",
+                      "fill": "$s-muted",
+                      "content": "Napsat lze také 14:30",
+                      "fontFamily": "$s-font",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "j26elv",
+              "name": "Month Popover",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "mWY8b",
+                  "name": "Month Popover Title",
+                  "fill": "$s-muted",
+                  "content": "MĚSÍC",
+                  "fontFamily": "$s-font",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "tITXj",
+                  "name": "Month Card",
+                  "width": 280,
+                  "fill": "$s-raised",
+                  "cornerRadius": 12,
+                  "stroke": "$s-line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "rV7cL",
+                      "name": "Month Header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "PvQQs",
+                          "name": "Prev Year",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-left",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "hJL4m",
+                          "name": "Year Caption",
+                          "fill": "$s-ink",
+                          "content": "2026",
+                          "fontFamily": "$s-font",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "XeCF1",
+                          "name": "Next Year",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$s-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DBMe4",
+                      "name": "Month Row 1",
+                      "width": "fill_container",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "rJX36",
+                          "name": "Month led",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mTSjm",
+                              "name": "Month Label led",
+                              "fill": "$s-ink",
+                              "content": "led",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SxH3r",
+                          "name": "Month úno",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "D6JQLY",
+                              "name": "Month Label úno",
+                              "fill": "$s-ink",
+                              "content": "úno",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "olNuP",
+                          "name": "Month bře",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UG7cD",
+                              "name": "Month Label bře",
+                              "fill": "$s-ink",
+                              "content": "bře",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mqyCo",
+                      "name": "Month Row 2",
+                      "width": "fill_container",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "oyeyx",
+                          "name": "Month dub",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "T3R2ng",
+                              "name": "Month Label dub",
+                              "fill": "$s-ink",
+                              "content": "dub",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sgS2I",
+                          "name": "Month kvě",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "AVOjE",
+                              "name": "Month Label kvě",
+                              "fill": "$s-ink",
+                              "content": "kvě",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "unZYO",
+                          "name": "Month čvn",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QZoNT",
+                              "name": "Month Label čvn",
+                              "fill": "$s-ink",
+                              "content": "čvn",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m8TkL",
+                      "name": "Month Row 3",
+                      "width": "fill_container",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Vx7KM",
+                          "name": "Month čvc",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "IrbFW",
+                              "name": "Month Label čvc",
+                              "fill": "$s-ink",
+                              "content": "čvc",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Iwy1E",
+                          "name": "Month srp",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yzxqv",
+                              "name": "Month Label srp",
+                              "fill": "$s-ink",
+                              "content": "srp",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SbCyN",
+                          "name": "Month zář",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Zzz95",
+                              "name": "Month Label zář",
+                              "fill": "$s-ink",
+                              "content": "zář",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Kxtjk",
+                      "name": "Month Row 4",
+                      "width": "fill_container",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "O4IrWU",
+                          "name": "Month říj",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "eLkPZ",
+                              "name": "Month Label říj",
+                              "fill": "$s-ink",
+                              "content": "říj",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O6uUN",
+                          "name": "Month lis",
+                          "width": "fill_container",
+                          "height": 44,
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WZeZH",
+                              "name": "Month Label lis",
+                              "fill": "$s-ink",
+                              "content": "lis",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "totS8",
+                          "name": "Month pro",
+                          "width": "fill_container",
+                          "height": 44,
+                          "fill": "$s-primary",
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ilmGD",
+                              "name": "Month Label pro",
+                              "fill": "$s-on-primary",
+                              "content": "pro",
+                              "fontFamily": "$s-font",
+                              "fontSize": 14,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },

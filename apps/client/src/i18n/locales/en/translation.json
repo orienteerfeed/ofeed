@@ -1459,7 +1459,8 @@
           },
           "Entries": {
             "OPEN": "Entries open",
-            "CLOSED": "Entries closed"
+            "CLOSED": "Entries closed",
+            "CLOSING_SOON": "Entries closing soon"
           }
         },
         "StatusText": {
@@ -2838,6 +2839,28 @@
     },
     "Table": {
       "DragColumn": "Drag column"
+    },
+    "DatePicker": {
+      "Placeholder": "Select date",
+      "PlaceholderTime": "Select time",
+      "PlaceholderDateTime": "Select date and time",
+      "PlaceholderMonth": "Select month",
+      "Clear": "Clear",
+      "Today": "Today",
+      "Now": "Now",
+      "Done": "Done",
+      "Hours": "Hours",
+      "Minutes": "Minutes",
+      "Seconds": "Seconds",
+      "Time": "Time",
+      "TypeHint": "You can also type {{example}}",
+      "OpenTime": "Choose time",
+      "PreviousYear": "Previous year",
+      "NextYear": "Next year",
+      "PreviousMonth": "Previous month",
+      "NextMonth": "Next month",
+      "MonthLabel": "Month",
+      "YearLabel": "Year"
     }
   },
   "validation": {
