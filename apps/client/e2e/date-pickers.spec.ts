@@ -123,6 +123,60 @@ test.describe('app date and time pickers', () => {
     await expect(page.locator(NATIVE_INPUTS)).toHaveCount(0);
   });
 
+  test('calendar controls are localized and use app dropdowns (Czech)', async ({
+    page,
+  }) => {
+    await mockApi(page, adminOptions('cs'));
+    await page.goto('/admin/system-messages');
+    await page.getByRole('button', { name: 'Přidat zprávu' }).click();
+    await page.getByRole('dialog').getByLabel('Platí do').click();
+    const card = popover(page);
+    await expect(
+      card.getByRole('button', { name: 'Předchozí měsíc' })
+    ).toBeVisible();
+    await expect(
+      card.getByRole('button', { name: 'Další měsíc' })
+    ).toBeVisible();
+    await expect(card.locator('select:visible')).toHaveCount(0);
+    await expect(card).toHaveCSS('opacity', '1');
+
+    await card.getByRole('combobox', { name: 'Rok' }).click();
+    // Radix focuses the selected year once the list is open; step with arrows
+    // (a mouse click is unreliable while the list auto-scrolls under the pointer).
+    await expect(page.getByRole('option', { name: '2026' })).toBeFocused();
+    for (const year of ['2027', '2028', '2029', '2030']) {
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('option', { name: year })).toBeFocused();
+    }
+    await page.keyboard.press('Enter');
+    await expect(card.getByRole('combobox', { name: 'Rok' })).toHaveText(
+      '2030'
+    );
+    await expect(card).toBeVisible();
+  });
+
+  test('time lists live inside the same popover', async ({ page }) => {
+    await mockApi(page, adminOptions('en'));
+    const dialog = await openSystemMessageDialog(page, 'Add message');
+    const trigger = dialog.getByLabel('Expires at');
+    await trigger.click();
+    await popover(page).locator('td[data-day$="-15"] button').click();
+    await popover(page)
+      .getByRole('listbox', { name: 'Hours' })
+      .getByRole('option', { name: '14', exact: true })
+      .click();
+    await popover(page)
+      .getByRole('listbox', { name: 'Minutes' })
+      .getByRole('option', { name: '45', exact: true })
+      .click();
+    await expect(popover(page).getByRole('textbox')).toHaveValue('14:45');
+    await expect(
+      page.locator('[data-radix-popper-content-wrapper]')
+    ).toHaveCount(1);
+    await popover(page).getByRole('button', { name: 'Done' }).click();
+    await expect(trigger).toContainText('14:45');
+  });
+
   test('dark theme renders an opaque popover card', async ({ page }) => {
     await mockApi(page, adminOptions('en', 'dark'));
     const dialog = await openSystemMessageDialog(page, 'Add message');

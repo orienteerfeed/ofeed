@@ -2683,7 +2683,11 @@
       "TypeHint": "Du kan också skriva {{example}}",
       "OpenTime": "Välj tid",
       "PreviousYear": "Föregående år",
-      "NextYear": "Nästa år"
+      "NextYear": "Nästa år",
+      "PreviousMonth": "Föregående månad",
+      "NextMonth": "Nästa månad",
+      "MonthLabel": "Månad",
+      "YearLabel": "År"
     }
   },
   "Sessions": {

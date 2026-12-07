@@ -2657,7 +2657,11 @@
       "TypeHint": "También puede escribir {{example}}",
       "OpenTime": "Elegir hora",
       "PreviousYear": "Año anterior",
-      "NextYear": "Año siguiente"
+      "NextYear": "Año siguiente",
+      "PreviousMonth": "Mes anterior",
+      "NextMonth": "Mes siguiente",
+      "MonthLabel": "Mes",
+      "YearLabel": "Año"
     }
   },
   "validation": {

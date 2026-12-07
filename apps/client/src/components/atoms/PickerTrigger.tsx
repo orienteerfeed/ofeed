@@ -12,7 +12,7 @@ export const pickerWrapperClass =
 
 /** Popover card: raised surface, hairline border, 12 px radius, 16 px padding. */
 export const pickerPopoverClass =
-  'w-auto max-w-[calc(100vw-1rem)] rounded-xl border border-line bg-raised p-4 text-ink shadow-lg';
+  'max-h-(--radix-popover-content-available-height) w-auto max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border border-line bg-raised p-4 text-ink shadow-lg';
 
 export interface PickerTriggerProps extends Omit<
   React.ComponentPropsWithoutRef<'button'>,

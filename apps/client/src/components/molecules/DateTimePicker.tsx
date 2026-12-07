@@ -2,7 +2,12 @@ import {
   PickerTrigger,
   pickerPopoverClass,
 } from '@/components/atoms/PickerTrigger';
-import { TimePickerInput } from '@/components/atoms/TimePickerInput';
+import {
+  HOURS,
+  SIXTY,
+  TimeColumn,
+  TimePickerInput,
+} from '@/components/atoms/TimePickerInput';
 import {
   Popover,
   PopoverContent,
@@ -74,6 +79,14 @@ export const DateTimePicker = React.forwardRef<
       onValueChange?.(joinDateTimeValue(nextDate, nextTime));
     };
 
+    const pickTime = (patch: { hours?: number; minutes?: number }): void => {
+      const base = timeParts ?? { hours: 0, minutes: 0, seconds: 0 };
+      emit(
+        date || toDateValue(new Date()),
+        toTimeValue({ ...base, ...patch, seconds: 0 }, false)
+      );
+    };
+
     const setNow = (): void => {
       const now = new Date();
       emit(
@@ -108,17 +121,35 @@ export const DateTimePicker = React.forwardRef<
         </PopoverTrigger>
         {name ? <input type="hidden" name={name} value={value ?? ''} /> : null}
         <PopoverContent align="start" className={pickerPopoverClass}>
-          <DatePickerCalendar
-            selected={selected}
-            onSelect={picked =>
-              emit(
-                toDateValue(picked),
-                timeParts ? toTimeValue(timeParts, false) : '00:00'
-              )
-            }
-            min={parseBound(min)}
-            max={parseBound(max)}
-          />
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <DatePickerCalendar
+              selected={selected}
+              onSelect={picked =>
+                emit(
+                  toDateValue(picked),
+                  timeParts ? toTimeValue(timeParts, false) : '00:00'
+                )
+              }
+              min={parseBound(min)}
+              max={parseBound(max)}
+            />
+            <div className="flex gap-3 border-t border-line pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+              <TimeColumn
+                label={t('Components.DatePicker.Hours')}
+                values={HOURS}
+                selected={timeParts?.hours}
+                className="max-h-40 sm:max-h-64"
+                onPick={hours => pickTime({ hours })}
+              />
+              <TimeColumn
+                label={t('Components.DatePicker.Minutes')}
+                values={SIXTY}
+                selected={timeParts?.minutes}
+                className="max-h-40 sm:max-h-64"
+                onPick={minutes => pickTime({ minutes })}
+              />
+            </div>
+          </div>
           <div className="mt-3 flex items-center gap-3 border-t border-line pt-3">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-muted">
               {t('Components.DatePicker.Time')}

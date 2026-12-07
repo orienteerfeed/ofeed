@@ -251,6 +251,23 @@ describe('DateTimePicker', () => {
     );
   });
 
+  it('picks hours and minutes from the inline lists', async () => {
+    const onChange = vi.fn();
+    render(<DateTimeHarness initial="2026-12-07T09:30" onChange={onChange} />);
+    const dialog = await openPicker(trigger());
+    const hours = within(dialog).getByRole('listbox', {
+      name: 'Components.DatePicker.Hours',
+    });
+    fireEvent.click(within(hours).getByRole('option', { name: '14' }));
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-07T14:30');
+    const minutes = within(dialog).getByRole('listbox', {
+      name: 'Components.DatePicker.Minutes',
+    });
+    fireEvent.click(within(minutes).getByRole('option', { name: '45' }));
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-07T14:45');
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  });
+
   it('uses today when only a time is typed and clears when clearable', async () => {
     const onChange = vi.fn();
     render(<DateTimeHarness clearable onChange={onChange} />);

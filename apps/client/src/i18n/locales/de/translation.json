@@ -2418,7 +2418,11 @@
       "TypeHint": "Sie können auch {{example}} eingeben",
       "OpenTime": "Uhrzeit auswählen",
       "PreviousYear": "Vorheriges Jahr",
-      "NextYear": "Nächstes Jahr"
+      "NextYear": "Nächstes Jahr",
+      "PreviousMonth": "Vorheriger Monat",
+      "NextMonth": "Nächster Monat",
+      "MonthLabel": "Monat",
+      "YearLabel": "Jahr"
     }
   },
   "validation": {

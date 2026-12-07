@@ -2661,7 +2661,11 @@
       "TypeHint": "Napsat lze také {{example}}",
       "OpenTime": "Vybrat čas",
       "PreviousYear": "Předchozí rok",
-      "NextYear": "Další rok"
+      "NextYear": "Další rok",
+      "PreviousMonth": "Předchozí měsíc",
+      "NextMonth": "Další měsíc",
+      "MonthLabel": "Měsíc",
+      "YearLabel": "Rok"
     }
   },
   "validation": {

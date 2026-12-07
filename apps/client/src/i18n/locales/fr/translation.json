@@ -1722,7 +1722,11 @@
       "TypeHint": "Vous pouvez aussi saisir {{example}}",
       "OpenTime": "Choisir l'heure",
       "PreviousYear": "Année précédente",
-      "NextYear": "Année suivante"
+      "NextYear": "Année suivante",
+      "PreviousMonth": "Mois précédent",
+      "NextMonth": "Mois suivant",
+      "MonthLabel": "Mois",
+      "YearLabel": "Année"
     }
   },
   "Errors": {

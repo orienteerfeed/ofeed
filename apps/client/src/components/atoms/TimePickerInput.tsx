@@ -48,8 +48,8 @@ export interface TimePickerInputProps {
 type Segment = 0 | 1 | 2;
 
 const SEGMENT_KEYS = ['hours', 'minutes', 'seconds'] as const;
-const HOURS = Array.from({ length: 24 }, (_, i) => i);
-const SIXTY = Array.from({ length: 60 }, (_, i) => i);
+export const HOURS = Array.from({ length: 24 }, (_, i) => i);
+export const SIXTY = Array.from({ length: 60 }, (_, i) => i);
 
 function toDisplay(value: string | undefined, withSeconds: boolean): string {
   const parts = parseTimeValue(value);
@@ -95,14 +95,16 @@ function withSegment(
   return { ...base, [key]: ((update(base[key], size) % size) + size) % size };
 }
 
-function TimeColumn({
+export function TimeColumn({
   label,
   values,
   selected,
   isDisabled,
   onPick,
+  className,
 }: {
   label: string;
+  className?: string;
   values: number[];
   selected: number | undefined;
   isDisabled?: (value: number) => boolean;
@@ -126,7 +128,10 @@ function TimeColumn({
         ref={listRef}
         role="listbox"
         aria-label={label}
-        className="flex max-h-56 w-16 flex-col gap-0.5 overflow-y-auto pr-1"
+        className={cn(
+          'flex max-h-56 w-16 flex-col gap-0.5 overflow-y-auto pr-1',
+          className
+        )}
       >
         {values.map(value => (
           <button
