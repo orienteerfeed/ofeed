@@ -10,15 +10,14 @@ aliases and inline default namespace declarations.
 
 ## Compatibility and rollout
 
-The namespace uses the primary domain `ofeed.live`. It replaced
-`https://orienteerfeed.com/xml/extensions/1` before any release, so the
-older URI is not accepted.
+New exporters should use the canonical `https://ofeed.live/xml/extensions/1`
+namespace. Readers continue to accept the previously announced
+`https://orienteerfeed.com/xml/extensions/1` URI during the transition.
 
-Keep the existing QuickEvent namespace
-`http://quickevent.cz/datastandard/extensions`, the legacy `qe:` prefix, and
-unqualified settings during the transition. The OFEED namespace takes
-precedence over QuickEvent, which takes precedence over unqualified legacy
-fields. A higher-priority StartWindow replaces the whole lower-priority
+When the same field appears in multiple namespaces, the priority is canonical
+OFEED, previous OFEED, QuickEvent, then unqualified. QuickEvent includes
+`http://quickevent.cz/datastandard/extensions` and the legacy `qe:` prefix.
+A higher-priority StartWindow replaces the whole lower-priority
 window, so two different windows are never accidentally combined. Missing
 fields preserve already saved settings. Ignore unrelated namespaces even
 when they use matching local names.
@@ -42,7 +41,7 @@ protocol.
 ## Acceptance and tests
 
 Test raw StartList and ResultList inputs through the same parser and class
-persistence path as uploads. Cover canonical/alternate prefixes, inline
+persistence path as uploads. Cover the current and previous OFEED URIs, alternate prefixes, inline
 default namespace, inherited and shadowed declarations, old QuickEvent and
 unqualified files, priority in mixed files, partial windows, and unrelated
 local-name collisions. Verify unchanged upload and schema validation behavior.

@@ -148,6 +148,7 @@ describe('parseClassStartExtension', () => {
     ['qe', 'urn:previous-quickevent-client'],
     ['ofeed', 'https://ofeed.live/xml/extensions/1'],
     ['vendor', 'https://ofeed.live/xml/extensions/1'],
+    ['vendor', 'https://orienteerfeed.com/xml/extensions/1'],
   ])(
     'reads nested times from real XML with prefix %s and URI %s',
     async (prefix, namespace) => {
@@ -196,21 +197,41 @@ describe('parseClassStartExtension', () => {
     });
   });
 
-  it.each([false, true])('prefers OFEED over QE in a mixed file (reversed: %s)', async (reverse) => {
+  it.each([
+    { includeCanonical: true, reverse: false },
+    { includeCanonical: true, reverse: true },
+    { includeCanonical: false, reverse: false },
+    { includeCanonical: false, reverse: true },
+  ])('prefers the highest-priority namespace ($includeCanonical, $reverse)', async ({
+    includeCanonical,
+    reverse,
+  }) => {
     const canonical = `<ofeed:StartMode>WaveStart</ofeed:StartMode>
-      <ofeed:StartWindow><ofeed:StartTime>2026-05-01T10:00:00+02:00</ofeed:StartTime></ofeed:StartWindow>`;
-    const legacy = `<qe:StartMode>FreeStart</qe:StartMode>
-      <qe:StartWindow><qe:StartTime>2026-05-01T08:00:00Z</qe:StartTime>
-      <qe:EndTime>2026-05-01T10:00:00Z</qe:EndTime></qe:StartWindow>`;
+      <ofeed:StartWindow>
+        <previous:StartTime>2026-05-01T10:00:00Z</previous:StartTime>
+        <ofeed:StartTime>2026-05-01T11:00:00Z</ofeed:StartTime>
+      </ofeed:StartWindow>`;
+    const previous = `<previous:StartMode>MassStart</previous:StartMode>
+      <previous:StartWindow>
+        <legacy:StartTime>2026-05-01T06:00:00Z</legacy:StartTime>
+        <previous:StartTime>2026-05-01T09:00:00Z</previous:StartTime>
+      </previous:StartWindow>`;
+    const quickEvent = `<legacy:StartMode>FreeStart</legacy:StartMode>
+      <legacy:StartWindow><legacy:StartTime>2026-05-01T07:00:00Z</legacy:StartTime>
+      <legacy:EndTime>2026-05-01T08:00:00Z</legacy:EndTime></legacy:StartWindow>`;
+    const unqualified = `<StartMode>StartList</StartMode>
+      <StartWindow><StartTime>2026-05-01T05:00:00Z</StartTime></StartWindow>`;
+    const fields = [includeCanonical ? canonical : '', previous, quickEvent, unqualified];
     const parsed = await parseXml(Buffer.from(`
       <Class xmlns:ofeed="https://ofeed.live/xml/extensions/1"
-             xmlns:qe="http://quickevent.cz/datastandard/extensions">
-        <Extensions>${reverse ? legacy + canonical : canonical + legacy}</Extensions>
+             xmlns:previous="https://orienteerfeed.com/xml/extensions/1"
+             xmlns:legacy="http://quickevent.cz/datastandard/extensions">
+        <Extensions>${(reverse ? fields.reverse() : fields).join('')}</Extensions>
       </Class>`));
     const { Extensions } = parsed.Class as { Extensions: unknown };
     expect(parseClassStartExtension(Extensions, 'Europe/Prague')).toEqual({
-      startMode: 'WaveStart',
-      startWindowFrom: new Date('2026-05-01T08:00:00.000Z'),
+      startMode: includeCanonical ? 'WaveStart' : 'MassStart',
+      startWindowFrom: new Date(includeCanonical ? '2026-05-01T11:00:00Z' : '2026-05-01T09:00:00Z'),
       startWindowTo: null,
     });
   });

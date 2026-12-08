@@ -1,4 +1,6 @@
 const OFEED_NAMESPACE = 'https://ofeed.live/xml/extensions/1';
+// Keep accepting the earlier announced OFEED URI while exporters migrate.
+const PREVIOUS_OFEED_NAMESPACE = 'https://orienteerfeed.com/xml/extensions/1';
 const IOF_NAMESPACE = 'http://www.orienteering.org/datastandard/3.0';
 // TODO(#582): Remove the QuickEvent namespace and qe: fallback after all
 // affected clients have migrated to the OFEED extension namespace.
@@ -66,7 +68,8 @@ export function rememberClassExtensionNamespaces(document: XmlRecord): void {
 }
 
 function priority(prefix: string, uri: string | undefined): number {
-  if (uri === OFEED_NAMESPACE) return 3;
+  if (uri === OFEED_NAMESPACE) return 4;
+  if (uri === PREVIOUS_OFEED_NAMESPACE) return 3;
   if (uri === QUICK_EVENT_NAMESPACE || prefix === 'qe') return 2;
   if (!prefix && (!uri || uri === IOF_NAMESPACE)) return 1;
   return 0;
