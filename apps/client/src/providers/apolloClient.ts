@@ -11,6 +11,7 @@ import {
   HttpLink,
   InMemoryCache,
 } from '@apollo/client';
+import { ServerError, ServerParseError } from '@apollo/client/errors';
 import { SetContextLink } from '@apollo/client/link/context';
 import { ErrorLink } from '@apollo/client/link/error';
 import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
@@ -204,19 +205,24 @@ function createApolloLink(urls: ApolloUrls, getToken: GetTokenFn) {
     };
   });
 
-  // --- Error handling using ErrorLink
+  // Keep response bodies, GraphQL messages and exceptions out of the console.
   const errorLink = new ErrorLink(({ error, operation }) => {
+    const name = operation.operationName || 'unknown';
     if (CombinedGraphQLErrors.is(error)) {
-      console.warn(
-        `[GQL errors] ${operation.operationName ?? 'unknown'}`,
-        error.errors
-      );
-      return;
+      console.warn(`[GQL errors] ${name}`, { count: error.errors.length });
+    } else if (ServerError.is(error)) {
+      console.error(`[Network error] ${name}`, {
+        kind: 'http',
+        status: error.statusCode,
+      });
+    } else if (ServerParseError.is(error)) {
+      console.error(`[Network error] ${name}`, {
+        kind: 'parse',
+        status: error.statusCode,
+      });
+    } else {
+      console.error(`[Network error] ${name}`, { kind: 'transport' });
     }
-    console.error(
-      `[Network error] ${operation.operationName ?? 'unknown'}`,
-      error
-    );
   });
 
   // --- WS link (subscriptions) – only in browser

@@ -52,19 +52,27 @@ afterEach(() => {
 // ErrorLink handler; the Apollo 3 `graphQLErrors`/`networkError` keys no
 // longer exist, so nothing was logged.
 describe('Apollo ErrorLink', () => {
-  it('logs GraphQL errors as warnings with the operation name', async () => {
+  it('logs the operation and GraphQL error count without response contents', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const client = createApolloClient(
       { httpUrl: 'http://api.test/graphql' },
       () => null
     );
     try {
-      fetchMock.mockResolvedValueOnce(json({ errors: [{ message: 'bad' }] }));
-      await expect(client.query({ query: QUERY })).rejects.toThrow('bad');
-      expect(warn).toHaveBeenCalledWith(
-        '[GQL errors] Ping',
-        expect.arrayContaining([expect.objectContaining({ message: 'bad' })])
+      fetchMock.mockResolvedValueOnce(
+        json({
+          errors: [
+            {
+              message: 'not for logging',
+              extensions: { detail: 'private value' },
+            },
+          ],
+        })
       );
+      await expect(client.query({ query: QUERY })).rejects.toThrow(
+        'not for logging'
+      );
+      expect(warn.mock.calls).toEqual([['[GQL errors] Ping', { count: 1 }]]);
     } finally {
       client.stop();
     }
@@ -81,12 +89,43 @@ describe('Apollo ErrorLink', () => {
       await expect(
         client.query({ query: QUERY, fetchPolicy: 'network-only' })
       ).rejects.toThrow('offline');
-      expect(error).toHaveBeenCalledWith(
-        '[Network error] Ping',
-        expect.objectContaining({ message: 'offline' })
-      );
+      expect(error.mock.calls).toEqual([
+        ['[Network error] Ping', { kind: 'transport' }],
+      ]);
     } finally {
       client.stop();
     }
   });
+  it.each([
+    { kind: 'http', status: 503 },
+    { kind: 'parse', status: 200 },
+  ])(
+    'logs $kind failure status without raw responses',
+    async ({ kind, status }) => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const client = createApolloClient(
+        { httpUrl: 'http://api.test/graphql' },
+        () => null
+      );
+      try {
+        fetchMock.mockResolvedValueOnce(
+          new Response('private response body', {
+            status,
+            headers: {
+              'Content-Type':
+                kind === 'parse'
+                  ? 'application/graphql-response+json'
+                  : 'application/json',
+            },
+          })
+        );
+        await expect(client.query({ query: QUERY })).rejects.toThrow();
+        expect(error.mock.calls).toEqual([
+          ['[Network error] Ping', { kind, status }],
+        ]);
+      } finally {
+        client.stop();
+      }
+    }
+  );
 });

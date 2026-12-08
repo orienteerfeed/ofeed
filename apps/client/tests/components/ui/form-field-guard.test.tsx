@@ -1,16 +1,31 @@
 import { render } from '@testing-library/react';
 import { useForm } from 'react-hook-form';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Form, useFormField } from '@/components/ui/form';
 
-// Regression for #710: FormFieldContext defaults to `{}`, so the guard never
-// fired and the hook silently returned `name: undefined`.
+// Regression for #710: React Hook Form has no context outside its provider,
+// and a provider alone does not supply the field name.
 describe('useFormField', () => {
-  it('throws a helpful error when used outside <FormField>', () => {
-    function Orphan() {
-      useFormField();
-      return null;
-    }
+  function Orphan() {
+    useFormField();
+    return null;
+  }
+
+  beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('throws a helpful error without a form provider', () => {
+    expect(() => render(<Orphan />)).toThrow(
+      'useFormField should be used within <FormField>'
+    );
+  });
+
+  it('throws a helpful error when a form provider has no <FormField>', () => {
     function Host() {
       const form = useForm<{ email: string }>({
         defaultValues: { email: '' },
@@ -21,7 +36,6 @@ describe('useFormField', () => {
         </Form>
       );
     }
-    vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Host />)).toThrow(
       'useFormField should be used within <FormField>'
     );
