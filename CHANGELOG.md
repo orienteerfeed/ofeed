@@ -22,6 +22,10 @@ and this project adheres to
 
 ### Fixed
 
+- Log GraphQL and network errors again with Apollo Client 4, keep the shared
+  notification defaults unchanged when settings are toggled, and make
+  `useFormField` report use outside a form field. Fixes #710.
+
 - Upgrade optional YAROC reception to 0.1.4 with a working main package loader,
   macOS ARM64 binaries and corrected MQTT timezone offsets. Keep DST-crossing
   sessions blocked until IANA-aware decoding is supported upstream. Refs #435.

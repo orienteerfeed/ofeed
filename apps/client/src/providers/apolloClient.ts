@@ -7,9 +7,11 @@ import { useAuthStore } from '@/stores/auth';
 import {
   ApolloClient,
   ApolloLink,
+  CombinedGraphQLErrors,
   HttpLink,
   InMemoryCache,
 } from '@apollo/client';
+import { ServerError, ServerParseError } from '@apollo/client/errors';
 import { SetContextLink } from '@apollo/client/link/context';
 import { ErrorLink } from '@apollo/client/link/error';
 import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
@@ -203,24 +205,23 @@ function createApolloLink(urls: ApolloUrls, getToken: GetTokenFn) {
     };
   });
 
-  // --- Error handling using ErrorLink
-  const errorLink = new ErrorLink(error => {
-    if (error && typeof error === 'object' && 'graphQLErrors' in error) {
-      const graphQLErrors = (error as { graphQLErrors?: unknown })
-        .graphQLErrors;
-      console.warn(
-        `[GQL errors] ${
-          (error as { operation?: { operationName?: string } }).operation
-            ?.operationName ?? 'unknown'
-        }`,
-        graphQLErrors
-      );
-    }
-    if (error && typeof error === 'object' && 'networkError' in error) {
-      console.error(
-        '[Network error]',
-        (error as { networkError?: unknown }).networkError
-      );
+  // Keep response bodies, GraphQL messages and exceptions out of the console.
+  const errorLink = new ErrorLink(({ error, operation }) => {
+    const name = operation.operationName || 'unknown';
+    if (CombinedGraphQLErrors.is(error)) {
+      console.warn(`[GQL errors] ${name}`, { count: error.errors.length });
+    } else if (ServerError.is(error)) {
+      console.error(`[Network error] ${name}`, {
+        kind: 'http',
+        status: error.statusCode,
+      });
+    } else if (ServerParseError.is(error)) {
+      console.error(`[Network error] ${name}`, {
+        kind: 'parse',
+        status: error.statusCode,
+      });
+    } else {
+      console.error(`[Network error] ${name}`, { kind: 'transport' });
     }
   });
 
