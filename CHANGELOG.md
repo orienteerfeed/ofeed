@@ -10,6 +10,10 @@ and this project adheres to
 
 ### Changed
 
+- Move the OFeed IOF XML extension namespace to
+  `https://ofeed.live/xml/extensions/1` while keeping the previous URI
+  readable during the transition.
+
 - Publish stable releases after green main CI and RCs on demand from develop.
   Publish matching GHCR images, protect release tags, and roll stable release
   notes into the changelog through a pull request.
