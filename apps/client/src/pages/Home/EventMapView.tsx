@@ -96,6 +96,7 @@ const SURFACE_TOKENS = {
   popupBackground: 'var(--raised)',
   popupBorderColor: 'var(--line)',
   popupColor: 'var(--ink)',
+  tileMask: 'var(--ofeed-event-map-tile-mask, none)',
 } as const;
 
 export const OFEED_MAP_THEMES = {
@@ -667,7 +668,7 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
       data-testid="event-map-view"
       className="event-map-view relative -mx-4 md:-mx-8 lg:-mx-12 lg:-mt-14 lg:h-[calc(100dvh-8rem)] lg:min-h-[600px]"
     >
-      <div className="relative isolate h-[60dvh] min-h-[360px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0 lg:mask-t-from-88% lg:mask-t-to-100% lg:mask-l-from-55% lg:mask-l-to-75%">
+      <div className="relative isolate h-[60dvh] min-h-[360px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0">
         <LeafletMap
           key={mapInstanceKey}
           center={mapCenter}
@@ -683,7 +684,19 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
               points={boundsPoints}
             />
           ) : null}
-          {canRenderMapTiles ? <MapTileLayer provider={provider} /> : null}
+          {canRenderMapTiles ? (
+            <MapTileLayer
+              provider={provider}
+              tileErrorFallback={
+                <p
+                  role="status"
+                  className="absolute top-14 right-4 max-w-xs rounded-md border border-line bg-raised px-3 py-2 text-sm text-ink-muted shadow-sm lg:top-32 lg:right-12"
+                >
+                  {t('Pages.Home.Infinite.MapTileUnavailable')}
+                </p>
+              }
+            />
+          ) : null}
           {canRenderMapTiles && boundsPoints.length > 1 ? (
             <FitMapToEvents points={boundsPoints} />
           ) : null}
