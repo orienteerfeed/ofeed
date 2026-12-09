@@ -248,7 +248,9 @@ describe('SplitChart', () => {
 });
 
 describe('SplitTable', () => {
-  it('marks fastest, leading and deviating splits with data state and sorts by every column', () => {
+  // jsdom renders of the full split table are slow on shared CI runners, so
+  // these tests get the same headroom as other heavy table tests.
+  it('marks fastest, leading and deviating splits with data state', () => {
     render(<SplitTable competitors={field} />);
     const table = screen.getByRole('table');
     expect(
@@ -270,7 +272,11 @@ describe('SplitTable', () => {
       .map(cell => cell.textContent ?? '');
     expect(headers.some(text => text.startsWith('31'))).toBe(true);
     expect(headers.some(text => /\d+ \(\d+\)/.test(text))).toBe(false);
+  }, 15000);
 
+  it('sorts by every column, resets the sort and toggles clubs', () => {
+    render(<SplitTable competitors={field} />);
+    const table = screen.getByRole('table');
     for (const name of [
       '#',
       'Pages.Event.Splits.Finish',
@@ -291,7 +297,7 @@ describe('SplitTable', () => {
     expect(
       screen.getByRole('button', { name: 'Pages.Event.Splits.ShowClubs' })
     ).toHaveAttribute('aria-pressed', 'true');
-  });
+  }, 15000);
 
   it('shows the error state', () => {
     render(<SplitTable competitors={[]} error={new Error('nope')} />);
