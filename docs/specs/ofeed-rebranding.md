@@ -108,9 +108,12 @@ changes, so they are out of scope for this change:
   clusters show a count; the user's location is a blue dot with a halo.
   A "search this area" action sits at the bottom of the map.
 - AC-04a: the landing page prioritises LIVE events, then upcoming events and
-  recent results; the HeroScene illustration is removed; existing list, card
-  and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag keep
-  working.
+  recent results; the HeroScene illustration is removed from the hero; existing
+  list, card and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag
+  keep working. The hand-drawn arena illustration returns only in the empty
+  state (no events, no events in the map area): muted, decorative
+  (`aria-hidden`), painted with the theme ink colour via a CSS mask and fetched
+  only when the empty state renders.
 - AC-04b: the event detail header shows a "QR" badge next to the date; it
   opens a popover (desktop) or bottom sheet (mobile) with a QR code of the
   public event URL, the URL, "copy link" and "download PNG" actions. When

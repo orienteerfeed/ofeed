@@ -16,7 +16,8 @@ and this project adheres to
   screens. Rename the product to OFeed in all copy. Associate form labels with
   their inputs and localize sidebar and table labels. Replace the browser's
   native date, time, date-time and month inputs with app-styled pickers, and
-  flag entries closing within three hours in orange. Refs #705.
+  flag entries closing within three hours in orange. Show the hand-drawn
+  event arena illustration in the empty event list and map. Refs #705.
 
 - Publish stable releases after green main CI and RCs on demand from develop.
   Publish matching GHCR images, protect release tags, and roll stable release

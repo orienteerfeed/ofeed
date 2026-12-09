@@ -14,6 +14,7 @@ import { EventCard } from './EventCard';
 import { EventRow } from './EventListParts';
 import { EventMapView } from './EventMapView';
 import { EventTableRow } from './EventTableRow';
+import { EventsEmptyIllustration } from './EventsEmptyIllustration';
 import { groupEventsByMonth, type EventListViewMode } from './eventListUtils';
 import type { HomeEventListItem } from './types';
 
@@ -300,7 +301,8 @@ export function EventListEndState({
 
 export function EventListEmptyState({ t }: { t: TFunction }) {
   return (
-    <div className="text-center py-12 space-y-1 text-muted-foreground">
+    <div className="py-10 text-center space-y-1 text-muted-foreground">
+      <EventsEmptyIllustration className="mb-6 max-w-[360px] sm:max-w-[420px]" />
       <p className="text-sm font-medium">{t('Pages.Home.Infinite.NoEvents')}</p>
       <p className="text-xs">{t('Pages.Home.Infinite.NoEventsHint')}</p>
     </div>

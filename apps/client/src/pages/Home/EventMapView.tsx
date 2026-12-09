@@ -33,6 +33,7 @@ import {
   type MapTheme,
 } from 'react-mapy';
 import { EventRow } from './EventListParts';
+import { EventsEmptyIllustration } from './EventsEmptyIllustration';
 import './EventMapView.css';
 import {
   filterEventsInBounds,
@@ -827,9 +828,12 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
           </p>
         ) : null}
         {areaBounds && listEvents.length === 0 ? (
-          <p className="py-4 text-sm text-ink-muted">
-            {t('Pages.Home.Infinite.NoEventsHint')}
-          </p>
+          <div className="py-4">
+            <EventsEmptyIllustration className="mb-3 max-w-[240px]" />
+            <p className="text-center text-sm text-ink-muted">
+              {t('Pages.Home.Infinite.NoEventsHint')}
+            </p>
+          </div>
         ) : null}
       </div>
     </div>
