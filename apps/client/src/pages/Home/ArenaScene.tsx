@@ -48,7 +48,7 @@ export default function ArenaScene({ t }: ArenaSceneProps) {
             d={path.d}
             fill="none"
             stroke="currentColor"
-            strokeOpacity={path.index ? 0.14 : 0.07}
+            strokeOpacity={path.index ? 0.08 : 0.04}
             strokeWidth={path.index ? 1.6 : 1}
             vectorEffect="non-scaling-stroke"
           />
