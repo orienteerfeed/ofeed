@@ -123,8 +123,7 @@ changes, so they are out of scope for this change:
   contours, and differently coloured GPS-tracked runners start at an interval
   in a loop, wander between controls but pass through each one, and pop a
   split bubble (loss/gain) at every control and the finish. The scene is
-  static under `prefers-reduced-motion`. Empty
-  event lists show the radio control from the same drawing.
+  static under `prefers-reduced-motion`. Empty event lists show a simple swaying control flag.
 - AC-04b: the event detail header shows a "QR" badge next to the date; it
   opens a popover (desktop) or bottom sheet (mobile) with a QR code of the
   public event URL, the URL, "copy link" and "download PNG" actions. When

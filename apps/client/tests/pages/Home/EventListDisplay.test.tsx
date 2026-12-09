@@ -174,7 +174,7 @@ describe('EventListDisplay', () => {
     expect(
       screen.getByText('Pages.Home.Infinite.NoEventsHint')
     ).toBeInTheDocument();
-    expect(screen.getByTestId('radio-control')).toHaveAttribute(
+    expect(screen.getByTestId('control-flag')).toHaveAttribute(
       'aria-hidden',
       'true'
     );

@@ -17,7 +17,7 @@ and this project adheres to
   their inputs and localize sidebar and table labels. Replace the browser's
   native date, time, date-time and month inputs with app-styled pickers, and
   flag entries closing within three hours in orange. Give empty event states
-  context-specific copy, an animated radio control and, in the LIVE
+  context-specific copy, a swaying control flag and, in the LIVE
   panel, the original arena drawing as an animated background. Refs #705.
 
 - Publish stable releases after green main CI and RCs on demand from develop.
