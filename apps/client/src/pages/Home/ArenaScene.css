@@ -61,6 +61,15 @@
   stroke-width: 14;
 }
 
+.arena-scene__control-number {
+  fill: var(--course);
+  font-size: 120px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 24;
+}
+
 .arena-scene__route {
   stroke-dasharray: 44 32;
 }

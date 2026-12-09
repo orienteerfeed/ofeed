@@ -232,6 +232,31 @@ const triangle = [0, 120, 240]
     return `${Math.round(sx + Math.cos(rad) * (R + 8))},${Math.round(sy + Math.sin(rad) * (R + 8))}`;
   })
   .join(' ');
+// Control numbers beside the circles, on the side facing away from the legs
+// (as printed on a map). Neighbours of control N are course points N-1 and
+// N+1; for the run-in control the next point is along the corridor.
+const unit = ([x, y]) => {
+  const length = Math.hypot(x, y) || 1;
+  return [x / length, y / length];
+};
+const controlNumbers = controls
+  .map(([x, y], index) => {
+    const previous = course[index];
+    const next =
+      index === controls.length - 1 ? corridor[2] : course[index + 2];
+    const toPrevious = unit([previous[0] - x, previous[1] - y]);
+    const toNext = unit([next[0] - x, next[1] - y]);
+    let away = [-(toPrevious[0] + toNext[0]), -(toPrevious[1] + toNext[1])];
+    if (Math.hypot(...away) < 0.3) {
+      // Legs nearly opposite: use the perpendicular pointing up.
+      away = [toNext[1], -toNext[0]];
+      if (away[1] > 0) away = [-away[0], -away[1]];
+    }
+    const [ux, uy] = unit(away);
+    const distance = R + 75;
+    return `<text class="arena-scene__control-number" x="${Math.round(x + ux * distance)}" y="${Math.round(y + uy * distance)}" text-anchor="middle" dominant-baseline="central">${index + 1}</text>`;
+  })
+  .join('');
 const courseMarkup =
   '<g class="arena-scene__course">' +
   `<path class="arena-scene__legs" d="${legs.join('')}"/>` +
@@ -239,6 +264,7 @@ const courseMarkup =
   `<polygon points="${triangle}"/>` +
   controls.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') +
   `<circle cx="${fx}" cy="${fy}" r="${R}"/><circle cx="${fx}" cy="${fy}" r="${R - 26}"/>` +
+  controlNumbers +
   '</g>';
 // GPS live tracking. Runners start at a fixed interval in an endless loop.
 // Each one follows its own wandering GPS trace (deterministic noise) that
