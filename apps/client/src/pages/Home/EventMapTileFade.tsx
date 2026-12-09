@@ -18,30 +18,6 @@ import { useLeafletMap } from 'react-mapy';
  */
 const MASK_IMAGE = 'var(--ofeed-event-map-tile-mask, none)';
 
-const STYLE_PROPERTIES = [
-  'box-sizing',
-  'border-style',
-  'border-color',
-  'border-width',
-  'left',
-  'top',
-  'width',
-  'height',
-  'pointer-events',
-  'mask-image',
-  'mask-repeat',
-  'mask-origin',
-  'mask-clip',
-  'mask-size',
-  'mask-position',
-  '-webkit-mask-image',
-  '-webkit-mask-repeat',
-  '-webkit-mask-origin',
-  '-webkit-mask-clip',
-  '-webkit-mask-size',
-  '-webkit-mask-position',
-] as const;
-
 const setMaskProperty = (
   style: CSSStyleDeclaration,
   property: string,
@@ -78,11 +54,7 @@ export function EventMapTileFade() {
     }
 
     const { style } = pane;
-    const previous = STYLE_PROPERTIES.map(name => ({
-      name,
-      value: style.getPropertyValue(name),
-      priority: style.getPropertyPriority(name),
-    }));
+    const previousCssText = style.cssText;
 
     style.setProperty('box-sizing', 'content-box');
     style.setProperty('border-style', 'solid');
@@ -101,13 +73,7 @@ export function EventMapTileFade() {
 
     return () => {
       map.off('move zoom viewreset resize', sync);
-      for (const { name, value, priority } of previous) {
-        if (value) {
-          style.setProperty(name, value, priority);
-        } else {
-          style.removeProperty(name);
-        }
-      }
+      style.cssText = previousCssText;
     };
   }, [map]);
 
