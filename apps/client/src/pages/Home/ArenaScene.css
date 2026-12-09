@@ -55,10 +55,10 @@
    control, then the dashed marked route to the finish, flowing finishwards. */
 .arena-scene__svg > .arena-scene__course {
   fill: none;
-  opacity: 0.7;
+  opacity: 0.32;
   stroke: var(--course);
   stroke-linecap: round;
-  stroke-width: 14;
+  stroke-width: 10;
 }
 
 .arena-scene__control-number {
@@ -75,26 +75,29 @@
 }
 
 /* GPS live tracking: runners and split bubbles are moved and shown by SMIL
-   inside the SVG, so CSS must not set their opacity. */
+   inside the SVG, so CSS must not set their own opacity; the (unanimated)
+   group only dims the whole layer. */
 .arena-scene__svg > .arena-scene__tracking {
-  opacity: 1;
+  opacity: 0.8;
 }
 
-/* One colour per runner, like GPS tracking tails in a live viewer. */
+/* One colour per runner, like GPS tracking tails in a live viewer, muted
+   towards the ink so the background scene stays quiet behind the text. */
 .arena-scene__runner {
-  color: var(--live);
+  --arena-scene-runner: var(--live);
+  color: color-mix(in oklch, var(--arena-scene-runner) 55%, var(--ink-muted));
 }
 
 .arena-scene__runner--2 {
-  color: var(--info);
+  --arena-scene-runner: var(--info);
 }
 
 .arena-scene__runner--3 {
-  color: var(--closing);
+  --arena-scene-runner: var(--closing);
 }
 
 .arena-scene__runner--4 {
-  color: oklch(0.55 0.17 300);
+  --arena-scene-runner: oklch(0.55 0.17 300);
 }
 
 .arena-scene__runner-dot {
@@ -105,7 +108,7 @@
 
 .arena-scene__runner-halo {
   fill: currentColor;
-  opacity: 0.25;
+  opacity: 0.18;
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -113,7 +116,8 @@
 .arena-scene__split rect {
   fill: var(--raised);
   stroke: currentColor;
-  stroke-width: 6;
+  stroke-opacity: 0.5;
+  stroke-width: 4;
 }
 
 .arena-scene__split text {
@@ -124,11 +128,11 @@
 }
 
 .arena-scene__split--loss {
-  color: var(--live);
+  color: color-mix(in oklch, var(--live) 60%, var(--ink-muted));
 }
 
 .arena-scene__split--gain {
-  color: var(--success);
+  color: color-mix(in oklch, var(--success) 60%, var(--ink-muted));
 }
 
 .arena-scene__captions {
@@ -275,7 +279,7 @@
 
 @keyframes arena-scene-gps {
   from {
-    opacity: 0.45;
+    opacity: 0.3;
     transform: scale(0.4);
   }
   to {
