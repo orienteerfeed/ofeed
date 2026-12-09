@@ -1539,7 +1539,8 @@
         "QuickLinks": "Liens rapides",
         "Calendar": "Calendrier",
         "ResultsArchive": "Archives des résultats",
-        "ForOrganizers": "Pour les organisateurs"
+        "ForOrganizers": "Pour les organisateurs",
+        "NoLiveNowHint": "La forêt est calme pour le moment. Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct."
       },
       "Sections": {
         "Upcoming": "Prochains événements",
@@ -1576,6 +1577,11 @@
         "Locate": "Afficher ma position",
         "LocateError": "Votre position n’est pas disponible.",
         "ListLabel": "Événements sur la carte"
+      },
+      "Infinite": {
+        "NoEvents": "Le parcours est vide pour l'instant",
+        "NoEventsHint": "Les balises sont posées, il ne manque que les coureurs. Essayez un autre onglet ou revenez plus tard.",
+        "MapAreaEmpty": "Pas une seule balise par ici. Déplacez la carte ou dézoomez."
       }
     },
     "About": {

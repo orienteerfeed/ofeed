@@ -2203,7 +2203,8 @@
         "QuickLinks": "Snabblänkar",
         "Calendar": "Kalender",
         "ResultsArchive": "Resultatarkiv",
-        "ForOrganizers": "För arrangörer"
+        "ForOrganizers": "För arrangörer",
+        "NoLiveNowHint": "Det är lugnt i skogen just nu. Så fort någon startar ser du varje stämpling här live."
       },
       "Infinite": {
         "MapNoCoordinates": "Det finns inga t�vlingar med giltiga koordinater f�r kartvyn.",
@@ -2221,8 +2222,9 @@
         "FoundCount": "Du hittade {{count}} tävlingar",
         "FoundCount_one": "Du hittade {{count}} tävling",
         "LoadError": "Fel vid inläsning av tävlingar: {{message}}",
-        "NoEvents": "Inga tävlingar hittades",
-        "NoEventsHint": "Prova att byta filter eller kom tillbaka senare."
+        "NoEvents": "Banan är tom än så länge",
+        "NoEventsHint": "Kontrollerna hänger ute, löparna har bara inte dykt upp än. Titta i en annan flik eller kom tillbaka senare.",
+        "MapAreaEmpty": "Inte en enda kontroll här. Flytta kartan eller zooma ut."
       },
       "Sections": {
         "Upcoming": "Kommande evenemang",

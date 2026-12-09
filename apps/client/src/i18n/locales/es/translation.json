@@ -2060,7 +2060,8 @@
         "QuickLinks": "Accesos rápidos",
         "Calendar": "Calendario",
         "ResultsArchive": "Archivo de resultados",
-        "ForOrganizers": "Para organizadores"
+        "ForOrganizers": "Para organizadores",
+        "NoLiveNowHint": "El bosque está tranquilo ahora mismo. En cuanto alguien salga, verás aquí cada picada en directo."
       },
       "Infinite": {
         "LoadingInitial": "Cargando eventos...",
@@ -2073,13 +2074,14 @@
         "FoundCount": "Encontraste {{count}} eventos",
         "FoundCount_one": "Encontraste {{count}} evento",
         "LoadError": "Error al cargar eventos: {{message}}",
-        "NoEvents": "No se encontraron eventos",
-        "NoEventsHint": "Prueba a cambiar el filtro o vuelve más tarde.",
+        "NoEvents": "El recorrido está vacío por ahora",
+        "NoEventsHint": "Las balizas ya están puestas, solo faltan los corredores. Mira otra pestaña o vuelve más tarde.",
         "MapNoCoordinates": "No hay eventos con coordenadas válidas para mostrar en el mapa.",
         "MapTileUnavailable": "El fondo del mapa no está disponible temporalmente. Recarga la página e inténtalo de nuevo.",
         "MapZoomIn": "Acercar",
         "MapZoomOut": "Alejar",
-        "MapAttributionOthers": "y otros"
+        "MapAttributionOthers": "y otros",
+        "MapAreaEmpty": "Por aquí no hay ni una baliza. Mueve el mapa o aleja el zoom."
       },
       "Sections": {
         "Upcoming": "Próximos eventos",

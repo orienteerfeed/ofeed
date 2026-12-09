@@ -10,6 +10,7 @@ import type { TFunction } from 'i18next';
 import { LayoutGrid, Loader2, Map as MapIcon, Table2 } from 'lucide-react';
 import { type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
+import { RadioControl } from './RadioControl';
 import { EventCard } from './EventCard';
 import { EventRow } from './EventListParts';
 import { EventMapView } from './EventMapView';
@@ -300,9 +301,14 @@ export function EventListEndState({
 
 export function EventListEmptyState({ t }: { t: TFunction }) {
   return (
-    <div className="text-center py-12 space-y-1 text-muted-foreground">
-      <p className="text-sm font-medium">{t('Pages.Home.Infinite.NoEvents')}</p>
-      <p className="text-xs">{t('Pages.Home.Infinite.NoEventsHint')}</p>
+    <div className="py-12 text-center text-muted-foreground">
+      <RadioControl className="mx-auto mb-4" />
+      <p className="text-sm font-medium text-ink">
+        {t('Pages.Home.Infinite.NoEvents')}
+      </p>
+      <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed">
+        {t('Pages.Home.Infinite.NoEventsHint')}
+      </p>
     </div>
   );
 }

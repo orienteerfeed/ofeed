@@ -829,7 +829,7 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
         ) : null}
         {areaBounds && listEvents.length === 0 ? (
           <p className="py-4 text-sm text-ink-muted">
-            {t('Pages.Home.Infinite.NoEventsHint')}
+            {t('Pages.Home.Infinite.MapAreaEmpty')}
           </p>
         ) : null}
       </div>

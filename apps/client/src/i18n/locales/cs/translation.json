@@ -2064,7 +2064,8 @@
         "QuickLinks": "Rychlé odkazy",
         "Calendar": "Kalendář",
         "ResultsArchive": "Archiv výsledků",
-        "ForOrganizers": "Pro organizátory"
+        "ForOrganizers": "Pro organizátory",
+        "NoLiveNowHint": "V lese je teď klid. Jakmile někdo vyběhne, uvidíte tu každé ražení živě."
       },
       "Infinite": {
         "LoadingInitial": "Načítám akce...",
@@ -2077,13 +2078,14 @@
         "FoundCount": "Zobrazeno {{count}} akcí",
         "FoundCount_one": "Zobrazena {{count}} akce",
         "LoadError": "Chyba při načítání akcí: {{message}}",
-        "NoEvents": "Žádné akce nenalezeny",
-        "NoEventsHint": "Zkuste změnit filtr nebo se podívejte později.",
+        "NoEvents": "Trať je zatím prázdná",
+        "NoEventsHint": "Kontroly visí, jen závodníci ještě nedorazili. Mrkněte do jiné záložky nebo se vraťte později.",
         "MapNoCoordinates": "Pro mapové zobrazení nejsou dostupné žádné akce s platnými souřadnicemi.",
         "MapTileUnavailable": "Mapový podklad je dočasně nedostupný. Obnovte prosím stránku a zkuste to znovu.",
         "MapZoomIn": "Přiblížit",
         "MapZoomOut": "Oddálit",
-        "MapAttributionOthers": "a další"
+        "MapAttributionOthers": "a další",
+        "MapAreaEmpty": "Tady není ani jedna kontrola. Posuňte nebo oddalte mapu."
       },
       "Sections": {
         "Upcoming": "Nejbližší akce",

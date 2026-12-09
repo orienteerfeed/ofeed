@@ -5,6 +5,7 @@ import { resolveFeaturedImageUrl } from '@/lib/images';
 import { Link } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
 import { ArrowRight, Radio } from 'lucide-react';
+import { RadioControl } from './RadioControl';
 import { getEventMetaParts } from './EventListParts';
 import type { HomeEventListItem } from './types';
 
@@ -150,9 +151,12 @@ export function LiveNowPanel({ live, next, loading, t }: LiveNowPanelProps) {
             <FeaturedEvent event={next} isLive={false} t={t} />
           </>
         ) : (
-          <p className="text-sm text-ink-muted">
-            {t('Pages.Home.Infinite.NoEventsHint')}
-          </p>
+          <div className="flex min-h-[180px] flex-col items-center justify-center gap-4 text-center">
+            <RadioControl className="h-28 w-32" />
+            <p className="max-w-xs text-sm leading-relaxed text-ink-muted">
+              {t('Pages.Home.Hero.NoLiveNowHint')}
+            </p>
+          </div>
         )}
       </div>
 

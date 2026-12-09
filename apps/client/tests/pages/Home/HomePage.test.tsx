@@ -285,6 +285,11 @@ describe('HomePage', () => {
     expect(
       screen.getAllByText('Pages.Home.Infinite.NoEvents').length
     ).toBeGreaterThan(0);
+    expect(
+      within(screen.getByTestId('live-now-panel')).getByText(
+        'Pages.Home.Hero.NoLiveNowHint'
+      )
+    ).toBeInTheDocument();
     consoleError.mockRestore();
   });
 

@@ -2059,7 +2059,8 @@
         "QuickLinks": "Quick links",
         "Calendar": "Calendar",
         "ResultsArchive": "Results archive",
-        "ForOrganizers": "For organisers"
+        "ForOrganizers": "For organisers",
+        "NoLiveNowHint": "The forest is quiet right now. As soon as someone starts, every punch will show up here live."
       },
       "Infinite": {
         "LoadingInitial": "Loading events...",
@@ -2072,13 +2073,14 @@
         "FoundCount": "You found {{count}} events",
         "FoundCount_one": "You found {{count}} event",
         "LoadError": "Error loading events: {{message}}",
-        "NoEvents": "No events found",
-        "NoEventsHint": "Try changing the filter or check back later.",
+        "NoEvents": "The course is empty for now",
+        "NoEventsHint": "The controls are out, the runners just haven't shown up yet. Try another tab or check back later.",
         "MapNoCoordinates": "No events with valid coordinates are available for map view.",
         "MapTileUnavailable": "Map background is temporarily unavailable. Please reload the page and try again.",
         "MapZoomIn": "Zoom in",
         "MapZoomOut": "Zoom out",
-        "MapAttributionOthers": "and others"
+        "MapAttributionOthers": "and others",
+        "MapAreaEmpty": "Not a single control around here. Pan or zoom out the map."
       },
       "Sections": {
         "Upcoming": "Upcoming events",
