@@ -249,6 +249,26 @@ describe('EventResultsView category results', () => {
     expect(mocks.navigate).toHaveBeenCalled();
   });
 
+  it('jumps back to the results start when the class changes below it', () => {
+    const scrollTo = vi.fn();
+    vi.stubGlobal('scrollTo', scrollTo);
+    render(<EventResultsView t={t} event={event()} />);
+    // Initial render never scrolls.
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ top: -400 } as DOMRect);
+    const sidebar = screen.getByRole('navigation', {
+      name: 'Pages.Event.ClassSelect.Categories',
+    });
+    fireEvent.click(within(sidebar).getByRole('button', { name: /D21E/ }));
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: -488 });
+    rect.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
   it('shows loading, error and empty states with the class header', () => {
     mocks.results.CompetitorsByClassUpdated = { loading: true };
     const view = render(<EventResultsView t={t} event={event()} />);
