@@ -161,7 +161,7 @@ const course = [
   pointOf('radio', POINTS_IN_PART.radio1),
   pointOf('finish', POINTS_IN_PART.finish),
 ];
-const R = 46;
+const R = 72;
 const legs = [];
 for (let index = 0; index < course.length - 1; index += 1) {
   // Legs stop at the symbol outlines, as on a printed map.
@@ -170,7 +170,7 @@ for (let index = 0; index < course.length - 1; index += 1) {
   const length = Math.hypot(x2 - x1, y2 - y1);
   const ux = (x2 - x1) / length;
   const uy = (y2 - y1) / length;
-  const gap = R + 14;
+  const gap = R + 20;
   legs.push(
     `M${Math.round(x1 + ux * gap)} ${Math.round(y1 + uy * gap)}L${Math.round(x2 - ux * gap)} ${Math.round(y2 - uy * gap)}`
   );
@@ -187,9 +187,21 @@ const courseMarkup =
   `<path class="arena-scene__legs" d="${legs.join('')}"/>` +
   `<polygon points="${triangle}"/>` +
   [c1, c2].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') +
-  `<circle cx="${fx}" cy="${fy}" r="${R}"/><circle cx="${fx}" cy="${fy}" r="${R - 18}"/>` +
+  `<circle cx="${fx}" cy="${fy}" r="${R}"/><circle cx="${fx}" cy="${fy}" r="${R - 26}"/>` +
   '</g>';
-svg = svg.replace('</svg>', `${courseMarkup}</svg>`);
+// GPS live tracking: a runner dot follows the course from the start (phase 2
+// of the 9.6 s loop) through the radio controls to the finish (phase 4), in
+// step with the highlighted phases. SMIL keeps the motion on the course path;
+// CSS hides it under reduced motion.
+const runnerPath = `M${course.map(([x, y]) => `${x} ${y}`).join('L')}`;
+const runnerMarkup =
+  '<g class="arena-scene__runner">' +
+  '<circle class="arena-scene__runner-halo" r="70"/>' +
+  '<circle class="arena-scene__runner-dot" r="24"/>' +
+  `<animateMotion dur="9.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1667;0.6667;1" path="${runnerPath}"/>` +
+  '<animate attributeName="opacity" dur="9.6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1667;0.75"/>' +
+  '</g>';
+svg = svg.replace('</svg>', `${courseMarkup}${runnerMarkup}</svg>`);
 
 writeFileSync(target, `${svg.trim()}\n`);
 console.log(`Wrote ${target} (${Buffer.byteLength(svg)} bytes)`);
