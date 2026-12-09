@@ -142,8 +142,9 @@ svg = svg.replace(
 );
 
 // Orienteering course overprint (start triangle, control circles, finish
-// double circle, straight connecting legs) from the start gate through both
-// radio controls to the finish gate. Runners still use the finish corridor. Points are the gate/control positions inside
+// double circle, connecting legs) from the start gate through both radio
+// controls and the run-in control to the finish gate; the last leg runs
+// along the centre of the finish corridor. Points are the gate/control positions inside
 // each part (measured in the source drawing) moved with the layout.
 const POINTS_IN_PART = {
   start: [160, 30],
@@ -189,10 +190,41 @@ const trim = ([x1, y1], [x2, y2], startGap, endGap) => {
   ];
 };
 const GAP = R + 20;
-for (let index = 0; index < course.length - 1; index += 1) {
+// Cuts a polyline by arc length at both ends.
+const trimPolyline = (points, startGap, endGap) => {
+  const cut = (line, gap) => {
+    let remaining = gap;
+    for (let index = 0; index < line.length - 1; index += 1) {
+      const [x1, y1] = line[index];
+      const [x2, y2] = line[index + 1];
+      const length = Math.hypot(x2 - x1, y2 - y1);
+      if (remaining < length) {
+        const t = remaining / length;
+        return [
+          [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t],
+          ...line.slice(index + 1),
+        ];
+      }
+      remaining -= length;
+    }
+    return line.slice(-1);
+  };
+  return cut(cut(points, startGap).reverse(), endGap).reverse();
+};
+
+// Straight legs between the start and the controls; from the last control
+// the leg follows the centre of the finish corridor to the finish.
+for (let index = 0; index < course.length - 2; index += 1) {
   const [a, b] = trim(course[index], course[index + 1], GAP, GAP);
   legs.push(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`);
 }
+legs.push(
+  trimPolyline(corridor, GAP, GAP)
+    .map(
+      ([x, y], index) => `${index ? 'L' : 'M'}${Math.round(x)} ${Math.round(y)}`
+    )
+    .join('')
+);
 const [[sx, sy], ...rest] = course;
 const controls = rest.slice(0, -1);
 const [fx, fy] = course.at(-1);
