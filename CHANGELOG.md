@@ -26,6 +26,13 @@ and this project adheres to
 
 ### Fixed
 
+- Run the local development database on MariaDB 11.4 (LTS) in a named Docker
+  volume instead of `mysql:latest` with a host bind mount, which failed
+  migrations on current MySQL (`MD5()` missing) and on case-insensitive macOS
+  and Windows file systems. Existing `./mysql-data` contents are not migrated.
+  CI now applies all migrations and checks schema drift on MariaDB 11.4 and
+  `mariadb:latest`.
+
 - Log GraphQL and network errors again with Apollo Client 4, keep the shared
   notification defaults unchanged when settings are toggled, and make
   `useFormField` report use outside a form field. Fixes #710.
