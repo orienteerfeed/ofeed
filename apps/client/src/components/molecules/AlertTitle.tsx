@@ -13,7 +13,7 @@ export const AlertTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ShadAlertTitle
     ref={ref}
-    className={cn('mb-1 font-medium leading-none tracking-tight', className)}
+    className={cn('font-semibold leading-snug text-ink', className)}
     {...props}
   />
 ));
