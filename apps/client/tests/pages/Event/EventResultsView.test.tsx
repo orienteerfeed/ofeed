@@ -337,8 +337,20 @@ describe('EventResultsView club results', () => {
       screen.getByText('Pages.Event.Results.RunnersCount:2')
     ).toBeInTheDocument();
 
-    // Club picker sheet.
-    fireEvent.click(screen.getByRole('button', { name: /SK Praga/ }));
+    // Desktop club sidebar, same as the category sidebar.
+    const clubSidebar = screen.getByRole('navigation', {
+      name: 'Pages.Event.Tabs.Club',
+    });
+    expect(
+      within(clubSidebar).getByRole('button', { name: /SK Praga/ })
+    ).toHaveAttribute('aria-current', 'true');
+
+    // Mobile club picker sheet.
+    const sheetTrigger = screen
+      .getAllByRole('button', { name: /SK Praga/ })
+      .find(button => button.getAttribute('aria-haspopup') === 'dialog');
+    if (!sheetTrigger) throw new Error('Club sheet trigger not rendered');
+    fireEvent.click(sheetTrigger);
     const dialog = screen.getByRole('dialog');
     expect(
       within(dialog).getByRole('button', { name: /SK Praga/ })

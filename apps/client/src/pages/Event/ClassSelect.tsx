@@ -262,6 +262,8 @@ interface ClassListProps {
   /** Competitor count of the selected class, when the results view knows it. */
   selectedCount?: number | null;
   className?: string;
+  /** Heading and accessible name; defaults to "Categories" (clubs reuse it). */
+  title?: string;
 }
 
 const DRAG_THRESHOLD_PX = 5;
@@ -399,7 +401,7 @@ const normalizeClassName = (value: string): string =>
     .replace(/\p{Diacritic}/gu, '')
     .toLocaleLowerCase();
 
-/** Desktop category list with a filter, as in the results design. */
+/** Desktop category (or club) list with a filter, as in the results design. */
 const SIDEBAR_DESKTOP_QUERY = '(min-width: 64rem)';
 const SIDEBAR_BOTTOM_GAP_PX = 24;
 const SIDEBAR_MIN_HEIGHT_PX = 240;
@@ -410,8 +412,10 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
   onClassChange,
   selectedCount,
   className,
+  title,
 }) => {
   const { t } = useTranslation();
+  const heading = title ?? t('Pages.Event.ClassSelect.Categories');
   const [filter, setFilter] = useState('');
   const listRef = useRef<HTMLUListElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -475,11 +479,11 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
   return (
     <nav
       ref={navRef}
-      aria-label={t('Pages.Event.ClassSelect.Categories')}
+      aria-label={heading}
       className={cn('flex min-h-0 flex-col gap-2', className)}
     >
       <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-        {t('Pages.Event.ClassSelect.Categories')}
+        {heading}
       </h2>
       <div className="relative">
         <Search
