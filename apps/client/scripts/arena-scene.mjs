@@ -104,14 +104,14 @@ const LAYOUT = {
   // edge. The forest is enlarged (uniformly) so it reaches the text column.
   forest: { x: 2380, y: 0, scale: 1.2 },
   radio: { x: 2950, y: 290 },
-  finish: { x: 2380, y: 700 },
-  start: { x: 3150, y: 640 },
-  // Arena area along the bottom edge: entries, the arena, the IT centre and
-  // the results next to the finish.
+  finish: { x: 2380, y: 800 },
+  start: { x: 3150, y: 760 },
+  // Arena area along the bottom edge: entries, the arena with the results
+  // screen above it, and the IT centre.
   entries: { x: 130, bottom: SCENE_HEIGHT - 30 },
   arena: { x: 760, bottom: SCENE_HEIGHT - 70 },
   it: { x: 1500, bottom: SCENE_HEIGHT - 20 },
-  results: { x: 1960, bottom: SCENE_HEIGHT - 60 },
+  results: { x: 960, bottom: 1230 },
 };
 
 const translateFor = part => {
@@ -189,19 +189,160 @@ const courseMarkup =
   [c1, c2].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') +
   `<circle cx="${fx}" cy="${fy}" r="${R}"/><circle cx="${fx}" cy="${fy}" r="${R - 26}"/>` +
   '</g>';
-// GPS live tracking: a runner dot follows the course from the start (phase 2
-// of the 9.6 s loop) through the radio controls to the finish (phase 4), in
-// step with the highlighted phases. SMIL keeps the motion on the course path;
-// CSS hides it under reduced motion.
-const runnerPath = `M${course.map(([x, y]) => `${x} ${y}`).join('L')}`;
-const runnerMarkup =
-  '<g class="arena-scene__runner">' +
-  '<circle class="arena-scene__runner-halo" r="70"/>' +
-  '<circle class="arena-scene__runner-dot" r="24"/>' +
-  `<animateMotion dur="9.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1667;0.6667;1" path="${runnerPath}"/>` +
-  '<animate attributeName="opacity" dur="9.6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1667;0.75"/>' +
-  '</g>';
-svg = svg.replace('</svg>', `${courseMarkup}${runnerMarkup}</svg>`);
+// GPS live tracking. Runners start at a fixed interval in an endless loop.
+// Each one follows its own wandering GPS trace (deterministic noise) that
+// passes exactly through every control, and a split bubble (loss "+" or
+// gain "−" against the leader) pops up at each control and at the finish.
+// SMIL moves the runners along their traces; CSS hides everything under
+// reduced motion.
+const LOOP_SECONDS = 12;
+const START_INTERVAL_SECONDS = 3;
+const RUNNERS = [
+  { seed: 11, run: 7.2, splits: ['+0:04', '−0:06', '+0:09'] },
+  { seed: 23, run: 6.6, splits: ['−0:03', '−0:08', '−0:12'] },
+  { seed: 37, run: 8.0, splits: ['+0:11', '+0:15', '+0:27'] },
+  { seed: 53, run: 7.6, splits: ['+0:02', '−0:01', '+0:05'] },
+];
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Points of one GPS trace: wobble perpendicular to each leg, zero at the
+// controls so the trace always hits them.
+function tracePoints(seed) {
+  const random = rng(seed);
+  const points = [course[0]];
+  for (let leg = 0; leg < course.length - 1; leg += 1) {
+    const [x1, y1] = course[leg];
+    const [x2, y2] = course[leg + 1];
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    const nx = -(y2 - y1) / length;
+    const ny = (x2 - x1) / length;
+    const steps = Math.max(3, Math.round(length / 110));
+    const sweep = (random() * 2 - 1) * Math.min(130, length * 0.16);
+    for (let step = 1; step < steps; step += 1) {
+      const t = step / steps;
+      const envelope = Math.sin(Math.PI * t);
+      const offset = (sweep + (random() * 2 - 1) * 45) * envelope;
+      points.push([
+        x1 + (x2 - x1) * t + nx * offset,
+        y1 + (y2 - y1) * t + ny * offset,
+      ]);
+    }
+    points.push(course[leg + 1]);
+  }
+  return points;
+}
+
+// Catmull-Rom spline through the points as cubic Béziers.
+function smoothSegments(points) {
+  const at = index => points[Math.max(0, Math.min(points.length - 1, index))];
+  const segments = [];
+  for (let index = 0; index < points.length - 1; index += 1) {
+    const p0 = at(index - 1);
+    const p1 = at(index);
+    const p2 = at(index + 1);
+    const p3 = at(index + 2);
+    segments.push([
+      p1,
+      [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6],
+      [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6],
+      p2,
+    ]);
+  }
+  return segments;
+}
+
+function bezierLength([p0, c1, c2, p3]) {
+  let length = 0;
+  let previous = p0;
+  for (let step = 1; step <= 24; step += 1) {
+    const t = step / 24;
+    const u = 1 - t;
+    const point = [0, 1].map(
+      axis =>
+        u * u * u * p0[axis] +
+        3 * u * u * t * c1[axis] +
+        3 * u * t * t * c2[axis] +
+        t * t * t * p3[axis]
+    );
+    length += Math.hypot(point[0] - previous[0], point[1] - previous[1]);
+    previous = point;
+  }
+  return length;
+}
+
+const round = value => Math.round(value);
+const fraction = value => Number(value.toFixed(4));
+
+const tracking = RUNNERS.map((runner, index) => {
+  const points = tracePoints(runner.seed);
+  const segments = smoothSegments(points);
+  const path =
+    `M${round(points[0][0])} ${round(points[0][1])}` +
+    segments
+      .map(
+        ([, c1, c2, p]) =>
+          `C${round(c1[0])} ${round(c1[1])} ${round(c2[0])} ${round(c2[1])} ${round(p[0])} ${round(p[1])}`
+      )
+      .join('');
+  const lengths = segments.map(bezierLength);
+  const total = lengths.reduce((sum, value) => sum + value, 0);
+  const runFraction = runner.run / LOOP_SECONDS;
+  const begin = `-${index * START_INTERVAL_SECONDS}s`;
+  const timing = `dur="${LOOP_SECONDS}s" begin="${begin}" repeatCount="indefinite"`;
+
+  // Times at which the runner reaches each control and the finish.
+  const arrivals = [];
+  let travelled = 0;
+  for (let segment = 0; segment < segments.length; segment += 1) {
+    travelled += lengths[segment];
+    const end = segments[segment][3];
+    if (course.slice(1).some(([x, y]) => x === end[0] && y === end[1])) {
+      arrivals.push(fraction((travelled / total) * runFraction));
+    }
+  }
+
+  const runnerMarkup =
+    `<g class="arena-scene__runner arena-scene__runner--${index + 1}" opacity="0">` +
+    '<circle class="arena-scene__runner-halo" r="62"/>' +
+    '<circle class="arena-scene__runner-dot" r="22"/>' +
+    `<animateMotion ${timing} calcMode="linear" keyPoints="0;1;1" keyTimes="0;${fraction(runFraction)};1" path="${path}"/>` +
+    `<animate attributeName="opacity" ${timing} calcMode="discrete" values="1;0" keyTimes="0;${fraction(runFraction + 0.02)}"/>` +
+    '</g>';
+
+  const bubbles = arrivals
+    .map((arrival, control) => {
+      const [x, y] = course[control + 1];
+      const split = runner.splits[control];
+      const kind = split.startsWith('+') ? 'loss' : 'gain';
+      // Above the control, or below it near the top edge (which can be clipped).
+      const shown = Math.min(arrival + 0.12, 0.999);
+      return (
+        `<g class="arena-scene__split arena-scene__split--${kind}" opacity="0" transform="translate(${x + 120} ${y < 600 ? y + 130 : y - 120})">` +
+        '<rect x="-135" y="-52" width="270" height="104" rx="52"/>' +
+        `<text text-anchor="middle" dominant-baseline="central">${split}</text>` +
+        `<animate attributeName="opacity" ${timing} calcMode="discrete" values="0;1;0" keyTimes="0;${arrival};${fraction(shown)}"/>` +
+        '</g>'
+      );
+    })
+    .join('');
+
+  return runnerMarkup + bubbles;
+}).join('');
+
+svg = svg.replace(
+  '</svg>',
+  `${courseMarkup}<g class="arena-scene__tracking">${tracking}</g></svg>`
+);
 
 writeFileSync(target, `${svg.trim()}\n`);
 console.log(`Wrote ${target} (${Buffer.byteLength(svg)} bytes)`);

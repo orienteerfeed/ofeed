@@ -119,7 +119,11 @@ changes, so they are out of scope for this change:
   without changing the panel size, as a decorative loop (`aria-hidden`, theme
   colours, lazily loaded): race phases light up in order (entries, start,
   radio controls, finish, IT centre, results) with a caption, radio controls
-  broadcast, and the scene is static under `prefers-reduced-motion`. Empty
+  broadcast, a course overprint joins start, controls and finish over faint
+  contours, and differently coloured GPS-tracked runners start at an interval
+  in a loop, wander between controls but pass through each one, and pop a
+  split bubble (loss/gain) at every control and the finish. The scene is
+  static under `prefers-reduced-motion`. Empty
   event lists show the radio control from the same drawing.
 - AC-04b: the event detail header shows a "QR" badge next to the date; it
   opens a popover (desktop) or bottom sheet (mobile) with a QR code of the
