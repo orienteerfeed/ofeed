@@ -478,7 +478,12 @@
         "LiveUpdated": "En direct · mis à jour {{ago}}",
         "Updated": "Mis à jour {{ago}}",
         "FinishedOf": "{{finished}} arrivés sur {{total}}",
-        "Print": "Imprimer"
+        "Print": "Imprimer",
+        "PrintReport": {
+          "Title": "Résultats",
+          "PrintedAt": "Imprimé le {{date}}",
+          "Source": "Résultats en ligne : {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Tous",

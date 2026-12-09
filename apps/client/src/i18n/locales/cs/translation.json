@@ -1540,7 +1540,12 @@
         "LiveUpdated": "Živě · aktualizováno {{ago}}",
         "Updated": "Aktualizováno {{ago}}",
         "FinishedOf": "{{finished}} v cíli z {{total}}",
-        "Print": "Tisk"
+        "Print": "Tisk",
+        "PrintReport": {
+          "Title": "Výsledky",
+          "PrintedAt": "Vytištěno {{date}}",
+          "Source": "Online výsledky: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Všichni",

@@ -498,7 +498,7 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
       {/* Scrolls on its own when the sidebar is capped to the viewport. */}
       <ul
         ref={listRef}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pr-1 [scrollbar-color:var(--line-strong)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-line-strong [&::-webkit-scrollbar-track]:bg-transparent"
       >
         {visible.map(classItem => {
           const isSelected = classItem.id === selectedClass;

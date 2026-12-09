@@ -1538,7 +1538,12 @@
         "LiveUpdated": "Live · updated {{ago}}",
         "Updated": "Updated {{ago}}",
         "FinishedOf": "{{finished}} of {{total}} finished",
-        "Print": "Print"
+        "Print": "Print",
+        "PrintReport": {
+          "Title": "Results",
+          "PrintedAt": "Printed {{date}}",
+          "Source": "Live results: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "All",

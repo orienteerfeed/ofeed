@@ -1,0 +1,135 @@
+/* Print-only results report. It is portalled to <body>; while it exists the
+   print output contains nothing else (no app shell, controls or page
+   graphics). Raw CSS because print layout (pt units, @page, table breaks)
+   is outside the Tailwind screen utilities. */
+
+.print-report {
+  display: none;
+}
+
+@page {
+  margin: 14mm 12mm;
+  size: A4;
+}
+
+@media print {
+  body:has(> .print-report) > :not(.print-report) {
+    display: none !important;
+  }
+
+  body:has(> .print-report) {
+    background: #fff !important;
+  }
+
+  .print-report {
+    color: #111;
+    display: block;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  .print-report__header {
+    border-bottom: 1.5pt solid #111;
+    margin-bottom: 10pt;
+    padding-bottom: 8pt;
+  }
+
+  .print-report__brand {
+    align-items: center;
+    color: #555;
+    display: flex;
+    font-size: 8pt;
+    justify-content: space-between;
+    margin-bottom: 8pt;
+  }
+
+  .print-report__brand svg,
+  .print-report__brand [class*='text-'] {
+    color: #111;
+  }
+
+  .print-report__event {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0 0 3pt;
+  }
+
+  .print-report__meta {
+    color: #444;
+    font-size: 9.5pt;
+    margin: 0;
+  }
+
+  .print-report__class {
+    align-items: baseline;
+    display: flex;
+    gap: 10pt;
+    margin-bottom: 6pt;
+  }
+
+  .print-report__class h2 {
+    font-size: 15pt;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .print-report__class p {
+    color: #444;
+    margin: 0;
+  }
+
+  .print-report__table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .print-report__table thead {
+    display: table-header-group;
+  }
+
+  .print-report__table th {
+    border-bottom: 1pt solid #111;
+    color: #444;
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 3pt 4pt;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .print-report__table td {
+    border-bottom: 0.5pt solid #ccc;
+    padding: 3pt 4pt;
+    vertical-align: top;
+  }
+
+  .print-report__table tr {
+    break-inside: avoid;
+  }
+
+  .print-report__table tr[data-muted] td {
+    color: #666;
+  }
+
+  .print-report__num {
+    font-variant-numeric: tabular-nums;
+    text-align: right !important;
+    white-space: nowrap;
+  }
+
+  .print-report__rank,
+  .print-report__name,
+  .print-report__result {
+    font-weight: 700;
+  }
+
+  .print-report__footer {
+    border-top: 0.5pt solid #ccc;
+    color: #666;
+    font-size: 7.5pt;
+    margin-top: 10pt;
+    padding-top: 4pt;
+  }
+}

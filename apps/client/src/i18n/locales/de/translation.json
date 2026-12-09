@@ -1633,7 +1633,12 @@
         "LiveUpdated": "Live · aktualisiert {{ago}}",
         "Updated": "Aktualisiert {{ago}}",
         "FinishedOf": "{{finished}} von {{total}} im Ziel",
-        "Print": "Drucken"
+        "Print": "Drucken",
+        "PrintReport": {
+          "Title": "Ergebnisse",
+          "PrintedAt": "Gedruckt {{date}}",
+          "Source": "Online-Ergebnisse: {{url}}"
+        }
       },
       "Settings": {
         "Loading": "Loading event settings",

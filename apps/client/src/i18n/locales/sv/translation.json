@@ -1538,7 +1538,12 @@
         "LiveUpdated": "Live · uppdaterat {{ago}}",
         "Updated": "Uppdaterat {{ago}}",
         "FinishedOf": "{{finished}} av {{total}} i mål",
-        "Print": "Skriv ut"
+        "Print": "Skriv ut",
+        "PrintReport": {
+          "Title": "Resultat",
+          "PrintedAt": "Utskrivet {{date}}",
+          "Source": "Resultat online: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Alla",

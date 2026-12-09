@@ -50,6 +50,10 @@ import { ResultsViewport } from './ResultsViewport';
 import { useRetainedResultData } from './useRetainedResultData';
 import { MobileClubName } from './MobileClubName';
 import {
+  CategoryPrintReport,
+  type CategoryPrintRow,
+} from './CategoryPrintReport';
+import {
   compareByStatusPriorityThenName,
   formatResultListRank,
   getResultStatusDisplay,
@@ -710,6 +714,7 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
             <CategoryResultsView
               key={`${event.id}:${selectedClassId}`}
               t={t}
+              event={event}
               eventId={event.id}
               classId={selectedClassId}
               classInfo={currentClass}
@@ -792,6 +797,8 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
 interface CategoryResultsViewProps {
   t: TFunction;
   eventId: string;
+  /** Event facts for the print-only report header. */
+  event: Event;
   classId: number;
   /** Course facts shown in the class header (length, controls). */
   classInfo?: EventClass | undefined;
@@ -808,6 +815,7 @@ interface CategoryResultsViewProps {
 
 const CategoryResultsView = ({
   t,
+  event,
   classId,
   classInfo,
   isLiveEvent = false,
@@ -1065,8 +1073,41 @@ const CategoryResultsView = ({
     }
   }
 
+  // Static rows for the print-only report (no live running times).
+  const printRows: CategoryPrintRow[] = competitors.map(competitor => {
+    const hasTime =
+      competitor.status === 'OK' &&
+      competitor.time !== undefined &&
+      competitor.time !== null;
+    return {
+      id: competitor.id,
+      rank: formatResultListRank(competitor.position, resultListMode),
+      name: `${competitor.lastname} ${competitor.firstname}`.trim(),
+      club: competitor.organisation ?? '',
+      start: competitor.startTime ? formatTimeToHms(competitor.startTime) : '',
+      result: hasTime
+        ? formatSecondsToTime(competitor.time as number)
+        : t(`Favorites.Status.${competitor.status}`, {
+            defaultValue: competitor.status,
+          }),
+      loss:
+        hasTime && competitor.loss && competitor.loss > 0
+          ? `+${formatSecondsToTime(competitor.loss)}`
+          : '',
+      muted: !hasTime,
+    };
+  });
+
   return (
     <div className="flex flex-col gap-3">
+      <CategoryPrintReport
+        t={t}
+        event={event}
+        classInfo={classInfo}
+        className={categoryName}
+        rows={printRows}
+        showTimeLoss={showTimeLoss}
+      />
       {header}
       <ResultsViewport error={error} className="overflow-hidden">
         <div className={mobileResultsTableClassName}>

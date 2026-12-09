@@ -1538,7 +1538,12 @@
         "LiveUpdated": "En directo · actualizado {{ago}}",
         "Updated": "Actualizado {{ago}}",
         "FinishedOf": "{{finished}} de {{total}} en meta",
-        "Print": "Imprimir"
+        "Print": "Imprimir",
+        "PrintReport": {
+          "Title": "Resultados",
+          "PrintedAt": "Impreso {{date}}",
+          "Source": "Resultados en línea: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Todos",
