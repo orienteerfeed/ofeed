@@ -328,6 +328,10 @@ const normalizeClassName = (value: string): string =>
     .toLocaleLowerCase();
 
 /** Desktop category list with a filter, as in the results design. */
+const SIDEBAR_DESKTOP_QUERY = '(min-width: 64rem)';
+const SIDEBAR_BOTTOM_GAP_PX = 24;
+const SIDEBAR_MIN_HEIGHT_PX = 240;
+
 export const ClassSidebar: React.FC<ClassListProps> = ({
   classes,
   selectedClass,
@@ -338,6 +342,42 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
   const { t } = useTranslation();
   const [filter, setFilter] = useState('');
   const listRef = useRef<HTMLUListElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  // On desktop the sidebar is sticky; cap its height to the space between its
+  // current top edge and the bottom of the window so it never extends the
+  // page (its list scrolls instead).
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const desktop = window.matchMedia(SIDEBAR_DESKTOP_QUERY);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!desktop.matches) {
+        nav.style.maxHeight = '';
+        return;
+      }
+      const stickyTop = Number.parseFloat(getComputedStyle(nav).top) || 0;
+      const top = Math.max(nav.getBoundingClientRect().top, stickyTop);
+      const available = window.innerHeight - top - SIDEBAR_BOTTOM_GAP_PX;
+      nav.style.maxHeight = `${Math.max(SIDEBAR_MIN_HEIGHT_PX, available)}px`;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    desktop.addEventListener('change', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      desktop.removeEventListener('change', schedule);
+      nav.style.maxHeight = '';
+    };
+  }, []);
   const query = normalizeClassName(filter.trim());
   const visible = query
     ? classes.filter(classItem =>
@@ -362,6 +402,7 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
 
   return (
     <nav
+      ref={navRef}
       aria-label={t('Pages.Event.ClassSelect.Categories')}
       className={cn('flex min-h-0 flex-col gap-2', className)}
     >

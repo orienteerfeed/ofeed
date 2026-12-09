@@ -693,7 +693,7 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
               selectedClass={selectedClassId}
               onClassChange={handleClassIdChange}
               selectedCount={categoryCompetitorsCount || null}
-              className="no-print hidden lg:sticky lg:top-22 lg:flex lg:max-h-[calc(100dvh-7rem)] lg:self-start"
+              className="no-print hidden lg:sticky lg:top-22 lg:flex lg:self-start"
             />
           )}
           <div className="flex min-w-0 flex-col gap-3">
