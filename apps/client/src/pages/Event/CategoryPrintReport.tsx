@@ -2,6 +2,7 @@ import { BrandLogo } from '@/components/atoms';
 import { formatDateTime, formatDateWithDay, getLocaleKey } from '@/lib/date';
 import type { Event, EventClass } from '@/types/event';
 import type { TFunction } from 'i18next';
+import { QRCodeSVG } from 'qrcode.react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import './CategoryPrintReport.css';
@@ -88,6 +89,17 @@ export function CategoryPrintReport({
       aria-hidden="true"
     >
       <header className="print-report__header">
+        {sourceUrl && (
+          // Small QR code to this class's live results, top right.
+          <QRCodeSVG
+            value={sourceUrl}
+            size={72}
+            level="M"
+            marginSize={0}
+            className="print-report__qr"
+            data-testid="category-print-qr"
+          />
+        )}
         <div className="print-report__brand">
           <BrandLogo size="sm" />
           <span>

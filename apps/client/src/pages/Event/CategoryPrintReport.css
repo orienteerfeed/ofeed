@@ -32,6 +32,16 @@
     border-bottom: 1.5pt solid #111;
     margin-bottom: 10pt;
     padding-bottom: 8pt;
+    padding-right: 26mm;
+    position: relative;
+  }
+
+  .print-report__qr {
+    height: 20mm;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 20mm;
   }
 
   .print-report__brand {

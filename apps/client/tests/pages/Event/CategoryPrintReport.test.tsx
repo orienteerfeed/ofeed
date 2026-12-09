@@ -82,5 +82,9 @@ describe('CategoryPrintReport', () => {
       scope.getByText('Favorites.Status.MissingPunch').closest('tr')
     ).toHaveAttribute('data-muted', 'true');
     expect(scope.getAllByRole('row', { hidden: true })).toHaveLength(3);
+    // QR code to this class's live results in the header.
+    expect(
+      (report as HTMLElement).querySelector('[data-testid="category-print-qr"]')
+    ).not.toBeNull();
   });
 });
