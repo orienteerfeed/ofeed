@@ -247,8 +247,7 @@
     ]
   },
   "env": {
-    "NODE_ENV": "development",
-    "DISABLE_TELEMETRY": "1"
+    "NODE_ENV": "development"
   },
   "worktree": {
     "baseRef": "head"
