@@ -24,6 +24,10 @@ and this project adheres to
 
 - Show provider logos and localized sign-in labels on the sign-in page.
 
+- Sign new accounts in automatically after registration in the web client,
+  using the regular sign-in and device session; fall back to the sign-in page
+  with an "account created" notice when that fails. Refs #718.
+
 - Open competitor favorites from the event actions after the first selection.
   Tap a competitor's name on mobile to manage favorites without widening the
   results table. Refs #293.

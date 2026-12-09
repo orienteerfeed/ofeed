@@ -649,6 +649,10 @@
         "PasswordReset": "Passwort zurücksetzen",
         "VerifyEmail": "E-Mail-Bestätigung",
         "Sso": "Externe Anmeldung"
+      },
+      "SignUpPage": {
+        "AccountCreated": "Konto erstellt",
+        "SignInToContinue": "Melde dich an, um fortzufahren."
       }
     },
     "Profile": {

@@ -642,7 +642,9 @@
       "SignUpPage": {
         "AlreadyHaveAnAccount": "Už máš účet?",
         "CreateAccount": "Vytvořit účet",
-        "CreatingAccount": "Vytvářím účet..."
+        "CreatingAccount": "Vytvářím účet...",
+        "AccountCreated": "Účet byl vytvořen",
+        "SignInToContinue": "Pro pokračování se přihlaste."
       },
       "VerifyEmailPage": {
         "Verifying": "Ověřuji e-mail",

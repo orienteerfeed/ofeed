@@ -632,7 +632,9 @@
       "SignUpPage": {
         "AlreadyHaveAnAccount": "Har du redan ett konto?",
         "CreateAccount": "Skapa konto",
-        "CreatingAccount": "Skapar konto…"
+        "CreatingAccount": "Skapar konto…",
+        "AccountCreated": "Konto skapat",
+        "SignInToContinue": "Logga in för att fortsätta."
       },
       "VerifyEmailPage": {
         "Verifying": "Verifierar e-post",

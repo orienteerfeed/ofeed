@@ -252,6 +252,10 @@
         "PasswordReset": "Réinitialisation du mot de passe",
         "VerifyEmail": "Vérification de l’e-mail",
         "Sso": "Connexion externe"
+      },
+      "SignUpPage": {
+        "AccountCreated": "Compte créé",
+        "SignInToContinue": "Connectez-vous pour continuer."
       }
     },
     "Admin": {
