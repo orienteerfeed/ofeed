@@ -142,8 +142,8 @@ svg = svg.replace(
 );
 
 // Orienteering course overprint (start triangle, control circles, finish
-// double circle, connecting legs) from the start gate through both radio
-// controls and the marked finish corridor to the finish gate. Points are the gate/control positions inside
+// double circle, straight connecting legs) from the start gate through both
+// radio controls to the finish gate. Runners still use the finish corridor. Points are the gate/control positions inside
 // each part (measured in the source drawing) moved with the layout.
 const POINTS_IN_PART = {
   start: [160, 30],
@@ -151,10 +151,11 @@ const POINTS_IN_PART = {
   radio2: [395, 63],
   radio1: [57, 144],
 };
-// Centre line of the fenced finish corridor in the finish part, from where it
-// leaves the forest to the finish gate (measured on the source drawing).
+// Centre line of the fenced finish corridor in the finish part, from the last
+// control at its entry to the finish gate (measured on the source drawing).
 const FINISH_CORRIDOR = [
-  [338, 42],
+  // Last control: the control flag drawn at the corridor entry.
+  [283, 77],
   [258, 112],
   [188, 192],
   [148, 262],
@@ -172,6 +173,7 @@ const course = [
   pointOf('start', POINTS_IN_PART.start),
   pointOf('radio', POINTS_IN_PART.radio2),
   pointOf('radio', POINTS_IN_PART.radio1),
+  corridor[0],
   corridor.at(-1),
 ];
 const R = 72;
@@ -187,23 +189,13 @@ const trim = ([x1, y1], [x2, y2], startGap, endGap) => {
   ];
 };
 const GAP = R + 20;
-for (let index = 0; index < 2; index += 1) {
+for (let index = 0; index < course.length - 1; index += 1) {
   const [a, b] = trim(course[index], course[index + 1], GAP, GAP);
   legs.push(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`);
 }
-// Last control to the corridor, then the marked route along the corridor to
-// the finish.
-const [toCorridor] = trim(course[2], corridor[0], GAP, 0);
-const [, beforeFinish] = trim(corridor.at(-2), corridor.at(-1), 0, GAP);
-legs.push(
-  `M${toCorridor[0]} ${toCorridor[1]}` +
-    corridor
-      .slice(0, -1)
-      .map(([x, y]) => `L${Math.round(x)} ${Math.round(y)}`)
-      .join('') +
-    `L${beforeFinish[0]} ${beforeFinish[1]}`
-);
-const [[sx, sy], c1, c2, [fx, fy]] = course;
+const [[sx, sy], ...rest] = course;
+const controls = rest.slice(0, -1);
+const [fx, fy] = course.at(-1);
 const triangle = [0, 120, 240]
   .map(angle => {
     const rad = ((angle - 90) * Math.PI) / 180;
@@ -214,7 +206,7 @@ const courseMarkup =
   '<g class="arena-scene__course">' +
   `<path class="arena-scene__legs" d="${legs.join('')}"/>` +
   `<polygon points="${triangle}"/>` +
-  [c1, c2].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') +
+  controls.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') +
   `<circle cx="${fx}" cy="${fy}" r="${R}"/><circle cx="${fx}" cy="${fy}" r="${R - 26}"/>` +
   '</g>';
 // GPS live tracking. Runners start at a fixed interval in an endless loop.
@@ -227,10 +219,10 @@ const courseMarkup =
 const LOOP_SECONDS = 12;
 const START_INTERVAL_SECONDS = 3;
 const RUNNERS = [
-  { seed: 11, run: 7.2, splits: ['+0:04', '−0:06', '+0:09'] },
-  { seed: 23, run: 6.6, splits: ['−0:03', '−0:08', '−0:12'] },
-  { seed: 37, run: 8.0, splits: ['+0:11', '+0:15', '+0:27'] },
-  { seed: 53, run: 7.6, splits: ['+0:02', '−0:01', '+0:05'] },
+  { seed: 11, run: 7.2, splits: ['+0:04', '−0:06', '+0:03', '+0:09'] },
+  { seed: 23, run: 6.6, splits: ['−0:03', '−0:08', '−0:10', '−0:12'] },
+  { seed: 37, run: 8.0, splits: ['+0:11', '+0:15', '+0:22', '+0:27'] },
+  { seed: 53, run: 7.6, splits: ['+0:02', '−0:01', '+0:01', '+0:05'] },
 ];
 
 function rng(seed) {
@@ -248,9 +240,9 @@ function rng(seed) {
 // controls so the trace always hits them.
 function tracePoints(seed) {
   const random = rng(seed);
-  // Free running from the start to the corridor; everyone then follows the
-  // same corridor line to the finish.
-  const waypoints = [course[0], course[1], course[2], corridor[0]];
+  // Free running from the start to the last control at the corridor entry;
+  // everyone then follows the same corridor line to the finish.
+  const waypoints = course.slice(0, -1);
   const points = [waypoints[0]];
   for (let leg = 0; leg < waypoints.length - 1; leg += 1) {
     const [x1, y1] = waypoints[leg];
