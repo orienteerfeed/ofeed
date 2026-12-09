@@ -35,7 +35,7 @@ export const HomePage: React.FC = () => {
               id="home-claim"
               className="text-[34px] leading-[1.05] font-bold tracking-tight text-balance md:text-5xl xl:text-[56px]"
             >
-              {t('Pages.Home.Hero.Claim')}
+              {t('Pages.Home.Hero.Headline')}
             </h1>
             <p className="max-w-xl text-base text-ink-muted md:text-lg">
               {t('Pages.Home.Hero.Subtitle')}

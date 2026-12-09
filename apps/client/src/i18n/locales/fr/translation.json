@@ -1529,6 +1529,7 @@
     "Home": {
       "Hero": {
         "Claim": "Chaque poinçon. Chaque changement. En direct.",
+        "Headline": "Événements sportifs en direct",
         "LiveNow": "En direct",
         "NoLiveNow": "Aucun événement en direct pour le moment",
         "NextEvent": "Prochain événement",

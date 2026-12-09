@@ -140,11 +140,14 @@ afterEach(() => {
 });
 
 describe('HomePage', () => {
-  it('shows the claim, LIVE events first, then upcoming and recent', async () => {
+  it('shows the headline, LIVE events first, then upcoming and recent', async () => {
     await renderWithRouter(<HomePage />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Pages.Home.Hero.Claim' })
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Pages.Home.Hero.Headline',
+      })
     ).toBeInTheDocument();
     expect(screen.getByText('Pages.Home.Hero.Subtitle')).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /forest/i })).toBeNull();

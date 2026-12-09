@@ -47,7 +47,9 @@ and similarity risks are recorded on the `Brand Exploration` page.
 The primary message is live synchronization of the whole event in one place,
 not only results or splits: results, splits, online punches, late entries,
 start-list changes, card changes, organizer announcements and event
-management. The landing claim is "Každé ražení. Každá změna. Živě." with the existing
+management. The landing headline is "Sportovní akce v živém přenosu"
+(`Pages.Home.Hero.Headline`); the claim "Každé ražení. Každá změna. Živě."
+stays on the sign-in and registration panel. The headline keeps the existing
 subtitle (`Pages.Home.Hero.Subtitle`). Data freshness and sync state are
 always visible (synchronized, reconnecting, stale).
 
