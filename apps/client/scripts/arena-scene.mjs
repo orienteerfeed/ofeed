@@ -212,19 +212,17 @@ const trimPolyline = (points, startGap, endGap) => {
   return cut(cut(points, startGap).reverse(), endGap).reverse();
 };
 
-// Straight legs between the start and the controls; from the last control
-// the leg follows the centre of the finish corridor to the finish.
+// Solid straight legs from the start to the run-in control; from there the
+// dashed marked route follows the centre of the finish corridor.
 for (let index = 0; index < course.length - 2; index += 1) {
   const [a, b] = trim(course[index], course[index + 1], GAP, GAP);
   legs.push(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`);
 }
-legs.push(
-  trimPolyline(corridor, GAP, GAP)
-    .map(
-      ([x, y], index) => `${index ? 'L' : 'M'}${Math.round(x)} ${Math.round(y)}`
-    )
-    .join('')
-);
+const runIn = trimPolyline(corridor, GAP, GAP)
+  .map(
+    ([x, y], index) => `${index ? 'L' : 'M'}${Math.round(x)} ${Math.round(y)}`
+  )
+  .join('');
 const [[sx, sy], ...rest] = course;
 const controls = rest.slice(0, -1);
 const [fx, fy] = course.at(-1);
@@ -237,6 +235,7 @@ const triangle = [0, 120, 240]
 const courseMarkup =
   '<g class="arena-scene__course">' +
   `<path class="arena-scene__legs" d="${legs.join('')}"/>` +
+  `<path class="arena-scene__route" d="${runIn}"/>` +
   `<polygon points="${triangle}"/>` +
   controls.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') +
   `<circle cx="${fx}" cy="${fy}" r="${R}"/><circle cx="${fx}" cy="${fy}" r="${R - 26}"/>` +

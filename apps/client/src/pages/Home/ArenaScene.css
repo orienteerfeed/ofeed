@@ -51,8 +51,8 @@
   opacity: 0.22;
 }
 
-/* Course overprint in the map course colour; the dashed legs flow from the
-   start towards the finish. */
+/* Course overprint in the map course colour: solid legs to the run-in
+   control, then the dashed marked route to the finish, flowing finishwards. */
 .arena-scene__svg > .arena-scene__course {
   fill: none;
   opacity: 0.7;
@@ -61,7 +61,7 @@
   stroke-width: 14;
 }
 
-.arena-scene__legs {
+.arena-scene__route {
   stroke-dasharray: 44 32;
 }
 
@@ -187,7 +187,7 @@
     animation: arena-scene-gps 1.2s ease-out infinite;
   }
 
-  .arena-scene__legs {
+  .arena-scene__route {
     animation: arena-scene-legs 1.6s linear infinite;
   }
 
