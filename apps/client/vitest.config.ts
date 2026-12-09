@@ -10,6 +10,9 @@ export default defineConfig({
     environment: 'jsdom',
     passWithNoTests: true,
     setupFiles: './tests/setup.ts',
+    // jsdom flows through portalled pickers and dialogs take ~0.5 s locally
+    // but several seconds on shared CI runners, so the 5 s default flakes.
+    testTimeout: 15_000,
 
     // Test files OUTSIDE src
     include: [
