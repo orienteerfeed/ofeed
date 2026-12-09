@@ -337,6 +337,7 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
 }) => {
   const { t } = useTranslation();
   const [filter, setFilter] = useState('');
+  const listRef = useRef<HTMLUListElement>(null);
   const query = normalizeClassName(filter.trim());
   const visible = query
     ? classes.filter(classItem =>
@@ -344,10 +345,25 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
       )
     : classes;
 
+  // Keep the selected class visible inside the scrollable list without
+  // scrolling the page (scrollIntoView would also move the window).
+  useEffect(() => {
+    const list = listRef.current;
+    const selected = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!list || !selected) return;
+    const top = selected.offsetTop - list.offsetTop;
+    const bottom = top + selected.offsetHeight;
+    if (top < list.scrollTop) {
+      list.scrollTop = top;
+    } else if (bottom > list.scrollTop + list.clientHeight) {
+      list.scrollTop = bottom - list.clientHeight;
+    }
+  }, [selectedClass]);
+
   return (
     <nav
       aria-label={t('Pages.Event.ClassSelect.Categories')}
-      className={cn('flex flex-col gap-2', className)}
+      className={cn('flex min-h-0 flex-col gap-2', className)}
     >
       <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
         {t('Pages.Event.ClassSelect.Categories')}
@@ -366,7 +382,11 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
           className="h-9 w-full rounded-md border border-transparent bg-surface pl-8 pr-2 text-sm text-ink placeholder:text-ink-muted focus-visible:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
         />
       </div>
-      <ul className="flex flex-col">
+      {/* Scrolls on its own when the sidebar is capped to the viewport. */}
+      <ul
+        ref={listRef}
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
+      >
         {visible.map(classItem => {
           const isSelected = classItem.id === selectedClass;
           return (
@@ -376,7 +396,7 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
                 aria-current={isSelected ? 'true' : undefined}
                 onClick={() => onClassChange(classItem.id)}
                 className={cn(
-                  'flex h-10 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'flex h-10 w-full shrink-0 items-center justify-between gap-2 rounded-md px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
                   isSelected
                     ? 'bg-surface font-semibold text-ink'
                     : 'font-medium text-ink hover:bg-surface'
