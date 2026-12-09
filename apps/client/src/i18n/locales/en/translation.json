@@ -2378,13 +2378,14 @@
       "Authors": {
         "Eyebrow": "Authors",
         "Title": "The people behind OFeed",
+        "Lead": "We are orienteers who enjoy connecting technology with the sport. After years of using the core of OFeed privately, we opened it to the whole community to make organising events simpler and more reliable.",
         "MartinKrivda": {
-          "Role": "Project author · development",
-          "Bio": "Started OFeed and leads its design and development."
+          "Role": "Project author · K.O.B. Choceň",
+          "Bio": "Leads development and shapes the direction of OFeed."
         },
         "LukasKettner": {
-          "Role": "Co-author · development",
-          "Bio": "Co-develops OFeed."
+          "Role": "Co-author · OK Kamenice",
+          "Bio": "Looks after integrations, community outreach and documentation."
         },
         "Others": "Also contributed: {{names}} and the translators on Weblate.",
         "AllContributors": "All contributors on GitHub"

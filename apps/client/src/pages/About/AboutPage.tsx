@@ -40,7 +40,7 @@ const CAPABILITIES = [
   { key: 'ResultBoards', icon: Monitor },
 ] as const satisfies ReadonlyArray<{ key: string; icon: LucideIcon }>;
 
-/** Project authors; roles and bios await confirmation by the authors (AC-04d). */
+/** Project authors; roles, clubs and bios adapted from PRs #187 and #202 (AC-04d). */
 const AUTHORS = [
   { key: 'MartinKrivda', name: 'Martin Křivda', github: 'martinkrivda' },
   { key: 'LukasKettner', name: 'Lukáš Kettner', github: 'lukaskett' },
@@ -155,6 +155,9 @@ export const AboutPage = () => {
           >
             {t('Pages.About.Authors.Title')}
           </h2>
+          <p className="mt-3 max-w-[720px] text-sm leading-relaxed text-ink-muted md:text-[15px]">
+            {t('Pages.About.Authors.Lead')}
+          </p>
           <ul className="mt-5 grid gap-3 md:mt-8 md:grid-cols-2 md:gap-6">
             {AUTHORS.map(author => (
               <li

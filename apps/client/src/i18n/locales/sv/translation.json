@@ -2378,13 +2378,14 @@
       "Authors": {
         "Eyebrow": "Upphovspersoner",
         "Title": "Vilka som står bakom OFeed",
+        "Lead": "Vi är orienterare som gillar att förena teknik med sporten. Efter att ha använt kärnan i OFeed privat i många år öppnar vi den för hela gemenskapen, så att det blir enklare och mer pålitligt att arrangera tävlingar.",
         "MartinKrivda": {
-          "Role": "Projektets upphovsman · utveckling",
-          "Bio": "Startade OFeed och leder dess design och utveckling."
+          "Role": "Projektets upphovsman · K.O.B. Choceň",
+          "Bio": "Leder utvecklingen och formar riktningen för OFeed."
         },
         "LukasKettner": {
-          "Role": "Medförfattare · utveckling",
-          "Bio": "Är med och utvecklar OFeed."
+          "Role": "Medförfattare · OK Kamenice",
+          "Bio": "Ansvarar för integrationer, kontakt med gemenskapen och dokumentation."
         },
         "Others": "Bidrog gjorde även {{names}} och översättarna på Weblate.",
         "AllContributors": "Alla bidragsgivare på GitHub"

@@ -55,7 +55,6 @@
     "es": "o con correo",
     "sv": "eller med e-post"
   },
-
   "Pages.About.Eyebrow": {
     "en": "About the project",
     "cs": "O projektu",
@@ -264,37 +263,45 @@
     "es": "Quién está detrás de OFeed",
     "sv": "Vilka som står bakom OFeed"
   },
+  "Pages.About.Authors.Lead": {
+    "en": "We are orienteers who enjoy connecting technology with the sport. After years of using the core of OFeed privately, we opened it to the whole community to make organising events simpler and more reliable.",
+    "cs": "Jsme orientační běžci, které baví propojovat techniku s orientačním během. Jádro OFeed jsme roky používali soukromě, teď ho otevíráme celé komunitě, aby pořádání závodů bylo jednodušší a spolehlivější.",
+    "de": "Wir sind Orientierungsläufer, die gern Technik und Sport verbinden. Nachdem wir den Kern von OFeed jahrelang privat genutzt haben, öffnen wir ihn für die ganze Community, damit die Organisation von Veranstaltungen einfacher und zuverlässiger wird.",
+    "fr": "Nous sommes des orienteurs qui aiment relier la technologie et ce sport. Après avoir utilisé le cœur d’OFeed en privé pendant des années, nous l’ouvrons à toute la communauté pour rendre l’organisation des courses plus simple et plus fiable.",
+    "es": "Somos orientadores a los que nos gusta unir la tecnología con este deporte. Tras años usando el núcleo de OFeed en privado, lo abrimos a toda la comunidad para que organizar eventos sea más sencillo y fiable.",
+    "sv": "Vi är orienterare som gillar att förena teknik med sporten. Efter att ha använt kärnan i OFeed privat i många år öppnar vi den för hela gemenskapen, så att det blir enklare och mer pålitligt att arrangera tävlingar."
+  },
   "Pages.About.Authors.MartinKrivda.Role": {
-    "en": "Project author · development",
-    "cs": "Autor projektu · vývoj",
-    "de": "Projektautor · Entwicklung",
-    "fr": "Auteur du projet · développement",
-    "es": "Autor del proyecto · desarrollo",
-    "sv": "Projektets upphovsman · utveckling"
+    "en": "Project author · K.O.B. Choceň",
+    "cs": "Autor projektu · K.O.B. Choceň",
+    "de": "Projektautor · K.O.B. Choceň",
+    "fr": "Auteur du projet · K.O.B. Choceň",
+    "es": "Autor del proyecto · K.O.B. Choceň",
+    "sv": "Projektets upphovsman · K.O.B. Choceň"
   },
   "Pages.About.Authors.MartinKrivda.Bio": {
-    "en": "Started OFeed and leads its design and development.",
-    "cs": "Založil OFeed a vede jeho návrh a vývoj.",
-    "de": "Hat OFeed gegründet und leitet Konzept und Entwicklung.",
-    "fr": "A lancé OFeed et en dirige la conception et le développement.",
-    "es": "Creó OFeed y dirige su diseño y desarrollo.",
-    "sv": "Startade OFeed och leder dess design och utveckling."
+    "en": "Leads development and shapes the direction of OFeed.",
+    "cs": "Vede vývoj a určuje, kam se OFeed ubírá.",
+    "de": "Leitet die Entwicklung und prägt die Ausrichtung von OFeed.",
+    "fr": "Dirige le développement et fixe le cap d’OFeed.",
+    "es": "Dirige el desarrollo y marca el rumbo de OFeed.",
+    "sv": "Leder utvecklingen och formar riktningen för OFeed."
   },
   "Pages.About.Authors.LukasKettner.Role": {
-    "en": "Co-author · development",
-    "cs": "Spoluautor · vývoj",
-    "de": "Mitautor · Entwicklung",
-    "fr": "Co-auteur · développement",
-    "es": "Coautor · desarrollo",
-    "sv": "Medförfattare · utveckling"
+    "en": "Co-author · OK Kamenice",
+    "cs": "Spoluautor · OK Kamenice",
+    "de": "Mitautor · OK Kamenice",
+    "fr": "Co-auteur · OK Kamenice",
+    "es": "Coautor · OK Kamenice",
+    "sv": "Medförfattare · OK Kamenice"
   },
   "Pages.About.Authors.LukasKettner.Bio": {
-    "en": "Co-develops OFeed.",
-    "cs": "Podílí se na vývoji OFeed.",
-    "de": "Entwickelt OFeed mit.",
-    "fr": "Participe au développement d’OFeed.",
-    "es": "Participa en el desarrollo de OFeed.",
-    "sv": "Är med och utvecklar OFeed."
+    "en": "Looks after integrations, community outreach and documentation.",
+    "cs": "Stará se o integrace, komunikaci s komunitou a dokumentaci.",
+    "de": "Kümmert sich um Integrationen, die Community und die Dokumentation.",
+    "fr": "S’occupe des intégrations, du lien avec la communauté et de la documentation.",
+    "es": "Se encarga de las integraciones, la comunidad y la documentación.",
+    "sv": "Ansvarar för integrationer, kontakt med gemenskapen och dokumentation."
   },
   "Pages.About.Authors.Others": {
     "en": "Also contributed: {{names}} and the translators on Weblate.",
@@ -384,7 +391,6 @@
     "es": "Ayuda a cubrir el alojamiento y el desarrollo.",
     "sv": "Hjälp till att täcka drift och utveckling."
   },
-
   "Pages.ErrorPages.Home": {
     "en": "Home",
     "cs": "Na úvod",
@@ -449,7 +455,6 @@
     "es": "La administración es solo para los administradores de OFeed. Entrar en una zona prohibida supone la descalificación.",
     "sv": "Administrationen är bara för OFeed-administratörer. Den som går in i förbjudet område diskvalificeras."
   },
-
   "Pages.MyEvents.Search": {
     "en": "Search my events",
     "cs": "Hledat v mých akcích",
@@ -562,7 +567,6 @@
     "es": "Ningún evento coincide con la búsqueda.",
     "sv": "Inga evenemang matchar sökningen."
   },
-
   "Pages.Profile.Nav.Label": {
     "en": "Profile sections",
     "cs": "Sekce profilu",
@@ -579,7 +583,6 @@
     "es": "Añadir tarjeta",
     "sv": "Lägg till bricka"
   },
-
   "Notifications.Pagination": {
     "en": "Notification pages",
     "cs": "Stránky notifikací",

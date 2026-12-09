@@ -2383,13 +2383,14 @@
       "Authors": {
         "Eyebrow": "Autoři",
         "Title": "Kdo za OFeed stojí",
+        "Lead": "Jsme orientační běžci, které baví propojovat techniku s orientačním během. Jádro OFeed jsme roky používali soukromě, teď ho otevíráme celé komunitě, aby pořádání závodů bylo jednodušší a spolehlivější.",
         "MartinKrivda": {
-          "Role": "Autor projektu · vývoj",
-          "Bio": "Založil OFeed a vede jeho návrh a vývoj."
+          "Role": "Autor projektu · K.O.B. Choceň",
+          "Bio": "Vede vývoj a určuje, kam se OFeed ubírá."
         },
         "LukasKettner": {
-          "Role": "Spoluautor · vývoj",
-          "Bio": "Podílí se na vývoji OFeed."
+          "Role": "Spoluautor · OK Kamenice",
+          "Bio": "Stará se o integrace, komunikaci s komunitou a dokumentaci."
         },
         "Others": "Přispěli také {{names}} a překladatelé na Weblate.",
         "AllContributors": "Všichni přispěvatelé na GitHubu"

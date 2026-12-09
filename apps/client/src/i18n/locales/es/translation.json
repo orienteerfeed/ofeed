@@ -2379,13 +2379,14 @@
       "Authors": {
         "Eyebrow": "Autores",
         "Title": "Quién está detrás de OFeed",
+        "Lead": "Somos orientadores a los que nos gusta unir la tecnología con este deporte. Tras años usando el núcleo de OFeed en privado, lo abrimos a toda la comunidad para que organizar eventos sea más sencillo y fiable.",
         "MartinKrivda": {
-          "Role": "Autor del proyecto · desarrollo",
-          "Bio": "Creó OFeed y dirige su diseño y desarrollo."
+          "Role": "Autor del proyecto · K.O.B. Choceň",
+          "Bio": "Dirige el desarrollo y marca el rumbo de OFeed."
         },
         "LukasKettner": {
-          "Role": "Coautor · desarrollo",
-          "Bio": "Participa en el desarrollo de OFeed."
+          "Role": "Coautor · OK Kamenice",
+          "Bio": "Se encarga de las integraciones, la comunidad y la documentación."
         },
         "Others": "También contribuyeron {{names}} y los traductores de Weblate.",
         "AllContributors": "Todos los colaboradores en GitHub"
