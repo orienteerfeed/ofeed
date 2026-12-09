@@ -10,6 +10,10 @@ and this project adheres to
 
 ### Changed
 
+- Move the OFeed IOF XML extension namespace to
+  `https://ofeed.live/xml/extensions/1` while keeping the previous URI
+  readable during the transition.
+
 - Publish stable releases after green main CI and RCs on demand from develop.
   Publish matching GHCR images, protect release tags, and roll stable release
   notes into the changelog through a pull request.
@@ -28,6 +32,10 @@ and this project adheres to
   and Windows file systems. Existing `./mysql-data` contents are not migrated.
   CI now applies all migrations and checks schema drift on MariaDB 11.4 and
   `mariadb:latest`.
+
+- Log GraphQL and network errors again with Apollo Client 4, keep the shared
+  notification defaults unchanged when settings are toggled, and make
+  `useFormField` report use outside a form field. Fixes #710.
 
 - Upgrade optional YAROC reception to 0.1.4 with a working main package loader,
   macOS ARM64 binaries and corrected MQTT timezone offsets. Keep DST-crossing

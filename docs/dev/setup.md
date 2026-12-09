@@ -24,7 +24,9 @@ Do not copy real production secrets into examples or documentation.
 ## Local database
 
 `compose.mysql.yaml` runs **MariaDB 11.4 (LTS)**, the version used by
-integration tests. CI additionally applies all migrations to `mariadb:latest`.
+integration tests. CI requires migration and schema checks on MariaDB 11.4
+before DEV deployment or a stable release. A separate `mariadb:latest` check
+is advisory.
 MySQL is not supported: the server uses the Prisma MariaDB adapter, and
 migrations are not tested against MySQL (for example, current MySQL releases
 lack the `MD5()` function used by a data migration).
