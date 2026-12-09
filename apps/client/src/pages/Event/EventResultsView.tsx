@@ -986,6 +986,8 @@ const CategoryResultsView = ({
 
   const showTimes = shouldDisplayResultTimes(resultListMode);
   const showTimeLoss = shouldDisplayResultTimeLoss(resultListMode);
+  // Without radio columns the mobile table has room for full names and clubs.
+  const roomyMobileNames = !showTimes || radioCodes.length === 0;
 
   const finishedCount = competitors.filter(
     competitor => competitor.status === 'OK'
@@ -1183,10 +1185,15 @@ const CategoryResultsView = ({
                     </TableCell>
                     <TableCell className="px-2 py-1 text-sm font-semibold">
                       <div className="flex flex-col">
-                        <ResultCompetitorName competitor={competitor} />
+                        <ResultCompetitorName
+                          competitor={competitor}
+                          fullNameOnMobile={roomyMobileNames}
+                        />
                         <MobileClubName
                           clubName={competitor.organisation}
-                          referenceText={mobileClubWidthReference}
+                          referenceText={
+                            roomyMobileNames ? '' : mobileClubWidthReference
+                          }
                           onSelectClub={() =>
                             onSelectClub(competitor.organisationId ?? null)
                           }
