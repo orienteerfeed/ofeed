@@ -93,31 +93,36 @@ const SOURCE_BOXES = {
 };
 
 // Panel composition: viewBox 0 0 4000 1690 (about the desktop panel's aspect
-// ratio), anchored bottom-right. The text occupies roughly x < 2400, y < 950.
+// ratio), drawn at the panel's full width and anchored to its bottom edge. The text occupies roughly x < 2400, y < 950.
 // Each part is placed by its left edge (x) and either its top (y) or its
-// bottom edge (bottom).
+// bottom edge (bottom), optionally with a uniform scale.
 const SCENE_WIDTH = 4000;
 const SCENE_HEIGHT = 1690;
 const LAYOUT = {
-  // Course: the start gate sits at the forest edge, the radio controls are in
-  // the forest and the finish corridor comes out of it on the right.
-  forest: { x: 2450, y: 0 },
-  radio: { x: 2900, y: 230 },
-  start: { x: 2450, y: 470 },
-  finish: { x: 3339, y: 600 },
-  // Arena on the bottom edge, entries on its left, IT centre and results on
-  // its right towards the finish.
-  entries: { x: 640, bottom: SCENE_HEIGHT - 30 },
-  arena: { x: 1260, bottom: SCENE_HEIGHT - 60 },
-  it: { x: 2000, bottom: SCENE_HEIGHT - 20 },
-  results: { x: 2460, bottom: SCENE_HEIGHT - 50 },
+  // Course: the finish corridor comes out of the forest on its left, the
+  // radio controls are in the forest and the start gate sits at its right
+  // edge. The forest is enlarged (uniformly) so it reaches the text column.
+  forest: { x: 2380, y: 0, scale: 1.2 },
+  radio: { x: 2950, y: 290 },
+  finish: { x: 2380, y: 700 },
+  start: { x: 3150, y: 640 },
+  // Arena area along the bottom edge: entries, the arena, the IT centre and
+  // the results next to the finish.
+  entries: { x: 130, bottom: SCENE_HEIGHT - 30 },
+  arena: { x: 760, bottom: SCENE_HEIGHT - 70 },
+  it: { x: 1500, bottom: SCENE_HEIGHT - 20 },
+  results: { x: 1960, bottom: SCENE_HEIGHT - 60 },
 };
 
 const translateFor = part => {
   const [bx, by, , bh] = SOURCE_BOXES[part];
   const place = LAYOUT[part];
-  const dy = 'y' in place ? place.y - by : place.bottom - (by + bh);
-  return `translate(${place.x - bx} ${dy})`;
+  const scale = place.scale ?? 1;
+  const dx = place.x - bx * scale;
+  const dy =
+    'y' in place ? place.y - by * scale : place.bottom - (by + bh) * scale;
+  const translate = `translate(${Math.round(dx)} ${Math.round(dy)})`;
+  return scale === 1 ? translate : `${translate} scale(${scale})`;
 };
 
 for (const part of Object.keys(LAYOUT)) {
@@ -133,8 +138,58 @@ svg = svg.replace(/^ {2}<path d="[^"]*"\/>\n/gm, '');
 
 svg = svg.replace(
   /<svg[^>]*>/,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}" preserveAspectRatio="xMaxYMax meet" class="arena-scene__svg" aria-hidden="true" focusable="false">`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}" class="arena-scene__svg" aria-hidden="true" focusable="false">`
 );
+
+// Orienteering course overprint (start triangle, control circles, finish
+// double circle, connecting legs) from the start gate through both radio
+// controls to the finish gate. Points are the gate/control positions inside
+// each part (measured in the source drawing) moved with the layout.
+const POINTS_IN_PART = {
+  start: [160, 30],
+  radio2: [412, 71],
+  radio1: [72, 161],
+  finish: [406, 449],
+};
+const pointOf = (part, offset) => [
+  LAYOUT[part].x + offset[0],
+  LAYOUT[part].y + offset[1],
+];
+const course = [
+  pointOf('start', POINTS_IN_PART.start),
+  pointOf('radio', POINTS_IN_PART.radio2),
+  pointOf('radio', POINTS_IN_PART.radio1),
+  pointOf('finish', POINTS_IN_PART.finish),
+];
+const R = 46;
+const legs = [];
+for (let index = 0; index < course.length - 1; index += 1) {
+  // Legs stop at the symbol outlines, as on a printed map.
+  const [x1, y1] = course[index];
+  const [x2, y2] = course[index + 1];
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / length;
+  const uy = (y2 - y1) / length;
+  const gap = R + 14;
+  legs.push(
+    `M${Math.round(x1 + ux * gap)} ${Math.round(y1 + uy * gap)}L${Math.round(x2 - ux * gap)} ${Math.round(y2 - uy * gap)}`
+  );
+}
+const [[sx, sy], c1, c2, [fx, fy]] = course;
+const triangle = [0, 120, 240]
+  .map(angle => {
+    const rad = ((angle - 90) * Math.PI) / 180;
+    return `${Math.round(sx + Math.cos(rad) * (R + 8))},${Math.round(sy + Math.sin(rad) * (R + 8))}`;
+  })
+  .join(' ');
+const courseMarkup =
+  '<g class="arena-scene__course">' +
+  `<path class="arena-scene__legs" d="${legs.join('')}"/>` +
+  `<polygon points="${triangle}"/>` +
+  [c1, c2].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') +
+  `<circle cx="${fx}" cy="${fy}" r="${R}"/><circle cx="${fx}" cy="${fy}" r="${R - 18}"/>` +
+  '</g>';
+svg = svg.replace('</svg>', `${courseMarkup}</svg>`);
 
 writeFileSync(target, `${svg.trim()}\n`);
 console.log(`Wrote ${target} (${Buffer.byteLength(svg)} bytes)`);

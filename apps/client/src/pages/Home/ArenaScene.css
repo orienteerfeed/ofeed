@@ -19,10 +19,15 @@
   }
 }
 
+/* Full panel width, anchored to the bottom edge; whatever does not fit at
+   the top (the forest's crown) is clipped by the panel. */
 .arena-scene__svg {
+  bottom: 0;
   display: block;
   fill: var(--ink-muted);
-  height: 100%;
+  height: auto;
+  left: 0;
+  position: absolute;
   width: 100%;
 }
 
@@ -33,6 +38,20 @@
 .arena-scene__forest,
 .arena-scene__arena {
   opacity: 0.22;
+}
+
+/* Course overprint in the map course colour; the dashed legs flow from the
+   start towards the finish. */
+.arena-scene__svg > .arena-scene__course {
+  fill: none;
+  opacity: 0.7;
+  stroke: var(--course);
+  stroke-linecap: round;
+  stroke-width: 10;
+}
+
+.arena-scene__legs {
+  stroke-dasharray: 34 26;
 }
 
 .arena-scene__captions {
@@ -96,6 +115,10 @@
     animation-delay: calc(var(--arena-scene-slot) * 5);
   }
 
+  .arena-scene__legs {
+    animation: arena-scene-legs 1.6s linear infinite;
+  }
+
   .arena-scene__wave {
     animation: arena-scene-wave 2.4s ease-in-out infinite;
   }
@@ -156,5 +179,11 @@
   }
   25% {
     opacity: 1;
+  }
+}
+
+@keyframes arena-scene-legs {
+  to {
+    stroke-dashoffset: -60;
   }
 }
