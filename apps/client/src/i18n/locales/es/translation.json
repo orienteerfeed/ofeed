@@ -2061,7 +2061,16 @@
         "Calendar": "Calendario",
         "ResultsArchive": "Archivo de resultados",
         "ForOrganizers": "Para organizadores",
-        "NoLiveNowHint": "El bosque está tranquilo ahora mismo. En cuanto alguien salga, verás aquí cada picada en directo."
+        "NoLiveNowHint": "En cuanto alguien salga, verás aquí cada picada en directo.",
+        "NoLiveNowTitle": "El bosque está tranquilo ahora mismo.",
+        "Scene": {
+          "Entries": "Inscripciones",
+          "Start": "Salida",
+          "Radio": "Controles de radio",
+          "Finish": "Meta",
+          "It": "Centro IT",
+          "Results": "Resultados"
+        }
       },
       "Infinite": {
         "LoadingInitial": "Cargando eventos...",

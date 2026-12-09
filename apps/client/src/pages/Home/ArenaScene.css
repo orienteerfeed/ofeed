@@ -1,0 +1,160 @@
+/* The arena drawing is injected as raw SVG markup, so its parts are styled
+   here; colours come from the theme tokens in src/index.css. Six race phases
+   share one 9.6 s loop (1.6 s each); caption N lights up with phase N. */
+
+.arena-scene {
+  --arena-scene-cycle: 9.6s;
+  --arena-scene-slot: 1.6s;
+  display: none;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* The panel only has a fixed height (the hero row) from the lg breakpoint;
+   below it the scene would grow the panel, so it is not shown. */
+@media (min-width: 64rem) {
+  .arena-scene {
+    display: block;
+  }
+}
+
+.arena-scene__svg {
+  display: block;
+  fill: var(--ink-muted);
+  height: 100%;
+  width: 100%;
+}
+
+.arena-scene__svg > g {
+  opacity: 0.32;
+}
+
+.arena-scene__forest,
+.arena-scene__arena {
+  opacity: 0.22;
+}
+
+.arena-scene__captions {
+  --arena-scene-cycle: 9.6s;
+  --arena-scene-slot: 1.6s;
+  color: var(--ink);
+  display: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  min-height: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 64rem) {
+  .arena-scene__captions {
+    display: grid;
+  }
+}
+
+.arena-scene__caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arena-scene__entries,
+  .arena-scene__start,
+  .arena-scene__radio,
+  .arena-scene__finish,
+  .arena-scene__it,
+  .arena-scene__results {
+    animation: arena-scene-phase var(--arena-scene-cycle) ease-in-out infinite;
+  }
+
+  .arena-scene__caption {
+    animation: arena-scene-caption var(--arena-scene-cycle) ease-in-out infinite;
+  }
+
+  .arena-scene__start,
+  .arena-scene__caption:nth-child(2) {
+    animation-delay: var(--arena-scene-slot);
+  }
+
+  .arena-scene__radio,
+  .arena-scene__caption:nth-child(3) {
+    animation-delay: calc(var(--arena-scene-slot) * 2);
+  }
+
+  .arena-scene__finish,
+  .arena-scene__caption:nth-child(4) {
+    animation-delay: calc(var(--arena-scene-slot) * 3);
+  }
+
+  .arena-scene__it,
+  .arena-scene__caption:nth-child(5) {
+    animation-delay: calc(var(--arena-scene-slot) * 4);
+  }
+
+  .arena-scene__results,
+  .arena-scene__caption:nth-child(6) {
+    animation-delay: calc(var(--arena-scene-slot) * 5);
+  }
+
+  .arena-scene__wave {
+    animation: arena-scene-wave 2.4s ease-in-out infinite;
+  }
+
+  .arena-scene__wave--2 {
+    animation-delay: 350ms;
+  }
+
+  .arena-scene__wave--1 {
+    animation-delay: 700ms;
+  }
+}
+
+/* Without motion the scene is a calm still with every phase readable. */
+@media (prefers-reduced-motion: reduce) {
+  .arena-scene__svg > g:not(.arena-scene__forest, .arena-scene__arena) {
+    opacity: 0.6;
+  }
+
+  .arena-scene__captions {
+    display: none !important;
+  }
+}
+
+@keyframes arena-scene-phase {
+  0%,
+  19%,
+  100% {
+    fill: var(--ink-muted);
+    opacity: 0.32;
+  }
+  4%,
+  15% {
+    fill: var(--ink);
+    opacity: 1;
+  }
+}
+
+@keyframes arena-scene-caption {
+  0%,
+  19%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  4%,
+  15% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arena-scene-wave {
+  0%,
+  60%,
+  100% {
+    opacity: 0.15;
+  }
+  25% {
+    opacity: 1;
+  }
+}

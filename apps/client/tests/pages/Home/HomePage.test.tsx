@@ -285,11 +285,16 @@ describe('HomePage', () => {
     expect(
       screen.getAllByText('Pages.Home.Infinite.NoEvents').length
     ).toBeGreaterThan(0);
+    const livePanel = screen.getByTestId('live-now-panel');
     expect(
-      within(screen.getByTestId('live-now-panel')).getByText(
-        'Pages.Home.Hero.NoLiveNowHint'
-      )
+      within(livePanel).getByText('Pages.Home.Hero.NoLiveNowTitle')
     ).toBeInTheDocument();
+    expect(
+      within(livePanel).getByText('Pages.Home.Hero.NoLiveNowHint')
+    ).toBeInTheDocument();
+    const scene = await within(livePanel).findByTestId('arena-scene');
+    expect(scene.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(livePanel.querySelectorAll('.arena-scene__caption')).toHaveLength(6);
     consoleError.mockRestore();
   });
 

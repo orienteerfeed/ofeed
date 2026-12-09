@@ -5,9 +5,12 @@ import { resolveFeaturedImageUrl } from '@/lib/images';
 import { Link } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
 import { ArrowRight, Radio } from 'lucide-react';
-import { RadioControl } from './RadioControl';
+import { lazy, Suspense } from 'react';
 import { getEventMetaParts } from './EventListParts';
+import { QuietForestText } from './QuietForestText';
 import type { HomeEventListItem } from './types';
+
+const ArenaScene = lazy(() => import('./ArenaScene'));
 
 interface LiveNowPanelProps {
   live: readonly HomeEventListItem[];
@@ -109,10 +112,10 @@ export function LiveNowPanel({ live, next, loading, t }: LiveNowPanelProps) {
     <section
       aria-labelledby="live-now-heading"
       data-testid="live-now-panel"
-      className="overflow-hidden rounded-xl bg-surface"
+      className="flex flex-col overflow-hidden rounded-xl bg-surface"
     >
-      <div className="space-y-5 p-5 md:p-6">
-        <div className="flex items-center justify-between gap-3">
+      <div className="relative flex-1 space-y-5 p-5 md:p-6">
+        <div className="relative flex items-center justify-between gap-3">
           <h2
             id="live-now-heading"
             className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.1em] uppercase"
@@ -151,12 +154,9 @@ export function LiveNowPanel({ live, next, loading, t }: LiveNowPanelProps) {
             <FeaturedEvent event={next} isLive={false} t={t} />
           </>
         ) : (
-          <div className="flex min-h-[180px] flex-col items-center justify-center gap-4 text-center">
-            <RadioControl className="h-28 w-32" />
-            <p className="max-w-xs text-sm leading-relaxed text-ink-muted">
-              {t('Pages.Home.Hero.NoLiveNowHint')}
-            </p>
-          </div>
+          <Suspense fallback={<QuietForestText t={t} />}>
+            <ArenaScene t={t} />
+          </Suspense>
         )}
       </div>
 

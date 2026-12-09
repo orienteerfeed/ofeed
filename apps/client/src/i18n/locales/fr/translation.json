@@ -1540,7 +1540,16 @@
         "Calendar": "Calendrier",
         "ResultsArchive": "Archives des résultats",
         "ForOrganizers": "Pour les organisateurs",
-        "NoLiveNowHint": "La forêt est calme pour le moment. Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct."
+        "NoLiveNowHint": "Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct.",
+        "NoLiveNowTitle": "La forêt est calme pour le moment.",
+        "Scene": {
+          "Entries": "Inscriptions",
+          "Start": "Départ",
+          "Radio": "Postes radio",
+          "Finish": "Arrivée",
+          "It": "Centre IT",
+          "Results": "Résultats"
+        }
       },
       "Sections": {
         "Upcoming": "Prochains événements",

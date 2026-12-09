@@ -17,7 +17,8 @@ and this project adheres to
   their inputs and localize sidebar and table labels. Replace the browser's
   native date, time, date-time and month inputs with app-styled pickers, and
   flag entries closing within three hours in orange. Give empty event states
-  context-specific copy and a swaying control flag. Refs #705.
+  context-specific copy, an animated radio control and, in the LIVE
+  panel, the original arena drawing as an animated background. Refs #705.
 
 - Publish stable releases after green main CI and RCs on demand from develop.
   Publish matching GHCR images, protect release tags, and roll stable release

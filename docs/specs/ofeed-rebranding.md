@@ -110,9 +110,17 @@ changes, so they are out of scope for this change:
   clusters show a count; the user's location is a blue dot with a halo.
   A "search this area" action sits at the bottom of the map.
 - AC-04a: the landing page prioritises LIVE events, then upcoming events and
-  recent results; the HeroScene illustration is removed; existing list, card
-  and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag keep
-  working.
+  recent results; the HeroScene illustration is removed as the hero backdrop;
+  existing list, card and map views, filtering, pagination and the
+  `ENABLE_MAP_VIEW` flag keep working. When nothing is LIVE and no next event
+  is known, the LIVE panel shows a "quiet forest" headline. From the `lg`
+  breakpoint the panel background is the original arena drawing, re-composed
+  around the text (parts keep their proportions, no overlap with the text)
+  without changing the panel size, as a decorative loop (`aria-hidden`, theme
+  colours, lazily loaded): race phases light up in order (entries, start,
+  radio controls, finish, IT centre, results) with a caption, radio controls
+  broadcast, and the scene is static under `prefers-reduced-motion`. Empty
+  event lists show the radio control from the same drawing.
 - AC-04b: the event detail header shows a "QR" badge next to the date; it
   opens a popover (desktop) or bottom sheet (mobile) with a QR code of the
   public event URL, the URL, "copy link" and "download PNG" actions. When

@@ -2060,7 +2060,16 @@
         "Calendar": "Calendar",
         "ResultsArchive": "Results archive",
         "ForOrganizers": "For organisers",
-        "NoLiveNowHint": "The forest is quiet right now. As soon as someone starts, every punch will show up here live."
+        "NoLiveNowHint": "As soon as someone starts, every punch will show up here live.",
+        "NoLiveNowTitle": "The forest is quiet right now.",
+        "Scene": {
+          "Entries": "Entries",
+          "Start": "Start",
+          "Radio": "Radio controls",
+          "Finish": "Finish",
+          "It": "IT centre",
+          "Results": "Results"
+        }
       },
       "Infinite": {
         "LoadingInitial": "Loading events...",

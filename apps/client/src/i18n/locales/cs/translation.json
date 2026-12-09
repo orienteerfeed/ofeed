@@ -2065,7 +2065,16 @@
         "Calendar": "Kalendář",
         "ResultsArchive": "Archiv výsledků",
         "ForOrganizers": "Pro organizátory",
-        "NoLiveNowHint": "V lese je teď klid. Jakmile někdo vyběhne, uvidíte tu každé ražení živě."
+        "NoLiveNowHint": "Jakmile někdo vyběhne, uvidíte tu každé ražení živě.",
+        "NoLiveNowTitle": "V lese je teď klid.",
+        "Scene": {
+          "Entries": "Přihlášky",
+          "Start": "Start",
+          "Radio": "Rádiové kontroly",
+          "Finish": "Cíl",
+          "It": "IT centrum",
+          "Results": "Výsledky"
+        }
       },
       "Infinite": {
         "LoadingInitial": "Načítám akce...",
