@@ -18,7 +18,9 @@ and this project adheres to
   native date, time, date-time and month inputs with app-styled pickers, and
   flag entries closing within three hours in orange. Give empty event states
   context-specific copy, a swaying control flag and, in the LIVE
-  panel, the original arena drawing as an animated background. Refs #705.
+  panel, the original arena drawing as an animated background. Print
+  category results as a dedicated report with a QR code to the class, and
+  restyle the entry settlement PDF in the OFeed design. Refs #705.
 
 - Publish stable releases after green main CI and RCs on demand from develop.
   Publish matching GHCR images, protect release tags, and roll stable release
