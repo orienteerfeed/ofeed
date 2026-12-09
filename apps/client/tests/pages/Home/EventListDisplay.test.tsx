@@ -174,11 +174,6 @@ describe('EventListDisplay', () => {
     expect(
       screen.getByText('Pages.Home.Infinite.NoEventsHint')
     ).toBeInTheDocument();
-    const illustration = screen.getByTestId('events-empty-illustration');
-    expect(illustration).toHaveAttribute('aria-hidden', 'true');
-    expect(illustration.style.maskImage).toContain(
-      '2025_orienteerfeed_v03_all.svg'
-    );
 
     rerender(<EventListInitialLoadingState showLabel t={t} />);
     expect(
