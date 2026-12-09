@@ -264,6 +264,8 @@ interface ClassListProps {
   className?: string;
 }
 
+const DRAG_THRESHOLD_PX = 5;
+
 /** Horizontal, scrollable category chips (mobile results and splits). */
 export const ClassChips: React.FC<ClassListProps> = ({
   classes,
@@ -288,13 +290,83 @@ export const ClassChips: React.FC<ClassListProps> = ({
     }
   }, [selectedClass]);
 
+  // Mouse users: the vertical wheel scrolls the strip sideways (non-passive
+  // listener so the page does not scroll while the strip can).
+  useEffect(() => {
+    const container = scroller.current;
+    if (!container) return;
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const max = container.scrollWidth - container.clientWidth;
+      if (max <= 0) return;
+      const next = container.scrollLeft + event.deltaY;
+      if (next <= 0 && container.scrollLeft <= 0) return;
+      if (next >= max && container.scrollLeft >= max) return;
+      event.preventDefault();
+      container.scrollLeft = Math.min(max, Math.max(0, next));
+    };
+    container.addEventListener('wheel', onWheel, { passive: false });
+    return () => container.removeEventListener('wheel', onWheel);
+  }, []);
+
+  // Mouse users can also drag the strip; a drag never selects a class.
+  const drag = useRef<{
+    startX: number;
+    scrollLeft: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClick = useRef(false);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag.current = {
+      startX: event.clientX,
+      scrollLeft: event.currentTarget.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    if (!state) return;
+    const distance = event.clientX - state.startX;
+    if (!state.moved && Math.abs(distance) < DRAG_THRESHOLD_PX) return;
+    if (!state.moved) {
+      state.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    event.currentTarget.scrollLeft = state.scrollLeft - distance;
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    drag.current = null;
+    if (!state?.moved) return;
+    suppressClick.current = true;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const handleClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!suppressClick.current) return;
+    suppressClick.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
   return (
     <div
       ref={scroller}
       role="group"
       aria-label={t('Pages.Event.ClassSelect.Categories')}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onClickCapture={handleClickCapture}
       className={cn(
-        'flex min-w-0 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]',
+        'flex min-w-0 gap-1.5 overflow-x-auto pb-1 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className
       )}
     >
