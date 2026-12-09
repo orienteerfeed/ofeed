@@ -33,7 +33,6 @@ import {
   type MapTheme,
 } from 'react-mapy';
 import { EventRow } from './EventListParts';
-import { EventMapTileFade } from './EventMapTileFade';
 import './EventMapView.css';
 import {
   filterEventsInBounds,
@@ -97,6 +96,7 @@ const SURFACE_TOKENS = {
   popupBackground: 'var(--raised)',
   popupBorderColor: 'var(--line)',
   popupColor: 'var(--ink)',
+  tileMask: 'var(--ofeed-event-map-tile-mask, none)',
 } as const;
 
 export const OFEED_MAP_THEMES = {
@@ -684,7 +684,6 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
               points={boundsPoints}
             />
           ) : null}
-          <EventMapTileFade />
           {canRenderMapTiles ? (
             <MapTileLayer
               provider={provider}

@@ -334,8 +334,8 @@ importers:
         specifier: ^9.16.0
         version: 9.16.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-mapy:
-        specifier: ^0.3.0
-        version: 0.3.0(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.3.1
+        version: 0.3.1(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       recharts:
         specifier: ^3.11.1
         version: 3.11.3(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.0)(react@19.3.1)(redux@5.0.1)
@@ -7760,8 +7760,8 @@ packages:
   react-is@19.2.0:
     resolution: {integrity: sha512-x3Ax3kNSMIIkyVYhWPyO09bu0uttcAIoecO/um/rKGQ4EltYWVYtyiGkS/3xMynrbVQdS69Jhlv8FXUEZehlzA==}
 
-  react-mapy@0.3.0:
-    resolution: {integrity: sha512-Yc1obOQ4V+fORqfBUDDAfVtf/dWnP3C7t2JqCJxDCtwPG3XCx+vRE7b8oY5OnerQ0gYGQ/8iMXJHHW4oSh78nQ==}
+  react-mapy@0.3.1:
+    resolution: {integrity: sha512-3jadnOSXxJP1JxON94uTCmGIMapvnJF0LHs8w5+TbeO5q7pcXOGBdsv2zWGAU6u34CMZG7q1TZs6PAQupydllA==}
     engines: {node: '>=22.20.0 <25 || ^26.0.0', pnpm: '>=10.33.0 <11'}
     peerDependencies:
       leaflet: ^1.9.4
@@ -16537,7 +16537,7 @@ snapshots:
 
   react-is@19.2.0: {}
 
-  react-mapy@0.3.0(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-mapy@0.3.1(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       fast-xml-parser: 5.12.1
       leaflet: 1.9.4
