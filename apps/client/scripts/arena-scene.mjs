@@ -143,38 +143,66 @@ svg = svg.replace(
 
 // Orienteering course overprint (start triangle, control circles, finish
 // double circle, connecting legs) from the start gate through both radio
-// controls to the finish gate. Points are the gate/control positions inside
+// controls and the marked finish corridor to the finish gate. Points are the gate/control positions inside
 // each part (measured in the source drawing) moved with the layout.
 const POINTS_IN_PART = {
   start: [160, 30],
-  radio2: [412, 71],
-  radio1: [72, 161],
-  finish: [406, 449],
+  // Centres of the two control prisms in the radio part.
+  radio2: [395, 63],
+  radio1: [57, 144],
 };
+// Centre line of the fenced finish corridor in the finish part, from where it
+// leaves the forest to the finish gate (measured on the source drawing).
+const FINISH_CORRIDOR = [
+  [338, 42],
+  [258, 112],
+  [188, 192],
+  [148, 262],
+  [168, 332],
+  [238, 392],
+  [338, 442],
+  [408, 492],
+];
 const pointOf = (part, offset) => [
   LAYOUT[part].x + offset[0],
   LAYOUT[part].y + offset[1],
 ];
+const corridor = FINISH_CORRIDOR.map(offset => pointOf('finish', offset));
 const course = [
   pointOf('start', POINTS_IN_PART.start),
   pointOf('radio', POINTS_IN_PART.radio2),
   pointOf('radio', POINTS_IN_PART.radio1),
-  pointOf('finish', POINTS_IN_PART.finish),
+  corridor.at(-1),
 ];
 const R = 72;
 const legs = [];
-for (let index = 0; index < course.length - 1; index += 1) {
-  // Legs stop at the symbol outlines, as on a printed map.
-  const [x1, y1] = course[index];
-  const [x2, y2] = course[index + 1];
+// Straight legs stop at the symbol outlines, as on a printed map.
+const trim = ([x1, y1], [x2, y2], startGap, endGap) => {
   const length = Math.hypot(x2 - x1, y2 - y1);
   const ux = (x2 - x1) / length;
   const uy = (y2 - y1) / length;
-  const gap = R + 20;
-  legs.push(
-    `M${Math.round(x1 + ux * gap)} ${Math.round(y1 + uy * gap)}L${Math.round(x2 - ux * gap)} ${Math.round(y2 - uy * gap)}`
-  );
+  return [
+    [Math.round(x1 + ux * startGap), Math.round(y1 + uy * startGap)],
+    [Math.round(x2 - ux * endGap), Math.round(y2 - uy * endGap)],
+  ];
+};
+const GAP = R + 20;
+for (let index = 0; index < 2; index += 1) {
+  const [a, b] = trim(course[index], course[index + 1], GAP, GAP);
+  legs.push(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`);
 }
+// Last control to the corridor, then the marked route along the corridor to
+// the finish.
+const [toCorridor] = trim(course[2], corridor[0], GAP, 0);
+const [, beforeFinish] = trim(corridor.at(-2), corridor.at(-1), 0, GAP);
+legs.push(
+  `M${toCorridor[0]} ${toCorridor[1]}` +
+    corridor
+      .slice(0, -1)
+      .map(([x, y]) => `L${Math.round(x)} ${Math.round(y)}`)
+      .join('') +
+    `L${beforeFinish[0]} ${beforeFinish[1]}`
+);
 const [[sx, sy], c1, c2, [fx, fy]] = course;
 const triangle = [0, 120, 240]
   .map(angle => {
@@ -191,7 +219,8 @@ const courseMarkup =
   '</g>';
 // GPS live tracking. Runners start at a fixed interval in an endless loop.
 // Each one follows its own wandering GPS trace (deterministic noise) that
-// passes exactly through every control, and a split bubble (loss "+" or
+// passes exactly through every control and then runs the same line through
+// the finish corridor, and a split bubble (loss "+" or
 // gain "−" against the leader) pops up at each control and at the finish.
 // SMIL moves the runners along their traces; CSS hides everything under
 // reduced motion.
@@ -219,10 +248,13 @@ function rng(seed) {
 // controls so the trace always hits them.
 function tracePoints(seed) {
   const random = rng(seed);
-  const points = [course[0]];
-  for (let leg = 0; leg < course.length - 1; leg += 1) {
-    const [x1, y1] = course[leg];
-    const [x2, y2] = course[leg + 1];
+  // Free running from the start to the corridor; everyone then follows the
+  // same corridor line to the finish.
+  const waypoints = [course[0], course[1], course[2], corridor[0]];
+  const points = [waypoints[0]];
+  for (let leg = 0; leg < waypoints.length - 1; leg += 1) {
+    const [x1, y1] = waypoints[leg];
+    const [x2, y2] = waypoints[leg + 1];
     const length = Math.hypot(x2 - x1, y2 - y1);
     const nx = -(y2 - y1) / length;
     const ny = (x2 - x1) / length;
@@ -237,9 +269,9 @@ function tracePoints(seed) {
         y1 + (y2 - y1) * t + ny * offset,
       ]);
     }
-    points.push(course[leg + 1]);
+    points.push(waypoints[leg + 1]);
   }
-  return points;
+  return [...points, ...corridor.slice(1)];
 }
 
 // Catmull-Rom spline through the points as cubic Béziers.
