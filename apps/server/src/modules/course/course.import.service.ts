@@ -1,3 +1,8 @@
+import {
+  checkCourseSource,
+  IOF_COURSE_SOURCE,
+  lockCourseEvent,
+} from './course-definition.source.js';
 /**
  * IOF CourseData XML import.
  *
@@ -18,14 +23,14 @@ import logger from '../../utils/logger.js';
 import prisma from '../../utils/context.js';
 import { parseCourseData, type ParsedCourseData } from './course.iof.parser.js';
 
-const parser = new Parser({ attrkey: 'ATTR', trim: true });
-
 export type ImportCourseDataOptions = {
   /**
    * Default: true. When true, reimport preserves manually set `Control.radio`
    * flags by control code.
    */
   preserveManualRadioFlags?: boolean;
+  /** Prepare category rows within the same locked transaction as the course import. */
+  prepareClasses?: (tx: Prisma.TransactionClient) => Promise<void>;
 };
 
 export type ImportCourseDataResult = {
@@ -129,6 +134,7 @@ async function importParsedCourseData(
         mapX: control.mapX,
         mapY: control.mapY,
         mapUnit: control.mapUnit,
+        positions: control.positions.length ? control.positions : undefined,
       },
     });
     controlIdByCode.set(control.code, created.id);
@@ -251,6 +257,7 @@ export async function importCourseDataXml(
     throw new ValidationError(`IOF CourseData: event "${eventId}" not found.`);
   }
 
+  const parser = new Parser({ attrkey: 'ATTR', trim: true });
   const parsedXml = (await parser.parseStringPromise(xml.replace(/^﻿/, ''))) as Record<
     string,
     unknown
@@ -265,8 +272,21 @@ export async function importCourseDataXml(
 
   const parsed = parseCourseData(parsedXml);
 
-  const result = await prisma.$transaction((tx) =>
-    importParsedCourseData(tx, eventId, parsed, preserveManualRadioFlags),
+  const result = await prisma.$transaction(
+    async (tx) => {
+      const event = await lockCourseEvent(tx, eventId);
+      checkCourseSource(event.courseDefinitionSource, IOF_COURSE_SOURCE);
+      await options?.prepareClasses?.(tx);
+      const imported = await importParsedCourseData(tx, eventId, parsed, preserveManualRadioFlags);
+      if (!event.courseDefinitionSource) {
+        await tx.event.update({
+          where: { id: eventId },
+          data: { courseDefinitionSource: IOF_COURSE_SOURCE },
+        });
+      }
+      return imported;
+    },
+    { timeout: 60000 },
   );
 
   logger.info('IOF CourseData import completed', {

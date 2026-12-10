@@ -248,7 +248,7 @@ describe('SplitChart', () => {
 });
 
 describe('SplitTable', () => {
-  it('marks fastest, leading and deviating splits with data state and sorts by every column', () => {
+  it('marks fastest, leading and deviating splits with data state', () => {
     render(<SplitTable competitors={field} />);
     const table = screen.getByRole('table');
     expect(
@@ -270,7 +270,11 @@ describe('SplitTable', () => {
       .map(cell => cell.textContent ?? '');
     expect(headers.some(text => text.startsWith('31'))).toBe(true);
     expect(headers.some(text => /\d+ \(\d+\)/.test(text))).toBe(false);
+  });
 
+  it('sorts by every column, resets the sort and toggles clubs', () => {
+    render(<SplitTable competitors={field} />);
+    const table = screen.getByRole('table');
     for (const name of [
       '#',
       'Pages.Event.Splits.Finish',

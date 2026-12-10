@@ -203,6 +203,15 @@ describe('event.service event data deletion', () => {
     );
   });
 
+  it('releases the course definition source with all event data', async () => {
+    await deleteAllEventData('event-1');
+
+    expect(prismaMock.event.update).toHaveBeenCalledWith({
+      where: { id: 'event-1' },
+      data: { courseDefinitionSource: null },
+    });
+  });
+
   it('deletes event services with all event data', async () => {
     await deleteAllEventData('event-1');
 

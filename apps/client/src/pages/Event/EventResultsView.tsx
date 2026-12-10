@@ -358,6 +358,9 @@ interface ClubRelaySection {
   teams: TeamResult[];
 }
 
+/** Space kept above the results when jumping to them (navbar + gap). */
+const RESULTS_SCROLL_OFFSET_PX = 88;
+
 export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
   const isRelay = event.relay;
   const navigate = useNavigate();
@@ -448,6 +451,25 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
 
   // Get class ID from class name
   const selectedClassId = currentClass?.id;
+
+  // When the class or club changes while the page is scrolled past the start
+  // of the results, jump back to it so a short list is not left above the
+  // window. The first render never scrolls.
+  const resultsLayoutRef = useRef<HTMLDivElement>(null);
+  const previousSelectionRef = useRef<string | null>(null);
+  const selectionKey = `${viewMode}:${
+    viewMode === 'club' ? (selectedClubId ?? '') : (selectedClassId ?? '')
+  }`;
+  useEffect(() => {
+    const previous = previousSelectionRef.current;
+    previousSelectionRef.current = selectionKey;
+    if (previous === null || previous === selectionKey) return;
+    const layout = resultsLayoutRef.current;
+    if (!layout) return;
+    const top = layout.getBoundingClientRect().top;
+    if (top >= RESULTS_SCROLL_OFFSET_PX) return;
+    window.scrollTo({ top: window.scrollY + top - RESULTS_SCROLL_OFFSET_PX });
+  }, [selectionKey]);
 
   useEffect(() => {
     setCategoryCompetitorsCount(0);
@@ -698,7 +720,10 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
         />
       )}
       {viewMode === 'category' && !isRelay && selectedClassId && (
-        <div className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block">
+        <div
+          ref={resultsLayoutRef}
+          className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block"
+        >
           {event.classes && (
             <ClassSidebar
               classes={event.classes}
@@ -766,7 +791,10 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
       {viewMode === 'club' && (
         // Same layout as the category view: sticky sidebar on desktop, the
         // results scroll with the page.
-        <div className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block">
+        <div
+          ref={resultsLayoutRef}
+          className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block"
+        >
           {organisationsData?.organisationNames?.length ? (
             <ClassSidebar
               title={t('Pages.Event.Tabs.Club')}

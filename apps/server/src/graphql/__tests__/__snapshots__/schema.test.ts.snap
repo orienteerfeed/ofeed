@@ -658,6 +658,7 @@ type EventFilesCoursesStatus {
   controlsCount: Int!
   courseControlsCount: Int!
   coursesCount: Int!
+  definitionSource: String
   source: String
 }
 
