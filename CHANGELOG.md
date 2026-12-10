@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Import course definitions, controls, maps and category assignments in one
+  request. Synchronization archives unused courses without changing their IDs.
+
 ### Changed
 
 - Redesign the whole client with the "Split" visual identity: design tokens and

@@ -58,6 +58,9 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Test Claude Code project settings and hooks
+        run: node --test .claude/hooks/*.test.mjs
+
       - name: Test release policy
         run: node --test --test-isolation=none scripts/tests/release-*.test.mjs
 

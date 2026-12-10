@@ -1399,6 +1399,8 @@
           "Missing": "Not available",
           "Locked": "Upload not available yet",
           "CoursesDisabledHint": "Upload a start list or results first to enable course data upload.",
+          "CoursesSource": "Only {{source}} can upload courses. Uploads from any other source are rejected.",
+          "CoursesSourceUnset": "No course source is set yet. The first course upload sets the only source allowed to upload courses.",
           "RadioControls": {
             "Title": "Select which controls to show as online split times",
             "Helper": "Competitors and spectators will see intermediate times at the selected controls.",
