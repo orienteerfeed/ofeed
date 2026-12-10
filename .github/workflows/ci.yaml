@@ -58,11 +58,27 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Test Claude Code project settings and hooks
+        run: node --test .claude/hooks/*.test.mjs
+
       - name: Test release policy
         run: node --test --test-isolation=none scripts/tests/release-*.test.mjs
 
       - name: Build
         run: pnpm build
+
+  migrations:
+    name: Migrations (MariaDB 11.4)
+    uses: ./.github/workflows/verify-mariadb-migrations.yaml
+    with:
+      mariadb: "11.4"
+
+  migrations-advisory:
+    name: Migrations (MariaDB latest)
+    uses: ./.github/workflows/verify-mariadb-migrations.yaml
+    with:
+      mariadb: latest
+      advisory: true
 
   deployment-contract:
     name: Validate deployment contract
@@ -81,7 +97,7 @@ jobs:
 
   deploy-dev:
     name: Deploy develop to dev
-    needs: [validate, deployment-contract]
+    needs: [validate, deployment-contract, migrations]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     permissions:
       contents: read
@@ -93,7 +109,7 @@ jobs:
 
   release-main:
     name: Release validated main
-    needs: [validate, deployment-contract]
+    needs: [validate, deployment-contract, migrations]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       actions: read

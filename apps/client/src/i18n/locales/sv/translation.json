@@ -1379,6 +1379,8 @@
           "Missing": "Inte tillgänglig",
           "Locked": "Uppladdning inte tillgänglig ännu",
           "CoursesDisabledHint": "Ladda upp en startlista eller resultat först för att möjliggöra uppladdning av bandata.",
+          "CoursesSource": "Endast {{source}} får ladda upp banor. Uppladdningar från andra källor avvisas.",
+          "CoursesSourceUnset": "Ingen bankälla är vald ännu. Den första banuppladdningen bestämmer den enda källa som får ladda upp banor.",
           "RadioControls": {
             "Title": "Välj vilka kontroller som ska visas som online mellantider",
             "Helper": "Tävlande och åskådare ser mellantider vid de valda kontrollerna.",

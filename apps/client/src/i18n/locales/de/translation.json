@@ -1821,6 +1821,8 @@
           "Missing": "Nicht verfügbar",
           "Locked": "Upload noch nicht verfügbar",
           "CoursesDisabledHint": "Lade zuerst eine Startliste oder Ergebnisse hoch, um Bahndaten hochladen zu können.",
+          "CoursesSource": "Nur {{source}} darf Bahnen hochladen. Uploads aus anderen Quellen werden abgelehnt.",
+          "CoursesSourceUnset": "Noch keine Bahnquelle festgelegt. Der erste Bahn-Upload legt die einzige Quelle fest, die Bahnen hochladen darf.",
           "RadioControls": {
             "Title": "Wähle, welche Posten als Online-Zwischenzeiten angezeigt werden",
             "Helper": "Läufer und Zuschauer sehen Zwischenzeiten an den ausgewählten Posten.",
