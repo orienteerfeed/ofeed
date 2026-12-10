@@ -8,7 +8,20 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Import course definitions, controls, maps and category assignments in one
+  request. Synchronization archives unused courses without changing their IDs.
+
 ### Changed
+
+- Move the OFeed IOF XML extension namespace to
+  `https://ofeed.live/xml/extensions/1` while keeping the previous URI
+  readable during the transition.
+
+- Publish stable releases after green main CI and RCs on demand from develop.
+  Publish matching GHCR images, protect release tags, and roll stable release
+  notes into the changelog through a pull request.
 
 - Show provider logos and localized sign-in labels on the sign-in page.
 
@@ -17,6 +30,17 @@ and this project adheres to
   results table. Refs #293.
 
 ### Fixed
+
+- Run the local development database on MariaDB 11.4 (LTS) in a named Docker
+  volume instead of `mysql:latest` with a host bind mount, which failed
+  migrations on current MySQL (`MD5()` missing) and on case-insensitive macOS
+  and Windows file systems. Existing `./mysql-data` contents are not migrated.
+  CI now applies all migrations and checks schema drift on MariaDB 11.4 and
+  `mariadb:latest`.
+
+- Log GraphQL and network errors again with Apollo Client 4, keep the shared
+  notification defaults unchanged when settings are toggled, and make
+  `useFormField` report use outside a form field. Fixes #710.
 
 - Upgrade optional YAROC reception to 0.1.4 with a working main package loader,
   macOS ARM64 binaries and corrected MQTT timezone offsets. Keep DST-crossing
@@ -39,6 +63,9 @@ and this project adheres to
   license server-side from the matching cached federation registration.
 
 ### Added
+
+- Document REST acknowledgement of event changelog entries for integrations in
+  `/reference`, sharing the same processing logic as GraphQL. Refs #370.
 
 - Publish GitHub release candidates from `develop` on demand after green CI.
   RC tags are separate from stable tags and leave automatic dev deployments unchanged.

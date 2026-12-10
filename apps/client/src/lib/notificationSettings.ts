@@ -17,18 +17,27 @@ export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
   custom: { classes: {}, competitors: {} },
 };
 
+/** A fresh copy of the defaults, so callers can never mutate the shared object. */
+const createDefaultNotificationSettings = (): NotificationSettings => ({
+  general: { ...DEFAULT_NOTIFICATION_SETTINGS.general },
+  custom: {
+    classes: { ...DEFAULT_NOTIFICATION_SETTINGS.custom.classes },
+    competitors: { ...DEFAULT_NOTIFICATION_SETTINGS.custom.competitors },
+  },
+});
+
 /**
  * Retrieves notification settings from local storage.
  */
 export const getNotificationSettings = (): NotificationSettings => {
   if (typeof window === 'undefined') {
-    return DEFAULT_NOTIFICATION_SETTINGS;
+    return createDefaultNotificationSettings();
   }
 
   try {
     const storedSettings = localStorage.getItem(NOTIFICATION_STORAGE_KEY);
     if (!storedSettings) {
-      return DEFAULT_NOTIFICATION_SETTINGS;
+      return createDefaultNotificationSettings();
     }
 
     const parsedSettings = JSON.parse(storedSettings);
@@ -49,7 +58,7 @@ export const getNotificationSettings = (): NotificationSettings => {
       'Error parsing notification settings from localStorage:',
       error
     );
-    return DEFAULT_NOTIFICATION_SETTINGS;
+    return createDefaultNotificationSettings();
   }
 };
 
@@ -148,6 +157,7 @@ export const isCompetitorNotificationEnabled = (
  * Resets notification settings to defaults.
  */
 export const resetNotificationSettings = (): NotificationSettings => {
-  saveNotificationSettings(DEFAULT_NOTIFICATION_SETTINGS);
-  return DEFAULT_NOTIFICATION_SETTINGS;
+  const defaults = createDefaultNotificationSettings();
+  saveNotificationSettings(defaults);
+  return defaults;
 };

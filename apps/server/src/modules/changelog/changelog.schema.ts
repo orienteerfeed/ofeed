@@ -9,17 +9,14 @@ export const changelogByEventInputSchema = z.object({
 
 export const protocolProcessedByTypeSchema = z.enum(['USER', 'INTEGRATION', 'SYSTEM']);
 
-export const markChangelogProcessedInputSchema = z
-  .object({
-    eventId: z.string().min(1),
-    protocolId: z.number().int().positive(),
-    processedByType: protocolProcessedByTypeSchema.default('INTEGRATION'),
-    processedBySource: z.string().trim().min(1).max(128),
-  })
-  .refine((value) => value.processedByType !== 'USER', {
-    message: 'Use the authenticated user endpoint for user processing.',
-    path: ['processedByType'],
-  });
+export const processedBySourceSchema = z.string().trim().min(1).max(128);
+
+export const markChangelogProcessedInputSchema = z.object({
+  eventId: z.string().min(1),
+  protocolId: z.number().int().positive(),
+  processedByType: protocolProcessedByTypeSchema.exclude(['USER']).default('INTEGRATION'),
+  processedBySource: processedBySourceSchema,
+});
 
 export type ChangelogByEventInput = z.infer<typeof changelogByEventInputSchema>;
 export type MarkChangelogProcessedInput = z.infer<typeof markChangelogProcessedInputSchema>;

@@ -218,21 +218,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
   );
   const included = new Set(data.courses.map((c) => key(c.externalId)));
   for (const course of data.courses) {
-    let old = courses.get(key(course.externalId)) ?? null;
-    if (!old) {
-      // A re-import in the source system can give a course a new ID. The course of the same
-      // name that the sync leaves out (or archived by an older import) keeps its row and takes
-      // the new ID, so the name stays unique and the competitors keep their course.
-      const renamed = [...courses.values()].find(
-        (c) =>
-          key(c.name) === key(course.name) &&
-          (c.archivedAt || (data.mode === 'sync' && !included.has(key(c.externalId!)))),
-      );
-      if (renamed) {
-        courses.delete(key(renamed.externalId!));
-        old = renamed;
-      }
-    }
+    const old = courses.get(key(course.externalId)) ?? null;
     if (allCourses.some((c) => c.id !== old?.id && key(c.name) === key(course.name))) {
       conflict(`Course name already belongs to a different ID: ${course.name}.`);
     }
@@ -464,9 +450,10 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
     counts[action]++;
   }
 
-  // Courses left out of a sync are deleted, archived ones of an older import included.
+  // Archive omitted, unassigned courses without changing their identity or steps.
   const deletes = [...courses.values()].filter(
     (c) =>
+      !c.archivedAt &&
       c.externalId &&
       (deleteId
         ? key(c.externalId) === key(deleteId)
@@ -483,8 +470,7 @@ async function applyDefinitions(tx: Tx, eventId: string, data: CourseImport, del
       })
     )
       conflict(`Course ${course.name} is still assigned to a category.`);
-    // course controls and category variants are removed by the cascade
-    await tx.course.delete({ where: { id: course.id } });
+    await tx.course.update({ where: { id: course.id }, data: { archivedAt: new Date() } });
     counts.deleted++;
   }
   const changed = counts.created + counts.updated + counts.deleted > 0;

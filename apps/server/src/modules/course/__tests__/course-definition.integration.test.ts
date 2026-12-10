@@ -190,7 +190,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       }
     });
 
-    it('moves the course row to the new ID when a sync re-imports a course of the same name', async () => {
+    it('does not replace an external ID when a sync supplies the same course name', async () => {
       const reimportId = randomUUID();
       await db.event.create({
         data: { id: reimportId, sportId, currencyId, authorId: userId, date: new Date(), name },
@@ -223,17 +223,18 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
         expect(first.status, await first.clone().text()).toBe(200);
         const course = await db.course.findFirstOrThrow({ where: { eventId: reimportId } });
         const second = await sync('10', 1);
-        expect(second.status, await second.clone().text()).toBe(200);
-        const counts = (await second.json()).results.data.counts;
-        expect(counts).toMatchObject({ created: 0, deleted: 0 });
+        expect(second.status, await second.clone().text()).toBe(409);
         const rows = await db.course.findMany({ where: { eventId: reimportId } });
-        expect(rows).toMatchObject([{ id: course.id, externalId: '10' }]);
+        expect(rows).toMatchObject([{ id: course.id, externalId: '1', archivedAt: null }]);
+        expect(await db.event.findUnique({ where: { id: reimportId } })).toMatchObject({
+          courseDefinitionRevision: 1,
+        });
         const category = await db.class.findFirstOrThrow({ where: { eventId: reimportId } });
         expect(category.courseId).toBe(course.id);
         const state = await db.eventImportState.findFirstOrThrow({
           where: { eventId: reimportId, sourceType: 'API', payloadType: 'CourseData' },
         });
-        expect(state).toMatchObject({ successCount: 2, skippedCount: 0 });
+        expect(state).toMatchObject({ successCount: 1, skippedCount: 0 });
         expect(state.lastSuccessfulImportAt).not.toBeNull();
       } finally {
         await db.class.deleteMany({ where: { eventId: reimportId } });
@@ -372,6 +373,64 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       }
     });
 
+    it('rolls back IOF category and course writes and leaves REST available after a failed import', async () => {
+      const rollbackId = randomUUID();
+      await db.event.create({
+        data: { id: rollbackId, sportId, currencyId, authorId: userId, date: new Date(), name },
+      });
+      try {
+        const category = await db.class.create({
+          data: { eventId: rollbackId, name: 'A', length: 10 },
+        });
+        await db.competitor.create({
+          data: {
+            classId: category.id,
+            firstname: 'Course',
+            lastname: 'Tester',
+            registration: 'TEST',
+            startTime: new Date(),
+          },
+        });
+        // The second course's family exceeds the DB limit. The class writes and
+        // earlier course writes must roll back, not just the ownership claim.
+        const xml = readFileSync(
+          new URL('./fixtures/course-data.xml', import.meta.url),
+          'utf8',
+        ).replace(
+          '<Name>B</Name>',
+          '<Name>B</Name><CourseFamily>' + 'X'.repeat(129) + '</CourseFamily>',
+        );
+        const form = new FormData();
+        form.set('eventId', rollbackId);
+        form.set('validateXml', 'false');
+        form.set('file', new Blob([xml], { type: 'application/xml' }), 'coursedata.xml');
+        const failed = await app.request('/rest/v1/upload/iof', { method: 'POST', body: form });
+        expect(failed.status, await failed.clone().text()).toBe(500);
+        expect(await db.event.findUnique({ where: { id: rollbackId } })).toMatchObject({
+          courseDefinitionSource: null,
+          courseDefinitionRevision: 0,
+        });
+        expect(await db.class.findMany({ where: { eventId: rollbackId } })).toMatchObject([
+          { id: category.id, name: 'A', length: 10 },
+        ]);
+        expect(await db.course.count({ where: { eventId: rollbackId } })).toBe(0);
+        const rest = await app.request(`${base}/${rollbackId}/courses/import`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(fixture),
+        });
+        expect(rest.status, await rest.clone().text()).toBe(200);
+        expect(await db.event.findUnique({ where: { id: rollbackId } })).toMatchObject({
+          courseDefinitionSource: 'api:quickevent',
+          courseDefinitionRevision: 1,
+        });
+      } finally {
+        await db.competitor.deleteMany({ where: { class: { eventId: rollbackId } } });
+        await db.class.deleteMany({ where: { eventId: rollbackId } });
+        await db.event.delete({ where: { id: rollbackId } });
+      }
+    });
+
     it('previews, imports idempotently, reuses the IOF category and renders per-map positions', async () => {
       using published = vi.spyOn(pubsub, 'publish');
       const classUpdates = () =>
@@ -434,6 +493,10 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       expect((await db.class.findUniqueOrThrow({ where: { id: classId } })).awardedPlaces).not.toBe(
         5,
       );
+      const beforeArchive = await db.course.findFirstOrThrow({
+        where: { eventId, externalId: 'b' },
+        include: { courseControls: { orderBy: { sequence: 'asc' } } },
+      });
       const sync = await post({
         source: 'quickevent',
         mode: 'sync',
@@ -443,7 +506,10 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
       });
       expect(sync.status, await sync.clone().text()).toBe(200);
       expect((await sync.json()).results.data.counts.deleted).toBe(1);
-      expect(await db.course.count({ where: { eventId, externalId: 'b' } })).toBe(0);
+      expect(await db.course.findUnique({ where: { id: beforeArchive.id } })).toMatchObject({
+        externalId: 'b',
+        archivedAt: expect.any(Date),
+      });
       expect(classUpdates()).toHaveLength(2);
       expect((await app.request(`${eventPath}/b`)).status).toBe(404);
       expect(
@@ -456,6 +522,14 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
           })
         ).status,
       ).toBe(409);
+      const restore = await post({ source: 'quickevent', courses: [fixture.courses[1]] });
+      expect(restore.status, await restore.clone().text()).toBe(200);
+      const restored = await db.course.findUniqueOrThrow({
+        where: { id: beforeArchive.id },
+        include: { courseControls: { orderBy: { sequence: 'asc' } } },
+      });
+      expect(restored).toMatchObject({ externalId: 'b', archivedAt: null });
+      expect(restored.courseControls).toEqual(beforeArchive.courseControls);
     });
   },
 );

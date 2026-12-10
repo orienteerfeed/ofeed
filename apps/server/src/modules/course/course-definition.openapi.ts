@@ -64,13 +64,13 @@ export const COURSE_DEFINITION_OPENAPI_PATHS: Record<string, OpenApiPathItem> = 
     delete: {
       ...common,
       operationId: 'deleteCourseDefinition',
-      summary: 'Delete an unassigned course',
+      summary: 'Archive an unassigned course',
       parameters: [
         event,
         external,
         { name: 'source', in: 'query', required: true, schema: { type: 'string' } },
       ],
-      responses: { 204: { description: 'Course deleted or absent' }, ...errors },
+      responses: { 204: { description: 'Course archived or absent' }, ...errors },
     },
   },
 };

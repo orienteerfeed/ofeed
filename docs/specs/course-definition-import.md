@@ -39,7 +39,7 @@ objednávky se nepřepočítávají a snížení kapacity pod aktivní obsazenos
 ## Synchronizace a integrita
 
 Výchozí `merge` nemaže vynechané záznamy. `sync` je úplný seznam tratí
-jedné integrace a smaže jen její vynechané tratě, ne kategorie, mapy,
+jedné integrace a archivuje jen její vynechané tratě, ne kategorie, mapy,
 kontroly ani ruční tratě. Stále používaná vazba na vynechanou trať znamená
 konflikt, dokud ji požadavek nepřeřadí nebo výslovně neodpojí. Obnovená trať
 získá zpět stejné OFEED ID. Prázdný sync vyžaduje `allowEmpty`, zápis
@@ -64,7 +64,7 @@ Ověřit přes REST: prázdný závod, dvě varianty kategorie, opakované a sou
 požadavky, stejná kontrola na dvou mapách, poloha popisků a vykreslení na
 podkladu, zachování ručního rádia, nastavení kategorie včetně 0/false/null a
 vynechaných polí, zamítnutí neplatného limitu, neovlivnění přijatých přihlášek,
-atomický rollback chybné dávky, mazání pouze ve vlastním zdroji a souběh
+atomický rollback chybné dávky, archivaci pouze ve vlastním zdroji a souběh
 s dosavadním IOF importem.
 
 ## Volání
@@ -73,7 +73,9 @@ s dosavadním IOF importem.
   `revision` (0 pro závod bez importu). Pro `sync` ji pošli do těla požadavku.
 - `GET|PUT|DELETE /rest/v1/events/{eventId}/courses/{externalId}` spravuje
   jednotlivé tratě. PUT používá tělo `{source, course:{name, controls, ...}}`,
-  DELETE vyžaduje `?source=...` a smaže jen trať bez vazby na kategorii.
+  DELETE vyžaduje `?source=...` a archivuje jen trať bez vazby na kategorii. Stejné externí ID ji obnoví
+  se stejným interním ID. Název zůstává rezervovaný i v archivu; jiné externí
+  ID ho nesmí převzít. Pole `counts.deleted` počítá nově archivované tratě.
 - Mapový podklad musí být uložen samostatně nebo znám klientovi; import
   nepřijímá binární mapu a mapové transformace ukládá, ale sám je nedopočítává.
 - Náhled vrací počty změn bez přidělených identifikátorů nové dávky.
@@ -88,4 +90,6 @@ a `MapPosition x/y/unit` jako souřadnice na závodní mapě. K jedné kontrole
 lze uložit více souřadnic spojených s jednoznačně identifikovanými mapami.
 Nejednoznačné propojení na mapu se neodhaduje. Dříve nahraný soubor lze
 poslat znovu, aby se souřadnice doplnily; další identický upload se přeskočí.
+Vlastnictví zdroje, změny kategorií i tratí se zapisují společně;
+chybný import nezanechá částečný zápis ani zámek zdroje.
 Ostatní podmínky a chování dosavadního IOF uploadu zůstávají beze změny.

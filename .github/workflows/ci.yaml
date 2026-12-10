@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   CI: true
@@ -58,8 +58,24 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Test release policy
+        run: node --test --test-isolation=none scripts/tests/release-*.test.mjs
+
       - name: Build
         run: pnpm build
+
+  migrations:
+    name: Migrations (MariaDB 11.4)
+    uses: ./.github/workflows/verify-mariadb-migrations.yaml
+    with:
+      mariadb: "11.4"
+
+  migrations-advisory:
+    name: Migrations (MariaDB latest)
+    uses: ./.github/workflows/verify-mariadb-migrations.yaml
+    with:
+      mariadb: latest
+      advisory: true
 
   deployment-contract:
     name: Validate deployment contract
@@ -78,7 +94,7 @@ jobs:
 
   deploy-dev:
     name: Deploy develop to dev
-    needs: [validate, deployment-contract]
+    needs: [validate, deployment-contract, migrations]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     permissions:
       contents: read
@@ -87,3 +103,16 @@ jobs:
     secrets:
       gitops-deploy-key: ${{ secrets.OFEED_GITOPS_DEPLOY_KEY }}
       argocd-dev-token: ${{ secrets.OFEED_ARGOCD_DEV_TOKEN }}
+
+  release-main:
+    name: Release validated main
+    needs: [validate, deployment-contract, migrations]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: write
+      packages: write
+      pull-requests: write
+    uses: ./.github/workflows/release.yaml
+    secrets:
+      RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
