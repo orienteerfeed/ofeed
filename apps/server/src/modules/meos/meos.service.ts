@@ -1,3 +1,4 @@
+import { CourseDefinitionError } from '../course/course-definition.source.js';
 import {
   eventPunchTransaction,
   lockPunchEvent,
@@ -260,9 +261,10 @@ export async function upsertMeosClass(
 
   const byExternalId = await tx.class.findFirst({
     where: { eventId, externalId },
-    select: { id: true },
+    select: { id: true, courseImportExternalId: true },
   });
   if (byExternalId) {
+    if (byExternalId.courseImportExternalId) return byExternalId.id;
     await tx.class.update({
       where: { id: byExternalId.id },
       data: { name },
@@ -272,9 +274,13 @@ export async function upsertMeosClass(
 
   const byName = await tx.class.findFirst({
     where: { eventId, name },
-    select: { id: true, externalId: true },
+    select: { id: true, externalId: true, courseImportExternalId: true },
   });
   if (byName) {
+    if (byName.courseImportExternalId) {
+      if (byName.courseImportExternalId === externalId) return byName.id;
+      throw new CourseDefinitionError(409, `Category ${name} has a different external ID for MeOS.`);
+    }
     await tx.class.update({
       where: { id: byName.id },
       data: byName.externalId ? { name } : { name, externalId },

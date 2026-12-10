@@ -1379,6 +1379,8 @@
           "Missing": "No disponible",
           "Locked": "Carga no disponible todavía",
           "CoursesDisabledHint": "Sube primero una lista de salida o resultados para habilitar la carga de datos de recorridos.",
+          "CoursesSource": "Solo {{source}} puede cargar recorridos. Las cargas desde otras fuentes se rechazan.",
+          "CoursesSourceUnset": "Aún no hay una fuente de recorridos. La primera carga de recorridos fija la única fuente que podrá cargarlos.",
           "RadioControls": {
             "Title": "Selecciona qué controles mostrar como tiempos intermedios en línea",
             "Helper": "Los competidores y espectadores podrán ver los tiempos parciales en los controles seleccionados.",

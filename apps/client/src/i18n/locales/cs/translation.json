@@ -1381,6 +1381,8 @@
           "Missing": "Není k dispozici",
           "Locked": "Nahrání zatím není dostupné",
           "CoursesDisabledHint": "Nejprve nahraj startovní listinu nebo výsledky, pak bude možné nahrát data tratí.",
+          "CoursesSource": "Tratě může nahrávat jen zdroj {{source}}. Nahrání z jiného zdroje bude odmítnuto.",
+          "CoursesSourceUnset": "Zdroj tratí zatím není určen. První nahrání tratí určí zdroj, který je bude moci nahrávat.",
           "RadioControls": {
             "Title": "Vyber, které kontroly zobrazit jako online mezičasy",
             "Helper": "Závodníci a diváci uvidí průběžné časy na vybraných kontrolách.",
