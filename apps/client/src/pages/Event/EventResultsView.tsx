@@ -1133,26 +1133,28 @@ const CategoryResultsView = ({
 
   // Static rows for the print-only report (no live running times).
   const printRows: CategoryPrintRow[] = competitors.map(competitor => {
-    const hasTime =
-      competitor.status === 'OK' &&
-      competitor.time !== undefined &&
-      competitor.time !== null;
+    const time =
+      showTimes && competitor.status === 'OK' ? competitor.time : null;
+    const hasTime = time !== undefined && time !== null;
     return {
       id: competitor.id,
       rank: formatResultListRank(competitor.position, resultListMode),
       name: `${competitor.lastname} ${competitor.firstname}`.trim(),
       club: competitor.organisation ?? '',
-      start: competitor.startTime ? formatTimeToHms(competitor.startTime) : '',
+      start:
+        showTimes && competitor.startTime
+          ? formatTimeToHms(competitor.startTime)
+          : '',
       result: hasTime
-        ? formatSecondsToTime(competitor.time as number)
+        ? formatSecondsToTime(time)
         : t(`Favorites.Status.${competitor.status}`, {
             defaultValue: competitor.status,
           }),
       loss:
-        hasTime && competitor.loss && competitor.loss > 0
+        showTimeLoss && hasTime && competitor.loss && competitor.loss > 0
           ? `+${formatSecondsToTime(competitor.loss)}`
           : '',
-      muted: !hasTime,
+      muted: showTimes ? !hasTime : competitor.status !== 'OK',
     };
   });
 
@@ -1164,6 +1166,7 @@ const CategoryResultsView = ({
         classInfo={classInfo}
         className={categoryName}
         rows={printRows}
+        showTimes={showTimes}
         showTimeLoss={showTimeLoss}
       />
       {header}

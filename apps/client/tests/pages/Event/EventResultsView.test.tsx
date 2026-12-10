@@ -160,6 +160,62 @@ afterEach(() => {
 });
 
 describe('EventResultsView category results', () => {
+  it.each([
+    ['Default', true, true],
+    ['Unordered', true, false],
+    ['UnorderedNoTimes', false, false],
+  ] as const)(
+    'prints only results permitted by the %s category mode',
+    (resultListMode, expectTimes, expectLoss) => {
+      render(
+        <EventResultsView
+          t={t}
+          event={event({
+            classes: [{ id: 1, name: 'H21E', resultListMode }],
+          })}
+        />
+      );
+
+      const report = screen.getByTestId('category-print-report');
+      const headers = Array.from(
+        report.querySelectorAll('th'),
+        cell => cell.textContent
+      );
+      expect(headers).toEqual([
+        '#',
+        'Pages.Event.Results.Relay.Name',
+        'Pages.Event.Results.Relay.Club',
+        ...(expectTimes
+          ? [
+              'Pages.Event.Results.Relay.Start',
+              'Pages.Event.Results.Relay.Time',
+            ]
+          : ['Pages.Event.Live.Columns.Status']),
+        ...(expectLoss ? ['Pages.Event.Results.Relay.Diff'] : []),
+      ]);
+
+      const finisher = within(report).getByText('Runner2 Jan').closest('tr');
+      expect(finisher).not.toHaveAttribute('data-muted');
+      if (expectTimes) {
+        expect(finisher).toHaveTextContent(/\d{2}:\d{2}:\d{2}/); // Start
+        expect(finisher).toHaveTextContent('13:40');
+      } else {
+        expect(finisher).toHaveTextContent('Favorites.Status.OK');
+        expect(report.querySelector('tbody')).not.toHaveTextContent(
+          /\d+:\d{2}/
+        );
+      }
+      if (expectLoss) {
+        expect(finisher).toHaveTextContent('+0:10');
+      } else {
+        expect(finisher).not.toHaveTextContent(/\+\d/);
+      }
+      expect(
+        within(report).getByText('Favorites.Status.DidNotStart').closest('tr')
+      ).toHaveAttribute('data-muted', 'true');
+    }
+  );
+
   it('renders control-code headers, radio cells, running time and ranking state', () => {
     render(<EventResultsView t={t} event={event()} />);
 

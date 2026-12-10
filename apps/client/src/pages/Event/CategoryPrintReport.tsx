@@ -14,10 +14,10 @@ export interface CategoryPrintRow {
   name: string;
   club: string;
   start: string;
-  /** Final time, or the status label when the competitor has no valid time. */
+  /** Final time, or the status label when the result mode hides times or no valid time is available. */
   result: string;
   loss: string;
-  /** Rows without a valid result are printed muted. */
+  /** Rows without a valid result are printed muted, even in status-only reports. */
   muted: boolean;
 }
 
@@ -30,6 +30,7 @@ interface CategoryPrintReportProps {
   classInfo?: EventClass | undefined;
   className: string;
   rows: readonly CategoryPrintRow[];
+  showTimes: boolean;
   showTimeLoss: boolean;
 }
 
@@ -50,6 +51,7 @@ export function CategoryPrintReport({
   classInfo,
   className,
   rows,
+  showTimes,
   showTimeLoss,
 }: CategoryPrintReportProps) {
   const { i18n } = useTranslation();
@@ -124,13 +126,17 @@ export function CategoryPrintReport({
             <th className="print-report__num">#</th>
             <th>{t('Pages.Event.Results.Relay.Name')}</th>
             <th>{t('Pages.Event.Results.Relay.Club')}</th>
+            {showTimes && (
+              <th className="print-report__num">
+                {t('Pages.Event.Results.Relay.Start')}
+              </th>
+            )}
             <th className="print-report__num">
-              {t('Pages.Event.Results.Relay.Start')}
+              {showTimes
+                ? t('Pages.Event.Results.Relay.Time')
+                : t('Pages.Event.Live.Columns.Status')}
             </th>
-            <th className="print-report__num">
-              {t('Pages.Event.Results.Relay.Time')}
-            </th>
-            {showTimeLoss && (
+            {showTimes && showTimeLoss && (
               <th className="print-report__num">
                 {t('Pages.Event.Results.Relay.Diff')}
               </th>
@@ -145,11 +151,13 @@ export function CategoryPrintReport({
               </td>
               <td className="print-report__name">{row.name}</td>
               <td>{row.club}</td>
-              <td className="print-report__num">{row.start}</td>
+              {showTimes && (
+                <td className="print-report__num">{row.start}</td>
+              )}
               <td className="print-report__num print-report__result">
                 {row.result}
               </td>
-              {showTimeLoss && (
+              {showTimes && showTimeLoss && (
                 <td className="print-report__num">{row.loss}</td>
               )}
             </tr>

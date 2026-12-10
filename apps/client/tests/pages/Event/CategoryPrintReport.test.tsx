@@ -35,6 +35,7 @@ describe('CategoryPrintReport', () => {
           controls: 12,
         }}
         className="H75C"
+        showTimes
         showTimeLoss
         rows={[
           {

@@ -172,7 +172,11 @@ changes, so they are out of scope for this change:
   than fit, the table scrolls horizontally with rank and name pinned. The
   `Kategorie | Klub | Živě` view switch stays.
 - AC-05: results tables keep focus, scroll position and layout stability
-  during live updates; print output still works.
+  during live updates; print output still works. For a category configured
+  without times, the print report shows status instead of start, finish, and
+  loss times.
+- AC-05b: the registration deadline badge updates automatically at its phase
+  boundaries without continuously re-rendering the home or event detail page.
 - AC-06: new PWA icons (any + maskable, 192/512, apple-touch, favicon SVG/ICO)
   and theme colours; PWA id, scope, service worker and offline behaviour are
   unchanged; the hardcoded white standalone background is removed.
