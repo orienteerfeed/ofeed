@@ -65,3 +65,12 @@ jobs:
           --from-config-datasource
           --to-schema prisma/schema.prisma
           --exit-code
+
+      - name: Run real REST and IOF course import tests
+        if: ${{ !inputs.advisory }}
+        env:
+          RUN_COURSE_IMPORT_DB_TESTS: "1"
+        run: |
+          pnpm --filter @repo/shared build
+          pnpm --filter ./apps/server db:generate
+          pnpm --filter ./apps/server exec vitest run src/modules/course/__tests__/course-definition.integration.test.ts
