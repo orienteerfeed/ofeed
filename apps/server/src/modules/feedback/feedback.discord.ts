@@ -123,8 +123,7 @@ export function buildDiscordPayload(
 }
 
 export type DiscordDeliveryResult =
-  | { ok: true }
-  | { ok: false; reason: 'rejected' | 'unavailable'; status: number | null };
+  { ok: true } | { ok: false; reason: 'rejected' | 'unavailable'; status: number | null };
 
 /** The webhook URL and body text never leave this function (not logged, not returned). */
 export async function deliverToDiscord(input: {

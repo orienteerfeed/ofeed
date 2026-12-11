@@ -18,8 +18,7 @@ export function readTurnstileToken(form: FormData): string {
 }
 
 export type ParsedSubmission =
-  | { ok: true; submission: FeedbackSubmission }
-  | { ok: false; errors: ValidationIssue[] };
+  { ok: true; submission: FeedbackSubmission } | { ok: false; errors: ValidationIssue[] };
 
 function textField(form: FormData, name: string): string | undefined {
   const value = form.get(name);
