@@ -6,6 +6,7 @@ import {
   findCompetitorsByRegistration,
   findOrganisationNamesByEvent,
   findResultFeedByEvent,
+  searchOrganisationNamesByEvent,
 } from '../competitor.service.js';
 
 describe('findResultFeedByEvent', () => {
@@ -97,11 +98,7 @@ describe('findCompetitorsByCard', () => {
       },
     };
 
-    await findCompetitorsByCard(
-      prisma as never,
-      { eventId: 'event-1', card: 8123456 },
-      query,
-    );
+    await findCompetitorsByCard(prisma as never, { eventId: 'event-1', card: 8123456 }, query);
 
     expect(prisma.competitor.findMany).toHaveBeenCalledWith({
       ...query,
@@ -194,5 +191,32 @@ describe('findCompetitorRadioSplits', () => {
 
     expect(await findCompetitorRadioSplits(prisma as never, { id: 8, classId: 9002 })).toEqual([]);
     expect(prisma.split.findMany).not.toHaveBeenCalled();
+  });
+});
+
+describe('searchOrganisationNamesByEvent', () => {
+  it('matches regardless of case and diacritics (name column is utf8mb4_bin)', async () => {
+    const prisma = {
+      organisation: {
+        findMany: vi.fn(async () => [
+          { name: 'Zlín' },
+          { name: 'Kotlářka' },
+          { name: 'Kotlarka' },
+          { name: 'ŠK HADVEO Banská Bystrica' },
+        ]),
+      },
+    };
+
+    const kotl = await searchOrganisationNamesByEvent(prisma as never, {
+      eventId: 'e',
+      q: 'KOTLAR',
+    });
+    expect(kotl.map((row) => row.name)).toEqual(['Kotlarka', 'Kotlářka']);
+
+    const hadveo = await searchOrganisationNamesByEvent(prisma as never, {
+      eventId: 'e',
+      q: 'sk had',
+    });
+    expect(hadveo).toEqual([{ name: 'ŠK HADVEO Banská Bystrica', competitors: 0 }]);
   });
 });

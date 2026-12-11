@@ -77,6 +77,23 @@ export function getCompetitorKeys(classId: number, person: IofPerson): Competito
   return { registration, system };
 }
 
+/**
+ * Without a CZE id, `registration` is just the first non-empty Person.Id, so it
+ * depends on the order of ids in the XML. Start and result lists may order them
+ * differently, which flipped the registration on every upload. Keep the stored
+ * value while the person still carries it.
+ */
+export function keepStoredRegistration(
+  person: IofPerson,
+  registration: string,
+  stored: string | null | undefined,
+): string {
+  if (!stored || stored === registration) return registration;
+  const ids = Array.isArray(person?.Id) ? person.Id : [];
+  if (ids.some((id) => id?.ATTR?.type === 'CZE' && id?._?.trim())) return registration;
+  return ids.some((id) => id?._?.trim() === stored) ? stored : registration;
+}
+
 export function fallbackToNameHash(classId: number, person: IofPerson): string {
   const familyName = person?.Name?.[0]?.Family?.[0] || '';
   const givenName = person?.Name?.[0]?.Given?.[0] || '';
@@ -301,7 +318,7 @@ function buildCompetitorSnapshot(input: SnapshotInputs): CompetitorSnapshot {
     firstname,
     lastname,
     nationality: person.Nationality?.[0].ATTR.code,
-    registration,
+    registration: keepStoredRegistration(person, registration, dbCompetitor?.registration),
     license: dbCompetitor?.license || null,
     organisation: sameOrgByExternalId ? (dbCompetitor?.organisation?.name ?? null) : effectiveName,
     shortName: sameOrgByExternalId

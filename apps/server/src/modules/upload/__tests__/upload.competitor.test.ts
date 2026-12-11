@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   detectCompetitorChanges,
+  getCompetitorKeys,
+  keepStoredRegistration,
   normalizeOrganisationInput,
   upsertCompetitor,
 } from '../upload.competitor.js';
@@ -990,3 +992,38 @@ vi.mock('../../favorites/favorites.notifications.js', () => ({
   captureFavoriteCompetitors: vi.fn().mockResolvedValue([]),
   enqueueFavoriteChanges: vi.fn(),
 }));
+
+// ---------------------------------------------------------------------------
+// keepStoredRegistration — registration must not flip with Person.Id order
+// ---------------------------------------------------------------------------
+
+describe('keepStoredRegistration', () => {
+  const person = (...ids: Array<[string, string]>) =>
+    ({ Id: ids.map(([type, value]) => ({ _: value, ATTR: { type } })) }) as never;
+
+  it('keeps the stored registration when id order differs between start and result lists', () => {
+    const startList = person(['QuickEvent', '1038'], ['ORIS', '26044']);
+    const resultList = person(['ORIS', '26044'], ['QuickEvent', '1038']);
+    const first = getCompetitorKeys(1, startList).registration;
+    expect(first).toBe('1038');
+
+    const second = getCompetitorKeys(1, resultList).registration;
+    expect(second).toBe('26044');
+    expect(keepStoredRegistration(resultList, second, first)).toBe('1038');
+    expect(keepStoredRegistration(startList, first, first)).toBe('1038');
+  });
+
+  it('takes the incoming registration when the stored one is no longer among the ids', () => {
+    const p = person(['QuickEvent', '1038']);
+    expect(keepStoredRegistration(p, '1038', '26044')).toBe('1038');
+  });
+
+  it('always follows a CZE id', () => {
+    const p = person(['QuickEvent', '397'], ['CZE', '0120001']);
+    expect(keepStoredRegistration(p, '0120001', '397')).toBe('0120001');
+  });
+
+  it('takes the incoming value when nothing is stored', () => {
+    expect(keepStoredRegistration(person(['ORIS', '1']), '1', null)).toBe('1');
+  });
+});
