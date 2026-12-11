@@ -506,7 +506,7 @@ export function EntryFormDialog({
           <>
             <DialogHeader>
               <div className="mb-2 flex justify-center">
-                <CheckCircle2 className="h-10 w-10 text-green-600" />
+                <CheckCircle2 className="h-10 w-10 text-success" aria-hidden />
               </div>
               <DialogTitle className="text-center">
                 {t('Pages.Event.Entries.Form.AddedTitle')}
@@ -584,7 +584,7 @@ export function EntryFormDialog({
                   onMatch={handleRegistrationMatch}
                 />
                 {matchedRegistration ? (
-                  <div className="mt-3 flex items-start gap-2 text-sm text-green-700 dark:text-green-400">
+                  <div className="mt-3 flex items-start gap-2 text-sm text-success">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       {t('Pages.Event.Entries.Form.RegistrationStep.Found')}
@@ -634,8 +634,8 @@ export function EntryFormDialog({
                 />
                 {debouncedRegistration &&
                   competitorsWithSameRegistration.length > 0 && (
-                    <Alert className="border-amber-300 bg-amber-50 text-amber-950 sm:col-span-2 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
-                      <AlertTriangle className="h-4 w-4" />
+                    <Alert className="border-warning/50 bg-warning/10 text-ink sm:col-span-2">
+                      <AlertTriangle className="h-4 w-4 text-warning" />
                       <AlertDescription>
                         {t(
                           'Pages.Event.Entries.Form.Warnings.RegistrationAlreadyUsed',
@@ -654,8 +654,8 @@ export function EntryFormDialog({
                     placeholder="8123456"
                   />
                   {debouncedCard && competitorsWithSameCard.length > 0 && (
-                    <Alert className="border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
-                      <AlertTriangle className="h-4 w-4" />
+                    <Alert className="border-warning/50 bg-warning/10 text-ink">
+                      <AlertTriangle className="h-4 w-4 text-warning" />
                       <AlertDescription>
                         {t(
                           'Pages.Event.Entries.Form.Warnings.CardAlreadyUsed',

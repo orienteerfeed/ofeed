@@ -195,6 +195,9 @@ importers:
       '@apollo/client':
         specifier: ^4.3.8
         version: 4.3.9(graphql-ws@6.4.3(crossws@0.4.17(srvx@1.0.8))(graphql@16.15.0)(ws@8.23.1))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@fontsource-variable/archivo':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@hookform/resolvers':
         specifier: ^5.9.2
         version: 5.9.2(@standard-schema/spec@1.1.0)(ajv@8.20.0)(effect@3.20.0)(react-hook-form@7.92.0(@types/react@19.3.0)(react@19.3.1))(valibot@1.4.2(typescript@5.9.3))(zod@4.6.7)
@@ -331,8 +334,8 @@ importers:
         specifier: ^9.16.0
         version: 9.16.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-mapy:
-        specifier: ^0.3.0
-        version: 0.3.0(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.3.1
+        version: 0.3.1(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       recharts:
         specifier: ^3.11.1
         version: 3.11.3(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.0)(react@19.3.1)(redux@5.0.1)
@@ -1831,6 +1834,9 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/archivo@5.3.0':
+    resolution: {integrity: sha512-HogK8FJelrD1o7TlZlkIVtHgc20bO5PZRWE7mUeUTdMN055alznQV6/00J00IBeu8FQAH4s3zW9UJNvKExXf+g==}
 
   '@graphql-tools/executor@2.0.3':
     resolution: {integrity: sha512-0qUCtalTDdanDuvW4EiHnNMct8QHYKTuGjI2lXU388LrpoV+5tlqp/xPqdYbrDtl3OBpZHToOEBcQunWz1UDig==}
@@ -7754,8 +7760,8 @@ packages:
   react-is@19.2.0:
     resolution: {integrity: sha512-x3Ax3kNSMIIkyVYhWPyO09bu0uttcAIoecO/um/rKGQ4EltYWVYtyiGkS/3xMynrbVQdS69Jhlv8FXUEZehlzA==}
 
-  react-mapy@0.3.0:
-    resolution: {integrity: sha512-Yc1obOQ4V+fORqfBUDDAfVtf/dWnP3C7t2JqCJxDCtwPG3XCx+vRE7b8oY5OnerQ0gYGQ/8iMXJHHW4oSh78nQ==}
+  react-mapy@0.3.1:
+    resolution: {integrity: sha512-3jadnOSXxJP1JxON94uTCmGIMapvnJF0LHs8w5+TbeO5q7pcXOGBdsv2zWGAU6u34CMZG7q1TZs6PAQupydllA==}
     engines: {node: '>=22.20.0 <25 || ^26.0.0', pnpm: '>=10.33.0 <11'}
     peerDependencies:
       leaflet: ^1.9.4
@@ -10664,6 +10670,8 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/archivo@5.3.0': {}
 
   '@graphql-tools/executor@2.0.3(graphql@16.15.0)':
     dependencies:
@@ -16529,7 +16537,7 @@ snapshots:
 
   react-is@19.2.0: {}
 
-  react-mapy@0.3.0(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-mapy@0.3.1(leaflet.markercluster@1.5.3(leaflet@1.9.4))(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       fast-xml-parser: 5.12.1
       leaflet: 1.9.4

@@ -1,24 +1,41 @@
-import { EventorIcon, OrisIcon } from '@/assets/icons';
-import { Badge } from '@/components/ui/badge';
+import { EventorIcon } from '@/assets/icons';
+import { EventCover } from '@/components/atoms/EventCover';
+import { StatusBadge } from '@/components/atoms/StatusBadge';
+import { OrisLogo } from '@/components/molecules/OrisBadge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useEntriesPhase } from '@/hooks/useEntriesPhase';
 import {
   formatDate,
   formatStoredUtcTimeForTimezone,
   getLocaleKey,
 } from '@/lib/date';
 import {
+  hasDisplayableCourseClimb,
+  hasDisplayableCourseLength,
+} from '@/lib/course-info';
+import { resolveFeaturedImageUrl } from '@/lib/images';
+import {
   buildExternalEventUrl,
   externalEventSystems,
   type ExternalEventSystemProvider,
 } from '@/lib/paths/externalLinks';
-import {
-  hasDisplayableCourseClimb,
-  hasDisplayableCourseLength,
-} from '@/lib/course-info';
+import { cn } from '@/lib/utils';
 import { Event } from '@/types/event';
 import { Link, useLocation } from '@tanstack/react-router';
-import { Calendar, Clock, MapPin, Trophy, UserPlus, Users } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Calendar,
+  CircleCheck,
+  CircleDashed,
+  Hourglass,
+  Clock,
+  Info,
+  MapPin,
+  Trophy,
+  UserPlus,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CountryFlag } from '../../components/atoms';
@@ -29,6 +46,69 @@ interface EventInfoViewProps {
   event: Event;
 }
 
+function InfoSection({
+  icon: Icon,
+  title,
+  children,
+  className,
+  id,
+  sectionRef,
+}: {
+  icon: LucideIcon;
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+  id?: string;
+  sectionRef?: React.Ref<HTMLElement>;
+}) {
+  const headingId = React.useId();
+  return (
+    <section
+      id={id}
+      ref={sectionRef}
+      aria-labelledby={headingId}
+      className={cn(
+        'rounded-xl border border-line bg-raised p-4 sm:p-6',
+        className
+      )}
+    >
+      <h2
+        id={headingId}
+        className="mb-4 flex items-center gap-2 text-base font-bold text-ink sm:text-lg"
+      >
+        <Icon aria-hidden="true" className="size-4 text-ink-muted" />
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Fact({
+  icon: Icon,
+  label,
+  children,
+}: {
+  icon: LucideIcon;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-3">
+      <Icon aria-hidden="true" className="mt-0.5 size-4 text-ink-muted" />
+      <div className="min-w-0 flex-1">
+        <div className="text-xs font-semibold tracking-[0.04em] text-ink-muted uppercase">
+          {label}
+        </div>
+        <div className="mt-0.5 text-ink">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+const pillClass =
+  'inline-flex h-6 items-center gap-1.5 rounded-md border px-2 text-xs font-semibold';
+
 export function EventInfoView({ event }: EventInfoViewProps) {
   const { t, i18n } = useTranslation();
   const localeKey = getLocaleKey(i18n.language);
@@ -37,7 +117,7 @@ export function EventInfoView({ event }: EventInfoViewProps) {
   const entriesEnabled =
     !event.relay && Boolean(event.statusSummary?.entriesConfigured);
   const hash = useLocation({ select: location => location.hash });
-  const entriesRef = React.useRef<HTMLDivElement>(null);
+  const entriesRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
     if (!entriesEnabled || hash !== 'entries') return;
@@ -62,24 +142,6 @@ export function EventInfoView({ event }: EventInfoViewProps) {
     event.externalEventId
   );
   const externalProviderLabel = externalEventSystems[externalProvider].label;
-  const ExternalProviderLogo =
-    externalProvider === 'EVENTOR' ? EventorIcon : OrisIcon;
-
-  const getPrimaryBadgeVariant = (
-    status: typeof event.statusSummary.primary
-  ) => {
-    switch (status) {
-      case 'DONE':
-        return 'default' as const;
-      case 'LIVE':
-        return 'destructive' as const;
-      case 'UPCOMING':
-      case 'DRAFT':
-        return 'secondary' as const;
-      default:
-        return 'secondary' as const;
-    }
-  };
 
   const getPrimaryStatusText = (status: typeof event.statusSummary.primary) => {
     switch (status) {
@@ -110,40 +172,7 @@ export function EventInfoView({ event }: EventInfoViewProps) {
     return getPrimaryStatusText(event.statusSummary.primary);
   };
 
-  const getPrimaryStatusLabel = (
-    status: typeof event.statusSummary.primary
-  ) => {
-    switch (status) {
-      case 'DONE':
-        return t('Pages.Event.Detail.Status.Primary.DONE');
-      case 'LIVE':
-        return t('Pages.Event.Detail.Status.Primary.LIVE');
-      case 'UPCOMING':
-        return t('Pages.Event.Detail.Status.Primary.UPCOMING');
-      default:
-        return t('Pages.Event.Detail.Status.Primary.DRAFT');
-    }
-  };
-
-  const getResultsBadgeVariant = (
-    status: typeof event.statusSummary.results
-  ) => {
-    switch (status) {
-      case 'OFFICIAL':
-        return 'default' as const;
-      case 'LIVE':
-        return 'outline' as const;
-      case 'UNOFFICIAL':
-        return 'outline' as const;
-      default:
-        return 'secondary' as const;
-    }
-  };
-
-  const getEntriesBadgeVariant = (
-    status: typeof event.statusSummary.entries
-  ) => (status === 'OPEN' ? ('outline' as const) : ('secondary' as const));
-
+  const primaryStatus = event.statusSummary.primary ?? 'DRAFT';
   const officialResultsProvider =
     event.statusSummary.officialResultsSource === 'EVENTOR'
       ? 'EVENTOR'
@@ -151,317 +180,252 @@ export function EventInfoView({ event }: EventInfoViewProps) {
         ? 'ORIS'
         : null;
   const showResultsBadge = event.statusSummary.results === 'LIVE';
+  const entriesPhase = useEntriesPhase(
+    event.statusSummary.entries,
+    event.entriesCloseAt
+  );
 
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-primary" />
-            {t('Pages.Event.Detail.EventInformation')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {/* Main event details - responsive grid layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Date Section */}
-            <div className="flex items-start gap-3">
-              <Calendar className="w-5 h-5 text-muted-foreground mt-0.5" />
-              <div className="flex-1">
-                <div className="text-sm text-muted-foreground">
-                  {t('Pages.Event.Detail.Date')}
-                </div>
-                <div className="font-medium">
-                  {formatDate(event.date, localeKey)}
-                </div>
-                {event.date && (
-                  <div className="text-sm text-muted-foreground mt-1">
-                    {t('Pages.Event.Detail.ZeroTime')}:{' '}
-                    {formatStoredUtcTimeForTimezone(
-                      new Date(event.date).toISOString().slice(11, 19),
-                      event.date,
-                      event.timezone || 'UTC'
-                    )}
-                  </div>
-                )}
+    <div className="space-y-4 sm:space-y-6">
+      <InfoSection icon={Info} title={t('Pages.Event.Detail.EventInformation')}>
+        <div className="flex flex-col gap-5 md:flex-row">
+          <EventCover
+            eventId={event.id}
+            imageUrl={resolveFeaturedImageUrl(event.featuredImage)}
+            alt={event.name}
+            className="aspect-[5/2] w-full shrink-0 rounded-xl border border-line md:aspect-[16/9] md:w-64"
+          />
+          <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-3">
+            <Fact icon={Calendar} label={t('Pages.Event.Detail.Date')}>
+              <div className="font-semibold tabular-nums">
+                {formatDate(event.date, localeKey)}
               </div>
-            </div>
-
-            {/* Location Section */}
-            <div className="flex items-start gap-3">
-              <MapPin className="w-5 h-5 text-muted-foreground mt-0.5" />
-              <div className="flex-1">
-                <div className="text-sm text-muted-foreground">
-                  {t('Pages.Event.Detail.Location')}
-                </div>
-                <div className="font-medium">{event.location}</div>
-                <div className="flex items-center gap-2 mt-1">
-                  <CountryFlag
-                    countryCode={event.country.countryCode}
-                    className="w-6 h-4"
-                  />
-                  <span className="text-sm text-muted-foreground">
-                    {event.country.countryName}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Organizer Section */}
-            {event.organizer && (
-              <div className="flex items-start gap-3">
-                <Users className="w-5 h-5 text-muted-foreground mt-0.5" />
-                <div className="flex-1">
-                  <div className="text-sm text-muted-foreground">
-                    {t('Pages.Event.Detail.Organizer')}
-                  </div>
-                  <div className="font-medium">{event.organizer}</div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Rest of the content remains in single column */}
-          <div className="grid gap-4 mt-6">
-            <div>
-              <div>
-                <div className="text-sm text-muted-foreground">
-                  {t('Pages.Event.Detail.Classes')}
-                </div>
-                <div className="mt-2">
-                  <div className="flex flex-wrap gap-2 sm:hidden">
-                    {sortedClasses.map(cls => (
-                      <Link
-                        key={cls.id}
-                        to="/events/$eventId"
-                        params={{ eventId: event.id }}
-                        search={{ tab: 'results', class: cls.name }}
-                        className="inline-block"
-                      >
-                        <Badge variant="secondary" className="cursor-pointer">
-                          {cls.name}
-                        </Badge>
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="hidden flex-wrap gap-2 sm:flex">
-                    {sortedClasses.map(cls => {
-                      const showLength = hasDisplayableCourseLength(cls.length);
-                      const showClimb = hasDisplayableCourseClimb(cls);
-                      const lengthLabel = showLength
-                        ? ` • ${cls.length ?? 0}m`
-                        : '';
-                      const climbLabel = showClimb
-                        ? ` • ${cls.climb ?? 0}m`
-                        : '';
-
-                      return (
-                        <Link
-                          key={cls.id}
-                          to="/events/$eventId"
-                          params={{ eventId: event.id }}
-                          search={{ tab: 'results', class: cls.name }}
-                          className="inline-block"
-                        >
-                          <Badge variant="secondary" className="cursor-pointer">
-                            {cls.name}
-                            {lengthLabel}
-                            {climbLabel}
-                          </Badge>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-                {(externalEventUrl ||
-                  event.statusSummary.officialResultsUrl) && (
-                  <div className="mt-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {externalEventUrl && (
-                        <Button
-                          asChild
-                          variant="outline"
-                          className="px-3 [&_svg]:h-5 [&_svg]:w-auto"
-                        >
-                          <a
-                            href={externalEventUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={t(
-                              'Pages.Event.Detail.OpenInExternalSystem',
-                              {
-                                provider: externalProviderLabel,
-                              }
-                            )}
-                            className="inline-flex items-center justify-center"
-                          >
-                            <ExternalProviderLogo />
-                          </a>
-                        </Button>
-                      )}
-
-                      {event.statusSummary.officialResultsUrl &&
-                        officialResultsProvider && (
-                          <Button asChild variant="outline">
-                            <a
-                              href={event.statusSummary.officialResultsUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              <span>
-                                {t(
-                                  'Pages.Event.Detail.OfficialResultsLink',
-                                  'Official results'
-                                )}
-                              </span>
-                            </a>
-                          </Button>
-                        )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {event.relay && (
-              <div className="flex items-start gap-3">
-                <Trophy className="w-5 h-5 text-muted-foreground mt-0.5" />
-                <div>
-                  <div className="text-sm text-muted-foreground">
-                    {t('Pages.Event.Detail.Format')}
-                  </div>
-                  <Badge variant="default" className="mt-1">
-                    {t('Pages.Event.Detail.RelayRace')}
-                  </Badge>
-                </div>
-              </div>
-            )}
-
-            {event.ranking && (
-              <div className="flex items-start gap-3">
-                <Trophy className="w-5 h-5 text-muted-foreground mt-0.5" />
-                <div>
-                  <div className="text-sm text-muted-foreground">
-                    {t('Pages.Event.Detail.Ranking')}
-                  </div>
-                  <div className="font-medium">{event.ranking}</div>
-                  {event.coefRanking && (
-                    <div className="text-sm text-muted-foreground">
-                      {t('Pages.Event.Detail.Coefficient')}: {event.coefRanking}
-                    </div>
+              {event.date && (
+                <div className="mt-1 text-sm text-ink-muted tabular-nums">
+                  {t('Pages.Event.Detail.ZeroTime')}:{' '}
+                  {formatStoredUtcTimeForTimezone(
+                    new Date(event.date).toISOString().slice(11, 19),
+                    event.date,
+                    event.timezone || 'UTC'
                   )}
                 </div>
+              )}
+            </Fact>
+
+            <Fact icon={MapPin} label={t('Pages.Event.Detail.Location')}>
+              <div className="font-semibold">{event.location}</div>
+              <div className="mt-1 flex items-center gap-2">
+                <CountryFlag
+                  countryCode={event.country.countryCode}
+                  className="h-4 w-6"
+                />
+                <span className="text-sm text-ink-muted">
+                  {event.country.countryName}
+                </span>
               </div>
+            </Fact>
+
+            {event.organizer && (
+              <Fact icon={Users} label={t('Pages.Event.Detail.Organizer')}>
+                <div className="font-semibold">{event.organizer}</div>
+              </Fact>
             )}
           </div>
-        </CardContent>
-      </Card>
+        </div>
+
+        <div className="mt-6 border-t border-line pt-5">
+          <div className="text-xs font-semibold tracking-[0.04em] text-ink-muted uppercase">
+            {t('Pages.Event.Detail.Classes')}
+          </div>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {sortedClasses.map(cls => {
+              const showLength = hasDisplayableCourseLength(cls.length);
+              const showClimb = hasDisplayableCourseClimb(cls);
+
+              return (
+                <li key={cls.id}>
+                  <Link
+                    to="/events/$eventId"
+                    params={{ eventId: event.id }}
+                    search={{ tab: 'results', class: cls.name }}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-sunk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {cls.name}
+                    {(showLength || showClimb) && (
+                      <span className="hidden text-xs font-normal text-ink-muted tabular-nums sm:inline">
+                        {showLength && ` · ${cls.length ?? 0} m`}
+                        {showClimb && ` · ${cls.climb ?? 0} m`}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {(externalEventUrl || event.statusSummary.officialResultsUrl) && (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {externalEventUrl && (
+                <Button asChild variant="outline" className="h-9 px-3">
+                  <a
+                    href={externalEventUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t('Pages.Event.Detail.OpenInExternalSystem', {
+                      provider: externalProviderLabel,
+                    })}
+                  >
+                    {externalProvider === 'EVENTOR' ? (
+                      <EventorIcon
+                        aria-hidden="true"
+                        className="!h-4 !w-auto"
+                      />
+                    ) : (
+                      <OrisLogo className="h-4" />
+                    )}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+              )}
+
+              {event.statusSummary.officialResultsUrl &&
+                officialResultsProvider && (
+                  <Button asChild variant="outline" className="h-9 px-3">
+                    <a
+                      href={event.statusSummary.officialResultsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t(
+                        'Pages.Event.Detail.OfficialResultsLink',
+                        'Official results'
+                      )}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </Button>
+                )}
+            </div>
+          )}
+        </div>
+
+        {(event.relay || event.ranking) && (
+          <div className="mt-6 grid gap-5 border-t border-line pt-5 sm:grid-cols-2">
+            {event.relay && (
+              <Fact icon={Trophy} label={t('Pages.Event.Detail.Format')}>
+                <span className={cn(pillClass, 'border-line bg-surface')}>
+                  {t('Pages.Event.Detail.RelayRace')}
+                </span>
+              </Fact>
+            )}
+            {event.ranking && (
+              <Fact icon={Trophy} label={t('Pages.Event.Detail.Ranking')}>
+                <div className="font-semibold">{event.ranking}</div>
+                {event.coefRanking && (
+                  <div className="text-sm text-ink-muted tabular-nums">
+                    {t('Pages.Event.Detail.Coefficient')}: {event.coefRanking}
+                  </div>
+                )}
+              </Fact>
+            )}
+          </div>
+        )}
+      </InfoSection>
 
       {entriesEnabled && (
-        <Card id="entries" ref={entriesRef} className="scroll-mt-24">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <UserPlus className="w-5 h-5 text-primary" />
-              {t('Pages.Event.Tabs.Entries')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <EventEntriesView event={event} />
-          </CardContent>
-        </Card>
+        <InfoSection
+          id="entries"
+          sectionRef={entriesRef}
+          icon={UserPlus}
+          title={t('Pages.Event.Tabs.Entries')}
+          className="scroll-mt-24"
+        >
+          <EventEntriesView event={event} />
+        </InfoSection>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-primary" />
-            {t('Pages.Event.Detail.EventStatus')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center gap-2">
-            <Badge
-              variant={getPrimaryBadgeVariant(event.statusSummary.primary)}
-              className="text-sm"
-            >
-              {getPrimaryStatusLabel(event.statusSummary.primary)}
-            </Badge>
-            {showResultsBadge && (
-              <Badge
-                variant={getResultsBadgeVariant(event.statusSummary.results)}
-                className="text-sm"
-              >
-                {t(
-                  `Pages.Event.Detail.Status.Results.${event.statusSummary.results}`
-                )}
-              </Badge>
-            )}
-            {event.statusSummary.entriesConfigured && (
-              <Badge
-                variant={getEntriesBadgeVariant(event.statusSummary.entries)}
-                className="text-sm"
-              >
-                {t(
-                  `Pages.Event.Detail.Status.Entries.${event.statusSummary.entries}`
-                )}
-              </Badge>
-            )}
-          </div>
-
-          <div className="mt-2 text-sm text-muted-foreground">
-            {getStatusText()}
-          </div>
-
-          {!event.published && (
-            <Alert
-              className="mt-2"
-              severity="warning"
-              variant="outlined"
-              title={t('Pages.Event.Detail.Alert.UnpublishedTitle')}
-            >
-              {t('Pages.Event.Detail.Alert.UnpublishedDescription')}
-            </Alert>
+      <InfoSection icon={Clock} title={t('Pages.Event.Detail.EventStatus')}>
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge
+            status={primaryStatus}
+            label={t(`Pages.Event.Detail.Status.Primary.${primaryStatus}`)}
+          />
+          {showResultsBadge && (
+            <span className={cn(pillClass, 'border-live/40 text-live')}>
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-live animate-live-pulse"
+              />
+              {t(
+                `Pages.Event.Detail.Status.Results.${event.statusSummary.results}`
+              )}
+            </span>
           )}
-        </CardContent>
-      </Card>
+          {event.statusSummary.entriesConfigured && (
+            <span
+              className={cn(
+                pillClass,
+                entriesPhase === 'OPEN' && 'border-success/40 text-success',
+                entriesPhase === 'CLOSING_SOON' &&
+                  'border-closing/50 bg-closing/10 text-closing',
+                entriesPhase === 'CLOSED' && 'border-line text-ink-muted'
+              )}
+            >
+              {entriesPhase === 'OPEN' ? (
+                <CircleCheck aria-hidden="true" className="size-3.5" />
+              ) : entriesPhase === 'CLOSING_SOON' ? (
+                <Hourglass aria-hidden="true" className="size-3.5" />
+              ) : (
+                <CircleDashed aria-hidden="true" className="size-3.5" />
+              )}
+              {t(`Pages.Event.Detail.Status.Entries.${entriesPhase}`)}
+            </span>
+          )}
+        </div>
 
-      {/* Additional event details card */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-primary" />
-            {t('Pages.Event.Detail.AdditionalDetails')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div>
-              <span className="text-muted-foreground">
-                {t('Pages.Event.Detail.Sport')}:
-              </span>
-              <span className="ml-2 font-medium capitalize">
-                {event.sport.name}
-              </span>
-            </div>
-            <div>
-              <span className="text-muted-foreground">
-                {t('Pages.Event.Detail.EventId')}:
-              </span>
-              <span className="ml-2 font-medium font-mono">{event.id}</span>
-            </div>
-            {event.authorId && (
-              <div>
-                <span className="text-muted-foreground">
-                  {t('Pages.Event.Detail.Author')}:
-                </span>
-                <span className="ml-2 font-medium">
-                  {event.user?.firstname} {event.user?.lastname}
-                </span>
-              </div>
-            )}
+        <p className="mt-3 text-sm text-ink-muted">{getStatusText()}</p>
+
+        {!event.published && (
+          <Alert
+            className="mt-3"
+            severity="warning"
+            variant="outlined"
+            title={t('Pages.Event.Detail.Alert.UnpublishedTitle')}
+          >
+            {t('Pages.Event.Detail.Alert.UnpublishedDescription')}
+          </Alert>
+        )}
+      </InfoSection>
+
+      <InfoSection
+        icon={MapPin}
+        title={t('Pages.Event.Detail.AdditionalDetails')}
+      >
+        <dl className="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
+          <div className="flex flex-wrap gap-x-2">
+            <dt className="text-ink-muted">{t('Pages.Event.Detail.Sport')}:</dt>
+            <dd className="font-semibold text-ink capitalize">
+              {event.sport.name}
+            </dd>
           </div>
-        </CardContent>
-      </Card>
+          <div className="flex min-w-0 flex-wrap gap-x-2">
+            <dt className="text-ink-muted">
+              {t('Pages.Event.Detail.EventId')}:
+            </dt>
+            <dd className="min-w-0 font-semibold break-all text-ink tabular-nums">
+              {event.id}
+            </dd>
+          </div>
+          {event.authorId && (
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="text-ink-muted">
+                {t('Pages.Event.Detail.Author')}:
+              </dt>
+              <dd className="font-semibold text-ink">
+                {event.user?.firstname} {event.user?.lastname}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </InfoSection>
     </div>
   );
 }

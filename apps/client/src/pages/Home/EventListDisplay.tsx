@@ -7,13 +7,15 @@ import {
 } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import type { TFunction } from 'i18next';
-import { LayoutGrid, List, Loader2, Map } from 'lucide-react';
+import { LayoutGrid, Loader2, Map as MapIcon, Table2 } from 'lucide-react';
 import { type Ref } from 'react';
-import { Button } from '../../components/atoms';
+import { useTranslation } from 'react-i18next';
+import { ControlFlag } from './ControlFlag';
 import { EventCard } from './EventCard';
+import { EventRow } from './EventListParts';
 import { EventMapView } from './EventMapView';
 import { EventTableRow } from './EventTableRow';
-import type { EventListViewMode } from './eventListUtils';
+import { groupEventsByMonth, type EventListViewMode } from './eventListUtils';
 import type { HomeEventListItem } from './types';
 
 interface EventViewModeSwitcherProps {
@@ -23,45 +25,55 @@ interface EventViewModeSwitcherProps {
   viewMode: EventListViewMode;
 }
 
+const segmentClassName =
+  'inline-flex h-full items-center gap-1.5 rounded-[3px] border border-transparent px-3 text-sm font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-line aria-pressed:bg-raised aria-pressed:font-semibold aria-pressed:text-ink';
+
+/** Segmented card / table / map switch (map only with `ENABLE_MAP_VIEW`). */
 export function EventViewModeSwitcher({
   mapViewEnabled,
   onViewModeChange,
   t,
   viewMode,
 }: EventViewModeSwitcherProps) {
+  const modes: {
+    mode: EventListViewMode;
+    icon: typeof LayoutGrid;
+    label: string;
+  }[] = [
+    { mode: 'card', icon: LayoutGrid, label: t('Pages.Event.Tabs.Cards') },
+    { mode: 'list', icon: Table2, label: t('Pages.Event.Tabs.List') },
+    ...(mapViewEnabled
+      ? [
+          {
+            mode: 'map' as const,
+            icon: MapIcon,
+            label: t('Pages.Event.Tabs.Map', { defaultValue: 'Map' }),
+          },
+        ]
+      : []),
+  ];
+
   return (
-    <div className="flex gap-2">
-      <Button
-        variant={viewMode === 'card' ? 'default' : 'outline'}
-        size="sm"
-        onClick={() => onViewModeChange('card')}
-        className="gap-2"
-      >
-        <LayoutGrid className="w-4 h-4" />
-        <span className="hidden sm:inline">{t('Pages.Event.Tabs.Cards')}</span>
-      </Button>
-      <Button
-        variant={viewMode === 'list' ? 'default' : 'outline'}
-        size="sm"
-        onClick={() => onViewModeChange('list')}
-        className="gap-2"
-      >
-        <List className="w-4 h-4" />
-        <span className="hidden sm:inline">{t('Pages.Event.Tabs.List')}</span>
-      </Button>
-      {mapViewEnabled ? (
-        <Button
-          variant={viewMode === 'map' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => onViewModeChange('map')}
-          className="gap-2"
+    <div
+      role="group"
+      aria-label={t('Pages.Home.ViewMode')}
+      className="inline-flex h-10 items-center rounded-md bg-surface p-[3px]"
+    >
+      {modes.map(({ mode, icon: Icon, label }) => (
+        <button
+          key={mode}
+          type="button"
+          aria-pressed={viewMode === mode}
+          aria-label={label}
+          onClick={() => onViewModeChange(mode)}
+          className={segmentClassName}
         >
-          <Map className="w-4 h-4" />
-          <span className="hidden sm:inline">
-            {t('Pages.Event.Tabs.Map', { defaultValue: 'Map' })}
+          <Icon aria-hidden className="size-4" />
+          <span aria-hidden className="hidden sm:inline">
+            {label}
           </span>
-        </Button>
-      ) : null}
+        </button>
+      ))}
     </div>
   );
 }
@@ -84,7 +96,16 @@ export function EventCollection({
   }
 
   if (viewMode === 'list') {
-    return <EventTable events={events} t={t} />;
+    return (
+      <>
+        <div className="hidden md:block">
+          <EventTable events={events} t={t} />
+        </div>
+        <div className="md:hidden">
+          <EventGroupedList events={events} t={t} />
+        </div>
+      </>
+    );
   }
 
   return mapViewEnabled ? <EventMapView events={[...events]} t={t} /> : null;
@@ -92,19 +113,48 @@ export function EventCollection({
 
 function EventCardGrid({ events }: { events: readonly HomeEventListItem[] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {events.map((event, index) => (
         <div
           key={event.id}
           data-event-id={event.id}
-          className={cn(
-            'animate-in fade-in-0',
-            index >= events.length - 12 && 'duration-500'
-          )}
+          className="animate-fade-in"
           style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
         >
           <EventCard event={event} />
         </div>
+      ))}
+    </div>
+  );
+}
+
+/** Mobile list (m-event-discovery): rows grouped under month headings. */
+export function EventGroupedList({
+  events,
+  t,
+}: {
+  events: readonly HomeEventListItem[];
+  t: TFunction;
+}) {
+  const { i18n } = useTranslation();
+  const groups = groupEventsByMonth(
+    events,
+    i18n.resolvedLanguage ?? i18n.language
+  );
+
+  return (
+    <div className="-mx-4">
+      {groups.map(group => (
+        <section key={group.key} aria-label={group.label || undefined}>
+          {group.label ? (
+            <h3 className="border-b border-line bg-background px-4 pt-4 pb-2 text-xs font-semibold tracking-[0.1em] text-ink-muted uppercase">
+              {group.label}
+            </h3>
+          ) : null}
+          {group.events.map(event => (
+            <EventRow key={event.id} event={event} t={t} className="px-4" />
+          ))}
+        </section>
       ))}
     </div>
   );
@@ -117,52 +167,39 @@ function EventTable({
   events: readonly HomeEventListItem[];
   t: TFunction;
 }) {
+  const headClassName =
+    'h-9 text-xs font-semibold text-ink-muted whitespace-nowrap';
   return (
-    <div className="border rounded-lg overflow-hidden">
+    <div className="overflow-hidden">
       <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-[300px]">
-              {t('Pages.Event.Tables.Name')}
-            </TableHead>
-            <TableHead className="w-[120px]">
+        <TableHeader className="bg-surface [&_tr]:border-line">
+          <TableRow className="hover:bg-transparent">
+            <TableHead className={headClassName}>
               {t('Pages.Event.Tables.Date')}
             </TableHead>
-            <TableHead className="w-[100px]">
-              {t('Pages.Event.Tables.ZeroTime')}
+            <TableHead className={headClassName}>
+              {t('Pages.Event.Tables.Name')}
             </TableHead>
-            <TableHead className="w-[150px]">
+            <TableHead className={headClassName}>
               {t('Pages.Event.Tables.Location')}
             </TableHead>
-            <TableHead className="w-[100px]">
-              {t('Pages.Event.Tables.Country')}
+            <TableHead className={headClassName}>
+              {t('Pages.Event.Form.Discipline')}
             </TableHead>
-            <TableHead className="w-[100px]">
-              {t('Pages.Event.Tables.Sport')}
-            </TableHead>
-            <TableHead className="w-[100px]">
+            <TableHead className={headClassName}>
               {t('Pages.Event.Tables.Status')}
             </TableHead>
-            <TableHead className="w-[100px]">
+            <TableHead className={headClassName}>
               {t('Pages.Event.Tables.Entries')}
             </TableHead>
-            <TableHead className="w-[120px] text-right">
-              {t('Pages.Event.Tables.Actions')}
+            <TableHead className={cn(headClassName, 'text-right')}>
+              <span className="sr-only">{t('Pages.Event.Tables.Actions')}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {events.map((event, index) => (
-            <EventTableRow
-              key={event.id}
-              t={t}
-              event={event}
-              className={cn(
-                'animate-in fade-in-0',
-                index >= events.length - 12 && 'duration-300'
-              )}
-              style={{ animationDelay: `${Math.min(index * 20, 200)}ms` }}
-            />
+          {events.map(event => (
+            <EventTableRow key={event.id} t={t} event={event} />
           ))}
         </TableBody>
       </Table>
@@ -252,10 +289,10 @@ export function EventListEndState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center py-10 text-muted-foreground">
-      <p className="text-sm font-mono font-medium">
+      <p className="text-sm font-medium">
         {t('Pages.Home.Infinite.AllLoaded')}
       </p>
-      <p className="text-xs font-mono">
+      <p className="text-xs">
         {t('Pages.Home.Infinite.FoundCount', { count })}
       </p>
     </div>
@@ -264,11 +301,12 @@ export function EventListEndState({
 
 export function EventListEmptyState({ t }: { t: TFunction }) {
   return (
-    <div className="text-center py-12 space-y-1 text-muted-foreground">
-      <p className="text-sm font-mono font-medium">
+    <div className="py-12 text-center text-muted-foreground">
+      <ControlFlag className="mx-auto mb-4" />
+      <p className="text-sm font-medium text-ink">
         {t('Pages.Home.Infinite.NoEvents')}
       </p>
-      <p className="text-xs font-mono">
+      <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed">
         {t('Pages.Home.Infinite.NoEventsHint')}
       </p>
     </div>

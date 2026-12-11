@@ -1,11 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import PATHNAMES from '@/lib/paths/pathnames';
 import { gql } from '@apollo/client';
@@ -20,6 +12,7 @@ import {
 import { Field } from '../../../components/organisms';
 import { SsoButtons } from '../../../components/organisms/SsoButtons';
 import { AuthPageLayout } from '../../../templates';
+import { AuthHeading } from '../AuthHeading';
 import { toast } from '../../../utils';
 
 interface SignUpFormValues {
@@ -212,175 +205,183 @@ export const SignUpPage = () => {
 
   return (
     <AuthPageLayout t={t}>
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold">
-            {t('Pages.Auth.SignInUpPage.CreateAnAccount')}
-          </CardTitle>
-          <CardDescription>
-            {t('Pages.Auth.SignInUpPage.EnterYourInformation')}
-          </CardDescription>
-        </CardHeader>
+      <AuthHeading
+        eyebrow={t('Pages.Auth.Eyebrow.SignUp')}
+        title={t('Pages.Auth.SignInUpPage.CreateAnAccount')}
+        description={t('Pages.Auth.SignInUpPage.EnterYourInformation')}
+      />
 
-        <form
-          onSubmit={e => {
-            e.preventDefault();
-            e.stopPropagation();
-            form.handleSubmit();
-          }}
-        >
-          <CardContent className="space-y-4">
-            {/* Name fields */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="firstName" className="text-sm font-medium">
-                  {t('Pages.Auth.User.Firstname')}
-                </Label>
-                <Field
-                  form={form}
-                  name="firstName"
-                  type="text"
-                  placeholder={t('Pages.Auth.User.Placeholder.Firstname')}
-                  autoComplete="given-name"
-                  disabled={isLoadingMutation}
-                  validate={validateFirstName}
-                  className="w-full"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="lastName" className="text-sm font-medium">
-                  {t('Pages.Auth.User.Lastname')}
-                </Label>
-                <Field
-                  form={form}
-                  name="lastName"
-                  type="text"
-                  placeholder={t('Pages.Auth.User.Placeholder.Lastname')}
-                  autoComplete="family-name"
-                  disabled={isLoadingMutation}
-                  validate={validateLastName}
-                  className="w-full"
-                />
-              </div>
-            </div>
+      <div className="mb-5">
+        <SsoButtons mode="signup" />
+      </div>
 
-            {/* Email field */}
+      <form
+        onSubmit={e => {
+          e.preventDefault();
+          e.stopPropagation();
+          form.handleSubmit();
+        }}
+      >
+        <div className="space-y-4">
+          {/* Name fields */}
+          <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium">
-                {t('Pages.Auth.User.Email')}
+              <Label htmlFor="firstName" className="text-sm font-semibold">
+                {t('Pages.Auth.User.Firstname')}
               </Label>
               <Field
                 form={form}
-                name="email"
-                type="email"
-                placeholder={t('Pages.Auth.User.Placeholder.Email')}
-                autoCapitalize="none"
-                autoComplete="email"
-                autoCorrect="off"
-                disabled={isLoadingMutation}
-                validate={validateEmail}
-                className="w-full"
-              />
-            </div>
-
-            {/* Club field */}
-            <div className="space-y-2">
-              <Label htmlFor="club" className="text-sm font-medium">
-                {t('Pages.Auth.User.Club')}
-              </Label>
-              <Field
-                form={form}
-                name="club"
+                name="firstName"
+                id="firstName"
                 type="text"
-                placeholder={t('Pages.Auth.User.Placeholder.Club')}
-                autoComplete="organization"
+                placeholder={t('Pages.Auth.User.Placeholder.Firstname')}
+                autoComplete="given-name"
                 disabled={isLoadingMutation}
-                className="w-full"
+                validate={validateFirstName}
+                className="h-11 w-full"
               />
             </div>
-
-            <div className="space-y-4 animate-in fade-in-50 duration-300">
-              <div className="space-y-2">
-                <form.Field name="password">
-                  {field => (
-                    <>
-                      <Label htmlFor="password" className="text-sm font-medium">
-                        {t('Pages.Auth.User.Password')}
-                      </Label>
-                      <Field
-                        form={form}
-                        name="password"
-                        type="password"
-                        placeholder={t('Pages.Auth.User.Placeholder.Password')}
-                        autoCapitalize="none"
-                        autoCorrect="off"
-                        autoComplete="new-password"
-                        disabled={isLoadingMutation}
-                        validate={validatePassword}
-                        className="w-full"
-                      />
-                      {field.state.value && (
-                        <PasswordStrengthIndicator
-                          password={field.state.value}
-                        />
-                      )}
-                    </>
-                  )}
-                </form.Field>
-              </div>
-
-              <div className="space-y-2">
-                <Label
-                  htmlFor="confirmPassword"
-                  className="text-sm font-medium"
-                >
-                  {t('Pages.Auth.User.Placeholder.PasswordConfirmation')}
-                </Label>
-                <Field
-                  form={form}
-                  name="confirmPassword"
-                  type="password"
-                  placeholder={t(
-                    'Pages.Auth.User.Placeholder.PasswordConfirmation'
-                  )}
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  autoComplete="new-password"
-                  disabled={isLoadingMutation}
-                  validate={validateConfirmPassword}
-                  className="w-full"
-                />
-              </div>
+            <div className="space-y-2">
+              <Label htmlFor="lastName" className="text-sm font-semibold">
+                {t('Pages.Auth.User.Lastname')}
+              </Label>
+              <Field
+                form={form}
+                name="lastName"
+                id="lastName"
+                type="text"
+                placeholder={t('Pages.Auth.User.Placeholder.Lastname')}
+                autoComplete="family-name"
+                disabled={isLoadingMutation}
+                validate={validateLastName}
+                className="h-11 w-full"
+              />
             </div>
-          </CardContent>
+          </div>
 
-          <CardFooter className="flex flex-col space-y-4">
-            <ButtonWithSpinner
-              type="submit"
-              className="w-full"
-              disabled={!form.state.canSubmit || isLoadingMutation}
-              isSubmitting={isLoadingMutation}
-              size="lg"
-            >
-              {isLoadingMutation
-                ? t('Pages.Auth.SignUpPage.CreatingAccount')
-                : t('Pages.Auth.SignUpPage.CreateAccount')}
-            </ButtonWithSpinner>
+          {/* Email field */}
+          <div className="space-y-2">
+            <Label htmlFor="email" className="text-sm font-semibold">
+              {t('Pages.Auth.User.Email')}
+            </Label>
+            <Field
+              form={form}
+              name="email"
+              id="email"
+              type="email"
+              placeholder={t('Pages.Auth.User.Placeholder.Email')}
+              autoCapitalize="none"
+              autoComplete="email"
+              autoCorrect="off"
+              disabled={isLoadingMutation}
+              validate={validateEmail}
+              className="h-11 w-full"
+            />
+          </div>
 
-            <SsoButtons />
+          {/* Club field */}
+          <div className="space-y-2">
+            <Label htmlFor="club" className="text-sm font-semibold">
+              {t('Pages.Auth.User.Club')}
+            </Label>
+            <Field
+              form={form}
+              name="club"
+              id="club"
+              type="text"
+              placeholder={t('Pages.Auth.User.Placeholder.Club')}
+              autoComplete="organization"
+              disabled={isLoadingMutation}
+              className="h-11 w-full"
+            />
+          </div>
 
-            <p className="text-center text-sm text-muted-foreground">
-              {t('Pages.Auth.SignUpPage.AlreadyHaveAnAccount')}{' '}
-              <Link
-                to="/auth/signin"
-                className="text-foreground hover:underline font-medium transition-colors"
+          <div className="space-y-4 animate-in fade-in-50 duration-300">
+            <div className="space-y-2">
+              <form.Field name="password">
+                {field => (
+                  <>
+                    <Label htmlFor="password" className="text-sm font-semibold">
+                      {t('Pages.Auth.User.Password')}
+                    </Label>
+                    <Field
+                      form={form}
+                      name="password"
+                      id="password"
+                      type="password"
+                      placeholder={t('Pages.Auth.User.Placeholder.Password')}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      autoComplete="new-password"
+                      disabled={isLoadingMutation}
+                      validate={validatePassword}
+                      className="h-11 w-full"
+                    />
+                    {field.state.value && (
+                      <PasswordStrengthIndicator password={field.state.value} />
+                    )}
+                  </>
+                )}
+              </form.Field>
+            </div>
+
+            <div className="space-y-2">
+              <Label
+                htmlFor="confirmPassword"
+                className="text-sm font-semibold"
               >
-                {t('Pages.Auth.SignInUpPage.Login')}
-              </Link>
-            </p>
-          </CardFooter>
-        </form>
-      </Card>
+                {t('Pages.Auth.User.Placeholder.PasswordConfirmation')}
+              </Label>
+              <Field
+                form={form}
+                name="confirmPassword"
+                id="confirmPassword"
+                type="password"
+                placeholder={t(
+                  'Pages.Auth.User.Placeholder.PasswordConfirmation'
+                )}
+                autoCapitalize="none"
+                autoCorrect="off"
+                autoComplete="new-password"
+                disabled={isLoadingMutation}
+                validate={validateConfirmPassword}
+                className="h-11 w-full"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-col space-y-4">
+          <ButtonWithSpinner
+            type="submit"
+            className="w-full"
+            disabled={!form.state.canSubmit || isLoadingMutation}
+            isSubmitting={isLoadingMutation}
+            size="lg"
+          >
+            {isLoadingMutation
+              ? t('Pages.Auth.SignUpPage.CreatingAccount')
+              : t('Pages.Auth.SignUpPage.CreateAccount')}
+          </ButtonWithSpinner>
+
+          <p className="text-center text-xs leading-relaxed text-ink-muted">
+            {t('Pages.Auth.SignInUpPage.ClickConsent')}{' '}
+            {t('Pages.Auth.SignInUpPage.TermsOfService')}{' '}
+            {t('And', { ns: 'common' })}{' '}
+            {t('Pages.Auth.SignInUpPage.PrivacyPolicy')}.
+          </p>
+
+          <p className="border-t border-line pt-5 text-center text-sm text-ink-muted">
+            {t('Pages.Auth.SignUpPage.AlreadyHaveAnAccount')}{' '}
+            <Link
+              to="/auth/signin"
+              className="rounded-sm font-semibold text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t('Pages.Auth.SignInUpPage.Login')}
+            </Link>
+          </p>
+        </div>
+      </form>
     </AuthPageLayout>
   );
 };

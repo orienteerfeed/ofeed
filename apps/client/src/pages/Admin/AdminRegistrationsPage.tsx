@@ -13,14 +13,13 @@ import { useTranslation } from 'react-i18next';
 
 import { Badge, Button } from '@/components/atoms';
 import { ButtonWithSpinner, Tabs } from '@/components/molecules';
-import { AppDataTable, AppPagination, AppRowsPerPage } from '@/components/organisms';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+  AppDataTable,
+  AppPagination,
+  AppRowsPerPage,
+} from '@/components/organisms';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
@@ -94,7 +93,7 @@ function SyncStatusCard({
   const { t } = useTranslation();
 
   return (
-    <Card className="border-border/70">
+    <Card className="rounded-xl border-line bg-raised">
       <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-3">
         <CardTitle className="text-base">{title}</CardTitle>
         {state && (
@@ -104,7 +103,7 @@ function SyncStatusCard({
         )}
       </CardHeader>
       <CardContent className="space-y-2">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink-muted">
           {state?.lastSuccessfulSyncAt
             ? t('Pages.Admin.Registrations.LastSuccess', {
                 date: formatDateTime(state.lastSuccessfulSyncAt),
@@ -192,7 +191,9 @@ export function AdminRegistrationsPage() {
   );
 
   const invalidateRegistrationQueries = async () => {
-    await queryClient.invalidateQueries({ queryKey: ['admin', 'registrations'] });
+    await queryClient.invalidateQueries({
+      queryKey: ['admin', 'registrations'],
+    });
   };
 
   const handleSyncSubmit = async () => {
@@ -235,17 +236,20 @@ export function AdminRegistrationsPage() {
     <AdminPageLayout
       activeItem="registrations"
       breadcrumbs={[
-        { label: t('Pages.Admin.Common.Zone'), to: PATHNAMES.adminDashboard().to },
+        {
+          label: t('Pages.Admin.Common.Zone'),
+          to: PATHNAMES.adminDashboard().to,
+        },
         { label: t('Pages.Admin.Navigation.Registrations') },
       ]}
     >
       <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
         <section className="flex flex-col gap-4 px-4 lg:flex-row lg:items-start lg:justify-between lg:px-6">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
               {t('Pages.Admin.Registrations.Title')}
             </h1>
-            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+            <p className="mt-2 max-w-3xl text-sm text-ink-muted">
               {t('Pages.Admin.Registrations.Description')}
             </p>
           </div>
@@ -319,7 +323,7 @@ export function AdminRegistrationsPage() {
                   />
                 }
                 renderHeader={
-                  <TableHeader>
+                  <TableHeader className="bg-surface">
                     <TableRow>
                       <TableHead>
                         {t('Pages.Admin.Registrations.Table.Registration')}
@@ -344,7 +348,7 @@ export function AdminRegistrationsPage() {
                 }
                 renderRow={(item: AdminRegistrationListItem) => (
                   <TableRow key={item.id}>
-                    <TableCell className="font-mono">
+                    <TableCell className="tabular-nums">
                       {item.registration}
                     </TableCell>
                     <TableCell className="font-medium">
@@ -368,7 +372,9 @@ export function AdminRegistrationsPage() {
                   setClubSearch(event.target.value);
                   setClubPage(1);
                 }}
-                placeholder={t('Pages.Admin.Registrations.ClubSearchPlaceholder')}
+                placeholder={t(
+                  'Pages.Admin.Registrations.ClubSearchPlaceholder'
+                )}
                 className="max-w-sm"
               />
               <AppDataTable
@@ -395,7 +401,7 @@ export function AdminRegistrationsPage() {
                   />
                 }
                 renderHeader={
-                  <TableHeader>
+                  <TableHeader className="bg-surface">
                     <TableRow>
                       <TableHead>
                         {t('Pages.Admin.Registrations.Table.ClubName')}
@@ -415,7 +421,7 @@ export function AdminRegistrationsPage() {
                 renderRow={(club: AdminClubListItem) => (
                   <TableRow key={club.id}>
                     <TableCell className="font-medium">{club.name}</TableCell>
-                    <TableCell className="font-mono">{club.abbr}</TableCell>
+                    <TableCell className="tabular-nums">{club.abbr}</TableCell>
                     <TableCell>
                       <Badge variant="secondary">{club.source}</Badge>
                     </TableCell>
@@ -467,7 +473,10 @@ export function AdminRegistrationsPage() {
           </div>
 
           <DialogFooter className="gap-2">
-            <Button variant="outline" onClick={() => setIsSyncDialogOpen(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setIsSyncDialogOpen(false)}
+            >
               {t('Pages.Admin.Registrations.Actions.Cancel')}
             </Button>
             <ButtonWithSpinner

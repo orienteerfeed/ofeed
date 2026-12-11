@@ -16,9 +16,12 @@ import type { Event } from '../../../src/types/event';
 vi.mock('i18next', () => ({ t: (key: string) => key }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'cs' } }),
+  initReactI18next: { type: '3rdParty', init: () => undefined },
 }));
 vi.mock('../../../src/components/atoms', async () => ({
   ...(await import('../../../src/components/atoms/Button')),
+  ...(await import('../../../src/components/atoms/EventCover')),
+  ...(await import('../../../src/components/atoms/StatusBadge')),
   CountryFlag: () => null,
 }));
 vi.mock('../../../src/components/organisms', () => ({ Alert: () => null }));
@@ -90,6 +93,40 @@ function mountCard(overrides: Partial<HomeEventListItem> = {}) {
 
 afterEach(() => vi.unstubAllGlobals());
 
+describe('EventCard presentation', () => {
+  it('shows status, date parts and a generated cover without an image', async () => {
+    mountCard({ dateValue: '2026-12-07T00:00:00.000Z', location: 'Praha' });
+    expect(
+      await screen.findByText('Pages.Event.Detail.Status.Primary.UPCOMING')
+    ).toBeInTheDocument();
+    expect(screen.getByText('07')).toBeInTheDocument();
+    expect(screen.getByTestId('event-cover-generated')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Test event' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Pages.Event.Detail.Status.Entries.OPEN')
+    ).toBeInTheDocument();
+  });
+
+  it('falls back to the generated cover when the featured image fails', async () => {
+    mountCard({ featuredImage: 'https://images.invalid/cover.jpg' });
+    await screen.findByRole('heading', { level: 3, name: 'Test event' });
+    const image = document.querySelector('img[src*="images.invalid"]');
+    expect(image).not.toBeNull();
+    expect(screen.queryByTestId('event-cover-generated')).toBeNull();
+    fireEvent.error(image as HTMLImageElement);
+    expect(
+      await screen.findByTestId('event-cover-generated')
+    ).toBeInTheDocument();
+  });
+
+  it('shows the preformatted date when the raw date is missing', async () => {
+    mountCard({ date: '27. 10. 2026' });
+    expect(await screen.findByText('27. 10. 2026')).toBeInTheDocument();
+  });
+});
+
 describe('EventCard entry action', () => {
   it('opens event info and scrolls to entries after delayed data loading', async () => {
     const scroll = vi.fn();
@@ -106,7 +143,7 @@ describe('EventCard entry action', () => {
       '/events/test-event?tab=info#entries'
     );
     expect(
-      screen.getByRole('link', { name: 'View Pages.Event.Tabs.Results' })
+      screen.getByRole('link', { name: 'Pages.Event.Tabs.Results' })
     ).toHaveAttribute('href', '/events/test-event?tab=results');
     fireEvent.click(enter);
     await screen.findByText('Entry form');
@@ -122,11 +159,27 @@ describe('EventCard entry action', () => {
   ])('keeps the detail action for %j', async overrides => {
     mountCard(overrides);
     const link = await screen.findByRole('link', {
-      name: 'View Pages.Event.Tabs.Detail',
+      name: 'Pages.Event.Tabs.Detail',
     });
     expect(link).toHaveAttribute('href', '/events/test-event?tab=info');
     expect(
       screen.queryByRole('link', { name: 'Pages.Event.Entries.Enter' })
     ).toBeNull();
   });
+
+  it.each([
+    [2 * 60 * 60 * 1000, 'CLOSING_SOON', 'text-closing'],
+    [3 * 60 * 60 * 1000 + 60_000, 'OPEN', 'text-success'],
+  ])(
+    'shows the entries phase for a deadline in %i ms',
+    async (offset, phase, colour) => {
+      mountCard({
+        entriesCloseAt: new Date(Date.now() + offset).toISOString(),
+      });
+      const label = await screen.findByText(
+        `Pages.Event.Detail.Status.Entries.${phase}`
+      );
+      expect(label.closest('span')).toHaveClass(colour);
+    }
+  );
 });

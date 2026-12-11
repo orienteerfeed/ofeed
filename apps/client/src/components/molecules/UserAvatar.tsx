@@ -2,6 +2,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useUser } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export interface UserAvatarProps {
   /** User ID pro načtení dat z cache */
@@ -34,11 +35,12 @@ export const UserAvatar: FC<UserAvatarProps> = ({
   showStatus = false,
   isOnline = false,
 }) => {
-  // Načtení uživatelských dat z cache pokud máme userId
+  const { t } = useTranslation();
+  // Resolve the current user's data when the avatar belongs to them.
   const currentUser = useUser();
   const isCurrentUser = userId === currentUser?.id;
 
-  const userData = isCurrentUser ? currentUser : undefined; // V reálné app byste načítali z cache
+  const userData = isCurrentUser ? currentUser : undefined;
 
   const firstName = propFirstName || userData?.firstname || '';
   const lastName = propLastName || userData?.lastname || '';
@@ -75,26 +77,36 @@ export const UserAvatar: FC<UserAvatarProps> = ({
     <div className="relative inline-block">
       <div
         className={cn(
-          'flex items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 text-primary-foreground font-semibold uppercase cursor-pointer overflow-hidden border-2 border-border shadow-sm hover:shadow-md transition-all duration-200',
+          'flex items-center justify-center overflow-hidden rounded-full bg-ink font-semibold uppercase text-background transition-colors duration-200',
           sizeClasses[size],
           onClick &&
-            'hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2',
-          !hasImage && !hasInitials && 'bg-muted text-muted-foreground',
+            'cursor-pointer hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+          !hasImage && !hasInitials && 'bg-sunk text-ink-muted',
           className
         )}
         onClick={onClick}
         role={onClick ? 'button' : 'img'}
-        aria-label={alt || `Avatar uživatele ${firstName} ${lastName}`}
+        aria-label={
+          alt ||
+          t('Molecules.UserAvatar.Label', {
+            name: `${firstName} ${lastName}`.trim(),
+          })
+        }
         tabIndex={onClick ? 0 : undefined}
       >
         {hasImage ? (
           <img
             src={imageUrl}
-            alt={alt || `Profilový obrázek ${firstName} ${lastName}`}
+            alt={
+              alt ||
+              t('Molecules.UserAvatar.Image', {
+                name: `${firstName} ${lastName}`.trim(),
+              })
+            }
             className="w-full h-full object-cover"
             loading="lazy"
             onError={e => {
-              // Fallback na iniciály pokud se obrázek nenačte
+              // Hide a broken image so the background stays visible.
               const target = e.target as HTMLImageElement;
               target.style.display = 'none';
             }}
@@ -111,7 +123,7 @@ export const UserAvatar: FC<UserAvatarProps> = ({
         <div
           className={cn(
             'absolute bottom-0 right-0 rounded-full border-2 border-background',
-            isOnline ? 'bg-green-500' : 'bg-gray-400',
+            isOnline ? 'bg-success' : 'bg-offline',
             statusSize[size]
           )}
           aria-hidden="true"

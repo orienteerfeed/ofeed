@@ -245,6 +245,13 @@
         "Failed": "Échec de la vérification",
         "FailedDescription": "Le lien de vérification est invalide. Veuillez en demander un nouveau depuis votre profil.",
         "BackToSignIn": "Retour à la connexion"
+      },
+      "Eyebrow": {
+        "SignIn": "Connexion",
+        "SignUp": "Inscription",
+        "PasswordReset": "Réinitialisation du mot de passe",
+        "VerifyEmail": "Vérification de l’e-mail",
+        "Sso": "Connexion externe"
       }
     },
     "Admin": {
@@ -297,6 +304,9 @@
         "SaveDevice": "Enregistrer l’appareil",
         "DeviceHelp": "Configurez la connexion de l’unité. Son identifiant est réservé sur toute la plateforme.",
         "Error": "Impossible de terminer l’opération."
+      },
+      "Common": {
+        "ToggleSidebar": "Afficher ou masquer la barre latérale"
       }
     },
     "Profile": {
@@ -349,6 +359,12 @@
           "DeletedDescription": "Votre compte a été supprimé.",
           "DeleteError": "Échec de la suppression du compte. Veuillez réessayer."
         }
+      },
+      "Nav": {
+        "Label": "Sections du profil"
+      },
+      "Cards": {
+        "Add": "Ajouter une puce"
       }
     },
     "Event": {
@@ -411,7 +427,12 @@
       },
       "ClassSelect": {
         "Title": "Sélectionner une catégorie",
-        "Description": "Choisissez une catégorie pour voir les résultats de l'événement."
+        "Description": "Choisissez une catégorie pour voir les résultats de l'événement.",
+        "AllCategories": "Toutes les catégories",
+        "ResizePanel": "Redimensionner le panneau",
+        "Categories": "Catégories",
+        "Filter": "Filtrer",
+        "NoMatches": "Aucune catégorie correspondante"
       },
       "ClubSelect": {
         "Title": "Sélectionner un club",
@@ -433,6 +454,35 @@
           "LegLoss": "+Relais",
           "Cumul": "Cumul.",
           "ErrorLoading": "Erreur lors du chargement des résultats"
+        },
+        "View": {
+          "Label": "Vue des résultats",
+          "Category": "Catégorie"
+        },
+        "RunnersCount_one": "{{count}} concurrent",
+        "RunnersCount_few": "{{count}} concurrents",
+        "RunnersCount_other": "{{count}} concurrents",
+        "ControlsCount_one": "{{count}} poste",
+        "ControlsCount_few": "{{count}} postes",
+        "ControlsCount_other": "{{count}} postes",
+        "ErrorLoading": "Impossible de charger les résultats",
+        "Columns": {
+          "Bib": "Dossard",
+          "Card": "Puce",
+          "Points": "Points"
+        },
+        "LateStart": "Départ tardif",
+        "FastestAtControl": "le plus rapide à ce poste",
+        "Running": "en course",
+        "Reconnecting": "Reconnexion, les données peuvent être obsolètes",
+        "LiveUpdated": "En direct · mis à jour {{ago}}",
+        "Updated": "Mis à jour {{ago}}",
+        "FinishedOf": "{{finished}} arrivés sur {{total}}",
+        "Print": "Imprimer",
+        "PrintReport": {
+          "Title": "Résultats",
+          "PrintedAt": "Imprimé le {{date}}",
+          "Source": "Résultats en ligne : {{url}}"
         }
       },
       "Splits": {
@@ -463,7 +513,14 @@
         "TooltipMajorDeviation": "Écart important : +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Écart significativement supérieur à la moyenne : +{{time}} ({{deviation}}σ)",
         "TooltipTimeLoss": "Perte de temps : +{{time}}",
-        "TooltipTimeLossDeviation": "Perte de temps : +{{time}} ({{deviation}}σ)"
+        "TooltipTimeLossDeviation": "Perte de temps : +{{time}} ({{deviation}}σ)",
+        "Finish": "Arrivée",
+        "Loss": "Écart",
+        "FinalLeg": "Dernier tronçon",
+        "ErrorLoadingTimes": "Impossible de charger les temps intermédiaires",
+        "NoClasses": "Aucune catégorie n'est disponible pour cet événement.",
+        "RelayComingSoon": "Les temps intermédiaires des relais arrivent bientôt.",
+        "Chart": "Graphique"
       },
       "Settings": {
         "Loading": "Loading event settings",
@@ -803,7 +860,10 @@
             "CopyHash": "Copier le hash",
             "HashCopied": "Hash copié !"
           }
-        }
+        },
+        "Title": "Paramètres de l'événement",
+        "ErrorLoading": "Impossible de charger les paramètres de l'événement : {{message}}",
+        "ShareUnsupported": "Le partage n'est pas pris en charge par ce navigateur."
       },
       "Integration": {
         "Card": {
@@ -849,7 +909,11 @@
             "Title": "Code QR OFeed",
             "Text": "Voici le code QR de l'événement OFeed pour associer votre application mobile O Checklist !"
           },
-          "ViewProject": "Voir le projet"
+          "ViewProject": "Voir le projet",
+          "CopyApiBaseUrl": "Copier l'URL de base de l'API",
+          "CopyEventId": "Copier l'identifiant de l'événement",
+          "ShowPassword": "Afficher le mot de passe",
+          "HidePassword": "Masquer le mot de passe"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -1009,6 +1073,14 @@
           "Club": "Club",
           "Time": "Temps",
           "Status": "Statut"
+        },
+        "Synced": "Synchronisé",
+        "SyncedAgo": "Synchronisé · {{ago}}",
+        "Place": "{{rank}}e place",
+        "Kind": {
+          "Result": "Résultat",
+          "DidNotStart": "Non partant",
+          "StatusChange": "Changement de statut"
         }
       },
       "Entries": {
@@ -1359,6 +1431,40 @@
           "UpdateSuccess": "Les paramètres des inscriptions et résultats ont été mis à jour.",
           "UpdateFail": "Impossible de mettre à jour les paramètres des inscriptions et résultats."
         }
+      },
+      "Detail": {
+        "StartAt": "départ {{time}}",
+        "OrganizedByName": "organisé par {{organizer}}",
+        "Actions": "Actions de l'événement",
+        "Status": {
+          "Entries": {
+            "CLOSING_SOON": "Clôture des inscriptions imminente"
+          }
+        }
+      },
+      "Share": {
+        "Title": "Partager l'événement",
+        "Trigger": "QR code de l'événement",
+        "QrAlt": "QR code menant à l'événement",
+        "DownloadPng": "Télécharger le PNG",
+        "CopyError": "Impossible de copier le lien.",
+        "DownloadError": "Impossible de télécharger le QR code."
+      },
+      "Notifications": {
+        "Sound": "Son",
+        "Push": "Notifications"
+      },
+      "Report": {
+        "Table": {
+          "Processed": "Traité"
+        },
+        "Pagination": {
+          "Label": "Pagination"
+        },
+        "RemoveFilter": "Supprimer le filtre {{filter}}",
+        "Buttons": {
+          "MoreActions": "Plus d’actions"
+        }
       }
     },
     "Checkout": {
@@ -1426,12 +1532,225 @@
           "LastnameRequired": "Le nom est obligatoire"
         }
       }
+    },
+    "Home": {
+      "Hero": {
+        "Claim": "Chaque poinçon. Chaque changement. En direct.",
+        "Headline": "Événements sportifs en direct",
+        "LiveNow": "En direct",
+        "NoLiveNow": "Aucun événement en direct pour le moment",
+        "NextEvent": "Prochain événement",
+        "WatchLive": "Suivre en direct",
+        "EventDetail": "Détail de l’événement",
+        "OtherLive": "Autres événements en direct",
+        "QuickLinks": "Liens rapides",
+        "Calendar": "Calendrier",
+        "ResultsArchive": "Archives des résultats",
+        "ForOrganizers": "Pour les organisateurs",
+        "NoLiveNowHint": "Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct.",
+        "NoLiveNowTitle": "La forêt est calme pour le moment.",
+        "Scene": {
+          "Entries": "Inscriptions",
+          "Start": "Départ",
+          "Radio": "Postes radio et suivi GPS",
+          "Finish": "Arrivée",
+          "It": "Centre IT",
+          "Results": "Résultats"
+        }
+      },
+      "Sections": {
+        "Upcoming": "Prochains événements",
+        "Recent": "Résultats récents",
+        "Calendar": "Calendrier",
+        "Archive": "Archives",
+        "Events": "Événements"
+      },
+      "Organizers": {
+        "Eyebrow": "Pour les organisateurs",
+        "Title": "De l’inscription à la ligne d’arrivée.",
+        "Cta": "Créer un événement",
+        "Entries": {
+          "Title": "Inscriptions et paiements",
+          "Text": "Inscriptions en ligne, paiements par virement avec QR code et codes promo."
+        },
+        "Management": {
+          "Title": "Gestion de l’événement",
+          "Text": "Catégories, listes de départ, inscriptions tardives et changements de puce au même endroit, visibles immédiatement par les concurrents."
+        },
+        "Sync": {
+          "Title": "Synchronisation en direct",
+          "Text": "Résultats, temps intermédiaires et poinçons en ligne directement depuis le chronométrage, sans import manuel."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "Un écran de résultats autonome pour l’aréna."
+        }
+      },
+      "ViewMode": "Affichage",
+      "Map": {
+        "SearchArea": "Rechercher dans cette zone",
+        "ShowAll": "Afficher tous les événements",
+        "Locate": "Afficher ma position",
+        "LocateError": "Votre position n’est pas disponible.",
+        "ListLabel": "Événements sur la carte"
+      },
+      "Infinite": {
+        "NoEvents": "Le parcours est vide pour l'instant",
+        "NoEventsHint": "Les balises sont posées, il ne manque que les coureurs. Essayez un autre onglet ou revenez plus tard.",
+        "MapAreaEmpty": "Pas une seule balise par ici. Déplacez la carte ou dézoomez."
+      }
+    },
+    "About": {
+      "Eyebrow": "À propos du projet",
+      "Title": "Les données en direct des événements de course d’orientation. Au même endroit.",
+      "Lead": "OFeed synchronise les données pendant l’événement. Les organisateurs gardent une vue continue de ce qui se passe sur le parcours et dans l’aréna, les starters voient immédiatement les inscriptions tardives et les modifications, et coureurs, entraîneurs et supporters retrouvent résultats, temps intermédiaires et informations au même endroit.",
+      "Facts": {
+        "License": {
+          "Label": "Licence",
+          "Value": "Open source · GPL v3"
+        },
+        "Languages": {
+          "Label": "Langues",
+          "Value": "6 langues · traduites sur Weblate"
+        },
+        "Integrations": {
+          "Label": "Intégrations",
+          "Value": "Import depuis ORIS et Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Écran de résultats pour l’aréna"
+        }
+      },
+      "Capabilities": {
+        "Title": "Ce que fait OFeed",
+        "LiveSync": {
+          "Title": "Synchronisation en direct",
+          "Description": "Des mises à jour continues donnent aux organisateurs une vue permanente."
+        },
+        "LateChanges": {
+          "Title": "Changements de dernière minute",
+          "Description": "Les starters voient instantanément les inscriptions tardives et les modifications."
+        },
+        "ReliableResults": {
+          "Title": "Résultats en ligne fiables",
+          "Description": "Les résultats restent justes même si un coureur part avec une autre puce."
+        },
+        "OnSiteEntries": {
+          "Title": "Inscriptions et modifications sur place",
+          "Description": "Inscrivez-vous sur place ou modifiez votre inscription."
+        },
+        "SplitAnalysis": {
+          "Title": "Résultats et analyse des temps intermédiaires",
+          "Description": "Analyse poste par poste, comparaisons et détection des pertes de temps."
+        },
+        "ResultBoards": {
+          "Title": "Écrans de résultats",
+          "Description": "Classements dynamiques projetés dans l’aréna."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Auteurs",
+        "Title": "Qui est derrière OFeed",
+        "Lead": "Nous sommes des orienteurs qui aiment relier la technologie et ce sport. Après avoir utilisé le cœur d’OFeed en privé pendant des années, nous l’ouvrons à toute la communauté pour rendre l’organisation des courses plus simple et plus fiable.",
+        "MartinKrivda": {
+          "Role": "Auteur du projet · K.O.B. Choceň",
+          "Bio": "Dirige le développement et fixe le cap d’OFeed."
+        },
+        "LukasKettner": {
+          "Role": "Co-auteur · OK Kamenice",
+          "Bio": "S’occupe des intégrations, du lien avec la communauté et de la documentation."
+        },
+        "Others": "Ont aussi contribué : {{names}} et les traducteurs sur Weblate.",
+        "AllContributors": "Tous les contributeurs sur GitHub"
+      },
+      "OpenSource": {
+        "Title": "Open source",
+        "Description": "OFeed est un logiciel libre sous licence GPL v3. Le code source, les rapports de bugs et les demandes de fonctionnalités sont sur GitHub. Vous pouvez contribuer par du code, des traductions ou vos retours d’événement."
+      },
+      "Help": {
+        "Title": "Besoin d’aide ?",
+        "Docs": {
+          "Title": "Documentation",
+          "Description": "Guides pour les organisateurs, le chronométrage et l’API."
+        },
+        "Troubleshooting": {
+          "Title": "Dépannage",
+          "Description": "Signalez un problème ou consultez les problèmes connus sur GitHub."
+        },
+        "Support": {
+          "Title": "Soutenir le projet",
+          "Description": "Aidez à financer l’hébergement et le développement."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Accueil",
+      "Generic": "Une erreur s’est produite",
+      "NotFound": {
+        "Title": "Ce poste n’est pas sur la carte",
+        "Description": "La page n’existe pas ou a été déplacée. Vérifie l’adresse ou reviens à l’accueil."
+      },
+      "EventArea": {
+        "Title": "Zone d’embargo",
+        "Description": "Seuls les organisateurs ont accès à cette partie de l’événement. Connecte-toi avec un compte organisateur ou reviens en arrière."
+      },
+      "OutOfBounds": {
+        "Title": "Zone interdite",
+        "Description": "L’administration est réservée aux administrateurs d’OFeed. Entrer dans une zone interdite entraîne la disqualification."
+      }
+    },
+    "MyEvents": {
+      "Search": "Rechercher dans mes événements",
+      "Count_one": "{{count}} événement",
+      "Count_few": "{{count}} événements",
+      "Count_many": "{{count}} événements",
+      "Count_other": "{{count}} événements",
+      "Format": {
+        "Individual": "Individuel",
+        "Relay": "Relais"
+      },
+      "ViewEvent": "Voir l’événement",
+      "ActionsFor": "Actions pour {{name}}",
+      "AddShort": "Ajouter",
+      "Loading": "Chargement des événements…",
+      "LoadError": "Impossible de charger les événements : {{message}}",
+      "Empty": "Tu n’as encore aucun événement.",
+      "NoMatch": "Aucun événement ne correspond à la recherche."
     }
   },
   "Components": {
     "EmailVerifiedBadge": {
       "Label": "E-mail vérifié",
       "Tooltip": "Adresse e-mail vérifiée"
+    },
+    "Sidebar": {
+      "Toggle": "Afficher ou masquer la barre latérale"
+    },
+    "Table": {
+      "DragColumn": "Déplacer la colonne"
+    },
+    "DatePicker": {
+      "Placeholder": "Choisir une date",
+      "PlaceholderTime": "Choisir une heure",
+      "PlaceholderDateTime": "Choisir date et heure",
+      "PlaceholderMonth": "Choisir un mois",
+      "Clear": "Effacer",
+      "Today": "Aujourd'hui",
+      "Now": "Maintenant",
+      "Done": "Terminé",
+      "Hours": "Heures",
+      "Minutes": "Minutes",
+      "Seconds": "Secondes",
+      "Time": "Heure",
+      "TypeHint": "Vous pouvez aussi saisir {{example}}",
+      "OpenTime": "Choisir l'heure",
+      "PreviousYear": "Année précédente",
+      "NextYear": "Année suivante",
+      "PreviousMonth": "Mois précédent",
+      "NextMonth": "Mois suivant",
+      "MonthLabel": "Mois",
+      "YearLabel": "Année"
     }
   },
   "Errors": {
@@ -1471,6 +1790,9 @@
   "Templates": {
     "Routes": {
       "Board": "Board"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Synchronisation en direct"
     }
   },
   "Organisms": {
@@ -1495,6 +1817,43 @@
       "Empty": "Aucune donnée disponible.",
       "Loading": "Chargement des données...",
       "Error": "Échec du chargement des données."
+    },
+    "Navbar": {
+      "Menu": "Menu",
+      "MenuDescription": "Navigation principale et actions du compte.",
+      "MainNavigation": "Navigation principale",
+      "Home": "Accueil OFeed"
+    },
+    "BottomNav": {
+      "Label": "Sections de l’application",
+      "Events": "Événements",
+      "MyEvents": "Mes événements",
+      "Notifications": "Alertes",
+      "Profile": "Profil",
+      "About": "À propos",
+      "SignIn": "Connexion"
+    },
+    "SportIdentReader": {
+      "Title": "Lecteur SportIdent",
+      "Status": {
+        "Connected": "Connecté au lecteur SportIdent",
+        "Connecting": "Connexion…",
+        "Error": "Échec de la connexion",
+        "Disconnected": "Déconnecté"
+      },
+      "Errors": {
+        "NotSupported": "Ce navigateur ne prend pas en charge l'API WebUSB. Utilisez Chrome, Edge ou Opera."
+      },
+      "Connect": "Connecter le lecteur",
+      "Disconnect": "Déconnecter le lecteur",
+      "NotSupported": "WebUSB non pris en charge",
+      "LatestPunch": "Dernier poinçonnage"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Impossible de charger les suggestions",
+      "Placeholder": "Commencez à saisir le nom du club…",
+      "Clear": "Effacer",
+      "Selected": "Sélectionné :"
     }
   },
   "Sessions": {
@@ -1538,7 +1897,9 @@
       "NotLinked": "Non associé",
       "UnlinkSuccess": "Compte dissocié",
       "UnlinkFailed": "Échec de la dissociation"
-    }
+    },
+    "SignInWith": "Se connecter avec {{provider}}",
+    "OrWithEmail": "ou par e-mail"
   },
   "EntryPaymentExpiry": {
     "Label": "Délai de paiement (heures)",
@@ -1638,7 +1999,12 @@
     "BellLabel": "Notifications : {{count}} non lues",
     "ViewAll": "Voir toutes les notifications",
     "Previous": "Précédent",
-    "Next": "Suivant"
+    "Next": "Suivant",
+    "Pagination": "Pages de notifications",
+    "UnreadCount_one": "{{count}} non lue",
+    "UnreadCount_few": "{{count}} non lues",
+    "UnreadCount_many": "{{count}} non lues",
+    "UnreadCount_other": "{{count}} non lues"
   },
   "Favorites": {
     "Title": "Favoris",
@@ -1724,5 +2090,22 @@
     "AresHint": "Recherchez par nom ou saisissez un identifiant d’entreprise tchèque à huit chiffres.",
     "AresResults": "Organisations ARES",
     "CountriesFailed": "Impossible de charger les pays. Veuillez recharger la page."
+  },
+  "Molecules": {
+    "PasswordStrength": {
+      "Label": "Robustesse du mot de passe",
+      "Levels": {
+        "VeryWeak": "Très faible",
+        "Weak": "Faible",
+        "Fair": "Moyen",
+        "Good": "Bon",
+        "Strong": "Fort",
+        "VeryStrong": "Très fort"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar de {{name}}",
+      "Image": "Photo de profil de {{name}}"
+    }
   }
 }

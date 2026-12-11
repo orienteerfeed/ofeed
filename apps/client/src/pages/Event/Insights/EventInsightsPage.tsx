@@ -55,7 +55,9 @@ export function EventInsightsPage() {
       <section className="container mx-auto space-y-6 px-4 py-6">
         <BackLink to={PATHNAMES.eventDetail(eventId).url} />
         <header>
-          <h1 className="text-2xl font-bold">{t('Pages.Insights.Title')}</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
+            {t('Pages.Insights.Title')}
+          </h1>
           <p className="text-muted-foreground">{event?.name}</p>
           <p className="mt-2 text-sm text-muted-foreground">
             {t('Pages.Insights.Description')}

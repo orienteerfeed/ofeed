@@ -171,7 +171,7 @@ export function EventCardInsightPage() {
   };
   const table = (rows: CardInsightCompetitor[], label: string) => (
     <Table aria-label={label}>
-      <TableHeader>
+      <TableHeader className="bg-surface">
         <TableRow>
           {columns.map(column => (
             <TableHead key={column}>{column}</TableHead>
@@ -214,7 +214,9 @@ export function EventCardInsightPage() {
         </BackLink>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold">{c('Title')}</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
+              {c('Title')}
+            </h1>
             <p className="text-muted-foreground">{event?.name}</p>
             <p className="mt-2 text-sm text-muted-foreground">
               {c('Description')}
@@ -346,7 +348,7 @@ export function EventCardInsightPage() {
                       <section
                         key={group.card}
                         aria-label={`${c('Card')} ${group.card}`}
-                        className="rounded-lg border border-amber-500/50 p-4"
+                        className="rounded-xl border border-warning/50 bg-raised p-4"
                       >
                         <h3 className="mb-3 font-semibold">
                           {c('Card')}: {group.card} · {c('GroupSize')}:{' '}

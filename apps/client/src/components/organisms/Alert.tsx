@@ -5,14 +5,16 @@ import React, { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
 import { AlertDescription, AlertTitle } from '../molecules';
 
+// Split alert: a severity bar on the left, an 18 px severity icon aligned
+// with the first text line, semibold title and muted description.
 const alertVariants = cva(
-  'relative w-full rounded-lg p-4 flex items-start gap-2 [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg+div]:translate-y-[-3px] [&:has(svg)]:pl-12',
+  'relative flex w-full items-start gap-3 rounded-md border-l-[3px] px-4 py-3 text-sm text-ink',
   {
     variants: {
       variant: {
-        default: 'text-foreground dark:text-white',
-        filled: 'text-white',
-        outlined: 'border',
+        default: 'bg-surface',
+        filled: '',
+        outlined: 'border border-line border-l-[3px] bg-raised',
       },
     },
     defaultVariants: {
@@ -21,43 +23,28 @@ const alertVariants = cva(
   }
 );
 
-// Define colors for each severity type
+// Severity colours come from the semantic status tokens in index.css.
+// Status is never colour-only: every alert renders a severity icon too.
 const severityColors = {
   success: {
-    filled: 'bg-green-200 text-green-900 dark:bg-green-700 dark:text-white',
-    outlined: 'border-green-500 text-green-700 dark:text-green-300',
-    icon: {
-      filled: 'text-green-900 dark:text-white',
-      outlined: 'text-green-700 dark:text-green-300',
-      default: 'text-green-700 dark:text-white',
-    },
+    bar: 'border-l-success',
+    filled: 'bg-success/10',
+    icon: 'text-success',
   },
   info: {
-    filled: 'bg-blue-200 text-blue-900 dark:bg-blue-700 dark:text-white',
-    outlined: 'border-blue-500 text-blue-700 dark:text-blue-300',
-    icon: {
-      filled: 'text-blue-900 dark:text-white',
-      outlined: 'text-blue-700 dark:text-blue-300',
-      default: 'text-blue-700 dark:text-white',
-    },
+    bar: 'border-l-info',
+    filled: 'bg-info/10',
+    icon: 'text-info',
   },
   warning: {
-    filled: 'bg-orange-200 text-orange-900 dark:bg-orange-900 dark:text-white',
-    outlined: 'border-orange-500 text-orange-700 dark:text-orange-300',
-    icon: {
-      filled: 'text-orange-900 dark:text-white',
-      outlined: 'text-orange-700 dark:text-orange-300',
-      default: 'text-orange-700 dark:text-white',
-    },
+    bar: 'border-l-warning',
+    filled: 'bg-warning/10',
+    icon: 'text-warning',
   },
   error: {
-    filled: 'bg-red-200 text-red-900 dark:bg-red-700 dark:text-white',
-    outlined: 'border-red-500 text-red-700 dark:text-red-300',
-    icon: {
-      filled: 'text-red-900 dark:text-white',
-      outlined: 'text-red-700 dark:text-red-300',
-      default: 'text-red-700 dark:text-white',
-    },
+    bar: 'border-l-error',
+    filled: 'bg-live-soft dark:bg-error/10',
+    icon: 'text-error',
   },
 } as const;
 
@@ -76,13 +63,11 @@ const SeverityIcon = ({
   variant = 'default',
   size = 24,
 }: SeverityIconProps) => {
-  const iconColorClass =
-    severityColors[severity]?.icon?.[variant] ||
-    severityColors[severity]?.icon?.default;
-
   const iconProps = {
     size,
-    className: cn(iconColorClass),
+    'aria-hidden': true,
+    'data-variant': variant,
+    className: cn('mt-px shrink-0', severityColors[severity].icon),
   };
 
   switch (severity) {
@@ -100,7 +85,8 @@ const SeverityIcon = ({
 };
 
 export interface AlertProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof alertVariants> {
   title?: string;
   severity?: SeverityType;
@@ -127,16 +113,14 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         role="alert"
         className={cn(
           alertVariants({ variant: resolvedVariant }),
-          resolvedVariant !== 'default' &&
-            severityColors[severity]?.[
-              resolvedVariant as 'filled' | 'outlined'
-            ],
+          severityColors[severity].bar,
+          resolvedVariant === 'filled' && severityColors[severity].filled,
           className
         )}
         {...props}
       >
-        <SeverityIcon severity={severity} variant={resolvedVariant} size={24} />
-        <div className="flex-1">
+        <SeverityIcon severity={severity} variant={resolvedVariant} size={18} />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           {title && <AlertTitle>{title}</AlertTitle>}
           {children && <AlertDescription>{children}</AlertDescription>}
         </div>

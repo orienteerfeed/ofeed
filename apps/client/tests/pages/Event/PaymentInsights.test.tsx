@@ -68,6 +68,7 @@ vi.mock('@/utils', () => ({ toast: vi.fn() }));
 
 import { EventPaymentInsightPage } from '@/pages/Event/Insights/EventPaymentInsightPage';
 import { EventInsightsPage } from '@/pages/Event/Insights/EventInsightsPage';
+import { pickDate } from '../../utils/pickers';
 
 function receipts(): EntryPaymentInsight[] {
   return Array.from({ length: 30 }, (_, i) => ({
@@ -199,18 +200,14 @@ describe('event insights UI', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(query.refetch).toHaveBeenCalledOnce();
   });
-  it('distinguishes empty results and invalid date ranges', () => {
+  it('distinguishes empty results and invalid date ranges', async () => {
     query.data = [];
     render(<EventPaymentInsightPage />);
     expect(
       screen.getByText('No received payments match the selected filters.')
     ).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Received from'), {
-      target: { value: '2026-10-26' },
-    });
-    fireEvent.change(screen.getByLabelText('Received to'), {
-      target: { value: '2026-10-25' },
-    });
+    await pickDate(screen.getByLabelText('Received from'), '2026-10-26');
+    await pickDate(screen.getByLabelText('Received to'), '2026-10-25');
     expect(screen.getByRole('alert')).toHaveTextContent('start date');
     expect(screen.getByRole('button', { name: 'Print' })).toBeDisabled();
   });

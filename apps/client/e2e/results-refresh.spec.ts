@@ -1,12 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
 import type {} from './fixtures/results-refresh';
 
+// The live view is a feed list (Živě design); the other views are tables.
+const RESULTS = 'table, [data-live-feed]';
+const ROWS = 'tbody tr, [data-feed-item]';
+
 // Large split tables can take longer to lay out in Firefox under parallel CI.
 test.setTimeout(60000);
 
 async function geometry(page: Page) {
-  return page.evaluate(() => {
-    const table = document.querySelector('table')!;
+  return page.evaluate(results => {
+    const table = document.querySelector(results)!;
     const scroller = table.parentElement!;
     const outer = document.querySelector('[data-testid="fixture-scroll"]')!;
     const club = document.querySelector(
@@ -20,15 +24,16 @@ async function geometry(page: Page) {
       columns: [...table.querySelectorAll('th')].map(
         cell => cell.getBoundingClientRect().width
       ),
-      rowHeight: table.querySelector('tbody tr')!.getBoundingClientRect()
-        .height,
+      rowHeight: table
+        .querySelector('tbody tr, [data-feed-item]')!
+        .getBoundingClientRect().height,
       tableY: table.getBoundingClientRect().top,
     };
-  });
+  }, RESULTS);
 }
 async function scroll(page: Page) {
-  await page.evaluate(() => {
-    const table = document.querySelector('table')!;
+  await page.evaluate(results => {
+    const table = document.querySelector(results)!;
     table.parentElement!.scrollLeft = 500;
     document.querySelector('[data-testid="fixture-scroll"]')!.scrollTop = 600;
     const club = document.querySelector(
@@ -36,7 +41,7 @@ async function scroll(page: Page) {
     );
     if (club) club.scrollTop = 500;
     window.scrollTo(0, 180);
-  });
+  }, RESULTS);
 }
 function expectStable(
   before: Awaited<ReturnType<typeof geometry>>,
@@ -69,13 +74,13 @@ for (const viewport of [
         await page.goto(
           `/e2e/fixtures/results-refresh.html?view=${view}&class=H21`
         );
-        await expect(page.locator('tbody tr').first()).toBeVisible();
+        await expect(page.locator(ROWS).first()).toBeVisible();
         if (view === 'club')
           await page.getByRole('button', { name: /Club/ }).first().click();
         if (view === 'live')
           await page.getByRole('button', { name: /Live/ }).first().click();
-        await expect(page.locator('tbody tr').first()).toBeVisible();
-        const original = await page.locator('table').first().elementHandle();
+        await expect(page.locator(ROWS).first()).toBeVisible();
+        const original = await page.locator(RESULTS).first().elementHandle();
         await scroll(page);
         let before = await geometry(page);
         if (view === 'splits') expect(before.x).toBeGreaterThan(0);
@@ -92,27 +97,26 @@ for (const viewport of [
         if (view === 'live')
           expect(counts.ResultFeedByEvent).toBeGreaterThan(1);
         // Scrolling during a pending request must also survive its response.
-        await page.evaluate(() => {
+        await page.evaluate(results => {
           document.querySelector('[data-testid="fixture-scroll"]')!.scrollTop +=
             37;
-          document.querySelector('table')!.parentElement!.scrollLeft += 25;
-        });
+          document.querySelector(results)!.parentElement!.scrollLeft += 25;
+        }, RESULTS);
         before = await geometry(page);
         await page.evaluate(() => window.resultsRefresh.update());
         await page.evaluate(() => window.resultsRefresh.release());
         await expect
-          .poll(() => page.locator('tbody tr').count())
+          .poll(() => page.locator(ROWS).count())
           .toBeGreaterThan(view === 'live' ? 0 : 80);
         expect(
           await original!.evaluate(
-            node => node === document.querySelector('table')
+            (node, results) => node === document.querySelector(results),
+            RESULTS
           )
         ).toBe(true);
         expectStable(before, await geometry(page));
         if (view === 'splits' || view === 'category' || view === 'live') {
-          await expect(page.locator('tbody tr').first()).toContainText(
-            'Runner 81'
-          );
+          await expect(page.locator(ROWS).first()).toContainText('Runner 81');
         }
         // Another poll fails: retain the same table and geometry.
         await page.evaluate(() => window.resultsRefresh.hold());

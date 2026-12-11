@@ -27,3 +27,4 @@ export * from './Sidebar';
 export * from './SideNavigation';
 export * from './SportIdentReader';
 export * from './SubmitButton';
+export * from './BottomNav';

@@ -34,6 +34,11 @@ function writeSharedCookie(lng: string) {
   document.cookie = `i18nextLng=${lng}; path=/${domainPart}; max-age=${60 * 60 * 24 * 365}; SameSite=lax`
 }
 
+// Keep assistive technology in the language selected by the application.
+i18n.on('languageChanged', language => {
+  document.documentElement.lang = i18n.resolvedLanguage ?? language;
+});
+
 // ---- i18n init -------------------------------------------------------------
 i18n
   .use(LanguageDetector)

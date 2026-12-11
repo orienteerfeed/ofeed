@@ -15,8 +15,10 @@ type ResultCompetitor = {
 
 export function MobileCompetitorActions({
   competitor,
+  fullName: showFullName = false,
 }: {
   competitor: ResultCompetitor;
+  fullName?: boolean;
 }) {
   const fullName = `${competitor.lastname} ${competitor.firstname}`.trim();
 
@@ -29,7 +31,7 @@ export function MobileCompetitorActions({
           className="min-h-6 min-w-0 max-w-full rounded-sm text-left underline decoration-muted-foreground/60 decoration-dotted underline-offset-2 focus-visible:ring-2 focus-visible:ring-ring sm:hidden"
           onClick={event => event.stopPropagation()}
         >
-          <CompetitorName competitor={competitor} />
+          <CompetitorName competitor={competitor} fullOnMobile={showFullName} />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -51,12 +53,18 @@ export function MobileCompetitorActions({
 
 export function ResultCompetitorName({
   competitor,
+  fullNameOnMobile = false,
 }: {
   competitor: ResultCompetitor;
+  /** Full name instead of "Lastname F." on mobile (no radio columns). */
+  fullNameOnMobile?: boolean;
 }) {
   return (
     <div className="flex min-w-0 items-center gap-1">
-      <MobileCompetitorActions competitor={competitor} />
+      <MobileCompetitorActions
+        competitor={competitor}
+        fullName={fullNameOnMobile}
+      />
       <FavoriteCompetitorButton
         competitorId={competitor.id}
         className="hidden sm:inline-flex"

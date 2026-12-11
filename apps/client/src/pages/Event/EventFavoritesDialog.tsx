@@ -11,10 +11,12 @@ export function EventFavoritesAction({
   inMenu = false,
   onOpen,
   buttonRef,
+  className,
 }: {
   inMenu?: boolean;
   onOpen: () => void;
   buttonRef?: Ref<HTMLButtonElement>;
+  className?: string;
 }) {
   const { t } = useTranslation();
   const favorites = useEventFavorites();
@@ -38,6 +40,7 @@ export function EventFavoritesAction({
       size="sm"
       aria-haspopup="dialog"
       onClick={onOpen}
+      className={className}
     >
       {label}
     </Button>
@@ -59,10 +62,12 @@ export function EventFavoritesDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg"
+        className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-xl border-line bg-raised"
         onCloseAutoFocus={onCloseAutoFocus}
       >
-        <DialogTitle className="pr-6">{t('Favorites.Title')}</DialogTitle>
+        <DialogTitle className="pr-6 text-lg font-bold text-ink">
+          {t('Favorites.Title')}
+        </DialogTitle>
         <EventFavoritesView />
       </DialogContent>
     </Dialog>

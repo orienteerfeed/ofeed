@@ -77,4 +77,18 @@ describe('convertGraphQLEventToHomeEvent', () => {
       'zeroTime'
     );
   });
+
+  it('carries the entries deadline when present and omits it otherwise', () => {
+    const closeAt = '2026-06-14T20:00:00.000Z';
+    expect(
+      convertGraphQLEventToHomeEvent(event({ entriesCloseAt: closeAt }))
+        .entriesCloseAt
+    ).toBe(closeAt);
+    expect(convertGraphQLEventToHomeEvent(event())).not.toHaveProperty(
+      'entriesCloseAt'
+    );
+    expect(
+      convertGraphQLEventToHomeEvent(event({ entriesCloseAt: null }))
+    ).not.toHaveProperty('entriesCloseAt');
+  });
 });

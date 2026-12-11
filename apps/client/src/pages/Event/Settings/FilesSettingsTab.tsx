@@ -192,7 +192,7 @@ const ImportStateMeta = ({
         <button
           type="button"
           onClick={handleCopyHash}
-          className="inline-flex cursor-pointer items-center gap-1 font-mono transition-colors hover:text-foreground"
+          className="inline-flex cursor-pointer items-center gap-1 tabular-nums transition-colors hover:text-ink"
           title={t('Pages.Event.Settings.Files.ImportState.CopyHash')}
         >
           <Copy className="h-3 w-3" />
@@ -220,7 +220,7 @@ const StatusIcon = ({ available, t }: { available: boolean; t: TFunction }) => {
     : t('Pages.Event.Settings.Files.Missing');
   return available ? (
     <CheckCircle2
-      className="h-5 w-5 shrink-0 text-green-600 dark:text-green-500"
+      className="h-5 w-5 shrink-0 text-success"
       aria-label={label}
     />
   ) : (

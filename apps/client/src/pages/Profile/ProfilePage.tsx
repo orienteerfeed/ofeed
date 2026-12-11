@@ -35,20 +35,24 @@ import { MainPageLayout } from '@/templates';
 import { gql } from '@apollo/client';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { useForm } from '@tanstack/react-form';
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import {
   BadgeCheck,
+  Bell,
   Blocks,
+  Nfc,
   Pencil,
+  Plus,
   Shield,
   Star,
   Trash2,
   User,
+  type LucideIcon,
 } from 'lucide-react';
 import { AthleteFollows } from './AthleteFollows';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Badge, Button, EmailVerifiedBadge } from '../../components/atoms';
+import { Badge, Button } from '../../components/atoms';
 import { PasswordStrengthIndicator } from '../../components/molecules';
 import { Field } from '../../components/organisms';
 import { useAuth } from '../../hooks';
@@ -305,6 +309,22 @@ const DELETE_CURRENT_ACCOUNT_MUTATION = gql`
   }
 `;
 
+/** Profile sections; order matches the design side navigation. */
+const PROFILE_TABS = [
+  { value: 'profile', icon: User, labelKey: 'Pages.Profile.Tabs.Profile' },
+  { value: 'following', icon: Star, labelKey: 'AthleteFollows.Tab' },
+  {
+    value: 'integrations',
+    icon: Blocks,
+    labelKey: 'Pages.Profile.Tabs.Integrations',
+  },
+  { value: 'security', icon: Shield, labelKey: 'Pages.Profile.Tabs.Security' },
+] as const satisfies ReadonlyArray<{
+  value: string;
+  icon: LucideIcon;
+  labelKey: string;
+}>;
+
 export const ProfilePage = () => {
   const { t } = useTranslation();
   const { token, user, signin, signout } = useAuth();
@@ -389,6 +409,7 @@ export const ProfilePage = () => {
   const [deleteAccountPassword, setDeleteAccountPassword] = useState('');
   const [deleteEventsChecked, setDeleteEventsChecked] = useState(true);
   const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [isAddCardOpen, setIsAddCardOpen] = useState<boolean>(false);
   const [profile, setProfile] = useState<Profile>({
     firstName: '',
     lastName: '',
@@ -1108,6 +1129,8 @@ export const ProfilePage = () => {
     );
   }
 
+  const showAddCardForm =
+    isAddCardOpen || (!isCardsLoading && userCards.length === 0);
   const userInitials =
     `${profile.firstName[0] || ''}${profile.lastName[0] || ''}`.toUpperCase();
   const isProfileFieldsDisabled = !isEditing || isSaving;
@@ -1118,65 +1141,69 @@ export const ProfilePage = () => {
 
   return (
     <MainPageLayout t={t} pageName={t('Pages.Profile.Tabs.Profile')}>
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <div className="space-y-6">
-          <div className="flex items-center gap-4">
-            <Avatar className="h-20 w-20">
-              <AvatarFallback className="text-2xl">
-                {userInitials}
-              </AvatarFallback>
-            </Avatar>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="flex items-center gap-2 text-3xl font-bold">
+      <div className="mx-auto max-w-[1440px] px-4 py-5 md:px-8 md:py-8 lg:px-12">
+        <Tabs
+          defaultValue="profile"
+          className="grid gap-4 md:grid-cols-[240px_minmax(0,1fr)] md:gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10"
+        >
+          <aside className="min-w-0 space-y-4 md:space-y-6">
+            <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
+              <Avatar className="size-14 md:size-16">
+                <AvatarFallback className="bg-primary text-lg font-bold text-primary-foreground md:text-2xl">
+                  {userInitials}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 space-y-1">
+                <h1 className="flex flex-wrap items-center gap-2 text-xl font-bold leading-tight tracking-[-0.02em] text-ink md:text-[22px]">
                   {profile.firstName} {profile.lastName}
-                  <EmailVerifiedBadge
-                    verifiedAt={emailVerifiedAt}
-                    className="h-6 w-6"
-                  />
+                  {!!registrationData?.registrations.length && (
+                    <VerifiedIdentityBadge />
+                  )}
                 </h1>
-                {!!registrationData?.registrations.length && (
-                  <VerifiedIdentityBadge />
+                <p className="truncate text-[13px] text-ink-muted">
+                  {profile.email}
+                </p>
+                {profile.organisation && (
+                  <p className="truncate text-[13px] text-ink-muted">
+                    {profile.organisation}
+                  </p>
+                )}
+                {emailVerifiedAt && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-ink">
+                    <BadgeCheck aria-hidden className="size-3.5 text-success" />
+                    {t('Pages.Profile.EmailVerification.VerifiedBadge')}
+                  </span>
                 )}
               </div>
-              {profile.organisation && (
-                <p className="text-muted-foreground">{profile.organisation}</p>
-              )}
             </div>
-          </div>
 
-          <Tabs defaultValue="profile" className="w-full">
-            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
-              <TabsTrigger value="profile">
-                <User className="h-4 w-4 mr-2" />
-                {t('Pages.Profile.Tabs.Profile')}
-              </TabsTrigger>
-              <TabsTrigger value="integrations">
-                <Blocks className="h-4 w-4 mr-2" />
-                {t('Pages.Profile.Tabs.Integrations')}
-              </TabsTrigger>
-              <TabsTrigger value="security">
-                <Shield className="h-4 w-4 mr-2" />
-                {t('Pages.Profile.Tabs.Security')}
-              </TabsTrigger>
-              <TabsTrigger value="following">
-                <Star className="mr-2 h-4 w-4" />
-                {t('AthleteFollows.Tab')}
-              </TabsTrigger>
-              {/*<TabsTrigger value="notifications">
-                <Bell className="h-4 w-4 mr-2" />
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 md:mx-0 md:flex-col md:gap-1 md:overflow-visible md:p-0">
+              <TabsList
+                aria-label={t('Pages.Profile.Nav.Label')}
+                className="flex h-auto w-auto shrink-0 justify-start gap-2 bg-transparent p-0 md:flex-col md:items-stretch md:gap-1"
+              >
+                {PROFILE_TABS.map(({ value, icon: Icon, labelKey }) => (
+                  <TabsTrigger
+                    key={value}
+                    value={value}
+                    className="h-9 shrink-0 justify-start gap-3 rounded-full border-0 bg-surface px-3.5 text-[13px] font-semibold text-ink data-[state=active]:bg-primary data-[state=active]:text-primary-foreground md:h-10 md:rounded-md md:bg-transparent md:px-3 md:text-sm md:font-medium md:text-ink-muted md:hover:bg-surface md:hover:text-ink md:data-[state=active]:bg-surface md:data-[state=active]:text-ink"
+                  >
+                    <Icon aria-hidden className="hidden size-4 md:block" />
+                    {t(labelKey)}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              <Link
+                to="/notifications"
+                className="inline-flex h-9 shrink-0 items-center gap-3 rounded-full bg-surface px-3.5 text-[13px] font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:h-10 md:rounded-md md:bg-transparent md:px-3 md:text-sm md:font-medium md:text-ink-muted md:hover:bg-surface md:hover:text-ink"
+              >
+                <Bell aria-hidden className="hidden size-4 md:block" />
                 {t('Pages.Profile.Tabs.Notifications')}
-              </TabsTrigger>
-              <TabsTrigger value="security">
-                <Shield className="h-4 w-4 mr-2" />
-                {t('Pages.Profile.Tabs.Security')}
-              </TabsTrigger>
-              <TabsTrigger value="billing">
-                <CreditCard className="h-4 w-4 mr-2" />
-                {t('Pages.Profile.Tabs.billing')}
-              </TabsTrigger>*/}
-            </TabsList>
+              </Link>
+            </div>
+          </aside>
 
+          <div className="min-w-0 [&>[role=tabpanel]]:mt-0">
             <TabsContent value="following" className="space-y-4">
               <AthleteFollows />
             </TabsContent>
@@ -1249,7 +1276,7 @@ export const ProfilePage = () => {
                       {emailVerifiedAt && (
                         <Badge
                           variant="secondary"
-                          className="border-green-200 bg-green-50 text-green-700 hover:bg-green-50 dark:border-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+                          className="border-line bg-surface text-ink hover:bg-surface [&_svg]:text-success"
                           icon={<BadgeCheck className="h-3.5 w-3.5" />}
                         >
                           {t(
@@ -1267,7 +1294,10 @@ export const ProfilePage = () => {
                       disabled={isProfileFieldsDisabled}
                     />
                     {!emailVerifiedAt && (
-                      <div className="flex flex-col gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-border dark:bg-muted/30 dark:text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                      <div
+                        role="status"
+                        className="flex flex-col gap-2 rounded-md border border-warning/40 bg-surface p-3 text-sm text-ink sm:flex-row sm:items-center sm:justify-between"
+                      >
                         <p>
                           {t('Pages.Profile.EmailVerification.NotVerified')}
                         </p>
@@ -1278,7 +1308,7 @@ export const ProfilePage = () => {
                             isResendingVerification || resendCooldownSeconds > 0
                           }
                           variant="outline"
-                          className="border-amber-300 bg-white dark:border-border dark:bg-background sm:self-center"
+                          className="sm:self-center"
                         >
                           {getResendVerificationButtonText()}
                         </Button>
@@ -1328,117 +1358,137 @@ export const ProfilePage = () => {
               />
 
               <Card>
-                <CardHeader>
-                  <CardTitle>
-                    {t('Pages.Profile.Cards.Title', 'Cards')}
-                  </CardTitle>
-                  <CardDescription>
-                    {t(
-                      'Pages.Profile.Cards.Description',
-                      'Manage your personal chips for each sport'
-                    )}
-                  </CardDescription>
+                <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">
+                  <div className="space-y-1.5">
+                    <CardTitle>
+                      {t('Pages.Profile.Cards.Title', 'Cards')}
+                    </CardTitle>
+                    <CardDescription>
+                      {t(
+                        'Pages.Profile.Cards.Description',
+                        'Manage your personal chips for each sport'
+                      )}
+                    </CardDescription>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="shrink-0"
+                    aria-expanded={showAddCardForm}
+                    aria-controls="profile-add-card"
+                    onClick={() => setIsAddCardOpen(open => !open)}
+                  >
+                    <Plus aria-hidden />
+                    {t('Pages.Profile.Cards.Add')}
+                  </Button>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_auto]">
-                    <div className="space-y-2">
-                      <Label htmlFor="cardSport">
-                        {t('Pages.Profile.Cards.Sport', 'Sport')}
-                      </Label>
-                      <select
-                        id="cardSport"
-                        className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
-                        value={cardForm.sportId}
-                        onChange={e =>
-                          setCardForm(prev => ({
-                            ...prev,
-                            sportId: e.target.value,
-                          }))
-                        }
-                        disabled={
-                          isCardMutationInProgress || sports.length === 0
-                        }
-                      >
-                        {sports.map(sport => (
-                          <option key={sport.id} value={sport.id}>
-                            {sport.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                  {showAddCardForm && (
+                    <div
+                      id="profile-add-card"
+                      className="space-y-4 rounded-xl border border-line bg-surface p-4"
+                    >
+                      <div className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_auto]">
+                        <div className="space-y-2">
+                          <Label htmlFor="cardSport">
+                            {t('Pages.Profile.Cards.Sport', 'Sport')}
+                          </Label>
+                          <select
+                            id="cardSport"
+                            className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
+                            value={cardForm.sportId}
+                            onChange={e =>
+                              setCardForm(prev => ({
+                                ...prev,
+                                sportId: e.target.value,
+                              }))
+                            }
+                            disabled={
+                              isCardMutationInProgress || sports.length === 0
+                            }
+                          >
+                            {sports.map(sport => (
+                              <option key={sport.id} value={sport.id}>
+                                {sport.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="cardType">
-                        {t('Pages.Profile.Cards.Type', 'Type')}
-                      </Label>
-                      <select
-                        id="cardType"
-                        className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
-                        value={cardForm.type}
-                        onChange={e =>
-                          setCardForm(prev => ({
-                            ...prev,
-                            type: e.target.value as UserCardType,
-                          }))
-                        }
-                        disabled={isCardMutationInProgress}
-                      >
-                        <option value="SPORTIDENT">SportIdent</option>
-                      </select>
-                    </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="cardType">
+                            {t('Pages.Profile.Cards.Type', 'Type')}
+                          </Label>
+                          <select
+                            id="cardType"
+                            className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
+                            value={cardForm.type}
+                            onChange={e =>
+                              setCardForm(prev => ({
+                                ...prev,
+                                type: e.target.value as UserCardType,
+                              }))
+                            }
+                            disabled={isCardMutationInProgress}
+                          >
+                            <option value="SPORTIDENT">SportIdent</option>
+                          </select>
+                        </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="cardNumber">
-                        {t('Pages.Profile.Cards.Number', 'Card number')}
-                      </Label>
-                      <Input
-                        id="cardNumber"
-                        value={cardForm.cardNumber}
-                        onChange={e =>
-                          setCardForm(prev => ({
-                            ...prev,
-                            cardNumber: e.target.value,
-                          }))
-                        }
-                        maxLength={64}
-                        disabled={isCardMutationInProgress}
-                      />
-                    </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="cardNumber">
+                            {t('Pages.Profile.Cards.Number', 'Card number')}
+                          </Label>
+                          <Input
+                            id="cardNumber"
+                            value={cardForm.cardNumber}
+                            onChange={e =>
+                              setCardForm(prev => ({
+                                ...prev,
+                                cardNumber: e.target.value,
+                              }))
+                            }
+                            maxLength={64}
+                            disabled={isCardMutationInProgress}
+                          />
+                        </div>
 
-                    <div className="flex items-end gap-2">
-                      <Button
-                        onClick={handleCardSubmit}
-                        disabled={
-                          isCardMutationInProgress ||
-                          sports.length === 0 ||
-                          !cardForm.cardNumber.trim()
-                        }
-                      >
-                        {t('Operations.Create', { ns: 'common' })}
-                      </Button>
-                    </div>
-                  </div>
+                        <div className="flex items-end gap-2">
+                          <Button
+                            onClick={handleCardSubmit}
+                            disabled={
+                              isCardMutationInProgress ||
+                              sports.length === 0 ||
+                              !cardForm.cardNumber.trim()
+                            }
+                          >
+                            {t('Operations.Create', { ns: 'common' })}
+                          </Button>
+                        </div>
+                      </div>
 
-                  <div className="flex items-center gap-2">
-                    <input
-                      id="cardSetDefault"
-                      type="checkbox"
-                      checked={cardForm.setAsDefault}
-                      onChange={e =>
-                        setCardForm(prev => ({
-                          ...prev,
-                          setAsDefault: e.target.checked,
-                        }))
-                      }
-                      disabled={isCardMutationInProgress}
-                    />
-                    <Label htmlFor="cardSetDefault" className="font-normal">
-                      {t(
-                        'Pages.Profile.Cards.SetAsDefault',
-                        'Set as default for this sport'
-                      )}
-                    </Label>
-                  </div>
+                      <div className="flex items-center gap-2">
+                        <input
+                          id="cardSetDefault"
+                          type="checkbox"
+                          checked={cardForm.setAsDefault}
+                          onChange={e =>
+                            setCardForm(prev => ({
+                              ...prev,
+                              setAsDefault: e.target.checked,
+                            }))
+                          }
+                          disabled={isCardMutationInProgress}
+                        />
+                        <Label htmlFor="cardSetDefault" className="font-normal">
+                          {t(
+                            'Pages.Profile.Cards.SetAsDefault',
+                            'Set as default for this sport'
+                          )}
+                        </Label>
+                      </div>
+                    </div>
+                  )}
 
                   {isCardsLoading ? (
                     <p className="text-sm text-muted-foreground">
@@ -1456,29 +1506,38 @@ export const ProfilePage = () => {
                       {userCards.map(card => (
                         <div
                           key={card.id}
-                          className="flex flex-col gap-3 rounded-md border p-3 md:flex-row md:items-center md:justify-between"
+                          className="flex flex-col gap-3 rounded-xl border border-line bg-raised p-3 md:flex-row md:items-center md:justify-between"
                         >
-                          <div className="space-y-1">
-                            <p className="text-sm font-medium">
-                              {card.cardNumber}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {card.sport.name} ·{' '}
-                              {card.type === 'SPORTIDENT'
-                                ? 'SportIdent'
-                                : card.type}
-                            </p>
+                          <div className="flex min-w-0 items-center gap-3.5">
+                            <span
+                              aria-hidden
+                              className="flex size-9 shrink-0 items-center justify-center rounded-md bg-surface text-ink"
+                            >
+                              <Nfc className="size-4" />
+                            </span>
+                            <div className="min-w-0 space-y-0.5">
+                              <p className="text-base font-bold tabular-nums text-ink">
+                                {card.cardNumber}
+                              </p>
+                              <p className="text-[13px] text-ink-muted">
+                                {card.sport.name} ·{' '}
+                                {card.type === 'SPORTIDENT'
+                                  ? 'SportIdent'
+                                  : card.type}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2">
                             {card.isDefault && (
-                              <p className="text-xs text-primary">
+                              <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold text-ink">
                                 {t(
                                   'Pages.Profile.Cards.DefaultBadge',
                                   'Default for this sport'
                                 )}
-                              </p>
+                              </span>
                             )}
-                          </div>
 
-                          <div className="flex flex-wrap gap-2">
                             <Button
                               variant="outline"
                               size="icon"
@@ -1707,7 +1766,8 @@ export const ProfilePage = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {emailVerifiedAt ? (
-                    <p className="text-sm text-green-600">
+                    <p className="flex items-center gap-1.5 text-sm text-success">
+                      <BadgeCheck aria-hidden className="size-4" />
                       {t('Pages.Profile.EmailVerification.Verified')}
                     </p>
                   ) : (
@@ -2019,8 +2079,8 @@ export const ProfilePage = () => {
                 </CardContent>
               </Card>
             </TabsContent>
-          </Tabs>
-        </div>
+          </div>
+        </Tabs>
       </div>
     </MainPageLayout>
   );

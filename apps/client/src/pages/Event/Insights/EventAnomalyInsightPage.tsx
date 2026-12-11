@@ -228,7 +228,9 @@ export function EventAnomalyInsightPage() {
         </BackLink>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold">{c('Title')}</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
+              {c('Title')}
+            </h1>
             <p className="text-muted-foreground">{event?.name}</p>
             <p className="text-sm text-muted-foreground">
               {t('Pages.Insights.Timezone')}: {timezone}
@@ -335,7 +337,7 @@ export function EventAnomalyInsightPage() {
             {!!rows.length && (
               <>
                 <Table aria-label={c('Findings')}>
-                  <TableHeader>
+                  <TableHeader className="bg-surface">
                     <TableRow>
                       {columns.map(column => (
                         <TableHead key={column}>{column}</TableHead>
@@ -412,7 +414,7 @@ export function EventAnomalyInsightPage() {
                 {c('CoverageExplanation')}
               </p>
               <Table aria-label={c('Coverage')}>
-                <TableHeader>
+                <TableHeader className="bg-surface">
                   <TableRow>
                     {[
                       card('Class'),

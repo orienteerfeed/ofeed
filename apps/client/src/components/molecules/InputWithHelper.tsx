@@ -10,6 +10,9 @@ import {
   type SelectProps,
   TimePickerInput,
 } from '../atoms';
+import { DatePicker, type PickerFieldProps } from './DatePicker';
+import { DateTimePicker } from './DateTimePicker';
+import { MonthPicker } from './MonthPicker';
 
 export interface CommonProps {
   /** Error text (shows in red and marks field aria-invalid) */
@@ -44,6 +47,26 @@ export type InputWithHelperProps =
     } & InputProps &
       CommonProps);
 
+/**
+ * Pickers report plain strings; callers (e.g. Field) still expect a change
+ * event whose target carries the value, exactly like the native inputs did.
+ */
+function toSyntheticEvent(
+  name: string | undefined,
+  value: string
+): React.ChangeEvent<HTMLInputElement> {
+  const target = { name: name ?? '', value };
+  return {
+    target,
+    currentTarget: target,
+  } as unknown as React.ChangeEvent<HTMLInputElement>;
+}
+
+function toPickerValue(value: InputProps['value']): string {
+  if (value === undefined || value === null) return '';
+  return Array.isArray(value) ? value.join(',') : String(value);
+}
+
 // ForwardRef implementation
 const InputWithHelperComponent = forwardRef<
   HTMLInputElement | HTMLButtonElement,
@@ -63,13 +86,7 @@ const InputWithHelperComponent = forwardRef<
 
   // Create clean props for each component type
   const getSelectProps = (props: InputWithHelperProps): SelectProps => {
-    const {
-      type,
-      error,
-      helperText,
-      label,
-      ...selectProps
-    } = props;
+    const { type, error, helperText, label, ...selectProps } = props;
     void type;
     void error;
     void helperText;
@@ -78,13 +95,7 @@ const InputWithHelperComponent = forwardRef<
   };
 
   const getCheckboxProps = (props: InputWithHelperProps): CheckboxProps => {
-    const {
-      type,
-      error,
-      helperText,
-      label,
-      ...checkboxProps
-    } = props;
+    const { type, error, helperText, label, ...checkboxProps } = props;
     void type;
     void error;
     void helperText;
@@ -93,18 +104,39 @@ const InputWithHelperComponent = forwardRef<
   };
 
   const getInputProps = (props: InputWithHelperProps): InputProps => {
-    const {
-      type,
-      error,
-      helperText,
-      label,
-      ...inputProps
-    } = props;
+    const { type, error, helperText, label, ...inputProps } = props;
     void type;
     void error;
     void helperText;
     void label;
     return inputProps as InputProps;
+  };
+
+  const getPickerProps = (
+    props: InputWithHelperProps
+  ): PickerFieldProps & { step?: string | number } => {
+    const input = getInputProps(props);
+    const picker: PickerFieldProps & { step?: string | number } = {
+      value: toPickerValue(input.value),
+      onValueChange: next =>
+        input.onChange?.(toSyntheticEvent(input.name, next)),
+      onBlur: () => {
+        input.onBlur?.({
+          target: { name: input.name ?? '' },
+        } as unknown as React.FocusEvent<HTMLInputElement>);
+      },
+      disabled: input.disabled,
+      required: input.required,
+      id: input.id,
+      name: input.name,
+      placeholder: input.placeholder,
+      min: input.min === undefined ? undefined : String(input.min),
+      max: input.max === undefined ? undefined : String(input.max),
+      'aria-describedby': input['aria-describedby'],
+      'aria-label': input['aria-label'],
+    };
+    if (input.step !== undefined) picker.step = input.step;
+    return picker;
   };
 
   // Generate a safe ID for the checkbox
@@ -146,9 +178,39 @@ const InputWithHelperComponent = forwardRef<
           )}
         </div>
       ) : type === 'time' ? (
-        <TimePickerInput
-          {...getInputProps(props)}
-          ref={ref as React.Ref<HTMLInputElement>}
+        (() => {
+          const { step, ...pickerProps } = getPickerProps(props);
+          return (
+            <TimePickerInput
+              {...pickerProps}
+              step={step ?? '1'}
+              ref={ref as React.Ref<HTMLInputElement>}
+              className={fieldClass}
+              aria-invalid={hasError || undefined}
+              id={id}
+            />
+          );
+        })()
+      ) : type === 'date' ? (
+        <DatePicker
+          {...getPickerProps(props)}
+          ref={ref as React.Ref<HTMLButtonElement>}
+          className={fieldClass}
+          aria-invalid={hasError || undefined}
+          id={id}
+        />
+      ) : type === 'datetime-local' ? (
+        <DateTimePicker
+          {...getPickerProps(props)}
+          ref={ref as React.Ref<HTMLButtonElement>}
+          className={fieldClass}
+          aria-invalid={hasError || undefined}
+          id={id}
+        />
+      ) : type === 'month' ? (
+        <MonthPicker
+          {...getPickerProps(props)}
+          ref={ref as React.Ref<HTMLButtonElement>}
           className={fieldClass}
           aria-invalid={hasError || undefined}
           id={id}

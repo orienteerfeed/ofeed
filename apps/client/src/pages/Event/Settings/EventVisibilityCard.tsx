@@ -2,14 +2,20 @@ import { Card } from '@/components/ui/card';
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
 import type { TFunction } from 'i18next';
-import { Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ToggleSwitch } from '../../../components/atoms';
 import { toast } from '../../../utils';
 
 const UPDATE_EVENT_PUBLISHING_STATUS = gql`
-  mutation UpdateEventPublishingStatus($eventId: String!, $published: Boolean!) {
-    updateEventPublishingStatus: updateEventVisibility(eventId: $eventId, published: $published) {
+  mutation UpdateEventPublishingStatus(
+    $eventId: String!
+    $published: Boolean!
+  ) {
+    updateEventPublishingStatus: updateEventVisibility(
+      eventId: $eventId
+      published: $published
+    ) {
       message
       event {
         id
@@ -62,7 +68,10 @@ export const EventVisibilityCard = ({
         return;
       }
 
-      const cacheId = cache.identify({ __typename: 'Event', id: updatedEvent.id });
+      const cacheId = cache.identify({
+        __typename: 'Event',
+        id: updatedEvent.id,
+      });
       if (!cacheId) {
         return;
       }
@@ -84,7 +93,8 @@ export const EventVisibilityCard = ({
         variables: { eventId, published: nextPublished },
       });
 
-      const updatedPublished = data?.updateEventPublishingStatus.event.published;
+      const updatedPublished =
+        data?.updateEventPublishingStatus.event.published;
       if (typeof updatedPublished !== 'boolean') {
         toast({
           title: t('Pages.Event.PublishingStatus.Toast.UpdateFail'),
@@ -114,25 +124,30 @@ export const EventVisibilityCard = ({
   };
 
   return (
-    <Card className="flex w-full items-center justify-between gap-3 px-3 py-2 sm:w-auto">
+    <Card className="flex w-full items-center justify-between gap-3 rounded-xl border-line bg-raised px-3 py-2 sm:w-auto">
       <div className="min-w-0">
-        <p className="text-[11px] font-medium leading-none text-muted-foreground">
+        <p className="text-[11px] font-medium leading-none text-ink-muted">
           {t('Pages.Event.PublishingStatus.Card.ActionTitle')}
         </p>
         <p
           className={
             published
-              ? 'mt-1 text-sm font-semibold leading-none'
-              : 'mt-1 text-sm font-semibold leading-none text-orange-700'
+              ? 'mt-1 flex items-center gap-1.5 text-sm font-semibold leading-none text-ink'
+              : 'mt-1 flex items-center gap-1.5 text-sm font-semibold leading-none text-warning'
           }
         >
+          {published ? (
+            <Eye aria-hidden className="h-4 w-4" />
+          ) : (
+            <EyeOff aria-hidden className="h-4 w-4" />
+          )}
           {published
             ? t('Pages.Event.PublishingStatus.Card.Published')
             : t('Pages.Event.PublishingStatus.Card.Unpublished')}
         </p>
       </div>
       <div className="flex items-center gap-2">
-        {loading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
+        {loading && <Loader2 className="h-4 w-4 animate-spin text-ink-muted" />}
         <ToggleSwitch
           id="event-publishing-status"
           checked={published}

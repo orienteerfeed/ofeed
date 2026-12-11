@@ -30,9 +30,10 @@ export function AdminPageLayout({
 }: AdminPageLayoutProps) {
   return (
     <SidebarProvider
+      className="bg-background text-ink has-[[data-variant=inset]]:bg-background"
       style={
         {
-          '--sidebar-width': '12rem',
+          '--sidebar-width': '15rem',
           '--sidebar-width-icon': '3rem',
           '--sidebar-inset-gap': '0.5rem',
           '--sidebar-width-collapsed': '4rem',
@@ -66,7 +67,7 @@ function AdminPageLayoutInset({
 
   return (
     <SidebarInset
-      className="min-h-svh overflow-hidden transition-[margin-left,width] duration-200 ease-linear md:m-0 md:rounded-none md:shadow-none"
+      className="min-h-svh overflow-hidden bg-background transition-[margin-left,width] duration-200 ease-linear md:m-0 md:rounded-none md:shadow-none"
       style={insetStyle}
     >
       <AdminHeader breadcrumbs={breadcrumbs} />

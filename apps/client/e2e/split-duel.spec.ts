@@ -36,16 +36,19 @@ for (const width of [1280, 390]) {
       const firstLeg = duel.getByRole('row', { name: /1 \(31\)/ });
       const fastest = firstLeg.getByRole('cell').nth(0);
       const slower = firstLeg.getByRole('cell').nth(1);
-      await expect(fastest).not.toHaveClass(/bg-(green|blue|red)-/);
+      await expect(fastest).not.toHaveAttribute('data-state');
       await expect(
         fastest.getByText('1:01', { exact: true }).first()
-      ).toHaveClass(/text-green-700/);
+      ).toHaveAttribute('data-state', 'fastest');
+      await expect(fastest).toContainText('Fastest leg time');
       await expect(
         fastest.getByText('1:01', { exact: true }).last()
-      ).toHaveClass(/text-blue-700/);
+      ).toHaveAttribute('data-state', 'leading');
+      await expect(fastest).toContainText('Best cumulative time');
       await expect(
         slower.getByText('1:02', { exact: true }).first()
-      ).toHaveClass(/text-red-700/);
+      ).toHaveAttribute('data-state', 'largest-loss');
+      await expect(slower).toContainText('Largest percentage loss');
       const secondLeg = duel.getByRole('row', { name: /2 \(32\)/ });
       const secondRunner = secondLeg.getByRole('cell').nth(1);
       await expect(secondRunner).toContainText(

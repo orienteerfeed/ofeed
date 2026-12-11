@@ -56,7 +56,7 @@ export const EventSplitsView: React.FC<EventSplitsViewProps> = ({
   if (!event.classes || event.classes.length === 0) {
     return (
       <Alert severity="warning" variant="outlined">
-        No classes available for this event.
+        {t('Pages.Event.Splits.NoClasses')}
       </Alert>
     );
   }
@@ -74,7 +74,7 @@ export const EventSplitsView: React.FC<EventSplitsViewProps> = ({
     <div className="space-y-6">
       {isRelay ? (
         <Alert severity="info" variant="outlined">
-          Relay splits view coming soon.
+          {t('Pages.Event.Splits.RelayComingSoon')}
         </Alert>
       ) : (
         <ClassIndividualSplit

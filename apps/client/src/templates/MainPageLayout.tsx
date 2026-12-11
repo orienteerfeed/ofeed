@@ -1,7 +1,7 @@
 import { TFunction } from 'i18next';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Footer, Navbar } from '../components/organisms';
+import { BottomNav, Footer, Navbar } from '../components/organisms';
 import {
   buildLocalizedDocsUrl,
   externalLinks,
@@ -54,10 +54,11 @@ export const MainPageLayout: React.FC<EventPageLayoutProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="flex min-h-screen flex-col bg-background pb-16 md:pb-0">
       <Navbar navLinks={navLinks} t={t} />
       <main className="flex-1">{children}</main>
       <Footer t={t} />
+      <BottomNav />
     </div>
   );
 };

@@ -238,7 +238,7 @@ export function EventEntryOrderDetailPage() {
               <p className="text-sm font-medium text-muted-foreground">
                 {t('Pages.Event.EntriesManage.Detail.RegistrationTitle')}
               </p>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              <h1 className="text-3xl font-bold tracking-tight text-ink">
                 {entry.event.name}
               </h1>
             </div>
@@ -429,7 +429,7 @@ export function EventEntryOrderDetailPage() {
                   {t('Pages.Event.EntriesManage.Columns.PaymentReference')}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono font-semibold">
+                  <span className="font-semibold tabular-nums">
                     {entry.paymentReference}
                   </span>
                   <Badge variant={badge.variant} className={badge.className}>
@@ -513,7 +513,7 @@ export function EventEntryOrderDetailPage() {
                   </p>
                 ) : (
                   <Table>
-                    <TableHeader>
+                    <TableHeader className="bg-surface">
                       <TableRow>
                         <TableHead>
                           {t(
@@ -637,6 +637,7 @@ export function EventEntryOrderDetailPage() {
           <div className="flex flex-col gap-6">
             <Card>
               <CardContent className="flex min-h-32 items-center justify-center p-4">
+                {/* QR codes need a white quiet zone to scan in both themes. */}
                 <div className="rounded-md bg-white p-2">
                   <QRCodeCanvas
                     value={entryDetailUrl}

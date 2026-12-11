@@ -48,7 +48,9 @@ shared artifacts if they contain secrets or personal data.
 
 ## Coverage and regressions
 
-No repository-wide numeric coverage threshold is established here. Prioritize
+No repository-wide numeric coverage threshold is established here. The client
+reports coverage over all of `src` (`pnpm --filter ./apps/client test:coverage`);
+the rebranding work brought it to about 90 % lines. Prioritize
 meaningful regressions for security, money, imports and concurrent availability.
 Use feature specs to name scenarios and gaps rather than claiming a coverage
 percentage proves correctness. For documentation-only changes, check formatting,

@@ -1,4 +1,5 @@
 import { Link, useParams } from '@tanstack/react-router';
+import { DatePicker } from '@/components/molecules/DatePicker';
 import { Download, Printer, RefreshCw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +19,7 @@ import {
 } from '@/components/ui/table';
 import { useEvent } from '@/hooks/useEvent';
 import PATHNAMES from '@/lib/paths/pathnames';
+import { PRINT_FONT_FAMILY, PRINT_PALETTE } from '@/lib/print-palette';
 import { MainPageLayout } from '@/templates/MainPageLayout';
 import { toast } from '@/utils';
 import { formatEntryFee } from '../Entries/EntryClassCard';
@@ -182,7 +184,7 @@ export function EventPaymentInsightPage() {
     const table = (values: (string | number)[][], header: boolean) =>
       `<table>${values.map((row, index) => `<tr>${row.map(cell => `<${header && index === 0 ? 'th' : 'td'}>${escapeHtml(cell)}</${header && index === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</table>`;
     popup.document.write(
-      `<!doctype html><html lang="${escapeHtml(i18n.language)}"><head><meta charset="utf-8"><title>${escapeHtml(t('Pages.Insights.Payments'))}</title><style>@page{size:landscape;margin:12mm}body{font:12px Arial,sans-serif;color:#111}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #ccc;text-align:left;padding:6px;overflow-wrap:anywhere}tr{break-inside:avoid}th{background:#eee}</style></head><body><h1>${escapeHtml(t('Pages.Insights.Payments'))}</h1>${table(metadata, false)}${table(summaryRows, true)}${table([columns, ...rows], true)}</body></html>`
+      `<!doctype html><html lang="${escapeHtml(i18n.language)}"><head><meta charset="utf-8"><title>${escapeHtml(t('Pages.Insights.Payments'))}</title><style>@page{size:landscape;margin:12mm}body{font:12px ${PRINT_FONT_FAMILY};color:${PRINT_PALETTE.ink}}table{border-collapse:collapse;width:100%;margin:16px 0;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid ${PRINT_PALETTE.line};text-align:left;padding:6px;overflow-wrap:anywhere}tr{break-inside:avoid}th{background:${PRINT_PALETTE.surface};font-weight:600}</style></head><body><h1>${escapeHtml(t('Pages.Insights.Payments'))}</h1>${table(metadata, false)}${table(summaryRows, true)}${table([columns, ...rows], true)}</body></html>`
     );
     popup.document.close();
     popup.focus();
@@ -197,7 +199,7 @@ export function EventPaymentInsightPage() {
         </BackLink>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
               {t('Pages.Insights.Payments')}
             </h1>
             <p className="text-muted-foreground">{event?.name}</p>
@@ -228,20 +230,20 @@ export function EventPaymentInsightPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               <div className="space-y-2">
                 <Label htmlFor="insight-from">{t('Pages.Insights.From')}</Label>
-                <Input
+                <DatePicker
                   id="insight-from"
-                  type="date"
                   value={filters.from}
-                  onChange={e => setFilter('from', e.target.value)}
+                  clearable
+                  onValueChange={value => setFilter('from', value)}
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="insight-to">{t('Pages.Insights.To')}</Label>
-                <Input
+                <DatePicker
                   id="insight-to"
-                  type="date"
                   value={filters.to}
-                  onChange={e => setFilter('to', e.target.value)}
+                  clearable
+                  onValueChange={value => setFilter('to', value)}
                 />
               </div>
               <div className="space-y-2">
@@ -356,7 +358,7 @@ export function EventPaymentInsightPage() {
                 <>
                   <div className="overflow-x-auto rounded-md border">
                     <Table>
-                      <TableHeader>
+                      <TableHeader className="bg-surface">
                         <TableRow>
                           {columns.map(column => (
                             <TableHead key={column}>{column}</TableHead>
@@ -378,7 +380,7 @@ export function EventPaymentInsightPage() {
                                 <Link
                                   to="/events/$eventId/entries/$entryId"
                                   params={{ eventId, entryId: payment.entryId }}
-                                  className="font-mono underline"
+                                  className="underline tabular-nums"
                                 >
                                   {payment.paymentReference}
                                 </Link>

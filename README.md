@@ -236,7 +236,9 @@ persists browser state between sessions.
 - `pnpm build`
 - `pnpm test` / `pnpm test:watch`
 - `pnpm lint` / `pnpm lint:fix`
-- `pnpm e2e`
+- `pnpm e2e` (Playwright against a mocked API; `sessions.spec.ts` needs a real
+  backend)
+- `pnpm test:coverage` (Vitest coverage over all of `src`)
 
 ### Board (`apps/board`)
 

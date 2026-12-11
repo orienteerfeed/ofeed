@@ -45,6 +45,9 @@ const radioProgress = new URLSearchParams(location.search).has('radioProgress');
 const showRadio = new URLSearchParams(location.search).has('radio');
 const longRadio = new URLSearchParams(location.search).has('longRadio');
 const pendingResults = new URLSearchParams(location.search).has('pending');
+const resultListMode = new URLSearchParams(location.search).has('noTimes')
+  ? 'UnorderedNoTimes'
+  : null;
 const noRadioFinish = new URLSearchParams(location.search).has('noRadioFinish');
 const codes = Array.from({ length: 20 }, (_, i) => String(31 + i));
 const runner = (id: number) => ({
@@ -98,7 +101,7 @@ const runner = (id: number) => ({
         : compactResults && view === 'live'
           ? 'D35C'
           : 'H21',
-    resultListMode: null,
+    resultListMode,
   },
   splits: codes.map((controlCode, index) => ({
     controlCode,
@@ -279,6 +282,12 @@ window.resultsRefresh = {
   },
   counts,
 };
+// `catalog` mirrors the designed results screen: several categories with
+// course facts and a running event.
+const catalog = new URLSearchParams(location.search).has('catalog');
+if (new URLSearchParams(location.search).has('dark')) {
+  document.documentElement.classList.add('dark');
+}
 const event = {
   id: 'fixture',
   name: 'Fixture event',
@@ -286,7 +295,16 @@ const event = {
   relay: isRelay,
   ranking: new URLSearchParams(location.search).has('ranking'),
   country: { countryCode: 'CZ' },
-  classes: [{ id: 1, name: 'H21' }],
+  statusSummary: catalog ? { primary: 'LIVE' } : undefined,
+  classes: catalog
+    ? [
+        { id: 1, name: 'H21', length: 3200, controls: 18, resultListMode },
+        ...['D21', 'H20', 'D20', 'H35', 'D35'].map((name, index) => ({
+          id: 10 + index,
+          name,
+        })),
+      ]
+    : [{ id: 1, name: 'H21', resultListMode }],
 } as Event;
 function Fixture() {
   const { t } = useTranslation();

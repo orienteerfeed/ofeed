@@ -128,7 +128,7 @@ export function AthleteFollows() {
               <div className="min-w-0">
                 <p className="break-words font-medium">{follow.displayName}</p>
                 <p className="text-sm text-muted-foreground">
-                  <span className="font-mono">{follow.registration}</span> ·{' '}
+                  <span className="tabular-nums">{follow.registration}</span> ·{' '}
                   {follow.source === 'LOCAL'
                     ? t('AthleteFollows.LocalSource')
                     : follow.source}

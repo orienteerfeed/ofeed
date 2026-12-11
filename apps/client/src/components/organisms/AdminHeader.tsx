@@ -50,12 +50,15 @@ export function AdminHeader({ breadcrumbs }: AdminHeaderProps) {
     : undefined;
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b bg-background/80 px-4 backdrop-blur-sm transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 lg:px-6">
+    <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line bg-background/90 px-4 backdrop-blur-sm transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 lg:px-6">
       <div className="flex min-w-0 items-center gap-2">
-        <SidebarTrigger className="-ml-1" />
+        <SidebarTrigger
+          className="-ml-1"
+          aria-label={t('Pages.Admin.Common.ToggleSidebar')}
+        />
         <Separator
           orientation="vertical"
-          className="mr-2 hidden h-4 sm:block"
+          className="mr-2 hidden h-4 bg-line sm:block"
         />
         <Breadcrumb>
           <BreadcrumbList>
@@ -69,7 +72,9 @@ export function AdminHeader({ breadcrumbs }: AdminHeaderProps) {
                   ) : null}
                   <BreadcrumbItem>
                     {isLast || !crumb.to ? (
-                      <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+                      <BreadcrumbPage className="font-medium text-ink">
+                        {crumb.label}
+                      </BreadcrumbPage>
                     ) : (
                       <BreadcrumbLink asChild className="hidden md:inline-flex">
                         <Link to={crumb.to}>{crumb.label}</Link>

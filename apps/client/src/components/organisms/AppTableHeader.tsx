@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import {
@@ -38,9 +39,11 @@ export const AppTableHeader = <K extends string = string>({
   onSort,
   leadingCell,
   leadingCellClassName,
-  dragHandleLabel = 'Drag column',
+  dragHandleLabel,
   headerClassName,
 }: AppTableHeaderProps<K>) => {
+  const { t } = useTranslation();
+  const resolvedDragLabel = dragHandleLabel ?? t('Components.Table.DragColumn');
   const dragSourceRef = useRef<K | null>(null);
   const canReorder = Boolean(onColumnOrderChange);
 
@@ -95,7 +98,9 @@ export const AppTableHeader = <K extends string = string>({
   };
 
   return (
-    <TableHeader className={cn('bg-muted/40', headerClassName)}>
+    <TableHeader
+      className={cn('bg-surface [&_tr]:border-line', headerClassName)}
+    >
       <TableRow>
         {leadingCell && (
           <TableHead className={cn('w-10', leadingCellClassName)}>
@@ -119,7 +124,7 @@ export const AppTableHeader = <K extends string = string>({
               onDragOver={canReorder ? handleDragOver : undefined}
               onDrop={canReorder ? handleDrop(column.id) : undefined}
             >
-              <div className="flex w-full items-center justify-between gap-2 text-left text-xs font-semibold text-muted-foreground">
+              <div className="flex w-full items-center justify-between gap-2 text-left text-xs font-medium text-ink">
                 <div className="flex items-center gap-2">
                   {canReorder && (
                     <button
@@ -127,8 +132,8 @@ export const AppTableHeader = <K extends string = string>({
                       draggable
                       onDragStart={handleDragStart(column.id)}
                       onDragEnd={handleDragEnd}
-                      className="cursor-grab text-muted-foreground hover:text-foreground"
-                      aria-label={dragHandleLabel}
+                      className="cursor-grab text-ink-muted hover:text-ink"
+                      aria-label={resolvedDragLabel}
                     >
                       <GripVertical className="h-3.5 w-3.5" />
                     </button>
@@ -137,7 +142,7 @@ export const AppTableHeader = <K extends string = string>({
                     <button
                       type="button"
                       onClick={() => onSort(column.id)}
-                      className="flex items-center gap-2 text-left text-xs font-semibold text-muted-foreground hover:text-foreground"
+                      className="flex items-center gap-2 text-left text-xs font-medium text-ink hover:text-ink-muted"
                     >
                       <span>{column.label}</span>
                       {icon}

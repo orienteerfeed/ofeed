@@ -77,18 +77,19 @@ function CashPaymentInstructions({
 
   return (
     <section
-      className="space-y-4 border-t pt-4 text-center"
+      className="space-y-4 border-t border-line pt-4 text-center"
       aria-labelledby={titleId}
     >
       <div className="space-y-1">
         <h3 id={titleId} className="font-semibold">
           {t('Pages.Checkout.CashPayment.Title')}
         </h3>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink-muted">
           {t('Pages.Checkout.CashPayment.Description')}
         </p>
       </div>
-      <div className="inline-flex rounded-lg border bg-white p-3">
+      {/* QR codes need a white quiet zone in both themes to stay scannable. */}
+      <div className="inline-flex rounded-xl border border-line bg-white p-3">
         <QRCodeSVG
           value={detailUrl}
           size={176}
@@ -96,7 +97,7 @@ function CashPaymentInstructions({
           aria-label={t('Pages.Checkout.CashPayment.QrCodeAriaLabel')}
         />
       </div>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-ink-muted">
         {t('Pages.Checkout.CashPayment.QrCodeDescription')}
       </p>
     </section>
@@ -107,18 +108,18 @@ function CustomPaymentLinkInstructions({ paymentUrl }: { paymentUrl: string }) {
   const { t } = useTranslation();
 
   return (
-    <section className="space-y-3 border-t pt-4 text-center">
+    <section className="space-y-3 border-t border-line pt-4 text-center">
       <div className="space-y-1">
         <h3 className="font-semibold">
           {t('Pages.Checkout.CustomPayment.Title')}
         </h3>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink-muted">
           {t('Pages.Checkout.CustomPayment.Description')}
         </p>
       </div>
       <Button asChild className="w-full sm:w-auto">
         <a href={paymentUrl} target="_blank" rel="noopener noreferrer">
-          <ExternalLink className="h-4 w-4" />
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
           {t('Pages.Checkout.CustomPayment.OpenPaymentLink')}
         </a>
       </Button>
@@ -142,32 +143,34 @@ export function CompletedOrderCard({
       <CardContent className="space-y-2 text-sm">
         <EntryPaymentDeadline entry={order} />
         <div className="flex justify-between">
-          <span className="text-muted-foreground">
+          <span className="text-ink-muted">
             {t('Pages.Checkout.PaymentReference')}
           </span>
-          <span className="font-mono font-semibold">
+          <span className="font-semibold tabular-nums">
             {order.paymentReference}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-muted-foreground">
-            {t('Pages.Checkout.Total')}
-          </span>
-          <span className="font-semibold">
+          <span className="text-ink-muted">{t('Pages.Checkout.Total')}</span>
+          <span className="font-semibold tabular-nums">
             {formatEntryFee(order.totalAmount, order.currency, i18n.language)}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-muted-foreground">
+          <span className="text-ink-muted">
             {t('Pages.Checkout.EntriesInOrder')}
           </span>
-          <span>{order.items.length}</span>
+          <span className="tabular-nums">{order.items.length}</span>
         </div>
         {order.totalAmount === 0 && (
           <p
             role="status"
-            className="rounded-md bg-green-50 p-3 text-green-800 dark:bg-green-950 dark:text-green-200"
+            className="flex items-center gap-2 rounded-md border border-success/40 bg-success/10 p-3 text-ink"
           >
+            <CheckCircle2
+              className="h-4 w-4 shrink-0 text-success"
+              aria-hidden="true"
+            />
             {t('Pages.Checkout.NoPaymentRequired')}
           </p>
         )}
@@ -247,7 +250,11 @@ function CheckoutPaymentMethodField({
   useEffect(() => {
     if (!paymentMethods) return;
     if (paymentMethods.some(method => method.type === value)) return;
-    onChange(paymentMethods[0]?.type);
+    const fallback = paymentMethods[0]?.type;
+    // Without methods the fallback stays undefined; re-sending it would
+    // create new parent state and an endless effect loop.
+    if (fallback === value) return;
+    onChange(fallback);
   }, [onChange, paymentMethods, value]);
 
   const paymentMethodName = (
@@ -263,7 +270,7 @@ function CheckoutPaymentMethodField({
     <div className="space-y-2">
       <Label htmlFor={id}>{t('Pages.Checkout.PaymentMethods.Label')}</Label>
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink-muted">
           {t('Pages.Checkout.PaymentMethods.Loading')}
         </p>
       ) : isError ? (
@@ -427,11 +434,14 @@ export const CheckoutPage = () => {
       <MainPageLayout t={t} pageName={t('Pages.Checkout.Title')}>
         <div className="container mx-auto max-w-2xl space-y-6 px-4 py-10">
           <div className="flex flex-col items-center gap-3 text-center">
-            <CheckCircle2 className="h-12 w-12 text-green-500" />
-            <h1 className="text-2xl font-bold">
+            <CheckCircle2
+              className="h-12 w-12 text-success"
+              aria-hidden="true"
+            />
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
               {t('Pages.Checkout.SuccessTitle')}
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-ink-muted">
               {t(
                 completedOrders.every(({ order }) => order.totalAmount === 0)
                   ? 'Pages.Checkout.NoPaymentRequired'
@@ -457,126 +467,137 @@ export const CheckoutPage = () => {
 
   return (
     <MainPageLayout t={t} pageName={t('Pages.Checkout.Title')}>
-      <div className="container mx-auto max-w-3xl space-y-6 px-4 py-10">
-        <h1 className="text-2xl font-bold">{t('Pages.Checkout.Title')}</h1>
+      <div className="container mx-auto max-w-6xl space-y-6 px-4 py-8 md:py-10">
+        <h1 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+          {t('Pages.Checkout.Title')}
+        </h1>
 
         {cartItems.length === 0 ? (
           <div className="flex flex-col items-center gap-4 py-16 text-center">
-            <ShoppingCart className="h-12 w-12 text-muted-foreground" />
-            <p className="text-muted-foreground">
-              {t('Pages.Checkout.EmptyCart')}
-            </p>
+            <ShoppingCart
+              className="h-12 w-12 text-ink-muted"
+              aria-hidden="true"
+            />
+            <p className="text-ink-muted">{t('Pages.Checkout.EmptyCart')}</p>
             <Button asChild variant="outline">
               <Link {...PATHNAMES.home()}>{t('Pages.Checkout.BackHome')}</Link>
             </Button>
           </div>
         ) : (
-          <>
-            {completedOrders.length > 0 && (
-              <section className="space-y-3">
-                <Alert>
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
-                  <AlertTitle>
-                    {t('Pages.Checkout.PartialSuccessTitle')}
-                  </AlertTitle>
-                  <AlertDescription>
-                    {t('Pages.Checkout.PartialSuccessDescription')}
-                  </AlertDescription>
-                </Alert>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {completedOrders.map(completedOrder => (
-                    <CompletedOrderCard
-                      key={completedOrder.order.id}
-                      completedOrder={completedOrder}
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
+            <div className="min-w-0 space-y-6">
+              {completedOrders.length > 0 && (
+                <section className="space-y-3">
+                  <Alert>
+                    <CheckCircle2
+                      className="h-4 w-4 text-success"
+                      aria-hidden="true"
                     />
-                  ))}
-                </div>
-              </section>
-            )}
+                    <AlertTitle>
+                      {t('Pages.Checkout.PartialSuccessTitle')}
+                    </AlertTitle>
+                    <AlertDescription>
+                      {t('Pages.Checkout.PartialSuccessDescription')}
+                    </AlertDescription>
+                  </Alert>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {completedOrders.map(completedOrder => (
+                      <CompletedOrderCard
+                        key={completedOrder.order.id}
+                        completedOrder={completedOrder}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
 
-            {groups.map(group => (
-              <Card key={group.eventId}>
-                <CardHeader>
-                  <CardTitle className="text-lg">
-                    <Link
-                      {...PATHNAMES.eventDetail(group.eventId)}
-                      className="hover:text-primary"
-                    >
-                      {group.eventName}
-                    </Link>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {group.items.map(item => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between gap-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">
-                          {item.firstname} {item.lastname}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {item.className}
-                          {item.registration ? ` · ${item.registration}` : ''}
-                          {item.cardRental
-                            ? ` · ${t('Pages.Checkout.CardRental')}`
-                            : ''}
-                        </p>
+              {groups.map(group => (
+                <Card key={group.eventId}>
+                  <CardHeader>
+                    <CardTitle className="text-lg">
+                      <Link
+                        {...PATHNAMES.eventDetail(group.eventId)}
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {group.eventName}
+                      </Link>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {group.items.map(item => (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-3 border-b border-line pb-3 last-of-type:border-b-0"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate font-medium">
+                            {item.firstname} {item.lastname}
+                          </p>
+                          <p className="text-sm text-ink-muted">
+                            {item.className}
+                            {item.registration ? ` · ${item.registration}` : ''}
+                            {item.cardRental
+                              ? ` · ${t('Pages.Checkout.CardRental')}`
+                              : ''}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span className="text-sm font-semibold tabular-nums">
+                            {formatEntryFee(
+                              item.fee + (item.cardRentalFee ?? 0),
+                              item.currencyCode,
+                              i18n.language
+                            )}
+                          </span>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            aria-label={t('Pages.Checkout.RemoveItem')}
+                            onClick={() => removeItem(item.id)}
+                          >
+                            <Trash2
+                              className="h-4 w-4 text-error"
+                              aria-hidden="true"
+                            />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-sm font-semibold">
+                    ))}
+                    <Separator />
+                    {!promos[group.eventId]?.code && (
+                      <div className="flex justify-between font-semibold">
+                        <span>{t('Pages.Checkout.Total')}</span>
+                        <span className="tabular-nums">
                           {formatEntryFee(
-                            item.fee + (item.cardRentalFee ?? 0),
-                            item.currencyCode,
+                            group.total,
+                            group.currencyCode,
                             i18n.language
                           )}
                         </span>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          aria-label={t('Pages.Checkout.RemoveItem')}
-                          onClick={() => removeItem(item.id)}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
                       </div>
-                    </div>
-                  ))}
-                  <Separator />
-                  {!promos[group.eventId]?.code && (
-                    <div className="flex justify-between font-semibold">
-                      <span>{t('Pages.Checkout.Total')}</span>
-                      <span>
-                        {formatEntryFee(
-                          group.total,
-                          group.currencyCode,
-                          i18n.language
-                        )}
-                      </span>
-                    </div>
-                  )}
-                  <CheckoutPromoCode
-                    eventId={group.eventId}
-                    items={group.items.map(toOrderItem)}
-                    selection={promos[group.eventId]}
-                    onChange={updatePromo}
-                  />
-                  <CheckoutPaymentMethodField
-                    eventId={group.eventId}
-                    value={paymentMethods[group.eventId]}
-                    onChange={paymentMethod =>
-                      setPaymentMethods(current => ({
-                        ...current,
-                        [group.eventId]: paymentMethod,
-                      }))
-                    }
-                  />
-                </CardContent>
-              </Card>
-            ))}
+                    )}
+                    <CheckoutPromoCode
+                      eventId={group.eventId}
+                      items={group.items.map(toOrderItem)}
+                      selection={promos[group.eventId]}
+                      onChange={updatePromo}
+                    />
+                    <CheckoutPaymentMethodField
+                      eventId={group.eventId}
+                      value={paymentMethods[group.eventId]}
+                      onChange={paymentMethod =>
+                        setPaymentMethods(current => ({
+                          ...current,
+                          [group.eventId]: paymentMethod,
+                        }))
+                      }
+                    />
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
 
-            <Card>
+            <Card className="lg:sticky lg:top-20">
               <CardHeader>
                 <CardTitle className="text-lg">
                   {t('Pages.Checkout.ContactTitle')}
@@ -672,7 +693,7 @@ export const CheckoutPage = () => {
                 </form>
               </CardContent>
             </Card>
-          </>
+          </div>
         )}
       </div>
     </MainPageLayout>
