@@ -17,13 +17,15 @@ function database() {
     sourceType: 'quickevent',
     sourceId,
     revokedAt: null,
+    name: `Finish (${sourceId})`,
   });
+  const update = vi.fn().mockResolvedValue({});
   const monitoring = vi.fn().mockResolvedValue(null);
   const db = {
-    liveDevice: { upsert },
+    liveDevice: { upsert, update },
     liveMonitoring: { findUnique: monitoring },
   } as unknown as AppPrismaClient;
-  return { db, upsert, monitoring };
+  return { db, upsert, update, monitoring };
 }
 describe('event-password application onboarding', () => {
   beforeEach(() => {
@@ -36,6 +38,29 @@ describe('event-password application onboarding', () => {
     expect(upsert.mock.calls[0][0].where).toEqual(upsert.mock.calls[1][0].where);
     expect(upsert.mock.calls[0][0].update).toEqual({});
     expect(upsert.mock.calls[0][0].create).not.toHaveProperty('tokenHash');
+  });
+  it('applies a changed instance name and skips the write when it is unchanged', async () => {
+    const { db, update } = database();
+    const identity = { sourceType: 'quickevent', sourceId };
+    await registerExternalDevice(db, auth, 'race', { ...identity, name: 'Finish' });
+    await registerExternalDevice(db, auth, 'race', identity);
+    expect(update).not.toHaveBeenCalled();
+    const device = await registerExternalDevice(db, auth, 'race', { ...identity, name: 'Start' });
+    expect(update).toHaveBeenCalledWith({
+      where: { id: 'device' },
+      data: { name: `Start (${sourceId})` },
+    });
+    expect(device.name).toBe(`Start (${sourceId})`);
+  });
+  it('keeps the previous name when the new one is taken', async () => {
+    const { db, update } = database();
+    update.mockRejectedValue(Object.assign(new Error('unique'), { code: 'P2002' }));
+    const device = await registerExternalDevice(db, auth, 'race', {
+      sourceType: 'quickevent',
+      sourceId,
+      name: 'Start',
+    });
+    expect(device.name).toBe(`Finish (${sourceId})`);
   });
   it('rejects other events and application types before any write', async () => {
     const { db, upsert } = database();
