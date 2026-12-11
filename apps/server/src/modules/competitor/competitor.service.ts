@@ -339,21 +339,31 @@ export async function findOrganisationNamesByEvent(
     );
 }
 
+const nameCollator = new Intl.Collator('cs');
+const foldForSearch = (value: string) =>
+  value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 export async function searchOrganisationNamesByEvent(
   prisma: AppPrismaClient,
   input: SearchOrganisationNamesInput,
 ) {
   const { eventId, q } = input;
 
+  // Organisation.name is utf8mb4_bin (exact uniqueness), so a DB `contains`
+  // would be case- and accent-sensitive. Match in JS instead.
+  // ponytail: loads all organisations of the event; fine for hundreds of clubs.
   const rows = await prisma.organisation.findMany({
-    where: { eventId, name: { contains: q } },
+    where: { eventId },
     select: { name: true },
-    distinct: ['name'],
-    orderBy: { name: 'asc' },
-    take: 20,
   });
+  const needle = foldForSearch(q);
 
-  return rows.map((row) => ({ name: row.name, competitors: 0 }));
+  return rows
+    .map((row) => row.name)
+    .filter((name) => foldForSearch(name).includes(needle))
+    .sort(nameCollator.compare)
+    .slice(0, 20)
+    .map((name) => ({ name, competitors: 0 }));
 }
 
 export function findOrganisationsByEvent(
@@ -586,7 +596,11 @@ export function subscribeCompetitorsByClassUpdated(
   return subscribeWithInitial<CompetitorsByClassUpdatedPayload, CompetitorsByClassUpdatedPayload>(
     `${COMPETITORS_BY_CLASS_UPDATED}_${classId}`,
     async () => ({
-      competitorsByClassUpdated: await findCompetitorsByClassWithLegacyShape(prisma, classId, false),
+      competitorsByClassUpdated: await findCompetitorsByClassWithLegacyShape(
+        prisma,
+        classId,
+        false,
+      ),
     }),
     (payload) => payload,
     pubsub,

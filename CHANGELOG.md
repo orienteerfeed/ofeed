@@ -55,6 +55,11 @@ and this project adheres to
 
 ### Fixed
 
+- Stop logging the same organisation, short name and registration change on
+  every IOF XML upload. Clubs whose names differ only by diacritics or case
+  (for example Kotlarka and Kotlářka) are no longer merged into one
+  organisation, and a registration without a CZE id no longer flips with the
+  order of person ids between start and result lists.
 - Run the local development database on MariaDB 11.4 (LTS) in a named Docker
   volume instead of `mysql:latest` with a host bind mount, which failed
   migrations on current MySQL (`MD5()` missing) and on case-insensitive macOS
