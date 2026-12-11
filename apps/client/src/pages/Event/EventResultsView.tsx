@@ -50,6 +50,10 @@ import { ResultsViewport } from './ResultsViewport';
 import { useRetainedResultData } from './useRetainedResultData';
 import { MobileClubName } from './MobileClubName';
 import {
+  CategoryPrintReport,
+  type CategoryPrintRow,
+} from './CategoryPrintReport';
+import {
   compareByStatusPriorityThenName,
   formatResultListRank,
   getResultStatusDisplay,
@@ -354,6 +358,9 @@ interface ClubRelaySection {
   teams: TeamResult[];
 }
 
+/** Space kept above the results when jumping to them (navbar + gap). */
+const RESULTS_SCROLL_OFFSET_PX = 88;
+
 export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
   const isRelay = event.relay;
   const navigate = useNavigate();
@@ -445,6 +452,25 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
   // Get class ID from class name
   const selectedClassId = currentClass?.id;
 
+  // When the class or club changes while the page is scrolled past the start
+  // of the results, jump back to it so a short list is not left above the
+  // window. The first render never scrolls.
+  const resultsLayoutRef = useRef<HTMLDivElement>(null);
+  const previousSelectionRef = useRef<string | null>(null);
+  const selectionKey = `${viewMode}:${
+    viewMode === 'club' ? (selectedClubId ?? '') : (selectedClassId ?? '')
+  }`;
+  useEffect(() => {
+    const previous = previousSelectionRef.current;
+    previousSelectionRef.current = selectionKey;
+    if (previous === null || previous === selectionKey) return;
+    const layout = resultsLayoutRef.current;
+    if (!layout) return;
+    const top = layout.getBoundingClientRect().top;
+    if (top >= RESULTS_SCROLL_OFFSET_PX) return;
+    window.scrollTo({ top: window.scrollY + top - RESULTS_SCROLL_OFFSET_PX });
+  }, [selectionKey]);
+
   useEffect(() => {
     setCategoryCompetitorsCount(0);
   }, [selectedClassId]);
@@ -526,127 +552,135 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
         <div className="flex flex-wrap-reverse items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             {viewMode === 'club' && (
-              <Sheet open={isClubSheetOpen} onOpenChange={setIsClubSheetOpen}>
-                <SheetTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="h-9 px-3 gap-1.5 min-w-[120px] bg-transparent"
-                    disabled={
-                      organisationsLoading ||
-                      !organisationsData?.organisationNames?.length
-                    }
-                  >
-                    <Users aria-hidden="true" className="size-4 shrink-0" />
-                    <span className="text-sm font-semibold truncate max-w-[14rem]">
-                      {organisationsData?.organisationNames?.find(
-                        org => org.id === selectedClubId
-                      )?.name || tLocal('Pages.Event.ClubSelect.Title')}
-                    </span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="size-4 shrink-0"
-                    />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent
-                  side="bottom"
-                  className="w-full rounded-t-2xl flex flex-col overflow-hidden p-0"
-                  style={{
-                    height: clubSheetHeight,
-                    maxHeight: '90vh',
-                    transition: isClubSheetDragging
-                      ? 'none'
-                      : 'height 200ms ease',
-                  }}
-                >
-                  <SheetHeader className="text-left shrink-0 px-6 pt-2">
-                    <div
-                      role="separator"
-                      aria-orientation="horizontal"
-                      aria-label={tLocal('Pages.Event.ClassSelect.ResizePanel')}
-                      onPointerDown={handleClubDragStart}
-                      onPointerMove={handleClubDragMove}
-                      onPointerUp={handleClubDragEnd}
-                      onPointerCancel={handleClubDragEnd}
-                      className={cn(
-                        'group flex w-full touch-none cursor-row-resize select-none flex-col items-center pb-1 pt-1',
-                        isClubSheetDragging && 'cursor-grabbing'
-                      )}
-                    >
-                      <span className="h-1.5 w-12 rounded-full bg-line-strong/60 transition-colors group-hover:bg-line-strong" />
-                    </div>
-                    <SheetTitle className="text-xl font-bold">
-                      {tLocal('Pages.Event.ClubSelect.Title')}
-                    </SheetTitle>
-                    <SheetDescription className="text-muted-foreground mt-1">
-                      {tLocal('Pages.Event.ClubSelect.Description')}
-                    </SheetDescription>
-                  </SheetHeader>
-
-                  <div className="flex-1 overflow-y-auto px-6 pb-6">
-                    {organisationsLoading && (
-                      <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-6 h-6 animate-spin mr-2" />
-                        <span>{t('Pages.Event.Results.LoadingClubs')}</span>
-                      </div>
-                    )}
-
-                    {!organisationsLoading &&
-                      organisationsData?.organisationNames?.length && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 pb-4">
-                          {organisationsData.organisationNames.map(org => (
-                            <Button
-                              key={org.id}
-                              variant={
-                                selectedClubId === org.id
-                                  ? 'default'
-                                  : 'outline'
-                              }
-                              aria-pressed={selectedClubId === org.id}
-                              className="h-auto min-h-[80px] flex flex-col items-center justify-center p-3 text-center"
-                              onClick={() => {
-                                setSelectedClubId(org.id);
-                                setIsClubSheetOpen(false);
-                              }}
-                            >
-                              <div className="flex flex-col items-center justify-center w-full gap-1">
-                                <span className="text-sm font-semibold leading-tight break-words text-center w-full">
-                                  {org.name}
-                                </span>
-                                <Badge
-                                  variant="secondary"
-                                  className="text-xs font-normal tabular-nums"
-                                >
-                                  {tLocal('Pages.Event.Results.RunnersCount', {
-                                    count: org.competitors,
-                                  })}
-                                </Badge>
-                              </div>
-                            </Button>
-                          ))}
-                        </div>
-                      )}
-
-                    {!organisationsLoading &&
-                      !organisationsData?.organisationNames?.length && (
-                        <div className="text-center py-12 text-muted-foreground">
-                          {tLocal('Pages.Event.ClubSelect.NoClubs')}
-                        </div>
-                      )}
-                  </div>
-
-                  <div className="border-t px-6 pt-4 pb-4 shrink-0">
+              // Mobile/tablet club picker; desktop uses the club sidebar.
+              <div className="lg:hidden">
+                <Sheet open={isClubSheetOpen} onOpenChange={setIsClubSheetOpen}>
+                  <SheetTrigger asChild>
                     <Button
-                      variant="ghost"
-                      className="w-full"
-                      onClick={() => setIsClubSheetOpen(false)}
+                      variant="outline"
+                      size="sm"
+                      className="h-9 px-3 gap-1.5 min-w-[120px] bg-transparent"
+                      disabled={
+                        organisationsLoading ||
+                        !organisationsData?.organisationNames?.length
+                      }
                     >
-                      {tLocal('Pages.Event.ClubSelect.Cancel')}
+                      <Users aria-hidden="true" className="size-4 shrink-0" />
+                      <span className="text-sm font-semibold truncate max-w-[14rem]">
+                        {organisationsData?.organisationNames?.find(
+                          org => org.id === selectedClubId
+                        )?.name || tLocal('Pages.Event.ClubSelect.Title')}
+                      </span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="size-4 shrink-0"
+                      />
                     </Button>
-                  </div>
-                </SheetContent>
-              </Sheet>
+                  </SheetTrigger>
+                  <SheetContent
+                    side="bottom"
+                    className="w-full rounded-t-2xl flex flex-col overflow-hidden p-0"
+                    style={{
+                      height: clubSheetHeight,
+                      maxHeight: '90vh',
+                      transition: isClubSheetDragging
+                        ? 'none'
+                        : 'height 200ms ease',
+                    }}
+                  >
+                    <SheetHeader className="text-left shrink-0 px-6 pt-2">
+                      <div
+                        role="separator"
+                        aria-orientation="horizontal"
+                        aria-label={tLocal(
+                          'Pages.Event.ClassSelect.ResizePanel'
+                        )}
+                        onPointerDown={handleClubDragStart}
+                        onPointerMove={handleClubDragMove}
+                        onPointerUp={handleClubDragEnd}
+                        onPointerCancel={handleClubDragEnd}
+                        className={cn(
+                          'group flex w-full touch-none cursor-row-resize select-none flex-col items-center pb-1 pt-1',
+                          isClubSheetDragging && 'cursor-grabbing'
+                        )}
+                      >
+                        <span className="h-1.5 w-12 rounded-full bg-line-strong/60 transition-colors group-hover:bg-line-strong" />
+                      </div>
+                      <SheetTitle className="text-xl font-bold">
+                        {tLocal('Pages.Event.ClubSelect.Title')}
+                      </SheetTitle>
+                      <SheetDescription className="text-muted-foreground mt-1">
+                        {tLocal('Pages.Event.ClubSelect.Description')}
+                      </SheetDescription>
+                    </SheetHeader>
+
+                    <div className="flex-1 overflow-y-auto px-6 pb-6">
+                      {organisationsLoading && (
+                        <div className="flex items-center justify-center py-12">
+                          <Loader2 className="w-6 h-6 animate-spin mr-2" />
+                          <span>{t('Pages.Event.Results.LoadingClubs')}</span>
+                        </div>
+                      )}
+
+                      {!organisationsLoading &&
+                        organisationsData?.organisationNames?.length && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 pb-4">
+                            {organisationsData.organisationNames.map(org => (
+                              <Button
+                                key={org.id}
+                                variant={
+                                  selectedClubId === org.id
+                                    ? 'default'
+                                    : 'outline'
+                                }
+                                aria-pressed={selectedClubId === org.id}
+                                className="h-auto min-h-[80px] flex flex-col items-center justify-center p-3 text-center"
+                                onClick={() => {
+                                  setSelectedClubId(org.id);
+                                  setIsClubSheetOpen(false);
+                                }}
+                              >
+                                <div className="flex flex-col items-center justify-center w-full gap-1">
+                                  <span className="text-sm font-semibold leading-tight break-words text-center w-full">
+                                    {org.name}
+                                  </span>
+                                  <Badge
+                                    variant="secondary"
+                                    className="text-xs font-normal tabular-nums"
+                                  >
+                                    {tLocal(
+                                      'Pages.Event.Results.RunnersCount',
+                                      {
+                                        count: org.competitors,
+                                      }
+                                    )}
+                                  </Badge>
+                                </div>
+                              </Button>
+                            ))}
+                          </div>
+                        )}
+
+                      {!organisationsLoading &&
+                        !organisationsData?.organisationNames?.length && (
+                          <div className="text-center py-12 text-muted-foreground">
+                            {tLocal('Pages.Event.ClubSelect.NoClubs')}
+                          </div>
+                        )}
+                    </div>
+
+                    <div className="border-t px-6 pt-4 pb-4 shrink-0">
+                      <Button
+                        variant="ghost"
+                        className="w-full"
+                        onClick={() => setIsClubSheetOpen(false)}
+                      >
+                        {tLocal('Pages.Event.ClubSelect.Cancel')}
+                      </Button>
+                    </div>
+                  </SheetContent>
+                </Sheet>
+              </div>
             )}
           </div>
 
@@ -686,14 +720,17 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
         />
       )}
       {viewMode === 'category' && !isRelay && selectedClassId && (
-        <div className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block">
+        <div
+          ref={resultsLayoutRef}
+          className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block"
+        >
           {event.classes && (
             <ClassSidebar
               classes={event.classes}
               selectedClass={selectedClassId}
               onClassChange={handleClassIdChange}
               selectedCount={categoryCompetitorsCount || null}
-              className="no-print hidden lg:flex lg:self-start"
+              className="no-print hidden lg:sticky lg:top-22 lg:flex lg:self-start"
             />
           )}
           <div className="flex min-w-0 flex-col gap-3">
@@ -710,6 +747,7 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
             <CategoryResultsView
               key={`${event.id}:${selectedClassId}`}
               t={t}
+              event={event}
               eventId={event.id}
               classId={selectedClassId}
               classInfo={currentClass}
@@ -751,21 +789,46 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
 
       {/* Club View */}
       {viewMode === 'club' && (
-        <ClubResultsView
-          key={`${event.id}:${selectedClubId}`}
-          t={t}
-          eventId={event.id}
-          isRelay={isRelay}
-          selectedClubId={selectedClubId}
-          setSelectedClubId={setSelectedClubId}
-          organisationsData={organisationsData}
-          organisationsLoading={organisationsLoading}
-          organisationsError={organisationsError}
-          onSelectClass={className => {
-            setSelectedClass(className);
-            setViewMode('category');
-          }}
-        />
+        // Same layout as the category view: sticky sidebar on desktop, the
+        // results scroll with the page.
+        <div
+          ref={resultsLayoutRef}
+          className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 print:block"
+        >
+          {organisationsData?.organisationNames?.length ? (
+            <ClassSidebar
+              title={t('Pages.Event.Tabs.Club')}
+              classes={organisationsData.organisationNames}
+              selectedClass={selectedClubId}
+              onClassChange={setSelectedClubId}
+              selectedCount={
+                organisationsData.organisationNames.find(
+                  org => org.id === selectedClubId
+                )?.competitors ?? null
+              }
+              className="no-print hidden lg:sticky lg:top-22 lg:flex lg:self-start"
+            />
+          ) : (
+            <div className="hidden lg:block" />
+          )}
+          <div className="min-w-0">
+            <ClubResultsView
+              key={`${event.id}:${selectedClubId}`}
+              t={t}
+              eventId={event.id}
+              isRelay={isRelay}
+              selectedClubId={selectedClubId}
+              setSelectedClubId={setSelectedClubId}
+              organisationsData={organisationsData}
+              organisationsLoading={organisationsLoading}
+              organisationsError={organisationsError}
+              onSelectClass={className => {
+                setSelectedClass(className);
+                setViewMode('category');
+              }}
+            />
+          </div>
+        </div>
       )}
 
       {viewMode === 'live' && (
@@ -792,6 +855,8 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
 interface CategoryResultsViewProps {
   t: TFunction;
   eventId: string;
+  /** Event facts for the print-only report header. */
+  event: Event;
   classId: number;
   /** Course facts shown in the class header (length, controls). */
   classInfo?: EventClass | undefined;
@@ -808,6 +873,7 @@ interface CategoryResultsViewProps {
 
 const CategoryResultsView = ({
   t,
+  event,
   classId,
   classInfo,
   isLiveEvent = false,
@@ -986,6 +1052,8 @@ const CategoryResultsView = ({
 
   const showTimes = shouldDisplayResultTimes(resultListMode);
   const showTimeLoss = shouldDisplayResultTimeLoss(resultListMode);
+  // Without radio columns the mobile table has room for full names and clubs.
+  const roomyMobileNames = !showTimes || radioCodes.length === 0;
 
   const finishedCount = competitors.filter(
     competitor => competitor.status === 'OK'
@@ -1063,8 +1131,44 @@ const CategoryResultsView = ({
     }
   }
 
+  // Static rows for the print-only report (no live running times).
+  const printRows: CategoryPrintRow[] = competitors.map(competitor => {
+    const time =
+      showTimes && competitor.status === 'OK' ? competitor.time : null;
+    const hasTime = time !== undefined && time !== null;
+    return {
+      id: competitor.id,
+      rank: formatResultListRank(competitor.position, resultListMode),
+      name: `${competitor.lastname} ${competitor.firstname}`.trim(),
+      club: competitor.organisation ?? '',
+      start:
+        showTimes && competitor.startTime
+          ? formatTimeToHms(competitor.startTime)
+          : '',
+      result: hasTime
+        ? formatSecondsToTime(time)
+        : t(`Favorites.Status.${competitor.status}`, {
+            defaultValue: competitor.status,
+          }),
+      loss:
+        showTimeLoss && hasTime && competitor.loss && competitor.loss > 0
+          ? `+${formatSecondsToTime(competitor.loss)}`
+          : '',
+      muted: showTimes ? !hasTime : competitor.status !== 'OK',
+    };
+  });
+
   return (
     <div className="flex flex-col gap-3">
+      <CategoryPrintReport
+        t={t}
+        event={event}
+        classInfo={classInfo}
+        className={categoryName}
+        rows={printRows}
+        showTimes={showTimes}
+        showTimeLoss={showTimeLoss}
+      />
       {header}
       <ResultsViewport error={error} className="overflow-hidden">
         <div className={mobileResultsTableClassName}>
@@ -1183,10 +1287,15 @@ const CategoryResultsView = ({
                     </TableCell>
                     <TableCell className="px-2 py-1 text-sm font-semibold">
                       <div className="flex flex-col">
-                        <ResultCompetitorName competitor={competitor} />
+                        <ResultCompetitorName
+                          competitor={competitor}
+                          fullNameOnMobile={roomyMobileNames}
+                        />
                         <MobileClubName
                           clubName={competitor.organisation}
-                          referenceText={mobileClubWidthReference}
+                          referenceText={
+                            roomyMobileNames ? '' : mobileClubWidthReference
+                          }
                           onSelectClub={() =>
                             onSelectClub(competitor.organisationId ?? null)
                           }
@@ -1894,11 +2003,7 @@ const ClubResultsView = ({
 
   return (
     <ResultsViewport error={competitorsError ?? organisationsError}>
-      <div
-        data-result-scroll
-        className="space-y-4 overflow-auto"
-        style={{ maxHeight: 'calc(100vh - 200px)' }}
-      >
+      <div data-result-scroll className="space-y-4">
         {competitorsLoading && clubResults.length === 0 && (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-6 h-6 animate-spin mr-2" />

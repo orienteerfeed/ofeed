@@ -5,6 +5,8 @@ interface Competitor {
 
 interface CompetitorNameProps {
   competitor: Competitor;
+  /** Show the full name on mobile too (when the table has room for it). */
+  fullOnMobile?: boolean;
 }
 
 export const getMobileCompetitorName = (competitor: Competitor): string => {
@@ -16,12 +18,23 @@ export const getMobileCompetitorName = (competitor: Competitor): string => {
     : firstname;
 };
 
-export const CompetitorName = ({ competitor }: CompetitorNameProps) => {
+export const CompetitorName = ({
+  competitor,
+  fullOnMobile = false,
+}: CompetitorNameProps) => {
   const firstname = competitor.firstname?.trim() ?? '';
   const lastname = competitor.lastname?.trim() ?? '';
   const hasLastname = lastname.length > 0;
 
   const fullName = hasLastname ? `${lastname} ${firstname}` : firstname;
+
+  if (fullOnMobile) {
+    return (
+      <span className="block truncate" title={fullName}>
+        {fullName}
+      </span>
+    );
+  }
 
   return (
     <>

@@ -51,6 +51,34 @@ test('masks only desktop tiles and keeps the map usable through a tile outage', 
     'none'
   );
 
+  // Panning moves the tile pane; its masked box must still cover the
+  // whole viewport, otherwise panned areas render without the fade.
+  const container = map.locator('.leaflet-container');
+  await container.scrollIntoViewIfNeeded();
+  const containerBox = await container.boundingBox();
+  if (!containerBox) throw new Error('Map container is not rendered');
+  const startX = containerBox.x + containerBox.width * 0.75;
+  const startY = containerBox.y + containerBox.height * 0.5;
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX - 200, startY - 120, { steps: 10 });
+  await page.mouse.up();
+  await expect
+    .poll(async () => {
+      const [pane, viewport] = await Promise.all([
+        tilePane.boundingBox(),
+        container.boundingBox(),
+      ]);
+      if (!pane || !viewport) return false;
+      return (
+        pane.x <= viewport.x + 1 &&
+        pane.y <= viewport.y + 1 &&
+        pane.x + pane.width >= viewport.x + viewport.width - 1 &&
+        pane.y + pane.height >= viewport.y + viewport.height - 1
+      );
+    })
+    .toBe(true);
+
   unavailable = false;
   await map.getByRole('button', { name: 'Přiblížit' }).click();
   await expect(tilePane.locator('.leaflet-tile-loaded').first()).toBeVisible();

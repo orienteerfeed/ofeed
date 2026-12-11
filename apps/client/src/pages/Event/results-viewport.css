@@ -35,8 +35,8 @@
 
 .results-viewport-splits {
   --split-rank-width: 48px;
-  --split-name-width: 192px;
-  --split-data-width: 128px;
+  --split-name-width: 200px;
+  --split-data-width: 104px;
 }
 
 .results-viewport-splits table {
@@ -59,6 +59,15 @@
 .results-viewport-splits :is(th, td):nth-child(2) {
   left: var(--split-rank-width);
   box-shadow: 2px 0 4px -2px var(--muted-foreground);
+}
+
+/* Sticky cells follow the results-table look: surface header, row hover. */
+.results-viewport-splits thead th:nth-child(-n + 2) {
+  background: var(--surface);
+}
+
+.results-viewport-splits tbody tr:hover td:nth-child(-n + 2) {
+  background: var(--surface);
 }
 
 .results-refresh-error {
@@ -127,7 +136,7 @@
   .results-viewport-splits {
     --split-rank-width: 32px;
     --split-name-width: 112px;
-    --split-data-width: 96px;
+    --split-data-width: 88px;
   }
 
   .results-viewport-splits table[data-show-clubs='true'] {

@@ -1401,6 +1401,8 @@
           "Missing": "No disponible",
           "Locked": "Carga no disponible todavía",
           "CoursesDisabledHint": "Sube primero una lista de salida o resultados para habilitar la carga de datos de recorridos.",
+          "CoursesSource": "Solo {{source}} puede cargar recorridos. Las cargas desde otras fuentes se rechazan.",
+          "CoursesSourceUnset": "Aún no hay una fuente de recorridos. La primera carga de recorridos fija la única fuente que podrá cargarlos.",
           "RadioControls": {
             "Title": "Selecciona qué controles mostrar como tiempos intermedios en línea",
             "Helper": "Los competidores y espectadores podrán ver los tiempos parciales en los controles seleccionados.",
@@ -1540,7 +1542,12 @@
         "LiveUpdated": "En directo · actualizado {{ago}}",
         "Updated": "Actualizado {{ago}}",
         "FinishedOf": "{{finished}} de {{total}} en meta",
-        "Print": "Imprimir"
+        "Print": "Imprimir",
+        "PrintReport": {
+          "Title": "Resultados",
+          "PrintedAt": "Impreso {{date}}",
+          "Source": "Resultados en línea: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Todos",
@@ -1595,13 +1602,15 @@
         "TooltipCriticalDeviation": "Desviación crítica: +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Tiempo acumulado en {{controlCode}}",
         "TooltipFastestLeg": "¡Tramo más rápido!",
+        "TooltipAheadOfNext": "{{time}} de ventaja sobre el siguiente",
+        "TooltipFavorites": "Favoritos (+ pérdida, − ventaja)",
+        "TooltipFinalLegFrom": "Tramo a meta desde {{controlCode}}",
+        "TooltipLossToLeader": "Pérdida respecto al líder: +{{time}}",
         "TooltipLeadingAtPoint": "¡Liderando en este punto!",
         "TooltipLegTimeTo": "Tiempo de tramo hasta {{controlCode}}",
         "TooltipLossToBest": "Pérdida respecto al mejor: +{{time}}",
         "TooltipMajorDeviation": "Desviación grave: +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Significativamente por encima del promedio: +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Pérdida de tiempo: +{{time}}",
-        "TooltipTimeLossDeviation": "Pérdida de tiempo: +{{time}} ({{deviation}}σ)",
         "Publication": {
           "ErrorTitle": "No se pudo cargar la configuración de publicación de parciales",
           "DisabledTitle": "La publicación de parciales está desactivada",
@@ -2052,6 +2061,7 @@
         "LastMinuteChanges": "Cambios de última hora",
         "DetailedSplitAnalysis": "Análisis detallado de parciales",
         "Claim": "Cada picada. Cada cambio. En directo.",
+        "Headline": "Eventos deportivos en directo",
         "LiveNow": "En directo ahora",
         "NoLiveNow": "Ahora no hay ningún evento en directo",
         "NextEvent": "Próximo evento",
@@ -2061,7 +2071,9 @@
         "QuickLinks": "Accesos rápidos",
         "Calendar": "Calendario",
         "ResultsArchive": "Archivo de resultados",
-        "ForOrganizers": "Para organizadores"
+        "ForOrganizers": "Para organizadores",
+        "NoLiveNowHint": "En cuanto alguien salga, verás aquí cada picada en directo.",
+        "NoLiveNowTitle": "El bosque está tranquilo ahora mismo."
       },
       "Infinite": {
         "LoadingInitial": "Cargando eventos...",
@@ -2074,13 +2086,14 @@
         "FoundCount": "Encontraste {{count}} eventos",
         "FoundCount_one": "Encontraste {{count}} evento",
         "LoadError": "Error al cargar eventos: {{message}}",
-        "NoEvents": "No se encontraron eventos",
-        "NoEventsHint": "Prueba a cambiar el filtro o vuelve más tarde.",
+        "NoEvents": "El recorrido está vacío por ahora",
+        "NoEventsHint": "Las balizas ya están puestas, solo faltan los corredores. Mira otra pestaña o vuelve más tarde.",
         "MapNoCoordinates": "No hay eventos con coordenadas válidas para mostrar en el mapa.",
         "MapTileUnavailable": "El fondo del mapa no está disponible temporalmente. Recarga la página e inténtalo de nuevo.",
         "MapZoomIn": "Acercar",
         "MapZoomOut": "Alejar",
-        "MapAttributionOthers": "y otros"
+        "MapAttributionOthers": "y otros",
+        "MapAreaEmpty": "Por aquí no hay ni una baliza. Mueve el mapa o aleja el zoom."
       },
       "Sections": {
         "Upcoming": "Próximos eventos",

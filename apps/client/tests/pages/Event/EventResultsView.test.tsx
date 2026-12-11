@@ -160,6 +160,62 @@ afterEach(() => {
 });
 
 describe('EventResultsView category results', () => {
+  it.each([
+    ['Default', true, true],
+    ['Unordered', true, false],
+    ['UnorderedNoTimes', false, false],
+  ] as const)(
+    'prints only results permitted by the %s category mode',
+    (resultListMode, expectTimes, expectLoss) => {
+      render(
+        <EventResultsView
+          t={t}
+          event={event({
+            classes: [{ id: 1, name: 'H21E', resultListMode }],
+          })}
+        />
+      );
+
+      const report = screen.getByTestId('category-print-report');
+      const headers = Array.from(
+        report.querySelectorAll('th'),
+        cell => cell.textContent
+      );
+      expect(headers).toEqual([
+        '#',
+        'Pages.Event.Results.Relay.Name',
+        'Pages.Event.Results.Relay.Club',
+        ...(expectTimes
+          ? [
+              'Pages.Event.Results.Relay.Start',
+              'Pages.Event.Results.Relay.Time',
+            ]
+          : ['Pages.Event.Live.Columns.Status']),
+        ...(expectLoss ? ['Pages.Event.Results.Relay.Diff'] : []),
+      ]);
+
+      const finisher = within(report).getByText('Runner2 Jan').closest('tr');
+      expect(finisher).not.toHaveAttribute('data-muted');
+      if (expectTimes) {
+        expect(finisher).toHaveTextContent(/\d{2}:\d{2}:\d{2}/); // Start
+        expect(finisher).toHaveTextContent('13:40');
+      } else {
+        expect(finisher).toHaveTextContent('Favorites.Status.OK');
+        expect(report.querySelector('tbody')).not.toHaveTextContent(
+          /\d+:\d{2}/
+        );
+      }
+      if (expectLoss) {
+        expect(finisher).toHaveTextContent('+0:10');
+      } else {
+        expect(finisher).not.toHaveTextContent(/\+\d/);
+      }
+      expect(
+        within(report).getByText('Favorites.Status.DidNotStart').closest('tr')
+      ).toHaveAttribute('data-muted', 'true');
+    }
+  );
+
   it('renders control-code headers, radio cells, running time and ranking state', () => {
     render(<EventResultsView t={t} event={event()} />);
 
@@ -247,6 +303,26 @@ describe('EventResultsView category results', () => {
       'true'
     );
     expect(mocks.navigate).toHaveBeenCalled();
+  });
+
+  it('jumps back to the results start when the class changes below it', () => {
+    const scrollTo = vi.fn();
+    vi.stubGlobal('scrollTo', scrollTo);
+    render(<EventResultsView t={t} event={event()} />);
+    // Initial render never scrolls.
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ top: -400 } as DOMRect);
+    const sidebar = screen.getByRole('navigation', {
+      name: 'Pages.Event.ClassSelect.Categories',
+    });
+    fireEvent.click(within(sidebar).getByRole('button', { name: /D21E/ }));
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: -488 });
+    rect.mockRestore();
+    vi.unstubAllGlobals();
   });
 
   it('shows loading, error and empty states with the class header', () => {
@@ -337,8 +413,20 @@ describe('EventResultsView club results', () => {
       screen.getByText('Pages.Event.Results.RunnersCount:2')
     ).toBeInTheDocument();
 
-    // Club picker sheet.
-    fireEvent.click(screen.getByRole('button', { name: /SK Praga/ }));
+    // Desktop club sidebar, same as the category sidebar.
+    const clubSidebar = screen.getByRole('navigation', {
+      name: 'Pages.Event.Tabs.Club',
+    });
+    expect(
+      within(clubSidebar).getByRole('button', { name: /SK Praga/ })
+    ).toHaveAttribute('aria-current', 'true');
+
+    // Mobile club picker sheet.
+    const sheetTrigger = screen
+      .getAllByRole('button', { name: /SK Praga/ })
+      .find(button => button.getAttribute('aria-haspopup') === 'dialog');
+    if (!sheetTrigger) throw new Error('Club sheet trigger not rendered');
+    fireEvent.click(sheetTrigger);
     const dialog = screen.getByRole('dialog');
     expect(
       within(dialog).getByRole('button', { name: /SK Praga/ })

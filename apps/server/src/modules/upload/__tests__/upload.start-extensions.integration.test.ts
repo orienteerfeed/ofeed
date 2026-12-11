@@ -97,7 +97,7 @@ describe.runIf(process.env.RUN_IOF_NAMESPACE_DB_TESTS === '1')('IOF XML namespac
 
     const current = await sendXml(`
       <ResultList xmlns="http://www.orienteering.org/datastandard/3.0"
-                  xmlns:x="https://orienteerfeed.com/xml/extensions/1" iofVersion="3.0">
+                  xmlns:x="https://ofeed.live/xml/extensions/1" iofVersion="3.0">
         <Event><Name>OFEED namespace test</Name></Event>
         <ClassResult><Class><Id>C10</Id><Name>H21</Name><Extensions>
           <x:StartMode>WaveStart</x:StartMode>

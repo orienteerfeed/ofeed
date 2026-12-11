@@ -5,8 +5,12 @@ import { resolveFeaturedImageUrl } from '@/lib/images';
 import { Link } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
 import { ArrowRight, Radio } from 'lucide-react';
+import { lazy, Suspense } from 'react';
 import { getEventMetaParts } from './EventListParts';
+import { QuietForestText } from './QuietForestText';
 import type { HomeEventListItem } from './types';
+
+const ArenaScene = lazy(() => import('./ArenaScene'));
 
 interface LiveNowPanelProps {
   live: readonly HomeEventListItem[];
@@ -108,10 +112,10 @@ export function LiveNowPanel({ live, next, loading, t }: LiveNowPanelProps) {
     <section
       aria-labelledby="live-now-heading"
       data-testid="live-now-panel"
-      className="overflow-hidden rounded-xl bg-surface"
+      className="flex flex-col overflow-hidden rounded-xl bg-surface"
     >
-      <div className="space-y-5 p-5 md:p-6">
-        <div className="flex items-center justify-between gap-3">
+      <div className="relative flex-1 space-y-5 p-5 md:p-6">
+        <div className="relative flex items-center justify-between gap-3">
           <h2
             id="live-now-heading"
             className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.1em] uppercase"
@@ -150,9 +154,9 @@ export function LiveNowPanel({ live, next, loading, t }: LiveNowPanelProps) {
             <FeaturedEvent event={next} isLive={false} t={t} />
           </>
         ) : (
-          <p className="text-sm text-ink-muted">
-            {t('Pages.Home.Infinite.NoEventsHint')}
-          </p>
+          <Suspense fallback={<QuietForestText t={t} />}>
+            <ArenaScene t={t} />
+          </Suspense>
         )}
       </div>
 

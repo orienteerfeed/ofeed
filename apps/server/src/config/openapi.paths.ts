@@ -10,6 +10,7 @@ import { EVENT_OPENAPI, EVENT_OPENAPI_PATHS } from '../modules/event/event.opena
 import { MAP_OPENAPI, MAP_OPENAPI_PATHS } from '../modules/map/map.openapi.js';
 import { GRAPHQL_OPENAPI, GRAPHQL_OPENAPI_PATHS } from '../modules/graphql/graphql.openapi.js';
 import { UPLOAD_OPENAPI, UPLOAD_OPENAPI_PATHS } from '../modules/upload/upload.openapi.js';
+import { COURSE_DEFINITION_OPENAPI_PATHS } from '../modules/course/course-definition.openapi.js';
 import { MEOS_OPENAPI, MEOS_OPENAPI_PATHS } from '../modules/meos/meos.openapi.js';
 import {
   REGISTRATION_OPENAPI,
@@ -80,6 +81,7 @@ export const OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
   ...DEVICES_OPENAPI_PATHS,
   ...MAP_OPENAPI_PATHS,
   ...UPLOAD_OPENAPI_PATHS,
+  ...COURSE_DEFINITION_OPENAPI_PATHS,
   ...MEOS_OPENAPI_PATHS,
   ...REGISTRATION_OPENAPI_PATHS,
   ...USER_OPENAPI_PATHS,

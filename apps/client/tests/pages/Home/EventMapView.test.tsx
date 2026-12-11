@@ -30,6 +30,7 @@ const { fakeMap, markers, themeState, mapProps } = vi.hoisted(() => {
     remove: ReturnType<typeof vi.fn>;
     tooltip?: string | undefined;
   }[] = [];
+  const tilePane = document.createElement('div');
   const fakeMap = {
     fitBounds: vi.fn(),
     getZoom: vi.fn(() => 7),
@@ -38,6 +39,9 @@ const { fakeMap, markers, themeState, mapProps } = vi.hoisted(() => {
     zoomOut: vi.fn(),
     on: vi.fn(),
     off: vi.fn(),
+    getPane: vi.fn((): HTMLElement | undefined => tilePane),
+    getSize: vi.fn(() => ({ x: 1000, y: 500 })),
+    containerPointToLayerPoint: vi.fn(() => ({ x: 0, y: 0 })),
     getBounds: vi.fn(() => ({
       getSouth: () => 49,
       getWest: () => 14,
@@ -47,6 +51,7 @@ const { fakeMap, markers, themeState, mapProps } = vi.hoisted(() => {
   };
   return {
     fakeMap,
+    tilePane,
     markers,
     themeState: { resolvedTheme: 'light' as 'light' | 'dark' },
     mapProps: { current: {} as Record<string, unknown> },

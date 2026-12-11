@@ -47,7 +47,9 @@ and similarity risks are recorded on the `Brand Exploration` page.
 The primary message is live synchronization of the whole event in one place,
 not only results or splits: results, splits, online punches, late entries,
 start-list changes, card changes, organizer announcements and event
-management. The landing claim is "Každé ražení. Každá změna. Živě." with the existing
+management. The landing headline is "Sportovní akce v živém přenosu"
+(`Pages.Home.Hero.Headline`); the claim "Každé ražení. Každá změna. Živě."
+stays on the sign-in and registration panel. The headline keeps the existing
 subtitle (`Pages.Home.Hero.Subtitle`). Data freshness and sync state are
 always visible (synchronized, reconnecting, stale).
 
@@ -108,9 +110,20 @@ changes, so they are out of scope for this change:
   clusters show a count; the user's location is a blue dot with a halo.
   A "search this area" action sits at the bottom of the map.
 - AC-04a: the landing page prioritises LIVE events, then upcoming events and
-  recent results; the HeroScene illustration is removed; existing list, card
-  and map views, filtering, pagination and the `ENABLE_MAP_VIEW` flag keep
-  working.
+  recent results; the HeroScene illustration is removed as the hero backdrop;
+  existing list, card and map views, filtering, pagination and the
+  `ENABLE_MAP_VIEW` flag keep working. When nothing is LIVE and no next event
+  is known, the LIVE panel shows a "quiet forest" headline. From the `lg`
+  breakpoint the panel background is the original arena drawing, re-composed
+  around the text (parts keep their proportions, no overlap with the text)
+  without changing the panel size, as a decorative loop (`aria-hidden`, theme
+  colours, lazily loaded): all race phases (entries, start, radio controls,
+  finish, IT centre, results) stay visible without highlighting or captions,
+  radio controls broadcast, a course overprint joins start, controls and finish over faint
+  contours, and differently coloured GPS-tracked runners start at an interval
+  in a loop, wander between controls but pass through each one, and pop a
+  split bubble (loss/gain) at every control and the finish. The scene is
+  static under `prefers-reduced-motion`. Empty event lists show a simple swaying control flag.
 - AC-04b: the event detail header shows a "QR" badge next to the date; it
   opens a popover (desktop) or bottom sheet (mobile) with a QR code of the
   public event URL, the URL, "copy link" and "download PNG" actions. When
@@ -159,7 +172,11 @@ changes, so they are out of scope for this change:
   than fit, the table scrolls horizontally with rank and name pinned. The
   `Kategorie | Klub | Živě` view switch stays.
 - AC-05: results tables keep focus, scroll position and layout stability
-  during live updates; print output still works.
+  during live updates; print output still works. For a category configured
+  without times, the print report shows status instead of start, finish, and
+  loss times.
+- AC-05b: the registration deadline badge updates automatically at its phase
+  boundaries without continuously re-rendering the home or event detail page.
 - AC-06: new PWA icons (any + maskable, 192/512, apple-touch, favicon SVG/ICO)
   and theme colours; PWA id, scope, service worker and offline behaviour are
   unchanged; the hardcoded white standalone background is removed.

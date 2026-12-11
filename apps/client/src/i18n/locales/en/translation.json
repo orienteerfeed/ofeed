@@ -1401,6 +1401,8 @@
           "Missing": "Not available",
           "Locked": "Upload not available yet",
           "CoursesDisabledHint": "Upload a start list or results first to enable course data upload.",
+          "CoursesSource": "Only {{source}} can upload courses. Uploads from any other source are rejected.",
+          "CoursesSourceUnset": "No course source is set yet. The first course upload sets the only source allowed to upload courses.",
           "RadioControls": {
             "Title": "Select which controls to show as online split times",
             "Helper": "Competitors and spectators will see intermediate times at the selected controls.",
@@ -1540,7 +1542,12 @@
         "LiveUpdated": "Live · updated {{ago}}",
         "Updated": "Updated {{ago}}",
         "FinishedOf": "{{finished}} of {{total}} finished",
-        "Print": "Print"
+        "Print": "Print",
+        "PrintReport": {
+          "Title": "Results",
+          "PrintedAt": "Printed {{date}}",
+          "Source": "Live results: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "All",
@@ -1595,13 +1602,15 @@
         "TooltipCriticalDeviation": "Critical deviation: +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Cumulative time at {{controlCode}}",
         "TooltipFastestLeg": "Fastest leg!",
+        "TooltipAheadOfNext": "{{time}} ahead of the next",
+        "TooltipFavorites": "Favourites (+ loss, − lead)",
+        "TooltipFinalLegFrom": "Finish leg from {{controlCode}}",
+        "TooltipLossToLeader": "Loss to leader: +{{time}}",
         "TooltipLeadingAtPoint": "Leading at this point!",
         "TooltipLegTimeTo": "Leg time to {{controlCode}}",
         "TooltipLossToBest": "Loss to best: +{{time}}",
         "TooltipMajorDeviation": "Major deviation: +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Significantly above average: +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Time loss: +{{time}}",
-        "TooltipTimeLossDeviation": "Time loss: +{{time}} ({{deviation}}σ)",
         "Publication": {
           "ErrorTitle": "Split publication settings could not be loaded",
           "DisabledTitle": "Split publication is disabled",
@@ -2051,6 +2060,7 @@
         "LastMinuteChanges": "Last-minute changes",
         "DetailedSplitAnalysis": "Deep Split Analysis",
         "Claim": "Every punch. Every change. Live.",
+        "Headline": "Sports events, broadcast live",
         "LiveNow": "Live now",
         "NoLiveNow": "No event is live right now",
         "NextEvent": "Next event",
@@ -2060,7 +2070,9 @@
         "QuickLinks": "Quick links",
         "Calendar": "Calendar",
         "ResultsArchive": "Results archive",
-        "ForOrganizers": "For organisers"
+        "ForOrganizers": "For organisers",
+        "NoLiveNowHint": "As soon as someone starts, every punch will show up here live.",
+        "NoLiveNowTitle": "The forest is quiet right now."
       },
       "Infinite": {
         "LoadingInitial": "Loading events...",
@@ -2073,13 +2085,14 @@
         "FoundCount": "You found {{count}} events",
         "FoundCount_one": "You found {{count}} event",
         "LoadError": "Error loading events: {{message}}",
-        "NoEvents": "No events found",
-        "NoEventsHint": "Try changing the filter or check back later.",
+        "NoEvents": "The course is empty for now",
+        "NoEventsHint": "The controls are out, the runners just haven't shown up yet. Try another tab or check back later.",
         "MapNoCoordinates": "No events with valid coordinates are available for map view.",
         "MapTileUnavailable": "Map background is temporarily unavailable. Please reload the page and try again.",
         "MapZoomIn": "Zoom in",
         "MapZoomOut": "Zoom out",
-        "MapAttributionOthers": "and others"
+        "MapAttributionOthers": "and others",
+        "MapAreaEmpty": "Not a single control around here. Pan or zoom out the map."
       },
       "Sections": {
         "Upcoming": "Upcoming events",

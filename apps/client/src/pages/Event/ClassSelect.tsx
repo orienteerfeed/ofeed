@@ -262,7 +262,11 @@ interface ClassListProps {
   /** Competitor count of the selected class, when the results view knows it. */
   selectedCount?: number | null;
   className?: string;
+  /** Heading and accessible name; defaults to "Categories" (clubs reuse it). */
+  title?: string;
 }
+
+const DRAG_THRESHOLD_PX = 5;
 
 /** Horizontal, scrollable category chips (mobile results and splits). */
 export const ClassChips: React.FC<ClassListProps> = ({
@@ -288,13 +292,83 @@ export const ClassChips: React.FC<ClassListProps> = ({
     }
   }, [selectedClass]);
 
+  // Mouse users: the vertical wheel scrolls the strip sideways (non-passive
+  // listener so the page does not scroll while the strip can).
+  useEffect(() => {
+    const container = scroller.current;
+    if (!container) return;
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const max = container.scrollWidth - container.clientWidth;
+      if (max <= 0) return;
+      const next = container.scrollLeft + event.deltaY;
+      if (next <= 0 && container.scrollLeft <= 0) return;
+      if (next >= max && container.scrollLeft >= max) return;
+      event.preventDefault();
+      container.scrollLeft = Math.min(max, Math.max(0, next));
+    };
+    container.addEventListener('wheel', onWheel, { passive: false });
+    return () => container.removeEventListener('wheel', onWheel);
+  }, []);
+
+  // Mouse users can also drag the strip; a drag never selects a class.
+  const drag = useRef<{
+    startX: number;
+    scrollLeft: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClick = useRef(false);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag.current = {
+      startX: event.clientX,
+      scrollLeft: event.currentTarget.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    if (!state) return;
+    const distance = event.clientX - state.startX;
+    if (!state.moved && Math.abs(distance) < DRAG_THRESHOLD_PX) return;
+    if (!state.moved) {
+      state.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    event.currentTarget.scrollLeft = state.scrollLeft - distance;
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    drag.current = null;
+    if (!state?.moved) return;
+    suppressClick.current = true;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const handleClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!suppressClick.current) return;
+    suppressClick.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
   return (
     <div
       ref={scroller}
       role="group"
       aria-label={t('Pages.Event.ClassSelect.Categories')}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onClickCapture={handleClickCapture}
       className={cn(
-        'flex min-w-0 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]',
+        'flex min-w-0 gap-1.5 overflow-x-auto pb-1 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className
       )}
     >
@@ -327,16 +401,59 @@ const normalizeClassName = (value: string): string =>
     .replace(/\p{Diacritic}/gu, '')
     .toLocaleLowerCase();
 
-/** Desktop category list with a filter, as in the results design. */
+/** Desktop category (or club) list with a filter, as in the results design. */
+const SIDEBAR_DESKTOP_QUERY = '(min-width: 64rem)';
+const SIDEBAR_BOTTOM_GAP_PX = 24;
+const SIDEBAR_MIN_HEIGHT_PX = 240;
+
 export const ClassSidebar: React.FC<ClassListProps> = ({
   classes,
   selectedClass,
   onClassChange,
   selectedCount,
   className,
+  title,
 }) => {
   const { t } = useTranslation();
+  const heading = title ?? t('Pages.Event.ClassSelect.Categories');
   const [filter, setFilter] = useState('');
+  const listRef = useRef<HTMLUListElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  // On desktop the sidebar is sticky; cap its height to the space between its
+  // current top edge and the bottom of the window so it never extends the
+  // page (its list scrolls instead).
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const desktop = window.matchMedia(SIDEBAR_DESKTOP_QUERY);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!desktop.matches) {
+        nav.style.maxHeight = '';
+        return;
+      }
+      const stickyTop = Number.parseFloat(getComputedStyle(nav).top) || 0;
+      const top = Math.max(nav.getBoundingClientRect().top, stickyTop);
+      const available = window.innerHeight - top - SIDEBAR_BOTTOM_GAP_PX;
+      nav.style.maxHeight = `${Math.max(SIDEBAR_MIN_HEIGHT_PX, available)}px`;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    desktop.addEventListener('change', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      desktop.removeEventListener('change', schedule);
+      nav.style.maxHeight = '';
+    };
+  }, []);
   const query = normalizeClassName(filter.trim());
   const visible = query
     ? classes.filter(classItem =>
@@ -344,13 +461,29 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
       )
     : classes;
 
+  // Keep the selected class visible inside the scrollable list without
+  // scrolling the page (scrollIntoView would also move the window).
+  useEffect(() => {
+    const list = listRef.current;
+    const selected = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!list || !selected) return;
+    const top = selected.offsetTop - list.offsetTop;
+    const bottom = top + selected.offsetHeight;
+    if (top < list.scrollTop) {
+      list.scrollTop = top;
+    } else if (bottom > list.scrollTop + list.clientHeight) {
+      list.scrollTop = bottom - list.clientHeight;
+    }
+  }, [selectedClass]);
+
   return (
     <nav
-      aria-label={t('Pages.Event.ClassSelect.Categories')}
-      className={cn('flex flex-col gap-2', className)}
+      ref={navRef}
+      aria-label={heading}
+      className={cn('flex min-h-0 flex-col gap-2', className)}
     >
       <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-        {t('Pages.Event.ClassSelect.Categories')}
+        {heading}
       </h2>
       <div className="relative">
         <Search
@@ -366,7 +499,11 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
           className="h-9 w-full rounded-md border border-transparent bg-surface pl-8 pr-2 text-sm text-ink placeholder:text-ink-muted focus-visible:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
         />
       </div>
-      <ul className="flex flex-col">
+      {/* Scrolls on its own when the sidebar is capped to the viewport. */}
+      <ul
+        ref={listRef}
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pr-1 [scrollbar-color:var(--line-strong)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-line-strong [&::-webkit-scrollbar-track]:bg-transparent"
+      >
         {visible.map(classItem => {
           const isSelected = classItem.id === selectedClass;
           return (
@@ -376,7 +513,7 @@ export const ClassSidebar: React.FC<ClassListProps> = ({
                 aria-current={isSelected ? 'true' : undefined}
                 onClick={() => onClassChange(classItem.id)}
                 className={cn(
-                  'flex h-10 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'flex h-10 w-full shrink-0 items-center justify-between gap-2 rounded-md px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
                   isSelected
                     ? 'bg-surface font-semibold text-ink'
                     : 'font-medium text-ink hover:bg-surface'

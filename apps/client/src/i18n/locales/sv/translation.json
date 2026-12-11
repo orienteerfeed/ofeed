@@ -1401,6 +1401,8 @@
           "Missing": "Inte tillgänglig",
           "Locked": "Uppladdning inte tillgänglig ännu",
           "CoursesDisabledHint": "Ladda upp en startlista eller resultat först för att möjliggöra uppladdning av bandata.",
+          "CoursesSource": "Endast {{source}} får ladda upp banor. Uppladdningar från andra källor avvisas.",
+          "CoursesSourceUnset": "Ingen bankälla är vald ännu. Den första banuppladdningen bestämmer den enda källa som får ladda upp banor.",
           "RadioControls": {
             "Title": "Välj vilka kontroller som ska visas som online mellantider",
             "Helper": "Tävlande och åskådare ser mellantider vid de valda kontrollerna.",
@@ -1540,7 +1542,12 @@
         "LiveUpdated": "Live · uppdaterat {{ago}}",
         "Updated": "Uppdaterat {{ago}}",
         "FinishedOf": "{{finished}} av {{total}} i mål",
-        "Print": "Skriv ut"
+        "Print": "Skriv ut",
+        "PrintReport": {
+          "Title": "Resultat",
+          "PrintedAt": "Utskrivet {{date}}",
+          "Source": "Resultat online: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Alla",
@@ -1595,13 +1602,15 @@
         "TooltipCriticalDeviation": "Kritisk avvikelse: +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Ackumulerad tid vid {{controlCode}}",
         "TooltipFastestLeg": "Snabbaste sträckan!",
+        "TooltipAheadOfNext": "{{time}} före nästa",
+        "TooltipFavorites": "Favoriter (+ tapp, − försprång)",
+        "TooltipFinalLegFrom": "Upplopp från {{controlCode}}",
+        "TooltipLossToLeader": "Tapp mot ledaren: +{{time}}",
         "TooltipLeadingAtPoint": "Leder vid denna punkt!",
         "TooltipLegTimeTo": "Sträcktid till {{controlCode}}",
         "TooltipLossToBest": "Tapp mot bästa: +{{time}}",
         "TooltipMajorDeviation": "Stor avvikelse: +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Tydligt över genomsnittet: +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Tidstapp: +{{time}}",
-        "TooltipTimeLossDeviation": "Tidstapp: +{{time}} ({{deviation}}σ)",
         "Publication": {
           "ErrorTitle": "Inställningarna för publicering av mellantider kunde inte läsas in",
           "DisabledTitle": "Publicering av mellantider är avstängd",
@@ -2195,6 +2204,7 @@
         "LastMinuteChanges": "Sista-minuten-ändringar",
         "DetailedSplitAnalysis": "Detaljerad analys av mellantider",
         "Claim": "Varje stämpling. Varje ändring. Live.",
+        "Headline": "Idrottsevenemang i direktsändning",
         "LiveNow": "Live nu",
         "NoLiveNow": "Inget evenemang pågår just nu",
         "NextEvent": "Nästa evenemang",
@@ -2204,7 +2214,9 @@
         "QuickLinks": "Snabblänkar",
         "Calendar": "Kalender",
         "ResultsArchive": "Resultatarkiv",
-        "ForOrganizers": "För arrangörer"
+        "ForOrganizers": "För arrangörer",
+        "NoLiveNowHint": "Så fort någon startar ser du varje stämpling här live.",
+        "NoLiveNowTitle": "Det är lugnt i skogen just nu."
       },
       "Infinite": {
         "MapNoCoordinates": "Det finns inga t�vlingar med giltiga koordinater f�r kartvyn.",
@@ -2222,8 +2234,9 @@
         "FoundCount": "Du hittade {{count}} tävlingar",
         "FoundCount_one": "Du hittade {{count}} tävling",
         "LoadError": "Fel vid inläsning av tävlingar: {{message}}",
-        "NoEvents": "Inga tävlingar hittades",
-        "NoEventsHint": "Prova att byta filter eller kom tillbaka senare."
+        "NoEvents": "Banan är tom än så länge",
+        "NoEventsHint": "Kontrollerna hänger ute, löparna har bara inte dykt upp än. Titta i en annan flik eller kom tillbaka senare.",
+        "MapAreaEmpty": "Inte en enda kontroll här. Flytta kartan eller zooma ut."
       },
       "Sections": {
         "Upcoming": "Kommande evenemang",
