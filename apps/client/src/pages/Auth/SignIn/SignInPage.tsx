@@ -7,7 +7,6 @@ import { Label } from '@/components/ui/label';
 import { useForm, useStore } from '@tanstack/react-form';
 import { Link, useRouter } from '@tanstack/react-router';
 
-import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { ButtonWithSpinner } from '../../../components/molecules';
@@ -16,53 +15,17 @@ import { SsoButtons } from '../../../components/organisms/SsoButtons';
 import { AuthPageLayout } from '../../../templates';
 import { AuthHeading } from '../AuthHeading';
 import { toast } from '../../../utils';
+import {
+  SIGNIN_MUTATION,
+  WEB_SESSION_CONTEXT,
+  type SignInResponse,
+  type SignInVars,
+} from '../signin-mutation';
 
 interface LoginFormValues {
   email: string;
   password: string;
 }
-
-type SignInResponse = {
-  signin: {
-    accessToken: string;
-    expiresIn: number;
-    user: {
-      id: number;
-      firstname: string;
-      lastname: string;
-      email: string;
-      role: 'USER' | 'ADMIN';
-      organisation?: string | null;
-      emergencyContact?: string | null;
-    };
-  };
-};
-type SignInVars = {
-  input: {
-    username: string;
-    password: string;
-    deviceId: string;
-    deviceName: string;
-  };
-};
-
-const SIGNIN_MUTATION = gql`
-  mutation SignIn($input: LoginInput) {
-    signin(input: $input) {
-      accessToken
-      expiresIn
-      user {
-        id
-        firstname
-        lastname
-        email
-        role
-        organisation
-        emergencyContact
-      }
-    }
-  }
-`;
 
 export const SignInPage = () => {
   const { t } = useTranslation(['translation', 'common']);
@@ -123,9 +86,7 @@ export const SignInPage = () => {
                 password: value.password,
               },
             },
-            context: {
-              headers: { 'X-Ofeed-Session': 'web' },
-            },
+            context: WEB_SESSION_CONTEXT,
           })
         );
 

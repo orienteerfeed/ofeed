@@ -632,7 +632,9 @@
       "SignUpPage": {
         "AlreadyHaveAnAccount": "¿Ya tienes una cuenta?",
         "CreateAccount": "Crear cuenta",
-        "CreatingAccount": "Creando cuenta..."
+        "CreatingAccount": "Creando cuenta...",
+        "AccountCreated": "Cuenta creada",
+        "SignInToContinue": "Inicia sesión para continuar."
       },
       "VerifyEmailPage": {
         "Verifying": "Verificando tu correo",
