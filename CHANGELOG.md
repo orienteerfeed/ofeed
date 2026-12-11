@@ -15,6 +15,10 @@ and this project adheres to
 
 ### Changed
 
+- Restyle the split table like the results table (flat rows, plain
+  right-aligned times, text-colour highlights, quieter sorting), fill the
+  container width when a class has few controls, and add rank and loss to the
+  finish leg.
 - Redesign the whole client with the "Split" visual identity: design tokens and
   Archivo font, new app shell with bottom navigation, landing page, event
   discovery, event detail, results and splits, account, organizer and admin

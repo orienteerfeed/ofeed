@@ -272,6 +272,51 @@ describe('SplitTable', () => {
     expect(headers.some(text => /\d+ \(\d+\)/.test(text))).toBe(false);
   });
 
+  it('ranks the final leg and shows its loss to the fastest', () => {
+    const times = legs([0, 0, 0]);
+    render(
+      <SplitTable
+        competitors={[
+          runner('1', times, { time: times.at(-1)! + 45 }),
+          runner('2', times, { time: times.at(-1)! + 52 }),
+        ]}
+      />
+    );
+    const table = screen.getByRole('table');
+    expect(
+      table.querySelector('[data-split-time="final"][data-state="fastest"]')
+    ).toHaveTextContent('0:45(1)');
+    const losses = Array.from(
+      table.querySelectorAll('[data-split-loss="final"]')
+    ).map(cell => cell.textContent);
+    expect(losses).toEqual(['-', '+0:07']);
+  });
+
+  it('fills the container width when there are few controls', () => {
+    render(<SplitTable competitors={field} />);
+    expect(screen.getByRole('table').style.width).toMatch(/^max\(100%, /);
+  });
+
+  it('shows reset sort only after sorting', () => {
+    render(<SplitTable competitors={field} />);
+    expect(
+      screen.queryByRole('button', { name: 'Pages.Event.Splits.ResetSort' })
+    ).toBeNull();
+    fireEvent.click(
+      within(screen.getByRole('table')).getByRole('button', {
+        name: 'Pages.Event.Splits.Finish',
+      })
+    );
+    expect(
+      screen.getByRole('button', { name: 'Pages.Event.Splits.ResetSort' })
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('table'))
+        .getByRole('button', { name: 'Pages.Event.Splits.Finish' })
+        .closest('th')
+    ).toHaveAttribute('aria-sort', 'ascending');
+  });
+
   it('sorts by every column, resets the sort and toggles clubs', () => {
     render(<SplitTable competitors={field} />);
     const table = screen.getByRole('table');
