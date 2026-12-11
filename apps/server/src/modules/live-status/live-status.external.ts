@@ -56,6 +56,18 @@ export async function registerExternalDevice(
       throw cause;
     });
   if (device.revokedAt) throw new AuthzError('Device revoked', 403);
+  // The application owns its instance name; apply a rename only when it differs.
+  const name = identity.name && `${identity.name} (${identity.sourceId})`;
+  if (name && name !== device.name) {
+    await db.liveDevice
+      .update({ where: { id: device.id }, data: { name } })
+      .then(() => (device.name = name))
+      .catch((cause: unknown) => {
+        // A name taken by another device keeps the previous name rather than failing telemetry.
+        if (!(cause && typeof cause === 'object' && 'code' in cause && cause.code === 'P2002'))
+          throw cause;
+      });
+  }
   await notifyLiveStatus(eventId);
   return device;
 }

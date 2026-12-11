@@ -123,6 +123,9 @@ successful IOF upload. Registration is event-scoped and idempotent; it cannot
 reactivate revoked devices. It issues no token and requires event-password auth
 on subsequent application requests. Existing scoped bearer-token heartbeat and
 GraphQL contracts remain supported without changed required fields or responses.
+The application owns the instance name: a registration or heartbeat with a
+different `name` renames the device (shown as `name (sourceId)`); an omitted name
+or one already used by another device in the event keeps the current name.
 
 IOF upload recognition uses optional headers X-OFeed-Source-Type and X-OFeed-Source-Id
 or the XML creator. Legacy uploads without instance identity represent one source

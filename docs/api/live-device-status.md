@@ -25,7 +25,9 @@ Applications persist a UUID for each installation and send either:
   also supports registration using stored import metadata.
 
 Registration is idempotent by event, application and sourceId. It does not
-reactivate revoked devices. Registration responds with identity only, never a
+reactivate revoked devices. A different `name` (1–60 characters) in a later
+registration or heartbeat renames the instance, shown as `name (sourceId)`; an
+omitted name keeps the current one. Registration responds with identity only, never a
 bearer token. An app continues using the event password for heartbeats.
 Recognized legacy uploads without a UUID are grouped as one application source
 per event; distinct installations require stable source IDs. Upload registration
