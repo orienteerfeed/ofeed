@@ -15,6 +15,12 @@ and this project adheres to
 
 ### Changed
 
+- Restyle the split table like the results table (flat rows, plain
+  right-aligned times, text-colour highlights, quieter sorting), fill the
+  container width when a class has few controls, and add rank and the
+  cumulative finish time to the finish leg. Split tooltips share one layout
+  with the loss to the fastest or leader (or the lead over the next) and the
+  loss or lead against your favourites who ran the same controls.
 - Keep every phase of the home page arena scene visible instead of
   highlighting them in turn, drop the rotating phase captions and make the GPS
   runners, course, radio waves and split bubbles more pronounced.
