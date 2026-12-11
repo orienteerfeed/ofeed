@@ -28,9 +28,20 @@ import React, { useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { CompetitorName } from './CompetitorName';
+import { useEventFavorites } from './EventFavoritesProvider';
 import { FavoriteCompetitorButton } from './FavoriteCompetitorButton';
 import { MobileCompetitorActions } from './ResultCompetitorName';
 import { ResultsViewport } from './ResultsViewport';
+import {
+  compareWithFavorites,
+  formatTimeDiff,
+  getFinalLegTime,
+  getLeadOverNext,
+  getMeasureTime,
+  type ComparableRunner,
+  type FavoriteComparison,
+  type SplitMeasure,
+} from './split-comparison.utils';
 import {
   getResultStatusDisplay,
   getResultStatusPriority,
@@ -262,56 +273,111 @@ const getLossColorClass = (lossLevel: string): string => {
   }
 };
 
-const getLossTooltip = (
+/** Deviation line for a leg flagged as significantly slower than usual. */
+const getDeviationTooltip = (
   t: TFunction,
   loss: number,
   averageLoss: number,
   standardDeviation: number,
-  lossLevel: string,
-  bestTime: number | null,
-  legTime: number | null
+  lossLevel: 'significant' | 'major' | 'critical'
 ): string => {
-  const lossToBest =
-    bestTime !== null && legTime !== null
-      ? t('Pages.Event.Splits.TooltipLossToBest', {
-          time: formatSecondsToTime(legTime - bestTime),
-        })
-      : '';
-
-  if (standardDeviation === 0) {
-    return (
-      lossToBest ||
-      t('Pages.Event.Splits.TooltipTimeLoss', {
-        time: formatSecondsToTime(loss),
-      })
-    );
-  }
-
-  const deviation = (loss - averageLoss) / standardDeviation;
-  const deviationParams = {
+  const params = {
     time: formatSecondsToTime(loss),
-    deviation: deviation.toFixed(1),
+    deviation: ((loss - averageLoss) / standardDeviation).toFixed(1),
   };
-  const levels = {
-    significant: t(
-      'Pages.Event.Splits.TooltipSignificantDeviation',
-      deviationParams
-    ),
-    major: t('Pages.Event.Splits.TooltipMajorDeviation', deviationParams),
-    critical: t('Pages.Event.Splits.TooltipCriticalDeviation', deviationParams),
-    none: t('Pages.Event.Splits.TooltipTimeLossDeviation', deviationParams),
-  };
-
-  const baseMessage = levels[lossLevel as keyof typeof levels] || levels.none;
-  return lossToBest ? `${baseMessage}\n${lossToBest}` : baseMessage;
+  switch (lossLevel) {
+    case 'critical':
+      return t('Pages.Event.Splits.TooltipCriticalDeviation', params);
+    case 'major':
+      return t('Pages.Event.Splits.TooltipMajorDeviation', params);
+    default:
+      return t('Pages.Event.Splits.TooltipSignificantDeviation', params);
+  }
 };
 
-/** Time from the last recorded control to the finish, if both are known. */
-const getFinalLegTime = (competitor: Competitor): number | null => {
-  const lastSplitTime = competitor.splits.at(-1)?.time;
-  return lastSplitTime && competitor.time
-    ? competitor.time - lastSplitTime
-    : null;
+interface SplitTimeTooltipProps {
+  title: string;
+  /** Fastest leg or leader at this control. */
+  isBest: boolean;
+  bestLabel: string;
+  /** This runner's time minus the best time. */
+  diffToBest: number | null;
+  /** Gap from the best to the second best time. */
+  leadOverNext: number | null;
+  /** Kind of reference: fastest time for legs, leader for cumulative. */
+  reference: 'fastest' | 'leader';
+  deviation?: string | undefined;
+  favorites: FavoriteComparison[];
+}
+
+/**
+ * One tooltip layout for leg, cumulative and finish-leg times: what the time
+ * is, the gap to the fastest / leader (or the lead over the next runner),
+ * an optional deviation note, and the loss or lead against the viewer's
+ * favourites who ran the same controls.
+ */
+const SplitTimeTooltip: React.FC<SplitTimeTooltipProps> = ({
+  title,
+  isBest,
+  bestLabel,
+  diffToBest,
+  leadOverNext,
+  reference,
+  deviation,
+  favorites,
+}) => {
+  const { t } = useTranslation();
+  return (
+    <TooltipContent className="max-w-[300px] space-y-1 text-xs">
+      <p className="font-medium">{title}</p>
+      {isBest ? (
+        <p>
+          <span className="font-semibold">{bestLabel}</span>
+          {leadOverNext !== null && leadOverNext > 0 && (
+            <>
+              {' '}
+              {t('Pages.Event.Splits.TooltipAheadOfNext', {
+                time: formatSecondsToTime(leadOverNext),
+              })}
+            </>
+          )}
+        </p>
+      ) : (
+        diffToBest !== null &&
+        diffToBest >= 0 && (
+          <p data-tooltip-diff>
+            {t(
+              reference === 'fastest'
+                ? 'Pages.Event.Splits.TooltipLossToBest'
+                : 'Pages.Event.Splits.TooltipLossToLeader',
+              { time: formatSecondsToTime(diffToBest) }
+            )}
+          </p>
+        )
+      )}
+      {deviation && <p className="font-semibold">{deviation}</p>}
+      {favorites.length > 0 && (
+        <div
+          data-tooltip-favorites
+          className="mt-1 border-t border-current/20 pt-1"
+        >
+          <p className="opacity-80">
+            {t('Pages.Event.Splits.TooltipFavorites')}
+          </p>
+          <ul>
+            {favorites.map(favorite => (
+              <li key={favorite.id} className="flex justify-between gap-3">
+                <span className="truncate">{favorite.name}</span>
+                <span className="font-semibold tabular-nums">
+                  {formatTimeDiff(favorite.diff)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </TooltipContent>
+  );
 };
 
 // Sorting helper functions
@@ -477,6 +543,40 @@ export const SplitTable: React.FC<SplitTableProps> = ({
     const { rankById, bestTime } = rankByTime(results);
     return { rankById, bestTime: bestTime ?? null };
   }, [validResultCompetitors]);
+
+  // Gap from the best to the second best, per leg, per control (cumulative)
+  // and for the finish leg; plus the leader's cumulative time per control.
+  const leads = useMemo(() => {
+    const timesFor = (measure: SplitMeasure) =>
+      validResultCompetitors
+        .map(c => getMeasureTime(c, measure))
+        .filter((time): time is number => time !== null);
+    const leg = controlCodes.map((_, index) =>
+      getLeadOverNext(timesFor({ kind: 'leg', index }))
+    );
+    const cumulativeTimes = controlCodes.map((_, index) =>
+      timesFor({ kind: 'cumulative', index })
+    );
+    return {
+      leg,
+      cumulative: cumulativeTimes.map(getLeadOverNext),
+      leaderTimes: cumulativeTimes.map(times =>
+        times.length ? Math.min(...times) : null
+      ),
+      final: getLeadOverNext(timesFor({ kind: 'final' })),
+      finish: getLeadOverNext(timesFor({ kind: 'finish' })),
+    };
+  }, [controlCodes, validResultCompetitors]);
+
+  // The viewer's favourites in this class, compared in tooltips.
+  const favoriteIds = useEventFavorites()?.ids;
+  const favoriteRunners = useMemo(
+    () =>
+      favoriteIds && favoriteIds.size > 0
+        ? competitors.filter(c => favoriteIds.has(Number(c.id)))
+        : [],
+    [competitors, favoriteIds]
+  );
 
   // Calculate competitor loss statistics
   const competitorLossStats = useMemo(() => {
@@ -758,6 +858,8 @@ export const SplitTable: React.FC<SplitTableProps> = ({
                   splitPositions={splitPositions}
                   finalLegRank={finalLeg.rankById.get(competitor.id)}
                   bestFinalLegTime={finalLeg.bestTime}
+                  leads={leads}
+                  favoriteRunners={favoriteRunners}
                   showClubs={showClubs}
                 />
               ))}
@@ -813,6 +915,14 @@ interface CompetitorRowProps {
   splitPositions: SplitPositionData;
   finalLegRank: number | undefined;
   bestFinalLegTime: number | null;
+  leads: {
+    leg: Array<number | null>;
+    cumulative: Array<number | null>;
+    leaderTimes: Array<number | null>;
+    final: number | null;
+    finish: number | null;
+  };
+  favoriteRunners: ComparableRunner[];
   showClubs: boolean;
 }
 
@@ -826,6 +936,8 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
   splitPositions,
   finalLegRank,
   bestFinalLegTime,
+  leads,
+  favoriteRunners,
   showClubs,
 }) => {
   const { t } = useTranslation();
@@ -836,6 +948,8 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
       ? finalLegTime - bestFinalLegTime
       : null;
   const isBestFinalLeg = finalLegRank === 1;
+  const compare = (measure: SplitMeasure) =>
+    compareWithFavorites(competitor, favoriteRunners, measure);
 
   return (
     <TableRow
@@ -959,39 +1073,32 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
                   )}
                 </div>
               </TooltipTrigger>
-              <TooltipContent className="max-w-[300px] whitespace-pre-line">
-                <p>
-                  {t('Pages.Event.Splits.TooltipLegTimeTo', {
-                    controlCode: code,
-                  })}
-                </p>
-                {isBestLeg && (
-                  <p className="text-xs mt-1 font-semibold">
-                    {t('Pages.Event.Splits.TooltipFastestLeg')}
-                  </p>
-                )}
-                {showLossWarning && competitorStats && (
-                  <p className="text-xs mt-1 font-semibold">
-                    {getLossTooltip(
-                      t,
-                      legLoss!,
-                      competitorStats.averageLoss,
-                      competitorStats.standardDeviation,
-                      lossLevel,
-                      bestTime,
-                      legTime
-                    )}
-                  </p>
-                )}
-
-                {!showLossWarning && bestTime !== null && legTime !== null && (
-                  <p className="text-xs mt-1 text-muted-foreground">
-                    {t('Pages.Event.Splits.TooltipLossToBest', {
-                      time: formatSecondsToTime(legTime - bestTime),
-                    })}
-                  </p>
-                )}
-              </TooltipContent>
+              <SplitTimeTooltip
+                title={t('Pages.Event.Splits.TooltipLegTimeTo', {
+                  controlCode: code,
+                })}
+                isBest={isBestLeg}
+                bestLabel={t('Pages.Event.Splits.TooltipFastestLeg')}
+                diffToBest={
+                  bestTime !== null && legTime !== null
+                    ? legTime - bestTime
+                    : null
+                }
+                leadOverNext={leads.leg[index] ?? null}
+                reference="fastest"
+                deviation={
+                  showLossWarning && competitorStats && legLoss !== undefined
+                    ? getDeviationTooltip(
+                        t,
+                        legLoss,
+                        competitorStats.averageLoss,
+                        competitorStats.standardDeviation,
+                        lossLevel
+                      )
+                    : undefined
+                }
+                favorites={compare({ kind: 'leg', index })}
+              />
             </Tooltip>
 
             <Tooltip>
@@ -1015,18 +1122,21 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
                   )}
                 </div>
               </TooltipTrigger>
-              <TooltipContent>
-                <p>
-                  {t('Pages.Event.Splits.TooltipCumulativeTimeAt', {
-                    controlCode: code,
-                  })}
-                </p>
-                {isBestSplit && (
-                  <p className="text-xs mt-1 font-semibold">
-                    {t('Pages.Event.Splits.TooltipLeadingAtPoint')}
-                  </p>
-                )}
-              </TooltipContent>
+              <SplitTimeTooltip
+                title={t('Pages.Event.Splits.TooltipCumulativeTimeAt', {
+                  controlCode: code,
+                })}
+                isBest={isBestSplit}
+                bestLabel={t('Pages.Event.Splits.TooltipLeadingAtPoint')}
+                diffToBest={
+                  splitTime && leads.leaderTimes[index] != null
+                    ? splitTime - leads.leaderTimes[index]
+                    : null
+                }
+                leadOverNext={leads.cumulative[index] ?? null}
+                reference="leader"
+                favorites={compare({ kind: 'cumulative', index })}
+              />
             </Tooltip>
           </TableCell>
         );
@@ -1034,32 +1144,78 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
 
       {/* Final Leg */}
       <TableCell className="px-2 py-1 text-right tabular-nums leading-tight">
-        <div
-          data-split-time="final"
-          data-state={isBestFinalLeg ? 'fastest' : undefined}
-          className="text-sm"
-        >
-          <span
-            className={
-              isBestFinalLeg ? 'font-bold text-success' : 'font-medium text-ink'
-            }
-          >
-            {finalLegTime !== null ? formatSecondsToTime(finalLegTime) : '-'}
-          </span>
-          {finalLegRank !== undefined && (
-            <span className="ml-1 text-xs font-normal text-ink-muted">
-              ({finalLegRank})
-            </span>
-          )}
-        </div>
-        {finalLegLoss !== null && (
-          <div
-            data-split-loss="final"
-            className="mt-0.5 text-xs text-ink-muted"
-          >
-            {finalLegLoss > 0 ? `+${formatSecondsToTime(finalLegLoss)}` : '-'}
-          </div>
-        )}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <div
+              data-split-time="final"
+              data-state={isBestFinalLeg ? 'fastest' : undefined}
+              className="text-sm"
+            >
+              <span
+                className={
+                  isBestFinalLeg
+                    ? 'font-bold text-success'
+                    : 'font-medium text-ink'
+                }
+              >
+                {finalLegTime !== null
+                  ? formatSecondsToTime(finalLegTime)
+                  : '-'}
+              </span>
+              {finalLegRank !== undefined && (
+                <span className="ml-1 text-xs font-normal text-ink-muted">
+                  ({finalLegRank})
+                </span>
+              )}
+            </div>
+          </TooltipTrigger>
+          <SplitTimeTooltip
+            title={t('Pages.Event.Splits.TooltipFinalLegFrom', {
+              controlCode: competitor.splits.at(-1)?.controlCode ?? '',
+            })}
+            isBest={isBestFinalLeg}
+            bestLabel={t('Pages.Event.Splits.TooltipFastestLeg')}
+            diffToBest={finalLegLoss}
+            leadOverNext={leads.final}
+            reference="fastest"
+            favorites={compare({ kind: 'final' })}
+          />
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <div
+              data-split-time="finish"
+              data-state={competitor.position === 1 ? 'leading' : undefined}
+              className="mt-0.5 text-xs"
+            >
+              <span
+                className={
+                  competitor.position === 1
+                    ? 'font-semibold text-info'
+                    : 'text-ink-muted'
+                }
+              >
+                {competitor.time ? formatSecondsToTime(competitor.time) : '-'}
+              </span>
+              {typeof competitor.position === 'number' && (
+                <span className="ml-1 text-ink-muted">
+                  ({competitor.position})
+                </span>
+              )}
+            </div>
+          </TooltipTrigger>
+          <SplitTimeTooltip
+            title={t('Pages.Event.Splits.TooltipCumulativeTimeAt', {
+              controlCode: t('Pages.Event.Splits.Finish'),
+            })}
+            isBest={competitor.position === 1}
+            bestLabel={t('Pages.Event.Splits.TooltipLeadingAtPoint')}
+            diffToBest={competitor.loss ?? null}
+            leadOverNext={leads.finish}
+            reference="leader"
+            favorites={compare({ kind: 'finish' })}
+          />
+        </Tooltip>
       </TableCell>
     </TableRow>
   );

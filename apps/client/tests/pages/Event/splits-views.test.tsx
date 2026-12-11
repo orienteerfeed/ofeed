@@ -28,7 +28,28 @@ const mocks = vi.hoisted(() => ({
   refetch: vi.fn(),
   navigate: vi.fn(),
   chartData: [] as Array<Record<string, unknown>>,
+  favoriteIds: null as ReadonlySet<number> | null,
 }));
+
+vi.mock(
+  '../../../src/pages/Event/EventFavoritesProvider',
+  async importOriginal => ({
+    ...(await importOriginal<
+      typeof import('../../../src/pages/Event/EventFavoritesProvider')
+    >()),
+    useEventFavorites: () =>
+      mocks.favoriteIds
+        ? {
+            eventId: 'e1',
+            ids: mocks.favoriteIds,
+            authenticated: false,
+            loading: false,
+            pending: false,
+            toggle: vi.fn(),
+          }
+        : null,
+  })
+);
 
 const operationName = (query: DocumentNode): string => {
   const definition = query.definitions[0];
@@ -272,7 +293,7 @@ describe('SplitTable', () => {
     expect(headers.some(text => /\d+ \(\d+\)/.test(text))).toBe(false);
   });
 
-  it('ranks the final leg and shows its loss to the fastest', () => {
+  it('ranks the final leg and shows the finish time below it', () => {
     const times = legs([0, 0, 0]);
     render(
       <SplitTable
@@ -286,10 +307,39 @@ describe('SplitTable', () => {
     expect(
       table.querySelector('[data-split-time="final"][data-state="fastest"]')
     ).toHaveTextContent('0:45(1)');
-    const losses = Array.from(
-      table.querySelectorAll('[data-split-loss="final"]')
+    // Like other controls, the second line is the cumulative (finish) time.
+    const finishes = Array.from(
+      table.querySelectorAll('[data-split-time="finish"]')
     ).map(cell => cell.textContent);
-    expect(losses).toEqual(['-', '+0:07']);
+    expect(finishes).toEqual(['3:45(1)', '3:52(2)']);
+    expect(
+      table.querySelector('[data-split-time="finish"][data-state="leading"]')
+    ).not.toBeNull();
+  });
+
+  it('compares hovered times with favourites in one tooltip layout', async () => {
+    mocks.favoriteIds = new Set([2]);
+    try {
+      const times = legs([0, 0, 0]);
+      render(
+        <SplitTable
+          competitors={[
+            runner('1', times, { time: times.at(-1)! + 45 }),
+            runner('2', legs([5, 0, 0]), { time: times.at(-1)! + 50 }),
+          ]}
+        />
+      );
+      const cumulative = screen
+        .getAllByRole('row')[1]!
+        .querySelector('[data-split-time="cumulative"]')!;
+      fireEvent.focus(cumulative);
+      await screen.findAllByText('Pages.Event.Splits.TooltipFavorites');
+      const list = document.querySelector('[data-tooltip-favorites]')!;
+      expect(list).toHaveTextContent('Runner2 Jan');
+      expect(list).toHaveTextContent('−0:05');
+    } finally {
+      mocks.favoriteIds = null;
+    }
   });
 
   it('fills the container width when there are few controls', () => {
