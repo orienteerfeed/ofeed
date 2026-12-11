@@ -1696,7 +1696,8 @@
       "OutOfBounds": {
         "Title": "Zone interdite",
         "Description": "L’administration est réservée aux administrateurs d’OFeed. Entrer dans une zone interdite entraîne la disqualification."
-      }
+      },
+      "ReportProblem": "Signaler un problème"
     },
     "MyEvents": {
       "Search": "Rechercher dans mes événements",
@@ -1715,6 +1716,200 @@
       "LoadError": "Impossible de charger les événements : {{message}}",
       "Empty": "Tu n’as encore aucun événement.",
       "NoMatch": "Aucun événement ne correspond à la recherche."
+    },
+    "Roadmap": {
+      "Eyebrow": "Feuille de route",
+      "Title": "Ce que nous préparons",
+      "Lead": "Le plan d'OFeed vient des jalons GitHub. Signalez un problème, commentez ou dites-nous ce qui vous manque.",
+      "Fetched": "Chargé depuis GitHub · {{when}}",
+      "Loading": "Chargement de la feuille de route",
+      "Actions": {
+        "Report": "Signaler un bug",
+        "Suggest": "Proposer une fonction",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "En cours",
+        "Next": "À suivre",
+        "Done": "Terminé récemment",
+        "NowShort": "En cours",
+        "NextShort": "Suite",
+        "DoneShort": "Terminé"
+      },
+      "Empty": {
+        "Now": "Rien n'est planifié avec une échéance pour l'instant.",
+        "Next": "Pas encore de prochains jalons.",
+        "Done": "Rien de terminé ces 90 derniers jours."
+      },
+      "Card": {
+        "Due": "Échéance {{date}}",
+        "NoDue": "Sans échéance",
+        "Released": "Publié le {{date}}",
+        "Tasks": "{{closed}} / {{total}} tâches",
+        "NoTasks": "Pas encore de tâches",
+        "ViewOnGitHub": "Voir sur GitHub",
+        "ProgressLabel": "{{title}} : {{percent}} % terminé"
+      },
+      "Stale": {
+        "Title": "Dernier état connu affiché",
+        "Text": "GitHub est injoignable pour le moment, ces données peuvent être périmées.",
+        "Link": "Ouvrir les jalons sur GitHub"
+      },
+      "Error": {
+        "Title": "La feuille de route n'a pas pu être chargée",
+        "Text": "Réessayez ou suivez le plan directement sur GitHub.",
+        "Retry": "Réessayer",
+        "OpenGitHub": "Ouvrir les jalons sur GitHub"
+      },
+      "Cta": {
+        "Title": "Un bug ou quelque chose qui manque ?",
+        "Text": "Signalez-le depuis l'application, avec une capture d'écran. L'équipe lit chaque message.",
+        "Report": "Signaler un bug",
+        "Contact": "Nous contacter"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Assistance",
+      "Lead": "Les messages arrivent directement à l'équipe. Plus la description et la capture sont précises, plus vite nous corrigeons.",
+      "Title": {
+        "Page": "Signaler un bug ou nous écrire",
+        "Label": "Titre court",
+        "Placeholder": {
+          "bug": "Les résultats ne se mettent pas à jour après un changement de catégorie",
+          "feature": "Me prévenir de la publication d'une liste de départ",
+          "contact": "Question sur l'organisation d'un événement"
+        }
+      },
+      "Dialog": {
+        "Title": "Signaler un bug ou nous écrire",
+        "Description": "Le message est transmis à l'équipe de développement d'OFeed."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Où va le message",
+          "Text": "Vers un canal privé de l'équipe (Discord). Nous répondons par e-mail."
+        },
+        "Roadmap": {
+          "Title": "Feuille de route",
+          "Text": "Voyez ce que nous préparons et ce qui est prévu."
+        },
+        "Docs": {
+          "Title": "Documentation",
+          "Text": "Guides pour les organisateurs et solutions aux problèmes courants."
+        },
+        "Privacy": {
+          "Title": "Confidentialité",
+          "Text": "Une capture peut contenir des données personnelles. Masquez-les avant l'envoi. Nous supprimons les messages une fois traités, au plus tard après 12 mois."
+        }
+      },
+      "Type": {
+        "Bug": "Bug",
+        "Feature": "Idée de fonction",
+        "Contact": "Contact"
+      },
+      "Message": {
+        "Label": {
+          "bug": "Ce qui s'est passé et comment le reproduire",
+          "feature": "Ce qu'OFeed devrait faire, et pourquoi",
+          "contact": "Votre message"
+        },
+        "Placeholder": {
+          "bug": "1. J'ai ouvert les résultats\n2. J'ai changé de catégorie\n3. Le tableau n'a pas changé",
+          "feature": "Décrivez la situation et ce qui vous aiderait.",
+          "contact": "Écrivez ce dont vous avez besoin."
+        }
+      },
+      "Attachments": {
+        "Label": "Pièces jointes",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · {{count}} fichiers max., {{size}} Mo chacun",
+        "Drop": "Glissez des fichiers ici ou choisissez-les",
+        "Choose": "Choisir des fichiers",
+        "AddFile": "Ajouter un fichier",
+        "Remove": "Retirer {{name}}",
+        "Error": {
+          "type": "Ce type de fichier n'est pas autorisé",
+          "size": "Le fichier dépasse {{size}} Mo",
+          "count": "{{count}} fichiers au maximum",
+          "empty": "Le fichier est vide"
+        },
+        "FormError": {
+          "blocked": "Retirez les fichiers signalés ci-dessus avant l'envoi.",
+          "total": "Les pièces jointes dépassent ensemble {{size}} Mo.",
+          "count": "{{count}} fichiers au maximum, capture d'écran comprise."
+        }
+      },
+      "Screenshot": {
+        "Title": "Capture d'écran jointe",
+        "Hint": "Masquez les noms et autres données sensibles avant l'envoi.",
+        "Cover": "Masquer",
+        "Highlight": "Surligner",
+        "Undo": "Annuler",
+        "Remove": "Retirer la capture",
+        "CanvasLabel": "Aperçu de la capture. Faites glisser pour tracer un rectangle.",
+        "Capture": "Prendre une capture d'écran",
+        "PickImage": "Choisir ou prendre une image",
+        "Notice": {
+          "denied": "Le navigateur a refusé le partage d'écran. Choisissez plutôt une image depuis un fichier ou l'appareil photo.",
+          "failed": "La capture a échoué. Choisissez plutôt une image depuis un fichier ou l'appareil photo.",
+          "invalid": "Cette image est inutilisable. Utilisez PNG, JPG, WebP ou GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Joindre les données techniques",
+        "Summary": "Adresse de la page {{route}}, version d'OFeed {{version}}, navigateur, taille de fenêtre {{width}} × {{height}}, langue {{locale}}, thème."
+      },
+      "Email": {
+        "Label": "E-mail pour la réponse",
+        "Placeholder": "nom@exemple.fr",
+        "Hint": "Nous répondrons à cette adresse."
+      },
+      "Consent": {
+        "Label": "J'accepte que mon message, adresse e-mail comprise, soit envoyé à Discord (États-Unis), où l'équipe de développement le lit. Les messages sont supprimés une fois traités, au plus tard après 12 mois."
+      },
+      "Spam": {
+        "Verified": "Vérifié",
+        "Loading": "Chargement de la protection anti-spam",
+        "Waiting": "Terminez la vérification anti-spam",
+        "Unavailable": {
+          "Title": "La vérification anti-spam ne s'est pas chargée",
+          "Unconfigured": "Le formulaire n'est pas entièrement configuré sur ce serveur et ne peut pas être envoyé d'ici.",
+          "Failed": "Une extension, un filtre réseau ou un bloqueur l'a probablement bloquée. Rechargez la page et réessayez, ou contactez-nous autrement.",
+          "Mailto": "Nous écrire par e-mail",
+          "GitHub": "Ouvrir un ticket sur GitHub"
+        }
+      },
+      "Validation": {
+        "Required": "Ce champ est obligatoire.",
+        "TooShort": "Saisissez au moins {{min}} caractères.",
+        "TooLong": "Utilisez {{max}} caractères au maximum.",
+        "InvalidEmail": "Saisissez une adresse e-mail valide.",
+        "ConsentRequired": "Sans consentement, le message ne peut pas être envoyé.",
+        "Server": "Le serveur a refusé cette valeur.",
+        "Verify": "Attendez la fin de la vérification anti-spam, puis renvoyez."
+      },
+      "Error": {
+        "Validation": "Le serveur a refusé certaines données. Vérifiez les champs signalés.",
+        "Turnstile": "La vérification anti-spam a échoué. Refaites-la puis renvoyez.",
+        "TooLarge": "Les pièces jointes sont trop volumineuses. Réduisez-les ou retirez-en.",
+        "UnsupportedType": "Une pièce jointe a un type non pris en charge. Retirez-la et réessayez.",
+        "RateLimited": "Trop de messages ont été envoyés depuis cette connexion. Réessayez plus tard.",
+        "Unavailable": "Le message n'a pas pu être remis. Votre texte est toujours dans le formulaire ; réessayez.",
+        "Network": "Serveur injoignable. Vérifiez votre connexion ; votre texte est toujours dans le formulaire.",
+        "Unknown": "Le message n'a pas pu être envoyé. Votre texte est toujours dans le formulaire ; réessayez.",
+        "Retry": "Réessayer"
+      },
+      "Actions": {
+        "Cancel": "Annuler",
+        "Submit": "Envoyer le message",
+        "Submitting": "Envoi…"
+      },
+      "Sent": {
+        "Title": "Message envoyé",
+        "Text": "Merci. Nous répondrons à {{email}}. Suivez l'avancement sur la feuille de route.",
+        "Close": "Fermer",
+        "Another": "Envoyer un autre message",
+        "OpenRoadmap": "Ouvrir la feuille de route"
+      }
     }
   },
   "Components": {
@@ -1820,7 +2015,8 @@
       "Menu": "Menu",
       "MenuDescription": "Navigation principale et actions du compte.",
       "MainNavigation": "Navigation principale",
-      "Home": "Accueil OFeed"
+      "Home": "Accueil OFeed",
+      "ReportIssue": "Signaler un bug"
     },
     "BottomNav": {
       "Label": "Sections de l’application",
@@ -1852,6 +2048,11 @@
       "Placeholder": "Commencez à saisir le nom du club…",
       "Clear": "Effacer",
       "Selected": "Sélectionné :"
+    },
+    "Footer": {
+      "Roadmap": "Feuille de route",
+      "ReportIssue": "Signaler un bug",
+      "SupportNav": "Feuille de route et retours"
     }
   },
   "Sessions": {

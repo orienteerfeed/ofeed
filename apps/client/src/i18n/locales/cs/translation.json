@@ -2444,7 +2444,8 @@
       "OutOfBounds": {
         "Title": "Zakázaný prostor",
         "Description": "Administrace aplikace je jen pro správce OFeed. Vstup do zakázaného prostoru se trestá diskvalifikací."
-      }
+      },
+      "ReportProblem": "Nahlásit problém"
     },
     "MyEvents": {
       "Search": "Hledat v mých akcích",
@@ -2463,6 +2464,200 @@
       "LoadError": "Akce se nepodařilo načíst: {{message}}",
       "Empty": "Zatím nemáš žádné akce.",
       "NoMatch": "Hledání neodpovídá žádná akce."
+    },
+    "Roadmap": {
+      "Eyebrow": "Roadmap",
+      "Title": "Co právě chystáme",
+      "Lead": "Plán vývoje OFeed vychází z milníků na GitHubu. Hlaste chyby, přidejte komentář nebo nám napište, co vám chybí.",
+      "Fetched": "Načteno z GitHubu · {{when}}",
+      "Loading": "Načítání roadmapy",
+      "Actions": {
+        "Report": "Nahlásit chybu",
+        "Suggest": "Navrhnout funkci",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "Právě vyvíjíme",
+        "Next": "Další na řadě",
+        "Done": "Hotovo nedávno",
+        "NowShort": "Vyvíjíme",
+        "NextShort": "Další",
+        "DoneShort": "Hotovo"
+      },
+      "Empty": {
+        "Now": "Teď nic nechystáme s pevným termínem.",
+        "Next": "Zatím tu nejsou žádné další milníky.",
+        "Done": "Za posledních 90 dní nic nedokončeno."
+      },
+      "Card": {
+        "Due": "Termín {{date}}",
+        "NoDue": "Bez termínu",
+        "Released": "Vydáno {{date}}",
+        "Tasks": "{{closed}} / {{total}} úkolů",
+        "NoTasks": "Zatím bez úkolů",
+        "ViewOnGitHub": "Zobrazit na GitHubu",
+        "ProgressLabel": "{{title}}: hotovo {{percent}} %"
+      },
+      "Stale": {
+        "Title": "Zobrazujeme poslední známý stav",
+        "Text": "GitHub se teď nepodařilo kontaktovat, údaje proto mohou být neaktuální.",
+        "Link": "Otevřít milníky na GitHubu"
+      },
+      "Error": {
+        "Title": "Roadmapu se nepodařilo načíst",
+        "Text": "Zkuste to znovu, nebo plán sledujte přímo na GitHubu.",
+        "Retry": "Zkusit znovu",
+        "OpenGitHub": "Otevřít milníky na GitHubu"
+      },
+      "Cta": {
+        "Title": "Narazili jste na chybu nebo vám něco chybí?",
+        "Text": "Nahlaste to přímo z aplikace i se snímkem obrazovky. Hlášení čte vývojový tým.",
+        "Report": "Nahlásit chybu",
+        "Contact": "Kontaktovat nás"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Podpora",
+      "Lead": "Hlášení dorazí přímo vývojovému týmu. Čím přesnější popis a snímek obrazovky, tím rychleji chybu opravíme.",
+      "Title": {
+        "Page": "Nahlásit chybu nebo nám napsat",
+        "Label": "Stručný název",
+        "Placeholder": {
+          "bug": "Výsledky se po přepnutí kategorie neaktualizují",
+          "feature": "Upozornit mě na zveřejnění startovní listiny",
+          "contact": "Dotaz k pořádání akce"
+        }
+      },
+      "Dialog": {
+        "Title": "Nahlásit chybu nebo nám napsat",
+        "Description": "Hlášení dorazí vývojovému týmu OFeed."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Kam hlášení putuje",
+          "Text": "Do neveřejného kanálu vývojového týmu (Discord). Odpovíme na e-mail."
+        },
+        "Roadmap": {
+          "Title": "Roadmap",
+          "Text": "Podívejte se, co právě chystáme a co je v plánu."
+        },
+        "Docs": {
+          "Title": "Dokumentace",
+          "Text": "Návody pro pořadatele a řešení častých potíží."
+        },
+        "Privacy": {
+          "Title": "Ochrana údajů",
+          "Text": "Snímek může obsahovat osobní údaje. Před odesláním je můžete zakrýt; hlášení mažeme po vyřešení, nejpozději do 12 měsíců."
+        }
+      },
+      "Type": {
+        "Bug": "Chyba",
+        "Feature": "Návrh funkce",
+        "Contact": "Kontakt"
+      },
+      "Message": {
+        "Label": {
+          "bug": "Co se stalo a jak to zopakovat",
+          "feature": "Co by měl OFeed umět a proč",
+          "contact": "Vaše zpráva"
+        },
+        "Placeholder": {
+          "bug": "1. Otevřel jsem výsledky akce\n2. Přepnul jsem kategorii\n3. Tabulka se nezměnila",
+          "feature": "Popište situaci a co by vám pomohlo.",
+          "contact": "Napište, s čím potřebujete pomoci."
+        }
+      },
+      "Attachments": {
+        "Label": "Přílohy",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · max {{count}} souborů po {{size}} MB",
+        "Drop": "Přetáhněte soubory sem nebo je vyberte",
+        "Choose": "Vybrat soubory",
+        "AddFile": "Přidat soubor",
+        "Remove": "Odebrat {{name}}",
+        "Error": {
+          "type": "Tento typ souboru není povolen",
+          "size": "Soubor je větší než {{size}} MB",
+          "count": "Lze přiložit nejvýše {{count}} souborů",
+          "empty": "Soubor je prázdný"
+        },
+        "FormError": {
+          "blocked": "Před odesláním odeberte soubory označené výše.",
+          "total": "Přílohy dohromady přesahují {{size}} MB.",
+          "count": "Lze přiložit nejvýše {{count}} souborů včetně snímku obrazovky."
+        }
+      },
+      "Screenshot": {
+        "Title": "Snímek obrazovky přiložen",
+        "Hint": "Zakryjte jména nebo jiné citlivé údaje.",
+        "Cover": "Zakrýt",
+        "Highlight": "Zvýraznit",
+        "Undo": "Zpět",
+        "Remove": "Odebrat snímek",
+        "CanvasLabel": "Náhled snímku obrazovky. Tažením nakreslíte obdélník.",
+        "Capture": "Pořídit snímek obrazovky",
+        "PickImage": "Vybrat nebo vyfotit obrázek",
+        "Notice": {
+          "denied": "Prohlížeč nepovolil sdílení obrazovky. Vyberte obrázek ze souboru nebo fotoaparátu.",
+          "failed": "Snímek se nepodařilo pořídit. Vyberte obrázek ze souboru nebo fotoaparátu.",
+          "invalid": "Tento obrázek nelze použít. Použijte PNG, JPG, WebP nebo GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Přiložit technické údaje",
+        "Summary": "Adresa stránky {{route}}, verze OFeed {{version}}, prohlížeč, velikost okna {{width}} × {{height}}, jazyk {{locale}}, motiv."
+      },
+      "Email": {
+        "Label": "E-mail pro odpověď",
+        "Placeholder": "jmeno@priklad.cz",
+        "Hint": "Odpověď pošleme na tuto adresu."
+      },
+      "Consent": {
+        "Label": "Souhlasím s odesláním hlášení včetně e-mailu do služby Discord (USA), kde ho čte vývojový tým. Hlášení mažeme po vyřešení, nejpozději do 12 měsíců."
+      },
+      "Spam": {
+        "Verified": "Ověřeno",
+        "Loading": "Načítám ochranu proti spamu",
+        "Waiting": "Dokončete ověření proti spamu",
+        "Unavailable": {
+          "Title": "Ověření proti spamu se nenačetlo",
+          "Unconfigured": "Formulář hlášení není na tomto serveru plně nastaven, a nelze jej proto odeslat odtud.",
+          "Failed": "Pravděpodobně ho zablokovalo rozšíření prohlížeče, síťový filtr nebo blokátor obsahu. Obnovte stránku a zkuste to znovu, nebo nás kontaktujte jinak.",
+          "Mailto": "Napsat nám e-mailem",
+          "GitHub": "Založit issue na GitHubu"
+        }
+      },
+      "Validation": {
+        "Required": "Toto pole je povinné.",
+        "TooShort": "Zadejte alespoň {{min}} znaků.",
+        "TooLong": "Použijte nejvýše {{max}} znaků.",
+        "InvalidEmail": "Zadejte platnou e-mailovou adresu.",
+        "ConsentRequired": "Bez souhlasu hlášení odeslat nelze.",
+        "Server": "Server tuto hodnotu nepřijal.",
+        "Verify": "Počkejte na dokončení ověření proti spamu a odešlete znovu."
+      },
+      "Error": {
+        "Validation": "Server odmítl některé údaje. Zkontrolujte označená pole.",
+        "Turnstile": "Ověření proti spamu selhalo. Dokončete ho znovu a odešlete.",
+        "TooLarge": "Přílohy jsou příliš velké. Zmenšete je nebo některé odeberte.",
+        "UnsupportedType": "Některá příloha má nepodporovaný typ. Odeberte ji a zkuste to znovu.",
+        "RateLimited": "Z tohoto připojení bylo odesláno příliš mnoho hlášení. Zkuste to později.",
+        "Unavailable": "Hlášení se teď nepodařilo doručit. Váš text zůstal ve formuláři, zkuste to znovu.",
+        "Network": "Nepodařilo se spojit se serverem. Zkontrolujte připojení, váš text zůstal ve formuláři.",
+        "Unknown": "Hlášení se nepodařilo odeslat. Váš text zůstal ve formuláři, zkuste to znovu.",
+        "Retry": "Zkusit znovu"
+      },
+      "Actions": {
+        "Cancel": "Zrušit",
+        "Submit": "Odeslat hlášení",
+        "Submitting": "Odesílám…"
+      },
+      "Sent": {
+        "Title": "Hlášení odesláno",
+        "Text": "Děkujeme. Odpověď pošleme na {{email}}. Stav oprav sledujte v Roadmapě.",
+        "Close": "Zavřít",
+        "Another": "Odeslat další hlášení",
+        "OpenRoadmap": "Otevřít Roadmapu"
+      }
     }
   },
   "Organisms": {
@@ -2494,7 +2689,8 @@
       "Menu": "Menu",
       "MenuDescription": "Hlavní navigace a nastavení účtu.",
       "MainNavigation": "Hlavní navigace",
-      "Home": "OFeed – úvod"
+      "Home": "OFeed – úvod",
+      "ReportIssue": "Nahlásit chybu"
     },
     "Footer": {
       "Collaborate": "Spolupracovat",
@@ -2502,7 +2698,10 @@
       "Donate": "Podpořit",
       "Blog": "Blog",
       "MadeWith": "Vytvořeno s",
-      "ForOrienteering": "pro orientační sporty"
+      "ForOrienteering": "pro orientační sporty",
+      "Roadmap": "Roadmapa",
+      "ReportIssue": "Nahlásit chybu",
+      "SupportNav": "Roadmapa a zpětná vazba"
     },
     "AppDataTable": {
       "Empty": "Tabulka neobsahuje žádná data.",

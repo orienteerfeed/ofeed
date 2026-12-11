@@ -2440,7 +2440,8 @@
       "OutOfBounds": {
         "Title": "Zona prohibida",
         "Description": "La administración es solo para los administradores de OFeed. Entrar en una zona prohibida supone la descalificación."
-      }
+      },
+      "ReportProblem": "Informar de un problema"
     },
     "MyEvents": {
       "Search": "Buscar en mis eventos",
@@ -2459,6 +2460,200 @@
       "LoadError": "No se pudieron cargar los eventos: {{message}}",
       "Empty": "Todavía no tienes eventos.",
       "NoMatch": "Ningún evento coincide con la búsqueda."
+    },
+    "Roadmap": {
+      "Eyebrow": "Hoja de ruta",
+      "Title": "Lo que estamos preparando",
+      "Lead": "El plan de OFeed sale de los hitos de GitHub. Informa de un error, comenta o cuéntanos qué echas en falta.",
+      "Fetched": "Cargado de GitHub · {{when}}",
+      "Loading": "Cargando la hoja de ruta",
+      "Actions": {
+        "Report": "Informar de un error",
+        "Suggest": "Sugerir una función",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "En desarrollo",
+        "Next": "A continuación",
+        "Done": "Hecho recientemente",
+        "NowShort": "Ahora",
+        "NextShort": "Siguiente",
+        "DoneShort": "Hecho"
+      },
+      "Empty": {
+        "Now": "Ahora mismo no hay nada con fecha prevista.",
+        "Next": "Todavía no hay próximos hitos.",
+        "Done": "Nada terminado en los últimos 90 días."
+      },
+      "Card": {
+        "Due": "Fecha {{date}}",
+        "NoDue": "Sin fecha",
+        "Released": "Publicado {{date}}",
+        "Tasks": "{{closed}} / {{total}} tareas",
+        "NoTasks": "Aún sin tareas",
+        "ViewOnGitHub": "Ver en GitHub",
+        "ProgressLabel": "{{title}}: {{percent}} % completado"
+      },
+      "Stale": {
+        "Title": "Mostrando el último estado conocido",
+        "Text": "No se pudo contactar con GitHub, así que los datos pueden estar desactualizados.",
+        "Link": "Abrir los hitos en GitHub"
+      },
+      "Error": {
+        "Title": "No se pudo cargar la hoja de ruta",
+        "Text": "Inténtalo de nuevo o sigue el plan directamente en GitHub.",
+        "Retry": "Reintentar",
+        "OpenGitHub": "Abrir los hitos en GitHub"
+      },
+      "Cta": {
+        "Title": "¿Has encontrado un error o echas algo en falta?",
+        "Text": "Infórmanos desde la app, con captura de pantalla. El equipo lee cada informe.",
+        "Report": "Informar de un error",
+        "Contact": "Contactar"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Soporte",
+      "Lead": "Los informes llegan directamente al equipo. Cuanto más precisos sean la descripción y la captura, antes lo corregimos.",
+      "Title": {
+        "Page": "Informar de un error o escribirnos",
+        "Label": "Título breve",
+        "Placeholder": {
+          "bug": "Los resultados no se actualizan al cambiar de categoría",
+          "feature": "Avisarme al publicar una lista de salida",
+          "contact": "Pregunta sobre la organización de un evento"
+        }
+      },
+      "Dialog": {
+        "Title": "Informar de un error o escribirnos",
+        "Description": "El informe llega al equipo de desarrollo de OFeed."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Adónde va el informe",
+          "Text": "A un canal privado del equipo (Discord). Respondemos por correo."
+        },
+        "Roadmap": {
+          "Title": "Hoja de ruta",
+          "Text": "Mira lo que estamos haciendo y lo que está previsto."
+        },
+        "Docs": {
+          "Title": "Documentación",
+          "Text": "Guías para organizadores y soluciones a problemas habituales."
+        },
+        "Privacy": {
+          "Title": "Privacidad",
+          "Text": "Una captura puede contener datos personales. Cúbrelos antes de enviar. Borramos los informes al resolverlos, como máximo a los 12 meses."
+        }
+      },
+      "Type": {
+        "Bug": "Error",
+        "Feature": "Idea de función",
+        "Contact": "Contacto"
+      },
+      "Message": {
+        "Label": {
+          "bug": "Qué pasó y cómo reproducirlo",
+          "feature": "Qué debería hacer OFeed y por qué",
+          "contact": "Tu mensaje"
+        },
+        "Placeholder": {
+          "bug": "1. Abrí los resultados\n2. Cambié de categoría\n3. La tabla no cambió",
+          "feature": "Describe la situación y qué te ayudaría.",
+          "contact": "Escribe lo que necesitas."
+        }
+      },
+      "Attachments": {
+        "Label": "Adjuntos",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · hasta {{count}} archivos de {{size}} MB",
+        "Drop": "Arrastra archivos aquí o elígelos",
+        "Choose": "Elegir archivos",
+        "AddFile": "Añadir archivo",
+        "Remove": "Quitar {{name}}",
+        "Error": {
+          "type": "Este tipo de archivo no está permitido",
+          "size": "El archivo supera {{size}} MB",
+          "count": "Se pueden adjuntar como máximo {{count}} archivos",
+          "empty": "El archivo está vacío"
+        },
+        "FormError": {
+          "blocked": "Quita los archivos marcados arriba antes de enviar.",
+          "total": "Los adjuntos juntos superan {{size}} MB.",
+          "count": "Como máximo {{count}} archivos, incluida la captura."
+        }
+      },
+      "Screenshot": {
+        "Title": "Captura adjunta",
+        "Hint": "Cubre nombres y otros datos sensibles antes de enviar.",
+        "Cover": "Tapar",
+        "Highlight": "Resaltar",
+        "Undo": "Deshacer",
+        "Remove": "Quitar la captura",
+        "CanvasLabel": "Vista previa de la captura. Arrastra para dibujar un rectángulo.",
+        "Capture": "Hacer una captura",
+        "PickImage": "Elegir o hacer una imagen",
+        "Notice": {
+          "denied": "El navegador no permitió compartir la pantalla. Elige una imagen de un archivo o de la cámara.",
+          "failed": "No se pudo hacer la captura. Elige una imagen de un archivo o de la cámara.",
+          "invalid": "No se puede usar esta imagen. Usa PNG, JPG, WebP o GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Adjuntar datos técnicos",
+        "Summary": "Dirección de la página {{route}}, versión de OFeed {{version}}, navegador, tamaño de ventana {{width}} × {{height}}, idioma {{locale}}, tema."
+      },
+      "Email": {
+        "Label": "Correo para la respuesta",
+        "Placeholder": "nombre@ejemplo.es",
+        "Hint": "Responderemos a esta dirección."
+      },
+      "Consent": {
+        "Label": "Acepto que mi informe, incluido mi correo, se envíe a Discord (EE. UU.), donde lo lee el equipo de desarrollo. Los informes se borran al resolverse, como máximo a los 12 meses."
+      },
+      "Spam": {
+        "Verified": "Verificado",
+        "Loading": "Cargando la protección antispam",
+        "Waiting": "Completa la comprobación antispam",
+        "Unavailable": {
+          "Title": "La comprobación antispam no se cargó",
+          "Unconfigured": "El formulario no está totalmente configurado en este servidor, por lo que no se puede enviar desde aquí.",
+          "Failed": "Probablemente lo bloqueó una extensión, un filtro de red o un bloqueador de contenido. Recarga la página e inténtalo de nuevo, o contáctanos de otra forma.",
+          "Mailto": "Escribirnos por correo",
+          "GitHub": "Abrir un issue en GitHub"
+        }
+      },
+      "Validation": {
+        "Required": "Este campo es obligatorio.",
+        "TooShort": "Escribe al menos {{min}} caracteres.",
+        "TooLong": "Usa como máximo {{max}} caracteres.",
+        "InvalidEmail": "Introduce un correo válido.",
+        "ConsentRequired": "Sin consentimiento no se puede enviar el informe.",
+        "Server": "El servidor no aceptó este valor.",
+        "Verify": "Espera a que termine la comprobación antispam y vuelve a enviar."
+      },
+      "Error": {
+        "Validation": "El servidor rechazó algunos datos. Revisa los campos marcados.",
+        "Turnstile": "Falló la comprobación antispam. Complétala de nuevo y vuelve a enviar.",
+        "TooLarge": "Los adjuntos son demasiado grandes. Redúcelos o quita alguno.",
+        "UnsupportedType": "Un adjunto tiene un tipo no admitido. Quítalo e inténtalo de nuevo.",
+        "RateLimited": "Se enviaron demasiados informes desde esta conexión. Inténtalo más tarde.",
+        "Unavailable": "No se pudo entregar el informe ahora. Tu texto sigue en el formulario; inténtalo de nuevo.",
+        "Network": "No se pudo contactar con el servidor. Revisa tu conexión; tu texto sigue en el formulario.",
+        "Unknown": "No se pudo enviar el informe. Tu texto sigue en el formulario; inténtalo de nuevo.",
+        "Retry": "Reintentar"
+      },
+      "Actions": {
+        "Cancel": "Cancelar",
+        "Submit": "Enviar informe",
+        "Submitting": "Enviando…"
+      },
+      "Sent": {
+        "Title": "Informe enviado",
+        "Text": "Gracias. Responderemos a {{email}}. Sigue las correcciones en la hoja de ruta.",
+        "Close": "Cerrar",
+        "Another": "Enviar otro informe",
+        "OpenRoadmap": "Abrir la hoja de ruta"
+      }
     }
   },
   "Organisms": {
@@ -2490,7 +2685,8 @@
       "Menu": "Menú",
       "MenuDescription": "Navegación principal y acciones de la cuenta.",
       "MainNavigation": "Navegación principal",
-      "Home": "Inicio de OFeed"
+      "Home": "Inicio de OFeed",
+      "ReportIssue": "Informar de un error"
     },
     "Footer": {
       "Collaborate": "Colaborar",
@@ -2498,7 +2694,10 @@
       "Donate": "Donar",
       "Blog": "Blog",
       "MadeWith": "Fabricado con",
-      "ForOrienteering": "para orientación"
+      "ForOrienteering": "para orientación",
+      "Roadmap": "Hoja de ruta",
+      "ReportIssue": "Informar de un error",
+      "SupportNav": "Hoja de ruta y comentarios"
     },
     "AppDataTable": {
       "Empty": "No hay datos disponibles.",
