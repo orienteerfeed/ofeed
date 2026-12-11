@@ -12,4 +12,4 @@ Use 15-minute ES256 access JWTs and hashed opaque refresh-token generations, rot
 
 ## Consequences
 
-Revoking a family does not invalidate issued access JWTs before expiry. Lost refresh responses can require signin. Browser tabs must serialize refresh. Key rotation requires distributing new verification keys before signing. Deployment invalidates legacy user tokens. Signup/verification/reset completion no longer implicitly signs in.
+Revoking a family does not invalidate issued access JWTs before expiry. Lost refresh responses can require signin. Browser tabs must serialize refresh. Key rotation requires distributing new verification keys before signing. Deployment invalidates legacy user tokens. Signup/verification/reset completion no longer implicitly signs in; the web client may follow a successful signup with an explicit signin request.

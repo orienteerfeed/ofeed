@@ -167,8 +167,50 @@ describe('SignUpPage', () => {
     );
   });
 
-  it('registers and returns to sign-in', async () => {
-    state.mutate.mockResolvedValue({ data: { signup: { success: true } } });
+  it('registers and signs the new account in', async () => {
+    const user = {
+      id: 1,
+      firstname: 'Jan',
+      lastname: 'Novák',
+      email: 'jan@b.cz',
+      role: 'USER',
+    };
+    state.mutate
+      .mockResolvedValueOnce({ data: { signup: { success: true } } })
+      .mockResolvedValueOnce({
+        data: { signin: { accessToken: 'tok', expiresIn: 900, user } },
+      });
+    await renderWithRouter(<SignUpPage />, { initialPath: '/auth/signup' });
+    fill();
+    const submit = screen.getByRole('button', { name: 'Create Account' });
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
+    await waitFor(() =>
+      expect(state.navigate).toHaveBeenCalledWith({ to: '/' })
+    );
+    expect(state.mutate.mock.calls[0]![0].variables.input).toMatchObject({
+      firstname: 'Jan',
+      organisation: 'SK Brno',
+    });
+    expect(state.mutate.mock.calls[1]![0]).toMatchObject({
+      variables: {
+        input: {
+          deviceId: 'd',
+          deviceName: 'n',
+          username: 'jan@b.cz',
+          password: 'Abcdef1!x',
+        },
+      },
+      context: { headers: { 'X-Ofeed-Session': 'web' } },
+    });
+    expect(state.acceptSignin).toHaveBeenCalledWith('tok', user);
+    expect(state.toast).not.toHaveBeenCalled();
+  });
+
+  it('falls back to sign-in when automatic sign-in fails', async () => {
+    state.mutate
+      .mockResolvedValueOnce({ data: { signup: { success: true } } })
+      .mockRejectedValueOnce(new Error('Login failed'));
     await renderWithRouter(<SignUpPage />, { initialPath: '/auth/signup' });
     fill();
     const submit = screen.getByRole('button', { name: 'Create Account' });
@@ -177,10 +219,13 @@ describe('SignUpPage', () => {
     await waitFor(() =>
       expect(state.navigate).toHaveBeenCalledWith({ to: '/auth/signin' })
     );
-    expect(state.mutate.mock.calls[0]![0].variables.input).toMatchObject({
-      firstname: 'Jan',
-      organisation: 'SK Brno',
-    });
+    expect(state.acceptSignin).not.toHaveBeenCalled();
+    expect(state.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Account created' })
+    );
+    expect(state.toast).not.toHaveBeenCalledWith(
+      expect.objectContaining({ variant: 'error' })
+    );
   });
 
   it('shows a toast when registration fails', async () => {
@@ -190,7 +235,14 @@ describe('SignUpPage', () => {
     const submit = screen.getByRole('button', { name: 'Create Account' });
     await waitFor(() => expect(submit).toBeEnabled());
     fireEvent.click(submit);
-    await waitFor(() => expect(state.toast).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(state.toast).toHaveBeenCalledWith(
+        expect.objectContaining({ variant: 'error' })
+      )
+    );
+    expect(state.mutate).toHaveBeenCalledTimes(1);
+    expect(state.acceptSignin).not.toHaveBeenCalled();
+    expect(state.navigate).not.toHaveBeenCalled();
   });
 });
 

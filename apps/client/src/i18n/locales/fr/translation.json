@@ -252,6 +252,10 @@
         "PasswordReset": "Réinitialisation du mot de passe",
         "VerifyEmail": "Vérification de l’e-mail",
         "Sso": "Connexion externe"
+      },
+      "SignUpPage": {
+        "AccountCreated": "Compte créé",
+        "SignInToContinue": "Connectez-vous pour continuer."
       }
     },
     "Admin": {
@@ -478,7 +482,12 @@
         "LiveUpdated": "En direct · mis à jour {{ago}}",
         "Updated": "Mis à jour {{ago}}",
         "FinishedOf": "{{finished}} arrivés sur {{total}}",
-        "Print": "Imprimer"
+        "Print": "Imprimer",
+        "PrintReport": {
+          "Title": "Résultats",
+          "PrintedAt": "Imprimé le {{date}}",
+          "Source": "Résultats en ligne : {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Tous",
@@ -502,13 +511,15 @@
         "TooltipCriticalDeviation": "Écart critique : +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Temps cumulé au poste {{controlCode}}",
         "TooltipFastestLeg": "Meilleur temps de relais !",
+        "TooltipAheadOfNext": "{{time}} d'avance sur le suivant",
+        "TooltipFavorites": "Favoris (+ retard, − avance)",
+        "TooltipFinalLegFrom": "Arrivée depuis le poste {{controlCode}}",
+        "TooltipLossToLeader": "Retard sur le leader : +{{time}}",
         "TooltipLeadingAtPoint": "En tête à ce point !",
         "TooltipLegTimeTo": "Temps de relais jusqu'au poste {{controlCode}}",
         "TooltipLossToBest": "Écart par rapport au meilleur : +{{time}}",
         "TooltipMajorDeviation": "Écart important : +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Écart significativement supérieur à la moyenne : +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Perte de temps : +{{time}}",
-        "TooltipTimeLossDeviation": "Perte de temps : +{{time}} ({{deviation}}σ)",
         "Finish": "Arrivée",
         "Loss": "Écart",
         "FinalLeg": "Dernier tronçon",
@@ -835,6 +846,8 @@
           "Missing": "Non disponible",
           "Locked": "Import non disponible pour l'instant",
           "CoursesDisabledHint": "Importez d'abord une liste de départ ou des résultats pour pouvoir importer les données de circuits.",
+          "CoursesSource": "Seule la source {{source}} peut importer les circuits. Les imports d’autres sources sont refusés.",
+          "CoursesSourceUnset": "Aucune source de circuits n’est encore définie. Le premier import de circuits fixe la seule source autorisée.",
           "RadioControls": {
             "Title": "Sélectionnez les postes à afficher comme temps intermédiaires en ligne",
             "Helper": "Les concurrents et les spectateurs verront les temps intermédiaires aux postes sélectionnés.",
@@ -1529,6 +1542,7 @@
     "Home": {
       "Hero": {
         "Claim": "Chaque poinçon. Chaque changement. En direct.",
+        "Headline": "Événements sportifs en direct",
         "LiveNow": "En direct",
         "NoLiveNow": "Aucun événement en direct pour le moment",
         "NextEvent": "Prochain événement",
@@ -1536,9 +1550,11 @@
         "EventDetail": "Détail de l’événement",
         "OtherLive": "Autres événements en direct",
         "QuickLinks": "Liens rapides",
-        "Calendar": "Calendrier des événements",
+        "Calendar": "Calendrier",
         "ResultsArchive": "Archives des résultats",
-        "ForOrganizers": "Pour les organisateurs"
+        "ForOrganizers": "Pour les organisateurs",
+        "NoLiveNowHint": "Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct.",
+        "NoLiveNowTitle": "La forêt est calme pour le moment."
       },
       "Sections": {
         "Upcoming": "Prochains événements",
@@ -1575,6 +1591,11 @@
         "Locate": "Afficher ma position",
         "LocateError": "Votre position n’est pas disponible.",
         "ListLabel": "Événements sur la carte"
+      },
+      "Infinite": {
+        "NoEvents": "Le parcours est vide pour l'instant",
+        "NoEventsHint": "Les balises sont posées, il ne manque que les coureurs. Essayez un autre onglet ou revenez plus tard.",
+        "MapAreaEmpty": "Pas une seule balise par ici. Déplacez la carte ou dézoomez."
       }
     },
     "About": {
@@ -1629,13 +1650,14 @@
       "Authors": {
         "Eyebrow": "Auteurs",
         "Title": "Qui est derrière OFeed",
+        "Lead": "Nous sommes des orienteurs qui aiment relier la technologie et ce sport. Après avoir utilisé le cœur d’OFeed en privé pendant des années, nous l’ouvrons à toute la communauté pour rendre l’organisation des courses plus simple et plus fiable.",
         "MartinKrivda": {
-          "Role": "Auteur du projet · développement",
-          "Bio": "A lancé OFeed et en dirige la conception et le développement."
+          "Role": "Auteur du projet · K.O.B. Choceň",
+          "Bio": "Dirige le développement et fixe le cap d’OFeed."
         },
         "LukasKettner": {
-          "Role": "Co-auteur · développement",
-          "Bio": "Participe au développement d’OFeed."
+          "Role": "Co-auteur · OK Kamenice",
+          "Bio": "S’occupe des intégrations, du lien avec la communauté et de la documentation."
         },
         "Others": "Ont aussi contribué : {{names}} et les traducteurs sur Weblate.",
         "AllContributors": "Tous les contributeurs sur GitHub"

@@ -2,6 +2,7 @@ import { createRouter } from '../../lib/create-app.js';
 import { requireAuth } from '../../middlewares/require-jwt.js';
 
 import punchRoutes from '../punch/punch.routes.js';
+import courseDefinitionRoutes from '../course/course-definition.routes.js';
 import entrySettlementRoutes from '../entry/entry-settlement.routes.js';
 import entryPaymentRoutes from '../entry/entry-payment.routes.js';
 import { eventBankTransactionRoutes } from '../bank/bank.routes.js';
@@ -24,6 +25,7 @@ router.use('*', requireAuth);
 // Secure routes (behind authentication)
 router.route('/', secureEventRoutes);
 router.route('/', punchRoutes);
+router.route('/', courseDefinitionRoutes);
 router.route('/', entryPaymentRoutes);
 router.route('/', eventBankTransactionRoutes);
 

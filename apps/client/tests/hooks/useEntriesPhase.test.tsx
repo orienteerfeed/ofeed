@@ -21,6 +21,43 @@ describe('useEntriesPhase', () => {
     expect(result.current).toBe('CLOSING_SOON');
   });
 
+  it('does not reschedule on render when the clock advances between reads', () => {
+    let calls = 0;
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => {
+      // Bound the old feedback loop so this regression fails without hanging.
+      calls += 1;
+      return NOW + Math.min(calls, 10);
+    });
+
+    try {
+      const { result } = renderHook(() =>
+        useEntriesPhase('OPEN', at(4 * HOUR))
+      );
+
+      expect(result.current).toBe('OPEN');
+      expect(calls).toBeLessThan(10);
+      expect(vi.getTimerCount()).toBe(1);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('reschedules when the deadline changes and cancels when entries close', () => {
+    const { result, rerender } = renderHook(
+      (props: { status: 'OPEN' | 'CLOSED'; closeAt: string }) =>
+        useEntriesPhase(props.status, props.closeAt),
+      { initialProps: { status: 'OPEN', closeAt: at(4 * HOUR) } }
+    );
+
+    rerender({ status: 'OPEN', closeAt: at(2 * HOUR) });
+    expect(result.current).toBe('CLOSING_SOON');
+    expect(vi.getTimerCount()).toBe(1);
+
+    rerender({ status: 'CLOSED', closeAt: at(2 * HOUR) });
+    expect(result.current).toBe('CLOSED');
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it('flips to closing soon without a reload when the window starts', () => {
     const { result } = renderHook(() => useEntriesPhase('OPEN', at(4 * HOUR)));
     expect(result.current).toBe('OPEN');
@@ -54,15 +91,21 @@ describe('useEntriesPhase', () => {
     spy.mockRestore();
   });
 
-  it('caps very long waits and keeps counting', () => {
-    const { result } = renderHook(() =>
-      useEntriesPhase('OPEN', at(60 * 24 * HOUR))
-    );
-    expect(result.current).toBe('OPEN');
+  it('caps very long waits and keeps counting to the phase change', () => {
+    const deadline = 60 * 24 * HOUR;
+    const { result } = renderHook(() => useEntriesPhase('OPEN', at(deadline)));
+    const elapsed = 2_147_483_647 + 100;
+
     act(() => {
-      vi.advanceTimersByTime(2_147_483_647 + 100);
+      vi.advanceTimersByTime(elapsed);
     });
     expect(result.current).toBe('OPEN');
+    expect(vi.getTimerCount()).toBe(1);
+
+    act(() => {
+      vi.advanceTimersByTime(deadline - 3 * HOUR - elapsed + 50);
+    });
+    expect(result.current).toBe('CLOSING_SOON');
   });
 
   it('clears the timer on unmount', () => {

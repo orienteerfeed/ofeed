@@ -2,6 +2,8 @@
 
 Status: implemented; live browser acceptance checks pending availability. Issue: creation blocked by the repository tool policy; maintainer must create/link the G4 issue.
 
+Automatic sign-in after registration: #718.
+
 ## Goal and acceptance criteria
 
 Signin requires deviceId (UUID) and deviceName (1–100 characters). Access tokens are ES256 JWTs with sub, iat, exp, jti, sid, issuer and audience, valid for 900 seconds. Signing keys come from a Vault Agent JSON file with kid rotation. Legacy non-expiring user JWTs are rejected. OAuth client tokens and event Basic authentication remain separate.
@@ -10,7 +12,7 @@ Opaque 256-bit refresh tokens are stored only as SHA-256 hashes. Each refresh co
 
 REST /rest/v1/auth/signin returns accessToken, expiresIn, refreshToken and user metadata in the existing envelope. POST /refresh accepts refreshToken and deviceId for native clients; browser clients use an HttpOnly cookie and deviceId with Origin/custom-header protection. POST /logout revokes the family even after access expiry. GraphQL signin sets the browser cookie and returns accessToken, expiresIn and user. currentSessions and revokeDevice expose only caller-owned device sessions.
 
-Password changes, password reset and account deletion revoke all families transactionally. Signup, email verification and reset completion direct users to signin rather than issue tokens. Revocation affects refresh immediately; access remains valid at most 15 minutes, subject to existing active-account checks.
+Password changes, password reset and account deletion revoke all families transactionally. Signup, email verification and reset completion never issue tokens themselves. After a successful signup the web client signs the new account in through the regular GraphQL signin (same credentials, new device session and refresh cookie) and opens the home page; if that signin fails, the account is kept, the client shows an "account created" notice and directs to signin. Email verification and reset completion direct users to signin. Revocation affects refresh immediately; access remains valid at most 15 minutes, subject to existing active-account checks.
 
 ## Browser and external clients
 

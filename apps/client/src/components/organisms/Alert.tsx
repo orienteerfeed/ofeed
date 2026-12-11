@@ -5,14 +5,16 @@ import React, { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
 import { AlertDescription, AlertTitle } from '../molecules';
 
+// Split alert: a severity bar on the left, an 18 px severity icon aligned
+// with the first text line, semibold title and muted description.
 const alertVariants = cva(
-  'relative w-full rounded-xl p-4 flex items-start gap-2 text-ink [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg+div]:translate-y-[-3px] [&:has(svg)]:pl-12',
+  'relative flex w-full items-start gap-3 rounded-md border-l-[3px] px-4 py-3 text-sm text-ink',
   {
     variants: {
       variant: {
-        default: 'text-ink',
-        filled: 'border border-transparent',
-        outlined: 'border bg-raised',
+        default: 'bg-surface',
+        filled: '',
+        outlined: 'border border-line border-l-[3px] bg-raised',
       },
     },
     defaultVariants: {
@@ -25,23 +27,23 @@ const alertVariants = cva(
 // Status is never colour-only: every alert renders a severity icon too.
 const severityColors = {
   success: {
-    filled: 'bg-success/10 text-ink',
-    outlined: 'border-success/50',
+    bar: 'border-l-success',
+    filled: 'bg-success/10',
     icon: 'text-success',
   },
   info: {
-    filled: 'bg-info/10 text-ink',
-    outlined: 'border-info/50',
+    bar: 'border-l-info',
+    filled: 'bg-info/10',
     icon: 'text-info',
   },
   warning: {
-    filled: 'bg-warning/10 text-ink',
-    outlined: 'border-warning/50',
+    bar: 'border-l-warning',
+    filled: 'bg-warning/10',
     icon: 'text-warning',
   },
   error: {
-    filled: 'bg-live-soft text-ink',
-    outlined: 'border-error/50',
+    bar: 'border-l-error',
+    filled: 'bg-live-soft dark:bg-error/10',
     icon: 'text-error',
   },
 } as const;
@@ -65,7 +67,7 @@ const SeverityIcon = ({
     size,
     'aria-hidden': true,
     'data-variant': variant,
-    className: severityColors[severity].icon,
+    className: cn('mt-px shrink-0', severityColors[severity].icon),
   };
 
   switch (severity) {
@@ -111,16 +113,14 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         role="alert"
         className={cn(
           alertVariants({ variant: resolvedVariant }),
-          resolvedVariant !== 'default' &&
-            severityColors[severity]?.[
-              resolvedVariant as 'filled' | 'outlined'
-            ],
+          severityColors[severity].bar,
+          resolvedVariant === 'filled' && severityColors[severity].filled,
           className
         )}
         {...props}
       >
-        <SeverityIcon severity={severity} variant={resolvedVariant} size={24} />
-        <div className="flex-1">
+        <SeverityIcon severity={severity} variant={resolvedVariant} size={18} />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           {title && <AlertTitle>{title}</AlertTitle>}
           {children && <AlertDescription>{children}</AlertDescription>}
         </div>

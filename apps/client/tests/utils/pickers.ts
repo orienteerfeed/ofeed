@@ -12,13 +12,26 @@ export async function chooseCalendarDay(
   value: string
 ): Promise<void> {
   const [year, month] = value.split('-');
+  const currentDay = (): HTMLButtonElement | null =>
+    dialog.querySelector(
+      `td[data-day="${value}"]:not([data-outside=true]) button`
+    );
+  const visibleDay = currentDay();
+  if (visibleDay) {
+    fireEvent.click(visibleDay);
+    return;
+  }
   const choose = async (
     name: RegExp,
     pick: (options: HTMLElement[]) => HTMLElement | undefined
   ): Promise<void> => {
-    const trigger = within(dialog).queryByRole('combobox', { name });
+    const labelled = within(dialog).getByLabelText(name);
+    const isRadix = labelled.dataset.slot === 'calendar-dropdown';
     let options: HTMLElement[];
-    if (trigger) {
+    if (isRadix) {
+      // The portal hides the calendar while closing. Wait for the next
+      // combobox to return to the accessibility tree before opening it.
+      const trigger = await within(dialog).findByRole('combobox', { name });
       fireEvent.pointerDown(trigger, {
         button: 0,
         ctrlKey: false,
@@ -27,19 +40,27 @@ export async function chooseCalendarDay(
       options = await screen.findAllByRole('option');
     } else {
       // Page tests that stub `ui/select` render every option inline.
-      const holder = within(dialog).getByLabelText(name).parentElement;
+      const holder = labelled.parentElement;
       if (!holder) throw new Error(`Calendar dropdown ${name} missing`);
       options = within(holder).getAllByRole('option');
     }
     const option = pick(options);
     if (!option) throw new Error(`Calendar option for ${name} missing`);
     fireEvent.click(option);
+    if (isRadix) {
+      await within(dialog).findByRole('combobox', { name, expanded: false });
+    }
   };
   await choose(/(^|\.)year(label)?$/i, options =>
     options.find(option => option.textContent === String(Number(year)))
   );
-  await choose(/(^|\.)month(label)?$/i, options => options[Number(month) - 1]);
-  const cell = dialog.querySelector(`td[data-day="${value}"] button`);
+  if (!currentDay()) {
+    await choose(
+      /(^|\.)month(label)?$/i,
+      options => options[Number(month) - 1]
+    );
+  }
+  const cell = currentDay();
   if (!cell) throw new Error(`Day ${value} not found in the calendar`);
   fireEvent.click(cell);
 }

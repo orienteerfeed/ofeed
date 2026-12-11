@@ -37,7 +37,7 @@
   --symbol-accent: oklch(0.169 0.006 271);
 
   /* Status colours: always paired with an icon and a text label. */
-  --live: oklch(0.561 0.21 27);
+  --live: oklch(0.535 0.2 27);
   --live-soft: oklch(0.947 0.027 26.2);
   --upcoming: oklch(0.5 0.15 255.1);
   --done: oklch(0.48 0.009 253.9);
@@ -190,6 +190,7 @@
 
   --animate-live-pulse: live-pulse 1.6s ease-out infinite;
   --animate-fade-in: fade-in 180ms ease-out both;
+  --animate-flag-sway: flag-sway 3.2s ease-in-out infinite;
 
   @keyframes live-pulse {
     0% {
@@ -200,6 +201,16 @@
     }
     100% {
       box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @keyframes flag-sway {
+    0%,
+    100% {
+      transform: rotate(-5deg);
+    }
+    50% {
+      transform: rotate(5deg);
     }
   }
 

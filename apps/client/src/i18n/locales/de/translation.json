@@ -649,6 +649,10 @@
         "PasswordReset": "Passwort zurücksetzen",
         "VerifyEmail": "E-Mail-Bestätigung",
         "Sso": "Externe Anmeldung"
+      },
+      "SignUpPage": {
+        "AccountCreated": "Konto erstellt",
+        "SignInToContinue": "Melde dich an, um fortzufahren."
       }
     },
     "Profile": {
@@ -802,6 +806,7 @@
         "LastMinuteChanges": "Änderungen in letzter Minute",
         "DetailedSplitAnalysis": "Detaillierte Zwischenzeitanalyse",
         "Claim": "Jeder Stempel. Jede Änderung. Live.",
+        "Headline": "Sportveranstaltungen live übertragen",
         "LiveNow": "Jetzt live",
         "NoLiveNow": "Gerade läuft keine Veranstaltung",
         "NextEvent": "Nächste Veranstaltung",
@@ -809,16 +814,21 @@
         "EventDetail": "Veranstaltungsdetails",
         "OtherLive": "Weitere Live-Veranstaltungen",
         "QuickLinks": "Schnellzugriff",
-        "Calendar": "Veranstaltungskalender",
+        "Calendar": "Kalender",
         "ResultsArchive": "Ergebnisarchiv",
-        "ForOrganizers": "Für Veranstalter"
+        "ForOrganizers": "Für Veranstalter",
+        "NoLiveNowHint": "Sobald jemand startet, sehen Sie hier jeden Stempel live.",
+        "NoLiveNowTitle": "Im Wald ist gerade Ruhe."
       },
       "Infinite": {
         "MapNoCoordinates": "Keine Events mit gültigen Koordinaten sind für die Kartenansicht verfügbar.",
         "MapTileUnavailable": "Der Kartenhintergrund ist vorübergehend nicht verfügbar. Bitte lade die Seite neu und versuche es erneut.",
         "MapZoomIn": "Vergrößern",
         "MapZoomOut": "Verkleinern",
-        "MapAttributionOthers": "und andere"
+        "MapAttributionOthers": "und andere",
+        "NoEvents": "Die Bahn ist noch leer",
+        "NoEventsHint": "Die Posten hängen, nur die Läufer sind noch nicht da. Schauen Sie in einen anderen Tab oder kommen Sie später wieder.",
+        "MapAreaEmpty": "Hier steht kein einziger Posten. Verschieben Sie die Karte oder zoomen Sie heraus."
       },
       "Sections": {
         "Upcoming": "Nächste Veranstaltungen",
@@ -1500,13 +1510,15 @@
         "TooltipCriticalDeviation": "Kritische Abweichung: +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Kumulative Zeit bei {{controlCode}}",
         "TooltipFastestLeg": "Schnellster Abschnitt!",
+        "TooltipAheadOfNext": "{{time}} vor dem Nächsten",
+        "TooltipFavorites": "Favoriten (+ Rückstand, − Vorsprung)",
+        "TooltipFinalLegFrom": "Zieleinlauf ab {{controlCode}}",
+        "TooltipLossToLeader": "Rückstand auf Führende: +{{time}}",
         "TooltipLeadingAtPoint": "Führend an diesem Punkt!",
         "TooltipLegTimeTo": "Abschnittszeit bis {{controlCode}}",
         "TooltipLossToBest": "Rückstand auf Bestzeit: +{{time}}",
         "TooltipMajorDeviation": "Große Abweichung: +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Deutlich über dem Durchschnitt: +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Zeitverlust: +{{time}}",
-        "TooltipTimeLossDeviation": "Zeitverlust: +{{time}} ({{deviation}}σ)",
         "Publication": {
           "ErrorTitle": "Die Einstellungen für die Veröffentlichung der Zwischenzeiten konnten nicht geladen werden",
           "DisabledTitle": "Die Veröffentlichung der Zwischenzeiten ist deaktiviert",
@@ -1619,7 +1631,12 @@
         "LiveUpdated": "Live · aktualisiert {{ago}}",
         "Updated": "Aktualisiert {{ago}}",
         "FinishedOf": "{{finished}} von {{total}} im Ziel",
-        "Print": "Drucken"
+        "Print": "Drucken",
+        "PrintReport": {
+          "Title": "Ergebnisse",
+          "PrintedAt": "Gedruckt {{date}}",
+          "Source": "Online-Ergebnisse: {{url}}"
+        }
       },
       "Settings": {
         "Loading": "Loading event settings",
@@ -1939,6 +1956,8 @@
           "Missing": "Nicht verfügbar",
           "Locked": "Upload noch nicht verfügbar",
           "CoursesDisabledHint": "Lade zuerst eine Startliste oder Ergebnisse hoch, um Bahndaten hochladen zu können.",
+          "CoursesSource": "Nur {{source}} darf Bahnen hochladen. Uploads aus anderen Quellen werden abgelehnt.",
+          "CoursesSourceUnset": "Noch keine Bahnquelle festgelegt. Der erste Bahn-Upload legt die einzige Quelle fest, die Bahnen hochladen darf.",
           "RadioControls": {
             "Title": "Wähle, welche Posten als Online-Zwischenzeiten angezeigt werden",
             "Helper": "Läufer und Zuschauer sehen Zwischenzeiten an den ausgewählten Posten.",
@@ -2223,13 +2242,14 @@
       "Authors": {
         "Eyebrow": "Autoren",
         "Title": "Wer hinter OFeed steht",
+        "Lead": "Wir sind Orientierungsläufer, die gern Technik und Sport verbinden. Nachdem wir den Kern von OFeed jahrelang privat genutzt haben, öffnen wir ihn für die ganze Community, damit die Organisation von Veranstaltungen einfacher und zuverlässiger wird.",
         "MartinKrivda": {
-          "Role": "Projektautor · Entwicklung",
-          "Bio": "Hat OFeed gegründet und leitet Konzept und Entwicklung."
+          "Role": "Projektautor · K.O.B. Choceň",
+          "Bio": "Leitet die Entwicklung und prägt die Ausrichtung von OFeed."
         },
         "LukasKettner": {
-          "Role": "Mitautor · Entwicklung",
-          "Bio": "Entwickelt OFeed mit."
+          "Role": "Mitautor · OK Kamenice",
+          "Bio": "Kümmert sich um Integrationen, die Community und die Dokumentation."
         },
         "Others": "Ebenfalls beigetragen haben {{names}} und die Übersetzer auf Weblate.",
         "AllContributors": "Alle Mitwirkenden auf GitHub"

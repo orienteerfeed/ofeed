@@ -1,3 +1,18 @@
+/* Keep the desktop fade on the raster layer: markers, attribution and
+   controls must not inherit the wrapper's mask. */
+@media (min-width: 64rem) {
+  .event-map-view {
+    --ofeed-event-map-tile-mask:
+      linear-gradient(to right, transparent 25%, #000 45%),
+      linear-gradient(to bottom, transparent, #000 12%);
+  }
+
+  .event-map-view .leaflet-tile-pane {
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
 /* Leaflet renders markers and tooltips as raw HTML, so their brand styling
    lives here; colours come from the theme tokens in src/index.css. */
 

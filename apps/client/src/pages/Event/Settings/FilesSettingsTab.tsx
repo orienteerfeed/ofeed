@@ -22,11 +22,13 @@ import { toast } from '@/utils';
 const SOURCE_LABELS: Record<string, string> = {
   IOF_XML: 'IOF XML',
   MEOS: 'MeOS MOP',
+  API: 'OFeed API',
 };
 
 const IMPORT_FORMAT_LABELS: Record<string, string> = {
   IOF_XML: 'IOF XML v3',
   MEOS: 'MeOS MOP',
+  API: 'OFeed API',
 };
 
 export type RadioControl = {
@@ -43,7 +45,7 @@ type FileSectionStatus = {
 
 export type EventFilesStatus = {
   startList: FileSectionStatus;
-  courses: FileSectionStatus;
+  courses: FileSectionStatus & { definitionSource?: string | null };
   results: FileSectionStatus;
   radioControls: RadioControl[];
 };
@@ -83,6 +85,7 @@ export const GET_EVENT_FILES_STATUS = gql`
         controlsCount
         courseControlsCount
         source
+        definitionSource
       }
       results {
         available
@@ -207,6 +210,7 @@ interface FileSectionProps {
   helper?: string;
   disabled?: boolean;
   disabledHint?: string;
+  note?: string;
   importState?: EventImportStateEntry | null;
 }
 
@@ -234,6 +238,7 @@ const FileSection = ({
   helper,
   disabled = false,
   disabledHint,
+  note,
   importState,
 }: FileSectionProps) => (
   <Card className={disabled ? 'opacity-60' : undefined}>
@@ -276,6 +281,7 @@ const FileSection = ({
           {disabledHint ?? t('Pages.Event.Settings.Files.CoursesDisabledHint')}
         </p>
       ) : null}
+      {note ? <p className="text-sm text-muted-foreground">{note}</p> : null}
       {importState ? <ImportStateMeta importState={importState} /> : null}
     </CardContent>
   </Card>
@@ -388,13 +394,14 @@ export const FilesSettingsTab = ({ t, eventId }: FilesSettingsTabProps) => {
 
   // MOP payloads (MOPComplete/MOPDiff) carry start times and results in one
   // document, so a MeOS upload is the last import for both of those sections.
-  // MOP has no course data, so courses stay IOF XML only.
+  // MOP has no course data, courses come from IOF XML or the course import API.
   const findImportState = (payloadType: string): EventImportStateEntry | null =>
     importStates
       .filter(
         s =>
           (s.sourceType === 'IOF_XML' && s.payloadType === payloadType) ||
-          (s.sourceType === 'MEOS' && payloadType !== 'CourseData')
+          (s.sourceType === 'MEOS' && payloadType !== 'CourseData') ||
+          (s.sourceType === 'API' && s.payloadType === payloadType)
       )
       .sort(
         (a, b) =>
@@ -430,6 +437,17 @@ export const FilesSettingsTab = ({ t, eventId }: FilesSettingsTabProps) => {
   const coursesUploadLocked =
     !status.startList.available && !status.results.available;
 
+  // stored as 'iof' or 'api:<source>', only this source may upload the courses
+  const courseSource = status.courses.definitionSource;
+  const courseSourceNote = courseSource
+    ? t('Pages.Event.Settings.Files.CoursesSource', {
+        source:
+          courseSource === 'iof'
+            ? SOURCE_LABELS.IOF_XML
+            : `${SOURCE_LABELS.API} (${courseSource.replace(/^api:/, '')})`,
+      })
+    : t('Pages.Event.Settings.Files.CoursesSourceUnset');
+
   return (
     <div className="space-y-6">
       <DragDropFile
@@ -451,6 +469,7 @@ export const FilesSettingsTab = ({ t, eventId }: FilesSettingsTabProps) => {
         helper={t('Pages.Event.Settings.Files.CoursesHelper')}
         available={status.courses.available}
         disabled={coursesUploadLocked}
+        note={courseSourceNote}
         importState={findImportState('CourseData')}
       />
 

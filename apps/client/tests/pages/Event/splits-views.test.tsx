@@ -28,7 +28,28 @@ const mocks = vi.hoisted(() => ({
   refetch: vi.fn(),
   navigate: vi.fn(),
   chartData: [] as Array<Record<string, unknown>>,
+  favoriteIds: null as ReadonlySet<number> | null,
 }));
+
+vi.mock(
+  '../../../src/pages/Event/EventFavoritesProvider',
+  async importOriginal => ({
+    ...(await importOriginal<
+      typeof import('../../../src/pages/Event/EventFavoritesProvider')
+    >()),
+    useEventFavorites: () =>
+      mocks.favoriteIds
+        ? {
+            eventId: 'e1',
+            ids: mocks.favoriteIds,
+            authenticated: false,
+            loading: false,
+            pending: false,
+            toggle: vi.fn(),
+          }
+        : null,
+  })
+);
 
 const operationName = (query: DocumentNode): string => {
   const definition = query.definitions[0];
@@ -248,7 +269,7 @@ describe('SplitChart', () => {
 });
 
 describe('SplitTable', () => {
-  it('marks fastest, leading and deviating splits with data state and sorts by every column', () => {
+  it('marks fastest, leading and deviating splits with data state', () => {
     render(<SplitTable competitors={field} />);
     const table = screen.getByRole('table');
     expect(
@@ -270,7 +291,85 @@ describe('SplitTable', () => {
       .map(cell => cell.textContent ?? '');
     expect(headers.some(text => text.startsWith('31'))).toBe(true);
     expect(headers.some(text => /\d+ \(\d+\)/.test(text))).toBe(false);
+  });
 
+  it('ranks the final leg and shows the finish time below it', () => {
+    const times = legs([0, 0, 0]);
+    render(
+      <SplitTable
+        competitors={[
+          runner('1', times, { time: times.at(-1)! + 45 }),
+          runner('2', times, { time: times.at(-1)! + 52 }),
+        ]}
+      />
+    );
+    const table = screen.getByRole('table');
+    expect(
+      table.querySelector('[data-split-time="final"][data-state="fastest"]')
+    ).toHaveTextContent('0:45(1)');
+    // Like other controls, the second line is the cumulative (finish) time.
+    const finishes = Array.from(
+      table.querySelectorAll('[data-split-time="finish"]')
+    ).map(cell => cell.textContent);
+    expect(finishes).toEqual(['3:45(1)', '3:52(2)']);
+    expect(
+      table.querySelector('[data-split-time="finish"][data-state="leading"]')
+    ).not.toBeNull();
+  });
+
+  it('compares hovered times with favourites in one tooltip layout', async () => {
+    mocks.favoriteIds = new Set([2]);
+    try {
+      const times = legs([0, 0, 0]);
+      render(
+        <SplitTable
+          competitors={[
+            runner('1', times, { time: times.at(-1)! + 45 }),
+            runner('2', legs([5, 0, 0]), { time: times.at(-1)! + 50 }),
+          ]}
+        />
+      );
+      const cumulative = screen
+        .getAllByRole('row')[1]!
+        .querySelector('[data-split-time="cumulative"]')!;
+      fireEvent.focus(cumulative);
+      await screen.findAllByText('Pages.Event.Splits.TooltipFavorites');
+      const list = document.querySelector('[data-tooltip-favorites]')!;
+      expect(list).toHaveTextContent('Runner2 Jan');
+      expect(list).toHaveTextContent('−0:05');
+    } finally {
+      mocks.favoriteIds = null;
+    }
+  });
+
+  it('fills the container width when there are few controls', () => {
+    render(<SplitTable competitors={field} />);
+    expect(screen.getByRole('table').style.width).toMatch(/^max\(100%, /);
+  });
+
+  it('shows reset sort only after sorting', () => {
+    render(<SplitTable competitors={field} />);
+    expect(
+      screen.queryByRole('button', { name: 'Pages.Event.Splits.ResetSort' })
+    ).toBeNull();
+    fireEvent.click(
+      within(screen.getByRole('table')).getByRole('button', {
+        name: 'Pages.Event.Splits.Finish',
+      })
+    );
+    expect(
+      screen.getByRole('button', { name: 'Pages.Event.Splits.ResetSort' })
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('table'))
+        .getByRole('button', { name: 'Pages.Event.Splits.Finish' })
+        .closest('th')
+    ).toHaveAttribute('aria-sort', 'ascending');
+  });
+
+  it('sorts by every column, resets the sort and toggles clubs', () => {
+    render(<SplitTable competitors={field} />);
+    const table = screen.getByRole('table');
     for (const name of [
       '#',
       'Pages.Event.Splits.Finish',

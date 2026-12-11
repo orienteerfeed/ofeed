@@ -1,4 +1,9 @@
 import { Label } from '@/components/ui/label';
+import {
+  acceptSignin,
+  getDeviceMetadata,
+  withSessionLock,
+} from '@/stores/auth/session-manager';
 import PATHNAMES from '@/lib/paths/pathnames';
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
@@ -14,6 +19,12 @@ import { SsoButtons } from '../../../components/organisms/SsoButtons';
 import { AuthPageLayout } from '../../../templates';
 import { AuthHeading } from '../AuthHeading';
 import { toast } from '../../../utils';
+import {
+  SIGNIN_MUTATION,
+  WEB_SESSION_CONTEXT,
+  type SignInResponse,
+  type SignInVars,
+} from '../signin-mutation';
 
 interface SignUpFormValues {
   firstName: string;
@@ -57,6 +68,42 @@ export const SignUpPage = () => {
     SignUpResponse,
     SignUpVars
   >(SIGNUP_MUTATION);
+  const [doSignin, { loading: isSigningIn }] = useMutation<
+    SignInResponse,
+    SignInVars
+  >(SIGNIN_MUTATION);
+  const isSubmitting = isLoadingMutation || isSigningIn;
+
+  /**
+   * Signs the new account in with the credentials just registered, using the
+   * regular browser sign-in (device session + HttpOnly refresh cookie). The
+   * signup mutation itself never issues tokens (ADR 0006).
+   */
+  const signInAfterSignup = async (
+    email: string,
+    password: string
+  ): Promise<boolean> => {
+    try {
+      const { data } = await withSessionLock(() =>
+        doSignin({
+          variables: {
+            input: { ...getDeviceMetadata(), username: email, password },
+          },
+          context: WEB_SESSION_CONTEXT,
+        })
+      );
+      const payload = data?.signin;
+      if (!payload?.accessToken || !payload.user) {
+        throw new Error('Missing signin payload');
+      }
+      acceptSignin(payload.accessToken, payload.user);
+      return true;
+    } catch (error: unknown) {
+      // The account exists; fall back to the manual sign-in page.
+      console.error('Automatic sign-in after registration failed:', error);
+      return false;
+    }
+  };
 
   // Validation functions
   const validateFirstName = (value: string): string | undefined => {
@@ -185,9 +232,21 @@ export const SignUpPage = () => {
 
         const payload = data?.signup;
         if (!payload?.success) {
-          throw new Error('Missing signin payload');
+          throw new Error('Missing signup payload');
         }
 
+        if (await signInAfterSignup(value.email, value.password)) {
+          router.navigate({ to: '/' });
+          return;
+        }
+
+        toast({
+          title: t('Pages.Auth.SignUpPage.AccountCreated', 'Account created'),
+          description: t(
+            'Pages.Auth.SignUpPage.SignInToContinue',
+            'Sign in to continue.'
+          ),
+        });
         router.navigate({ to: '/auth/signin' });
       } catch (error: unknown) {
         console.error('Registration error:', error);
@@ -355,11 +414,11 @@ export const SignUpPage = () => {
           <ButtonWithSpinner
             type="submit"
             className="w-full"
-            disabled={!form.state.canSubmit || isLoadingMutation}
-            isSubmitting={isLoadingMutation}
+            disabled={!form.state.canSubmit || isSubmitting}
+            isSubmitting={isSubmitting}
             size="lg"
           >
-            {isLoadingMutation
+            {isSubmitting
               ? t('Pages.Auth.SignUpPage.CreatingAccount')
               : t('Pages.Auth.SignUpPage.CreateAccount')}
           </ButtonWithSpinner>

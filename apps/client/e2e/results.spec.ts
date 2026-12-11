@@ -219,3 +219,30 @@ test('print output keeps the whole category table', async ({ page }) => {
   }));
   expect(overflow).toEqual({ position: 'static', clipped: false });
 });
+
+test('print respects a category configured without times', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(fixture('view=category&pending&class=H21&noTimes'));
+
+  const report = page.getByTestId('category-print-report');
+  await expect(report).toBeAttached();
+  await expect(report).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(report).toBeVisible();
+  await expect(report.locator('thead th')).toHaveText([
+    '#',
+    'Name',
+    'Club',
+    'Status',
+  ]);
+
+  const finished = report
+    .locator('tbody tr')
+    .filter({ hasText: 'Runner 1 Jan' });
+  await expect(finished.locator('td').last()).toHaveText('OK');
+  const pending = report
+    .locator('tbody tr')
+    .filter({ hasText: 'Runner 2 Jan' });
+  await expect(pending.locator('td').last()).not.toBeEmpty();
+  await expect(report.locator('tbody')).not.toContainText(/\d{1,2}:\d{2}/);
+});

@@ -90,16 +90,13 @@
   in the event header; Czech copy uses "akce" instead of "závod" on the
   Split pages (Brand Exploration left as a historical record).
 - Map view: full-bleed map with a fading edge (Catch-like), light and dark
-  screens. Feasibility (react-mapy 0.2.1, maintained by the project author):
-  `LeafletMap` already takes a `theme` with `tileFilter`/`tileOpacity` and
-  custom objects extending a preset, so the grey and dark looks need no
-  library change (client passes a custom theme; Mapy.com has no grey mapset,
-  only basic/outdoor/winter/aerial/names-overlay, so `basic` plus a filter).
-  Proposed react-mapy addition: `tileMask` theme property (CSS `mask-image`
-  on `.leaflet-tile-pane` only) for the edge fade, so markers stay sharp and
-  no overlay blocks pointer events. Client side: `fitBounds`
-  `paddingTopLeft` equal to the list width so markers never sit under the
-  list. Mapy.com attribution and logo stay visible.
+  screens. The desktop fade uses `react-mapy` 0.3.0's `tileMask` on
+  `.leaflet-tile-pane` only. Keep markers, controls, event links and provider
+  attribution visible and interactive. Preserve the existing tile-session
+  overlay. After four successive tile errors, show a non-blocking status;
+  a successful tile load removes it. No API changes or tile URLs logged.
+  Verify desktop and mobile, including a simulated 503 and recovery. Fit
+  bounds reserve the desktop list width.
 - Account and utility screens: sign-in (desktop light/dark with a contour
   brand panel, mobile), registration (mobile), Moje akce (desktop table,
   mobile list with status and visibility), profile (desktop side navigation,
@@ -108,6 +105,10 @@
   Error pages use an orienteering control flag on a contour disc; their copy
   is hardcoded English today and needs i18n keys.
 - About page: no navigation item is active (About is not a main section).
+- Date and time pickers: frame `Date and Time Pickers` on the Design System page
+  (calendar with app dropdowns, localized labels, hour/minute lists inside the
+  same popover). Entries status: frame `Entries Status` with the orange
+  `s-closing` token (open, closing within 3 h, closed; light and dark).
 - Not yet designed: checkout, organizer settings, report, insights, admin.
 
 ## Implementation phases (started 2026-12-04)
@@ -149,7 +150,9 @@ least 80 % of the designed screens.
   number is the real one.
 - Un-skip the 3 tests after PR #711 lands in `develop`.
 - About page author roles and bios are placeholders.
-- Stray floating button at the right edge of the landing page and auth layout.
+- Stray floating button at the right edge: traced to the React Query Devtools
+  toggle (`AppProviders.tsx`); it is not rendered in production builds. Open
+  decision: leave it or gate it behind an env flag.
 - Feedback feature (Roadmap, report a bug, contact form) is designed in
   `ofeed.pen` but not specified; decision: Discord webhook (URL in Vault),
   reporter's e-mail included, replies sent manually by e-mail, no database.

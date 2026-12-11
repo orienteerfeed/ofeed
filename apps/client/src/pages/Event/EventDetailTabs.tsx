@@ -54,8 +54,8 @@ export function EventDetailTabs({
       value={currentTab}
       onValueChange={handleTabChange}
       className="space-y-4 sm:space-y-6"
-      listClassName="flex h-auto w-full justify-start gap-6 overflow-x-auto rounded-none border-b border-line bg-transparent p-0 sm:gap-8"
-      triggerClassName="-mb-px h-11 flex-none rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 text-[15px] font-medium text-ink-muted hover:text-ink data-[state=active]:border-ink data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:shadow-none sm:text-base"
+      listClassName="flex h-auto w-full justify-start gap-6 overflow-x-auto overflow-y-hidden rounded-none bg-transparent p-0 shadow-[inset_0_-1px_0_var(--color-line)] sm:gap-8"
+      triggerClassName="h-11 flex-none rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 focus-visible:border-ink focus-visible:text-ink focus-visible:ring-0 focus-visible:ring-offset-0 text-[15px] font-medium text-ink-muted hover:text-ink data-[state=active]:border-ink data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:shadow-none sm:text-base"
     >
       {tabContents}
     </Tabs>

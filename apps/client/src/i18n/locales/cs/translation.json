@@ -642,7 +642,9 @@
       "SignUpPage": {
         "AlreadyHaveAnAccount": "Už máš účet?",
         "CreateAccount": "Vytvořit účet",
-        "CreatingAccount": "Vytvářím účet..."
+        "CreatingAccount": "Vytvářím účet...",
+        "AccountCreated": "Účet byl vytvořen",
+        "SignInToContinue": "Pro pokračování se přihlaste."
       },
       "VerifyEmailPage": {
         "Verifying": "Ověřuji e-mail",
@@ -1401,6 +1403,8 @@
           "Missing": "Není k dispozici",
           "Locked": "Nahrání zatím není dostupné",
           "CoursesDisabledHint": "Nejprve nahraj startovní listinu nebo výsledky, pak bude možné nahrát data tratí.",
+          "CoursesSource": "Tratě může nahrávat jen zdroj {{source}}. Nahrání z jiného zdroje bude odmítnuto.",
+          "CoursesSourceUnset": "Zdroj tratí zatím není určen. První nahrání tratí určí zdroj, který je bude moci nahrávat.",
           "RadioControls": {
             "Title": "Vyber, které kontroly zobrazit jako online mezičasy",
             "Helper": "Závodníci a diváci uvidí průběžné časy na vybraných kontrolách.",
@@ -1540,7 +1544,12 @@
         "LiveUpdated": "Živě · aktualizováno {{ago}}",
         "Updated": "Aktualizováno {{ago}}",
         "FinishedOf": "{{finished}} v cíli z {{total}}",
-        "Print": "Tisk"
+        "Print": "Tisk",
+        "PrintReport": {
+          "Title": "Výsledky",
+          "PrintedAt": "Vytištěno {{date}}",
+          "Source": "Online výsledky: {{url}}"
+        }
       },
       "Splits": {
         "AllCompetitors": "Všichni",
@@ -1596,13 +1605,15 @@
         "TooltipCriticalDeviation": "Kritická odchylka: +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Mezičas na {{controlCode}}",
         "TooltipFastestLeg": "Nejrychlejší postup!",
+        "TooltipAheadOfNext": "náskok na dalšího {{time}}",
+        "TooltipFavorites": "Oblíbení (+ ztráta, − náskok)",
+        "TooltipFinalLegFrom": "Doběh z {{controlCode}}",
+        "TooltipLossToLeader": "Ztráta na vedoucího: +{{time}}",
         "TooltipLeadingAtPoint": "Vede v tomto bodě!",
         "TooltipLegTimeTo": "Postup na {{controlCode}}",
         "TooltipLossToBest": "Ztráta na nejlepší: +{{time}}",
         "TooltipMajorDeviation": "Výrazná odchylka: +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Výrazně nad průměrem: +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Časová ztráta: +{{time}}",
-        "TooltipTimeLossDeviation": "Časová ztráta: +{{time}} ({{deviation}}σ)",
         "Publication": {
           "ErrorTitle": "Nepodařilo se načíst nastavení publikace mezičasů",
           "DisabledTitle": "Publikace mezičasů je vypnutá",
@@ -2054,6 +2065,7 @@
         "LastMinuteChanges": "Last-minute změny",
         "DetailedSplitAnalysis": "Detailní analýza mezičasů",
         "Claim": "Každé ražení. Každá změna. Živě.",
+        "Headline": "Sportovní akce v živém přenosu",
         "LiveNow": "Živě teď",
         "NoLiveNow": "Právě neprobíhá žádná akce",
         "NextEvent": "Nejbližší akce",
@@ -2061,9 +2073,11 @@
         "EventDetail": "Detail akce",
         "OtherLive": "Další živé akce",
         "QuickLinks": "Rychlé odkazy",
-        "Calendar": "Kalendář akcí",
+        "Calendar": "Kalendář",
         "ResultsArchive": "Archiv výsledků",
-        "ForOrganizers": "Pro organizátory"
+        "ForOrganizers": "Pro organizátory",
+        "NoLiveNowHint": "Jakmile někdo vyběhne, uvidíte tu každé ražení živě.",
+        "NoLiveNowTitle": "V lese je teď klid."
       },
       "Infinite": {
         "LoadingInitial": "Načítám akce...",
@@ -2076,13 +2090,14 @@
         "FoundCount": "Zobrazeno {{count}} akcí",
         "FoundCount_one": "Zobrazena {{count}} akce",
         "LoadError": "Chyba při načítání akcí: {{message}}",
-        "NoEvents": "Žádné akce nenalezeny",
-        "NoEventsHint": "Zkuste změnit filtr nebo se podívejte později.",
+        "NoEvents": "Trať je zatím prázdná",
+        "NoEventsHint": "Kontroly visí, jen závodníci ještě nedorazili. Mrkněte do jiné záložky nebo se vraťte později.",
         "MapNoCoordinates": "Pro mapové zobrazení nejsou dostupné žádné akce s platnými souřadnicemi.",
         "MapTileUnavailable": "Mapový podklad je dočasně nedostupný. Obnovte prosím stránku a zkuste to znovu.",
         "MapZoomIn": "Přiblížit",
         "MapZoomOut": "Oddálit",
-        "MapAttributionOthers": "a další"
+        "MapAttributionOthers": "a další",
+        "MapAreaEmpty": "Tady není ani jedna kontrola. Posuňte nebo oddalte mapu."
       },
       "Sections": {
         "Upcoming": "Nejbližší akce",
@@ -2383,13 +2398,14 @@
       "Authors": {
         "Eyebrow": "Autoři",
         "Title": "Kdo za OFeed stojí",
+        "Lead": "Jsme orientační běžci, které baví propojovat techniku s orientačním během. Jádro OFeed jsme roky používali soukromě, teď ho otevíráme celé komunitě, aby pořádání závodů bylo jednodušší a spolehlivější.",
         "MartinKrivda": {
-          "Role": "Autor projektu · vývoj",
-          "Bio": "Založil OFeed a vede jeho návrh a vývoj."
+          "Role": "Autor projektu · K.O.B. Choceň",
+          "Bio": "Vede vývoj a určuje, kam se OFeed ubírá."
         },
         "LukasKettner": {
-          "Role": "Spoluautor · vývoj",
-          "Bio": "Podílí se na vývoji OFeed."
+          "Role": "Spoluautor · OK Kamenice",
+          "Bio": "Stará se o integrace, komunikaci s komunitou a dokumentaci."
         },
         "Others": "Přispěli také {{names}} a překladatelé na Weblate.",
         "AllContributors": "Všichni přispěvatelé na GitHubu"

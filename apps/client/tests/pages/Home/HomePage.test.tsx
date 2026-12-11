@@ -140,11 +140,14 @@ afterEach(() => {
 });
 
 describe('HomePage', () => {
-  it('shows the claim, LIVE events first, then upcoming and recent', async () => {
+  it('shows the headline, LIVE events first, then upcoming and recent', async () => {
     await renderWithRouter(<HomePage />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Pages.Home.Hero.Claim' })
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Pages.Home.Hero.Headline',
+      })
     ).toBeInTheDocument();
     expect(screen.getByText('Pages.Home.Hero.Subtitle')).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /forest/i })).toBeNull();
@@ -282,6 +285,16 @@ describe('HomePage', () => {
     expect(
       screen.getAllByText('Pages.Home.Infinite.NoEvents').length
     ).toBeGreaterThan(0);
+    const livePanel = screen.getByTestId('live-now-panel');
+    expect(
+      within(livePanel).getByText('Pages.Home.Hero.NoLiveNowTitle')
+    ).toBeInTheDocument();
+    expect(
+      within(livePanel).getByText('Pages.Home.Hero.NoLiveNowHint')
+    ).toBeInTheDocument();
+    const scene = await within(livePanel).findByTestId('arena-scene');
+    expect(scene.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(livePanel.querySelector('.arena-scene__captions')).toBeNull();
     consoleError.mockRestore();
   });
 

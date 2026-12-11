@@ -96,6 +96,7 @@ const SURFACE_TOKENS = {
   popupBackground: 'var(--raised)',
   popupBorderColor: 'var(--line)',
   popupColor: 'var(--ink)',
+  tileMask: 'var(--ofeed-event-map-tile-mask, none)',
 } as const;
 
 export const OFEED_MAP_THEMES = {
@@ -665,9 +666,9 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
   return (
     <div
       data-testid="event-map-view"
-      className="event-map-view relative -mx-4 md:-mx-8 lg:-mx-12 lg:-mt-14 lg:h-[calc(100dvh-8rem)] lg:min-h-[600px]"
+      className="event-map-view relative -mx-4 md:-mx-8 lg:mx-0 lg:-mt-14 lg:h-[55dvh] lg:min-h-[440px]"
     >
-      <div className="relative isolate h-[60dvh] min-h-[360px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0 lg:mask-t-from-88% lg:mask-t-to-100% lg:mask-l-from-55% lg:mask-l-to-75%">
+      <div className="relative isolate h-[35dvh] min-h-[240px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0">
         <LeafletMap
           key={mapInstanceKey}
           center={mapCenter}
@@ -683,7 +684,19 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
               points={boundsPoints}
             />
           ) : null}
-          {canRenderMapTiles ? <MapTileLayer provider={provider} /> : null}
+          {canRenderMapTiles ? (
+            <MapTileLayer
+              provider={provider}
+              tileErrorFallback={
+                <p
+                  role="status"
+                  className="absolute top-14 right-4 max-w-xs rounded-md border border-line bg-raised px-3 py-2 text-sm text-ink-muted shadow-sm lg:top-32 lg:right-4"
+                >
+                  {t('Pages.Home.Infinite.MapTileUnavailable')}
+                </p>
+              }
+            />
+          ) : null}
           {canRenderMapTiles && boundsPoints.length > 1 ? (
             <FitMapToEvents points={boundsPoints} />
           ) : null}
@@ -715,8 +728,8 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
       </div>
 
       {/* Map controls: zoom, locate, search this area (outside the masked layer). */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] h-[60dvh] min-h-[360px] lg:bottom-0 lg:h-auto lg:min-h-0">
-        <div className="pointer-events-auto absolute right-4 bottom-10 flex flex-col overflow-hidden rounded-md border border-line bg-raised shadow-sm lg:right-12">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] h-[35dvh] min-h-[240px] lg:bottom-0 lg:h-auto lg:min-h-0">
+        <div className="pointer-events-auto absolute right-4 bottom-10 flex flex-col overflow-hidden rounded-md border border-line bg-raised shadow-sm lg:right-4">
           <button
             type="button"
             aria-label={t('Pages.Home.Infinite.MapZoomIn')}
@@ -762,14 +775,14 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
         </div>
         <p
           aria-live="polite"
-          className="pointer-events-auto absolute top-4 right-4 max-w-xs rounded-md border border-line bg-raised px-3 py-2 text-xs text-ink-muted empty:hidden lg:top-20 lg:right-12"
+          className="pointer-events-auto absolute top-4 right-4 max-w-xs rounded-md border border-line bg-raised px-3 py-2 text-xs text-ink-muted empty:hidden lg:top-20 lg:right-4"
         >
           {locateState === 'error' ? t('Pages.Home.Map.LocateError') : ''}
         </p>
       </div>
 
       {/* Event list: on the page background, over the faded map edge (desktop). */}
-      <div className="relative z-[450] px-4 pt-4 md:px-8 lg:absolute lg:top-20 lg:bottom-6 lg:left-12 lg:w-[440px] lg:overflow-y-auto lg:px-0 lg:pt-0">
+      <div className="relative z-[450] px-4 pt-4 md:px-8 lg:absolute lg:top-20 lg:bottom-6 lg:left-0 lg:w-[440px] lg:overflow-y-auto lg:px-0 lg:pt-0">
         {areaBounds ? (
           <div className="flex items-center justify-between gap-3 border-b border-line py-2 text-sm">
             <span className="tabular text-ink-muted">
@@ -815,7 +828,7 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
         ) : null}
         {areaBounds && listEvents.length === 0 ? (
           <p className="py-4 text-sm text-ink-muted">
-            {t('Pages.Home.Infinite.NoEventsHint')}
+            {t('Pages.Home.Infinite.MapAreaEmpty')}
           </p>
         ) : null}
       </div>

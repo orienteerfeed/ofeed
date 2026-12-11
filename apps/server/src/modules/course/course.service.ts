@@ -50,7 +50,7 @@ export async function updateControlRadioFlag(
 
   return prisma.control.update({
     where: { id: control.id },
-    data: { radio },
+    data: { radio, radioManual: true },
   });
 }
 
@@ -100,12 +100,12 @@ export async function getCourseByClassId(prisma: AppPrismaClient, classId: numbe
     include: { course: { include: courseControlsInclude } },
   });
 
-  if (!cls || cls.course) {
+  if (!cls || cls.course || cls.courseImportExternalId) {
     return cls;
   }
 
   const course = await prisma.course.findFirst({
-    where: { eventId: cls.eventId, name: cls.name },
+    where: { eventId: cls.eventId, name: cls.name, archivedAt: null },
     include: courseControlsInclude,
   });
 
@@ -225,7 +225,7 @@ export function sortControlCodes(a: string, b: string): number {
  * DidNotFinish). Pre-start states such as Inactive / Active / DidNotStart are
  * intentionally excluded so an empty start list is never reported as results.
  */
-const RESULT_BEARING_STATUSES: ResultStatus[] = [
+export const RESULT_BEARING_STATUSES: ResultStatus[] = [
   'OK',
   'Finished',
   'MissingPunch',
@@ -251,6 +251,8 @@ export type EventFilesCoursesStatus = {
   controlsCount: number;
   courseControlsCount: number;
   source: EventFilesSectionSource;
+  /** the only source allowed to upload the courses, null until the first course import */
+  definitionSource: string | null;
 };
 
 export type EventFilesResultsStatus = {
@@ -287,9 +289,10 @@ export async function getEventFilesStatus(
 ): Promise<EventFilesStatus> {
   // Resolve owning class / course ids first so competitor and course-control
   // counts can use simple `in` filters (no relation-filter dependency).
-  const [classes, courses] = await Promise.all([
+  const [classes, courses, event] = await Promise.all([
     prisma.class.findMany({ where: { eventId }, select: { id: true } }),
-    prisma.course.findMany({ where: { eventId }, select: { id: true } }),
+    prisma.course.findMany({ where: { eventId, archivedAt: null }, select: { id: true } }),
+    prisma.event.findUnique({ where: { id: eventId }, select: { courseDefinitionSource: true } }),
   ]);
   const classIds = classes.map((cls) => cls.id);
   const courseIds = courses.map((course) => course.id);
@@ -361,6 +364,7 @@ export async function getEventFilesStatus(
       controlsCount,
       courseControlsCount,
       source: coursesAvailable ? 'data' : null,
+      definitionSource: event?.courseDefinitionSource ?? null,
     },
     results: {
       available: resultsAvailable,

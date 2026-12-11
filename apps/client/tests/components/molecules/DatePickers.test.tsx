@@ -110,7 +110,16 @@ describe('DatePicker', () => {
 
   it('picks a day, emits YYYY-MM-DD and closes', async () => {
     const onChange = vi.fn();
-    render(<DateHarness onChange={onChange} />);
+    // Exercise both dropdowns without depending on the runner's current date
+    // or querying the full range of years from DayPicker.
+    render(
+      <DateHarness
+        initial="2026-12-07"
+        min="2026-01-01"
+        max="2027-12-31"
+        onChange={onChange}
+      />
+    );
     await pickDate(trigger(), '2027-02-14');
     expect(onChange).toHaveBeenCalledWith('2027-02-14');
     expect(screen.queryByRole('dialog')).toBeNull();

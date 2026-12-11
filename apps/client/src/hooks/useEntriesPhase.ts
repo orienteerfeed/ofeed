@@ -20,16 +20,28 @@ export function useEntriesPhase(
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    const current = Date.now();
-    setNow(current);
-    const wait = msUntilEntriesPhaseChange(status, closeAt, current);
-    if (wait === null) return;
-    const timer = setTimeout(
-      () => setNow(Date.now()),
-      Math.min(wait + 50, MAX_TIMER_MS)
-    );
-    return () => clearTimeout(timer);
-  }, [status, closeAt, now]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    function updateAndSchedule() {
+      const current = Date.now();
+      setNow(current);
+
+      const wait = msUntilEntriesPhaseChange(status, closeAt, current);
+      if (wait !== null) {
+        timer = setTimeout(
+          updateAndSchedule,
+          Math.min(wait + 50, MAX_TIMER_MS)
+        );
+      }
+    }
+
+    // Only the deadline inputs own the timer. Refreshing time must not
+    // restart the effect; the scheduled callback advances it instead.
+    updateAndSchedule();
+    return () => {
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [status, closeAt]);
 
   return getEntriesPhase(status, closeAt, now);
 }

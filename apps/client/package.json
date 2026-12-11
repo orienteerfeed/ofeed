@@ -108,7 +108,7 @@
     "react-hook-form": "^7.92.0",
     "react-i18next": "^16.6.6",
     "react-intersection-observer": "^9.16.0",
-    "react-mapy": "^0.2.1",
+    "react-mapy": "^0.3.1",
     "recharts": "^3.11.1",
     "rxjs": "^7.8.2",
     "sonner": "^2.0.8",

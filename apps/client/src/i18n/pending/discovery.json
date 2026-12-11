@@ -56,12 +56,12 @@
     "sv": "Snabblänkar"
   },
   "Pages.Home.Hero.Calendar": {
-    "en": "Event calendar",
-    "cs": "Kalendář akcí",
-    "de": "Veranstaltungskalender",
-    "fr": "Calendrier des événements",
-    "es": "Calendario de eventos",
-    "sv": "Evenemangskalender"
+    "en": "Calendar",
+    "cs": "Kalendář",
+    "de": "Kalender",
+    "fr": "Calendrier",
+    "es": "Calendario",
+    "sv": "Kalender"
   },
   "Pages.Home.Hero.ResultsArchive": {
     "en": "Results archive",
