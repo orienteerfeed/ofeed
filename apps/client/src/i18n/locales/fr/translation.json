@@ -1548,15 +1548,7 @@
         "ResultsArchive": "Archives des résultats",
         "ForOrganizers": "Pour les organisateurs",
         "NoLiveNowHint": "Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct.",
-        "NoLiveNowTitle": "La forêt est calme pour le moment.",
-        "Scene": {
-          "Entries": "Inscriptions",
-          "Start": "Départ",
-          "Radio": "Postes radio et suivi GPS",
-          "Finish": "Arrivée",
-          "It": "Centre IT",
-          "Results": "Résultats"
-        }
+        "NoLiveNowTitle": "La forêt est calme pour le moment."
       },
       "Sections": {
         "Upcoming": "Prochains événements",

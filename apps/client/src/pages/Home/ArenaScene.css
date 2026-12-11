@@ -1,10 +1,8 @@
 /* The arena drawing is injected as raw SVG markup, so its parts are styled
-   here; colours come from the theme tokens in src/index.css. Six race phases
-   share one 9.6 s loop (1.6 s each); caption N lights up with phase N. */
+   here; colours come from the theme tokens in src/index.css. The race phases
+   are always visible; only radio waves, the route and GPS runners move. */
 
 .arena-scene {
-  --arena-scene-cycle: 9.6s;
-  --arena-scene-slot: 1.6s;
   display: none;
   inset: 0;
   pointer-events: none;
@@ -43,7 +41,7 @@
 }
 
 .arena-scene__svg > g {
-  opacity: 0.32;
+  opacity: 0.6;
 }
 
 .arena-scene__forest,
@@ -55,7 +53,7 @@
    control, then the dashed marked route to the finish, flowing finishwards. */
 .arena-scene__svg > .arena-scene__course {
   fill: none;
-  opacity: 0.32;
+  opacity: 0.5;
   stroke: var(--course);
   stroke-linecap: round;
   stroke-width: 10;
@@ -78,14 +76,14 @@
    inside the SVG, so CSS must not set their own opacity; the (unanimated)
    group only dims the whole layer. */
 .arena-scene__svg > .arena-scene__tracking {
-  opacity: 0.8;
+  opacity: 1;
 }
 
 /* One colour per runner, like GPS tracking tails in a live viewer, muted
    towards the ink so the background scene stays quiet behind the text. */
 .arena-scene__runner {
   --arena-scene-runner: var(--live);
-  color: color-mix(in oklch, var(--arena-scene-runner) 55%, var(--ink-muted));
+  color: color-mix(in oklch, var(--arena-scene-runner) 80%, var(--ink-muted));
 }
 
 .arena-scene__runner--2 {
@@ -108,7 +106,7 @@
 
 .arena-scene__runner-halo {
   fill: currentColor;
-  opacity: 0.18;
+  opacity: 0.3;
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -116,8 +114,8 @@
 .arena-scene__split rect {
   fill: var(--raised);
   stroke: currentColor;
-  stroke-opacity: 0.5;
-  stroke-width: 4;
+  stroke-opacity: 0.8;
+  stroke-width: 5;
 }
 
 .arena-scene__split text {
@@ -128,74 +126,14 @@
 }
 
 .arena-scene__split--loss {
-  color: color-mix(in oklch, var(--live) 60%, var(--ink-muted));
+  color: color-mix(in oklch, var(--live) 85%, var(--ink-muted));
 }
 
 .arena-scene__split--gain {
-  color: color-mix(in oklch, var(--success) 60%, var(--ink-muted));
-}
-
-.arena-scene__captions {
-  --arena-scene-cycle: 9.6s;
-  --arena-scene-slot: 1.6s;
-  color: var(--ink);
-  display: none;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  min-height: 1.25rem;
-  padding-top: 0.5rem;
-}
-
-@media (min-width: 64rem) {
-  .arena-scene__captions {
-    display: grid;
-  }
-}
-
-.arena-scene__caption {
-  grid-area: 1 / 1;
-  opacity: 0;
+  color: color-mix(in oklch, var(--success) 85%, var(--ink-muted));
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .arena-scene__entries,
-  .arena-scene__start,
-  .arena-scene__radio,
-  .arena-scene__finish,
-  .arena-scene__it,
-  .arena-scene__results {
-    animation: arena-scene-phase var(--arena-scene-cycle) ease-in-out infinite;
-  }
-
-  .arena-scene__caption {
-    animation: arena-scene-caption var(--arena-scene-cycle) ease-in-out infinite;
-  }
-
-  .arena-scene__start,
-  .arena-scene__caption:nth-child(2) {
-    animation-delay: var(--arena-scene-slot);
-  }
-
-  .arena-scene__radio,
-  .arena-scene__caption:nth-child(3) {
-    animation-delay: calc(var(--arena-scene-slot) * 2);
-  }
-
-  .arena-scene__finish,
-  .arena-scene__caption:nth-child(4) {
-    animation-delay: calc(var(--arena-scene-slot) * 3);
-  }
-
-  .arena-scene__it,
-  .arena-scene__caption:nth-child(5) {
-    animation-delay: calc(var(--arena-scene-slot) * 4);
-  }
-
-  .arena-scene__results,
-  .arena-scene__caption:nth-child(6) {
-    animation-delay: calc(var(--arena-scene-slot) * 5);
-  }
-
   .arena-scene__runner-halo {
     animation: arena-scene-gps 1.2s ease-out infinite;
   }
@@ -222,51 +160,17 @@
   .arena-scene__tracking {
     display: none;
   }
-
-  .arena-scene__svg > g:not(.arena-scene__forest, .arena-scene__arena) {
-    opacity: 0.6;
-  }
-
-  .arena-scene__captions {
-    display: none !important;
-  }
-}
-
-@keyframes arena-scene-phase {
-  0%,
-  19%,
-  100% {
-    fill: var(--ink-muted);
-    opacity: 0.32;
-  }
-  4%,
-  15% {
-    fill: var(--ink);
-    opacity: 1;
-  }
-}
-
-@keyframes arena-scene-caption {
-  0%,
-  19%,
-  100% {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  4%,
-  15% {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @keyframes arena-scene-wave {
   0%,
   60%,
   100% {
+    fill: var(--ink-muted);
     opacity: 0.15;
   }
   25% {
+    fill: var(--course);
     opacity: 1;
   }
 }
@@ -279,11 +183,11 @@
 
 @keyframes arena-scene-gps {
   from {
-    opacity: 0.3;
+    opacity: 0.55;
     transform: scale(0.4);
   }
   to {
     opacity: 0;
-    transform: scale(1.2);
+    transform: scale(1.6);
   }
 }
