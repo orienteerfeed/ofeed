@@ -2068,15 +2068,7 @@
         "ResultsArchive": "Results archive",
         "ForOrganizers": "For organisers",
         "NoLiveNowHint": "As soon as someone starts, every punch will show up here live.",
-        "NoLiveNowTitle": "The forest is quiet right now.",
-        "Scene": {
-          "Entries": "Entries",
-          "Start": "Start",
-          "Radio": "Radio controls and GPS tracking",
-          "Finish": "Finish",
-          "It": "IT centre",
-          "Results": "Results"
-        }
+        "NoLiveNowTitle": "The forest is quiet right now."
       },
       "Infinite": {
         "LoadingInitial": "Loading events...",

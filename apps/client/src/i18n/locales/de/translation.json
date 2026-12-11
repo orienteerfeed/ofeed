@@ -814,15 +814,7 @@
         "ResultsArchive": "Ergebnisarchiv",
         "ForOrganizers": "Für Veranstalter",
         "NoLiveNowHint": "Sobald jemand startet, sehen Sie hier jeden Stempel live.",
-        "NoLiveNowTitle": "Im Wald ist gerade Ruhe.",
-        "Scene": {
-          "Entries": "Anmeldungen",
-          "Start": "Start",
-          "Radio": "Funkposten und GPS-Tracking",
-          "Finish": "Ziel",
-          "It": "IT-Zentrale",
-          "Results": "Ergebnisse"
-        }
+        "NoLiveNowTitle": "Im Wald ist gerade Ruhe."
       },
       "Infinite": {
         "MapNoCoordinates": "Keine Events mit gültigen Koordinaten sind für die Kartenansicht verfügbar.",

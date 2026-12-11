@@ -2069,15 +2069,7 @@
         "ResultsArchive": "Archivo de resultados",
         "ForOrganizers": "Para organizadores",
         "NoLiveNowHint": "En cuanto alguien salga, verás aquí cada picada en directo.",
-        "NoLiveNowTitle": "El bosque está tranquilo ahora mismo.",
-        "Scene": {
-          "Entries": "Inscripciones",
-          "Start": "Salida",
-          "Radio": "Controles de radio y seguimiento GPS",
-          "Finish": "Meta",
-          "It": "Centro IT",
-          "Results": "Resultados"
-        }
+        "NoLiveNowTitle": "El bosque está tranquilo ahora mismo."
       },
       "Infinite": {
         "LoadingInitial": "Cargando eventos...",

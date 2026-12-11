@@ -117,9 +117,9 @@ changes, so they are out of scope for this change:
   breakpoint the panel background is the original arena drawing, re-composed
   around the text (parts keep their proportions, no overlap with the text)
   without changing the panel size, as a decorative loop (`aria-hidden`, theme
-  colours, lazily loaded): race phases light up in order (entries, start,
-  radio controls, finish, IT centre, results) with a caption, radio controls
-  broadcast, a course overprint joins start, controls and finish over faint
+  colours, lazily loaded): all race phases (entries, start, radio controls,
+  finish, IT centre, results) stay visible without highlighting or captions,
+  radio controls broadcast, a course overprint joins start, controls and finish over faint
   contours, and differently coloured GPS-tracked runners start at an interval
   in a loop, wander between controls but pass through each one, and pop a
   split bubble (loss/gain) at every control and the finish. The scene is

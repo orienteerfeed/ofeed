@@ -294,7 +294,7 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
     const scene = await within(livePanel).findByTestId('arena-scene');
     expect(scene.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    expect(livePanel.querySelectorAll('.arena-scene__caption')).toHaveLength(6);
+    expect(livePanel.querySelector('.arena-scene__captions')).toBeNull();
     consoleError.mockRestore();
   });
 
