@@ -21,6 +21,9 @@ and this project adheres to
   cumulative finish time to the finish leg. Split tooltips share one layout
   with the loss to the fastest or leader (or the lead over the next) and the
   loss or lead against your favourites who ran the same controls.
+- Keep every phase of the home page arena scene visible instead of
+  highlighting them in turn, drop the rotating phase captions and make the GPS
+  runners, course, radio waves and split bubbles more pronounced.
 - Redesign the whole client with the "Split" visual identity: design tokens and
   Archivo font, new app shell with bottom navigation, landing page, event
   discovery, event detail, results and splits, account, organizer and admin

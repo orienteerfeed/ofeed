@@ -2075,15 +2075,7 @@
         "ResultsArchive": "Archiv výsledků",
         "ForOrganizers": "Pro organizátory",
         "NoLiveNowHint": "Jakmile někdo vyběhne, uvidíte tu každé ražení živě.",
-        "NoLiveNowTitle": "V lese je teď klid.",
-        "Scene": {
-          "Entries": "Přihlášky",
-          "Start": "Start",
-          "Radio": "Rádiové kontroly a GPS tracking",
-          "Finish": "Cíl",
-          "It": "IT centrum",
-          "Results": "Výsledky"
-        }
+        "NoLiveNowTitle": "V lese je teď klid."
       },
       "Infinite": {
         "LoadingInitial": "Načítám akce...",

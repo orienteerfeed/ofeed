@@ -2214,15 +2214,7 @@
         "ResultsArchive": "Resultatarkiv",
         "ForOrganizers": "För arrangörer",
         "NoLiveNowHint": "Så fort någon startar ser du varje stämpling här live.",
-        "NoLiveNowTitle": "Det är lugnt i skogen just nu.",
-        "Scene": {
-          "Entries": "Anmälningar",
-          "Start": "Start",
-          "Radio": "Radiokontroller och GPS-spårning",
-          "Finish": "Mål",
-          "It": "IT-center",
-          "Results": "Resultat"
-        }
+        "NoLiveNowTitle": "Det är lugnt i skogen just nu."
       },
       "Infinite": {
         "MapNoCoordinates": "Det finns inga t�vlingar med giltiga koordinater f�r kartvyn.",

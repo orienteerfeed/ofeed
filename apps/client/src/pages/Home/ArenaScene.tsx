@@ -7,16 +7,6 @@ import sceneMarkup from './arena-scene.svg?raw';
 import './ArenaScene.css';
 import { QuietForestText } from './QuietForestText';
 
-/** Race phases in the order the scene highlights them. */
-export const ARENA_SCENE_STEPS = [
-  'Entries',
-  'Start',
-  'Radio',
-  'Finish',
-  'It',
-  'Results',
-] as const;
-
 interface ArenaSceneProps {
   t: TFunction;
 }
@@ -26,11 +16,11 @@ const CONTOURS = buildContours('ofeed-arena-scene');
 
 /**
  * LIVE panel content when nothing is running: the original OFeed arena
- * drawing, re-composed around the panel text, as a quiet loop. Race phases
- * light up one after another (entries → start → radio controls → finish →
- * IT centre → results) with a caption under the text, and radio controls
- * broadcast. Desktop only (the panel then has a fixed row height); static
- * when the user prefers reduced motion. Loaded lazily.
+ * drawing, re-composed around the panel text, as a quiet loop. Every race
+ * phase (entries, start, radio controls, finish, IT centre, results) stays
+ * visible; only the radio controls broadcast and GPS-tracked runners move.
+ * Desktop only (the panel then has a fixed row height); static when the user
+ * prefers reduced motion. Loaded lazily.
  */
 export default function ArenaScene({ t }: ArenaSceneProps) {
   return (
@@ -59,15 +49,7 @@ export default function ArenaScene({ t }: ArenaSceneProps) {
         data-testid="arena-scene"
         dangerouslySetInnerHTML={{ __html: sceneMarkup }}
       />
-      <QuietForestText t={t}>
-        <p className="arena-scene__captions" aria-hidden="true">
-          {ARENA_SCENE_STEPS.map(step => (
-            <span key={step} className="arena-scene__caption">
-              {t(`Pages.Home.Hero.Scene.${step}`)}
-            </span>
-          ))}
-        </p>
-      </QuietForestText>
+      <QuietForestText t={t} />
     </>
   );
 }
