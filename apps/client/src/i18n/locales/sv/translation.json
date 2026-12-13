@@ -2578,7 +2578,9 @@
         "FormError": {
           "blocked": "Ta bort filerna som markerats ovan innan du skickar.",
           "total": "Bilagorna tillsammans är större än {{size}} MB.",
-          "count": "Högst {{count}} filer får bifogas, skärmdumpen inräknad."
+          "count": "Högst {{count}} filer får bifogas, skärmdumpen inräknad.",
+          "screenshotExport": "Skärmbilden kunde inte exporteras. Försök igen eller ta bort den innan du skickar.",
+          "screenshotSize": "Skärmbilden överstiger {{fileSize}} MB. Ta bort den eller välj en mindre bild innan du skickar."
         }
       },
       "Screenshot": {
@@ -2599,7 +2601,7 @@
       },
       "Technical": {
         "Label": "Bifoga tekniska uppgifter",
-        "Summary": "Sidadress {{route}}, OFeed-version {{version}}, webbläsare, fönsterstorlek {{width}} × {{height}}, språk {{locale}}, tema."
+        "Summary": "Vy {{route}}, OFeed-version {{version}}, webbläsare, fönsterstorlek {{width}} × {{height}}, språk {{locale}}, tema."
       },
       "Email": {
         "Label": "E-post för svar",

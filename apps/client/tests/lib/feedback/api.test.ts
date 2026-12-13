@@ -18,7 +18,7 @@ const submission = {
   message: 'A long enough message',
   email: 'a@b.cz',
   consent: true as const,
-  technicalData: { route: '/x', locale: 'cs' },
+  technicalData: { route: 'events' as const, locale: 'cs' },
 };
 
 const fetchMock = vi.fn();
@@ -44,7 +44,7 @@ describe('buildFeedbackFormData', () => {
     expect(body.get('consent')).toBe('true');
     expect(body.get('cf-turnstile-response')).toBe('tok');
     expect(JSON.parse(String(body.get('technicalData')))).toEqual({
-      route: '/x',
+      route: 'events' as const,
       locale: 'cs',
     });
     expect(body.getAll('files')).toHaveLength(2);
@@ -71,6 +71,7 @@ describe('submitFeedback', () => {
     expect(init.method).toBe('POST');
     expect(init.body).toBeInstanceOf(FormData);
     expect(init.headers).toBeUndefined();
+    expect(init.referrerPolicy).toBe('no-referrer');
   });
 
   it.each([

@@ -44,6 +44,7 @@ import {
   FEEDBACK_LIMITS,
   FEEDBACK_TYPES,
   feedbackSubmissionSchema,
+  type FeedbackScreen,
   type FeedbackType,
 } from '@repo/shared';
 import { useForm } from '@tanstack/react-form';
@@ -64,8 +65,8 @@ export type FeedbackFormVariant = 'page' | 'dialog' | 'sheet';
 
 export interface FeedbackFormProps {
   variant: FeedbackFormVariant;
-  /** Route path the report is about (no query or hash). */
-  route: string;
+  /** Static screen label the report is about. */
+  route: FeedbackScreen;
   initialType?: FeedbackType | undefined;
   /** Closes the surrounding dialog/sheet. */
   onClose?: (() => void) | undefined;
@@ -202,7 +203,7 @@ export function FeedbackForm({
   const [captureNotice, setCaptureNotice] = useState<CaptureNotice>(null);
   const [capturing, setCapturing] = useState(false);
   const [attachmentsError, setAttachmentsError] = useState<
-    'blocked' | 'total' | 'count' | null
+    'blocked' | 'total' | 'count' | 'screenshotExport' | 'screenshotSize' | null
   >(null);
   const [verifyHint, setVerifyHint] = useState(false);
   const [serverError, setServerError] = useState<FeedbackSubmitError | null>(
@@ -248,7 +249,22 @@ export function FeedbackForm({
       });
       if (!parsed.success) return; // field validators already show the reasons
 
-      const shot = screenshot ? await editorRef.current?.exportFile() : null;
+      let shot: File | null = null;
+      if (screenshot) {
+        try {
+          shot = (await editorRef.current?.exportFile()) ?? null;
+        } catch {
+          // Treat failed canvas encoding like a null export. Keep the edits.
+        }
+        if (!shot?.size) {
+          setAttachmentsError('screenshotExport');
+          return;
+        }
+        if (shot.size > FEEDBACK_LIMITS.maxFileBytes) {
+          setAttachmentsError('screenshotSize');
+          return;
+        }
+      }
       const files = [...(shot ? [shot] : []), ...items.map(item => item.file)];
       if (files.length > FEEDBACK_LIMITS.maxFiles) {
         setAttachmentsError('count');
@@ -383,7 +399,7 @@ export function FeedbackForm({
     if (!config.FEEDBACK_EMAIL) return null;
     const params = new URLSearchParams();
     params.set('subject', title || t('Pages.Report.Dialog.Title'));
-    params.set('body', `${message}\n\n${route}`.trim());
+    params.set('body', message.trim());
     // URLSearchParams encodes spaces as '+', which mailto clients show literally.
     return `mailto:${config.FEEDBACK_EMAIL}?${params.toString().replace(/\+/g, '%20')}`;
   };
@@ -536,7 +552,10 @@ export function FeedbackForm({
             <ScreenshotEditor
               ref={editorRef}
               source={screenshot}
-              onRemove={() => setScreenshot(null)}
+              onRemove={() => {
+                setScreenshot(null);
+                setAttachmentsError(null);
+              }}
             />
           </div>
         ) : null}
@@ -632,6 +651,7 @@ export function FeedbackForm({
             {t(`Pages.Report.Attachments.FormError.${attachmentsError}`, {
               count: FEEDBACK_LIMITS.maxFiles,
               size: FEEDBACK_LIMITS.maxTotalBytes / (1024 * 1024),
+              fileSize: FEEDBACK_LIMITS.maxFileBytes / (1024 * 1024),
             })}
           </p>
         ) : null}

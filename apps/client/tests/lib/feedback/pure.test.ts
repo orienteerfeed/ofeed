@@ -26,7 +26,7 @@ import {
 import {
   appVersion,
   collectTechnicalData,
-  sanitizeRoute,
+  feedbackScreenForRouteId,
 } from '@/lib/feedback/technicalData';
 import {
   fieldErrorParams,
@@ -105,9 +105,16 @@ describe('attachments', () => {
 });
 
 describe('technical data', () => {
-  it('strips query and hash from the route', () => {
-    expect(sanitizeRoute('/e/1?token=abc#x')).toBe('/e/1');
-    expect(sanitizeRoute('/' + 'a'.repeat(300))).toHaveLength(200);
+  it('derives only fixed screen labels from route IDs', () => {
+    expect(feedbackScreenForRouteId('/auth/reset-password/$token')).toBe(
+      'auth'
+    );
+    expect(feedbackScreenForRouteId('/events/$eventId/settings')).toBe(
+      'events'
+    );
+    expect(feedbackScreenForRouteId('/')).toBe('home');
+    expect(feedbackScreenForRouteId('/unrecognized')).toBe('other');
+    expect(feedbackScreenForRouteId(undefined)).toBe('other');
   });
 
   afterEach(() => vi.unstubAllGlobals());
@@ -115,14 +122,14 @@ describe('technical data', () => {
   it('collects only the allowed fields', () => {
     vi.stubGlobal('__APP_VERSION__', '1.2.3');
     const data = collectTechnicalData({
-      route: '/events/1?secret=1',
+      route: 'events',
       locale: 'cs',
       theme: 'dark',
     });
     expect(Object.keys(data).sort()).toEqual(
       ['appVersion', 'locale', 'route', 'theme', 'userAgent', 'viewport'].sort()
     );
-    expect(data.route).toBe('/events/1');
+    expect(data.route).toBe('events');
     expect(data.appVersion).toBe('1.2.3');
     expect(data.theme).toBe('dark');
     expect(data.viewport?.width).toBe(window.innerWidth);
@@ -130,7 +137,7 @@ describe('technical data', () => {
 
   it('omits an unknown theme and a missing app version', () => {
     const data = collectTechnicalData({
-      route: '/',
+      route: 'home',
       locale: 'en',
       theme: 'sepia',
     });

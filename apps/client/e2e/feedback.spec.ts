@@ -180,7 +180,7 @@ test.describe('Report form', () => {
     expect(body).toContain('e2e-turnstile-token');
     expect(body).toMatch(/name="files"; filename="console\.log"/);
     expect(body).toContain('name="technicalData"');
-    expect(body).toContain('"route":"/report"');
+    expect(body).toContain('"route":"report"');
     expect(body).not.toContain('"userId"');
 
     await expect(
@@ -302,7 +302,7 @@ test.describe('Report form', () => {
     );
   });
 
-  test('desktop footer opens the dialog with the current route', async ({
+  test('desktop footer opens the dialog with a fixed screen label', async ({
     page,
   }) => {
     await page.setViewportSize(DESKTOP);
@@ -316,7 +316,7 @@ test.describe('Report form', () => {
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(page).toHaveURL(/\/roadmap$/);
-    await expect(dialog.getByText('Adresa stránky /roadmap')).toBeVisible();
+    await expect(dialog.getByText('Obrazovka roadmap')).toBeVisible();
   });
 
   test('mobile opens a bottom sheet from the footer', async ({ page }) => {

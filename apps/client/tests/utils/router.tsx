@@ -17,6 +17,7 @@ const KNOWN_PATHS = [
   '/auth/signin',
   '/auth/signup',
   '/auth/forgot-password',
+  '/auth/reset-password/$token',
   '/my-events',
   '/notifications',
   '/profile',

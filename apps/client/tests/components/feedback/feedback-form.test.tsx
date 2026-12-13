@@ -89,7 +89,7 @@ function renderForm(
   });
   return renderWithRouter(
     <QueryClientProvider client={client}>
-      <FeedbackForm variant="page" route="/events/e1" {...props} />
+      <FeedbackForm variant="page" route="events" {...props} />
     </QueryClientProvider>,
     { initialPath: '/about' }
   );
@@ -210,8 +210,8 @@ describe('submit', () => {
     expect(payload.turnstileToken).toBe('tok');
   });
 
-  it('adds opt-in technical data with a clean route', async () => {
-    await renderForm({ route: '/events/e1?token=secret#x' });
+  it('adds opt-in technical data with a fixed screen label', async () => {
+    await renderForm({ route: 'events' });
     await fillValid();
     fireEvent.click(
       screen.getByRole('checkbox', { name: /Include technical data/ })
@@ -219,9 +219,8 @@ describe('submit', () => {
     send();
     await waitFor(() => expect(mocks.submit).toHaveBeenCalled());
     const data = mocks.submit.mock.calls[0]?.[0].submission.technicalData;
-    expect(data.route).toBe('/events/e1');
+    expect(data.route).toBe('events');
     expect(data.theme).toBe('dark');
-    expect(JSON.stringify(data)).not.toContain('secret');
   });
 
   it('disables the button while pending (no double submit)', async () => {
@@ -450,6 +449,48 @@ describe('screenshot', () => {
     expect(mocks.submit.mock.calls[0]?.[0].files).toHaveLength(2);
   });
 
+  it.each(['null', 'throw'] as const)(
+    'keeps the form and does not send if export returns %s',
+    async mode => {
+      mocks.capture.mockResolvedValue({
+        status: 'ok',
+        canvas: document.createElement('canvas'),
+      });
+      if (mode === 'null') mocks.exportFile.mockResolvedValue(null);
+      else mocks.exportFile.mockRejectedValue(new Error('encoding failed'));
+      await renderForm();
+      await fillValid();
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Take a screenshot' })
+      );
+      await screen.findByTestId('editor');
+      send();
+      expect(await screen.findByText(/could not be exported/)).toBeVisible();
+      expect(screen.getByTestId('editor')).toBeVisible();
+      expect(mocks.submit).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByText('remove-shot'));
+      expect(screen.queryByText(/could not be exported/)).toBeNull();
+      send();
+      await waitFor(() => expect(mocks.submit).toHaveBeenCalledOnce());
+      expect(mocks.submit.mock.calls[0]?.[0].files).toEqual([]);
+    }
+  );
+
+  it('does not send a screenshot that exceeds the per-file limit', async () => {
+    mocks.capture.mockResolvedValue({
+      status: 'ok',
+      canvas: document.createElement('canvas'),
+    });
+    mocks.exportFile.mockResolvedValue(png('large.png', 8 * 1024 * 1024 + 1));
+    await renderForm();
+    await fillValid();
+    fireEvent.click(screen.getByRole('button', { name: 'Take a screenshot' }));
+    await screen.findByTestId('editor');
+    send();
+    expect(await screen.findByText(/screenshot exceeds 8 MB/)).toBeVisible();
+    expect(mocks.submit).not.toHaveBeenCalled();
+  });
+
   it('removes the screenshot', async () => {
     mocks.capture.mockResolvedValue({
       status: 'ok',
@@ -540,7 +581,7 @@ describe('spam check', () => {
     );
     const href = link.getAttribute('href') ?? '';
     expect(href.startsWith('mailto:help@example.test?')).toBe(true);
-    expect(href).toContain('%2Fevents%2Fe1');
+    expect(new URL(href).searchParams.get('body')).toBe('');
   });
 
   it('links to GitHub issues when no mailbox is configured', async () => {

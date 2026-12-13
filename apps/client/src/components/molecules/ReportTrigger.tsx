@@ -1,4 +1,5 @@
 import { Button, type ButtonProps } from '@/components/ui/button';
+import { feedbackScreenForRouteId } from '@/lib/feedback/technicalData';
 import { PATHNAMES } from '@/lib/paths/pathnames';
 import { useReportDialogStore } from '@/stores/report-dialog-store';
 import type { FeedbackType } from '@repo/shared';
@@ -29,7 +30,9 @@ export function ReportTrigger({
   className,
   onOpen,
 }: ReportTriggerProps) {
-  const pathname = useRouterState({ select: state => state.location.pathname });
+  const screen = useRouterState({
+    select: state => feedbackScreenForRouteId(state.matches.at(-1)?.routeId),
+  });
   const hostMounted = useReportDialogStore(state => state.hostMounted);
   const open = useReportDialogStore(state => state.open);
 
@@ -38,14 +41,15 @@ export function ReportTrigger({
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
     if (!hostMounted || modified || event.button !== 0) return;
     event.preventDefault();
-    open({ route: pathname, type });
+    open({ route: screen, type });
     onOpen?.();
   };
 
   const link = (
     <Link
       {...PATHNAMES.report()}
-      search={{ from: pathname, type }}
+      search={{ from: screen, type }}
+      referrerPolicy="no-referrer"
       onClick={handleClick}
       className={variant === 'plain' ? className : undefined}
     >

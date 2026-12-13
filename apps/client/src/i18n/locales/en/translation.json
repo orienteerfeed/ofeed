@@ -2578,7 +2578,9 @@
         "FormError": {
           "blocked": "Remove the files marked above before sending.",
           "total": "The attachments together are larger than {{size}} MB.",
-          "count": "At most {{count}} files can be attached, including the screenshot."
+          "count": "At most {{count}} files can be attached, including the screenshot.",
+          "screenshotExport": "The screenshot could not be exported. Retry or remove it before sending.",
+          "screenshotSize": "The screenshot exceeds {{fileSize}} MB. Remove it or choose a smaller image before sending."
         }
       },
       "Screenshot": {
@@ -2599,7 +2601,7 @@
       },
       "Technical": {
         "Label": "Include technical data",
-        "Summary": "Page address {{route}}, OFeed version {{version}}, browser, window size {{width}} × {{height}}, language {{locale}}, theme."
+        "Summary": "Screen {{route}}, OFeed version {{version}}, browser, window size {{width}} × {{height}}, language {{locale}}, theme."
       },
       "Email": {
         "Label": "E-mail for the reply",

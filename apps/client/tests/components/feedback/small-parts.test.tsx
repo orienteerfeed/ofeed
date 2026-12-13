@@ -40,7 +40,7 @@ const { useReportDialogStore } = await import('@/stores/report-dialog-store');
 const reset = () =>
   useReportDialogStore.setState({
     isOpen: false,
-    route: '/',
+    route: 'home',
     type: 'bug',
     hostMounted: false,
   });
@@ -53,13 +53,13 @@ afterEach(reset);
 describe('report dialog store', () => {
   it('opens with a route and type, then closes', () => {
     const { open, close } = useReportDialogStore.getState();
-    open({ route: '/e/1' });
+    open({ route: 'events' });
     expect(useReportDialogStore.getState()).toMatchObject({
       isOpen: true,
-      route: '/e/1',
+      route: 'events',
       type: 'bug',
     });
-    open({ route: '/x', type: 'feature' });
+    open({ route: 'other', type: 'feature' });
     expect(useReportDialogStore.getState().type).toBe('feature');
     close();
     expect(useReportDialogStore.getState().isOpen).toBe(false);
@@ -159,14 +159,26 @@ describe('ReportTrigger', () => {
       { initialPath: '/about' }
     );
     const link = screen.getByRole('link', { name: 'Report' });
-    expect(link).toHaveAttribute('href', '/report?from=%2Fabout&type=feature');
+    expect(link).toHaveAttribute('href', '/report?from=about&type=feature');
     fireEvent.click(link);
     expect(useReportDialogStore.getState()).toMatchObject({
       isOpen: true,
-      route: '/about',
+      route: 'about',
       type: 'feature',
     });
     expect(onOpen).toHaveBeenCalled();
+  });
+
+  it('puts only a screen label into links and dialog context on token routes', async () => {
+    useReportDialogStore.setState({ hostMounted: true });
+    await renderWithRouter(<ReportTrigger>Report</ReportTrigger>, {
+      initialPath: '/auth/reset-password/synthetic-value',
+    });
+    const link = screen.getByRole('link', { name: 'Report' });
+    expect(link).toHaveAttribute('href', '/report?from=auth&type=bug');
+    expect(link).toHaveAttribute('referrerpolicy', 'no-referrer');
+    fireEvent.click(link);
+    expect(useReportDialogStore.getState().route).toBe('auth');
   });
 
   it('falls back to the /report link without a host or with a modifier key', async () => {
@@ -198,11 +210,11 @@ describe('ReportDialogHost', () => {
 
   it('shows a dialog on desktop with the route and type', () => {
     render(<ReportDialogHost />);
-    useReportDialogStore.getState().open({ route: '/e/1', type: 'contact' });
+    useReportDialogStore.getState().open({ route: 'events', type: 'contact' });
     return screen.findByRole('dialog').then(dialog => {
       expect(dialog).toHaveTextContent('Report a bug or write to us');
       expect(screen.getByTestId('form')).toHaveTextContent(
-        'dialog|/e/1|contact'
+        'dialog|events|contact'
       );
       fireEvent.click(screen.getByText('close-form'));
       expect(useReportDialogStore.getState().isOpen).toBe(false);
@@ -212,9 +224,9 @@ describe('ReportDialogHost', () => {
   it('shows a bottom sheet on mobile', async () => {
     mobile.value = true;
     render(<ReportDialogHost />);
-    useReportDialogStore.getState().open({ route: '/', type: 'bug' });
+    useReportDialogStore.getState().open({ route: 'home', type: 'bug' });
     await screen.findByRole('dialog');
-    expect(screen.getByTestId('form')).toHaveTextContent('sheet|/|bug');
+    expect(screen.getByTestId('form')).toHaveTextContent('sheet|home|bug');
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
     await vi.waitFor(() =>
       expect(useReportDialogStore.getState().isOpen).toBe(false)
@@ -224,7 +236,7 @@ describe('ReportDialogHost', () => {
 
 describe('ReportPage', () => {
   it('renders the page copy and the form with the origin route', async () => {
-    await renderWithRouter(<ReportPage from="/events/e1" type="feature" />, {
+    await renderWithRouter(<ReportPage from="events" type="feature" />, {
       initialPath: '/report',
     });
     expect(
@@ -233,9 +245,7 @@ describe('ReportPage', () => {
         name: 'Report a bug or write to us',
       })
     ).toBeVisible();
-    expect(screen.getByTestId('form')).toHaveTextContent(
-      'page|/events/e1|feature'
-    );
+    expect(screen.getByTestId('form')).toHaveTextContent('page|events|feature');
     expect(screen.getByRole('link', { name: /Roadmap/ })).toHaveAttribute(
       'href',
       '/roadmap'
@@ -247,8 +257,8 @@ describe('ReportPage', () => {
     expect(screen.getByText('Privacy')).toBeVisible();
   });
 
-  it('defaults the route to /report', async () => {
+  it('defaults the screen label to report', async () => {
     await renderWithRouter(<ReportPage />, { initialPath: '/report' });
-    expect(screen.getByTestId('form')).toHaveTextContent('page|/report|');
+    expect(screen.getByTestId('form')).toHaveTextContent('page|report|');
   });
 });

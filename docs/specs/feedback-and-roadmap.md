@@ -16,7 +16,7 @@ Visitors see what is being built and can report a bug, suggest a feature or cont
 
 ## Feedback form
 
-Route `/report` (page) and a dialog/sheet opened from the footer, user menu and 404/error pages with the current route attached.
+Route `/report` (page) and a dialog/sheet opened from the footer, user menu and 404/error pages with a fixed screen label.
 
 Fields: type (`bug` | `feature` | `contact`), title (3-120), message (10-4000), attachments, screenshot, optional technical data (checkbox, default off), e-mail (required, because replies go by e-mail; prefilled for signed-in users), consent checkbox (required), Turnstile token.
 
@@ -31,7 +31,7 @@ Signed-in users: the user id is **not** sent. Only the e-mail field, which they 
 
 ### Technical data (opt-in)
 
-App version, route path without query string or hash, user agent, locale, viewport size, theme. Never tokens, cookies, local storage, user id or request payloads.
+App version, an allowlisted screen label, never the visited URL or its parameters, user agent, locale, viewport size, theme. Never tokens, cookies, local storage, user id or request payloads.
 
 ## API
 
@@ -60,7 +60,7 @@ Order: rate limit, Turnstile `siteverify` (server-side, with the visitor IP), sc
 
 ### Discord message
 
-One embed: type (colour), title, message (truncated to Discord limits with "(truncated)"), reporter e-mail, route, app version, optional technical data, attachment count; files attached to the same message. Limits verified in the Discord docs on 2026-12-05: `content` 2000, up to 10 embeds, embed title 256, description 4096, up to 25 fields, field name 256 and value 1024, 6000 characters across one embed. The docs state no maximum attachment count per message; our cap of 5 stays below any plausible limit. Requests use `payload_json` plus `files[n]` and `allowed_mentions: { parse: [] }`.
+One embed: type (colour), title, message (truncated to Discord limits with "(truncated)"), reporter e-mail, opt-in screen label and app version, optional technical data, attachment count; files attached to the same message. Limits verified in the Discord docs on 2026-12-05: `content` 2000, up to 10 embeds, embed title 256, description 4096, up to 25 fields, field name 256 and value 1024, 6000 characters across one embed. The docs state no maximum attachment count per message; our cap of 5 stays below any plausible limit. Requests use `payload_json` plus `files[n]` and `allowed_mentions: { parse: [] }`.
 
 Server env keys: `TURNSTILE_SECRET_KEY`, `DISCORD_FEEDBACK_WEBHOOK_URL` (must be an `https://discord.com/api/webhooks/...` URL), `FEEDBACK_RATE_LIMIT_HOURLY`, `FEEDBACK_RATE_LIMIT_DAILY`, `GITHUB_ROADMAP_OWNER`, `GITHUB_ROADMAP_REPO` (defaults `orienteerfeed`/`ofeed`), optional `GITHUB_ROADMAP_TOKEN` (Vault). The roadmap request sends `X-GitHub-Api-Version: 2022-11-28` (supported until 2028-03-10 per GitHub docs; `2026-03-10` also exists), honours `x-ratelimit-*` and `retry-after` (no refetch before reset) and returns `results.data` = `roadmapResponseSchema`.
 
@@ -82,7 +82,7 @@ Replies are written manually by the team to the reporter's e-mail (the e-mail is
 - No milestones: empty state per column.
 - Screenshot permission denied or unsupported: file picker fallback, form still works.
 - One of several files rejected: nothing is sent; the user sees which file failed.
-- Turnstile fails to load (blocker): the form explains that the check could not load and offers a mailto fallback.
+- Turnstile fails to load (blocker): the form explains that the check could not load and offers a mailto fallback without automatic diagnostics.
 - Double submit: submit button disabled while pending.
 
 ## Tests

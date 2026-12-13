@@ -149,6 +149,7 @@ export async function submitFeedback(payload: FeedbackPayload): Promise<void> {
   try {
     response = await fetch(`${config.BASE_API_URL}${ENDPOINTS.feedback()}`, {
       method: 'POST',
+      referrerPolicy: 'no-referrer',
       body: buildFeedbackFormData(payload),
     });
   } catch {

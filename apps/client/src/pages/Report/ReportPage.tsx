@@ -1,6 +1,6 @@
 import { FeedbackForm } from '@/components/organisms/FeedbackForm';
 import { PATHNAMES } from '@/lib/paths/pathnames';
-import type { FeedbackType } from '@repo/shared';
+import type { FeedbackScreen, FeedbackType } from '@repo/shared';
 import { Link } from '@tanstack/react-router';
 import {
   BookOpen,
@@ -14,8 +14,8 @@ import { MainPageLayout } from '../../templates/MainPageLayout';
 import { buildLocalizedDocsUrl } from '@/lib/paths/externalLinks';
 
 export interface ReportPageProps {
-  /** Route path the visitor came from. */
-  from?: string | undefined;
+  /** Static screen label the visitor came from. */
+  from?: FeedbackScreen | undefined;
   type?: FeedbackType | undefined;
 }
 
@@ -25,7 +25,7 @@ const eyebrowClass =
 export const ReportPage = ({ from, type }: ReportPageProps) => {
   const { t, i18n } = useTranslation();
   const docsUrl = buildLocalizedDocsUrl(i18n.resolvedLanguage ?? i18n.language);
-  const route = from ?? PATHNAMES.report().to;
+  const route = from ?? 'report';
 
   const infoItems: ReadonlyArray<{
     key: 'Where' | 'Roadmap' | 'Docs' | 'Privacy';

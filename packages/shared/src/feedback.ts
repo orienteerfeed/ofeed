@@ -12,7 +12,6 @@ export const FEEDBACK_LIMITS = {
   // Discord rejects a request above 25 MiB; leave headroom for the fields.
   maxTotalBytes: 20 * 1024 * 1024,
   filenameMax: 100,
-  routeMax: 200,
 } as const;
 
 export const FEEDBACK_TYPES = ['bug', 'feature', 'contact'] as const;
@@ -30,15 +29,18 @@ export const FEEDBACK_ATTACHMENT_TYPES = [
 ] as const;
 export type FeedbackAttachmentType = (typeof FEEDBACK_ATTACHMENT_TYPES)[number];
 
+// Static screen labels only: never accept a visited pathname or URL.
+export const FEEDBACK_SCREENS = [
+  'home', 'events', 'auth', 'account', 'organizer', 'admin',
+  'checkout', 'about', 'roadmap', 'report', 'other',
+] as const;
+export const feedbackScreenSchema = z.enum(FEEDBACK_SCREENS);
+export type FeedbackScreen = z.infer<typeof feedbackScreenSchema>;
+
 /** Opt-in technical data. Never tokens, cookies, storage, user id or payloads. */
 export const feedbackTechnicalDataSchema = z.object({
   appVersion: z.string().trim().max(40).optional(),
-  route: z
-    .string()
-    .trim()
-    .max(FEEDBACK_LIMITS.routeMax)
-    .refine(value => !/[?#]/.test(value), 'Route must not contain a query string or hash')
-    .optional(),
+  route: feedbackScreenSchema.optional(),
   userAgent: z.string().trim().max(300).optional(),
   locale: z.string().trim().max(20).optional(),
   viewport: z

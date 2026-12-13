@@ -2579,7 +2579,9 @@
         "FormError": {
           "blocked": "Quita los archivos marcados arriba antes de enviar.",
           "total": "Los adjuntos juntos superan {{size}} MB.",
-          "count": "Como máximo {{count}} archivos, incluida la captura."
+          "count": "Como máximo {{count}} archivos, incluida la captura.",
+          "screenshotExport": "No se pudo exportar la captura. Vuelve a intentarlo o elimínala antes de enviar.",
+          "screenshotSize": "La captura supera los {{fileSize}} MB. Elimínala o elige una imagen más pequeña antes de enviar."
         }
       },
       "Screenshot": {
@@ -2600,7 +2602,7 @@
       },
       "Technical": {
         "Label": "Adjuntar datos técnicos",
-        "Summary": "Dirección de la página {{route}}, versión de OFeed {{version}}, navegador, tamaño de ventana {{width}} × {{height}}, idioma {{locale}}, tema."
+        "Summary": "Pantalla {{route}}, versión de OFeed {{version}}, navegador, tamaño de ventana {{width}} × {{height}}, idioma {{locale}}, tema."
       },
       "Email": {
         "Label": "Correo para la respuesta",

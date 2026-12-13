@@ -2583,7 +2583,9 @@
         "FormError": {
           "blocked": "Před odesláním odeberte soubory označené výše.",
           "total": "Přílohy dohromady přesahují {{size}} MB.",
-          "count": "Lze přiložit nejvýše {{count}} souborů včetně snímku obrazovky."
+          "count": "Lze přiložit nejvýše {{count}} souborů včetně snímku obrazovky.",
+          "screenshotExport": "Snímek obrazovky se nepodařilo uložit. Zkus to znovu nebo ho před odesláním odeber.",
+          "screenshotSize": "Snímek obrazovky přesahuje {{fileSize}} MB. Před odesláním ho odeber nebo zvol menší obrázek."
         }
       },
       "Screenshot": {
@@ -2604,7 +2606,7 @@
       },
       "Technical": {
         "Label": "Přiložit technické údaje",
-        "Summary": "Adresa stránky {{route}}, verze OFeed {{version}}, prohlížeč, velikost okna {{width}} × {{height}}, jazyk {{locale}}, motiv."
+        "Summary": "Obrazovka {{route}}, verze OFeed {{version}}, prohlížeč, velikost okna {{width}} × {{height}}, jazyk {{locale}}, motiv."
       },
       "Email": {
         "Label": "E-mail pro odpověď",

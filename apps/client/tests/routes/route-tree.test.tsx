@@ -142,10 +142,10 @@ afterEach(() => {
 });
 
 describe('report route', () => {
-  it('passes a sanitized origin route and type to the page', async () => {
-    await visit('/report?from=/events/e1&type=feature');
+  it('passes only an allowlisted screen label and type to the page', async () => {
+    await visit('/report?from=events&type=feature');
     expect((await renderedPage()).props).toEqual({
-      from: '/events/e1',
+      from: 'events',
       type: 'feature',
     });
   });
@@ -153,10 +153,15 @@ describe('report route', () => {
   it.each([
     '/report?from=//evil.example&type=spam',
     '/report?from=https://evil.example',
-  ])('drops an external origin and an unknown type (%s)', async path => {
-    await visit(path);
-    expect((await renderedPage()).props).toEqual({});
-  });
+    '/report?from=%2Fauth%2Freset-password%2Fsynthetic-value',
+    '/report?from=unrecognized-screen',
+  ])(
+    'drops raw paths, unknown screen labels and unsupported report types (%s)',
+    async path => {
+      await visit(path);
+      expect((await renderedPage()).props).toEqual({});
+    }
+  );
 });
 
 describe('route tree', () => {

@@ -1835,7 +1835,9 @@
         "FormError": {
           "blocked": "Retirez les fichiers signalés ci-dessus avant l'envoi.",
           "total": "Les pièces jointes dépassent ensemble {{size}} Mo.",
-          "count": "{{count}} fichiers au maximum, capture d'écran comprise."
+          "count": "{{count}} fichiers au maximum, capture d'écran comprise.",
+          "screenshotExport": "Impossible d’exporter la capture d’écran. Réessaie ou retire-la avant l’envoi.",
+          "screenshotSize": "La capture d’écran dépasse {{fileSize}} Mo. Retire-la ou choisis une image plus petite avant l’envoi."
         }
       },
       "Screenshot": {
@@ -1856,7 +1858,7 @@
       },
       "Technical": {
         "Label": "Joindre les données techniques",
-        "Summary": "Adresse de la page {{route}}, version d'OFeed {{version}}, navigateur, taille de fenêtre {{width}} × {{height}}, langue {{locale}}, thème."
+        "Summary": "Écran {{route}}, version d'OFeed {{version}}, navigateur, taille de fenêtre {{width}} × {{height}}, langue {{locale}}, thème."
       },
       "Email": {
         "Label": "E-mail pour la réponse",

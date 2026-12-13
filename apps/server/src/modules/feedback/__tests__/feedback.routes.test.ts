@@ -130,7 +130,7 @@ describe('POST /rest/v1/feedback', () => {
   });
 
   it('truncates to Discord limits with "(truncated)"', async () => {
-    const technicalData = JSON.stringify({ userAgent: 'u'.repeat(300), route: '/r' });
+    const technicalData = JSON.stringify({ userAgent: 'u'.repeat(300), route: 'report' });
     await post(
       form({
         title: 'T'.repeat(FEEDBACK_LIMITS.titleMax),
@@ -202,11 +202,12 @@ describe('POST /rest/v1/feedback', () => {
       expect(discordCall()).toBeUndefined();
     });
 
-    it('400 for malformed technicalData JSON and a technicalData route with a query string', async () => {
+    it('rejects malformed technicalData and raw paths before Discord delivery', async () => {
       expect((await post(form({ technicalData: '{nope' }))).status).toBe(400);
       expect(
-        (await post(form({ technicalData: JSON.stringify({ route: '/a?b=1' }) }))).status,
+        (await post(form({ technicalData: JSON.stringify({ route: '/auth/reset-password/synthetic-value' }) }))).status,
       ).toBe(400);
+      expect(discordCall()).toBeUndefined();
     });
 
     it('400 for a non-multipart body', async () => {

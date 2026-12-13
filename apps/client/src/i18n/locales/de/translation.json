@@ -2427,7 +2427,9 @@
         "FormError": {
           "blocked": "Entfernen Sie vor dem Senden die oben markierten Dateien.",
           "total": "Die Anhänge sind zusammen größer als {{size}} MB.",
-          "count": "Es sind höchstens {{count}} Dateien inklusive Screenshot möglich."
+          "count": "Es sind höchstens {{count}} Dateien inklusive Screenshot möglich.",
+          "screenshotExport": "Der Screenshot konnte nicht exportiert werden. Versuche es erneut oder entferne ihn vor dem Senden.",
+          "screenshotSize": "Der Screenshot ist größer als {{fileSize}} MB. Entferne ihn oder wähle vor dem Senden ein kleineres Bild."
         }
       },
       "Screenshot": {
@@ -2448,7 +2450,7 @@
       },
       "Technical": {
         "Label": "Technische Daten anhängen",
-        "Summary": "Seitenadresse {{route}}, OFeed-Version {{version}}, Browser, Fenstergröße {{width}} × {{height}}, Sprache {{locale}}, Design."
+        "Summary": "Ansicht {{route}}, OFeed-Version {{version}}, Browser, Fenstergröße {{width}} × {{height}}, Sprache {{locale}}, Design."
       },
       "Email": {
         "Label": "E-Mail für die Antwort",
