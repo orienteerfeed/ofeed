@@ -28,16 +28,19 @@ erDiagram
 | Group               | Models / rules                                                                                                                                  |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Identity            | `User`, `UserCard`, `DeviceSession`, `SessionRefreshToken`, OAuth clients/tokens and password-reset tokens; never expose stored password hashes |
-| Event setup         | `Event`, `Sport`, `Country`, `Currency`, `Class`; event datetime has an explicit timezone setting                                               |
+| Event setup         | `Event`, `Sport`, `Country`, `Currency`, `Class`; event datetime has an explicit timezone setting; `timingPrecision` (`SECONDS`/`TENTHS`/`HUNDREDTHS`, ruleset-restricted) is the only official-time precision setting |
 | Participation       | `Competitor`, `Team`, `Organisation`, `Split`; user accounts and competitors are separate concepts                                              |
 | Checkout            | `Entry`, `EntryItem`, `EntryAddOnItem`, `EntryStatusHistory`; item prices are snapshots, payment reference is unique per event                  |
 | Availability        | `StartSlotVacancy` plus occupied competitor times and pending entry reservations; a vacancy row alone does not prove availability               |
+| Start list          | `StartListRevision`; a draw with ids only, projected on publication into `Competitor.startTime`, `bibNumber` and `StartSlotVacancy` (ADR 0025)  |
 | Payments and rental | `EventPaymentMethod`, `EventService`, `EventRentalCard`; timing-card rental is separate from payment-method selection                           |
 | Bank import         | `BankConnection`, `BankTransaction`, `BankSyncLog`; a match writes an `EntryPayment` with `source = BANK_IMPORT`, unique per bank transaction   |
 | Push                | `PushDevice`, `BankPaymentNotification` (outbox, unique per transaction and status), `User.bankPushStatuses`                                    |
 | Courses             | `Course`, `Control`, `CourseControl`, `CourseMap`; imports preserve unresolved control codes                                                    |
 | Federation cache    | `Registration`, `Club`, sync-state and Czech ranking models; cache provenance must be preserved                                                 |
 | Integration history | `Protocol`, `EventImportState`, `EventExternalResultsSyncState`, `EventMeosBinding`, `EventPassword`                                            |
+| External sync       | `ExternalRecordLink` (provider id ↔ local id per event and entity type `EVENT`/`CLASS`/`COMPETITOR`, baseline of the last imported values, `archivedAt`), `ExternalSyncRun` (applied runs); see ADR 0021 |
+| Event data source   | `Event.dataSource` (`EventDataSource`: OFEED, ORIS, QUICKEVENT, MEOS, IOF_XML; null = not configured): the only system whose channel writes classes, competitors and results; `externalId` values are ids of this system; see ADR 0022 |
 
 ## Punch observations
 

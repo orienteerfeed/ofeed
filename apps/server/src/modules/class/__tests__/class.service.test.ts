@@ -132,6 +132,31 @@ describe('updateClassForGraphQL', () => {
     });
   });
 
+  it('stores a trimmed start name and clears a blank one', async () => {
+    const prisma = createPrismaMock();
+
+    await updateClassForGraphQL(prisma as never, auth, { classId: 42, startName: '  Start B ' });
+    expect(prisma.class.update).toHaveBeenLastCalledWith({
+      where: { id: 42 },
+      data: { startName: 'Start B' },
+    });
+
+    await updateClassForGraphQL(prisma as never, auth, { classId: 42, startName: '   ' });
+    expect(prisma.class.update).toHaveBeenLastCalledWith({
+      where: { id: 42 },
+      data: { startName: null },
+    });
+  });
+
+  it('rejects a start name longer than the column', async () => {
+    const prisma = createPrismaMock();
+
+    await expect(
+      updateClassForGraphQL(prisma as never, auth, { classId: 42, startName: 'x'.repeat(192) }),
+    ).rejects.toThrow();
+    expect(prisma.class.update).not.toHaveBeenCalled();
+  });
+
   it('rejects minAge greater than maxAge before database access', async () => {
     const prisma = createPrismaMock();
 

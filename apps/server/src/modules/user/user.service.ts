@@ -31,6 +31,7 @@ import type {
   UpdateUserCardInput,
   UserInput,
 } from './user.schema.js';
+import { ownedEventWhere } from '../organizer/event-filters.js';
 
 export type UserFindUniqueSelection = Omit<Prisma.UserFindUniqueArgs, 'where'>;
 export type EventFindManySelection = Omit<Prisma.EventFindManyArgs, 'where'>;
@@ -137,7 +138,7 @@ export function findMyEvents(
 
   return db.event.findMany({
     ...query,
-    where: { authorId: userId },
+    where: ownedEventWhere(userId),
   });
 }
 
@@ -668,7 +669,7 @@ export async function anonymizeCurrentUserAccount(
 
 export async function listMyEvents(userId: number | string) {
   const events = await prisma.event.findMany({
-    where: { authorId: userId as number },
+    where: ownedEventWhere(userId as number),
     select: {
       id: true,
       name: true,

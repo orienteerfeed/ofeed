@@ -54,6 +54,25 @@ describe('listEventEntryAvailability', () => {
     expect(result?.registrationFeeDiscounts).toEqual(rules);
   });
 
+  it.each([
+    ['OFEED', { startTimeRequired: false, availableCount: 90, isFull: false }],
+    ['QUICKEVENT', { startTimeRequired: true, availableCount: 0, isFull: true }],
+  ])('counts an undrawn class by the source %s', async (dataSource, expected) => {
+    const prisma = {
+      event: {
+        findUnique: vi.fn().mockResolvedValue(
+          makeEvent({
+            dataSource,
+            startListRevisions: [],
+            classes: [makeClass({ _count: { competitors: 10, entryItems: 0 } })],
+          }),
+        ),
+      },
+    };
+    const result = await listEventEntryAvailability(prisma as never, 'event-1');
+    expect(result?.classes[0]).toMatchObject({ startMode: 'StartList', slots: [], ...expected });
+  });
+
   it('maps event-level metadata correctly', async () => {
     const prisma = {
       event: { findUnique: vi.fn().mockResolvedValue(makeEvent()) },
@@ -168,7 +187,7 @@ describe('listEventEntryAvailability', () => {
     expect(cls.startMode).toBe('FreeStart');
   });
 
-  it('null max: availableCount = 0 for FreeStart', async () => {
+  it('null max: no limit for FreeStart', async () => {
     const prisma = {
       event: {
         findUnique: vi.fn().mockResolvedValue(
@@ -186,11 +205,11 @@ describe('listEventEntryAvailability', () => {
     };
 
     const result = await listEventEntryAvailability(prisma as never, 'event-1');
-    expect(result!.classes[0].availableCount).toBe(0);
-    expect(result!.classes[0].isFull).toBe(true);
+    expect(result!.classes[0].unlimited).toBe(true);
+    expect(result!.classes[0].isFull).toBe(false);
   });
 
-  it('null max: falls back to the competitor count and has no availability for StartSlot', async () => {
+  it('null max: the vacant slots are the limit for StartSlot', async () => {
     const slot = { id: 1, startTime: new Date('2026-06-15T08:00:00.000Z'), bibNumber: null };
     const prisma = {
       event: {
@@ -210,9 +229,9 @@ describe('listEventEntryAvailability', () => {
     };
 
     const result = await listEventEntryAvailability(prisma as never, 'event-1');
-    expect(result!.classes[0].availableCount).toBe(0);
-    expect(result!.classes[0].maxNumberOfCompetitors).toBe(10);
-    expect(result!.classes[0].isFull).toBe(true);
+    expect(result!.classes[0].availableCount).toBe(1);
+    expect(result!.classes[0].maxNumberOfCompetitors).toBe(11);
+    expect(result!.classes[0].isFull).toBe(false);
   });
 
   it('StartSlot: maximum includes existing competitors and caps availableCount', async () => {

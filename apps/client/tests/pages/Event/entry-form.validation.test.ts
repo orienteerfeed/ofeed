@@ -227,4 +227,15 @@ describe('shared start modes', () => {
       ).toEqual({});
     }
   );
+
+  it('asks for a start time only after the draw', () => {
+    const errors = (startTimeRequired: boolean) =>
+      validateEntryForm(
+        values({ startTime: '' }),
+        { ...OPEN_CLASS, startMode: 'StartList', startTimeRequired },
+        { referenceYear: REFERENCE_YEAR }
+      );
+    expect(errors(false)).toEqual({});
+    expect(errors(true)).toEqual({ startTime: 'START_TIME_REQUIRED' });
+  });
 });

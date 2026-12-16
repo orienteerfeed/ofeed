@@ -9,7 +9,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type en from '@/i18n/locales/en/translation.json';
 import { Button } from '@/components/atoms';
-import { BackLink } from '@/components/molecules';
 import { AppPagination } from '@/components/organisms/AppPagination';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -22,8 +21,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useEvent } from '@/hooks/useEvent';
-import PATHNAMES from '@/lib/paths/pathnames';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { toast } from '@/utils';
 import { useAnomalyInsight } from './useAnomalyInsight';
 import {
@@ -38,7 +36,7 @@ const EMPTY: EventAnomalyInsight = { competitors: [], coverage: [] };
 const PAGE_SIZE = 25;
 export function EventAnomalyInsightPage() {
   const { eventId } = useParams({
-    from: '/events/$eventId/insights/anomalies',
+    from: '/events/$eventId/manage/insights/anomalies',
   });
   const { t, i18n } = useTranslation();
   const c = (key: keyof typeof en.Pages.Insights.Anomalies) =>
@@ -218,14 +216,8 @@ export function EventAnomalyInsightPage() {
   const selectStyle =
     'h-9 w-full rounded-md border border-input bg-background px-3 text-sm';
   return (
-    <MainPageLayout t={t}>
-      <section
-        className="container mx-auto space-y-6 px-4 py-6"
-        aria-busy={busy}
-      >
-        <BackLink to={PATHNAMES.eventInsights(eventId).url}>
-          {t('Pages.Insights.Title')}
-        </BackLink>
+    <EventManageLayout eventId={eventId} active="anomalies">
+      <section className="space-y-6" aria-busy={busy}>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-ink">
@@ -443,6 +435,6 @@ export function EventAnomalyInsightPage() {
           </>
         )}
       </section>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

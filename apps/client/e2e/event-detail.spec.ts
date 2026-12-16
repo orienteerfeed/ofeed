@@ -53,9 +53,9 @@ test.describe('Event detail header (1440 px)', () => {
     await expect(
       actions.getByRole('button', { name: 'Upozornění' })
     ).toBeVisible();
-    await expect(actions.getByRole('button', { name: 'Report' })).toHaveCount(
-      0
-    );
+    await expect(
+      actions.getByRole('link', { name: 'Správa akce' })
+    ).toHaveCount(0);
     await expect(
       page.getByRole('button', { name: 'Otevřít nabídku' })
     ).toBeHidden();
@@ -94,12 +94,14 @@ test.describe('Event detail header (1440 px)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('event owner sees the management actions', async ({ page }) => {
+  test('event owner sees one link to the event management', async ({
+    page,
+  }) => {
     await openEvent(page, { signedIn: true });
     const actions = page.getByRole('group', { name: 'Ovládání akce' });
-    for (const name of ['Report', 'Přehledy', 'Přihlášky', 'Nastavení']) {
-      await expect(actions.getByRole('button', { name })).toBeVisible();
-    }
+    await expect(
+      actions.getByRole('link', { name: 'Správa akce' })
+    ).toHaveAttribute('href', `/events/${eventDetailId}/manage`);
   });
 
   test('ORIS badge is hidden without an ORIS source', async ({ page }) => {
@@ -147,9 +149,9 @@ test.describe('Event detail header (390 px)', () => {
 
     await page.getByRole('button', { name: 'Otevřít nabídku' }).tap();
     const menu = page.getByRole('menu');
-    for (const name of ['Report', 'Přehledy', 'Přihlášky', 'Nastavení']) {
-      await expect(menu.getByRole('menuitem', { name })).toBeVisible();
-    }
+    await expect(
+      menu.getByRole('menuitem', { name: 'Správa akce' })
+    ).toBeVisible();
     await expect(menu.getByRole('button', { name: 'Zvuk' })).toBeVisible();
   });
 

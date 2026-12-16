@@ -58,7 +58,7 @@ describe('NotAuthorizedPage', () => {
 
   it('shows the event-area variant with the control flag', async () => {
     await renderWithRouter(<NotAuthorizedPage area="event" />, {
-      initialPath: '/events/e1/settings',
+      initialPath: '/events/e1/manage/settings',
     });
     expect(
       screen.getByRole('heading', { level: 1, name: 'Embargoed area' })

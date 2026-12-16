@@ -1,3 +1,4 @@
+import { requireDataChannel } from '../event/data-source.guard.js';
 import { CourseDefinitionError } from '../course/course-definition.source.js';
 import {
   eventPunchTransaction,
@@ -279,7 +280,10 @@ export async function upsertMeosClass(
   if (byName) {
     if (byName.courseImportExternalId) {
       if (byName.courseImportExternalId === externalId) return byName.id;
-      throw new CourseDefinitionError(409, `Category ${name} has a different external ID for MeOS.`);
+      throw new CourseDefinitionError(
+        409,
+        `Category ${name} has a different external ID for MeOS.`,
+      );
     }
     await tx.class.update({
       where: { id: byName.id },
@@ -547,6 +551,8 @@ export async function processMopDocument(
   }
 
   return eventPunchTransaction(prisma, eventId, async (tx) => {
+    // Re-checked inside the transaction: the source may change meanwhile.
+    await requireDataChannel(tx, eventId, 'MEOS_MOP');
     const orgIdMap = await loadExistingOrgIdMap(tx, eventId);
     const classIdMap = await loadExistingClassIdMap(tx, eventId);
     const updatedClassIds = new Set<number>();

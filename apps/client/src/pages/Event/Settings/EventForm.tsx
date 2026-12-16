@@ -102,7 +102,6 @@ type ExternalEventPreviewDraft = {
   ranking?: boolean;
   coefRanking?: number;
   published?: boolean;
-  hundredthPrecision?: boolean;
   currency?: string;
 };
 
@@ -153,7 +152,6 @@ const convertToFormValues = (
   ranking: event.ranking || false,
   coefRanking: event.coefRanking?.toString() || '',
   published: event.published || false,
-  hundredthPrecision: event.hundredthPrecision || false,
 });
 
 // ReactiveField wrapper component
@@ -700,7 +698,6 @@ export const EventForm: React.FC<EventFormProps> = ({
         ranking: false,
         coefRanking: '',
         published: false,
-        hundredthPrecision: false,
       };
 
   const form = useForm({
@@ -800,7 +797,6 @@ export const EventForm: React.FC<EventFormProps> = ({
               ? parseFloat(value.coefRanking)
               : undefined,
             published: value.published,
-            hundredthPrecision: value.hundredthPrecision,
             externalSource: externalSourcePayload,
             externalEventId: externalEventIdPayload,
           }),
@@ -1000,10 +996,6 @@ export const EventForm: React.FC<EventFormProps> = ({
 
     if (typeof draft.published === 'boolean') {
       form.setFieldValue('published', draft.published);
-    }
-
-    if (typeof draft.hundredthPrecision === 'boolean') {
-      form.setFieldValue('hundredthPrecision', draft.hundredthPrecision);
     }
 
     if (draft.currency) {
@@ -1820,7 +1812,7 @@ export const EventForm: React.FC<EventFormProps> = ({
         </div>
       </div>
 
-      {/* Ranking, CoefRanking a HundredthPrecision */}
+      {/* Ranking and CoefRanking; timing precision lives in the Timing tab */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
@@ -1847,20 +1839,6 @@ export const EventForm: React.FC<EventFormProps> = ({
               placeholder={t('Pages.Event.Form.Placeholders.CoefRanking')}
               className="w-full"
             />
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <ReactiveField
-              form={form}
-              name="hundredthPrecision"
-              type="checkbox"
-              className="h-4 w-4"
-            />
-            <Label htmlFor="hundredthPrecision" className="text-sm font-medium">
-              {t('Pages.Event.Form.HundredthPrecision')}
-            </Label>
           </div>
         </div>
       </div>

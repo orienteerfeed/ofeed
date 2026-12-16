@@ -18,6 +18,8 @@ import { startIdempotencyCleanup } from './modules/idempotency/idempotency-clean
 import { startBankSyncLogCleanup } from './modules/bank/bank-sync-log-cleanup.js';
 import { startBankPushDelivery } from './modules/bank/bank-push-delivery.js';
 import { createExpoPushSender } from './modules/bank/expo-push.js';
+import { startEventIntegrationWorker } from './modules/event-integration/event-integration.worker.js';
+import { uploadToOResults } from './modules/event-integration/oresults.client.js';
 import { startRegistrationRefresh } from './modules/registration/registration-refresh.js';
 
 import app from './app.js';
@@ -66,6 +68,9 @@ const stopBankPushDelivery = startBankPushDelivery(
 const stopRegistrationRefresh = startRegistrationRefresh(prisma, (error) =>
   logger.error('Registration refresh failed', { error }),
 );
+const stopEventIntegrations = startEventIntegrationWorker(prisma, uploadToOResults, (error) =>
+  logger.error('Event integration upload failed', { error }),
+);
 const disposeGraphQLWebSocket = attachGraphQLWebSocketServer(httpServer);
 const gracefulShutdown = createGracefulShutdown({
   server: httpServer,
@@ -81,6 +86,7 @@ const gracefulShutdown = createGracefulShutdown({
     await stopBankSyncLogCleanup();
     await stopBankPushDelivery();
     await stopRegistrationRefresh();
+    await stopEventIntegrations();
     await disposeGraphQLWebSocket();
   },
   prisma,

@@ -25,7 +25,6 @@ import {
 } from 'recharts';
 import type en from '@/i18n/locales/en/translation.json';
 import { Button } from '@/components/atoms';
-import { BackLink } from '@/components/molecules';
 import { Label } from '@/components/ui/label';
 import {
   Table,
@@ -36,8 +35,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useEvent } from '@/hooks/useEvent';
-import PATHNAMES from '@/lib/paths/pathnames';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { toast } from '@/utils';
 import { entryReportPrintHtml } from './entry-report-print';
 import {
@@ -59,7 +57,7 @@ const CHART_HEIGHT = 320;
 const DAILY_CHART_HEIGHT = 160;
 
 export function EventEntryInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/insights/entries' });
+  const { eventId } = useParams({ from: '/events/$eventId/manage/insights/entries' });
   const { t, i18n } = useTranslation();
   const {
     event,
@@ -150,7 +148,7 @@ export function EventEntryInsightPage() {
     startTime >= firstTime &&
     startTime <= lastTime;
   const startLabel = showStart
-    ? `${r('RaceStart')} · ${dateTimeFormat.format(startTime)}`
+    ? `${r('EventStart')} · ${dateTimeFormat.format(startTime)}`
     : '';
   const atMidnight = (date: string) =>
     fromZonedTime(`${date}T00:00:00`, timezone).getTime();
@@ -170,7 +168,7 @@ export function EventEntryInsightPage() {
   const markers = [
     [timeline?.entriesOpenOn, e('Opens')],
     [timeline?.entriesCloseOn, e('Closes')],
-    [timeline?.eventOn, e('Race')],
+    [timeline?.eventOn, e('Event')],
   ].filter((marker): marker is [string, string] => inRange(marker[0]));
   const lateFrom = timeline?.entriesCloseOn
     ? addDays(timeline.entriesCloseOn, 1)
@@ -200,12 +198,12 @@ export function EventEntryInsightPage() {
               }).format(new Date(timeline.startAt))
             : '',
         ],
-        [r('Filters'), r('UntilRace')],
+        [r('Filters'), r('UntilEvent')],
         ...(report
           ? [
               [r('Orders'), report.orders],
               [r('Excluded'), report.cancelled],
-              [r('HiddenAfterRace'), report.hiddenEntries],
+              [r('HiddenAfterEvent'), report.hiddenEntries],
               [
                 r('FinancialSummary'),
                 r(
@@ -284,7 +282,7 @@ export function EventEntryInsightPage() {
       entryReportPrintHtml(
         e('Title'),
         i18n.language,
-        exportSections().filter(section => section[0]?.[0] !== r('RaceDay')),
+        exportSections().filter(section => section[0]?.[0] !== r('EventDay')),
         reportContainer.current,
         r('FinancialSummary')
       )
@@ -336,15 +334,12 @@ export function EventEntryInsightPage() {
     ) : null;
 
   return (
-    <MainPageLayout t={t}>
+    <EventManageLayout eventId={eventId} active="entryTimeline">
       <section
-        className="container mx-auto space-y-6 px-4 py-6"
+        className="space-y-6"
         ref={reportContainer}
         aria-busy={query.loading || eventLoading}
       >
-        <BackLink to={PATHNAMES.eventInsights(eventId).url}>
-          {t('Pages.Insights.Title')}
-        </BackLink>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-ink">
@@ -407,7 +402,7 @@ export function EventEntryInsightPage() {
         </div>
         {report && report.hiddenEntries > 0 && (
           <p role="status" className="rounded-lg border p-3 text-sm">
-            {r('HiddenAfterRace')}: <strong>{report.hiddenEntries}</strong>
+            {r('HiddenAfterEvent')}: <strong>{report.hiddenEntries}</strong>
           </p>
         )}
         {(query.loading || eventLoading) && <p role="status">{e('Loading')}</p>}
@@ -597,7 +592,7 @@ export function EventEntryInsightPage() {
                   </div>
                   {showStart && (
                     <p className="text-sm text-muted-foreground">
-                      <strong>{startLabel}</strong> — {r('RaceStartNote')}
+                      <strong>{startLabel}</strong> — {r('EventStartNote')}
                     </p>
                   )}
                 </section>
@@ -722,6 +717,6 @@ export function EventEntryInsightPage() {
           </>
         )}
       </section>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

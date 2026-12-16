@@ -92,6 +92,7 @@ import {
   setChangelogProcessing,
 } from '../changelog/changelog.service.js';
 import { entryOrderParamsSchema, updateEntryOrderStatusBodySchema } from '../entry/entry.schema.js';
+import { assertTimingPrecisionAllowed } from '../organizer/event-timing.service.js';
 import {
   listEventEntryOrders,
   processEntryOrder,
@@ -748,10 +749,11 @@ export function registerSecureEventRoutes(router) {
    *                enum: [StartList, MassStart, PursuitStart, WaveStart, FreeStart]
    *                description: Optional default start mode for the event.
    *                example: StartList
-   *              hundredthPrecision:
-   *                type: boolean
-   *                description: "Indicates whether the event timing should be recorded with hundredth-of-a-second precision."
-   *                example: true
+   *              timingPrecision:
+   *                type: string
+   *                enum: [SECONDS, TENTHS, HUNDREDTHS]
+   *                description: "Official time precision. The event ruleset may restrict it (CZ OB: SECONDS only)."
+   *                example: SECONDS
    *    responses:
    *      200:
    *        description: Event created successfully
@@ -786,7 +788,7 @@ export function registerSecureEventRoutes(router) {
         discipline,
         eventFormat,
         defaultStartMode,
-        hundredthPrecision,
+        timingPrecision,
         published,
         sportId,
         externalSource,
@@ -848,7 +850,7 @@ export function registerSecureEventRoutes(router) {
             discipline,
             ...(typeof eventFormat !== 'undefined' ? { eventFormat } : {}),
             ...(typeof defaultStartMode !== 'undefined' ? { defaultStartMode } : {}),
-            hundredthPrecision,
+            ...(typeof timingPrecision !== 'undefined' ? { timingPrecision } : {}),
             published,
             sportId,
             externalSource,
@@ -1336,10 +1338,11 @@ export function registerSecureEventRoutes(router) {
    *                enum: [StartList, MassStart, PursuitStart, WaveStart, FreeStart]
    *                description: Optional default start mode for the event.
    *                example: StartList
-   *              hundredthPrecision:
-   *                type: boolean
-   *                description: "Indicates whether the event timing should be recorded with hundredth-of-a-second precision."
-   *                example: true
+   *              timingPrecision:
+   *                type: string
+   *                enum: [SECONDS, TENTHS, HUNDREDTHS]
+   *                description: "Official time precision. The event ruleset may restrict it (CZ OB: SECONDS only)."
+   *                example: SECONDS
    *    responses:
    *      200:
    *        description: Event updated successfully
@@ -1379,7 +1382,7 @@ export function registerSecureEventRoutes(router) {
           discipline,
           eventFormat,
           defaultStartMode,
-          hundredthPrecision,
+          timingPrecision,
           published,
           sportId,
           externalSource,
@@ -1438,8 +1441,13 @@ export function registerSecureEventRoutes(router) {
             select: {
               externalSource: true,
               externalEventId: true,
+              rulesetId: true,
+              rulesetVersion: true,
             },
           });
+          if (existingEvent && typeof timingPrecision !== 'undefined') {
+            assertTimingPrecisionAllowed(existingEvent, timingPrecision);
+          }
           const existingExternalEventId = existingEvent?.externalEventId?.trim() ?? null;
           const normalizedExternalEventId = externalEventId?.trim() ?? null;
           const externalLinkChanged =
@@ -1463,7 +1471,7 @@ export function registerSecureEventRoutes(router) {
               discipline,
               ...(typeof eventFormat !== 'undefined' ? { eventFormat } : {}),
               ...(typeof defaultStartMode !== 'undefined' ? { defaultStartMode } : {}),
-              hundredthPrecision,
+              ...(typeof timingPrecision !== 'undefined' ? { timingPrecision } : {}),
               published,
               sportId,
               externalSource,

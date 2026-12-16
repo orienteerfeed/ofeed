@@ -8,6 +8,7 @@ import {
   sexSchema,
   startModeSchema,
 } from './common.js';
+import { timingPrecisionSchema } from './organizer-organization.js';
 
 export const eventSchema = z.object({
   id: z.string(),
@@ -30,7 +31,7 @@ export const eventSchema = z.object({
   defaultStartMode: startModeSchema,
   ranking: z.boolean(),
   coefRanking: z.number().nullable().optional(),
-  hundredthPrecision: z.boolean(),
+  timingPrecision: timingPrecisionSchema.optional(),
   published: z.boolean(),
   demo: z.boolean(),
   currency: z.string().optional(),

@@ -162,6 +162,21 @@ describe('importCourseDataXml', () => {
     expect(reimportedS1.type).toBe('START');
   });
 
+  it('keeps alternative codes by control code, unless the file uses them itself', async () => {
+    await importCourseDataXml('evt1', fixtureXml);
+    const controls = holder.prisma.store.controls.filter((c) => c.type === 'CONTROL');
+    controls[0]!.alternativeCode = '999';
+    controls[1]!.alternativeCode = controls[0]!.code;
+
+    await importCourseDataXml('evt1', fixtureXml);
+
+    const byCode = new Map(
+      holder.prisma.store.controls.map((c) => [c.code, c.alternativeCode] as const),
+    );
+    expect(byCode.get(controls[0]!.code)).toBe('999');
+    expect(byCode.get(controls[1]!.code)).toBeNull();
+  });
+
   it('resets radio flags when preserveManualRadioFlags is false', async () => {
     await importCourseDataXml('evt1', fixtureXml);
     holder.prisma.store.controls.find((c) => c.code === 'S1')!.radio = true;

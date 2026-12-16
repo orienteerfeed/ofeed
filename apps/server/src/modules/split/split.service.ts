@@ -15,6 +15,7 @@ import { findCompetitorsByClassWithLegacyShape } from '../competitor/competitor.
 import { getCourseByClassId } from '../course/course.service.js';
 import { getAuthenticatedJwtUserId } from '../user/user.service.js';
 import type { CompetitorSplitsInput, SplitPublicationStatusInput } from './split.schema.js';
+import { staffEventWhere } from '../organizer/event-filters.js';
 
 export type SplitCompetitorsByClassUpdatedPayload = {
   splitCompetitorsByClassUpdated: Awaited<ReturnType<typeof findCompetitorsByClassWithLegacyShape>>;
@@ -151,7 +152,7 @@ export async function findMySplitDuelCompetitorId(
       id: classId,
       event: {
         AND: [
-          { OR: [{ published: true }, { authorId: userId }] },
+          { OR: [{ published: true }, staffEventWhere(userId)] },
           { OR: [{ externalSource: null }, { externalSource: 'ORIS' }] },
         ],
       },
@@ -178,7 +179,7 @@ export async function findMySplitDuelCompetitorId(
     select: { id: true },
     take: 2,
   });
-  return matches.length === 1 ? (matches[0]?.id ?? null) : null;
+  return matches.length === 1 ? matches[0]?.id ?? null : null;
 }
 
 export function subscribeSplitCompetitorsByClassUpdated(

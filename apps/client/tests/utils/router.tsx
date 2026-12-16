@@ -20,7 +20,7 @@ const KNOWN_PATHS = [
   '/profile',
   '/checkout',
   '/events/$eventId',
-  '/events/$eventId/settings',
+  '/events/$eventId/manage/settings',
   '/admin',
 ];
 

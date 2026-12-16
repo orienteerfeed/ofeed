@@ -1,4 +1,5 @@
 import { ENTRY_SETTLEMENT_OPENAPI_PATHS } from '../modules/entry/entry-settlement.openapi.js';
+import { IOF_EXPORT_OPENAPI_PATHS } from '../modules/iof-export/iof-export.openapi.js';
 import { LIVE_STATUS_OPENAPI_PATHS } from '../modules/live-status/live-status.openapi.js';
 import { PUNCH_OPENAPI_PATHS } from '../modules/punch/punch.openapi.js';
 import { ENTRY_PAYMENT_OPENAPI_PATHS } from '../modules/entry/entry-payment.openapi.js';
@@ -12,6 +13,14 @@ import { GRAPHQL_OPENAPI, GRAPHQL_OPENAPI_PATHS } from '../modules/graphql/graph
 import { UPLOAD_OPENAPI, UPLOAD_OPENAPI_PATHS } from '../modules/upload/upload.openapi.js';
 import { COURSE_DEFINITION_OPENAPI_PATHS } from '../modules/course/course-definition.openapi.js';
 import { MEOS_OPENAPI, MEOS_OPENAPI_PATHS } from '../modules/meos/meos.openapi.js';
+import {
+  OPERATIONS_OPENAPI,
+  OPERATIONS_OPENAPI_PATHS,
+} from '../modules/operations/operations.openapi.js';
+import {
+  EXTERNAL_SYNC_OPENAPI,
+  EXTERNAL_SYNC_OPENAPI_PATHS,
+} from '../modules/external-sync/external-sync.openapi.js';
 import {
   REGISTRATION_OPENAPI,
   REGISTRATION_OPENAPI_PATHS,
@@ -39,6 +48,14 @@ export const OPENAPI_TAGS = [
   { name: MAP_OPENAPI.tag, description: 'Map tile proxy endpoints' },
   { name: MEOS_OPENAPI.tag, description: 'MeOS MOP and MIP protocol endpoints' },
   {
+    name: EXTERNAL_SYNC_OPENAPI.tag,
+    description: 'ORIS synchronization: dry-run preview, confirmed apply and import history',
+  },
+  {
+    name: OPERATIONS_OPENAPI.tag,
+    description: 'Offline operation journal: command ingestion, change feed and offline grants',
+  },
+  {
     name: REGISTRATION_OPENAPI.tag,
     description: 'Public registration and club directory lookup endpoints',
   },
@@ -49,6 +66,7 @@ export const OPENAPI_TAGS = [
 export const OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
   ...LIVE_STATUS_OPENAPI_PATHS,
   ...ENTRY_SETTLEMENT_OPENAPI_PATHS,
+  ...IOF_EXPORT_OPENAPI_PATHS,
   '/doc': {
     get: {
       tags: ['Index'],
@@ -83,6 +101,8 @@ export const OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
   ...UPLOAD_OPENAPI_PATHS,
   ...COURSE_DEFINITION_OPENAPI_PATHS,
   ...MEOS_OPENAPI_PATHS,
+  ...OPERATIONS_OPENAPI_PATHS,
+  ...EXTERNAL_SYNC_OPENAPI_PATHS,
   ...REGISTRATION_OPENAPI_PATHS,
   ...USER_OPENAPI_PATHS,
 };

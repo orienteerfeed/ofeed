@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
   boardUrl: { value: null as string | null },
   favorites: { value: null as unknown },
+  permissions: { value: [] as string[] },
 }));
 
 vi.mock('react-i18next', () => ({
@@ -34,6 +35,12 @@ vi.mock('@tanstack/react-router', async importOriginal => ({
 }));
 vi.mock('@/hooks/useEvent', () => ({ useEvent: mocks.useEvent }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: mocks.useAuth }));
+vi.mock('@/hooks/useEventAccess', () => ({
+  useEventAccess: (_eventId: string, enabled: boolean) => ({
+    can: (permission: string) =>
+      enabled && mocks.permissions.value.includes(permission),
+  }),
+}));
 vi.mock('@/templates/MainPageLayout', () => ({
   MainPageLayout: ({ children }: { children: ReactNode }) => (
     <main>{children}</main>
@@ -118,11 +125,12 @@ beforeEach(() => {
   });
   mocks.boardUrl.value = null;
   mocks.favorites.value = null;
+  mocks.permissions.value = [];
 });
 afterEach(() => vi.restoreAllMocks());
 
 describe('EventPage header', () => {
-  it('shows status, date with start, badges and subtitle', async () => {
+  it('shows date with start, badges and subtitle without the status badge', async () => {
     await renderPage();
     expect(
       screen.getByRole('heading', {
@@ -134,8 +142,8 @@ describe('EventPage header', () => {
       .getByRole('heading', { level: 1 })
       .closest('section') as HTMLElement;
     expect(
-      within(header).getByText('Pages.Event.Detail.Status.Primary.LIVE')
-    ).toBeInTheDocument();
+      within(header).queryByText(/Pages\.Event\.Detail\.Status\.Primary/)
+    ).not.toBeInTheDocument();
     expect(
       within(header).getByText(/Pages\.Event\.Detail\.StartAt\(10:00\)/)
     ).toBeInTheDocument();
@@ -193,9 +201,7 @@ describe('EventPage header', () => {
       })
     ).toBeInTheDocument();
     expect(
-      within(actions).queryByRole('button', {
-        name: 'Pages.Event.Detail.Report',
-      })
+      within(actions).queryByRole('link', { name: 'Pages.Manage.Title' })
     ).not.toBeInTheDocument();
     expect(
       within(actions).queryByRole('button', { name: 'Favorites.Title' })
@@ -219,24 +225,19 @@ describe('EventPage header', () => {
       '_blank',
       'noopener,noreferrer'
     );
-    click('Pages.Event.Detail.Report');
-    click('Pages.Insights.Title');
-    click('Pages.Event.Detail.EntriesManage');
-    click('Settings');
-    expect(mocks.navigate.mock.calls.map(([target]) => target.to)).toEqual([
-      '/events/$eventId/report',
-      '/events/$eventId/insights',
-      '/events/$eventId/entries',
-      '/events/$eventId/settings',
-    ]);
+    expect(
+      within(actions).getByRole('link', { name: 'Pages.Manage.Title' })
+    ).toHaveAttribute('href', '/events/event-1/manage');
+    expect(within(actions).getAllByRole('link')).toHaveLength(1);
   });
 
-  it('hides management actions from other signed-in users', async () => {
+  it('offers the event management to staff with event.read', async () => {
     signedIn(false);
+    mocks.permissions.value = ['event.read'];
     await renderPage();
     expect(
-      screen.queryByRole('button', { name: 'Pages.Event.Detail.Report' })
-    ).not.toBeInTheDocument();
+      screen.getByRole('link', { name: 'Pages.Manage.Title' })
+    ).toHaveAttribute('href', '/events/event-1/manage');
   });
 
   it('keeps every action in the mobile overflow menu', async () => {
@@ -255,22 +256,16 @@ describe('EventPage header', () => {
     expect(items).toEqual([
       'Favorites.Title',
       'Pages.Event.Detail.OpenBoard',
-      'Pages.Event.Detail.Report',
-      'Pages.Insights.Title',
-      'Pages.Event.Detail.EntriesManage',
-      'Settings',
+      'Pages.Manage.Title',
     ]);
     expect(
       within(menu).getByRole('button', {
         name: 'Pages.Event.Notifications.Push',
       })
     ).toBeInTheDocument();
-    fireEvent.click(
-      within(menu).getByRole('menuitem', { name: 'Pages.Event.Detail.Report' })
-    );
-    expect(mocks.navigate).toHaveBeenCalledWith(
-      expect.objectContaining({ to: '/events/$eventId/report' })
-    );
+    expect(
+      within(menu).getByRole('menuitem', { name: 'Pages.Manage.Title' })
+    ).toHaveAttribute('href', '/events/event-1/manage');
   });
 
   it('opens the favorites dialog through the URL', async () => {

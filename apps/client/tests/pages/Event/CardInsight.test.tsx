@@ -56,15 +56,14 @@ vi.mock('@tanstack/react-router', () => ({
     </a>
   ),
 }));
-vi.mock('@/templates/MainPageLayout', () => ({
-  MainPageLayout: ({ children }: { children: React.ReactNode }) => (
-    <main>{children}</main>
-  ),
-}));
-vi.mock('@/components/molecules', () => ({
-  BackLink: ({ to, children }: { to: string; children: React.ReactNode }) => (
-    <a href={to}>{children}</a>
-  ),
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: React.ReactNode;
+  }) => <main data-section={active}>{children}</main>,
 }));
 vi.mock('@/utils', () => ({ toast: vi.fn() }));
 

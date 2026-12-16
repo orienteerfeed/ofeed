@@ -1,4 +1,5 @@
 import { requiresStartSlot } from '../class/class.capacity.js';
+import { loadStartListPending } from '../class/class.start-slots.js';
 import type { CreateTransaction } from '../idempotency/create-idempotency.js';
 import {
   eventPunchTransaction,
@@ -54,6 +55,9 @@ import type {
   StoreCompetitorInput,
   UpdateCompetitorInput,
 } from '../competitor/competitor.schema.js';
+import { ownedEventWhere } from '../organizer/event-filters.js';
+import { assertStartTimeUnlocked } from '../start-list/start-list.lock.js';
+import { assertCompetitorExternalIdWrite } from './data-source.guard.js';
 
 export type EventFindUniqueSelection = Omit<Prisma.EventFindUniqueArgs, 'where'>;
 export type EventFindManySelection = Omit<Prisma.EventFindManyArgs, 'where'>;
@@ -95,7 +99,11 @@ export type EventVisibilityUpdateResult = {
 };
 
 export type EventSlugAvailabilityReason =
-  'TOO_SHORT' | 'TOO_LONG' | 'INVALID_FORMAT' | 'RESERVED' | 'TAKEN';
+  | 'TOO_SHORT'
+  | 'TOO_LONG'
+  | 'INVALID_FORMAT'
+  | 'RESERVED'
+  | 'TAKEN';
 
 export type EventSlugAvailability = {
   slug: string;
@@ -277,7 +285,7 @@ export function findEventsByUser(
 ) {
   return prisma.event.findMany({
     ...query,
-    where: { authorId: userId },
+    where: ownedEventWhere(userId),
   });
 }
 
@@ -752,13 +760,21 @@ export const updateCompetitor = async (
   origin: UpdateCompetitorInput['origin'],
   updateData: UpdateCompetitorData,
   userId: number,
+  /** Joins the event transaction of the caller, who runs the effects after the commit. */
+  transaction?: CreateTransaction,
 ) => {
-  const result = await eventPunchTransaction(prisma, eventId, (tx) =>
-    updateCompetitorInTransaction(tx, eventId, competitorId, origin, updateData, userId),
-  );
-  await publishPunchChanges(eventId, result.changes);
-  if (result.oldClassId !== null)
-    await publishUpdatedCompetitors(result.oldClassId).catch(console.error);
+  const operation = (tx: Prisma.TransactionClient) =>
+    updateCompetitorInTransaction(tx, eventId, competitorId, origin, updateData, userId);
+  const result = transaction
+    ? await operation(transaction.tx)
+    : await eventPunchTransaction(prisma, eventId, operation);
+  const publish = async () => {
+    await publishPunchChanges(eventId, result.changes);
+    if (result.oldClassId !== null)
+      await publishUpdatedCompetitors(result.oldClassId).catch(console.error);
+  };
+  if (transaction) transaction.afterCommit.push(publish);
+  else await publish();
   return result.response;
 };
 
@@ -826,6 +842,16 @@ const updateCompetitorInTransaction = async (
     throw new ValidationError(`Competitor with ID ${competitorId} does not exist in the database`);
   }
 
+  // ADR 0022: externalId is an id of the event's data source.
+  if (Object.prototype.hasOwnProperty.call(updateData, 'externalId')) {
+    await assertCompetitorExternalIdWrite(
+      prisma,
+      eventId,
+      competitorIdNumber,
+      updateData.externalId,
+    );
+  }
+
   if (origin === 'START') {
     //TODO: implement logic, to check if is it possible to make status change, what if the competitor has status NotCompeting??
     // It is forbidden to change the state of the runner after he has finished
@@ -856,6 +882,11 @@ const updateCompetitorInTransaction = async (
     : undefined;
   const targetClassId = incomingClassId != null ? incomingClassId : dbResponseCompetitor.classId;
   const classIsChanging = targetClassId !== dbResponseCompetitor.classId;
+
+  // Late starts reported by the start go on under a lock (ADR 0025).
+  if (startTimeIsChanging && !classIsChanging && oldStartTime && origin !== 'START') {
+    await assertStartTimeUnlocked(prisma, eventId, dbResponseCompetitor.classId);
+  }
 
   let targetEffectiveStartMode = oldEffectiveStartMode;
   if (classIsChanging) {
@@ -1013,7 +1044,12 @@ const updateCompetitorInTransaction = async (
       if (
         (startTimeIsChanging || classIsChanging) &&
         requiresStartSlot(targetEffectiveStartMode) &&
-        !targetStartTime
+        !targetStartTime &&
+        // OFeed draws the new class later; until then nobody in it has a time.
+        !(
+          classIsChanging &&
+          (await loadStartListPending(tx, targetClassId, targetEffectiveStartMode))
+        )
       ) {
         throw new ConflictError('The requested start time is not available.', 'SLOT_TAKEN');
       }
@@ -1190,7 +1226,12 @@ const storeCompetitorInTransaction = async (
       : undefined;
   const resolvedStartTime = competitorData.startTime ?? freeStartTime;
 
-  if (requiresStartSlot(effectiveStartMode) && !resolvedStartTime) {
+  // Without a start time only a class that OFeed has not drawn yet can be entered.
+  const needsSlot =
+    requiresStartSlot(effectiveStartMode) &&
+    (Boolean(resolvedStartTime) ||
+      !(await loadStartListPending(prisma, classIdNumber, effectiveStartMode)));
+  if (needsSlot && !resolvedStartTime) {
     throw new ValidationError('startTime is required for this start mode.');
   }
 
@@ -1198,21 +1239,21 @@ const storeCompetitorInTransaction = async (
   const competitorCount = existingClass._count.competitors;
   const vacancyCount = existingClass._count.startSlotVacancies;
 
-  if (maxNumberOfCompetitors === null) {
-    throw new ConflictError('This category does not have a competitor limit configured.');
-  }
-
   if (maxNumberOfCompetitors === 0) {
     throw new ConflictError('Registration for this category is not allowed.');
   }
 
-  if (competitorCount >= maxNumberOfCompetitors) {
-    throw new ConflictError('This category is full.');
+  // Without a limit only the start slots bound the class.
+  if (maxNumberOfCompetitors !== null && competitorCount >= maxNumberOfCompetitors) {
+    throw new ConflictError('This category is full.', 'CLASS_FULL');
   }
 
-  if (requiresStartSlot(effectiveStartMode) && vacancyCount === 0) {
+  if (needsSlot && vacancyCount === 0) {
     throw new ConflictError('No start slots are available for this category.', 'SLOT_TAKEN');
   }
+
+  // ADR 0022: externalId is an id of the event's data source.
+  await assertCompetitorExternalIdWrite(prisma, eventId, null, competitorData.externalId);
 
   if (competitorData.bibNumber != null) {
     const bibNumber = toIntegerId(competitorData.bibNumber as string | number);
@@ -1253,7 +1294,7 @@ const storeCompetitorInTransaction = async (
     // Create the competitor and consume the matching exclusive StartList
     // vacancy atomically in a single transaction.
     newCompetitor = await (async (tx: Prisma.TransactionClient) => {
-      if (requiresStartSlot(effectiveStartMode)) {
+      if (needsSlot) {
         await deleteMatchingStartSlotVacancy(tx, {
           classId: classIdNumber,
           startTime: new Date(resolvedStartTime!),
@@ -1293,7 +1334,7 @@ const storeCompetitorInTransaction = async (
         },
       });
 
-      if (requiresStartSlot(effectiveStartMode)) {
+      if (needsSlot) {
         await deleteMatchingStartSlotVacancy(tx, {
           classId: created.classId,
           startTime: created.startTime,
@@ -1367,6 +1408,12 @@ export const deleteEventCompetitorsAndProtocols = async (
     );
   await lockPunchEvent(db, eventId);
   try {
+    // ORIS identities of the competitors (ADR 0021): stale links would keep
+    // the event's data source locked (ADR 0022).
+    await db.externalRecordLink.deleteMany({
+      where: { eventId, entityType: 'COMPETITOR' },
+    });
+
     // 1. Find all class IDs associated with the eventId
     const classIds = await db.class.findMany({
       where: { eventId: eventId },
@@ -1551,6 +1598,18 @@ export const deleteAllEventData = async (
     // Step 1: Delete competitors, protocols, splits
     await deleteEventCompetitorsAndProtocols(eventId, db);
 
+    // Step 1a: Delete card readouts, punches (their receipts cascade) and referee
+    // decisions. Kept, the old punches would match new competitors by card number.
+    await db.cardReadout.deleteMany({
+      where: { eventId: eventId },
+    });
+    await db.punch.deleteMany({
+      where: { eventId: eventId },
+    });
+    await db.resultDecision.deleteMany({
+      where: { eventId: eventId },
+    });
+
     // Step 1b: Delete payment receipts, then entry orders (items, add-ons and status history
     // cascade from Entry). EntryPayment -> Entry is RESTRICT, so receipts must go first;
     // organizers explicitly allow wiping them with the event. Linked BankTransaction rows
@@ -1603,6 +1662,12 @@ export const deleteAllEventData = async (
       where: { eventId: eventId },
     });
 
+    // Step 4a: Delete integrations with their API keys. Kept, they would send
+    // the emptied lists to the live results service.
+    await db.eventIntegration.deleteMany({
+      where: { eventId: eventId },
+    });
+
     // Step 5: Delete user-configured event services
     await db.eventService.deleteMany({
       where: { eventId: eventId },
@@ -1616,6 +1681,18 @@ export const deleteAllEventData = async (
     // Step 7: Delete external result sync state, which does not cascade.
     await db.eventExternalResultsSyncState.deleteMany({
       where: { eventId: eventId },
+    });
+
+    // Step 8: Delete start list revisions; they refer to the deleted competitors.
+    await db.startListRevision.deleteMany({
+      where: { eventId: eventId },
+    });
+
+    // Step 9: Delete ORIS class identities (competitor ones went in step 1).
+    // The event link stays so the event remains linked to its ORIS event;
+    // without class and competitor data the data source unlocks (ADR 0022).
+    await db.externalRecordLink.deleteMany({
+      where: { eventId: eventId, entityType: 'CLASS' },
     });
   } catch (err) {
     if (isPunchWriteConflict(err)) throw err;

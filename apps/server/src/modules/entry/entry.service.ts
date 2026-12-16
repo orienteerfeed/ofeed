@@ -34,13 +34,16 @@ import type { GraphQLAuthContext } from '../../graphql/context.types.js';
 import {
   AuthzError,
   ensureEventOwnerOrAdmin,
+  isAuthzError,
   requireEventOwnerOrAdmin,
   type AuthzAuthContext,
 } from '../../utils/authz.js';
 import { isRelayDiscipline } from '../../utils/relay.js';
+import { requireEventPermission } from '../organizer/access.service.js';
 import { eventPunchTransaction } from '../punch/punch-write.js';
 import { computeClassCapacity, requiresStartSlot } from '../class/class.capacity.js';
 import { computeClassFee } from '../class/class.fee.js';
+import { isStartListPending, START_LIST_EVENT_SELECT } from '../class/class.start-slots.js';
 import { availablePaymentMethodsForEvent } from '../event/event-payment-methods.service.js';
 import { loadLockedCardNumbers } from '../event/event-rental-cards.service.js';
 import { storeCompetitor } from '../event/event.service.js';
@@ -90,6 +93,8 @@ export interface EntryOrderClassInfo {
   competitorCount: number;
   pendingEntryCount?: number;
   slotStartTimes: Date[];
+  /** OFeed has not drawn the class yet: no start time, only the class limit. */
+  startListPending?: boolean;
 }
 
 /** Event-level pricing/validation context for an entry order. */
@@ -189,8 +194,10 @@ export function priceEntryOrderItems(
 
     // Start slot selection for slot-based start modes.
     let startTime: Date | null =
-      effectiveStartMode !== 'FreeStart' && item.startTime ? new Date(item.startTime) : null;
-    if (requiresStartSlot(effectiveStartMode)) {
+      effectiveStartMode !== 'FreeStart' && !cls.startListPending && item.startTime
+        ? new Date(item.startTime)
+        : null;
+    if (requiresStartSlot(effectiveStartMode) && !cls.startListPending) {
       if (!item.startTime) {
         throw new ValidationError(`A start time selection is required for class ${cls.name}.`);
       }
@@ -220,9 +227,10 @@ export function priceEntryOrderItems(
       competitorCount: cls.competitorCount,
       pendingEntryCount: cls.pendingEntryCount,
       vacancyCount: cls.slotStartTimes.length,
+      startListPending: cls.startListPending,
     });
     if (availableCount <= alreadyAdded) {
-      throw new ConflictError(`Class ${cls.name} is full.`);
+      throw new ConflictError(`Class ${cls.name} is full.`, 'CLASS_FULL');
     }
     addedPerClass.set(cls.id, alreadyAdded + 1);
 
@@ -297,7 +305,7 @@ export function generatePaymentReference(reference: Date, prefix?: string | null
   return `${effectivePrefix}${random}`;
 }
 
-function isUniqueConstraintError(error: unknown): boolean {
+export function isUniqueConstraintError(error: unknown): boolean {
   return (
     typeof error === 'object' && error !== null && (error as { code?: unknown }).code === 'P2002'
   );
@@ -441,6 +449,8 @@ export async function priceCurrentEntryOrder(
   eventId: string,
   input: Pick<CreateEntryOrderInput, 'items'>,
   now = new Date(),
+  /** Event staff may enter competitors outside the public entry window. */
+  options: { ignoreEntryWindow?: boolean } = {},
 ) {
   const classIds = [...new Set(input.items.map((item) => item.classId))];
 
@@ -457,6 +467,7 @@ export async function priceCurrentEntryOrder(
       entriesOpenAt: true,
       entriesCloseAt: true,
       defaultStartMode: true,
+      ...START_LIST_EVENT_SELECT,
       vatPayer: true,
       vatRate: true,
       lateEntryFeePercent: true,
@@ -524,15 +535,20 @@ export async function priceCurrentEntryOrder(
     throw new ValidationError('Online entries are only available for non-relay events.');
   }
 
-  const entriesConfigured = Boolean(event.entriesOpenAt || event.entriesCloseAt);
-  if (!entriesConfigured) {
-    throw new ConflictError('Entries are not configured for this event.');
-  }
-  if (event.entriesOpenAt && now < event.entriesOpenAt) {
-    throw new ConflictError('Entries are not open yet.');
-  }
-  if (event.entriesCloseAt && now > event.entriesCloseAt) {
-    throw new ConflictError('Entries are closed.');
+  if (!options.ignoreEntryWindow) {
+    const entriesConfigured = Boolean(event.entriesOpenAt || event.entriesCloseAt);
+    if (!entriesConfigured) {
+      throw new ConflictError(
+        'Entries are not configured for this event.',
+        'ENTRIES_NOT_CONFIGURED',
+      );
+    }
+    if (event.entriesOpenAt && now < event.entriesOpenAt) {
+      throw new ConflictError('Entries are not open yet.', 'ENTRIES_NOT_OPEN');
+    }
+    if (event.entriesCloseAt && now > event.entriesCloseAt) {
+      throw new ConflictError('Entries are closed.', 'ENTRIES_CLOSED');
+    }
   }
 
   const cardRentalService = event.services[0];
@@ -553,6 +569,12 @@ export async function priceCurrentEntryOrder(
         ...(cls.entryItems ?? []),
         ...(cls.competitors ?? []),
       ]),
+      startListPending: isStartListPending({
+        effectiveStartMode: resolveEffectiveStartMode(cls.startMode, event.defaultStartMode),
+        event,
+        vacancyCount: cls.startSlotVacancies.length,
+        timedCount: (cls.competitors ?? []).filter((competitor) => competitor.startTime).length,
+      }),
     })),
     {
       now,
@@ -572,6 +594,40 @@ export async function priceCurrentEntryOrder(
   );
 
   return { event, pricedItems };
+}
+
+/**
+ * Match the public registration lookup scope. Never trust a license supplied by
+ * an entrant (including values left in older carts).
+ */
+export async function applyRegisteredLicenses(
+  prisma: AppPrismaClient | Prisma.TransactionClient,
+  items: PricedEntryOrderItem[],
+  now: Date,
+): Promise<void> {
+  const registrations = [
+    ...new Set(items.map((item) => normalizeRegistration(item.registration))),
+  ].filter(Boolean);
+  const registeredAthletes = registrations.length
+    ? await prisma.registration.findMany({
+        where: {
+          source: 'ORIS',
+          sport: 'OB',
+          year: now.getFullYear(),
+          registration: { in: registrations },
+        },
+        select: { registration: true, license: true },
+      })
+    : [];
+  const licenseByRegistration = new Map(
+    registeredAthletes.map((athlete) => [
+      normalizeRegistration(athlete.registration),
+      athlete.license,
+    ]),
+  );
+  for (const item of items) {
+    item.license = licenseByRegistration.get(normalizeRegistration(item.registration)) ?? null;
+  }
 }
 
 /**
@@ -630,31 +686,7 @@ export async function createEntryOrder(
     throw new ValidationError('The selected payment method is not available for this event.');
   }
 
-  // Match the public registration lookup scope. Never trust a license supplied
-  // by an entrant (including values left in older carts).
-  const registrations = [
-    ...new Set(pricedItems.map((item) => normalizeRegistration(item.registration))),
-  ].filter(Boolean);
-  const registeredAthletes = registrations.length
-    ? await prisma.registration.findMany({
-        where: {
-          source: 'ORIS',
-          sport: 'OB',
-          year: now.getFullYear(),
-          registration: { in: registrations },
-        },
-        select: { registration: true, license: true },
-      })
-    : [];
-  const licenseByRegistration = new Map(
-    registeredAthletes.map((athlete) => [
-      normalizeRegistration(athlete.registration),
-      athlete.license,
-    ]),
-  );
-  for (const item of pricedItems) {
-    item.license = licenseByRegistration.get(normalizeRegistration(item.registration)) ?? null;
-  }
+  await applyRegisteredLicenses(prisma, pricedItems, now);
 
   const maxAttempts = 5;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -895,6 +927,7 @@ async function updateEntryOrderInTransaction(
       entriesOpenAt: true,
       entriesCloseAt: true,
       defaultStartMode: true,
+      ...START_LIST_EVENT_SELECT,
       vatPayer: true,
       vatRate: true,
       lateEntryFeePercent: true,
@@ -979,6 +1012,12 @@ async function updateEntryOrderInTransaction(
         ...(cls.entryItems ?? []),
         ...(cls.competitors ?? []),
       ]),
+      startListPending: isStartListPending({
+        effectiveStartMode: resolveEffectiveStartMode(cls.startMode, event.defaultStartMode),
+        event,
+        vacancyCount: cls.startSlotVacancies.length,
+        timedCount: (cls.competitors ?? []).filter((competitor) => competitor.startTime).length,
+      }),
     })),
     {
       snapshots: new Map(
@@ -1325,33 +1364,84 @@ async function processEntryOrderInTransaction(
     include: entryInclude,
   });
   const serialized = serializeEntryOrder(processed);
-  transaction.afterCommit.push(async () => {
-    let settlement: Awaited<ReturnType<typeof generateEntrySettlement>> | null | undefined;
-    if (entry.event.settlementEnabled) {
-      try {
-        settlement = await generateEntrySettlement(appPrisma, input.eventId, entry.id);
-      } catch (error) {
-        settlement = null;
-        logger.error('Failed to generate entry settlement PDF', {
-          action: 'entry-settlement-pdf',
-          entryId: entry.id,
-          error,
-        });
-      }
-    }
-    void notifyEntryOrderProcessed(
-      {
-        ...serialized,
-        detailAccessToken: createEntryOrderAccessToken(
-          entry.id,
-          entryOrderAccessExpiresAt(entry.event.date, new Date()),
-        ),
-      },
-      entry.event,
-      ...(settlement === undefined ? [] : [settlement]),
-    );
-  });
+  transaction.afterCommit.push(() => notifyProcessed(appPrisma, serialized, entry.event));
   return serialized;
+}
+
+const PROCESSED_NOTICE_EVENT_SELECT = {
+  settlementEnabled: true,
+  id: true,
+  name: true,
+  date: true,
+  timezone: true,
+  location: true,
+  author: { select: { email: true, firstname: true } },
+} satisfies Prisma.EventSelect;
+type ProcessedNoticeEvent = Prisma.EventGetPayload<{
+  select: typeof PROCESSED_NOTICE_EVENT_SELECT;
+}>;
+
+/** E-mails the contact of a processed order, with the settlement when the event issues it. */
+async function notifyProcessed(
+  prisma: AppPrismaClient,
+  order: SerializedEntryOrder,
+  event: ProcessedNoticeEvent,
+): Promise<void> {
+  let settlement: Awaited<ReturnType<typeof generateEntrySettlement>> | null | undefined;
+  if (event.settlementEnabled) {
+    try {
+      settlement = await generateEntrySettlement(prisma, event.id, order.id);
+    } catch (error) {
+      settlement = null;
+      logger.error('Failed to generate entry settlement PDF', {
+        action: 'entry-settlement-pdf',
+        entryId: order.id,
+        error,
+      });
+    }
+  }
+  void notifyEntryOrderProcessed(
+    {
+      ...order,
+      detailAccessToken: createEntryOrderAccessToken(
+        order.id,
+        entryOrderAccessExpiresAt(event.date, new Date()),
+      ),
+    },
+    event,
+    ...(settlement === undefined ? [] : [settlement]),
+  );
+}
+
+/** {@link notifyProcessed} for an order that the race office created as processed. */
+export async function notifyProcessedEntryOrder(
+  prisma: AppPrismaClient,
+  eventId: string,
+  entryId: string,
+): Promise<void> {
+  const entry = await prisma.entry.findFirstOrThrow({
+    where: { id: entryId, eventId },
+    include: { ...entryInclude, event: { select: PROCESSED_NOTICE_EVENT_SELECT } },
+  });
+  await notifyProcessed(prisma, serializeEntryOrder(entry), entry.event);
+}
+
+/**
+ * Processing orders: the event owner or an administrator, and race office
+ * staff with `entries.update` (ADR 0029).
+ */
+async function requireEntryProcessing(
+  prisma: AppPrismaClient,
+  auth: GraphQLAuthContext,
+  eventId: string,
+): Promise<number> {
+  try {
+    const { userId } = await requireEventOwnerOrAdmin(prisma, auth, eventId);
+    if (typeof userId === 'number') return userId;
+  } catch (error) {
+    if (!isAuthzError(error) || error.statusCode !== 403) throw error;
+  }
+  return (await requireEventPermission(prisma, auth, eventId, 'entries.update')).userId;
 }
 
 async function findEntryEventId(prisma: AppPrismaClient, entryId: string): Promise<string> {
@@ -1410,7 +1500,7 @@ export async function entryOrderStatusUpdateForGraphQL(
 
   const changedById = isSelfCancel
     ? entry.userId
-    : (await requireEventOwnerOrAdmin(prisma, auth, entry.eventId)).userId;
+    : await requireEntryProcessing(prisma, auth, entry.eventId);
 
   await updateEntryOrderStatus(prisma, {
     eventId: entry.eventId,
@@ -1468,7 +1558,7 @@ export async function entryOrderProcessForGraphQL(
   input: EntryOrderProcessForGraphQLInput,
 ): Promise<void> {
   const eventId = await findEntryEventId(prisma, input.entryId);
-  const { userId } = await requireEventOwnerOrAdmin(prisma, auth, eventId);
+  const userId = await requireEntryProcessing(prisma, auth, eventId);
 
   await processEntryOrder(prisma, {
     eventId,
@@ -1510,7 +1600,7 @@ export async function assignEntryItemRentalCardForGraphQL(
     throw new NotFoundError(`Entry item ${input.entryItemId} does not exist.`);
   }
 
-  await requireEventOwnerOrAdmin(prisma, auth, item.entry.eventId);
+  await requireEntryProcessing(prisma, auth, item.entry.eventId);
 
   if (!item.cardRental) {
     throw new ValidationError('This entry item did not request a rental chip.');

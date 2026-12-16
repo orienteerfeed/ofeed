@@ -168,14 +168,14 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
       [32, 90],
     ]);
   });
-  it('deduplicates cross-source observations and promotes a finish over adjudication', async () => {
+  it('deduplicates cross-source observations; a readout finish sets times but keeps a disqualification', async () => {
     await client.competitor.update({
       where: { id: competitorId },
       data: { status: 'Disqualified' },
     });
     const radio = batch(-1, 120);
     await ingestPunches(client, auth, eventId, radio);
-    // A closed result ignores SRR; only the readout below may change it.
+    // A closed result ignores SRR; only the readout below may change its times.
     expect(await competitor()).toMatchObject({
       status: 'Disqualified',
       time: null,
@@ -186,12 +186,17 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
     expect(await ingestPunches(second, auth, eventId, readout)).toMatchObject([
       { status: 'DUPLICATE', competitorId },
     ]);
-    expect(await competitor()).toMatchObject({ status: 'OK' });
+    // The readout takes the times; an organiser status is never overwritten.
+    expect(await competitor()).toMatchObject({
+      status: 'Disqualified',
+      finishTime: at(120),
+      time: 120,
+    });
     expect(await client.punch.count({ where: { eventId } })).toBe(1);
     expect(await client.punchReceipt.count({ where: { eventId } })).toBe(2);
     expect(await client.protocol.count({ where: { eventId, type: 'punch_store' } })).toBe(1);
     await ingestPunches(client, auth, eventId, batch(-1, 130));
-    expect(await competitor()).toMatchObject({ status: 'OK', finishTime: at(120) });
+    expect(await competitor()).toMatchObject({ status: 'Disqualified', finishTime: at(120) });
   });
   it('sets provisional SRR status, prefers readout times and recalculates late starts', async () => {
     await client.competitor.update({ where: { id: competitorId }, data: { startTime: null } });
@@ -249,6 +254,8 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
     });
     expect(publishUpdatedCompetitors).not.toHaveBeenCalled();
 
+    // A free-start class needs the start punch from the card to evaluate the run.
+    await ingestPunches(client, auth, eventId, batch(0, 0, 'READOUT'));
     await ingestPunches(client, auth, eventId, batch(-1, 270, 'READOUT'));
     expect(await competitor()).toMatchObject({
       status: 'OK',
@@ -256,6 +263,12 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
       time: 270,
       splits: [],
     });
+  });
+
+  it('evaluates a readout finish like a web readout: a free start needs the start punch', async () => {
+    await ingestPunches(client, auth, eventId, batch(-1, 120, 'READOUT'));
+    expect(await competitor()).toMatchObject({ status: 'MissingPunch', finishTime: at(120) });
+    expect(await client.protocol.count({ where: { competitorId, type: 'status_change' } })).toBe(1);
   });
 
   it('preserves configured vacancies when a shared-mode punch projects a start time', async () => {
@@ -675,8 +688,9 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
       await ingestPunches(client, auth, eventId, pending);
       await ingestPunches(client, auth, eventId, batch(31, 60, 'READOUT'));
       expect((await competitor()).splits).toMatchObject([{ controlCode: 34, time: 110 }]);
+      // The snapshot closed the result: a late SRR punch stays in the ledger only.
       await ingestPunches(client, auth, eventId, batch(35, 130));
-      expect((await competitor()).splits).toHaveLength(2);
+      expect((await competitor()).splits).toHaveLength(1);
       await writeSnapshot(36);
       await ingestPunches(client, auth, eventId, batch(35, 130, 'READOUT'));
       expect((await competitor()).splits).toMatchObject([{ controlCode: 36, time: 110 }]);

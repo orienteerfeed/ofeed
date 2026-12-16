@@ -356,7 +356,6 @@ export const EventExternalLinkCard: React.FC<EventExternalLinkCardProps> = ({
       ranking,
       coefRanking,
       published,
-      hundredthPrecision,
     } = initialData;
 
     if (
@@ -411,7 +410,6 @@ export const EventExternalLinkCard: React.FC<EventExternalLinkCardProps> = ({
           ranking: ranking ?? false,
           coefRanking,
           published: published ?? false,
-          hundredthPrecision: hundredthPrecision ?? false,
           externalSource: isUnlinkRequested ? null : currentExternalSource,
           externalEventId: isUnlinkRequested ? null : currentExternalEventId,
         }),

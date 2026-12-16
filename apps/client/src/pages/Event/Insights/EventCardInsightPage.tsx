@@ -5,7 +5,6 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type en from '@/i18n/locales/en/translation.json';
 import { Button } from '@/components/atoms';
-import { BackLink } from '@/components/molecules';
 import { AppPagination } from '@/components/organisms/AppPagination';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -18,8 +17,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useEvent } from '@/hooks/useEvent';
-import PATHNAMES from '@/lib/paths/pathnames';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { toast } from '@/utils';
 import {
   cardInsightClasses,
@@ -35,7 +33,7 @@ const PAGE_SIZE = 25;
 const EMPTY_REPORT = { missingCards: [], duplicateCards: [] };
 
 export function EventCardInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/insights/cards' });
+  const { eventId } = useParams({ from: '/events/$eventId/manage/insights/cards' });
   const { t, i18n } = useTranslation();
   const {
     event,
@@ -204,14 +202,8 @@ export function EventCardInsightPage() {
     </Table>
   );
   return (
-    <MainPageLayout t={t}>
-      <section
-        className="container mx-auto space-y-6 px-4 py-6"
-        aria-busy={query.loading || eventLoading}
-      >
-        <BackLink to={PATHNAMES.eventInsights(eventId).url}>
-          {t('Pages.Insights.Title')}
-        </BackLink>
+    <EventManageLayout eventId={eventId} active="cards">
+      <section className="space-y-6" aria-busy={query.loading || eventLoading}>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-ink">
@@ -371,6 +363,6 @@ export function EventCardInsightPage() {
           </>
         )}
       </section>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

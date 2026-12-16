@@ -17,7 +17,7 @@ import {
   WalletCards,
 } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { EntryStatus } from '@repo/shared';
@@ -46,6 +46,7 @@ import {
   getLocaleKey,
 } from '@/lib/date';
 import PATHNAMES from '@/lib/paths/pathnames';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { MainPageLayout } from '@/templates/MainPageLayout';
 import { toast } from '@/utils';
 
@@ -74,6 +75,33 @@ import {
   type EntryOrderStatusUpdateResponse,
   type EntryOrderStatusUpdateVariables,
 } from './entryOrders.gql';
+
+/**
+ * The buyer opens the order with a signed link from the e-mail and must not see
+ * the event management; everybody else here is an organizer.
+ */
+function EntryOrderLayout({
+  eventId,
+  signedAccess,
+  pageName,
+  children,
+}: {
+  eventId: string;
+  signedAccess: boolean;
+  pageName: string;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  return signedAccess ? (
+    <MainPageLayout t={t} pageName={pageName}>
+      <div className="container mx-auto px-4 py-6">{children}</div>
+    </MainPageLayout>
+  ) : (
+    <EventManageLayout eventId={eventId} active="entries">
+      {children}
+    </EventManageLayout>
+  );
+}
 
 export function EventEntryOrderDetailPage() {
   const { t, i18n } = useTranslation();
@@ -121,24 +149,32 @@ export function EventEntryOrderDetailPage() {
 
   if (loading) {
     return (
-      <MainPageLayout t={t} pageName={t('Pages.Event.EntriesManage.Title')}>
+      <EntryOrderLayout
+        eventId={eventId}
+        signedAccess={hasSignedAccess}
+        pageName={t('Pages.Event.EntriesManage.Title')}
+      >
         <div className="flex min-h-[50vh] items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
-      </MainPageLayout>
+      </EntryOrderLayout>
     );
   }
 
   if (error || !entry) {
     return (
-      <MainPageLayout t={t} pageName={t('Pages.Event.EntriesManage.Title')}>
-        <section className="container mx-auto px-4 py-6">
+      <EntryOrderLayout
+        eventId={eventId}
+        signedAccess={hasSignedAccess}
+        pageName={t('Pages.Event.EntriesManage.Title')}
+      >
+        <section>
           <BackLink to={backTo} className="mb-4" />
           <p className="text-sm text-muted-foreground">
             {t('Pages.Event.EntriesManage.Detail.NotFound')}
           </p>
         </section>
-      </MainPageLayout>
+      </EntryOrderLayout>
     );
   }
 
@@ -225,11 +261,12 @@ export function EventEntryOrderDetailPage() {
     );
 
   return (
-    <MainPageLayout
-      t={t}
+    <EntryOrderLayout
+      eventId={eventId}
+      signedAccess={hasSignedAccess}
       pageName={`${t('Pages.Event.EntriesManage.Detail.RegistrationTitle')} - ${entry.event.name}`}
     >
-      <section className="container mx-auto px-4 py-6">
+      <section>
         <BackLink to={backTo} className="mb-4" />
 
         <div className="mb-6 space-y-4">
@@ -794,6 +831,6 @@ export function EventEntryOrderDetailPage() {
           void handleStatusChange(status);
         }}
       />
-    </MainPageLayout>
+    </EntryOrderLayout>
   );
 }

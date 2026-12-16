@@ -40,4 +40,21 @@ describe('eventWriteSchema', () => {
 
     expect(result.success).toBe(false);
   });
+
+  it('accepts timingPrecision while old clients still send hundredthPrecision', () => {
+    const result = eventWriteSchema.safeParse({
+      ...basePayload,
+      timingPrecision: 'TENTHS',
+      hundredthPrecision: true,
+    });
+
+    expect(result.success).toBe(true);
+    expect(result.success && result.data.timingPrecision).toBe('TENTHS');
+  });
+
+  it('rejects an unknown timing precision', () => {
+    const result = eventWriteSchema.safeParse({ ...basePayload, timingPrecision: 'MILLIS' });
+
+    expect(result.success).toBe(false);
+  });
 });

@@ -143,7 +143,6 @@ export const EventRef = builder.prismaObject('Event', {
     }),
     ranking: t.exposeBoolean('ranking'),
     coefRanking: t.exposeFloat('coefRanking', { nullable: true }),
-    hundredthPrecision: t.exposeBoolean('hundredthPrecision'),
     eventFormat: t.field({
       type: EventFormatRef,
       resolve: (event) => event.eventFormat,

@@ -43,10 +43,14 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
 }));
 vi.mock('@/hooks', () => ({ useEvent: () => ({ event: { name: 'Race' } }) }));
-vi.mock('@/templates/MainPageLayout', () => ({
-  MainPageLayout: ({ children }: { children: React.ReactNode }) => (
-    <main>{children}</main>
-  ),
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: React.ReactNode;
+  }) => <main data-section={active}>{children}</main>,
 }));
 vi.mock('@/pages/Event/Entries/entries.hooks', () => ({
   useRefreshEntryPaymentQueries: () => state.refreshPayments,

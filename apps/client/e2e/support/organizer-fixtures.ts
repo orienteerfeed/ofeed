@@ -31,7 +31,6 @@ export const organizerEvent = {
   defaultStartMode: 'StartList',
   currency: 'CZK',
   relay: false,
-  hundredthPrecision: false,
   published: true,
   authorId: 1,
   classes: [{ id: 1, name: 'D20' }],
@@ -226,8 +225,59 @@ export async function seedCart(page: Page) {
 }
 
 /** GraphQL handlers shared by the event-scoped organizer screens. */
+const DAY_MS = 86_400_000;
+const inDays = (days: number) =>
+  new Date(Date.now() + days * DAY_MS).toISOString();
+const task = (
+  key: string,
+  phase: string,
+  done: boolean,
+  days: number,
+  extra: Record<string, unknown> = {}
+) => ({
+  key,
+  phase,
+  done,
+  dueAt: inDays(days),
+  optional: false,
+  completed: null,
+  total: null,
+  external: false,
+  ...extra,
+});
+
+/** Four days before the race: entries are closed, the start list is missing. */
+export const eventOverview = {
+  eventId: EVENT_ID,
+  generatedAt: inDays(0),
+  timezone: 'Europe/Prague',
+  tasks: [
+    task('DETAILS', 'SETUP', true, -30),
+    task('DATA_SOURCE', 'SETUP', true, -30, { optional: true }),
+    task('CLASSES', 'SETUP', true, -30),
+    task('ENTRY_WINDOW', 'SETUP', true, -30),
+    task('PAYMENT_METHODS', 'SETUP', false, -30),
+    task('PUBLISH', 'SETUP', true, -30),
+    task('TEAM', 'BEFORE_EVENT', false, -3, { optional: true }),
+    task('COURSES', 'BEFORE_EVENT', false, 1, { completed: 12, total: 14 }),
+    task('START_LIST', 'BEFORE_EVENT', false, 2, { completed: 0, total: 180 }),
+    task('OUTSTANDING_PAYMENTS', 'BEFORE_EVENT', false, 4, {
+      completed: 61,
+      total: 74,
+    }),
+    task('DEVICES', 'BEFORE_EVENT', false, 3.98, { completed: 2, total: 3 }),
+    task('OFFICIAL_RESULTS', 'AFTER_EVENT', false, 5),
+  ],
+  milestones: [
+    { key: 'ENTRIES_OPEN', at: inDays(-30) },
+    { key: 'ENTRIES_CLOSE', at: inDays(-1) },
+    { key: 'EVENT_START', at: inDays(4) },
+  ],
+};
+
 export const organizerGraphql = {
   GetEventAuthUsers: { event: { authorId: 1 } },
   Event: { event: organizerEvent },
+  EventOverview: { eventOverview },
   EntryOrdersByEvent: { entryOrdersByEvent: entryOrders },
 };

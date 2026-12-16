@@ -60,7 +60,7 @@
       },
       "Entries": {
         "Title": "Entries over time",
-        "Description": "How entries accumulated from the opening of entries to the deadline and the race, per day and class.",
+        "Description": "How entries accumulated from the opening of entries to the deadline and the event, per day and class.",
         "Class": "Class",
         "Loading": "Loading entries…",
         "Stale": "Refresh failed. Displayed data is out of date; export and print are disabled.",
@@ -76,7 +76,7 @@
         "Date": "Date",
         "Opens": "Opens",
         "Closes": "Deadline",
-        "Race": "Race",
+        "Event": "Event",
         "Table": "Daily values",
         "Trend": "Linear trend"
       },
@@ -1089,8 +1089,14 @@
           "General": "General",
           "Files": "Files",
           "Classes": "Classes",
+          "Courses": "Courses & controls",
           "Services": "Services",
-          "Devices": "Devices & radios"
+          "Devices": "Devices & radios",
+          "Team": "Team",
+          "Timing": "Timing",
+          "Sync": "ORIS sync",
+          "DataSource": "Data source",
+          "Integrations": "Integrations"
         },
         "Services": {
           "RegistrationDiscounts": {
@@ -1319,6 +1325,7 @@
             "Fee": "Fee",
             "LateEntryFeeDisabled": "Do not increase",
             "StartMode": "Start mode",
+            "StartName": "Start",
             "AwardedPlaces": "Awarded places",
             "Actions": "Actions"
           },
@@ -1390,6 +1397,33 @@
             "Confirm": "Delete with dependent data",
             "Success": "The class and its dependent data were deleted.",
             "Error": "Failed to delete the class."
+          },
+          "StartNameTooltip": "Name of the start the class uses. Leave empty when the event has one start. Classes with the same name start together.",
+          "StartNameAria": "Start of class {{name}}",
+          "SourceHint": "To create classes by hand, set the data source of the event to OFeed.",
+          "Dialog": {
+            "Add": "Add class",
+            "Edit": "Edit",
+            "CreateTitle": "New class",
+            "EditTitle": "Edit class {{name}}",
+            "CreateText": "Only the name is required. You can change everything later.",
+            "EditText": "Competitors, entries and start times of the class stay unchanged.",
+            "NameHint": "Assign a course to the class in the Courses & controls tab.",
+            "StartNameHint": "Leave empty when the event has one start.",
+            "Created": "Class {{name}} created",
+            "Updated": "Class {{name}} saved",
+            "Errors": {
+              "NameRequired": "Enter the class name.",
+              "NameTooLong": "The name can have at most 191 characters.",
+              "NameTaken": "The event already has a class with this name.",
+              "WholeNumber": "Enter a whole number.",
+              "PositiveNumber": "Enter a whole number of at least 1.",
+              "BelowCount": "The class already has {{count}} competitors.",
+              "BirthYear": "Enter a four-digit year that is not in the future.",
+              "BirthYearRange": "It must not be earlier than the year from.",
+              "TeamRange": "It must not be lower than the minimum.",
+              "Fee": "Enter an amount with at most 2 decimal places."
+            }
           }
         },
         "Files": {
@@ -1424,7 +1458,342 @@
         },
         "Title": "Event settings",
         "ErrorLoading": "Event settings could not be loaded: {{message}}",
-        "ShareUnsupported": "Sharing is not supported in this browser."
+        "ShareUnsupported": "Sharing is not supported in this browser.",
+        "Staff": {
+          "Title": "Event team",
+          "Description": "People working on this event and their roles. Each role grants only the permissions it needs.",
+          "NoAccess": "You cannot view the event team.",
+          "Empty": "No team members yet.",
+          "OwnerLocked": "Change via ownership transfer",
+          "RolesRequired": "Select at least one role.",
+          "RolesSaved": "Roles saved",
+          "Removed": "Team member removed",
+          "RemoveTitle": "Remove from the team?",
+          "RemoveDescription": "{{name}} will lose access to this event.",
+          "Transfer": {
+            "Title": "Transfer ownership",
+            "Description": "The owner has full control of the event. Ownership can be transferred to an existing team member.",
+            "NoCandidates": "Invite the new owner to the team first.",
+            "NewOwner": "New owner",
+            "Choose": "Choose a team member",
+            "KeepAsDirector": "Keep me in the team as event director",
+            "Submit": "Transfer ownership",
+            "ConfirmTitle": "Transfer event ownership?",
+            "ConfirmKeep": "{{name}} becomes the owner. You stay in the team as event director. This cannot be undone without the new owner.",
+            "ConfirmLeave": "{{name}} becomes the owner and you leave the event team. This cannot be undone without the new owner.",
+            "Done": "Ownership transferred"
+          },
+          "Workspace": {
+            "Title": "Organizer workspace",
+            "Description": "Assign the event to an organization so its managers can help run it, or keep it in your personal workspace.",
+            "Label": "Workspace",
+            "Saved": "Workspace updated"
+          }
+        },
+        "Timing": {
+          "Title": "Timing precision",
+          "Description": "Resolution of official result times. Readouts keep full precision, so changing this recalculates results without data loss.",
+          "Legend": "Official times in",
+          "NotAllowed": "Not allowed by the event rules",
+          "Restricted": "Some precisions are not allowed by the event rules.",
+          "SecondsOnly": "The event rules ({{ruleset}}) require results in whole seconds.",
+          "ReadOnly": "You cannot change the timing precision.",
+          "Saved": "Timing precision saved",
+          "Hint": {
+            "SECONDS": "e.g. 45:07",
+            "TENTHS": "e.g. 45:07.3",
+            "HUNDREDTHS": "e.g. 45:07.31"
+          }
+        },
+        "Sync": {
+          "Title": "ORIS synchronization",
+          "Description": "Loads event details, classes and competitors from ORIS event {{externalEventId}}. ORIS is the source of the data; review the preview first, nothing changes until you confirm.",
+          "ModeLegend": "What to synchronize",
+          "Mode": {
+            "CREATE_ONLY": "New entries only",
+            "CREATE_AND_UPDATE": "New and changed entries",
+            "CREATE_AND_ARCHIVE": "New and withdrawn entries",
+            "FULL": "Full synchronization"
+          },
+          "ModeHint": {
+            "CREATE_ONLY": "Adds missing classes and competitors and fills empty event details; filled values stay unchanged.",
+            "CREATE_AND_UPDATE": "Adds missing records and takes changes from ORIS.",
+            "CREATE_AND_ARCHIVE": "Adds missing records and cancels entries withdrawn in ORIS.",
+            "FULL": "Takes everything from ORIS: adds, updates and cancels entries."
+          },
+          "Preview": "Load preview",
+          "Refresh": "Refresh preview",
+          "Apply": "Apply synchronization",
+          "ApplyFailed": "The synchronization was not applied. The preview has been refreshed; check it and apply again.",
+          "ConfirmTitle": "Apply the synchronization?",
+          "ConfirmDescription": "Event details: {{eventChanges}} changes. Classes: {{classCreate}} new, {{classUpdate}} updated. Competitors: {{create}} new, {{update}} updated, {{archive}} cancelled. Cancelled competitors get the status Did not enter; nothing is deleted.",
+          "ConfirmConflicts_one": "{{count}} record with a conflict stays unchanged until you decide.",
+          "ConfirmConflicts_other": "{{count}} records with a conflict stay unchanged until you decide.",
+          "Cancel": "Cancel",
+          "Confirm": "Apply",
+          "Applied": "Synchronization applied",
+          "AppliedDescription": "Classes: {{classCreate}} created, {{classUpdate}} updated. Competitors: {{create}} created, {{update}} updated, {{archive}} cancelled.",
+          "LocalClass": "class not linked to ORIS",
+          "More_one": "and {{count}} more",
+          "More_other": "and {{count}} more",
+          "Summary": {
+            "eventChanges": "Event changes",
+            "classCreate": "New classes",
+            "classUpdate": "Updated classes",
+            "create": "New competitors",
+            "matched": "Linked to existing",
+            "update": "Updated competitors",
+            "unchanged": "Unchanged",
+            "conflict": "Conflicts",
+            "archive": "To cancel",
+            "blockedArchive": "Kept (protected)",
+            "skipped": "Skipped by mode",
+            "blocked": "Not imported"
+          },
+          "Conflicts": {
+            "Title": "Conflicts",
+            "Description": "The value was changed in OFeed and in ORIS. Choose which one to keep.",
+            "KeepLocal": "keep OFeed value",
+            "TakeIncoming": "take ORIS value",
+            "KeepLocalValue": "OFeed: {{value}}",
+            "TakeIncomingValue": "ORIS: {{value}}",
+            "TakeAll": "Take everything from ORIS"
+          },
+          "Decisions": {
+            "Title": "Your decisions",
+            "Undo": "Undo"
+          },
+          "Changes": {
+            "Event": "Event details",
+            "ClassCreate": "New classes",
+            "ClassUpdate": "Class changes",
+            "Create": "New competitors",
+            "Matched": "Linked to existing competitors",
+            "MatchedHint": "These competitors were already in OFeed. The synchronization links them to ORIS instead of creating them again; differing values show up as conflicts.",
+            "Update": "Competitor changes",
+            "Restore": "entry renewed in ORIS",
+            "Archive": "Cancelled entries",
+            "ArchiveHint": "Withdrawn in ORIS. They get the status Did not enter and stay in OFeed.",
+            "BlockedArchive": "Withdrawn in ORIS but kept",
+            "Blocked": "Not imported"
+          },
+          "BlockReason": {
+            "PROTECTED": "protected",
+            "EMPTY_RESPONSE": "ORIS returned no entries",
+            "INCOMPLETE_RESPONSE": "incomplete ORIS response",
+            "CLASS_NOT_FOUND": "class {{className}} is missing in ORIS",
+            "AMBIGUOUS_MATCH": "matches {{candidates}} competitors in OFeed; edit them so they can be told apart"
+          },
+          "Protection": {
+            "PAYMENTS": "payments",
+            "START_TIME": "start time",
+            "READOUTS": "card readouts",
+            "PUNCHES": "punches",
+            "RESULT_DECISIONS": "result decisions",
+            "RESULT": "result"
+          },
+          "Field": {
+            "firstname": "First name",
+            "lastname": "Last name",
+            "registration": "Registration",
+            "card": "SI card",
+            "classExternalId": "Class",
+            "license": "Licence",
+            "name": "Name",
+            "organizer": "Organizer",
+            "location": "Location",
+            "latitude": "Latitude",
+            "longitude": "Longitude",
+            "ranking": "Ranking",
+            "coefRanking": "Ranking coefficient",
+            "startsAt": "Start",
+            "length": "Length",
+            "climb": "Climb",
+            "controlsCount": "Controls",
+            "fee": "Entry fee",
+            "minAge": "Minimum age",
+            "maxAge": "Maximum age",
+            "sex": "Gender",
+            "nationality": "Nationality",
+            "club": "Club"
+          },
+          "History": {
+            "Title": "Import history",
+            "Loading": "Loading history",
+            "Empty": "No synchronization has been applied yet.",
+            "Result": "Classes +{{classCreate}}/~{{classUpdate}} · competitors: {{create}} created, {{update}} updated, {{archive}} cancelled, {{conflict}} conflicts"
+          },
+          "EventRecord": "Event",
+          "ClassRecord": "Class {{name}}",
+          "Yes": "yes",
+          "No": "no",
+          "Sex": {
+            "M": "men",
+            "F": "women",
+            "B": "open"
+          },
+          "MatchedBy": {
+            "REGISTRATION": "by registration number",
+            "NAME": "by name within the class"
+          }
+        },
+        "DataSource": {
+          "Title": "Event data source",
+          "Description": "The system that is the source of truth for this event. Only it may write classes, competitors and results; OFeed refuses data from other systems so that no duplicates or damaged data arise.",
+          "Legend": "Source of truth",
+          "Source": {
+            "OFEED": "OFeed",
+            "ORIS": "ORIS",
+            "QUICKEVENT": "QuickEvent",
+            "MEOS": "MeOS",
+            "IOF_XML": "Other software (IOF XML 3)"
+          },
+          "Hint": {
+            "OFEED": "Entries and results are created in OFeed (registration, event office, OFeed timing). Imports from ORIS, QuickEvent and MeOS are blocked.",
+            "ORIS": "Entries, classes and event details are loaded by the ORIS synchronization; timing runs in OFeed. Uploads from QuickEvent and MeOS are blocked.",
+            "QUICKEVENT": "QuickEvent sends start lists and results as IOF XML 3 and takes entries from ORIS itself. ORIS synchronization and MeOS data are blocked.",
+            "MEOS": "MeOS sends data through MOP. ORIS synchronization and IOF XML uploads are blocked.",
+            "IOF_XML": "Other timing software sends start lists and results as IOF XML 3. ORIS synchronization and MeOS data are blocked."
+          },
+          "NotSet": {
+            "Title": "The data source is not set",
+            "Description": "The event still accepts data from every system, which risks duplicates. Choose the system that is the source of truth."
+          },
+          "UseSuggestion": "Set {{source}}",
+          "Detected": "The event already holds data from: {{sources}}.",
+          "OrisNotLinked": "Link the event to an ORIS event first.",
+          "Locked": "Locked: the event holds data from another system. Delete all event data to unlock it.",
+          "LockHint": "Once the event holds data from a system, the source cannot be switched to a system that could not keep them in sync without duplicates. Only deleting all event data (General › Danger Zone) unlocks the choice.",
+          "SaveFailed": "The data source was not changed.",
+          "Saved": "Data source saved",
+          "ReadOnly": "Only the event's integration managers can change the data source."
+        },
+        "IofExport": {
+          "Title": "IOF XML 3.0 export",
+          "Description": "The files follow the IOF XML 3.0 schema. Upload the start list or results to ORIS, which recognises competitors by their registration numbers, or to another system.",
+          "Documents": {
+            "start-list": "Start list",
+            "result-list": "Results",
+            "course-data": "Courses and controls",
+            "entry-list": "Entries"
+          },
+          "PrivacyHint": "The files contain competitors' personal data (names, registration numbers, cards, clubs). Share them only for the purposes of the event.",
+          "Failed": "Export failed"
+        },
+        "Cashdesk": {
+          "Title": "Cash desk refunds",
+          "Description": "How much a person with the role Cash desk may return for one entry. The owner and the event director have no limit.",
+          "Limit": "Limit per entry ({{currency}})",
+          "Hint": "All refunds of an entry count. Leave empty to allow none.",
+          "ReadOnly": "Only the owner and the event director can change the limit.",
+          "Saved": "Refund limit saved"
+        },
+        "Integrations": {
+          "OResults": {
+            "Description": "Sends the start list and results to OResults as they change, so spectators can follow the event there as well.",
+            "Status": {
+              "NotConnected": "Not connected",
+              "Off": "Off",
+              "On": "On",
+              "Failing": "Not sending"
+            },
+            "ApiKey": "API key of the event",
+            "KeyHint": "Copy it from the settings of your event in OResults. Every event has its own key.",
+            "KeyStored": "A key is stored encrypted and cannot be shown. Leave the field empty to keep it.",
+            "Docs": "OResults documentation",
+            "KeyRequired": "Enter the API key.",
+            "KeyInvalid": "The key must not contain spaces or special characters.",
+            "Enabled": "Send automatically",
+            "PrivacyHint": "Names, registration numbers, clubs, card numbers and times are sent, also for an event hidden in OFeed. Splits not yet published in OFeed are left out.",
+            "StartListSent": "Start list last sent",
+            "ResultsSent": "Results last sent",
+            "NotSent": "Not yet",
+            "SendNow": "Send again now",
+            "Requested": "Sending starts within a few seconds",
+            "Saved": "Integration saved",
+            "Failed": "The change could not be saved",
+            "Remove": "Remove",
+            "Removed": "Integration removed",
+            "RemoveTitle": "Remove OResults?",
+            "RemoveText": "OFeed deletes the API key and stops sending. Data already sent stay in OResults; delete them there.",
+            "Error": {
+              "KEY_UNREADABLE": "The stored key cannot be read. Enter it again.",
+              "REJECTED": "OResults refused the data. Check the API key.",
+              "UNAVAILABLE": "OResults is not responding. OFeed keeps trying.",
+              "INTERNAL": "The data could not be prepared. OFeed keeps trying."
+            }
+          }
+        },
+        "CourseEditor": {
+          "Loading": "Loading courses…",
+          "LoadError": "The courses could not be loaded.",
+          "SaveError": "The change could not be saved.",
+          "Delete": "Delete",
+          "Deleted": "Deleted",
+          "DeleteError": "Deleting failed.",
+          "DeleteText": "This cannot be undone.",
+          "Reevaluated": "Recalculated competitor results: {{count}}",
+          "ClassesWithoutCourse": "Classes without a course: {{classes}}. Their card readouts are not checked for missing controls.",
+          "Courses": {
+            "Title": "Courses",
+            "Text": "A course change immediately recalculates the results of cards already read. Uploading a course file again overwrites manual changes.",
+            "Add": "Add course",
+            "Empty": "The event has no courses yet. Add them by hand or upload a file in the Files tab.",
+            "Name": "Name",
+            "Classes": "Classes",
+            "Length": "Length (m)",
+            "Climb": "Climb (m)",
+            "LengthColumn": "Length",
+            "ClimbColumn": "Climb",
+            "Controls": "Controls",
+            "ControlsHint": "Codes in running order, separated by a comma, space or dash. Leave out the start and the finish.",
+            "ControlsCount": "Number of controls: {{count}}",
+            "NewControls": "Saving creates new controls: {{codes}}",
+            "ClassesHint": "A class can have only one course. The course it would be moved from is in brackets.",
+            "NoClasses": "The event has no classes yet.",
+            "CreateTitle": "New course",
+            "EditTitle": "Edit course {{name}}",
+            "DialogText": "Saving recalculates the results of cards already read that the change concerns.",
+            "Saved": "Course saved",
+            "DeleteTitle": "Delete course “{{name}}”?",
+            "DeleteBlocked": "The course can be deleted once no class uses it."
+          },
+          "Controls": {
+            "Title": "Controls",
+            "Text": "Use an alternative code when another unit replaces the one at the control. Punches at both are valid.",
+            "Add": "Add control",
+            "Empty": "The event has no controls yet. They are also created when you save a course.",
+            "Code": "Code",
+            "CodeHint": "The change applies to all courses. For a replacement unit use the alternative code.",
+            "AlternativeCode": "Alternative code",
+            "AlternativeCodeHint": "A punch at the unit with this code counts as a punch at this control.",
+            "Name": "Name",
+            "Radio": "Radio control",
+            "RadioHint": "Times from this control are shown as online split times.",
+            "RadioAria": "Radio control {{code}}",
+            "CreateTitle": "New control",
+            "EditTitle": "Edit control {{code}}",
+            "DialogText": "Saving recalculates the results of cards already read that the change concerns.",
+            "Saved": "Control saved",
+            "DeleteTitle": "Delete control {{code}}?",
+            "DeleteBlocked": "The control is used by courses: {{courses}}. Remove it from them first."
+          },
+          "Errors": {
+            "CodeRequired": "Enter the control code.",
+            "CodeInvalid": "Enter a positive whole number.",
+            "CodeTaken": "This code already belongs to another control.",
+            "SameCode": "It must differ from the control code.",
+            "NameRequired": "Enter the course name.",
+            "NameTooLong": "The name can have at most 128 characters.",
+            "NameTaken": "The event already has a course with this name.",
+            "LengthInvalid": "Enter the length in whole metres or leave the field empty.",
+            "ClimbInvalid": "Enter the climb in whole metres or leave the field empty.",
+            "CodesInvalid": "Invalid control codes: {{codes}}. A code is a positive whole number.",
+            "CodesAlternative": "These codes are alternative: {{codes}}. Enter the original control code.",
+            "CodesRepeated": "The same control is entered twice in a row: {{codes}}.",
+            "TooManyControls": "The course has too many controls."
+          }
+        }
       },
       "Detail": {
         "EventInformation": "Event Information",
@@ -1437,7 +1806,7 @@
         "ShowAllClasses": "Show all classes",
         "ShowLessClasses": "Show fewer classes",
         "Format": "Format",
-        "RelayRace": "Relay race",
+        "RelayEvent": "Relay",
         "Ranking": "Ranking",
         "Coefficient": "Coefficient",
         "EventStatus": "Event Status",
@@ -1445,8 +1814,6 @@
         "Sport": "Sport",
         "EventId": "Event ID",
         "Author": "Author",
-        "Report": "Report",
-        "EntriesManage": "Entries",
         "OpenBoard": "Board",
         "Status": {
           "Primary": {
@@ -1564,8 +1931,8 @@
           "Leg": "Leg",
           "LargestLoss": "Largest percentage loss"
         },
-        "ChartTitle": "Race progression (time loss to leader)",
-        "ChartTitleFastest": "Race progression (time loss to fastest time)",
+        "ChartTitle": "Event progression (time loss to leader)",
+        "ChartTitleFastest": "Event progression (time loss to fastest time)",
         "CompareTo": "Compare to",
         "CompareToFastest": "Fastest time",
         "CompareToLeader": "Leader",
@@ -1625,7 +1992,6 @@
         "Loss": "Loss",
         "FinalLeg": "Final leg",
         "ErrorLoadingTimes": "Error loading split times",
-        "NoClasses": "No categories are available for this event.",
         "RelayComingSoon": "Relay split times are coming soon.",
         "Chart": "Chart"
       },
@@ -1654,7 +2020,6 @@
         "Ranking": "Ranking",
         "CoefRanking": "Ranking coeficient",
         "Relay": "Relay",
-        "HundredthPrecision": "Hundredth precision",
         "Published": "Published",
         "EntriesOpenAt": "Entries open at",
         "EntriesOpenAtHelper": "Leave empty to keep entries closed until you decide otherwise.",
@@ -1931,10 +2296,10 @@
         },
         "DeleteAllEventData": {
           "Title": "Delete all event data",
-          "Description": "If you need to completely remove all event data, including runners, classes, relays, and results, use this button. Be cautious, as this action is irreversible!",
+          "Description": "If you need to completely remove all event data, including runners, classes, relays, card readouts and results, use this button. Be cautious, as this action is irreversible!",
           "Button": "Delete",
           "ConfirmTitle": "Delete All Event Data",
-          "ConfirmDescription": "Are you sure you want to delete all event data? This will remove all results and cannot be undone!",
+          "ConfirmDescription": "Are you sure you want to delete all event data? This will remove all results, entries and card readouts and cannot be undone!",
           "ConfirmButton": "Delete All Data"
         },
         "DeleteEvent": {
@@ -2038,7 +2403,9 @@
             "Loading": "Searching…",
             "NoMatch": "No matches found"
           }
-        }
+        },
+        "Unlimited": "no limit",
+        "Entered": "Entered: {{total}}"
       },
       "Share": {
         "Title": "Share event",
@@ -2458,6 +2825,1145 @@
       "LoadError": "Events could not be loaded: {{message}}",
       "Empty": "You have no events yet.",
       "NoMatch": "No events match your search."
+    },
+    "Office": {
+      "Title": "Event office",
+      "Cancel": "Cancel",
+      "InvalidAmount": "Enter an amount such as 350 or 350.50.",
+      "Method": {
+        "CASH": "Cash",
+        "QR": "QR payment"
+      },
+      "Errors": {
+        "SESSION_ALREADY_OPEN": "A cashdesk session is already open on this device.",
+        "NO_OPEN_SESSION": "Open a cashdesk session before taking cash.",
+        "CURRENCY_MISMATCH": "The cashdesk session uses a different currency than this entry.",
+        "NOT_SIGNED_IN": "Sign in again to record office actions."
+      },
+      "Cashdesk": {
+        "Title": "Cashdesk",
+        "Closed": "No cashdesk session is open on this device.",
+        "NoCurrency": "The event has no currency set. Set it in the event settings before opening the cashdesk.",
+        "Opening": "Opening cash ({{currency}})",
+        "Open": "Open cashdesk",
+        "Opened": "Cashdesk session opened.",
+        "OpenedAt": "Opened",
+        "OpeningBalance": "Opening cash",
+        "Receipts": "Receipts",
+        "ExpectedCash": "Expected cash",
+        "Counted": "Counted cash ({{currency}})",
+        "Note": "Note",
+        "Close": "Close cashdesk",
+        "CloseQueued": "Closing saved. OFeed computes the final difference once all receipts reach the server.",
+        "LocalDifference": "Difference against this device's receipts: {{amount}}",
+        "Description": "Opening, closing and the sessions of the event.",
+        "CloseBlocked": "Finish or clear the open transaction first."
+      },
+      "Search": {
+        "Placeholder": "e.g. Novák, ABC1234, 8123456",
+        "NoMatch": "Nothing found."
+      },
+      "Entries": {
+        "Paid": "Paid"
+      },
+      "Columns": {
+        "Class": "Class",
+        "Total": "Total",
+        "Outstanding": "Outstanding",
+        "Received": "Received"
+      },
+      "Collect": {
+        "Title": "Collect payment",
+        "Description": "Entry {{reference}}, amounts in {{currency}}.",
+        "Amount": "Amount ({{currency}})",
+        "Method": "Payment method",
+        "CashNeedsSession": "Cash needs an open cashdesk session in the entry's currency.",
+        "Confirm": "Record payment",
+        "Queued": "Payment of {{amount}} for entry {{reference}} recorded."
+      },
+      "Card": {
+        "Title": "Change card",
+        "Description": "{{name}}, current card {{card}}.",
+        "NewCard": "New SI card number",
+        "Invalid": "Enter a card number of up to 10 digits.",
+        "Unchanged": "This is the current card.",
+        "Confirm": "Change card",
+        "Queued": "Card {{card}} recorded for {{name}}."
+      },
+      "Sessions": {
+        "Title": "Cashdesk sessions",
+        "Unavailable": "Cashdesk sessions are unavailable right now.",
+        "Empty": "No cashdesk sessions yet.",
+        "Opened": "Opened",
+        "Status": "Status",
+        "Opening": "Opening",
+        "Cash": "Cash receipts",
+        "Receipts": "Receipts",
+        "Difference": "Difference",
+        "Closed": "Closed",
+        "Open": "Open"
+      },
+      "Refund": {
+        "Open": "Refund",
+        "Title": "Return money",
+        "Description": "Entry {{reference}}, received {{amount}}.",
+        "Kind": "Type",
+        "Kinds": {
+          "REFUND": {
+            "Label": "Refund",
+            "Hint": "The price of the entry drops by the returned amount."
+          },
+          "CORRECTION": {
+            "Label": "Receipt correction",
+            "Hint": "The price stays; the amount is due again."
+          }
+        },
+        "Amount": "Returned amount ({{currency}})",
+        "Limit": "At most {{amount}}.",
+        "Method": "Returned by",
+        "Transfer": "Bank transfer",
+        "TransferHint": "OFeed only records the refund. Send the money from your bank.",
+        "DrawerShort": "The cashdesk should hold only {{amount}}.",
+        "Reason": "Reason",
+        "ReasonHint": "Do not write health or other sensitive details.",
+        "Confirm": "Record refund",
+        "Queued": "Refund of {{amount}} for entry {{reference}} recorded. The entry itself stays valid.",
+        "LimitCashdesk": "At most {{amount}}: the rest of the cash desk limit for this entry.",
+        "Allowed": "You may return at most {{amount}} per entry. More is up to the owner or the event director.",
+        "NotAllowed": "Only the owner or the event director may return money in this event."
+      },
+      "Back": "Back",
+      "Loading": "Loading…",
+      "NoAccess": "You do not have permission to work in the event office.",
+      "Gate": "Open the cash desk first. Entries, changes and payments follow.",
+      "PlacesUnavailable": "The classes and free places could not be loaded. Check the connection.",
+      "Strip": {
+        "Open": "Cash desk open since {{time}}, expected cash {{amount}}",
+        "Without": "Working without a cash desk: only QR payments or no fee."
+      },
+      "Window": {
+        "NOT_CONFIGURED": "The event has no entry dates set, so nobody can be entered.",
+        "NOT_OPEN": "Entries have not opened yet.",
+        "CLOSED": "The entry deadline has passed. To enter late runners, extend it in the event settings.",
+        "Settings": "Event settings"
+      },
+      "Panel": {
+        "Title": "Entries and competitors",
+        "Search": "Search",
+        "Waiting": "Waiting for approval",
+        "WaitingEmpty": "No entry from the application is waiting.",
+        "Found": "Other entries found",
+        "Entered": "Entered",
+        "EnteredEmpty": "Nobody is entered yet.",
+        "Unavailable": "The lists could not be refreshed. Check the connection; recorded payments and cards stay on this device."
+      },
+      "Home": {
+        "Quick": "Quick entry",
+        "NewEntry": "New entry",
+        "AllFull": "No class has a free place. With a start list, entries take only its vacant start times; with timing software as the data source, upload the start list first.",
+        "Free": "free: {{free}}",
+        "Full": "full",
+        "Unpaid": "Unpaid",
+        "UnpaidEmpty": "Everything is paid.",
+        "Recent": "Last transactions",
+        "RecentEmpty": "No transactions yet.",
+        "Places": "Free places",
+        "Unlimited": "no limit"
+      },
+      "Entry": {
+        "Title": "New entry",
+        "ChooseClass": "Choose a class",
+        "ClassFree": "{{name}} (free: {{free}})",
+        "ClassFull": "{{name}} (full)",
+        "ClassRequired": "Choose a class.",
+        "CardRequired": "Enter the card number, also for a rented card.",
+        "Rental": "Card rented from the organizer",
+        "Price": "To pay: {{amount}}",
+        "BeforeDraw": "The start list is not drawn yet: no start time is chosen and the card can be added later.",
+        "NoRentalCards": "No rental card is free."
+      },
+      "Change": {
+        "Title": "Change the entry",
+        "Card": "card {{card}}",
+        "Bib": "bib {{bib}}",
+        "FreeCard": "Change the card",
+        "NotOffered": "The event offers no changes of entries. They are set in the event settings.",
+        "Started": "The competitor has started, so the class and the start time cannot change.",
+        "KeepStart": "Keep the current start",
+        "Keys": {
+          "CLASS_CHANGE": "Class",
+          "START_TIME_CHANGE": "Start",
+          "CARD_CHANGE": "Card",
+          "NAME_CHANGE": "Name"
+        }
+      },
+      "Order": {
+        "Title": "Entry {{reference}}",
+        "Contact": "Contact: {{name}}",
+        "Status": {
+          "RECEIVED": "Received",
+          "APPROVED": "Approved",
+          "PROCESSED": "Processed",
+          "REJECTED": "Rejected",
+          "CANCELLED": "Cancelled"
+        },
+        "Process": "Approve and enter",
+        "Processed": "Entry {{reference}} approved.",
+        "Reject": "Reject",
+        "RejectTitle": "Reject the entry?",
+        "RejectText": "Entry {{reference}} will not be processed. This cannot be undone.",
+        "Rejected": "Entry {{reference}} rejected.",
+        "NeedsCard": "Needs a rental card",
+        "NoRentalCard": "Wants to rent a card, but no rental card is free.",
+        "AssignCard": "Assign",
+        "NeedsStart": "The class has been drawn since, so the entry needs a start time.",
+        "Edit": "Edit the entry",
+        "Unsynchronized": "A payment recorded here is waiting for synchronization."
+      },
+      "Cart": {
+        "Title": "Transaction",
+        "Empty": "Add entries or changes; they are paid together.",
+        "Clear": "Clear",
+        "Add": "Add to the transaction",
+        "Remove": "Remove: {{name}}",
+        "Entry": "Entry, {{className}}",
+        "Contact": "Contact (optional)",
+        "ContactHint": "With an e-mail the contact gets a confirmation of the entry. Fill it in only when the person wants it.",
+        "ContactLastname": "Contact last name",
+        "ContactFirstname": "Contact first name",
+        "ContactEmail": "Contact e-mail",
+        "ContactInvalid": "The e-mail of the contact is not valid.",
+        "Waive": "Without a fee",
+        "Total": "Total",
+        "NotPayable": "No way to pay is available: open the cash desk, or set up QR payments in the event settings.",
+        "Pay": "Save and pay",
+        "SaveFree": "Save without payment",
+        "Saved": "Saved, payment reference {{reference}}.",
+        "DiscardTitle": "Discard the transaction?",
+        "DiscardText": "Its entries and changes are not saved and will be lost.",
+        "Discard": "Discard",
+        "Keep": "Keep"
+      },
+      "Payment": {
+        "Title": "Payment {{reference}}",
+        "QrLabel": "QR code for the payment of {{amount}}",
+        "QrReceived": "QR payment received",
+        "QrNotOffered": "The event does not offer QR payments.",
+        "QrFailed": "The QR code could not be loaded. Check the connection.",
+        "QrStale": "The QR code will be available after the recorded payment synchronizes.",
+        "Received": "Cash received ({{currency}})",
+        "Change": "Return {{amount}}",
+        "Missing": "{{amount}} is missing",
+        "CashReceived": "Cash received",
+        "NoCash": "Cash needs an open cash desk and cash among the payment methods of the event.",
+        "Later": "Pay later",
+        "OtherAmount": "Another amount"
+      },
+      "TransactionErrors": {
+        "CASHDESK_NOT_OPEN": "The server does not know an open cash desk of yours yet. Check the connection and try again after the synchronization.",
+        "PAYMENT_UNAVAILABLE": "The event offers no way to pay this without a cash desk. Open the cash desk or waive the fee.",
+        "ENTRIES_NOT_CONFIGURED": "The event has no entry dates set, so nobody can be entered.",
+        "ENTRIES_NOT_OPEN": "Entries have not opened yet.",
+        "ENTRIES_CLOSED": "The entry deadline has passed. To enter late runners, extend it in the event settings.",
+        "CLASS_FULL": "The class is full. Choose another one.",
+        "SLOT_TAKEN": "The start time has just been taken. Choose another one.",
+        "CARD_REQUIRED": "A card number is missing in one of the entries.",
+        "CARD_TAKEN": "Another competitor of this event already uses this card.",
+        "RENTAL_CARD_UNAVAILABLE": "This card is not an available rental card of the event.",
+        "COMPETITOR_ALREADY_ENTERED": "A competitor with this registration is already entered.",
+        "COMPETITOR_NOT_FOUND": "The competitor is no longer entered. Remove the change.",
+        "CHANGE_NOT_OFFERED": "The event no longer offers this change.",
+        "COMPETITOR_STARTED": "The competitor has started, so the class and the start time cannot change.",
+        "START_LIST_LOCKED": "The start list is locked, so start times cannot change.",
+        "BAD_USER_INPUT": "The server refused the data. Check them.",
+        "FORBIDDEN": "You do not have permission for this action.",
+        "CONFLICT": "Somebody changed the data meanwhile. Check them and try again.",
+        "UNKNOWN": "The server did not confirm it. Try again with the same data; no duplicate is created."
+      },
+      "Duplicate": {
+        "REGISTRATION": "Registration {{value}} is already entered: {{name}}, {{className}} ({{where}}).",
+        "CARD": "Card {{value}} is already used by {{name}}, {{className}} ({{where}}).",
+        "NAME": "The same name is already here: {{name}}, {{className}} ({{where}}).",
+        "Where": {
+          "CART": "in this transaction",
+          "ENTERED": "entered in the event",
+          "WAITING": "waiting order"
+        },
+        "Confirm": "Checked, add anyway"
+      }
+    },
+    "Readout": {
+      "Title": "Readout",
+      "Description": "Read SPORTident cards at the finish. Every readout is saved on this device first and synchronized when OFeed is reachable.",
+      "Station": {
+        "Title": "Station",
+        "Connect": "Connect station",
+        "Simulator": "Simulator",
+        "Disconnect": "Disconnect",
+        "BaudRate": "Baud rate",
+        "Unsupported": "This browser cannot access serial devices. Use Chrome or Edge on a desktop computer.",
+        "HardwareNote": "The protocol is verified against recordings of real stations. Still try your own station and cards before the event. Cards are only read, never cleared.",
+        "Reading": "Reading card {{card}}…",
+        "SimulatedCard": "Card number",
+        "Simulate": "Read simulated card",
+        "InvalidCard": "Enter a valid card number.",
+        "StationCode": "station {{code}}",
+        "Phase": {
+          "disconnected": "Not connected",
+          "connecting": "Connecting…",
+          "configuring": "Configuring station…",
+          "ready": "Ready",
+          "error": "Error"
+        },
+        "Source": {
+          "serial": "USB station",
+          "simulator": "simulator",
+          "bluetooth": "Reader BT"
+        },
+        "Warnings": {
+          "EXTENDED_PROTOCOL_DISABLED": "The station uses the basic protocol. Switch it to extended protocol.",
+          "AUTOSEND_ENABLED_UNSUPPORTED": "The station sends punches automatically (autosend). Switch it to handshake readout.",
+          "HANDSHAKE_DISABLED": "Handshake is disabled on the station.",
+          "NOT_READOUT_MODE": "The station is not in readout mode."
+        },
+        "NoPermission": "You do not have the readout permission for this event.",
+        "ConnectBluetooth": "Connect Reader BT",
+        "BluetoothUnsupported": "This browser cannot access Bluetooth. Use Chrome or Edge for SPORTident Reader BT.",
+        "BluetoothHint": "Switch Reader BT on with the Service/OFF card or any card and choose it within 20 seconds. Do not pair it in the Bluetooth settings of the computer. It does not read SI-Card5 and SI-Card6."
+      },
+      "Local": {
+        "Title": "Readouts on this device",
+        "Empty": "No card has been read on this device yet.",
+        "Status": {
+          "SAVING": "Saving",
+          "RECORDED": "Saved",
+          "FAILED": "Not saved",
+          "READ_ERROR": "Read failed"
+        },
+        "Duplicate": "Re-read",
+        "Retry": "Retry"
+      },
+      "Columns": {
+        "Time": "Time",
+        "Card": "Card",
+        "Punches": "Punches",
+        "Start": "Start",
+        "Finish": "Finish",
+        "Result": "Result",
+        "Status": "Status",
+        "Competitor": "Competitor"
+      },
+      "Server": {
+        "Title": "Readouts in OFeed",
+        "Empty": "OFeed has no readouts for this event yet.",
+        "Unavailable": "OFeed is not reachable. Readouts are kept on this device and will be sent later.",
+        "Status": {
+          "ASSIGNED": "Assigned",
+          "UNKNOWN_CARD": "Unknown card",
+          "AMBIGUOUS": "Ambiguous card",
+          "DUPLICATE": "Duplicate",
+          "VOIDED": "Removed"
+        },
+        "Assign": "Assign"
+      },
+      "Assign": {
+        "Title": "Assign readout",
+        "Description": "Choose the competitor who ran with card {{card}}.",
+        "Class": "Class",
+        "Competitor": "Competitor",
+        "Confirm": "Assign",
+        "Cancel": "Cancel"
+      },
+      "Receipt": {
+        "Title": "Readout splits",
+        "AutoPrint": "Print splits after readout",
+        "PrintFailed": "Printing failed: {{message}}",
+        "Empty": "No readout to show yet.",
+        "Waiting": "Waiting for OFeed to evaluate the readout…",
+        "Show": "Splits",
+        "Print": "Print",
+        "CardOnly": "Card {{card}}",
+        "Card": "card {{card}}",
+        "Course": "course {{name}}",
+        "EvaluatedAs": "The card alone would give: {{status}}",
+        "NotAssigned": "Card {{card}} is not assigned to any competitor. Assign it in the readout table.",
+        "Check": "Check",
+        "Start": "Start",
+        "Finish": "Finish",
+        "Time": "Time",
+        "ReadAt": "Read at",
+        "Splits": "Splits",
+        "Control": "Control",
+        "Leg": "Leg",
+        "Split": "Split",
+        "State": "State",
+        "Punches": "Punches on the card: {{codes}}",
+        "ExtraPunches": "Extra punches: {{codes}}",
+        "SplitState": {
+          "OK": "OK",
+          "MISSING": "Missing",
+          "ACCEPTED": "Accepted",
+          "WRONG_ORDER": "Wrong order"
+        },
+        "Status": {
+          "OK": "OK",
+          "MissingPunch": "Mispunch",
+          "DidNotFinish": "Did not finish",
+          "DidNotStart": "Did not start",
+          "Disqualified": "Disqualified",
+          "OverTime": "Over time",
+          "NotCompeting": "Not competing",
+          "SportingWithdrawal": "Withdrawn",
+          "DidNotEnter": "Did not enter",
+          "Cancelled": "Cancelled",
+          "Moved": "Moved",
+          "MovedUp": "Moved up",
+          "Active": "Running",
+          "Inactive": "Waiting for start",
+          "Finished": "Waiting for readout"
+        },
+        "Reasons": {
+          "MISSING_CONTROL": "Control {{control}} is missing (no. {{position}} on the course)",
+          "WRONG_ORDER": "Control {{control}} (no. {{position}} on the course) punched in the wrong order",
+          "MISSING_PUNCH_ACCEPTED": "Missing control {{control}} accepted by a decision",
+          "MISSING_FINISH": "Finish punch is missing",
+          "MISSING_START": "Start punch is missing and no start time is known",
+          "NO_SCHEDULED_START": "The competitor has no start time",
+          "LATE_START": "Late start",
+          "EARLY_START": "Early start",
+          "FINISH_BEFORE_START": "Finish time is before the start time",
+          "PUNCH_WITHOUT_TIME": "Punch without a time",
+          "NON_MONOTONIC_PUNCH_TIME": "Punch times on the card are out of sequence",
+          "OVER_TIME": "Time limit exceeded",
+          "DECISION_NOT_APPLICABLE": "A referee decision cannot be applied",
+          "DID_NOT_START_WITH_EVIDENCE": "The competitor was marked Did not start, but the card has punches",
+          "EVIDENCE_PRECISION_TOO_COARSE": "The card time precision is too coarse for the rules",
+          "EMPTY_CARD": "The card is empty (no start, finish or punches)",
+          "NO_COURSE": "The class has no course; only the time was evaluated",
+          "COURSE_INVALID": "The class course cannot be evaluated",
+          "STATUS_KEPT": "The organizer status stays; only the times were taken from the card",
+          "EXTERNAL_RESULTS": "Results come from timing software (QuickEvent, MeOS or IOF XML); OFeed does not change them"
+        },
+        "NotPrinted": "Splits of these cards were not printed automatically: {{cards}}. Open them in the table and print them.",
+        "Dismiss": "Hide",
+        "PlaceOf": "Place {{position}} of {{total}}",
+        "Length": "{{value}} km",
+        "Climb": "{{value}} m",
+        "RentalCard": "Rental card",
+        "FinishShort": "Fin",
+        "Standing": "Current place",
+        "StandingValue": "{{position}} of {{total}}",
+        "Behind": "Behind the leader",
+        "LossToBestSplits": "Loss to best splits",
+        "Pace": "Pace",
+        "PaceValue": "{{value}} min/km",
+        "Battery": "SIAC battery",
+        "BatteryOk": "OK",
+        "BatteryLow": "REPLACE",
+        "Loss": "Loss",
+        "CardNotAssigned": "The card is not assigned to any competitor."
+      },
+      "Void": {
+        "Action": "Remove",
+        "Title": "Remove the readout?",
+        "DescriptionAssigned": "You remove the readout of card {{card}} of {{competitor}}. The competitor result returns to its state before this readout: status, start, finish, time and splits.",
+        "DescriptionUnassigned": "You remove the readout of card {{card}}. The card is not assigned to any competitor; no result changes.",
+        "Kept": "A status set by the organizer (for example Not competing or Disqualified) stays. The readout stays in the event history and the card can be read again.",
+        "Reason": "Reason (optional)",
+        "Cancel": "Cancel",
+        "Confirm": "Remove readout",
+        "Failed": "The readout could not be removed: {{message}}",
+        "Removed": "Removed"
+      },
+      "Blocked": "The timing software reads the cards and sends the results to OFeed. To read cards in OFeed, change the data source in the event settings.",
+      "BlockedTitle": "The data source is {{source}}",
+      "Printer": {
+        "Title": "Printer",
+        "Output": "Print method",
+        "OutputBrowser": "Through the browser",
+        "OutputEscPos": "Directly to a receipt printer",
+        "OutputNetwork": "To a network printer (Epson)",
+        "Address": "Printer address",
+        "AddressInvalid": "Enter the IP address or the name of the printer.",
+        "Paper": "Paper width",
+        "Mode": "Mode",
+        "ModeGraphics": "Graphics (with accents)",
+        "ModeText": "Text (fast, without accents)",
+        "Cut": "Cut the paper",
+        "Connect": "Connect printer",
+        "Disconnect": "Disconnect printer",
+        "Connected": "Connected",
+        "Disconnected": "Not connected",
+        "NotConnected": "The printer is not connected.",
+        "TestPrint": "Test print",
+        "HintBrowser": "Uses a printer installed on the computer. To print without a dialog, start Chrome or Edge with --kiosk-printing and make the receipt printer the default.",
+        "HintEscPos": "For printers with ESC/POS commands on a serial port: RS-232, USB with a virtual COM port, or paired over Bluetooth. Prints without a dialog. Connect the printer each time you open the page.",
+        "HintNetwork": "For Epson receipt printers on the same network with ePOS-Print, which is enabled in the web settings of the printer. Prints without a dialog. Make a test print first: Chrome and Edge ask for access to the local network. For other network printers, install the printer on the computer and print through the browser.",
+        "NetworkErrors": {
+          "Unreachable": "The printer does not respond. Check its address, that ePOS-Print is enabled, that the browser may access the local network, and that the printer does not redirect to HTTPS.",
+          "Timeout": "The printer did not confirm the print in time. Check whether the receipt was printed before you print it again.",
+          "NoPaper": "The printer is out of paper.",
+          "CoverOpen": "The cover of the printer is open.",
+          "Failed": "The printer refused the print ({{code}})."
+        }
+      }
+    },
+    "Organizer": {
+      "Eyebrow": "Organizer",
+      "Loading": "Loading…",
+      "Common": {
+        "Actions": "Actions",
+        "Save": "Save",
+        "Cancel": "Cancel"
+      },
+      "Errors": {
+        "Generic": "The operation failed",
+        "Forbidden": "You do not have permission for this action.",
+        "NotFound": "The item was not found or you are not a member."
+      },
+      "Workspace": {
+        "Label": "Workspace",
+        "Personal": "Personal workspace",
+        "Organizations": "Organizations",
+        "PersonalTitle": "Organizer workspace",
+        "PersonalDescription": "Your events and the organizations you organize events with.",
+        "NoOrganizations": "You are not a member of any organization yet. Create one for your club or wait for an invitation.",
+        "PersonalEvents": "My events and team assignments"
+      },
+      "Tabs": {
+        "Details": "Details",
+        "Members": "Members",
+        "BankAccounts": "Bank accounts",
+        "Events": "Events"
+      },
+      "Organization": {
+        "Title": "Organization",
+        "Create": "Create organization",
+        "CreateTitle": "New organization",
+        "CreateDescription": "A club, federation or company that organizes events. You become its owner.",
+        "Created": "Organization created",
+        "DetailsTitle": "Organization details",
+        "DetailsDescription": "Changing legal details removes the registry verification until it is confirmed again.",
+        "ReadOnly": "Only owners and administrators can edit the details.",
+        "Save": "Save details",
+        "Saved": "Details saved",
+        "NoChanges": "Nothing to save"
+      },
+      "Form": {
+        "Basics": "Basic information",
+        "Legal": "Legal details",
+        "Defaults": "Defaults",
+        "Slug": "Address (slug)",
+        "SlugHint": "3–64 lowercase letters, digits or hyphens; cannot be changed later.",
+        "DisplayName": "Display name",
+        "Kind": "Type",
+        "Email": "Contact e-mail",
+        "Phone": "Phone",
+        "Website": "Website",
+        "WebsiteHint": "Full address including https://",
+        "LegalName": "Legal name",
+        "LegalForm": "Legal form",
+        "CompanyId": "Company ID (IČO)",
+        "TaxId": "VAT ID (DIČ)",
+        "Street": "Street and number",
+        "City": "City",
+        "PostalCode": "Postal code",
+        "AddressCountry": "Address country",
+        "Country": "Country",
+        "CountryHint": "Two-letter code, e.g. CZ",
+        "Currency": "Default currency",
+        "CurrencyHint": "Three-letter code, e.g. CZK",
+        "Language": "Default language",
+        "Languages": {
+          "cs": "Czech",
+          "en": "English"
+        }
+      },
+      "Validation": {
+        "Slug": "Use 3–64 lowercase letters, digits or hyphens.",
+        "DisplayName": "Enter at least 2 characters.",
+        "Email": "Enter a valid e-mail address.",
+        "Website": "Enter a full web address.",
+        "CountryCode": "Use a two-letter country code.",
+        "Currency": "Use a three-letter currency code.",
+        "Address": "Fill in the complete address.",
+        "Iban": "Enter a valid IBAN or Czech account number.",
+        "Bic": "Enter a valid BIC (8 or 11 characters).",
+        "Required": "This field is required.",
+        "Invalid": "Check this value."
+      },
+      "Registry": {
+        "Title": "Business registry (ARES)",
+        "Description": "Look up legal details by company ID. Nothing is saved until you confirm the preview.",
+        "VerifiedAt": "Verified from {{source}} on {{date}}.",
+        "NotVerified": "Legal details are not verified from the registry.",
+        "CompanyId": "Company ID (IČO)",
+        "InvalidCompanyId": "Enter an 8-digit company ID.",
+        "Lookup": "Look up",
+        "NotFound": "No record found for this company ID.",
+        "PreviewTitle": "Registry preview",
+        "Address": "Registered address",
+        "ConfirmHint": "Confirming overwrites the legal name, IDs and registered address with data fetched again from the registry.",
+        "Confirm": "Confirm and save",
+        "Confirmed": "Registry details saved"
+      },
+      "Members": {
+        "Title": "Members",
+        "Description": "Organization roles apply only to this organization’s events. E-mail addresses are personal data; share them only for organizing.",
+        "Name": "Name",
+        "Email": "E-mail",
+        "Roles": "Roles",
+        "RolesOf": "Roles of {{name}}",
+        "You": "you",
+        "EditRoles": "Edit roles",
+        "EditRolesOf": "Edit roles of {{name}}",
+        "Remove": "Remove",
+        "RemoveMember": "Remove {{name}}",
+        "RemoveTitle": "Remove member?",
+        "RemoveDescription": "{{name}} will lose access to the organization and its events.",
+        "Removed": "Member removed",
+        "RolesRequired": "Select at least one role.",
+        "RolesSaved": "Roles saved",
+        "LastOwnerTitle": "The last owner cannot leave",
+        "LastOwner": "An organization must always keep at least one owner. Give the owner role to another member first."
+      },
+      "Invite": {
+        "Title": "Invite",
+        "OrganizationDescription": "Create a one-time invitation link for a new member. The invited person must sign in with this e-mail address.",
+        "EventDescription": "Invite a person to the event team with specific roles. The invited person must sign in with this e-mail address.",
+        "Email": "E-mail",
+        "Roles": "Roles",
+        "Submit": "Create invitation"
+      },
+      "BankAccounts": {
+        "Title": "Bank accounts",
+        "Description": "Accounts used for entry fee payments.",
+        "Empty": "No bank accounts yet.",
+        "Label": "Label",
+        "Iban": "IBAN",
+        "Bic": "BIC (optional)",
+        "Account": "IBAN or account number",
+        "AccountHint": "Czech format 123456789/0100 is converted to IBAN.",
+        "AccountName": "Account holder (optional)",
+        "Currency": "Currency",
+        "Default": "Default",
+        "MakeDefault": "Use as default account",
+        "AddTitle": "Add bank account",
+        "AddDescription": "Enter the account manually; it is validated before saving.",
+        "Add": "Add account",
+        "Added": "Bank account added",
+        "Archive": "Archive",
+        "ArchiveAccount": "Archive {{label}}",
+        "ArchiveTitle": "Archive bank account?",
+        "ArchiveDescription": "{{label}} will no longer be offered for new payments. Past payments keep their reference.",
+        "Archived": "Bank account archived"
+      },
+      "Events": {
+        "Title": "Events",
+        "Description": "Events organized in this workspace.",
+        "Empty": "No events yet.",
+        "Name": "Event",
+        "Date": "Date",
+        "Location": "Location",
+        "Visibility": "Visibility",
+        "Published": "Published",
+        "Draft": "Not published"
+      },
+      "Accept": {
+        "OrganizationTitle": "Join the organization",
+        "EventTitle": "Join the event team",
+        "OrganizationDescription": "You were invited to an organization on OFeed.",
+        "EventDescription": "You were invited to an event team on OFeed.",
+        "Hint": "The invitation works only for the account with the invited e-mail address.",
+        "Submit": "Accept invitation",
+        "Later": "Not now",
+        "Joined": "Invitation accepted",
+        "Failed": "The invitation could not be accepted",
+        "Expired": "The invitation has expired. Ask for a new one.",
+        "Invalid": "The invitation is invalid or has already been used.",
+        "WrongAccount": "This invitation was sent to a different e-mail address. Sign in with the invited account."
+      }
+    },
+    "Manage": {
+      "Title": "Event management",
+      "Navigation": "Organizer sections",
+      "Event": "Event",
+      "Entries": "Entries",
+      "StartLists": "Start lists",
+      "Office": "Event office",
+      "Readout": "Readout",
+      "Results": "Results",
+      "Devices": "Devices",
+      "Payments": "Payments",
+      "Anomalies": "Anomalies",
+      "Reports": "Reports",
+      "Changes": "Change log",
+      "Settings": "Event settings",
+      "Overview": {
+        "Title": "Dashboard",
+        "Start": "Start {{date}} ({{relative}})",
+        "Sections": "Quick navigation",
+        "Checklist": "Checklist",
+        "Progress": "{{done}} of {{total}} required steps done",
+        "Phase": {
+          "SETUP": "Preparation",
+          "BEFORE_EVENT": "Before the event",
+          "AFTER_EVENT": "After the event"
+        },
+        "Optional": "Optional",
+        "Due": "Recommended by {{date}}",
+        "OverdueSince": "Overdue, recommended by {{date}}",
+        "State": {
+          "Done": "Done",
+          "Open": "To do",
+          "Overdue": "Overdue"
+        },
+        "Timeline": "What to do and when",
+        "TimelineNote": "Dates of the event and recommended deadlines of open steps.",
+        "Today": "Today",
+        "Milestone": {
+          "ENTRIES_OPEN": "Entries open",
+          "ENTRIES_CLOSE": "Entries close",
+          "EVENT_START": "First start"
+        },
+        "Task": {
+          "DETAILS": {
+            "Title": "Event details",
+            "Hint": "Fill in the organizer, place and country."
+          },
+          "DATA_SOURCE": {
+            "Title": "Data source",
+            "Hint": "Choose which system holds the classes, entries and results."
+          },
+          "CLASSES": {
+            "Title": "Classes",
+            "Hint": "Create or import the classes."
+          },
+          "ENTRY_WINDOW": {
+            "Title": "Entry period",
+            "Hint": "Set when entries open and close."
+          },
+          "PAYMENT_METHODS": {
+            "Title": "Payment methods",
+            "Hint": "Classes have a fee: enable a payment method."
+          },
+          "PUBLISH": {
+            "Title": "Publish the event",
+            "Hint": "Competitors cannot see the event yet."
+          },
+          "TEAM": {
+            "Title": "Event team",
+            "Hint": "Invite people and give them roles."
+          },
+          "COURSES": {
+            "Title": "Courses",
+            "Hint": "Assign a course to every class so that readouts can be checked."
+          },
+          "ENTRY_ORDERS": {
+            "Title": "Entry orders",
+            "Hint": "Approve and process the received orders."
+          },
+          "START_LIST": {
+            "Title": "Start list",
+            "Hint": "Draw and publish the start list, or import start times.",
+            "HintExternal": "The start list comes from another application. Import the missing start times from there; it cannot be drawn in OFeed."
+          },
+          "OUTSTANDING_PAYMENTS": {
+            "Title": "Outstanding payments",
+            "Hint": "Some orders are not paid yet."
+          },
+          "DEVICES": {
+            "Title": "Device check",
+            "Hint": "Just before the start, check that all devices are communicating. Monitoring must be running.",
+            "HintNone": "The event has no devices yet. If you use online controls or timing software, connect them and check the connection."
+          },
+          "OFFICIAL_RESULTS": {
+            "Title": "Official results",
+            "Hint": "Mark the results as official."
+          }
+        }
+      }
+    },
+    "Reports": {
+      "Title": "Reports",
+      "Description": "Choose a report, check it and print it. The preview is exactly what prints.",
+      "Choose": "Report",
+      "Refresh": "Refresh",
+      "Csv": "CSV",
+      "Print": "Print",
+      "Layout": {
+        "Columns": "Columns",
+        "Break": "New group",
+        "Breaks": {
+          "none": "Right after the previous one",
+          "auto": "Automatic (keep a class whole when it fits)",
+          "column": "In a new column",
+          "page": "On a new page"
+        },
+        "TimeFormat": "Start time format",
+        "TimeFormats": {
+          "clock": "Time of day (HH:MM:SS)",
+          "relative": "Relative to start 00 (min:sec)"
+        },
+        "Vacant": "Show vacant start slots",
+        "VacantRow": "vacant slot",
+        "VacantCount": "Vacant slots: {{count}}"
+      },
+      "AllClasses": "All classes",
+      "NoClub": "No club",
+      "AllStarts": "Start",
+      "Loading": "Preparing the report…",
+      "Empty": "There is no data for this report yet.",
+      "Failed": "The report could not be loaded: {{message}}",
+      "NoPermission": "You do not have permission to print reports of this event.",
+      "GeneratedAt": "Created {{date}}",
+      "Internal": "Internal – do not post",
+      "Kinds": {
+        "start-list": "Start list",
+        "results": "Results",
+        "splits": "Split times",
+        "on-course": "Possibly on course",
+        "payments": "Outstanding payments",
+        "cashdesk": "Cash desk closing"
+      },
+      "By": {
+        "Label": "Group by",
+        "class": "Class",
+        "club": "Club",
+        "start": "Start (for the starter)"
+      },
+      "Columns": {
+        "Group": "Group",
+        "Check": "✓",
+        "Start": "Start",
+        "SinceStart": "Since start",
+        "Bib": "Bib",
+        "Name": "Name",
+        "Club": "Club",
+        "Class": "Class",
+        "Registration": "Reg.",
+        "Card": "Card",
+        "StartPlace": "Start place",
+        "Place": "Pl.",
+        "Time": "Time",
+        "Behind": "Behind",
+        "Finish": "Finish",
+        "Leg": "leg",
+        "LastControl": "Last control",
+        "Reference": "Reference",
+        "Contact": "Contact",
+        "Competitors": "Competitors",
+        "Total": "Total",
+        "Received": "Received",
+        "Outstanding": "Outstanding",
+        "Item": "Item",
+        "Value": "Value"
+      },
+      "Notes": {
+        "WithoutStart": "Without a start time: {{count}}",
+        "Official": "Official results",
+        "Unofficial": "Unofficial results",
+        "Pending": "No result yet: {{count}}",
+        "Teams": "Classes with teams are not included: {{classes}}",
+        "OnCourse": "A working list from the data that reached OFeed. Check every name before closing the event.",
+        "OpenSession": "A cash desk is still open; its amounts are preliminary."
+      },
+      "OnCourse": {
+        "STARTED": "Started, not finished",
+        "EXPECTED": "Start time passed, start not confirmed",
+        "UNKNOWN_START": "No start time"
+      },
+      "Payments": {
+        "Title": "Unpaid orders ({{currency}})",
+        "Orders": "Orders: {{count}}",
+        "Total": "Outstanding: {{amount}}"
+      },
+      "Cashdesk": {
+        "Session": "Cash desk opened {{date}}",
+        "Opened": "Opened",
+        "Closed": "Closed",
+        "Open": "still open",
+        "Opening": "Opening cash",
+        "Cash": "Cash received",
+        "Other": "Received otherwise",
+        "Receipts": "Receipts",
+        "Expected": "Expected cash",
+        "Counted": "Counted cash",
+        "Difference": "Difference",
+        "Handed": "Handed over by",
+        "Accepted": "Accepted by"
+      },
+      "Interval": {
+        "Zero": "Start 00",
+        "NoStart": "No start time"
+      }
+    },
+    "StartList": {
+      "Title": "Start lists",
+      "Description": "Draw the start, check the rules, adjust the draft and publish it as the official start times.",
+      "PrintList": "Print start list",
+      "NewDraw": "New draw",
+      "Empty": "The start list has not been drawn yet.",
+      "LoadFailed": "The start list could not be loaded: {{message}}",
+      "Revision": "Revision",
+      "Revalidate": "Check again",
+      "Publish": "Publish",
+      "Lock": "Lock",
+      "Cancel": "Cancel",
+      "Corridor": "Corridor {{name}}",
+      "InputChanged": "Entries, classes or courses changed since the last check. Check the revision again.",
+      "Status": {
+        "DRAFT": "Draft with errors",
+        "VALIDATED": "Ready to publish",
+        "PUBLISHED": "Published",
+        "LOCKED": "Locked",
+        "SUPERSEDED": "Superseded"
+      },
+      "Summary": {
+        "Status": "Status",
+        "Starts": "Starters",
+        "Vacancies": "Vacant slots",
+        "Seed": "Seed"
+      },
+      "Columns": {
+        "Start": "Start",
+        "Bib": "Bib",
+        "Name": "Name",
+        "Club": "Club",
+        "Class": "Class",
+        "Corridor": "Corridor",
+        "Actions": "Actions",
+        "Findings": "Findings"
+      },
+      "Timeline": {
+        "Title": "Start timeline",
+        "Start": "Competitor start",
+        "Vacant": "Vacant slot",
+        "Problem": "Breaks a rule",
+        "Empty": "Nobody starts in this corridor.",
+        "Lane": "{{name}}: starters {{starts}}, vacant slots {{vacant}}, from {{from}} to {{to}}"
+      },
+      "Table": {
+        "Title": "Starters and vacant slots",
+        "AllClasses": "All classes",
+        "Search": "Search name, club or bib",
+        "Vacant": "vacant slot",
+        "NoStart": "no start",
+        "Unknown": "(no longer entered)",
+        "Pinned": "Fixed time",
+        "Edit": "Edit",
+        "EditName": "Edit start: {{name}}",
+        "NoMatch": "Nothing matches the filter.",
+        "ShowAll": "Show all rows ({{count}})",
+        "Legend": "Rule colours",
+        "DragHint": "Drag a row onto another competitor of the same class to swap their start times, or onto a vacant slot to move there; the original time becomes a vacant slot."
+      },
+      "Edit": {
+        "Current": "Starts at {{time}}.",
+        "NoStart": "Has no start yet.",
+        "Choose": "What to change",
+        "Modes": {
+          "vacant": "Move to a vacant slot",
+          "swap": "Swap with another competitor",
+          "time": "Enter another time",
+          "remove": "Remove the start"
+        },
+        "Vacancy": "Vacant slot",
+        "Other": "Competitor",
+        "Time": "Start time (HH:MM:SS)",
+        "Save": "Save change"
+      },
+      "Draw": {
+        "Title": "Draw configuration",
+        "Hint": "The draw creates a new draft. Competitors get the start times only when you publish it.",
+        "ZeroTime": "Zero time",
+        "Ruleset": "Rules",
+        "Level": "Competition level",
+        "NoLevel": "Not set",
+        "Levels": {
+          "CZ_REGIONAL": "Regional event (CZ)",
+          "CZ_ZB": "Ranking B (CZ)",
+          "CZ_ZA": "Ranking A (CZ)",
+          "CZ_CP": "Czech Cup",
+          "CZ_MCR": "Czech Championships"
+        },
+        "FirstBib": "First bib number",
+        "KeepBibs": "keep bibs",
+        "Corridors": "Start corridors",
+        "CorridorsHint": "A corridor can take several competitors in one start interval. Classes start side by side, one after another or interleaved. \"Max. per interval\" limits the number; empty means unlimited.",
+        "CorridorName": "Name of corridor {{number}}",
+        "AddCorridor": "Add corridor",
+        "RemoveCorridor": "Remove corridor {{name}}",
+        "Distribute": "Distribute classes",
+        "Classes": "Classes",
+        "CopyFirst": "Use interval, method and slots of the first row for all",
+        "NoClasses": "No class with competitors has the start mode “start list”. Set it in the event settings.",
+        "Interval": "Interval (min)",
+        "Method": "Draw method",
+        "Methods": {
+          "RANDOM": "Random",
+          "RANDOM_CLUB_SEPARATION": "Random, clubs separated",
+          "BALANCED_CLUB_DISTRIBUTION": "Clubs evenly spread"
+        },
+        "FirstStart": "First start",
+        "Auto": "automatic",
+        "VacantBefore": "Vacant before",
+        "VacantAfter": "Vacant after",
+        "Window": "window {{from}}–{{to}}",
+        "Seed": "Seed",
+        "SeedRandom": "random",
+        "SeedHint": "The seed is the starting value of the draw. An empty field creates a random seed, so every draw turns out differently. The same seed with the same entries and settings gives the same draw, which helps to repeat or prove it. The seed is stored with the revision.",
+        "Advanced": "Advanced settings",
+        "Invalid": "Correct the marked fields. Enter times as 10:30 or 10:30:00 and intervals as 2 or 1:30.",
+        "Submit": "Draw",
+        "StartsHint": "The event has several starts, set on the classes. Each start has its own corridors and an optional beginning.",
+        "Start": "Start {{name}}",
+        "UnnamedStart": "Main start",
+        "StartFirst": "Start begins",
+        "StartFirstPlaceholder": "zero time",
+        "MaxPerStart": "Max. per interval",
+        "Unlimited": "unlimited",
+        "DrawAll": "Draw all classes",
+        "DrawClass": "Draw",
+        "MethodAll": "Set for all…",
+        "NotDrawn": "not drawn, times stay",
+        "NoneDrawn": "No class is drawn. Tick at least one."
+      },
+      "Findings": {
+        "Title": "Findings ({{count}})",
+        "None": "The rule check found nothing.",
+        "Blocking": "Blocks publishing",
+        "Warning": "Warning",
+        "ShowAll": "Show all findings ({{count}})"
+      },
+      "Codes": {
+        "COMPLIANCE_NOT_CLAIMED": "The draw is not claimed as compliant with the competition rules",
+        "START_BEFORE_ZERO_TIME": "Start before the zero time",
+        "START_CLASS_GAP": "The start interval grid of a class has a gap",
+        "START_CLASS_MISMATCH": "The competitor is in another class now",
+        "START_CLUB_ADJACENT": "Competitors of one club start in succession",
+        "START_CORRIDOR_COLLISION": "Several competitors start in the corridor at once",
+        "START_CORRIDOR_OVERLOADED": "More competitors start in a corridor interval than its limit",
+        "START_DRAW_METHOD_NOT_ALLOWED": "The rules do not allow this draw method",
+        "START_DUPLICATE_ASSIGNMENT": "The competitor has several starts",
+        "START_FIXED_CHANGED": "A fixed start time was changed",
+        "START_FIXED_UNKNOWN_COMPETITOR": "A fixed time belongs to somebody not entered",
+        "START_INTERVAL_TOO_SHORT": "The interval is shorter than the rules allow",
+        "START_INVALID_CONFIG": "The class has no valid draw configuration",
+        "START_IN_BLOCKED_SLOT": "Start in a blocked time",
+        "START_LATE_ENTRY_NO_SLOT": "No vacant slot for a late entry",
+        "START_MISSING_START_TIME": "The competitor has no start",
+        "START_OUTSIDE_WINDOW": "Start outside the window of the class",
+        "START_PLACEMENT_FAILED": "The class did not fit into the corridor",
+        "START_SAME_FIRST_CONTROL": "Classes start to the same first control at the same time",
+        "START_SAME_TIME_IN_CLASS": "Two starts of a class at the same time",
+        "START_SHARED_COURSE_GAP": "Classes on the same course start too close",
+        "START_UNEQUAL_INTERVAL": "Intervals in the class are not equal",
+        "START_UNKNOWN_COMPETITOR": "A start belongs to somebody no longer entered"
+      },
+      "Notices": {
+        "Drawn": "Drawn. Check the draft and publish it.",
+        "Saved": "Change saved.",
+        "Checked": "The revision was checked against the current entries.",
+        "Published": "The start list is published.",
+        "Locked": "The start list is locked."
+      },
+      "Confirm": {
+        "PublishTitle": "Publish the start list?",
+        "Publish": "Competitors get new start times ({{starts}}) and the vacant slots ({{vacant}}) replace the current ones. Followers are notified.",
+        "ReplaceLocked": "This replaces a locked start list.",
+        "LockTitle": "Lock the start list?",
+        "Lock": "The event office can then no longer change the start time of a competitor who stays in the class. Late starts reported by the start still work."
+      },
+      "Errors": {
+        "DATA_SOURCE_MISMATCH": "OFeed draws start lists only for events with the data source OFeed or ORIS. Set it in the event settings.",
+        "START_LIST_BLOCKED": "Findings block publishing. Fix them or draw again.",
+        "START_LIST_CHANGED": "Somebody changed the revision meanwhile. The current state is shown; try again.",
+        "START_LIST_EXTERNAL": "The start list was made by another application, so it cannot be drawn in OFeed.",
+        "START_LIST_OUTDATED": "A newer revision is already published. Draw a new one.",
+        "START_LIST_LOCKED": "The start list is locked. Only somebody who may lock it can replace it.",
+        "START_LIST_EVENT_STARTED": "Some competitors whose time would change have already started. Keep their times in the revision.",
+        "START_LIST_RESERVATIONS": "Unprocessed orders hold slots in these classes. Process them first.",
+        "START_LIST_BIB_CONFLICT": "A bib already belongs to somebody outside this revision.",
+        "START_LIST_IMMUTABLE": "A published or superseded revision cannot be changed. Draw a new one.",
+        "START_LIST_NOT_PUBLISHED": "Only a published revision can be locked.",
+        "START_LIST_UNREADABLE": "The stored revision cannot be read. Draw a new one."
+      },
+      "Overview": {
+        "Tabs": {
+          "Label": "Views of the start list",
+          "Edit": "Overview and edits",
+          "Intervals": "By interval",
+          "Classes": "By class"
+        },
+        "OnlyWarnings": "Warnings only",
+        "Print": "Print",
+        "Summary": {
+          "Overloaded": "Overloaded intervals: {{count}}",
+          "SameControl": "Same first control: {{count}}",
+          "Gaps": "Gaps in the grid: {{count}}",
+          "Clubmates": "Clubmates one after another: {{count}}",
+          "Clean": "No warnings"
+        },
+        "Warning": {
+          "Overloaded": "Overloaded: {{count}} in the corridor, limit {{limit}}",
+          "SameControl": "Same first control {{control}}: {{classes}}",
+          "Gap": "Missing intervals: {{count}}",
+          "Club": "Same club as the previous competitor",
+          "Label": "Warning"
+        },
+        "ControlCourse": "course",
+        "Intervals": {
+          "Title": "Start list by interval",
+          "Start": "Start {{name}}",
+          "Unnamed": "Main start",
+          "Time": "Time",
+          "Corridor": "Corridor",
+          "Count": "Count",
+          "Competitors": "Competitors",
+          "FirstControl": "First control",
+          "Busiest": "Busiest interval of corridor {{corridor}}: {{count}} at {{time}}",
+          "Vacant": "vacant slot",
+          "Empty": "Nobody starts.",
+          "NoMatch": "No interval with a warning."
+        },
+        "Classes": {
+          "Title": "Start list by class",
+          "Interval": "interval {{value}} min",
+          "Time": "Time",
+          "Name": "Name",
+          "Club": "Club",
+          "Corridor": "Corridor",
+          "Control": "First control",
+          "Vacant": "vacant slot",
+          "GapRow": "Gap in the grid: {{count}} intervals missing",
+          "Empty": "Nobody starts.",
+          "NoMatch": "No class with a warning.",
+          "Starts": "{{count}} starts",
+          "DragHint": "Drag a row onto another competitor of the same class to swap their start times, or onto a vacant slot to move there; the original time becomes a vacant slot."
+        },
+        "Sheet": {
+          "Intervals": "Start list by interval",
+          "Classes": "Start list by class",
+          "Revision": "Revision {{revision}}",
+          "Draft": "Draft, not published"
+        }
+      },
+      "CodeHelp": {
+        "START_CLUB_ADJACENT": "Two competitors of one club start one after another in this class. Organizers usually separate clubmates so they do not follow each other on the course.",
+        "START_CORRIDOR_OVERLOADED": "More competitors start in this corridor in one start interval than its limit allows. Raise the limit or move starts to another time or corridor.",
+        "START_SAME_FIRST_CONTROL": "Competitors of different classes start at the same time to the same first control at one start. The rules and practice discourage it because they can follow each other. Start the classes at different times.",
+        "START_CLASS_GAP": "A multiple of the start interval is missing between two starts of the class, so its grid is broken. The first start after the gap is marked. Close the gap by moving the following starts or reserve the slot as vacant.",
+        "START_SAME_TIME_IN_CLASS": "Two competitors of one class have the same start time. It blocks publishing; move one of them.",
+        "START_SHARED_COURSE_GAP": "Classes on the same course start closer than the rules allow (CZ rules 10.2). Move their starts apart.",
+        "START_UNEQUAL_INTERVAL": "The intervals between starts in the class are not equal.",
+        "START_INTERVAL_TOO_SHORT": "The interval is shorter than the rules for this competition level allow.",
+        "START_OUTSIDE_WINDOW": "The start is outside the start window set for the class.",
+        "START_IN_BLOCKED_SLOT": "The start falls into a blocked time range.",
+        "START_BEFORE_ZERO_TIME": "The start is before the zero time of the event.",
+        "START_MISSING_START_TIME": "The competitor has no start time. Put them into a vacant slot or set a time; publishing is blocked until then.",
+        "COMPLIANCE_NOT_CLAIMED": "The competition level or ruleset does not support a compliance statement, so the draw is not reported as compliant. It does not block publishing."
+      }
     }
   },
   "Organisms": {
@@ -2489,7 +3995,8 @@
       "Menu": "Menu",
       "MenuDescription": "Main navigation and account actions.",
       "MainNavigation": "Main navigation",
-      "Home": "OFeed home"
+      "Home": "OFeed home",
+      "Organizer": "Organizer"
     },
     "Footer": {
       "Collaborate": "Collaborate",
@@ -2799,7 +4306,7 @@
     "Competitors": "Competitors",
     "Categories": "Entries by class",
     "Class": "Class",
-    "RaceDay": "Race-day detail",
+    "EventDay": "Event-day detail",
     "ReceivedAt": "Received at",
     "Competitor": "Competitor",
     "Club": "Club",
@@ -2815,20 +4322,20 @@
     "FinanceWholeOrders": "Finances cover whole orders containing the selected class, including their other competitors.",
     "ReceiptNote": "Received payments come from receipts. Historical paid flags without receipts are shown separately. Cancelled and rejected orders are excluded from totals.",
     "StartTime": "Event start",
-    "RaceDayNote": "Cumulative competitors entered during race day; times use the event timezone.",
-    "NoRaceDayEntries": "No entries in this selection on race day.",
+    "EventDayNote": "Cumulative competitors entered during event day; times use the event timezone.",
+    "NoEventDayEntries": "No entries in this selection on event day.",
     "EntryList": "Entry list",
     "PriceNote": "Price includes card rental and the allocated promo discount. Payment status applies to the whole order.",
     "Partial": "Partial",
     "Previous": "Previous",
     "Next": "Next",
-    "HiddenAfterRace": "Entries hidden beyond the selected period",
-    "UntilRace": "Through race day or today",
+    "HiddenAfterEvent": "Entries hidden beyond the selected period",
+    "UntilEvent": "Through event day or today",
     "Location": "Location",
     "Filters": "Period and scope",
     "PaymentReference": "Payment reference",
-    "RaceStart": "Race start",
-    "RaceStartNote": "Entries to the right of the milestone were received after the race started. Times use the event timezone."
+    "EventStart": "Event start",
+    "EventStartNote": "Entries to the right of the milestone were received after the event started. Times use the event timezone."
   },
   "Notifications": {
     "Title": "Notifications",
@@ -2939,5 +4446,52 @@
     "AresHint": "Search by organization name or enter an eight-digit Czech company ID.",
     "AresResults": "ARES organizations",
     "CountriesFailed": "Unable to load countries. Please reload the page."
+  },
+  "Organizer": {
+    "Roles": {
+      "Organization": {
+        "OWNER": "Owner",
+        "ADMINISTRATOR": "Administrator",
+        "EVENT_MANAGER": "Event manager",
+        "FINANCE_MANAGER": "Finance manager",
+        "MEMBER": "Member"
+      },
+      "Event": {
+        "OWNER": "Event owner",
+        "EVENT_DIRECTOR": "Event director",
+        "REFEREE": "Referee",
+        "TIMING": "Timing",
+        "STARTER": "Starter",
+        "FINISH_OPERATOR": "Finish",
+        "EVENT_OFFICE": "Event office",
+        "CASHDESK_OPERATOR": "Cash desk",
+        "COURSE_SETTER": "Course setter",
+        "COMMENTATOR": "Commentator",
+        "VIEWER": "Read only"
+      }
+    },
+    "Kinds": {
+      "SPORTS_CLUB": "Sports club",
+      "ORIENTEERING_CLUB": "Orienteering club",
+      "FEDERATION": "Federation",
+      "TIMING_COMPANY": "Timing company",
+      "EVENT_ORGANIZER": "Event organizer",
+      "INFORMAL_GROUP": "Informal group"
+    },
+    "Precision": {
+      "SECONDS": "Whole seconds",
+      "TENTHS": "Tenths of a second",
+      "HUNDREDTHS": "Hundredths of a second"
+    },
+    "Invitation": {
+      "CreatedTitle": "Invitation created",
+      "ShownOnce": "Copy the link now and send it to the invited person. For security reasons it is shown only once and cannot be displayed again.",
+      "LinkLabel": "Invitation link",
+      "Copy": "Copy link",
+      "Copied": "Copied",
+      "CopyFailed": "The link could not be copied",
+      "ExpiresAt": "Valid until {{date}}.",
+      "Dismiss": "I have copied the link"
+    }
   }
 }

@@ -131,6 +131,8 @@ changes, so they are out of scope for this change:
   next to it links to `buildExternalEventUrl('ORIS', externalEventId)` in a
   new tab (`rel="noopener noreferrer"`). In dark mode the ORIS logo uses the white
   negative variant (`oris-logo-negative.svg`), not the orange one.
+  It is the only ORIS event link on the page; the event information section
+  links only Eventor events.
 - AC-04c: event detail actions and tabs match the current app; the redesign
   adds none. The live timeline is not a new tab: it extends the existing
   `Výsledky` → `Kategorie | Klub | Živě` mode (`LiveResultsView`) and is

@@ -18,6 +18,7 @@ import {
   followSource,
   saveAthleteFollow,
 } from './athlete-follows.service.js';
+import { staffEventWhere } from '../organizer/event-filters.js';
 
 export const MAX_EVENT_FAVORITES = 100;
 
@@ -27,7 +28,7 @@ async function requireFavoriteEvent(
   userId: number,
 ) {
   const event = await db.event.findFirst({
-    where: { id: eventId, OR: [{ published: true }, { authorId: userId }] },
+    where: { id: eventId, OR: [{ published: true }, staffEventWhere(userId)] },
     select: { id: true },
   });
   if (!event) throw new AuthzError('Event unavailable', 404);

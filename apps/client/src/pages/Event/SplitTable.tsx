@@ -691,7 +691,11 @@ export const SplitTable: React.FC<SplitTableProps> = ({
 
   if (visibleCompetitors.length === 0) {
     return (
-      <Alert severity="info" variant="outlined">
+      <Alert
+        severity="info"
+        variant="outlined"
+        title={t('Pages.Event.Alert.EventDataNotAvailableTitle')}
+      >
         {t('Pages.Event.Alert.EventDataNotAvailableMessage', {
           view: t('Pages.Event.Alert.ViewSplits'),
         })}

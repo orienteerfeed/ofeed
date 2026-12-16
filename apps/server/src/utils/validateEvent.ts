@@ -31,7 +31,7 @@ export const eventWriteSchema = z
         'OTHER',
       ])
       .optional(),
-    hundredthPrecision: z.boolean().optional(),
+    timingPrecision: z.enum(['SECONDS', 'TENTHS', 'HUNDREDTHS']).optional(),
     published: z.boolean().optional(),
     ranking: z.boolean().optional(),
     eventFormat: z.enum(['Standard', 'ScoreO']).optional(),

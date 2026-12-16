@@ -478,7 +478,6 @@ describe('EventForm external import', () => {
     ranking: true,
     coefRanking: 1.2,
     published: true,
-    hundredthPrecision: true,
     currency: 'CZK',
   };
 
@@ -523,7 +522,6 @@ describe('EventForm external import', () => {
       countryCode: 'CZ',
       ranking: true,
       coefRanking: 1.2,
-      hundredthPrecision: true,
       latitude: 50.1,
     });
   });

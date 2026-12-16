@@ -94,7 +94,7 @@ describe('EventInfoView', () => {
     expect(screen.getByText('Entry form')).toBeInTheDocument();
   });
 
-  it('links the ORIS event and official results', async () => {
+  it('links official results and leaves the ORIS link to the header', async () => {
     await renderWithRouter(
       <EventInfoView
         event={buildEvent({
@@ -113,14 +113,11 @@ describe('EventInfoView', () => {
       />,
       { initialPath: '/events/event-1' }
     );
-    const oris = screen.getByRole('link', {
-      name: 'Pages.Event.Detail.OpenInExternalSystem:ORIS',
-    });
-    expect(oris).toHaveAttribute(
-      'href',
-      'https://oris.ceskyorientak.cz/Zavod?id=9123'
-    );
-    expect(oris).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(
+      screen.queryByRole('link', {
+        name: 'Pages.Event.Detail.OpenInExternalSystem:ORIS',
+      })
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole('link', {
         name: /Pages.Event.Detail.OfficialResultsLink/,
@@ -165,7 +162,7 @@ describe('EventInfoView', () => {
       'https://eventor.orienteering.sport/Events/Show/77'
     );
     expect(
-      screen.getByText('Pages.Event.Detail.RelayRace')
+      screen.getByText('Pages.Event.Detail.RelayEvent')
     ).toBeInTheDocument();
     expect(screen.getByText(/1\.08/)).toBeInTheDocument();
     expect(

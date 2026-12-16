@@ -40,10 +40,12 @@ export function EntryClassCard({
   const { t, i18n } = useTranslation();
 
   const details = [
-    t('Pages.Event.Entries.Occupancy', {
-      count: entryClass.competitorCount,
-      capacity: entryClass.maxNumberOfCompetitors,
-    }),
+    entryClass.unlimited
+      ? t('Pages.Event.Entries.Entered', { total: entryClass.competitorCount })
+      : t('Pages.Event.Entries.Occupancy', {
+          count: entryClass.competitorCount,
+          capacity: entryClass.maxNumberOfCompetitors,
+        }),
     ...(entryClass.birthYearFrom !== null || entryClass.birthYearTo !== null
       ? [
           t('Pages.Event.Entries.BirthYearRange', {
@@ -79,8 +81,9 @@ export function EntryClassCard({
                 variant="secondary"
                 className="hidden shrink-0 tabular-nums sm:inline-flex"
               >
-                {entryClass.competitorCount} /{' '}
-                {entryClass.maxNumberOfCompetitors}
+                {entryClass.unlimited
+                  ? entryClass.competitorCount
+                  : `${entryClass.competitorCount} / ${entryClass.maxNumberOfCompetitors}`}
               </Badge>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col p-3 pt-0 sm:p-6 sm:pt-0">
@@ -104,9 +107,11 @@ export function EntryClassCard({
                   </p>
                 )}
                 <p className="ml-auto text-right text-xs font-medium tabular-nums text-muted-foreground sm:text-sm">
-                  {t('Pages.Event.Entries.PlacesRemaining', {
-                    count: Math.max(0, entryClass.availableCount),
-                  })}
+                  {entryClass.unlimited
+                    ? t('Pages.Event.Entries.Unlimited')
+                    : t('Pages.Event.Entries.PlacesRemaining', {
+                        count: Math.max(0, entryClass.availableCount),
+                      })}
                 </p>
               </div>
             </CardContent>

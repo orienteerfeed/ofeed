@@ -87,6 +87,16 @@ async function importParsedCourseData(
         select: { code: true },
       })
     : [];
+  // Replacement units are set by the organizer; the file does not know them.
+  const alternativeCodes = new Map(
+    (
+      await tx.control.findMany({
+        where: { eventId, alternativeCode: { not: null } },
+        select: { code: true, alternativeCode: true },
+      })
+    ).map((control) => [control.code, control.alternativeCode]),
+  );
+  const importedCodes = new Set(parsed.controls.map((control) => control.code));
   const previousRadioCodeSet = new Set(previousRadioControls.map((control) => control.code));
 
   await resetCourseData(tx, eventId);
@@ -121,10 +131,13 @@ async function importParsedCourseData(
     if (radio) {
       radioControlsPreserved += 1;
     }
+    const alternativeCode = alternativeCodes.get(control.code) ?? null;
     const created = await tx.control.create({
       data: {
         eventId,
         code: control.code,
+        alternativeCode:
+          alternativeCode !== null && !importedCodes.has(alternativeCode) ? alternativeCode : null,
         type: control.type,
         radio,
         name: control.name,

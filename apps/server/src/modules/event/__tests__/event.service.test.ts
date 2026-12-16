@@ -3,7 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const prismaMock = vi.hoisted(() => ({
   $queryRaw: vi.fn().mockResolvedValue([]),
   $transaction: vi.fn(),
-  punch: { updateMany: vi.fn() },
+  punch: {
+    deleteMany: vi.fn(),
+    updateMany: vi.fn(),
+  },
   entryPayment: { deleteMany: vi.fn() },
   competitor: {
     findFirst: vi.fn(),
@@ -32,10 +35,25 @@ const prismaMock = vi.hoisted(() => ({
   entry: {
     deleteMany: vi.fn(),
   },
+  cardReadout: {
+    deleteMany: vi.fn(),
+  },
+  resultDecision: {
+    deleteMany: vi.fn(),
+  },
+  eventIntegration: {
+    deleteMany: vi.fn(),
+  },
   eventImportState: {
     deleteMany: vi.fn(),
   },
   eventExternalResultsSyncState: {
+    deleteMany: vi.fn(),
+  },
+  externalRecordLink: {
+    deleteMany: vi.fn(),
+  },
+  startListRevision: {
     deleteMany: vi.fn(),
   },
   eventPassword: {
@@ -156,6 +174,7 @@ describe('event.service event data deletion', () => {
     prismaMock.eventService.deleteMany.mockResolvedValue({ count: 2 });
     prismaMock.eventImportState.deleteMany.mockResolvedValue({ count: 1 });
     prismaMock.eventExternalResultsSyncState.deleteMany.mockResolvedValue({ count: 1 });
+    prismaMock.externalRecordLink.deleteMany.mockResolvedValue({ count: 3 });
   });
 
   afterEach(() => {
@@ -225,6 +244,63 @@ describe('event.service event data deletion', () => {
 
     expect(prismaMock.eventExternalResultsSyncState.deleteMany).toHaveBeenCalledWith({
       where: { eventId: 'event-1' },
+    });
+  });
+
+  it('deletes start list revisions with all event data', async () => {
+    await deleteAllEventData('event-1');
+
+    expect(prismaMock.startListRevision.deleteMany).toHaveBeenCalledWith({
+      where: { eventId: 'event-1' },
+    });
+  });
+
+  it('deletes card readouts, punches and referee decisions with all event data', async () => {
+    await deleteAllEventData('event-1');
+
+    for (const model of ['cardReadout', 'punch', 'resultDecision'] as const) {
+      expect(prismaMock[model].deleteMany).toHaveBeenCalledExactlyOnceWith({
+        where: { eventId: 'event-1' },
+      });
+    }
+  });
+
+  it('deletes integrations with their API keys with all event data', async () => {
+    await deleteAllEventData('event-1');
+    expect(prismaMock.eventIntegration.deleteMany).toHaveBeenCalledExactlyOnceWith({
+      where: { eventId: 'event-1' },
+    });
+  });
+
+  it('keeps card readouts when only the competitors are deleted', async () => {
+    await deleteEventCompetitors('event-1');
+    expect(prismaMock.cardReadout.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it('deletes ORIS competitor links with the competitors', async () => {
+    await deleteEventCompetitors('event-1');
+
+    expect(prismaMock.externalRecordLink.deleteMany).toHaveBeenCalledTimes(1);
+    expect(prismaMock.externalRecordLink.deleteMany).toHaveBeenCalledWith({
+      where: { eventId: 'event-1', entityType: 'COMPETITOR' },
+    });
+  });
+
+  it('deletes ORIS class and competitor links with all event data and keeps the event link', async () => {
+    await deleteAllEventData('event-1');
+
+    const calls = prismaMock.externalRecordLink.deleteMany.mock.calls.map(
+      ([args]) => (args as { where: { entityType: string } }).where.entityType,
+    );
+    expect(calls.sort()).toEqual(['CLASS', 'COMPETITOR']);
+  });
+
+  it('deletes ORIS competitor links even for an event without classes', async () => {
+    prismaMock.class.findMany.mockResolvedValue([]);
+    await deleteEventCompetitors('event-1');
+
+    expect(prismaMock.externalRecordLink.deleteMany).toHaveBeenCalledWith({
+      where: { eventId: 'event-1', entityType: 'COMPETITOR' },
     });
   });
 

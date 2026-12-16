@@ -38,6 +38,17 @@ protocol.
 </Extensions>
 ```
 
+## OFeed export elements
+
+OFeed's own IOF XML 3.0 export ([spec](iof-xml-export.md), ADR 0023) writes
+`ofeed:StartMode` and `ofeed:StartWindow` as above, so its files round-trip
+through the upload. Other OFeed values are attributes of OFeed elements in the
+`Extensions` of the matching IOF element: `ofeed:Event`, `ofeed:Class`,
+`ofeed:Competitor`, `ofeed:Team`, `ofeed:Organisation`, `ofeed:Control`,
+`ofeed:Course` and `ofeed:Map`. IOF.xsd allows no foreign attributes on IOF
+elements, so these values never appear as attributes of `Class` or other IOF
+elements. The upload ignores them.
+
 ## Acceptance and tests
 
 Test raw StartList and ResultList inputs through the same parser and class

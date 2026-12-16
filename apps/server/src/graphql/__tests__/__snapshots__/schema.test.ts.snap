@@ -94,6 +94,16 @@ input BillingDetailsInput {
   vatId: String
 }
 
+type BusinessRegistryRecord {
+  city: String!
+  companyId: String!
+  country: String!
+  name: String!
+  postalCode: String!
+  street: String!
+  vatId: String
+}
+
 type CardInsightCompetitor {
   bibNumber: Int
   card: Int
@@ -233,6 +243,23 @@ type Control {
   type: String!
 }
 
+input ControlCreateInput {
+  alternativeCode: String
+  code: String!
+  eventId: String!
+  name: String
+  radio: Boolean!
+}
+
+input ControlUpdateInput {
+  alternativeCode: String
+  code: String!
+  controlId: Int!
+  eventId: String!
+  name: String
+  radio: Boolean!
+}
+
 type Country {
   countryCode: String!
   countryName: String!
@@ -248,6 +275,51 @@ type Course {
   id: Int!
   length: Float
   name: String!
+}
+
+input CourseCreateInput {
+  classIds: [Int!]!
+  climb: Int
+  controlCodes: [String!]!
+  eventId: String!
+  length: Int
+  name: String!
+}
+
+type CourseEditResult {
+  id: Int!
+
+  """Competitors whose result or splits changed with the new definition."""
+  updatedCompetitors: Int!
+}
+
+input CourseUpdateInput {
+  classIds: [Int!]!
+  climb: Int
+  controlCodes: [String!]!
+  courseId: Int!
+  eventId: String!
+  length: Int
+  name: String!
+}
+
+input CreateClassInput {
+  awardedPlaces: Int
+  eventId: String!
+  fee: Float
+  lateEntryFeeDisabled: Boolean
+  maxAge: Int
+  maxNumberOfCompetitors: Int
+  maxTeamMembers: Int
+  minAge: Int
+  minTeamMembers: Int
+  name: String!
+  resultListMode: String
+  sex: String
+  startMode: StartMode
+
+  """Name of the start the class uses; blank or null removes it."""
+  startName: String
 }
 
 input CreateEventRentalCardInput {
@@ -376,6 +448,14 @@ type EntryAvailabilityClass {
   sex: String!
   slots: [EntryAvailabilitySlot!]!
   startMode: StartMode!
+
+  """
+  Whether an entry must choose one of the slots. False for a StartList class that OFeed has not drawn yet.
+  """
+  startTimeRequired: Boolean!
+
+  """The class has no limit; availableCount is then only a large number."""
+  unlimited: Boolean!
 }
 
 type EntryAvailabilityCurrency {
@@ -553,6 +633,7 @@ type Event {
   countryId: String
   createdAt: DateTime!
   currency: String
+  dataSource: EventDataSource
   date: DateTime!
   defaultStartMode: StartMode!
   demo: Boolean!
@@ -565,7 +646,6 @@ type Event {
   externalSource: ExternalEventProvider
   featuredImage: String
   featuredImageKey: String
-  hundredthPrecision: Boolean!
   id: String!
   lateEntryFeePercent: Float
   latitude: Float
@@ -587,11 +667,21 @@ type Event {
   sportId: Int!
   statusSummary: EventStatusSummary!
   timezone: String!
+  timingPrecision: TimingPrecision!
   updatedAt: DateTime!
   user: User
   vatPayer: Boolean!
   vatRate: Float
   zeroTime: String!
+}
+
+type EventAccessSummary {
+  eventId: ID!
+  organizationId: String
+
+  """For navigation only; the server checks permissions on every operation."""
+  permissions: [String!]!
+  roles: [String!]!
 }
 
 type EventAddOn {
@@ -613,9 +703,72 @@ type EventCardInsight {
   missingCards: [CardInsightCompetitor!]!
 }
 
+type EventCashdeskSettings {
+  currency: String!
+  eventId: String!
+
+  """
+  Most a cash desk operator may return per entry, in minor units; null means nothing.
+  """
+  refundLimitMinor: Float
+}
+
 type EventConnection {
   edges: [EventEdge!]!
   pageInfo: PageInfo!
+}
+
+type EventCourse {
+  classIds: [Int!]!
+  climb: Float
+
+  """Codes in running order, without the start and the finish."""
+  controlCodes: [String!]!
+  id: Int!
+  length: Float
+  name: String!
+}
+
+type EventCourseControl {
+  """Code of a replacement unit; its punches count as punches of \`code\`."""
+  alternativeCode: String
+  code: String!
+  courseNames: [String!]!
+  id: Int!
+  name: String
+  radio: Boolean!
+}
+
+type EventCourses {
+  controls: [EventCourseControl!]!
+  courses: [EventCourse!]!
+}
+
+"""
+System of record of an event (ADR 0022): only its channel writes classes, competitors and results, and externalId values are ids of this system.
+"""
+enum EventDataSource {
+  IOF_XML
+  MEOS
+  OFEED
+  ORIS
+  QUICKEVENT
+}
+
+type EventDataSourceSettings {
+  """
+  Sources the event may switch to now; deleting all event data unlocks the others.
+  """
+  allowed: [EventDataSource!]!
+
+  """Systems whose data the event already holds."""
+  detected: [EventDataSource!]!
+  eventId: ID!
+  orisLinked: Boolean!
+  source: EventDataSource
+
+  """Recommended source when none is set and the data come from one system."""
+  suggested: EventDataSource
 }
 
 enum EventDiscipline {
@@ -714,6 +867,41 @@ type EventImportState {
   successCount: Int!
 }
 
+"""Settings and state of one integration. The API key is write-only."""
+type EventIntegration {
+  """Last four characters of the stored key."""
+  apiKeyHint: String
+
+  """False when the data source of the event publishes results itself."""
+  available: Boolean!
+  enabled: Boolean!
+  eventId: ID!
+  failures: Int!
+  hasApiKey: Boolean!
+  lastCheckedAt: DateTime
+  lastErrorCode: EventIntegrationErrorCode
+  lastErrorDetail: String
+  nextRunAt: DateTime
+  provider: EventIntegrationProvider!
+  resultsUploadedAt: DateTime
+  startListUploadedAt: DateTime
+}
+
+"""
+KEY_UNREADABLE: enter the API key again. REJECTED: the service refused the upload. UNAVAILABLE: the service did not answer; OFeed tries again.
+"""
+enum EventIntegrationErrorCode {
+  INTERNAL
+  KEY_UNREADABLE
+  REJECTED
+  UNAVAILABLE
+}
+
+"""Service an event can send its start lists and results to (ADR 0030)."""
+enum EventIntegrationProvider {
+  ORESULTS
+}
+
 enum EventLifecycleStatus {
   DONE
   DRAFT
@@ -736,6 +924,12 @@ type EventLiveStatus {
   yarocSettings: EventYarocSettings!
 }
 
+enum EventManagementMode {
+  EXTERNAL_TIMING
+  FULL
+  SIMPLE
+}
+
 type EventMeosBinding {
   createdAt: DateTime!
   eventId: String!
@@ -743,10 +937,29 @@ type EventMeosBinding {
   updatedAt: DateTime!
 }
 
+type EventMilestone {
+  at: DateTime!
+  key: EventMilestoneKey!
+}
+
+enum EventMilestoneKey {
+  ENTRIES_CLOSE
+  ENTRIES_OPEN
+  EVENT_START
+}
+
 enum EventOfficialResultsSource {
   EVENTOR
   LOCAL
   ORIS
+}
+
+type EventOverview {
+  eventId: String!
+  generatedAt: DateTime!
+  milestones: [EventMilestone!]!
+  tasks: [EventTask!]!
+  timezone: String!
 }
 
 type EventPassword {
@@ -807,6 +1020,103 @@ type EventRentalCard {
   returned: Boolean!
 }
 
+"""Rows of one organizer report; lists the report does not use are empty."""
+type EventReport {
+  classes: [EventReportClass!]!
+  competitors: [EventReportCompetitor!]!
+  generatedAt: DateTime!
+  payments: [EventReportPayment!]!
+  resultsOfficialAt: DateTime
+  timezone: String!
+  type: EventReportType!
+
+  """Vacant start slots; only the start list report fills them."""
+  vacancies: [EventReportVacancy!]!
+
+  """
+  Start 00: of the published start list, otherwise the event date and time.
+  """
+  zeroTime: DateTime!
+}
+
+type EventReportClass {
+  climb: Int
+
+  """Codes of the one course everybody runs; empty without one."""
+  controls: [String!]!
+  controlsCount: Int
+  id: Int!
+  length: Int
+  name: String!
+  resultListMode: String
+  startPlace: String
+  teams: Boolean!
+}
+
+type EventReportCompetitor {
+  bibNumber: Int
+  card: Int
+  classId: Int!
+  firstname: String!
+  id: Int!
+  lastControl: String
+  lastname: String!
+  leg: Int
+  onCourse: EventReportOnCourseReason
+  organisation: String
+  rank: Int
+  registration: String!
+  splits: [EventReportSplit!]!
+  startTime: DateTime
+  status: String!
+  team: String
+  timeBehindSeconds: Int
+  timeSeconds: Int
+}
+
+"""
+STARTED: punch, split or status Active. EXPECTED: the start time passed. UNKNOWN_START: no start time is recorded.
+"""
+enum EventReportOnCourseReason {
+  EXPECTED
+  STARTED
+  UNKNOWN_START
+}
+
+"""
+Open order with its balance in minor units; no contact e-mail or payer details.
+"""
+type EventReportPayment {
+  competitors: [String!]!
+  contactFirstname: String!
+  contactLastname: String!
+  currency: String!
+  entryId: ID!
+  outstandingMinor: Int!
+  paymentReference: String!
+  receivedMinor: Int!
+  totalMinor: Int!
+}
+
+type EventReportSplit {
+  controlCode: String!
+  timeSeconds: Int
+}
+
+enum EventReportType {
+  ON_COURSE
+  PAYMENTS
+  RESULTS
+  SPLITS
+  START_LIST
+}
+
+"""A start slot of a class that nobody holds."""
+type EventReportVacancy {
+  classId: Int!
+  startTime: DateTime!
+}
+
 type EventResponse {
   event: Event
   message: String!
@@ -851,6 +1161,29 @@ type EventSettlementSettings {
   organizer: OrganizerDetails
 }
 
+type EventStaffMember {
+  createdAt: DateTime!
+  email: String!
+  firstname: String!
+  lastname: String!
+  roles: [EventStaffRole!]!
+  userId: Int!
+}
+
+enum EventStaffRole {
+  CASHDESK_OPERATOR
+  COMMENTATOR
+  COURSE_SETTER
+  EVENT_DIRECTOR
+  EVENT_OFFICE
+  FINISH_OPERATOR
+  OWNER
+  REFEREE
+  STARTER
+  TIMING
+  VIEWER
+}
+
 type EventStatusSummary {
   entries: EventEntriesStatus!
   entriesConfigured: Boolean!
@@ -861,6 +1194,56 @@ type EventStatusSummary {
   results: EventResultsStatus!
   resultsOfficialAt: DateTime
   resultsOfficialCheckedAt: DateTime
+}
+
+"""One item of the preparation checklist, derived from the event data."""
+type EventTask {
+  completed: Int
+  done: Boolean!
+
+  """Recommended deadline; not taken from the competition rules."""
+  dueAt: DateTime
+
+  """Another application makes it, so it cannot be done in OFeed."""
+  external: Boolean!
+  key: EventTaskKey!
+
+  """The event can run without it."""
+  optional: Boolean!
+  phase: EventTaskPhase!
+  total: Int
+}
+
+enum EventTaskKey {
+  CLASSES
+  COURSES
+  DATA_SOURCE
+  DETAILS
+  DEVICES
+  ENTRY_ORDERS
+  ENTRY_WINDOW
+  OFFICIAL_RESULTS
+  OUTSTANDING_PAYMENTS
+  PAYMENT_METHODS
+  PUBLISH
+  START_LIST
+  TEAM
+}
+
+enum EventTaskPhase {
+  AFTER_EVENT
+  BEFORE_EVENT
+  SETUP
+}
+
+type EventTimingSettings {
+  """Precisions the event ruleset allows (CZ OB: whole seconds only)."""
+  allowedPrecisions: [TimingPrecision!]!
+  eventId: ID!
+  precision: TimingPrecision!
+  precisionMs: Int!
+  rulesetId: String
+  rulesetVersion: String
 }
 
 type EventYarocSettings {
@@ -883,6 +1266,32 @@ input EventsInput {
 enum ExternalEventProvider {
   EVENTOR
   ORIS
+}
+
+input GenerateStartListInput {
+  blockedRanges: [StartListBlockedRangeInput!] = []
+  classOrder: [Int!] = []
+  classes: [StartListClassInput!]!
+
+  """Used only when the event has no competition level."""
+  competitionLevel: StartCompetitionLevel
+  corridors: [StartListCorridorInput!]!
+  eventId: String!
+  firstBibNumber: Int
+  pinnedStarts: [StartListPinnedStartInput!] = []
+
+  """Used only when the event has no ruleset."""
+  rulesetId: String
+  seed: String
+
+  """Classes that are not drawn; their start times are left unchanged."""
+  skippedClassIds: [Int!] = []
+
+  """Empty: the event has one start."""
+  starts: [StartListStartInput!] = []
+
+  """Omitted: the event date and time."""
+  zeroTime: DateTime
 }
 
 type LeafletCoursePoint {
@@ -960,19 +1369,45 @@ input LoginInput {
 
 type Mutation {
   _empty(nothing: String): String
+  acceptEventStaffInvitation(token: String!): String!
+  acceptOrganizerInvitation(token: String!): String!
+  addOrganizerBankAccount(account: String!, accountName: String, bic: String, currency: String!, isDefault: Boolean, label: String!, organizationId: ID!): OrganizerBankAccount!
+  archiveOrganizerBankAccount(accountId: ID!, organizationId: ID!): Boolean!
   archiveSystemRadioDevice(archived: Boolean!, id: String!): SystemRadioDevice!
   assignEntryItemRentalCard(cardNumber: Int!, entryItemId: Int!): Entry!
+  assignEventToOrganization(eventId: String!, organizationId: ID): Boolean!
   assignSystemRadioDevice(eventId: String, id: String!): SystemRadioDevice!
   changeCurrentUserPassword(input: ChangeCurrentUserPasswordInput!): ResetResponse!
+
+  """Creates a class of an event with the data source OFeed."""
+  classCreate(input: CreateClassInput!): Class!
   classDelete(classId: Int!, eventId: String!): ResponseMessage!
   classFeeUpdate(input: UpdateClassFeeInput!): ResponseMessage!
   classUpdate(input: UpdateClassInput!): ResponseMessage!
   competitorCreate(input: StoreCompetitorInput!): StoreCompetitorResponse!
   competitorStatusChange(input: StatusChange!): ResponseMessage!
   competitorUpdate(input: UpdateCompetitorInput!): ResponseMessage!
+  confirmOrganizerRegistry(companyId: String!, organizationId: ID!): OrganizerOrganization!
+
+  """Creates a control of an event with the data source OFeed."""
+  controlCreate(input: ControlCreateInput!): CourseEditResult!
+  controlDelete(controlId: Int!, eventId: String!): CourseEditResult!
+
+  """
+  Changes the codes, name and radio flag of a control and re-evaluates stored readouts.
+  """
+  controlUpdate(input: ControlUpdateInput!): CourseEditResult!
+
+  """Creates a course of an event with the data source OFeed."""
+  courseCreate(input: CourseCreateInput!): CourseEditResult!
+  courseDelete(courseId: Int!, eventId: String!): CourseEditResult!
+
+  """Changes a course and re-evaluates stored readouts."""
+  courseUpdate(input: CourseUpdateInput!): CourseEditResult!
   createEventPromoCode(code: String!, discountPercent: Float!, eventId: String!): ResponseMessage!
   createEventRentalCard(input: CreateEventRentalCardInput!): EventRentalCard!
   createMeosEventBinding(eventId: String!): EventMeosBinding!
+  createOrganizerOrganization(input: OrganizerOrganizationInput!): OrganizerOrganization!
   createStartSlotVacancy(input: CreateStartSlotVacancyInput!): ClassStartSlotVacancy!
   createUserCard(input: CreateUserCardInput!): UserCard!
   deleteAllEventRentalCards(eventId: String!): ResponseMessage!
@@ -987,25 +1422,66 @@ type Mutation {
   entryOrderProcess(entryId: String!): Entry!
   entryOrderStatusUpdate(entryId: String!, status: EntryStatus!): Entry!
   entryOrderUpdate(entryId: String!, input: EntryOrderUpdateInput!): Entry!
+
+  """Draws a new revision. Rule findings are returned in it, not as errors."""
+  generateStartList(input: GenerateStartListInput!): StartListRevision!
+  inviteEventStaff(email: String!, eventId: String!, roles: [EventStaffRole!]!): StaffInvitation!
+  inviteOrganizerMember(email: String!, organizationId: ID!, roles: [OrganizerRole!]!): StaffInvitation!
   loadClassDefinitionsFromExternalSystem(eventId: String!): ResponseMessage!
+
+  """Freezes the published start times against changes by the race office."""
+  lockStartListRevision(eventId: String!, revision: Int!): StartListRevision!
   markAllNotificationsRead: Boolean!
   markChangelogProcessed(eventId: String!, processedBySource: String!, processedByType: ProtocolProcessedByType, protocolId: Int!): ChangelogProcessing!
   markNotificationRead(id: ID!): Boolean!
+
+  """
+  Enters competitors and changes entered ones at the race office with one payment. Entries need entries.create, changes competitors.update. Error codes: CASHDESK_NOT_OPEN, PAYMENT_UNAVAILABLE, ENTRIES_NOT_CONFIGURED, ENTRIES_NOT_OPEN, ENTRIES_CLOSED, CLASS_FULL, SLOT_TAKEN, CARD_REQUIRED, CARD_TAKEN, RENTAL_CARD_UNAVAILABLE, COMPETITOR_ALREADY_ENTERED, COMPETITOR_NOT_FOUND, CHANGE_NOT_OFFERED, COMPETITOR_STARTED, START_LIST_LOCKED, REQUEST_ID_REUSED.
+  """
+  officeTransactionCreate(input: OfficeTransactionInput!): OfficeTransactionResult!
+
+  """
+  Writes the start times and vacant slots. Refused as a whole with START_LIST_BLOCKED, START_LIST_CHANGED, START_LIST_OUTDATED, START_LIST_LOCKED, START_LIST_EVENT_STARTED, START_LIST_RESERVATIONS, START_LIST_BIB_CONFLICT, START_LIST_EXTERNAL or DATA_SOURCE_MISMATCH.
+  """
+  publishStartListRevision(contentHash: String!, eventId: String!, replaceLocked: Boolean = false, revision: Int!): StartListRevision!
   registerLiveDevice(eventId: String!, intervalSeconds: Int, macAddress: String, name: String!, sourceType: String!): LiveDeviceRegistration!
   removeAthleteFollow(id: ID!): Boolean!
+  removeEventIntegration(eventId: String!, provider: EventIntegrationProvider!): EventIntegration!
+  removeEventStaff(eventId: String!, userId: Int!): Boolean!
+  removeOrganizerMember(organizationId: ID!, userId: Int!): Boolean!
+
+  """Sends the current start list and results again within seconds."""
+  requestEventIntegrationUpload(eventId: String!, provider: EventIntegrationProvider!): EventIntegration!
   requestPasswordReset(email: String!): ResetResponse!
   resendEmailVerification: ResetResponse!
   resetPassword(newPassword: String!, token: String!): ResetResponse!
+
+  """Validates an unpublished revision against the current entries."""
+  revalidateStartListRevision(eventId: String!, revision: Int!): StartListRevision!
   revokeDevice(deviceId: String!): Boolean!
   revokeEventPromoCode(eventId: String!, id: String!): ResponseMessage!
   revokeLiveDevice(deviceId: String!, eventId: String!): Boolean!
   rotateLiveDeviceToken(deviceId: String!, eventId: String!): LiveDeviceRegistration!
   saveCustomEventService(input: SaveCustomEventServiceInput!): EventServiceSetting!
+
+  """Without apiKey the stored key stays."""
+  saveEventIntegration(apiKey: String, enabled: Boolean!, eventId: String!, provider: EventIntegrationProvider!): EventIntegration!
   saveSystemRadioCollection(eventId: String!, input: SystemRadioCollectionInput!): SystemRadioCollection!
   saveSystemRadioDevice(id: String, input: SystemRadioDeviceInput!): SystemRadioDevice!
   setAthleteFollowPaused(id: ID!, paused: Boolean!): Boolean!
   setCompetitorFavorite(competitorId: Int!, eventId: String!, favorite: Boolean!): Boolean!
   setDefaultUserCard(id: Int!): UserCard!
+
+  """Needs payments.refund. Null stops refunds by cash desk operators."""
+  setEventCashdeskRefundLimit(eventId: String!, refundLimitMinor: Float): EventCashdeskSettings!
+
+  """
+  Sets the system of record. DATA_SOURCE_LOCKED when the event already holds data the new source could not keep in sync; source null reopens every channel.
+  """
+  setEventDataSource(eventId: String!, source: EventDataSource): EventDataSourceSettings!
+  setEventStaffRoles(eventId: String!, roles: [EventStaffRole!]!, userId: Int!): Boolean!
+  setEventTimingPrecision(eventId: String!, precision: TimingPrecision!): EventTimingSettings!
+  setOrganizerMemberRoles(organizationId: ID!, roles: [OrganizerRole!]!, userId: Int!): Boolean!
   signin(input: LoginInput): AuthPayload
   signup(input: UserInput): ResetResponse
   startLiveMonitoring(eventId: String!, hours: Int): Boolean!
@@ -1013,6 +1489,7 @@ type Mutation {
   startYaroc(brokerProfile: String, checkCode: Int!, eventId: String!, finishCode: Int!, hours: Int, meshtasticChannel: String, startCode: Int!): Boolean!
   stopSystemRadioCollection(eventId: String!): SystemRadioCollection!
   stopYaroc(eventId: String!): Boolean!
+  transferEventOwnership(eventId: String!, keepPreviousOwnerAsDirector: Boolean, newOwnerUserId: Int!): Boolean!
   updateControlRadioFlag(controlId: Int!, eventId: String!, radio: Boolean!): Control!
   updateCurrentUser(input: UpdateCurrentUserInput!): User!
   updateEventPaymentMethods(eventId: String!, input: UpdateEventPaymentMethodsInput!): EventPaymentMethodSettings!
@@ -1022,7 +1499,13 @@ type Mutation {
   updateEventYarocSettings(brokerProfile: String, checkCode: Int!, eventId: String!, finishCode: Int!, hours: Int, meshtasticChannel: String, startCode: Int!): Boolean!
   updateLateEntryFeePercent(eventId: String!, lateEntryFeePercent: Float): ResponseMessage!
   updateLiveDeviceInterval(deviceId: String!, eventId: String!, intervalSeconds: Int!): Boolean!
+  updateOrganizerOrganization(input: OrganizerOrganizationInput!, organizationId: ID!): OrganizerOrganization!
   updateRegistrationFeeDiscounts(eventId: String!, rules: [RegistrationFeeDiscountInput!]!): ResponseMessage!
+
+  """
+  Moves, swaps, adds or removes starts of an unpublished revision at once.
+  """
+  updateStartListRevision(changes: [StartListChangeInput!]!, contentHash: String!, eventId: String!, revision: Int!): StartListRevision!
   updateStartSlotVacancy(input: UpdateStartSlotVacancyInput!): ClassStartSlotVacancy!
   updateSystemEventService(input: UpdateSystemEventServiceInput!): ResponseMessage!
   updateUserCard(input: UpdateUserCardInput!): UserCard!
@@ -1046,6 +1529,148 @@ type NotificationPage {
   unreadCount: Int!
 }
 
+"""Changes of one entered competitor; only the changed fields."""
+input OfficeChangeInput {
+  """Only checks the age limit of the new class."""
+  birthYear: Int
+  card: Float
+  classId: Int
+  competitorId: Int!
+  firstname: String
+  lastname: String
+
+  """A free start time, with classId one of the new class."""
+  startTime: DateTime
+}
+
+type OfficeCompetitor {
+  bibNumber: Int
+  card: Float
+  classId: Int!
+  className: String!
+  firstname: String!
+  id: Int!
+  lastname: String!
+  organisation: String
+  registration: String!
+  startTime: DateTime
+  status: String!
+}
+
+input OfficeContactInput {
+  """Gets the confirmation e-mail."""
+  email: String
+  firstname: String
+  lastname: String
+}
+
+"""A competitor entered at the race office."""
+input OfficeEntryInput {
+  birthYear: Int
+
+  """
+  SI card number in hand, also a rented one. May be missing only while the class has no start list yet.
+  """
+  card: Float
+  cardRental: Boolean = false
+  classId: Int!
+  firstname: String!
+  lastname: String!
+  note: String
+  organisation: String
+
+  """Required without birthYear, for example ABC9501."""
+  registration: String
+
+  """A free start time; required for classes with a start list."""
+  startTime: DateTime
+}
+
+type OfficeOrder {
+  contactFirstname: String!
+  contactLastname: String!
+  createdAt: DateTime!
+  currency: String!
+  id: String!
+  items: [OfficeOrderItem!]!
+  legacyPaid: Boolean!
+  outstandingMinor: Float!
+  paymentReference: String!
+  receivedMinor: Float!
+  refundedMinor: Float!
+  status: String!
+  totalMinor: Float!
+}
+
+type OfficeOrderItem {
+  actionKey: EntryItemActionKey!
+  card: Float
+  cardRental: Boolean!
+  className: String!
+  competitorId: Int
+  firstname: String!
+  id: Int!
+  lastname: String!
+  organisation: String
+  registration: String
+  startTime: DateTime
+}
+
+type OfficeOrders {
+  """Last processed, newest first."""
+  recent: [OfficeOrder!]!
+
+  """Rental cards nobody holds."""
+  rentalCards: [Float!]!
+
+  """Processed and still due, newest first."""
+  unpaid: [OfficeOrder!]!
+
+  """Not processed yet, oldest first."""
+  waiting: [OfficeOrder!]!
+}
+
+type OfficeQrPayment {
+  amount: Float!
+  bankAccountIban: String!
+  bankAccountName: String
+  currency: String!
+
+  """SPAYD text of the QR code."""
+  payload: String!
+  paymentReference: String!
+}
+
+input OfficeTransactionInput {
+  """
+  The open cash desk of the device. Optional only with cashdesk.optional.
+  """
+  cashdeskSessionClientId: String
+  changes: [OfficeChangeInput!]
+  contact: OfficeContactInput
+  entries: [OfficeEntryInput!]
+  eventId: String!
+
+  """Nothing is due. Needs cashdesk.optional."""
+  feeWaived: Boolean = false
+
+  """
+  Client UUID; the same id and data return the first result for 24 hours.
+  """
+  requestId: String!
+}
+
+type OfficeTransactionResult {
+  competitorIds: [Int!]!
+  currency: String!
+  entryId: String!
+  paymentReference: String!
+  qrPayment: OfficeQrPayment
+
+  """Amount due in minor units."""
+  totalMinor: Float!
+}
+
 type Organisation {
   createdAt: DateTime
   eventId: String!
@@ -1063,6 +1688,16 @@ type OrganisationName {
   countryCode: String
   id: Int!
   name: String!
+}
+
+type OrganizerBankAccount {
+  accountName: String
+  bic: String
+  currency: String!
+  iban: String!
+  id: ID!
+  isDefault: Boolean!
+  label: String!
 }
 
 type OrganizerDetails {
@@ -1086,6 +1721,84 @@ input OrganizerDetailsInput {
   vatId: String
 }
 
+type OrganizerEventSummary {
+  date: DateTime!
+  id: ID!
+  location: String
+  managementMode: EventManagementMode!
+  name: String!
+  organizationId: String
+  published: Boolean!
+  timezone: String!
+}
+
+type OrganizerMember {
+  createdAt: DateTime!
+  email: String!
+  firstname: String!
+  lastname: String!
+  roles: [OrganizerRole!]!
+  userId: Int!
+}
+
+type OrganizerOrganization {
+  billingAddress: PostalAddress
+  companyId: String
+  countryCode: String
+  createdAt: DateTime!
+  defaultCurrency: String!
+  defaultLanguage: String!
+  displayName: String!
+  email: String
+  id: ID!
+  kind: OrganizerOrganizationKind!
+  legalForm: String
+  legalName: String
+  myRoles: [OrganizerRole!]!
+  phone: String
+  registeredAddress: PostalAddress
+  registrySource: String
+  registryVerifiedAt: DateTime
+  slug: String!
+  taxId: String
+  website: String
+}
+
+input OrganizerOrganizationInput {
+  billingAddress: PostalAddressInput
+  companyId: String
+  countryCode: String
+  defaultCurrency: String
+  defaultLanguage: String
+  displayName: String
+  email: String
+  kind: OrganizerOrganizationKind
+  legalForm: String
+  legalName: String
+  phone: String
+  registeredAddress: PostalAddressInput
+  slug: String
+  taxId: String
+  website: String
+}
+
+enum OrganizerOrganizationKind {
+  EVENT_ORGANIZER
+  FEDERATION
+  INFORMAL_GROUP
+  ORIENTEERING_CLUB
+  SPORTS_CLUB
+  TIMING_COMPANY
+}
+
+enum OrganizerRole {
+  ADMINISTRATOR
+  EVENT_MANAGER
+  FINANCE_MANAGER
+  MEMBER
+  OWNER
+}
+
 type PageInfo {
   endCursor: String
   hasNextPage: Boolean!
@@ -1105,6 +1818,20 @@ enum PaymentMethodType {
   CUSTOM_PAYMENT_LINK
   OFEED_PAYMENT
   QR_PAYMENT
+}
+
+type PostalAddress {
+  city: String!
+  countryCode: String!
+  postalCode: String!
+  street: String!
+}
+
+input PostalAddressInput {
+  city: String!
+  countryCode: String!
+  postalCode: String!
+  street: String!
 }
 
 type PromoCode {
@@ -1168,31 +1895,67 @@ type Query {
   event(id: String!): Event
   eventAnomalyInsight(eventId: String!): EventAnomalyInsight!
   eventCardInsight(eventId: String!): EventCardInsight!
+
+  """Needs payments.read."""
+  eventCashdeskSettings(eventId: String!): EventCashdeskSettings!
   eventClasses(eventId: String!): [Class!]
   eventClassesByIds(eventId: String!, ids: [Int!]): [Class!]
+
+  """Courses and controls of an event for its owner."""
+  eventCourses(eventId: String!): EventCourses!
+  eventDataSourceSettings(eventId: String!): EventDataSourceSettings!
   eventDeviceHistory(deviceId: String!, eventId: String!, from: String!, to: String!): LiveDeviceHistory!
   eventEntryAvailability(eventId: String!): EntryAvailability
   eventEntryTimeline(eventId: String!): EventEntryTimeline!
   eventFavoriteCompetitors(competitorIds: [Int!]!, eventId: String!): [Competitor!]!
   eventFilesStatus(eventId: String!): EventFilesStatus!
   eventImportStates(eventId: String!): [EventImportState!]!
+  eventIntegrations(eventId: String!): [EventIntegration!]!
   eventLiveStatus(eventId: String!): EventLiveStatus!
+
+  """
+  Needs event.read. Tasks about orders and payments need entries.read and payments.read.
+  """
+  eventOverview(eventId: String!): EventOverview!
   eventPaymentMethods(eventId: String!): EventPaymentMethodSettings!
   eventPromoCodes(eventId: String!): [PromoCode!]!
   eventRentalCards(eventId: String!): [EventRentalCard!]!
+
+  """Needs reports.print and the read permission of the reported data."""
+  eventReport(eventId: String!, type: EventReportType!): EventReport!
   eventServiceSettings(eventId: String!): EventServiceSettings!
   eventSettlementSettings(eventId: String!): EventSettlementSettings!
+  eventStaff(eventId: String!): [EventStaffMember!]!
+  eventTimingSettings(eventId: String!): EventTimingSettings!
   events(input: EventsInput): EventConnection!
   eventsBySport(sportId: Int!): [Event!]
   eventsByUser(userId: Int!): [Event!]
   myAthleteFollows: [AthleteFollow!]!
+  myEventAccess(eventId: String!): EventAccessSummary!
   myEventFavoriteCompetitorIds(eventId: String!): [Int!]!
   myEvents: [Event!]
   myNotifications(after: String, first: Int = 20): NotificationPage!
+  myOrganizerOrganizations: [OrganizerOrganization!]!
   mySplitDuelCompetitorId(classId: Int!): Int
+
+  """Everybody entered in the event, by name. Needs competitors.read."""
+  officeCompetitors(eventId: String!): [OfficeCompetitor!]!
+
+  """Waiting, unpaid and last processed orders. Needs payments.read."""
+  officeOrders(eventId: String!): OfficeOrders!
+
+  """
+  QR payment of the rest an order owes; null when nothing is due or the event does not offer QR payments. Needs payments.read.
+  """
+  officeQrPayment(entryId: String!, eventId: String!): OfficeQrPayment
   organisationNames(eventId: String!): [OrganisationName!]!
   organisations(eventId: String!): [Organisation!]!
   organizerAres(companyId: String!, eventId: String!): OrganizerDetails
+  organizerBankAccounts(organizationId: ID!): [OrganizerBankAccount!]!
+  organizerEvents(organizationId: ID): [OrganizerEventSummary!]!
+  organizerMembers(organizationId: ID!): [OrganizerMember!]!
+  organizerOrganization(id: ID!): OrganizerOrganization!
+  organizerRegistryPreview(companyId: String!, organizationId: ID!): BusinessRegistryRecord
   resultFeedByEvent(eventId: String!): [Competitor!]!
   searchEvents(query: String!): [Event]!
   searchOrganisationNames(eventId: String!, q: String!): [OrganisationName!]!
@@ -1201,6 +1964,13 @@ type Query {
   splitPublicationStatus(classId: Int!): SplitPublicationStatus!
   sport(id: Int!): Sport
   sports: [Sport!]!
+  startListRevision(eventId: String!, revision: Int!): StartListRevision!
+
+  """
+  Newest first. Drafts are listed only to staff who prepare or lock start lists.
+  """
+  startListRevisions(eventId: String!): [StartListRevisionSummary!]!
+  startListSetup(eventId: String!): StartListSetup!
   teamById(id: Int!): Team!
   teamsByClass(id: Int!): [Team!]
 }
@@ -1297,6 +2067,292 @@ type SplitPublicationStatus {
 type Sport {
   id: Int!
   name: String!
+}
+
+type StaffInvitation {
+  email: String!
+  expiresAt: DateTime!
+  id: ID!
+
+  """Returned once on creation; only its hash is stored."""
+  token: String!
+}
+
+enum StartCompetitionLevel {
+  CZ_CP
+  CZ_MCR
+  CZ_REGIONAL
+  CZ_ZA
+  CZ_ZB
+}
+
+enum StartDrawMethod {
+  BALANCED_CLUB_DISTRIBUTION
+  RANDOM
+  RANDOM_CLUB_SEPARATION
+}
+
+"""
+EXTERNAL_SOURCE: timing software owns the event. EXTERNAL_START_LIST: another application made the start times. NO_DATA_SOURCE: the event has no data source yet.
+"""
+enum StartListBlock {
+  EXTERNAL_SOURCE
+  EXTERNAL_START_LIST
+  NO_DATA_SOURCE
+}
+
+type StartListBlockedRange {
+  corridorId: String!
+  from: DateTime!
+  reason: String
+  to: DateTime!
+}
+
+input StartListBlockedRangeInput {
+  corridorId: String!
+  from: DateTime!
+  reason: String
+  to: DateTime!
+}
+
+input StartListChangeInput {
+  """Omitted keeps the bib of the revision."""
+  bibNumber: Int
+  competitorId: Int!
+
+  """Null removes the start."""
+  startTime: DateTime
+}
+
+type StartListClassConfig {
+  classId: Int!
+  className: String
+  corridorId: String!
+  drawMethod: StartDrawMethod!
+
+  """
+  Control code of the first control, or course:<id> when unknown; null when the course variants differ. Current course, not stored with the revision.
+  """
+  firstControl: String
+  firstStart: DateTime
+  intervalSeconds: Int!
+  vacantSlotsAfter: Int!
+  vacantSlotsBefore: Int!
+  windowFrom: DateTime
+  windowTo: DateTime
+}
+
+input StartListClassInput {
+  classId: Int!
+  corridorId: String!
+  drawMethod: StartDrawMethod!
+  firstStart: DateTime
+  intervalSeconds: Int!
+  vacantSlotsAfter: Int = 0
+  vacantSlotsBefore: Int = 0
+
+  """Omitted: the class start window. Null: no window."""
+  windowFrom: DateTime
+  windowTo: DateTime
+}
+
+type StartListCorridor {
+  id: String!
+
+  """Most competitors starting in one start interval; null: unlimited."""
+  maxPerStart: Int
+  name: String!
+  startLocationId: String
+}
+
+input StartListCorridorInput {
+  id: String!
+
+  """Most starts in one interval; omitted: unlimited."""
+  maxPerStart: Int
+  name: String!
+
+  """Id of the start; required when starts are given."""
+  startLocationId: String
+}
+
+input StartListPinnedStartInput {
+  competitorId: Int!
+  startTime: DateTime!
+}
+
+"""
+One draw of the event start list: configuration, starts and rule findings.
+"""
+type StartListRevision {
+  blockedRanges: [StartListBlockedRange!]!
+  classOrder: [Int!]!
+  classes: [StartListClassConfig!]!
+
+  """
+  Send it back when editing or publishing; START_LIST_CHANGED on a mismatch.
+  """
+  contentHash: String!
+  corridors: [StartListCorridor!]!
+  firstBibNumber: Int
+  id: ID!
+
+  """Entries, classes or courses changed since the last validation."""
+  inputChanged: Boolean!
+  skippedClassIds: [Int!]!
+  startDefinitions: [StartListStartDefinition!]!
+  starts: [StartListStart!]!
+  summary: StartListRevisionSummary!
+
+  """
+  Competitors of the drawn classes without a start; empty once published.
+  """
+  unassigned: [StartListUnassigned!]!
+  vacancies: [StartListVacancy!]!
+  violations: [StartListViolation!]!
+  zeroTime: DateTime!
+}
+
+enum StartListRevisionStatus {
+  DRAFT
+  LOCKED
+  PUBLISHED
+  SUPERSEDED
+  VALIDATED
+}
+
+"""One draw of the event start list without its content."""
+type StartListRevisionSummary {
+  assignmentCount: Int!
+  blockingCount: Int!
+  competitionLevel: String
+
+  """No blocking finding, and OFeed fully supports the ruleset and level."""
+  compliant: Boolean!
+  createdAt: DateTime!
+  eventId: ID!
+  id: ID!
+  lockedAt: DateTime
+  publishedAt: DateTime
+  revision: Int!
+  rulesetId: String!
+  rulesetVersion: String!
+  seed: String!
+  status: StartListRevisionStatus!
+  supersededAt: DateTime
+  vacancyCount: Int!
+  warningCount: Int!
+}
+
+enum StartListRuleStrength {
+  COMPETITION
+  MANDATORY
+  PREFERENCE
+  RECOMMENDATION
+}
+
+type StartListRuleset {
+  defaultDrawMethod: StartDrawMethod!
+  drawMethods: [StartDrawMethod!]!
+  id: String!
+  nameCs: String!
+  nameEn: String!
+  support: String!
+  version: String!
+}
+
+"""Classes with individual start times and the rules a draw can use."""
+type StartListSetup {
+  blockedBy: StartListBlock
+
+  """Whether OFeed may draw and publish; see blockedBy."""
+  canPublish: Boolean!
+  classes: [StartListSetupClass!]!
+  competitionLevel: String
+  eventId: ID!
+
+  """Set when the event itself decides the ruleset."""
+  rulesetId: String
+  rulesets: [StartListRuleset!]!
+  zeroTime: DateTime!
+}
+
+type StartListSetupClass {
+  classId: Int!
+  className: String!
+  competitorCount: Int!
+  courseId: Int
+  courseName: String
+
+  """Start of the class (class setting); empty for the unnamed start."""
+  startName: String!
+  windowFrom: DateTime
+  windowTo: DateTime
+}
+
+type StartListStart {
+  bibNumber: Int
+  classId: Int!
+  competitorId: Int!
+  corridorId: String!
+
+  """Current name; null when the competitor is no longer entered."""
+  firstname: String
+  lastname: String
+  organisation: String
+  organisationId: Int
+  pinned: Boolean!
+  startTime: DateTime!
+}
+
+"""
+A physical start of the event; its name is the start name of its classes.
+"""
+type StartListStartDefinition {
+  firstStart: DateTime
+  id: String!
+
+  """Empty for the unnamed start."""
+  name: String!
+}
+
+input StartListStartInput {
+  """Omitted: the zero time."""
+  firstStart: DateTime
+  id: String!
+
+  """Start name of the classes; empty: unnamed."""
+  name: String!
+}
+
+type StartListUnassigned {
+  classId: Int!
+  competitorId: Int!
+  firstname: String!
+  lastname: String!
+  organisation: String
+}
+
+type StartListVacancy {
+  classId: Int!
+  corridorId: String!
+  startTime: DateTime!
+}
+
+type StartListViolation {
+  blocking: Boolean!
+  classIds: [Int!]!
+
+  """Stable code; clients translate it."""
+  code: String!
+  competitorIds: [Int!]!
+  corridorIds: [String!]!
+
+  """English explanation with numbers."""
+  message: String!
+  ruleKey: String
+  strength: StartListRuleStrength!
+  suggestion: String
 }
 
 enum StartMode {
@@ -1447,6 +2503,15 @@ type Team {
   shortName: String
 }
 
+"""
+Resolution of official result times: whole seconds, tenths or hundredths.
+"""
+enum TimingPrecision {
+  HUNDREDTHS
+  SECONDS
+  TENTHS
+}
+
 input UpdateClassFeeInput {
   classId: Int!
   fee: Float
@@ -1462,9 +2527,15 @@ input UpdateClassInput {
   maxTeamMembers: Int
   minAge: Int
   minTeamMembers: Int
+
+  """New name; allowed only in events with the data source OFeed."""
+  name: String
   resultListMode: String
   sex: String
   startMode: StartMode
+
+  """Name of the start the class uses; blank or null removes it."""
+  startName: String
 }
 
 input UpdateCompetitorInput {

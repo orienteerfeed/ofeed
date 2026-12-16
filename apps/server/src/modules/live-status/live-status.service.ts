@@ -57,6 +57,56 @@ export async function registerDevice(db: AppPrismaClient, eventId: string, input
   });
   return { device, token };
 }
+type StatusDevice = {
+  revokedAt: Date | null;
+  systemDeviceId: string | null;
+  lastSeenAt: Date | null;
+  intervalSeconds: number;
+};
+type StatusSession = { state: string; until: Date; startedAt: Date } | null;
+
+/** Only reports of the present monitoring window (or system session) count. */
+export function liveDeviceStatus(
+  device: StatusDevice,
+  monitoring: { startedAt: Date; until: Date } | null,
+  systemSession: StatusSession,
+  now = new Date(),
+) {
+  if (device.revokedAt || (device.systemDeviceId && !sessionActive(systemSession, now)))
+    return 'stopped';
+  const since = device.systemDeviceId ? systemSession?.startedAt : monitoring?.startedAt;
+  return liveConnectionStatus(
+    device.lastSeenAt && monitoring && since && device.lastSeenAt >= since
+      ? device.lastSeenAt
+      : null,
+    device.intervalSeconds,
+    monitoring?.until ?? null,
+    now,
+  );
+}
+
+/** Last report and connection of the devices in use: not revoked, still assigned. */
+export async function deviceConnections(db: AppPrismaClient, eventId: string, now = new Date()) {
+  const [devices, monitoring, systemSession] = await Promise.all([
+    db.liveDevice.findMany({
+      where: {
+        eventId,
+        revokedAt: null,
+        OR: [
+          { systemDeviceId: null },
+          { systemAssignments: { some: { eventId, endedAt: null, currentFor: { isNot: null } } } },
+        ],
+      },
+      select: { revokedAt: true, systemDeviceId: true, lastSeenAt: true, intervalSeconds: true },
+    }),
+    db.liveMonitoring.findUnique({ where: { eventId } }),
+    db.yarocSession.findUnique({ where: sessionWhere(eventId, 'system') }),
+  ]);
+  return devices.map((device) => ({
+    lastSeenAt: device.lastSeenAt,
+    status: liveDeviceStatus(device, monitoring, systemSession, now),
+  }));
+}
 export async function snapshot(db: AppPrismaClient, eventId: string) {
   const [devices, monitoring, session, event, yarocAvailable, systemSession] = await Promise.all([
     db.liveDevice.findMany({
@@ -117,19 +167,7 @@ export async function snapshot(db: AppPrismaClient, eventId: string) {
           macAddress: d.macAddress,
           intervalSeconds: d.intervalSeconds,
           lastSeenAt: d.lastSeenAt?.toISOString() ?? null,
-          status:
-            d.revokedAt || (d.systemDeviceId && !sessionActive(systemSession))
-              ? 'stopped'
-              : liveConnectionStatus(
-                  d.lastSeenAt &&
-                    monitoring &&
-                    d.lastSeenAt >=
-                      (d.systemDeviceId ? systemSession!.startedAt : monitoring.startedAt)
-                    ? d.lastSeenAt
-                    : null,
-                  d.intervalSeconds,
-                  monitoring?.until ?? null,
-                ),
+          status: liveDeviceStatus(d, monitoring, systemSession),
           ...currentMetrics(metrics),
         };
       }),

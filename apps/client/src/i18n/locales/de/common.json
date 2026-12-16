@@ -64,5 +64,26 @@
     "Toggle": "Motiv ändern"
   },
   "Settings": "Einstellungen",
-  "Or": "Oder"
+  "Or": "Oder",
+  "Connectivity": {
+    "Label": "Verbindungsstatus",
+    "Synced": "Synchronisiert",
+    "Pending": "Wartet auf Synchronisierung",
+    "Synchronizing": "Synchronisiere…",
+    "SyncFailed": "Synchronisierung fehlgeschlagen, neuer Versuch folgt",
+    "Offline": "Offline – Änderungen werden auf diesem Gerät gespeichert",
+    "CloudUnavailable": "OFeed nicht erreichbar – Änderungen werden auf diesem Gerät gespeichert",
+    "Degraded": "OFeed antwortet mit Fehlern",
+    "EdgeConnected": "Mit dem lokalen Wettkampfserver verbunden",
+    "Conflicts": "Konflikte erfordern eine Entscheidung",
+    "AuthExpired": "Zum Synchronisieren erneut anmelden",
+    "StorageFailure": "Speichern auf diesem Gerät nicht möglich",
+    "RetryNow": "Jetzt erneut versuchen",
+    "PendingCount_one": "{{count}} Änderung wartet",
+    "PendingCount_other": "{{count}} Änderungen warten",
+    "ConflictCount_one": "{{count}} Konflikt",
+    "ConflictCount_other": "{{count}} Konflikte",
+    "RejectedCount_one": "{{count}} abgelehnt",
+    "RejectedCount_other": "{{count}} abgelehnt"
+  }
 }

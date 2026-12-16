@@ -1,4 +1,3 @@
-import { BackLink } from '@/components/molecules';
 import {
   AppDataTable,
   ReportFilters,
@@ -24,7 +23,7 @@ import { useApi, useEvent } from '@/hooks';
 import { ENDPOINTS } from '@/lib/api/endpoints';
 import { applyTimeToDate } from '@/lib/date';
 import { buildPrintTableCss } from '@/lib/print-palette';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import {
@@ -137,7 +136,7 @@ const presetFilterConfig: ReportFilterConfig[] = [
 
 export const EventReportPage = () => {
   const { t, i18n } = useTranslation();
-  const { eventId } = useParams({ from: '/events/$eventId/report' });
+  const { eventId } = useParams({ from: '/events/$eventId/manage/report' });
   const api = useApi();
   const { event } = useEvent(eventId);
   const sinceRef = useRef<string | null>(null);
@@ -926,10 +925,9 @@ export const EventReportPage = () => {
   }, [selectedCompetitorChanges, selectedCompetitorId]);
 
   return (
-    <MainPageLayout t={t}>
-      <div className="container mx-auto px-4 py-6 space-y-6">
+    <EventManageLayout eventId={eventId} active="changes">
+      <div className="space-y-6">
         <div className="flex flex-col gap-4">
-          <BackLink to={`/events/${eventId}`} />
           <div>
             {event?.name && (
               <p className="text-sm font-medium text-ink-muted">{event.name}</p>
@@ -1148,7 +1146,7 @@ export const EventReportPage = () => {
           </DialogContent>
         </Dialog>
       </div>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 };
 

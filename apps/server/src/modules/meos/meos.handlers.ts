@@ -1,3 +1,4 @@
+import { isChannelAllowed } from '@repo/event-core';
 import { noteMeosUpload } from '../live-status/live-status.meos.js';
 import zlib from 'node:zlib';
 
@@ -227,7 +228,9 @@ export function registerMeosHandler(router: AppOpenAPI): void {
       select: {
         id: true,
         eventId: true,
-        event: { select: { id: true, date: true, timezone: true, authorId: true } },
+        event: {
+          select: { id: true, date: true, timezone: true, authorId: true, dataSource: true },
+        },
       },
     });
     if (!binding) {
@@ -235,7 +238,8 @@ export function registerMeosHandler(router: AppOpenAPI): void {
       return meosStatusXml('BADCMP');
     }
 
-    const { eventId, event } = binding;
+    const { eventId, event: eventWithSource } = binding;
+    const { dataSource, ...event } = eventWithSource;
 
     const passwordStatus = await verifyMeosEventPassword(eventId, c.req.header('pwd'));
     if (passwordStatus !== 'OK') {
@@ -248,6 +252,17 @@ export function registerMeosHandler(router: AppOpenAPI): void {
         });
       }
       return meosStatusXml(passwordStatus);
+    }
+
+    // ADR 0022: MeOS data are accepted only when MeOS is the event's data
+    // source (or none is set). MOP has no message field: refuse with ERROR.
+    if (!isChannelAllowed(dataSource ?? null, 'MEOS_MOP')) {
+      logger.warn('MeOS MOP upload: refused, MeOS is not the event data source', {
+        eventId,
+        meosCompetitionId,
+        dataSource,
+      });
+      return meosStatusXml('ERROR');
     }
 
     const processingStartedAt = Date.now();

@@ -230,7 +230,7 @@ export function registerPublicEventRoutes(router) {
           ranking: true,
           coefRanking: true,
           sport: true,
-          hundredthPrecision: true,
+          timingPrecision: true,
           defaultStartMode: true,
           classes: {
             include: { _count: { select: { competitors: true, teams: true } } },
@@ -280,6 +280,8 @@ export function registerPublicEventRoutes(router) {
             discipline,
             relay: isRelayDiscipline(discipline),
             ...restWithoutClasses,
+            // Deprecated: derived from timingPrecision for existing API consumers.
+            hundredthPrecision: restWithoutClasses.timingPrecision === 'HUNDREDTHS',
             classes,
           },
         },

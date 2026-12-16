@@ -10,20 +10,251 @@ and this project adheres to
 
 ### Added
 
+- Readout: SPORTident Reader BT can be connected over Bluetooth (Chrome and Edge)
+  next to USB stations. A SIAC is read with its battery state.
+- Split receipt in the style of QuickEvent and MeOS: registration, course length,
+  split and leg places, loss per leg, finish leg, current place of the finished,
+  time behind the leader, loss to the best splits, pace, rental card and SIAC
+  battery. For 80 mm and 58 mm paper, through the browser or directly to ESC/POS
+  printers on a serial port or paired over Bluetooth. The receipt endpoint returns
+  the new values; `timing.readout.record` accepts `evidence.battery`.
+- Readout: split receipts can be printed on Epson network printers with ePOS-Print
+  (for example TM-T20III and TM-T20IV Ethernet) without a dialog. The page reports
+  paper out, an open cover or a printer that does not respond.
+- Readout: automatic printing prints every card read on the device, also when cards
+  follow quickly one after another, and names the cards it could not print.
+- Settings › Courses & controls: with data source OFeed, courses (name, length,
+  climb, order of controls, classes) and controls (code, name, radio control) can
+  be created, edited and deleted. A control can have an alternative code of a
+  replacement unit; punches at both units are valid. Saving re-evaluates cards
+  already read. GraphQL `eventCourses`, `controlCreate`, `controlUpdate`,
+  `controlDelete`, `courseCreate`, `courseUpdate`, `courseDelete`; migration
+  `20261216200000_control_alternative_code`.
+- Settings › Classes: with data source OFeed, classes can be created, renamed and
+  edited in a dialog; deleting is available there too. The name is unique in the
+  event. Creating, renaming and deleting are recorded in the audit log. GraphQL
+  `classCreate`, `name` in `UpdateClassInput`.
+- OResults integration (Settings › Integrations) for events with data source
+  OFeed or ORIS: OFeed sends the start list and live results there as they change.
+  The API key of the event is stored encrypted and never shown again. GraphQL
+  `eventIntegrations`, `saveEventIntegration`, `removeEventIntegration`,
+  `requestEventIntegrationUpload`; migration `20261216180000_event_integration`.
+- Start list page: a start can be dragged onto another start of the same class,
+  in the start table and in the view by class, to swap their start times, or
+  onto a vacant slot of the class to move there, the original time becoming a
+  vacant slot (editable revisions only; the edit dialog stays the keyboard and
+  touch alternative).
+- Reports (Sestavy): the start list for the starter (group by start) is divided
+  by start intervals; each has its own line with the time relative to start 00,
+  the time of day and the number of competitors, and is never cut by a page end. It is
+  printed in small type with tight rows to save paper.
+- Reports (Sestavy): the start list and the results can be printed in two
+  columns of the A4 sheet with the groups flowing from one column to the next (a
+  group that continues in the next column has no repeated head). The break
+  before the next group is selectable (right after the previous one, automatic,
+  new column, new page; automatic keeps a class whole when it fits a column and
+  the current one is at least half full) and applies to one column as well; it
+  replaces the "each group on a new page" checkbox (the link parameter `pages`
+  still works). The start list can show the vacant start slots and the start
+  time as the time of day or relative to start 00 (`M:SS`). GraphQL
+  `eventReport` returns `zeroTime` and `vacancies`.
+- Start list page: findings and, with a class selected, the rows of the start
+  table are coloured by rule, each rule with its own colour, with a legend and a
+  tooltip that explains the rule. The finding `COMPLIANCE_NOT_CLAIMED` has a
+  translated name.
+- Start list draw: an event can have several starts (start name of the class), a
+  corridor takes any number of competitors in one start interval unless it has a
+  limit (`maxPerStart`), and classes can be left out of the draw
+  (`skippedClassIds`). The draw avoids exceeding the limit and starting two
+  classes to the same first control at the same time and start. New findings:
+  `START_CORRIDOR_OVERLOADED`, `START_SAME_FIRST_CONTROL`, `START_CLASS_GAP` and
+  `START_SAME_TIME_IN_CLASS`, which replaces `START_CORRIDOR_COLLISION` (GraphQL
+  `generateStartList` inputs `starts`, `corridors.maxPerStart`,
+  `skippedClassIds`).
+- Start list page: the draw form groups corridors by start (own beginning, "Max.
+  per interval"), sets the draw method for all classes at once and can leave
+  classes out of the draw. New views "By interval" and "By class" show
+  overloaded intervals, the same first control, gaps in the class grid and
+  clubmates one after another, and print through the report sheet.
+- The start of a class is editable in the event settings, tab "Categories"
+  (column "Start", GraphQL `classUpdate` input `startName`). Classes with the
+  same name start together; an empty name means the only start of the event.
+- Event management dashboard (`/events/{eventId}/manage`): quick navigation, a
+  checklist of what is set up and what is missing, and a timeline with event
+  dates and recommended deadlines (GraphQL query `eventOverview`, needs
+  `event.read`). The step "Device check" (30 minutes before the first start) is
+  done when all devices of the event communicate.
+- Race office (`/events/{eventId}/manage/office`) works like a point of sale
+  (ADR 0029): the cash desk opens first, new entries and changes of one customer
+  form one transaction with one payment, the QR code of the whole amount shows
+  at once. The screen lists everybody entered and the orders waiting for
+  approval, which the office can process. GraphQL `officeTransactionCreate`,
+  `officeCompetitors`, `officeOrders`, `officeQrPayment`. The owner, the event
+  director and timing (`cashdesk.optional`) work without an open cash desk, but
+  without cash. The roles race office and cash desk both enter, change and
+  collect.
+- Race office: a new entry names who already has the registration or the card
+  and asks when the same name is entered already. Rented cards are chosen from
+  the free ones, a class change checks the age limit, and clearing or leaving an
+  unsaved transaction asks first.
+- Events with OFeed or ORIS as the data source take entries into classes with a
+  start list before the draw: without a start time, up to the class limit (entry
+  availability `classes[].startTimeRequired`).
+- Race office: refunds or receipt corrections (offline command
+  `payment.compensate`, needs `payments.refund`). The search also finds clubs
+  and bib numbers. A refund is a negative receipt, so payment lists can contain
+  negative amounts (ADR 0026).
+- Cash desk operators can return money up to a limit per entry that the owner or
+  the event director sets in the event settings, tab "Team" (GraphQL
+  `eventCashdeskSettings`, `setEventCashdeskRefundLimit`). Without a limit only
+  the owner and the event director return money, as before.
+- Print reports ("Sestavy", `/events/{eventId}/manage/reports`): start lists by
+  class, club or start, results, split times, competitors possibly on course,
+  outstanding payments and the cash desk closing. The preview is the printed A4
+  sheet; every report can be saved as CSV. Needs `reports.print` and the read
+  permission of the data (GraphQL query `eventReport`).
+- Organizer page for start lists (`/events/{eventId}/manage/start-list`): draw
+  form with corridors, rule findings, timeline per corridor, keyboard-accessible
+  table, edits of a draft, publication and lock.
+- Section navigation of one event on the start list, report, race office and
+  readout pages; it shows only the sections the user can open.
+- Start list revisions (server and GraphQL API): draw start times for classes
+  with the start mode "start list" by seed and ruleset, edit drafts, publish one
+  revision into start times, bibs and vacant slots, and lock it against office
+  changes. Needs the data source OFeed or ORIS; a refused publication writes
+  nothing (ADR 0025). When the start list comes from another application
+  (QuickEvent, MeOS, an uploaded IOF XML StartList or existing start times),
+  OFeed does not draw and says why (`START_LIST_EXTERNAL`).
+- Card readouts set the competitor's result like an uploaded IOF XML result
+  list: status (OK, mispunch, did not finish, did not start on an empty card),
+  start, finish, time and splits, evaluated against the class course with
+  referee decisions. Organizer statuses (not competing, disqualified, withdrawn,
+  …) are kept; events whose results come from QuickEvent, MeOS or other IOF XML
+  software are not changed. The GraphQL subscriptions publish the competitor and
+  its class results after every readout.
+- The readout page shows the split receipt of the card just read with the
+  result, place and the reason of a fault (for example the missing control), a
+  result column in the OFeed readouts, and optional printing of the receipt
+  after each readout (80 mm) or on demand
+  (`GET /rest/v1/operations/events/{eventId}/manage/readouts/{readoutId}/receipt`).
+- The split receipt on the readout page and its print show the check time read
+  from the card, also for earlier readouts.
+- Card readouts delivered as punches (`source: READOUT`) now evaluate the run
+  against the course like a web readout instead of always setting OK, and no
+  longer overwrite organizer statuses such as disqualified or withdrawn (not
+  competing was already kept).
+- Remove a wrong readout on the readout page (with confirmation and an optional
+  reason): the competitor's status, times and splits return to the previous
+  readout or to the state before the first readout; organizer statuses stay. The
+  evidence is kept as voided (command `readout.void`, ADR 0024, migration
+  `20261215100000_card_readout_void`).
+- Export IOF XML 3.0 start lists, results (with splits), course data (with
+  control positions) and entry lists (Settings › Data source,
+  `GET /rest/v1/events/{eventId}/exports/iof/{document}`). The files validate
+  against the official IOF.xsd, name `OFeed <version>` as creator, carry ORIS
+  and CZE registration ids so ORIS recognises competitors, and keep OFeed-only
+  data in `Extensions` (`https://ofeed.live/xml/extensions/1`). Each document
+  needs its read permission.
+- Check manual competitor `externalId` writes (REST, GraphQL) against the event
+  data source: OFeed and ORIS events refuse them
+  (`409 EXTERNAL_ID_NOT_ALLOWED`), the other sources refuse an id another
+  competitor of the event has (`409 EXTERNAL_ID_TAKEN`).
+- ORIS synchronization links ORIS entries to competitors already in OFeed (same
+  registration number, else same name within the class) instead of creating
+  duplicates; entries that match several competitors are blocked
+  (`AMBIGUOUS_MATCH`) and nothing is created.
+- Add the event data source (event settings tab "Data source"): OFeed, ORIS,
+  QuickEvent, MeOS or other IOF XML 3 software is the system of record for
+  classes, competitors and results. Only its channel may write them; IOF XML
+  start/result lists and the ORIS synchronization are refused with
+  `409 DATA_SOURCE_MISMATCH` and MeOS pushes with `ERROR` when another system
+  owns the event, so a second system can no longer create duplicates. The source
+  cannot be switched to a system that could not keep existing data in sync
+  (`DATA_SOURCE_LOCKED`); the settings suggest the source from the data already
+  present and disable locked sources; only deleting all event data unlocks them
+  (it now also removes ORIS class and competitor links). Events without a source
+  accept IOF XML and MeOS as before; the ORIS synchronization runs only for
+  source ORIS (migration `20261214160000_event_data_source`).
+- Add ORIS synchronization of classes and competitors (event settings tab "ORIS
+  sync"): a dry-run preview of creates, updates, conflicts and cancellations,
+  per-field conflict decisions, a confirmed apply that refuses to run when the
+  data changed since the preview, and import history. Withdrawn entries are
+  cancelled (`DidNotEnter`), never deleted, and competitors with payments, start
+  times, readouts or results are never archived. New endpoints under
+  `/rest/v1/external-sync` and tables `ExternalRecordLink`, `ExternalSyncRun`
+  (migration required). ORIS is the source of the event data: the sync also
+  takes event details (name, organizer, place, GPS, ranking, start time),
+  creates missing classes and updates class parameters (length, climb, controls,
+  fee, age, gender), and sets competitor nationality and club. Conflicts can be
+  resolved one by one or all at once with "Take everything from ORIS" (migration
+  `20261214140000_external_sync_event_entity`).
+- Add the race office (`/events/{id}/office`): search competitors and entries by
+  name, registration, card number or payment reference; change SI cards; open a
+  cashdesk, collect cash or QR payments and close it with the counted cash.
+  Actions are saved on the device first and synchronized; the server computes
+  the closing difference once every receipt has arrived. New REST endpoint
+  `GET /operations/events/{eventId}/manage/office/search`.
+- Add `@repo/event-core`: versioned CZ OB 2026 and Soutěžní řád 2026 rules, a
+  typed permission registry, start list drawing (random, club separation,
+  balanced club distribution) with validation, a timing and result engine with
+  whole-second, tenth or hundredth precision, a SPORTident protocol codec with
+  simulator (not yet verified on hardware) and offline sync primitives.
+- Add organizer organizations, members, invitations, bank accounts, ARES
+  confirmation, event staff roles, audited ownership transfer and per-event
+  timing precision (GraphQL).
+- Add the offline operation journal: idempotent command ingestion, change feed
+  and signed offline grants under `/rest/v1/operations`.
+- Add the browser offline journal: commands are saved in IndexedDB before they
+  are sent, synchronized with retries and shown in a connection indicator that
+  does not rely on `navigator.onLine` alone.
+- Add the organizer workspace: workspace switcher, organizations with members,
+  invitations, bank accounts and ARES confirmation, plus Team and Timing tabs in
+  event settings (staff roles, invitations, ownership transfer, timing
+  precision).
+- Add the readout workstation: SPORTident cards are read over Web Serial
+  (Chrome/Edge) or a built-in simulator, saved offline first, and unknown cards
+  can be assigned to a competitor. Real station hardware is not yet verified.
+
 - Import course definitions, controls, maps and category assignments in one
   request. Synchronization archives unused courses without changing their IDs.
 
 ### Changed
 
-- Restyle the split table like the results table (flat rows, plain
-  right-aligned times, text-colour highlights, quieter sorting), fill the
-  container width when a class has few controls, and add rank and the
-  cumulative finish time to the finish leg. Split tooltips share one layout
-  with the loss to the fastest or leader (or the lead over the next) and the
-  loss or lead against your favourites who ran the same controls.
-- Keep every phase of the home page arena scene visible instead of
-  highlighting them in turn, drop the rotating phase captions and make the GPS
-  runners, course, radio waves and split bubbles more pronounced.
+- Card readout is closed for events with QuickEvent, MeOS or IOF XML software as
+  the data source; the server refuses their readouts.
+- Event management pages moved under `/events/{eventId}/manage/...` (settings,
+  start-list, office, readout, reports, report, insights); the former paths
+  redirect and keep query and hash. Entries stay at `/events/{eventId}/entries`
+  (ADR 0028).
+- Texts and i18n keys say "akce" / "event" instead of "závod" / "race" (cs, en).
+  Renamed: GraphQL enum `EventTaskPhase` values `BEFORE_EVENT` and
+  `AFTER_EVENT`, start list error code `START_LIST_EVENT_STARTED`, and the keys
+  of the entry report.
+- The event information no longer repeats the ORIS link; the badge in the event
+  header stays.
+- The public event page has one link "Event management" instead of eight; event
+  staff see it too. Entries, insights, the change log and the event settings now
+  use the same side navigation as the start lists. URLs are unchanged, and
+  orders opened with a signed link stay public.
+- The splits tab shows the same "no data available" alert as the results tab
+  (title and message) when the event has no classes or no split times.
+- Replace the event's `hundredthPrecision` flag with `timingPrecision`
+  (`SECONDS`, `TENTHS`, `HUNDREDTHS`). The migration keeps events that used
+  hundredths on `HUNDREDTHS` and drops the column. REST create/update accept
+  `timingPrecision` and reject values the event ruleset forbids; GraphQL
+  `Event.hundredthPrecision` is removed in favour of `Event.timingPrecision`;
+  the public event detail still returns a derived `hundredthPrecision`
+  (deprecated). The General tab no longer shows the old toggle; precision is set
+  in the Timing tab.
+- Restyle the split table like the results table (flat rows, plain right-aligned
+  times, text-colour highlights, quieter sorting), fill the container width when
+  a class has few controls, and add rank and the cumulative finish time to the
+  finish leg. Split tooltips share one layout with the loss to the fastest or
+  leader (or the lead over the next) and the loss or lead against your
+  favourites who ran the same controls.
+- Keep every phase of the home page arena scene visible instead of highlighting
+  them in turn, drop the rotating phase captions and make the GPS runners,
+  course, radio waves and split bubbles more pronounced.
 - Redesign the whole client with the "Split" visual identity: design tokens and
   Archivo font, new app shell with bottom navigation, landing page, event
   discovery, event detail, results and splits, account, organizer and admin
@@ -31,13 +262,13 @@ and this project adheres to
   their inputs and localize sidebar and table labels. Replace the browser's
   native date, time, date-time and month inputs with app-styled pickers, and
   flag entries closing within three hours in orange. Give empty event states
-  context-specific copy, a swaying control flag and, in the LIVE
-  panel, the original arena drawing as an animated background. Print
-  category results as a dedicated report with a QR code to the class, and
-  restyle the entry settlement PDF in the OFeed design. Refs #705.
+  context-specific copy, a swaying control flag and, in the LIVE panel, the
+  original arena drawing as an animated background. Print category results as a
+  dedicated report with a QR code to the class, and restyle the entry settlement
+  PDF in the OFeed design. Refs #705.
 - Move the OFeed IOF XML extension namespace to
-  `https://ofeed.live/xml/extensions/1` while keeping the previous URI
-  readable during the transition.
+  `https://ofeed.live/xml/extensions/1` while keeping the previous URI readable
+  during the transition.
 
 - Publish stable releases after green main CI and RCs on demand from develop.
   Publish matching GHCR images, protect release tags, and roll stable release
@@ -45,9 +276,9 @@ and this project adheres to
 
 - Show provider logos and localized sign-in labels on the sign-in page.
 
-- Sign new accounts in automatically after registration in the web client,
-  using the regular sign-in and device session; fall back to the sign-in page
-  with an "account created" notice when that fails. Refs #718.
+- Sign new accounts in automatically after registration in the web client, using
+  the regular sign-in and device session; fall back to the sign-in page with an
+  "account created" notice when that fails. Refs #718.
 
 - Open competitor favorites from the event actions after the first selection.
   Tap a competitor's name on mobile to manage favorites without widening the
@@ -55,6 +286,21 @@ and this project adheres to
 
 ### Fixed
 
+- Class fees such as 19.99 are no longer refused as having more than two decimal
+  places.
+- A class without a competitor limit is unlimited instead of full, in the public
+  entry form and at the desk; with a start list its vacant start times are the
+  limit. The entry availability (REST and GraphQL) has the new field `unlimited`;
+  `availableCount` is then 9999.
+- "Delete all event data" also deletes card readouts, punches and referee
+  decisions.
+- A cash desk session can be closed when the server refused one of its payments;
+  before, the close waited for that receipt forever.
+- The payment ledger of an order no longer says "unpaid" when nothing is due.
+- The GraphQL competitor update returns the code of a conflict (for example
+  `SLOT_TAKEN`) instead of a masked error.
+- GraphQL returns conflicts, validation and not-found errors from services with
+  their message and a code instead of "Unexpected error.".
 - Run the local development database on MariaDB 11.4 (LTS) in a named Docker
   volume instead of `mysql:latest` with a host bind mount, which failed
   migrations on current MySQL (`MD5()` missing) and on case-insensitive macOS

@@ -1,6 +1,7 @@
 import { RESULT_DATA_STATUSES } from '@repo/shared';
 
 import type { AppPrismaClient } from '../../db/prisma-client.js';
+import { ConflictError } from '../../exceptions/index.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import type { GraphQLAuthContext } from '../../graphql/context.types.js';
 import {
@@ -554,6 +555,8 @@ export async function updateCompetitorForGraphQL(
       message: updateCompetitorMessage.message,
     };
   } catch (error) {
+    // Keep the code (SLOT_TAKEN, START_LIST_LOCKED, …) for the resolver.
+    if (error instanceof ConflictError) throw error;
     throw new Error(getErrorMessage(error));
   }
 }

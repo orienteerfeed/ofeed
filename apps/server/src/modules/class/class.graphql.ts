@@ -6,6 +6,7 @@ import { StartModeRef } from '../event/event.graphql-types.js';
 import { ResponseMessageRef } from '../graphql/graphql.graphql-types.js';
 import { computeClassFee, type ComputedClassFee } from './class.fee.js';
 import {
+  createClassForGraphQL,
   deleteClassForGraphQL,
   findClassById,
   findEventClasses,
@@ -172,6 +173,10 @@ const UpdateClassFeeInputRef = builder.inputType('UpdateClassFeeInput', {
 const UpdateClassInputRef = builder.inputType('UpdateClassInput', {
   fields: (t) => ({
     classId: t.int({ required: true }),
+    name: t.string({
+      required: false,
+      description: 'New name; allowed only in events with the data source OFeed.',
+    }),
     maxNumberOfCompetitors: t.int({ required: false }),
     minAge: t.int({ required: false }),
     maxAge: t.int({ required: false }),
@@ -180,6 +185,32 @@ const UpdateClassInputRef = builder.inputType('UpdateClassInput', {
     sex: t.string({ required: false }),
     resultListMode: t.string({ required: false }),
     startMode: t.field({ type: StartModeRef, required: false }),
+    startName: t.string({
+      required: false,
+      description: 'Name of the start the class uses; blank or null removes it.',
+    }),
+    awardedPlaces: t.int({ required: false }),
+    fee: t.float({ required: false }),
+    lateEntryFeeDisabled: t.boolean({ required: false }),
+  }),
+});
+
+const CreateClassInputRef = builder.inputType('CreateClassInput', {
+  fields: (t) => ({
+    eventId: t.string({ required: true }),
+    name: t.string({ required: true }),
+    maxNumberOfCompetitors: t.int({ required: false }),
+    minAge: t.int({ required: false }),
+    maxAge: t.int({ required: false }),
+    minTeamMembers: t.int({ required: false }),
+    maxTeamMembers: t.int({ required: false }),
+    sex: t.string({ required: false }),
+    resultListMode: t.string({ required: false }),
+    startMode: t.field({ type: StartModeRef, required: false }),
+    startName: t.string({
+      required: false,
+      description: 'Name of the start the class uses; blank or null removes it.',
+    }),
     awardedPlaces: t.int({ required: false }),
     fee: t.float({ required: false }),
     lateEntryFeeDisabled: t.boolean({ required: false }),
@@ -187,6 +218,21 @@ const UpdateClassInputRef = builder.inputType('UpdateClassInput', {
 });
 
 builder.mutationFields((t) => ({
+  classCreate: t.prismaField({
+    type: ClassRef,
+    description: 'Creates a class of an event with the data source OFeed.',
+    args: {
+      input: t.arg({ type: CreateClassInputRef, required: true }),
+    },
+    resolve: async (query, _root, args, context) => {
+      const id = await createClassForGraphQL(context.prisma, context.auth, {
+        ...args.input,
+        sex: args.input.sex ?? undefined,
+        lateEntryFeeDisabled: args.input.lateEntryFeeDisabled ?? undefined,
+      }).catch((err: unknown) => rethrowAuthzOrError(err, 'Failed to create class'));
+      return requireClass(findClassById(context.prisma, id, query));
+    },
+  }),
   classDelete: t.field({
     type: ResponseMessageRef,
     args: {
@@ -217,6 +263,7 @@ builder.mutationFields((t) => ({
     resolve: (_root, args, context) =>
       updateClassForGraphQL(context.prisma, context.auth, {
         classId: args.input.classId,
+        name: args.input.name ?? undefined,
         maxNumberOfCompetitors: args.input.maxNumberOfCompetitors,
         minAge: args.input.minAge,
         maxAge: args.input.maxAge,
@@ -225,6 +272,7 @@ builder.mutationFields((t) => ({
         sex: args.input.sex,
         resultListMode: args.input.resultListMode,
         startMode: args.input.startMode,
+        startName: args.input.startName,
         awardedPlaces: args.input.awardedPlaces,
         fee: args.input.fee,
         lateEntryFeeDisabled: args.input.lateEntryFeeDisabled,

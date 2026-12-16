@@ -1,7 +1,13 @@
-import { gql } from '@apollo/client';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { TFunction } from 'i18next';
-import { Clock, MoreHorizontal, RefreshCw, Trash2 } from 'lucide-react';
+import {
+  Clock,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Trash2,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -32,77 +38,24 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import type { Event } from '@/types/event';
 import { toast } from '@/utils';
 
+import {
+  NONE,
+  toFeeOrNull,
+  toIntOrNull,
+  validateMaxCompetitors,
+  type ClassRow,
+} from './class-form';
+import { ClassDialog } from './ClassDialog';
+import {
+  CLASS_DELETE,
+  CLASS_UPDATE,
+  EVENT_CLASSES,
+  LOAD_CLASS_DEFINITIONS_FROM_EXTERNAL_SYSTEM,
+} from './classes.gql';
 import { ClassStartTimesDialog } from './ClassStartTimesDialog';
-
-export const EVENT_CLASSES = gql`
-  query EventClassesSettings($eventId: String!) {
-    eventClasses(eventId: $eventId) {
-      id
-      name
-      maxNumberOfCompetitors
-      competitorsCount
-      minAge
-      maxAge
-      minTeamMembers
-      maxTeamMembers
-      sex
-      resultListMode
-      fee
-      lateEntryFeeDisabled
-      awardedPlaces
-      startMode
-      startWindowFrom
-      startWindowTo
-    }
-  }
-`;
-
-export const CLASS_UPDATE = gql`
-  mutation ClassUpdate($input: UpdateClassInput!) {
-    classUpdate(input: $input) {
-      message
-    }
-  }
-`;
-
-export const CLASS_DELETE = gql`
-  mutation ClassDelete($eventId: String!, $classId: Int!) {
-    classDelete(eventId: $eventId, classId: $classId) {
-      message
-    }
-  }
-`;
-
-export const LOAD_CLASS_DEFINITIONS_FROM_EXTERNAL_SYSTEM = gql`
-  mutation LoadClassDefinitionsFromExternalSystem($eventId: String!) {
-    loadClassDefinitionsFromExternalSystem(eventId: $eventId) {
-      message
-    }
-  }
-`;
-
-const NONE = '__none__';
-
-export type ClassRow = {
-  id: number;
-  name: string;
-  maxNumberOfCompetitors: number | null;
-  competitorsCount: number | null;
-  minAge: number | null;
-  maxAge: number | null;
-  minTeamMembers: number | null;
-  maxTeamMembers: number | null;
-  sex: string | null;
-  resultListMode: string | null;
-  fee: number | null;
-  lateEntryFeeDisabled: boolean;
-  awardedPlaces: number | null;
-  startMode: string | null;
-  startWindowFrom: string | null;
-  startWindowTo: string | null;
-};
 
 type EventClassesData = { eventClasses: ClassRow[] | null };
 type ClassPatch = Partial<Omit<ClassRow, 'id' | 'name'>>;
@@ -114,37 +67,13 @@ interface ClassesSettingsTabProps {
   timezone: string;
   externalSource?: 'ORIS' | 'EVENTOR' | null;
   externalEventId?: string | null;
-}
-
-function toIntOrNull(value: string): number | null {
-  const trimmed = value.trim();
-  if (trimmed === '') return null;
-  const parsed = Number.parseInt(trimmed, 10);
-  return Number.isNaN(parsed) ? null : parsed;
-}
-
-function validateMaxCompetitors(
-  value: number | null,
-  competitorsCount: number | null
-): string | null {
-  if (value === null) return null;
-  if (value < 0) return 'positive';
-  if (value === 0) return null;
-  if (competitorsCount !== null && value < competitorsCount)
-    return 'belowCount';
-  return null;
+  /** Only OFeed lets the organizer create and rename classes. */
+  dataSource?: Event['dataSource'];
 }
 
 function validateBirthYear(year: number | null): 'tooShort' | null {
   if (year === null) return null;
   return year < 1000 ? 'tooShort' : null;
-}
-
-function toFeeOrNull(value: string): number | null {
-  const trimmed = value.trim();
-  if (trimmed === '') return null;
-  const parsed = Number.parseFloat(trimmed.replace(',', '.'));
-  return Number.isNaN(parsed) ? null : parsed;
 }
 
 export const ClassesSettingsTab = ({
@@ -154,6 +83,7 @@ export const ClassesSettingsTab = ({
   timezone,
   externalSource,
   externalEventId,
+  dataSource = null,
 }: ClassesSettingsTabProps) => {
   const { data, loading, error, refetch } = useQuery<EventClassesData>(
     EVENT_CLASSES,
@@ -173,6 +103,8 @@ export const ClassesSettingsTab = ({
   const [deleteTarget, setDeleteTarget] = useState<ClassRow | null>(null);
   const [deletingClass, setDeletingClass] = useState(false);
   const deletingRef = useRef(false);
+  const canManage = dataSource === 'OFEED';
+  const [editing, setEditing] = useState<{ row: ClassRow | null } | null>(null);
 
   const handleDelete = async () => {
     if (!deleteTarget || deletingRef.current) return;
@@ -228,7 +160,12 @@ export const ClassesSettingsTab = ({
     }
   }, [data?.eventClasses]);
 
-  const columnCount = isRelay ? 14 : 12;
+  const columnCount = isRelay ? 15 : 13;
+  const startNames = [
+    ...new Set(
+      (data?.eventClasses ?? []).flatMap(row => row.startName?.trim() || [])
+    ),
+  ].sort((a, b) => a.localeCompare(b));
   const canLoadClassDefinitions =
     Boolean(externalSource && externalEventId) && rows.length > 0;
   const externalSourceLabel = externalSource
@@ -385,7 +322,22 @@ export const ClassesSettingsTab = ({
           <p className="mt-1 text-sm text-muted-foreground">
             {t('Pages.Event.Settings.Classes.Description')}
           </p>
+          {dataSource === null && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t('Pages.Event.Settings.Classes.SourceHint')}
+            </p>
+          )}
         </div>
+        {canManage && (
+          <Button
+            type="button"
+            className="gap-2 self-start sm:order-last"
+            onClick={() => setEditing({ row: null })}
+          >
+            <Plus aria-hidden className="h-4 w-4" />
+            {t('Pages.Event.Settings.Classes.Dialog.Add')}
+          </Button>
+        )}
         {canLoadClassDefinitions && (
           <Button
             type="button"
@@ -472,6 +424,20 @@ export const ClassesSettingsTab = ({
                 {t('Pages.Event.Settings.Classes.Columns.StartMode')}
               </TableHead>
               <TableHead>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="inline-flex cursor-help items-center underline decoration-dotted underline-offset-4">
+                        {t('Pages.Event.Settings.Classes.Columns.StartName')}
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent side="top" sideOffset={6}>
+                      {t('Pages.Event.Settings.Classes.StartNameTooltip')}
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              </TableHead>
+              <TableHead>
                 {t('Pages.Event.Settings.Classes.Columns.AwardedPlaces')}
               </TableHead>
               <TableHead>
@@ -503,6 +469,7 @@ export const ClassesSettingsTab = ({
                           type="number"
                           min={0}
                           aria-label={`${row.name} maxNumberOfCompetitors`}
+                          placeholder={t('Pages.Event.Entries.Unlimited')}
                           value={row.maxNumberOfCompetitors ?? ''}
                           aria-invalid={overCapacity || undefined}
                           className={cn(
@@ -816,6 +783,32 @@ export const ClassesSettingsTab = ({
 
             <TableCell>
               <Input
+                className="min-w-28"
+                list="class-start-names"
+                maxLength={191}
+                autoComplete="off"
+                aria-label={t('Pages.Event.Settings.Classes.StartNameAria', {
+                  name: row.name,
+                })}
+                value={row.startName ?? ''}
+                onChange={e =>
+                  updateLocal(row.id, { startName: e.target.value })
+                }
+                onBlur={e => {
+                  const startName = e.target.value.trim() || null;
+                  updateLocal(row.id, { startName });
+                  if (
+                    startName ===
+                    committedPatch(row.id, ['startName']).startName
+                  )
+                    return;
+                  void commit(row.id, { startName });
+                }}
+              />
+            </TableCell>
+
+            <TableCell>
+              <Input
                 type="number"
                 aria-label={`${row.name} awardedPlaces`}
                 value={row.awardedPlaces ?? ''}
@@ -859,6 +852,12 @@ export const ClassesSettingsTab = ({
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
+                    {canManage && (
+                      <DropdownMenuItem onSelect={() => setEditing({ row })}>
+                        <Pencil className="h-4 w-4" />
+                        {t('Pages.Event.Settings.Classes.Dialog.Edit')}
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuItem
                       className="text-destructive focus:text-destructive"
                       onSelect={() => setDeleteTarget(row)}
@@ -873,6 +872,33 @@ export const ClassesSettingsTab = ({
           </TableRow>
         )}
       />
+
+      {/* Names already in use, so one start is not spelled in two ways. */}
+      <datalist id="class-start-names">
+        {startNames.map(name => (
+          <option key={name} value={name} />
+        ))}
+      </datalist>
+
+      {editing && (
+        <ClassDialog
+          eventId={eventId}
+          isRelay={isRelay}
+          row={editing.row}
+          classes={rows}
+          options={{
+            sex: sexOptions,
+            resultListMode: resultListModeOptions,
+            startMode: startModeOptions,
+          }}
+          onClose={() => setEditing(null)}
+          onSaved={refetch}
+          onDelete={row => {
+            setEditing(null);
+            setDeleteTarget(row);
+          }}
+        />
+      )}
 
       <ConfirmDialog
         open={deleteTarget !== null}

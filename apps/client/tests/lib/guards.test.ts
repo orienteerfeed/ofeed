@@ -17,9 +17,10 @@ import {
   requireAuth,
   requireEventAccess,
   requireEventAccessOrForbidden,
+  requireEventStaffAccess,
 } from '@/lib/guards';
 
-const location = { href: '/events/e1/settings?tab=classes' };
+const location = { href: '/events/e1/manage/settings?tab=classes' };
 const params = { eventId: 'e1' };
 const user = (overrides: Partial<User> = {}): User => ({
   id: 7,
@@ -210,5 +211,78 @@ describe('requireEventAccessOrForbidden', () => {
     await expect(
       requireEventAccessOrForbidden({ params })
     ).rejects.toBeInstanceOf(ForbiddenError);
+  });
+});
+
+describe('requireEventStaffAccess', () => {
+  it('allows the legacy author without asking for event access', async () => {
+    getSession.mockResolvedValue({ user: user({ id: 7 }) });
+    query.mockResolvedValue({ data: { event: { authorId: 7 } } });
+    await expect(
+      requireEventStaffAccess({ params, location })
+    ).resolves.toEqual(
+      expect.objectContaining({ event: { authorId: 7, teamUserIds: [] } })
+    );
+    expect(query).toHaveBeenCalledOnce();
+  });
+
+  it('allows event staff with at least one permission', async () => {
+    getSession.mockResolvedValue({ user: user({ id: 7 }) });
+    query
+      .mockResolvedValueOnce({ data: { event: { authorId: 99 } } })
+      .mockResolvedValueOnce({
+        data: {
+          myEventAccess: {
+            eventId: 'e1',
+            organizationId: null,
+            roles: ['REFEREE'],
+            permissions: ['event.read'],
+          },
+        },
+      });
+    await expect(
+      requireEventStaffAccess({ params, location })
+    ).resolves.toEqual(
+      expect.objectContaining({ event: { authorId: 99, teamUserIds: [] } })
+    );
+    expect(query).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        variables: { eventId: 'e1' },
+        fetchPolicy: 'network-only',
+      })
+    );
+  });
+
+  it('forbids users without event permissions', async () => {
+    getSession.mockResolvedValue({ user: user({ id: 7 }) });
+    query
+      .mockResolvedValueOnce({ data: { event: { authorId: 99 } } })
+      .mockResolvedValueOnce({
+        data: {
+          myEventAccess: {
+            eventId: 'e1',
+            organizationId: null,
+            roles: [],
+            permissions: [],
+          },
+        },
+      });
+    await expect(
+      requireEventStaffAccess({ params, location })
+    ).rejects.toBeInstanceOf(ForbiddenError);
+  });
+
+  it('forbids access when the access lookup fails (non-members get 404)', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    getSession.mockResolvedValue({ user: user({ id: 7 }) });
+    query
+      .mockResolvedValueOnce({ data: { event: { authorId: 99 } } })
+      .mockRejectedValueOnce(new Error('Event not found'));
+    await expect(
+      requireEventStaffAccess({ params, location })
+    ).rejects.toBeInstanceOf(ForbiddenError);
+    expect(console.warn).toHaveBeenCalledWith('Event access lookup failed', {
+      reason: 'Error',
+    });
   });
 });

@@ -3,6 +3,7 @@ import {
   registrationPattern,
   resolveEntryBirthYear,
   type EntryAvailabilityClass,
+  requiresStartTime,
 } from '@repo/shared';
 
 /** Raw string-based values coming from the entry dialog form. */
@@ -71,7 +72,11 @@ export function validateEntryForm(
   values: EntryFormValues,
   entryClass: Pick<
     EntryAvailabilityClass,
-    'birthYearFrom' | 'birthYearTo' | 'startMode' | 'slots'
+    | 'birthYearFrom'
+    | 'birthYearTo'
+    | 'startMode'
+    | 'startTimeRequired'
+    | 'slots'
   > & {
     ageFrom?: number | null;
     ageTo?: number | null;
@@ -96,7 +101,10 @@ export function validateEntryForm(
   if (registration && !registrationPattern.test(registration)) {
     errors.registration = 'REGISTRATION_INVALID';
   }
-  if (Number.isNaN(birthYearInput)) {
+  if (
+    birthYearInput !== null &&
+    !(birthYearInput >= 1900 && birthYearInput <= options.referenceYear)
+  ) {
     errors.birthYear = 'BIRTH_YEAR_INVALID';
   }
 
@@ -125,11 +133,11 @@ export function validateEntryForm(
   if (!card && !values.cardRental) {
     errors.card = 'CARD_OR_RENTAL_REQUIRED';
   }
-  if (card && !/^\d{1,9}$/.test(card)) {
+  if (card && !/^[1-9]\d{0,8}$/.test(card)) {
     errors.card = 'CARD_INVALID';
   }
 
-  if (entryClass.startMode === 'StartList' && !values.startTime) {
+  if (requiresStartTime(entryClass) && !values.startTime) {
     errors.startTime = 'START_TIME_REQUIRED';
   }
 

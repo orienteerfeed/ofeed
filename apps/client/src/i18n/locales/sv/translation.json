@@ -76,7 +76,7 @@
         "Date": "Datum",
         "Opens": "Öppnar",
         "Closes": "Anmälningsstopp",
-        "Race": "Tävling",
+        "Event": "Tävling",
         "Table": "Dagliga värden",
         "Trend": "Linjär trend"
       },
@@ -1089,8 +1089,14 @@
           "General": "General",
           "Files": "Filer",
           "Classes": "Classes",
+          "Courses": "Banor och kontroller",
           "Services": "Services",
-          "Devices": "Devices & radios"
+          "Devices": "Devices & radios",
+          "Team": "Team",
+          "Timing": "Tidtagning",
+          "Sync": "ORIS-synk",
+          "DataSource": "Datakälla",
+          "Integrations": "Integrationer"
         },
         "Services": {
           "RegistrationDiscounts": {
@@ -1319,6 +1325,7 @@
             "Fee": "Fee",
             "LateEntryFeeDisabled": "Do not increase",
             "StartMode": "Start mode",
+            "StartName": "Start",
             "AwardedPlaces": "Awarded places",
             "Actions": "Actions"
           },
@@ -1390,6 +1397,33 @@
             "Confirm": "Ta bort med beroende data",
             "Success": "Klassen och dess beroende data har tagits bort.",
             "Error": "Det gick inte att ta bort klassen."
+          },
+          "StartNameTooltip": "Namnet på starten som klassen använder. Lämna tomt om tävlingen har en start. Klasser med samma namn startar tillsammans.",
+          "StartNameAria": "Start för klass {{name}}",
+          "SourceHint": "Ange OFeed som datakälla för evenemanget om du vill skapa klasser för hand.",
+          "Dialog": {
+            "Add": "Lägg till klass",
+            "Edit": "Redigera",
+            "CreateTitle": "Ny klass",
+            "EditTitle": "Redigera klassen {{name}}",
+            "CreateText": "Endast namnet krävs. Allt annat kan ändras senare.",
+            "EditText": "Klassens deltagare, anmälningar och starttider ändras inte.",
+            "NameHint": "Tilldela klassen en bana på fliken Banor och kontroller.",
+            "StartNameHint": "Lämna tomt om evenemanget har en enda start.",
+            "Created": "Klassen {{name}} har skapats",
+            "Updated": "Klassen {{name}} har sparats",
+            "Errors": {
+              "NameRequired": "Ange klassens namn.",
+              "NameTooLong": "Namnet får ha högst 191 tecken.",
+              "NameTaken": "Evenemanget har redan en klass med det namnet.",
+              "WholeNumber": "Ange ett heltal.",
+              "PositiveNumber": "Ange ett heltal som är minst 1.",
+              "BelowCount": "Klassen har redan {{count}} deltagare.",
+              "BirthYear": "Ange ett fyrsiffrigt år som inte ligger i framtiden.",
+              "BirthYearRange": "Får inte vara tidigare än från-året.",
+              "TeamRange": "Får inte vara lägre än minimum.",
+              "Fee": "Ange ett belopp med högst 2 decimaler."
+            }
           }
         },
         "Files": {
@@ -1424,7 +1458,342 @@
         },
         "Title": "Inställningar för tävlingen",
         "ErrorLoading": "Inställningarna för tävlingen kunde inte laddas: {{message}}",
-        "ShareUnsupported": "Delning stöds inte i den här webbläsaren."
+        "ShareUnsupported": "Delning stöds inte i den här webbläsaren.",
+        "Staff": {
+          "Title": "Tävlingsteam",
+          "Description": "Personer som arbetar med tävlingen och deras roller. Varje roll ger bara de behörigheter den behöver.",
+          "NoAccess": "Du har inte behörighet att se tävlingsteamet.",
+          "Empty": "Inga teammedlemmar ännu.",
+          "OwnerLocked": "Ändras genom ägaröverlåtelse",
+          "RolesRequired": "Välj minst en roll.",
+          "RolesSaved": "Roller sparade",
+          "Removed": "Teammedlem borttagen",
+          "RemoveTitle": "Ta bort från teamet?",
+          "RemoveDescription": "{{name}} förlorar åtkomsten till tävlingen.",
+          "Transfer": {
+            "Title": "Överlåt ägarskap",
+            "Description": "Ägaren har full kontroll över tävlingen. Ägarskapet kan överlåtas till en teammedlem.",
+            "NoCandidates": "Bjud först in den nya ägaren till teamet.",
+            "NewOwner": "Ny ägare",
+            "Choose": "Välj en teammedlem",
+            "KeepAsDirector": "Behåll mig i teamet som tävlingsledare",
+            "Submit": "Överlåt ägarskap",
+            "ConfirmTitle": "Överlåta tävlingens ägarskap?",
+            "ConfirmKeep": "{{name}} blir ägare. Du stannar i teamet som tävlingsledare. Det kan inte ångras utan den nya ägaren.",
+            "ConfirmLeave": "{{name}} blir ägare och du lämnar tävlingsteamet. Det kan inte ångras utan den nya ägaren.",
+            "Done": "Ägarskapet överlåtet"
+          },
+          "Workspace": {
+            "Title": "Arrangörens arbetsyta",
+            "Description": "Koppla tävlingen till en organisation så att dess ansvariga kan hjälpa till, eller behåll den i din personliga arbetsyta.",
+            "Label": "Arbetsyta",
+            "Saved": "Arbetsytan uppdaterad"
+          }
+        },
+        "Timing": {
+          "Title": "Tidtagningens precision",
+          "Description": "Upplösning för officiella resultattider. Avläsningar behåller full precision, så en ändring räknar om resultaten utan dataförlust.",
+          "Legend": "Officiella tider i",
+          "NotAllowed": "Inte tillåtet enligt tävlingens regler",
+          "Restricted": "Vissa precisioner är inte tillåtna enligt tävlingens regler.",
+          "SecondsOnly": "Tävlingens regler ({{ruleset}}) kräver resultat i hela sekunder.",
+          "ReadOnly": "Du kan inte ändra precisionen.",
+          "Saved": "Precisionen sparad",
+          "Hint": {
+            "SECONDS": "t.ex. 45:07",
+            "TENTHS": "t.ex. 45:07,3",
+            "HUNDREDTHS": "t.ex. 45:07,31"
+          }
+        },
+        "Sync": {
+          "Title": "ORIS-synkronisering",
+          "Description": "Hämtar tävlingsuppgifter, klasser och deltagare från ORIS-tävlingen {{externalEventId}}. ORIS är datakällan; granska förhandsvisningen först, inget ändras förrän du bekräftar.",
+          "ModeLegend": "Vad som synkroniseras",
+          "Mode": {
+            "CREATE_ONLY": "Endast nya anmälningar",
+            "CREATE_AND_UPDATE": "Nya och ändrade anmälningar",
+            "CREATE_AND_ARCHIVE": "Nya och återtagna anmälningar",
+            "FULL": "Fullständig synkronisering"
+          },
+          "ModeHint": {
+            "CREATE_ONLY": "Lägger till saknade klasser och deltagare och fyller tomma tävlingsuppgifter; ifyllda värden ändras inte.",
+            "CREATE_AND_UPDATE": "Lägger till saknade poster och tar ändringar från ORIS.",
+            "CREATE_AND_ARCHIVE": "Lägger till saknade poster och makulerar anmälningar som strukits i ORIS.",
+            "FULL": "Tar allt från ORIS: lägger till, ändrar och makulerar anmälningar."
+          },
+          "Preview": "Läs in förhandsvisning",
+          "Refresh": "Uppdatera förhandsvisning",
+          "Apply": "Tillämpa synkronisering",
+          "ApplyFailed": "Synkroniseringen tillämpades inte. Förhandsvisningen har uppdaterats; kontrollera den och tillämpa igen.",
+          "ConfirmTitle": "Tillämpa synkroniseringen?",
+          "ConfirmDescription": "Tävlingsuppgifter: {{eventChanges}} ändringar. Klasser: {{classCreate}} nya, {{classUpdate}} ändrade. Deltagare: {{create}} nya, {{update}} ändrade, {{archive}} makulerade. Makulerade deltagare får status Ej start; inget raderas.",
+          "ConfirmConflicts_one": "{{count}} post med konflikt lämnas oförändrad tills du bestämmer.",
+          "ConfirmConflicts_other": "{{count}} poster med konflikt lämnas oförändrade tills du bestämmer.",
+          "Cancel": "Avbryt",
+          "Confirm": "Tillämpa",
+          "Applied": "Synkronisering tillämpad",
+          "AppliedDescription": "Klasser: {{classCreate}} skapade, {{classUpdate}} ändrade. Deltagare: {{create}} skapade, {{update}} ändrade, {{archive}} makulerade.",
+          "LocalClass": "klass ej kopplad till ORIS",
+          "More_one": "och {{count}} till",
+          "More_other": "och {{count}} till",
+          "Summary": {
+            "eventChanges": "Tävlingsändringar",
+            "classCreate": "Nya klasser",
+            "classUpdate": "Ändrade klasser",
+            "create": "Nya deltagare",
+            "matched": "Kopplade till befintliga",
+            "update": "Ändrade deltagare",
+            "unchanged": "Oförändrade",
+            "conflict": "Konflikter",
+            "archive": "Att avboka",
+            "blockedArchive": "Behållna (skyddade)",
+            "skipped": "Utelämnade av läget",
+            "blocked": "Inte hämtade"
+          },
+          "Conflicts": {
+            "Title": "Konflikter",
+            "Description": "Värdet har ändrats både i OFeed och i ORIS. Välj vilket som ska gälla.",
+            "KeepLocal": "behåll OFeed-värdet",
+            "TakeIncoming": "använd ORIS-värdet",
+            "KeepLocalValue": "OFeed: {{value}}",
+            "TakeIncomingValue": "ORIS: {{value}}",
+            "TakeAll": "Ta allt från ORIS"
+          },
+          "Decisions": {
+            "Title": "Dina beslut",
+            "Undo": "Ångra"
+          },
+          "Changes": {
+            "Event": "Tävlingsuppgifter",
+            "ClassCreate": "Nya klasser",
+            "ClassUpdate": "Klassändringar",
+            "Create": "Nya deltagare",
+            "Matched": "Kopplade till befintliga deltagare",
+            "MatchedHint": "Deltagarna fanns redan i OFeed. Synkroniseringen kopplar dem till ORIS i stället för att skapa dem igen; avvikande värden visas som konflikter.",
+            "Update": "Deltagarändringar",
+            "Restore": "anmälan förnyad i ORIS",
+            "Archive": "Avbokade anmälningar",
+            "ArchiveHint": "Återtagna i ORIS. De får status Ej anmäld till start och finns kvar i OFeed.",
+            "BlockedArchive": "Återtagna i ORIS men behållna",
+            "Blocked": "Inte hämtade"
+          },
+          "BlockReason": {
+            "PROTECTED": "skyddad",
+            "EMPTY_RESPONSE": "ORIS returnerade inga anmälningar",
+            "INCOMPLETE_RESPONSE": "ofullständigt svar från ORIS",
+            "CLASS_NOT_FOUND": "klassen {{className}} saknas i ORIS",
+            "AMBIGUOUS_MATCH": "matchar {{candidates}} deltagare i OFeed; redigera dem så att de går att skilja åt"
+          },
+          "Protection": {
+            "PAYMENTS": "betalningar",
+            "START_TIME": "starttid",
+            "READOUTS": "brickavläsningar",
+            "PUNCHES": "stämplingar",
+            "RESULT_DECISIONS": "resultatbeslut",
+            "RESULT": "resultat"
+          },
+          "Field": {
+            "firstname": "Förnamn",
+            "lastname": "Efternamn",
+            "registration": "Registrering",
+            "card": "SI-bricka",
+            "classExternalId": "Klass",
+            "license": "Licens",
+            "name": "Namn",
+            "organizer": "Arrangör",
+            "location": "Plats",
+            "latitude": "Latitud",
+            "longitude": "Longitud",
+            "ranking": "Ranking",
+            "coefRanking": "Rankingkoefficient",
+            "startsAt": "Start",
+            "length": "Längd",
+            "climb": "Stigning",
+            "controlsCount": "Kontroller",
+            "fee": "Anmälningsavgift",
+            "minAge": "Minimiålder",
+            "maxAge": "Maxålder",
+            "sex": "Kön",
+            "nationality": "Nationalitet",
+            "club": "Klubb"
+          },
+          "History": {
+            "Title": "Importhistorik",
+            "Loading": "Läser in historik",
+            "Empty": "Ingen synkronisering har tillämpats ännu.",
+            "Result": "Klasser +{{classCreate}}/~{{classUpdate}} · deltagare: {{create}} skapade, {{update}} ändrade, {{archive}} makulerade, {{conflict}} konflikter"
+          },
+          "EventRecord": "Tävling",
+          "ClassRecord": "Klass {{name}}",
+          "Yes": "ja",
+          "No": "nej",
+          "Sex": {
+            "M": "herrar",
+            "F": "damer",
+            "B": "öppen"
+          },
+          "MatchedBy": {
+            "REGISTRATION": "via registreringsnummer",
+            "NAME": "via namn i klassen"
+          }
+        },
+        "DataSource": {
+          "Title": "Tävlingens datakälla",
+          "Description": "Systemet som är sanningskälla för den här tävlingen. Bara det får skriva klasser, deltagare och resultat; OFeed avvisar data från andra system så att inga dubbletter eller skadade data uppstår.",
+          "Legend": "Sanningskälla",
+          "Source": {
+            "OFEED": "OFeed",
+            "ORIS": "ORIS",
+            "QUICKEVENT": "QuickEvent",
+            "MEOS": "MeOS",
+            "IOF_XML": "Annan programvara (IOF XML 3)"
+          },
+          "Hint": {
+            "OFEED": "Anmälningar och resultat skapas i OFeed (anmälan, tävlingskansli, OFeed-tidtagning). Importer från ORIS, QuickEvent och MeOS är spärrade.",
+            "ORIS": "Anmälningar, klasser och tävlingsuppgifter hämtas med ORIS-synkroniseringen; tidtagningen sker i OFeed. Uppladdningar från QuickEvent och MeOS är spärrade.",
+            "QUICKEVENT": "QuickEvent skickar startlistor och resultat som IOF XML 3 och hämtar själv anmälningar från ORIS. ORIS-synkronisering och MeOS-data är spärrade.",
+            "MEOS": "MeOS skickar data via MOP. ORIS-synkronisering och IOF XML-uppladdningar är spärrade.",
+            "IOF_XML": "Annan tidtagningsprogramvara skickar startlistor och resultat som IOF XML 3. ORIS-synkronisering och MeOS-data är spärrade."
+          },
+          "NotSet": {
+            "Title": "Datakällan är inte inställd",
+            "Description": "Tävlingen tar fortfarande emot data från alla system, vilket riskerar dubbletter. Välj vilket system som är sanningskälla."
+          },
+          "UseSuggestion": "Välj {{source}}",
+          "Detected": "Tävlingen innehåller redan data från: {{sources}}.",
+          "OrisNotLinked": "Koppla först tävlingen till en ORIS-tävling.",
+          "Locked": "Låst: tävlingen innehåller data från ett annat system. Radera alla tävlingsdata för att låsa upp.",
+          "LockHint": "När tävlingen innehåller data från ett system går källan inte att byta till ett system som inte kan synkronisera dem utan dubbletter. Bara att radera alla tävlingsdata (General › Riskzon) låser upp valet.",
+          "SaveFailed": "Datakällan ändrades inte.",
+          "Saved": "Datakällan sparad",
+          "ReadOnly": "Endast tävlingens integrationsansvariga kan ändra datakällan."
+        },
+        "IofExport": {
+          "Title": "IOF XML 3.0-export",
+          "Description": "Filerna följer schemat IOF XML 3.0. Startlistan eller resultaten kan laddas upp till ORIS, som känner igen deltagarna på deras registreringsnummer, eller till ett annat system.",
+          "Documents": {
+            "start-list": "Startlista",
+            "result-list": "Resultat",
+            "course-data": "Banor och kontroller",
+            "entry-list": "Anmälningar"
+          },
+          "PrivacyHint": "Filerna innehåller deltagarnas personuppgifter (namn, registreringsnummer, brickor, klubbar). Dela dem endast för evenemangets ändamål.",
+          "Failed": "Exporten misslyckades"
+        },
+        "Cashdesk": {
+          "Title": "Återbetalningar i kassan",
+          "Description": "Hur mycket en person med rollen Kassa får återbetala per anmälan. Ägaren och tävlingsledaren har ingen gräns.",
+          "Limit": "Gräns per anmälan ({{currency}})",
+          "Hint": "Alla återbetalningar för anmälan räknas. Lämna tomt för att inte tillåta några.",
+          "ReadOnly": "Bara ägaren och tävlingsledaren kan ändra gränsen.",
+          "Saved": "Återbetalningsgränsen sparad"
+        },
+        "Integrations": {
+          "OResults": {
+            "Description": "Skickar startlistan och resultaten till OResults när de ändras, så att publiken kan följa evenemanget även där.",
+            "Status": {
+              "NotConnected": "Inte ansluten",
+              "Off": "Av",
+              "On": "På",
+              "Failing": "Skickar inte"
+            },
+            "ApiKey": "Evenemangets API-nyckel",
+            "KeyHint": "Kopiera den från inställningarna för ditt evenemang i OResults. Varje evenemang har en egen nyckel.",
+            "KeyStored": "Nyckeln lagras krypterad och kan inte visas. Lämna fältet tomt för att behålla den.",
+            "Docs": "OResults dokumentation",
+            "KeyRequired": "Ange API-nyckeln.",
+            "KeyInvalid": "Nyckeln får inte innehålla mellanslag eller specialtecken.",
+            "Enabled": "Skicka automatiskt",
+            "PrivacyHint": "Namn, registreringsnummer, klubbar, bricknummer och tider skickas, även för ett evenemang som är dolt i OFeed. Sträcktider som ännu inte publicerats i OFeed skickas inte.",
+            "StartListSent": "Startlistan skickades senast",
+            "ResultsSent": "Resultaten skickades senast",
+            "NotSent": "Inte ännu",
+            "SendNow": "Skicka igen",
+            "Requested": "Sändningen börjar inom några sekunder",
+            "Saved": "Integrationen har sparats",
+            "Failed": "Ändringen kunde inte sparas",
+            "Remove": "Ta bort",
+            "Removed": "Integrationen har tagits bort",
+            "RemoveTitle": "Ta bort OResults?",
+            "RemoveText": "OFeed raderar API-nyckeln och slutar skicka. Data som redan skickats finns kvar i OResults; radera dem där.",
+            "Error": {
+              "KEY_UNREADABLE": "Den sparade nyckeln kan inte läsas. Ange den igen.",
+              "REJECTED": "OResults avvisade uppgifterna. Kontrollera API-nyckeln.",
+              "UNAVAILABLE": "OResults svarar inte. OFeed fortsätter försöka.",
+              "INTERNAL": "Uppgifterna kunde inte förberedas. OFeed fortsätter försöka."
+            }
+          }
+        },
+        "CourseEditor": {
+          "Loading": "Läser in banor…",
+          "LoadError": "Banorna kunde inte läsas in.",
+          "SaveError": "Ändringen kunde inte sparas.",
+          "Delete": "Ta bort",
+          "Deleted": "Borttagen",
+          "DeleteError": "Borttagningen misslyckades.",
+          "DeleteText": "Detta kan inte ångras.",
+          "Reevaluated": "Omräknade resultat: {{count}}",
+          "ClassesWithoutCourse": "Klasser utan bana: {{classes}}. Vid avläsning kontrolleras inte om kontroller saknas.",
+          "Courses": {
+            "Title": "Banor",
+            "Text": "En ändring räknar genast om resultaten för redan avlästa brickor. Om en banfil laddas upp igen skrivs manuella ändringar över.",
+            "Add": "Lägg till bana",
+            "Empty": "Evenemanget har inga banor än. Lägg till dem för hand eller ladda upp en fil på fliken Filer.",
+            "Name": "Namn",
+            "Classes": "Klasser",
+            "Length": "Längd (m)",
+            "Climb": "Stigning (m)",
+            "LengthColumn": "Längd",
+            "ClimbColumn": "Stigning",
+            "Controls": "Kontroller",
+            "ControlsHint": "Koder i löpordning, åtskilda med komma, mellanslag eller streck. Utelämna start och mål.",
+            "ControlsCount": "Antal kontroller: {{count}}",
+            "NewControls": "När du sparar skapas nya kontroller: {{codes}}",
+            "ClassesHint": "En klass kan bara ha en bana. Inom parentes står banan som klassen flyttas från.",
+            "NoClasses": "Evenemanget har inga klasser än.",
+            "CreateTitle": "Ny bana",
+            "EditTitle": "Redigera bana {{name}}",
+            "DialogText": "När du sparar räknas berörda resultat för redan avlästa brickor om.",
+            "Saved": "Banan har sparats",
+            "DeleteTitle": "Ta bort banan ”{{name}}”?",
+            "DeleteBlocked": "Banan kan tas bort när ingen klass använder den."
+          },
+          "Controls": {
+            "Title": "Kontroller",
+            "Text": "Använd en alternativ kod när en annan enhet ersätter den vid kontrollen. Stämplingar på båda gäller.",
+            "Add": "Lägg till kontroll",
+            "Empty": "Evenemanget har inga kontroller än. De skapas också när du sparar en bana.",
+            "Code": "Kod",
+            "CodeHint": "Ändringen gäller alla banor. Använd den alternativa koden för en ersättningsenhet.",
+            "AlternativeCode": "Alternativ kod",
+            "AlternativeCodeHint": "En stämpling på enheten med den här koden räknas som en stämpling vid kontrollen.",
+            "Name": "Namn",
+            "Radio": "Radiokontroll",
+            "RadioHint": "Tider från kontrollen visas som mellantider online.",
+            "RadioAria": "Radiokontroll {{code}}",
+            "CreateTitle": "Ny kontroll",
+            "EditTitle": "Redigera kontroll {{code}}",
+            "DialogText": "När du sparar räknas berörda resultat för redan avlästa brickor om.",
+            "Saved": "Kontrollen har sparats",
+            "DeleteTitle": "Ta bort kontroll {{code}}?",
+            "DeleteBlocked": "Kontrollen används i banorna: {{courses}}. Ta först bort den från dem."
+          },
+          "Errors": {
+            "CodeRequired": "Ange kontrollkoden.",
+            "CodeInvalid": "Ange ett positivt heltal.",
+            "CodeTaken": "Koden tillhör redan en annan kontroll.",
+            "SameCode": "Måste skilja sig från kontrollkoden.",
+            "NameRequired": "Ange banans namn.",
+            "NameTooLong": "Namnet får ha högst 128 tecken.",
+            "NameTaken": "Evenemanget har redan en bana med det namnet.",
+            "LengthInvalid": "Ange längden i hela meter eller lämna fältet tomt.",
+            "ClimbInvalid": "Ange stigningen i hela meter eller lämna fältet tomt.",
+            "CodesInvalid": "Ogiltiga kontrollkoder: {{codes}}. En kod är ett positivt heltal.",
+            "CodesAlternative": "Dessa koder är alternativa: {{codes}}. Ange kontrollens ursprungliga kod.",
+            "CodesRepeated": "Samma kontroll står två gånger i rad: {{codes}}.",
+            "TooManyControls": "Banan har för många kontroller."
+          }
+        }
       },
       "Detail": {
         "EventInformation": "Tävlingsinfo",
@@ -1437,7 +1806,7 @@
         "ShowAllClasses": "Visa alla klasser",
         "ShowLessClasses": "Visa färre klasser",
         "Format": "Format",
-        "RelayRace": "Stafett",
+        "RelayEvent": "Stafett",
         "Ranking": "Rankning",
         "Coefficient": "Koefficient",
         "EventStatus": "Tävlingsstatus",
@@ -1445,8 +1814,6 @@
         "Sport": "Sport",
         "EventId": "Tävlings-ID",
         "Author": "Författare",
-        "Report": "Rapport",
-        "EntriesManage": "Anmälningar",
         "OpenBoard": "Board",
         "Status": {
           "Primary": {
@@ -1625,7 +1992,6 @@
         "Loss": "Tidsförlust",
         "FinalLeg": "Upplopp",
         "ErrorLoadingTimes": "Sträcktiderna kunde inte laddas",
-        "NoClasses": "Inga klasser finns för detta arrangemang.",
         "RelayComingSoon": "Sträcktider för stafetter kommer snart.",
         "Chart": "Diagram"
       },
@@ -1654,7 +2020,6 @@
         "Ranking": "Rankning",
         "CoefRanking": "Rankningskoefficient",
         "Relay": "Stafett",
-        "HundredthPrecision": "Hundradels precision",
         "Published": "Publicerad",
         "EntriesOpenAt": "Anmälan öppnar",
         "EntriesOpenAtHelper": "Lämna tomt om anmälan ska vara stängd tills vidare.",
@@ -1931,10 +2296,10 @@
         },
         "DeleteAllEventData": {
           "Title": "Radera all tävlingsdata",
-          "Description": "Om du vill radera all tävlingsdata, inklusive deltagare, klasser, stafetter och resultat, använder du den här knappen. Var försiktig, eftersom denna åtgärd inte går att ångra!",
+          "Description": "Om du vill radera all tävlingsdata, inklusive deltagare, klasser, stafetter, brickavläsningar och resultat, använder du den här knappen. Var försiktig, eftersom denna åtgärd inte går att ångra!",
           "Button": "Radera",
           "ConfirmTitle": "Radera all tävlingsdata",
-          "ConfirmDescription": "Är du säker på att du vill radera all tävlingsdata? Detta kommer att ta bort alla resultat och kan inte ångras!",
+          "ConfirmDescription": "Är du säker på att du vill radera all tävlingsdata? Detta kommer att ta bort alla anmälningar, brickavläsningar och resultat och kan inte ångras!",
           "ConfirmButton": "Radera all data"
         },
         "DeleteEvent": {
@@ -2038,7 +2403,9 @@
             "Loading": "Söker…",
             "NoMatch": "Inga träffar hittades"
           }
-        }
+        },
+        "Unlimited": "ingen gräns",
+        "Entered": "Anmälda: {{total}}"
       },
       "Share": {
         "Title": "Dela evenemanget",
@@ -2458,6 +2825,1145 @@
       "LoadError": "Evenemangen kunde inte läsas in: {{message}}",
       "Empty": "Du har inga evenemang än.",
       "NoMatch": "Inga evenemang matchar sökningen."
+    },
+    "Office": {
+      "Title": "Tävlingskansli",
+      "Cancel": "Avbryt",
+      "InvalidAmount": "Ange ett belopp som 350 eller 350,50.",
+      "Method": {
+        "CASH": "Kontant",
+        "QR": "QR-betalning"
+      },
+      "Errors": {
+        "SESSION_ALREADY_OPEN": "En kassa är redan öppen på den här enheten.",
+        "NO_OPEN_SESSION": "Öppna kassan innan du tar emot kontanter.",
+        "CURRENCY_MISMATCH": "Kassan använder en annan valuta än den här anmälan.",
+        "NOT_SIGNED_IN": "Logga in igen för att registrera kansliåtgärder."
+      },
+      "Cashdesk": {
+        "Title": "Kassa",
+        "Closed": "Ingen kassa är öppen på den här enheten.",
+        "NoCurrency": "Tävlingen har ingen valuta. Ange den i tävlingsinställningarna innan du öppnar kassan.",
+        "Opening": "Växelkassa ({{currency}})",
+        "Open": "Öppna kassan",
+        "Opened": "Kassan är öppnad.",
+        "OpenedAt": "Öppnad",
+        "OpeningBalance": "Växelkassa",
+        "Receipts": "Inbetalningar",
+        "ExpectedCash": "Förväntade kontanter",
+        "Counted": "Räknade kontanter ({{currency}})",
+        "Note": "Anteckning",
+        "Close": "Stäng kassan",
+        "CloseQueued": "Kassastängningen sparad. OFeed räknar ut den slutliga differensen när alla inbetalningar har nått servern.",
+        "LocalDifference": "Differens mot den här enhetens inbetalningar: {{amount}}",
+        "Description": "Öppning, stängning och evenemangets kassapass.",
+        "CloseBlocked": "Slutför eller töm den öppna transaktionen först."
+      },
+      "Search": {
+        "Placeholder": "t.ex. Novák, ABC1234, 8123456",
+        "NoMatch": "Inget hittades."
+      },
+      "Entries": {
+        "Paid": "Betald"
+      },
+      "Columns": {
+        "Class": "Klass",
+        "Total": "Totalt",
+        "Outstanding": "Att betala",
+        "Received": "Mottaget"
+      },
+      "Collect": {
+        "Title": "Ta betalt",
+        "Description": "Anmälan {{reference}}, belopp i {{currency}}.",
+        "Amount": "Belopp ({{currency}})",
+        "Method": "Betalningssätt",
+        "CashNeedsSession": "Kontanter kräver en öppen kassa i anmälans valuta.",
+        "Confirm": "Registrera betalning",
+        "Queued": "Betalning på {{amount}} för anmälan {{reference}} registrerad."
+      },
+      "Card": {
+        "Title": "Byt bricka",
+        "Description": "{{name}}, nuvarande bricka {{card}}.",
+        "NewCard": "Nytt SI-bricknummer",
+        "Invalid": "Ange ett bricknummer med högst 10 siffror.",
+        "Unchanged": "Det här är nuvarande bricka.",
+        "Confirm": "Byt bricka",
+        "Queued": "Bricka {{card}} registrerad för {{name}}."
+      },
+      "Sessions": {
+        "Title": "Kassapass",
+        "Unavailable": "Kassapassen är inte tillgängliga just nu.",
+        "Empty": "Inga kassapass ännu.",
+        "Opened": "Öppnad",
+        "Status": "Status",
+        "Opening": "Växelkassa",
+        "Cash": "Kontantinbetalningar",
+        "Receipts": "Inbetalningar",
+        "Difference": "Differens",
+        "Closed": "Stängd",
+        "Open": "Öppen"
+      },
+      "Refund": {
+        "Open": "Återbetala",
+        "Title": "Lämna tillbaka pengar",
+        "Description": "Anmälan {{reference}}, mottaget {{amount}}.",
+        "Kind": "Typ",
+        "Kinds": {
+          "REFUND": {
+            "Label": "Återbetalning",
+            "Hint": "Anmälans pris sänks med det återbetalda beloppet."
+          },
+          "CORRECTION": {
+            "Label": "Rättelse av inbetalning",
+            "Hint": "Priset är kvar; beloppet ska betalas igen."
+          }
+        },
+        "Amount": "Återbetalt belopp ({{currency}})",
+        "Limit": "Högst {{amount}}.",
+        "Method": "Återbetalas med",
+        "Transfer": "Banköverföring",
+        "TransferHint": "OFeed registrerar bara återbetalningen. Skicka pengarna från din bank.",
+        "DrawerShort": "Kassan bör bara innehålla {{amount}}.",
+        "Reason": "Orsak",
+        "ReasonHint": "Skriv inga hälsouppgifter eller andra känsliga uppgifter.",
+        "Confirm": "Registrera återbetalning",
+        "Queued": "Återbetalning på {{amount}} för anmälan {{reference}} registrerad. Själva anmälan gäller fortfarande.",
+        "LimitCashdesk": "Högst {{amount}}: resten av kassans gräns för den här anmälan.",
+        "Allowed": "Du får återbetala högst {{amount}} per anmälan. Större belopp sköter ägaren eller tävlingsledaren.",
+        "NotAllowed": "I den här tävlingen får bara ägaren eller tävlingsledaren återbetala pengar."
+      },
+      "Back": "Tillbaka",
+      "Loading": "Läser in…",
+      "NoAccess": "Du har inte behörighet att arbeta i tävlingssekretariatet.",
+      "Gate": "Öppna kassan först. Sedan blir anmälningar, ändringar och betalningar tillgängliga.",
+      "PlacesUnavailable": "Klasserna och de lediga platserna kunde inte läsas in. Kontrollera anslutningen.",
+      "Strip": {
+        "Open": "Kassan öppen sedan {{time}}, förväntade kontanter {{amount}}",
+        "Without": "Utan öppen kassa: endast QR-betalning eller utan avgift."
+      },
+      "Window": {
+        "NOT_CONFIGURED": "Evenemanget saknar anmälningstider, så ingen kan anmälas.",
+        "NOT_OPEN": "Anmälan har inte öppnat än.",
+        "CLOSED": "Anmälningstiden har gått ut. Förläng den i inställningarna för efteranmälningar.",
+        "Settings": "Inställningar"
+      },
+      "Panel": {
+        "Title": "Anmälningar och deltagare",
+        "Search": "Sök",
+        "Waiting": "Väntar på godkännande",
+        "WaitingEmpty": "Ingen anmälan från appen väntar.",
+        "Found": "Andra hittade anmälningar",
+        "Entered": "Anmälda",
+        "EnteredEmpty": "Ingen är anmäld än.",
+        "Unavailable": "Listorna kunde inte uppdateras. Kontrollera anslutningen; registrerade betalningar och brickor finns kvar på enheten."
+      },
+      "Home": {
+        "Quick": "Snabbanmälan",
+        "NewEntry": "Ny anmälan",
+        "AllFull": "Ingen klass har en ledig plats. Med startlista används bara dess lediga starttider; om datakällan är tidtagningsprogram, ladda upp startlistan först.",
+        "Free": "lediga: {{free}}",
+        "Full": "fullt",
+        "Unpaid": "Obetalda",
+        "UnpaidEmpty": "Allt är betalt.",
+        "Recent": "Senaste transaktionerna",
+        "RecentEmpty": "Inga transaktioner än.",
+        "Places": "Lediga platser",
+        "Unlimited": "ingen gräns"
+      },
+      "Entry": {
+        "Title": "Ny anmälan",
+        "ChooseClass": "Välj klass",
+        "ClassFree": "{{name}} (lediga: {{free}})",
+        "ClassFull": "{{name}} (full)",
+        "ClassRequired": "Välj en klass.",
+        "CardRequired": "Ange bricknumret, även för en hyrd bricka.",
+        "Rental": "Bricka hyrd av arrangören",
+        "Price": "Att betala: {{amount}}",
+        "BeforeDraw": "Startlistan är inte lottad än: ingen starttid väljs och brickan kan läggas till senare.",
+        "NoRentalCards": "Ingen hyrbricka är ledig."
+      },
+      "Change": {
+        "Title": "Ändra anmälan",
+        "Card": "bricka {{card}}",
+        "Bib": "nummerlapp {{bib}}",
+        "FreeCard": "Byt bricka",
+        "NotOffered": "Evenemanget erbjuder inga ändringar. De anges i inställningarna.",
+        "Started": "Deltagaren har startat, så klass och starttid kan inte ändras.",
+        "KeepStart": "Behåll nuvarande start",
+        "Keys": {
+          "CLASS_CHANGE": "Klass",
+          "START_TIME_CHANGE": "Start",
+          "CARD_CHANGE": "Bricka",
+          "NAME_CHANGE": "Namn"
+        }
+      },
+      "Order": {
+        "Title": "Anmälan {{reference}}",
+        "Contact": "Kontakt: {{name}}",
+        "Status": {
+          "RECEIVED": "Mottagen",
+          "APPROVED": "Godkänd",
+          "PROCESSED": "Behandlad",
+          "REJECTED": "Avvisad",
+          "CANCELLED": "Avbokad"
+        },
+        "Process": "Godkänn och anmäl",
+        "Processed": "Anmälan {{reference}} godkänd.",
+        "Reject": "Avvisa",
+        "RejectTitle": "Avvisa anmälan?",
+        "RejectText": "Anmälan {{reference}} behandlas inte. Det går inte att ångra.",
+        "Rejected": "Anmälan {{reference}} avvisad.",
+        "NeedsCard": "Behöver en hyrbricka",
+        "NoRentalCard": "Vill hyra en bricka, men ingen är ledig.",
+        "AssignCard": "Tilldela",
+        "NeedsStart": "Klassen har lottats, så anmälan behöver en starttid.",
+        "Edit": "Redigera anmälan",
+        "Unsynchronized": "En betalning som registrerats här väntar på synkronisering."
+      },
+      "Cart": {
+        "Title": "Transaktion",
+        "Empty": "Lägg till anmälningar eller ändringar; de betalas tillsammans.",
+        "Clear": "Töm",
+        "Add": "Lägg till i transaktionen",
+        "Remove": "Ta bort: {{name}}",
+        "Entry": "Anmälan, {{className}}",
+        "Contact": "Kontakt (valfritt)",
+        "ContactHint": "En bekräftelse skickas till e-postadressen. Fyll bara i om personen vill ha den.",
+        "ContactLastname": "Kontaktens efternamn",
+        "ContactFirstname": "Kontaktens förnamn",
+        "ContactEmail": "Kontaktens e-post",
+        "ContactInvalid": "Kontaktens e-postadress är ogiltig.",
+        "Waive": "Utan avgift",
+        "Total": "Totalt",
+        "NotPayable": "Inget betalsätt finns: öppna kassan eller ställ in QR-betalning.",
+        "Pay": "Spara och betala",
+        "SaveFree": "Spara utan betalning",
+        "Saved": "Sparat, betalningsreferens {{reference}}.",
+        "DiscardTitle": "Kasta transaktionen?",
+        "DiscardText": "Dess anmälningar och ändringar är inte sparade och går förlorade.",
+        "Discard": "Kasta",
+        "Keep": "Behåll"
+      },
+      "Payment": {
+        "Title": "Betalning {{reference}}",
+        "QrLabel": "QR-kod för betalning av {{amount}}",
+        "QrReceived": "QR-betalning mottagen",
+        "QrNotOffered": "Evenemanget erbjuder inte QR-betalning.",
+        "QrFailed": "QR-koden kunde inte läsas in. Kontrollera anslutningen.",
+        "QrStale": "QR-koden blir tillgänglig när den registrerade betalningen har synkroniserats.",
+        "Received": "Mottagna kontanter ({{currency}})",
+        "Change": "Växel tillbaka {{amount}}",
+        "Missing": "{{amount}} saknas",
+        "CashReceived": "Kontanter mottagna",
+        "NoCash": "Kontanter kräver en öppen kassa och att evenemanget tar emot kontanter.",
+        "Later": "Betala senare",
+        "OtherAmount": "Annat belopp"
+      },
+      "TransactionErrors": {
+        "CASHDESK_NOT_OPEN": "Servern känner inte till din öppna kassa än. Kontrollera anslutningen och försök igen efter synkroniseringen.",
+        "PAYMENT_UNAVAILABLE": "Evenemanget saknar betalsätt utan kassa. Öppna kassan eller spara utan avgift.",
+        "ENTRIES_NOT_CONFIGURED": "Evenemanget saknar anmälningstider, så ingen kan anmälas.",
+        "ENTRIES_NOT_OPEN": "Anmälan har inte öppnat än.",
+        "ENTRIES_CLOSED": "Anmälningstiden har gått ut. Förläng den i inställningarna för efteranmälningar.",
+        "CLASS_FULL": "Klassen är full. Välj en annan.",
+        "SLOT_TAKEN": "Starttiden har just tagits. Välj en annan.",
+        "CARD_REQUIRED": "Bricknummer saknas i en av anmälningarna.",
+        "CARD_TAKEN": "En annan löpare i tävlingen använder redan brickan.",
+        "RENTAL_CARD_UNAVAILABLE": "Brickan är inte en tillgänglig hyrbricka för tävlingen.",
+        "COMPETITOR_ALREADY_ENTERED": "Det finns redan en anmälan med den här registreringen.",
+        "COMPETITOR_NOT_FOUND": "Deltagaren är inte längre anmäld. Ta bort ändringen.",
+        "CHANGE_NOT_OFFERED": "Evenemanget erbjuder inte längre denna ändring.",
+        "COMPETITOR_STARTED": "Deltagaren har startat, så klass och starttid kan inte ändras.",
+        "START_LIST_LOCKED": "Startlistan är låst, så starttider kan inte ändras.",
+        "BAD_USER_INPUT": "Servern avvisade uppgifterna. Kontrollera dem.",
+        "FORBIDDEN": "Du har inte behörighet för detta.",
+        "CONFLICT": "Någon har ändrat uppgifterna. Kontrollera dem och försök igen.",
+        "UNKNOWN": "Servern bekräftade inte. Försök igen med samma uppgifter; ingen dubblett skapas."
+      },
+      "Duplicate": {
+        "REGISTRATION": "Registreringen {{value}} är redan anmäld: {{name}}, {{className}} ({{where}}).",
+        "CARD": "Bricka {{value}} används redan av {{name}}, {{className}} ({{where}}).",
+        "NAME": "Samma namn finns redan: {{name}}, {{className}} ({{where}}).",
+        "Where": {
+          "CART": "i denna transaktion",
+          "ENTERED": "anmäld till evenemanget",
+          "WAITING": "väntande anmälan"
+        },
+        "Confirm": "Kontrollerat, lägg till ändå"
+      }
+    },
+    "Readout": {
+      "Title": "Avläsning",
+      "Description": "Läs av SPORTident-brickor i mål. Varje avläsning sparas först på den här enheten och synkroniseras när OFeed går att nå.",
+      "Station": {
+        "Title": "Station",
+        "Connect": "Anslut station",
+        "Simulator": "Simulator",
+        "Disconnect": "Koppla från",
+        "BaudRate": "Överföringshastighet",
+        "Unsupported": "Den här webbläsaren kan inte nå seriella enheter. Använd Chrome eller Edge på en dator.",
+        "HardwareNote": "Protokollet är verifierat mot inspelningar från riktiga enheter. Prova ändå din egen enhet och dina brickor före evenemanget. Brickor läses bara, de töms aldrig.",
+        "Reading": "Läser bricka {{card}}…",
+        "SimulatedCard": "Bricknummer",
+        "Simulate": "Läs simulerad bricka",
+        "InvalidCard": "Ange ett giltigt bricknummer.",
+        "StationCode": "station {{code}}",
+        "Phase": {
+          "disconnected": "Inte ansluten",
+          "connecting": "Ansluter…",
+          "configuring": "Konfigurerar stationen…",
+          "ready": "Klar",
+          "error": "Fel"
+        },
+        "Source": {
+          "serial": "USB-station",
+          "simulator": "simulator",
+          "bluetooth": "Reader BT"
+        },
+        "Warnings": {
+          "EXTENDED_PROTOCOL_DISABLED": "Stationen använder grundprotokollet. Byt till utökat protokoll.",
+          "AUTOSEND_ENABLED_UNSUPPORTED": "Stationen skickar stämplingar automatiskt (autosend). Byt till avläsning med handskakning.",
+          "HANDSHAKE_DISABLED": "Handskakning är avstängd på stationen.",
+          "NOT_READOUT_MODE": "Stationen är inte i avläsningsläge."
+        },
+        "NoPermission": "Du har inte behörighet att läsa av brickor för den här tävlingen.",
+        "ConnectBluetooth": "Anslut Reader BT",
+        "BluetoothUnsupported": "Den här webbläsaren har inte åtkomst till Bluetooth. Använd Chrome eller Edge för SPORTident Reader BT.",
+        "BluetoothHint": "Slå på Reader BT med Service/OFF-kortet eller valfri bricka och välj den inom 20 sekunder. Parkoppla den inte i datorns Bluetooth-inställningar. Den läser inte SI-Card5 och SI-Card6."
+      },
+      "Local": {
+        "Title": "Avläsningar på den här enheten",
+        "Empty": "Ingen bricka har lästs av på den här enheten ännu.",
+        "Status": {
+          "SAVING": "Sparar",
+          "RECORDED": "Sparad",
+          "FAILED": "Inte sparad",
+          "READ_ERROR": "Avläsning misslyckades"
+        },
+        "Duplicate": "Omläst",
+        "Retry": "Försök igen"
+      },
+      "Columns": {
+        "Time": "Tid",
+        "Card": "Bricka",
+        "Punches": "Stämplingar",
+        "Start": "Start",
+        "Finish": "Mål",
+        "Result": "Resultat",
+        "Status": "Status",
+        "Competitor": "Deltagare"
+      },
+      "Server": {
+        "Title": "Avläsningar i OFeed",
+        "Empty": "OFeed har inga avläsningar för den här tävlingen ännu.",
+        "Unavailable": "OFeed går inte att nå. Avläsningarna finns kvar på enheten och skickas senare.",
+        "Status": {
+          "ASSIGNED": "Tilldelad",
+          "UNKNOWN_CARD": "Okänd bricka",
+          "AMBIGUOUS": "Tvetydig bricka",
+          "DUPLICATE": "Dubblett",
+          "VOIDED": "Borttagen"
+        },
+        "Assign": "Tilldela"
+      },
+      "Assign": {
+        "Title": "Tilldela avläsning",
+        "Description": "Välj deltagaren som sprang med bricka {{card}}.",
+        "Class": "Klass",
+        "Competitor": "Deltagare",
+        "Confirm": "Tilldela",
+        "Cancel": "Avbryt"
+      },
+      "Receipt": {
+        "Title": "Sträcktider från avläsningen",
+        "AutoPrint": "Skriv ut sträcktider efter avläsning",
+        "PrintFailed": "Utskriften misslyckades: {{message}}",
+        "Empty": "Ingen avläsning att visa ännu.",
+        "Waiting": "Väntar på att OFeed utvärderar avläsningen…",
+        "Show": "Sträcktider",
+        "Print": "Skriv ut",
+        "CardOnly": "Bricka {{card}}",
+        "Card": "bricka {{card}}",
+        "Course": "bana {{name}}",
+        "EvaluatedAs": "Enbart brickan skulle ge: {{status}}",
+        "NotAssigned": "Bricka {{card}} är inte kopplad till någon löpare. Koppla den i avläsningstabellen.",
+        "Check": "Check",
+        "Start": "Start",
+        "Finish": "Mål",
+        "Time": "Tid",
+        "ReadAt": "Avläst",
+        "Splits": "Sträcktider",
+        "Control": "Kontroll",
+        "Leg": "Sträcka",
+        "Split": "Mellantid",
+        "State": "Status",
+        "Punches": "Stämplingar på brickan: {{codes}}",
+        "ExtraPunches": "Extra stämplingar: {{codes}}",
+        "SplitState": {
+          "OK": "OK",
+          "MISSING": "Saknas",
+          "ACCEPTED": "Godkänd",
+          "WRONG_ORDER": "Fel ordning"
+        },
+        "Status": {
+          "OK": "OK",
+          "MissingPunch": "Felstämplat",
+          "DidNotFinish": "Utgått",
+          "DidNotStart": "Ej start",
+          "Disqualified": "Diskvalificerad",
+          "OverTime": "Maxtid överskriden",
+          "NotCompeting": "Utom tävlan",
+          "SportingWithdrawal": "Återtagen",
+          "DidNotEnter": "Ej anmäld",
+          "Cancelled": "Struken",
+          "Moved": "Flyttad",
+          "MovedUp": "Uppflyttad",
+          "Active": "Ute på banan",
+          "Inactive": "Väntar på start",
+          "Finished": "Väntar på avläsning"
+        },
+        "Reasons": {
+          "MISSING_CONTROL": "Kontroll {{control}} saknas (nr {{position}} på banan)",
+          "WRONG_ORDER": "Kontroll {{control}} (nr {{position}} på banan) stämplad i fel ordning",
+          "MISSING_PUNCH_ACCEPTED": "Saknad kontroll {{control}} godkänd genom beslut",
+          "MISSING_FINISH": "Målstämpling saknas",
+          "MISSING_START": "Startstämpling saknas och starttiden är okänd",
+          "NO_SCHEDULED_START": "Löparen har ingen starttid",
+          "LATE_START": "Sen start",
+          "EARLY_START": "Tjuvstart",
+          "FINISH_BEFORE_START": "Måltiden ligger före starttiden",
+          "PUNCH_WITHOUT_TIME": "Stämpling utan tid",
+          "NON_MONOTONIC_PUNCH_TIME": "Stämpeltiderna på brickan kommer inte i följd",
+          "OVER_TIME": "Maxtiden överskriden",
+          "DECISION_NOT_APPLICABLE": "Ett domslut kan inte tillämpas",
+          "DID_NOT_START_WITH_EVIDENCE": "Löparen var markerad Ej start, men brickan har stämplingar",
+          "EVIDENCE_PRECISION_TOO_COARSE": "Brickans tidsupplösning räcker inte för reglerna",
+          "EMPTY_CARD": "Brickan är tom (ingen start, mål eller stämpling)",
+          "NO_COURSE": "Klassen har ingen bana; bara tiden utvärderades",
+          "COURSE_INVALID": "Klassens bana kan inte utvärderas",
+          "STATUS_KEPT": "Arrangörens status behålls; bara tiderna togs från brickan",
+          "EXTERNAL_RESULTS": "Resultaten sköts av tidtagningen (QuickEvent, MeOS eller IOF XML); OFeed ändrar dem inte"
+        },
+        "NotPrinted": "Sträcktider för dessa brickor skrevs inte ut automatiskt: {{cards}}. Öppna dem i tabellen och skriv ut dem manuellt.",
+        "Dismiss": "Dölj",
+        "PlaceOf": "Plats {{position}} av {{total}}",
+        "Length": "{{value}} km",
+        "Climb": "{{value}} m",
+        "RentalCard": "Hyrbricka",
+        "FinishShort": "Mål",
+        "Standing": "Aktuell placering",
+        "StandingValue": "{{position}} av {{total}}",
+        "Behind": "Efter ledaren",
+        "LossToBestSplits": "Förlust mot bästa sträckor",
+        "Pace": "Tempo",
+        "PaceValue": "{{value}} min/km",
+        "Battery": "SIAC-batteri",
+        "BatteryOk": "OK",
+        "BatteryLow": "BYT",
+        "Loss": "Förlust",
+        "CardNotAssigned": "Brickan är inte kopplad till någon deltagare."
+      },
+      "Void": {
+        "Action": "Ta bort",
+        "Title": "Ta bort avläsningen?",
+        "DescriptionAssigned": "Du tar bort avläsningen av bricka {{card}} för {{competitor}}. Resultatet återgår till läget före avläsningen: status, start, mål, tid och sträcktider.",
+        "DescriptionUnassigned": "Du tar bort avläsningen av bricka {{card}}. Brickan är inte kopplad till någon löpare; inget resultat ändras.",
+        "Kept": "En status som arrangören satt (till exempel Utom tävlan eller Diskvalificerad) behålls. Avläsningen finns kvar i tävlingens historik och brickan kan läsas av igen.",
+        "Reason": "Orsak (valfritt)",
+        "Cancel": "Avbryt",
+        "Confirm": "Ta bort avläsning",
+        "Failed": "Avläsningen kunde inte tas bort: {{message}}",
+        "Removed": "Borttagen"
+      },
+      "Blocked": "Tidtagningsprogrammet läser av brickorna och skickar resultaten till OFeed. Ändra datakällan i evenemangets inställningar för att läsa av i OFeed.",
+      "BlockedTitle": "Datakällan är {{source}}",
+      "Printer": {
+        "Title": "Skrivare",
+        "Output": "Utskriftssätt",
+        "OutputBrowser": "Via webbläsaren",
+        "OutputEscPos": "Direkt till kvittoskrivare",
+        "OutputNetwork": "Till en nätverksskrivare (Epson)",
+        "Address": "Skrivarens adress",
+        "AddressInvalid": "Ange skrivarens IP-adress eller namn.",
+        "Paper": "Pappersbredd",
+        "Mode": "Läge",
+        "ModeGraphics": "Grafik (med accenter)",
+        "ModeText": "Text (snabbt, utan accenter)",
+        "Cut": "Klipp papperet",
+        "Connect": "Anslut skrivare",
+        "Disconnect": "Koppla från skrivare",
+        "Connected": "Ansluten",
+        "Disconnected": "Inte ansluten",
+        "NotConnected": "Skrivaren är inte ansluten.",
+        "TestPrint": "Provutskrift",
+        "HintBrowser": "Använder en skrivare som är installerad på datorn. För utskrift utan dialog startar du Chrome eller Edge med --kiosk-printing och gör kvittoskrivaren till standard.",
+        "HintEscPos": "För skrivare med ESC/POS-kommandon på en serieport: RS-232, USB med virtuell COM-port eller parkopplad via Bluetooth. Skriver ut utan dialog. Anslut skrivaren varje gång du öppnar sidan.",
+        "HintNetwork": "För Epson kvittoskrivare i samma nätverk med ePOS-Print, som aktiveras i skrivarens webbinställningar. Skriver ut utan dialog. Gör först en provutskrift: Chrome och Edge frågar om åtkomst till det lokala nätverket. Installera andra nätverksskrivare på datorn och skriv ut via webbläsaren.",
+        "NetworkErrors": {
+          "Unreachable": "Skrivaren svarar inte. Kontrollera adressen, att ePOS-Print är aktiverat, att webbläsaren får åtkomst till det lokala nätverket och att skrivaren inte omdirigerar till HTTPS.",
+          "Timeout": "Skrivaren bekräftade inte utskriften i tid. Kontrollera om kvittot skrevs ut innan du skriver ut det igen.",
+          "NoPaper": "Skrivaren har slut på papper.",
+          "CoverOpen": "Skrivarens lucka är öppen.",
+          "Failed": "Skrivaren nekade utskriften ({{code}})."
+        }
+      }
+    },
+    "Organizer": {
+      "Eyebrow": "Arrangör",
+      "Loading": "Laddar…",
+      "Common": {
+        "Actions": "Åtgärder",
+        "Save": "Spara",
+        "Cancel": "Avbryt"
+      },
+      "Errors": {
+        "Generic": "Åtgärden misslyckades",
+        "Forbidden": "Du har inte behörighet för den här åtgärden.",
+        "NotFound": "Hittades inte eller så är du inte medlem."
+      },
+      "Workspace": {
+        "Label": "Arbetsyta",
+        "Personal": "Personlig arbetsyta",
+        "Organizations": "Organisationer",
+        "PersonalTitle": "Arrangörsyta",
+        "PersonalDescription": "Dina tävlingar och organisationerna du arrangerar med.",
+        "NoOrganizations": "Du är inte medlem i någon organisation ännu. Skapa en för din klubb eller vänta på en inbjudan.",
+        "PersonalEvents": "Mina tävlingar och teamuppdrag"
+      },
+      "Tabs": {
+        "Details": "Uppgifter",
+        "Members": "Medlemmar",
+        "BankAccounts": "Bankkonton",
+        "Events": "Tävlingar"
+      },
+      "Organization": {
+        "Title": "Organisation",
+        "Create": "Skapa organisation",
+        "CreateTitle": "Ny organisation",
+        "CreateDescription": "En klubb, ett förbund eller företag som arrangerar tävlingar. Du blir dess ägare.",
+        "Created": "Organisationen skapad",
+        "DetailsTitle": "Organisationens uppgifter",
+        "DetailsDescription": "Ändrade juridiska uppgifter tar bort registerverifieringen tills den bekräftas igen.",
+        "ReadOnly": "Endast ägare och administratörer kan ändra uppgifterna.",
+        "Save": "Spara uppgifter",
+        "Saved": "Uppgifterna sparade",
+        "NoChanges": "Inga ändringar"
+      },
+      "Form": {
+        "Basics": "Grunduppgifter",
+        "Legal": "Juridiska uppgifter",
+        "Defaults": "Standardvärden",
+        "Slug": "Adress (slug)",
+        "SlugHint": "3–64 gemener, siffror eller bindestreck; kan inte ändras senare.",
+        "DisplayName": "Visningsnamn",
+        "Kind": "Typ",
+        "Email": "Kontakt-e-post",
+        "Phone": "Telefon",
+        "Website": "Webbplats",
+        "WebsiteHint": "Fullständig adress med https://",
+        "LegalName": "Juridiskt namn",
+        "LegalForm": "Juridisk form",
+        "CompanyId": "Organisationsnummer (IČO)",
+        "TaxId": "Momsregistreringsnummer (DIČ)",
+        "Street": "Gatuadress",
+        "City": "Ort",
+        "PostalCode": "Postnummer",
+        "AddressCountry": "Adressens land",
+        "Country": "Land",
+        "CountryHint": "Tvåbokstavskod, t.ex. CZ",
+        "Currency": "Standardvaluta",
+        "CurrencyHint": "Trebokstavskod, t.ex. CZK",
+        "Language": "Standardspråk",
+        "Languages": {
+          "cs": "Tjeckiska",
+          "en": "Engelska"
+        }
+      },
+      "Validation": {
+        "Slug": "Använd 3–64 gemener, siffror eller bindestreck.",
+        "DisplayName": "Ange minst 2 tecken.",
+        "Email": "Ange en giltig e-postadress.",
+        "Website": "Ange en fullständig webbadress.",
+        "CountryCode": "Använd en landskod med två bokstäver.",
+        "Currency": "Använd en valutakod med tre bokstäver.",
+        "Address": "Fyll i hela adressen.",
+        "Iban": "Ange ett giltigt IBAN eller tjeckiskt kontonummer.",
+        "Bic": "Ange en giltig BIC (8 eller 11 tecken).",
+        "Required": "Fältet är obligatoriskt.",
+        "Invalid": "Kontrollera värdet."
+      },
+      "Registry": {
+        "Title": "Företagsregister (ARES)",
+        "Description": "Hämta juridiska uppgifter via organisationsnummer. Inget sparas förrän du bekräftar förhandsvisningen.",
+        "VerifiedAt": "Verifierad via {{source}} {{date}}.",
+        "NotVerified": "Juridiska uppgifter är inte verifierade i registret.",
+        "CompanyId": "Organisationsnummer (IČO)",
+        "InvalidCompanyId": "Ange ett 8-siffrigt nummer.",
+        "Lookup": "Sök",
+        "NotFound": "Ingen post hittades för numret.",
+        "PreviewTitle": "Förhandsvisning från registret",
+        "Address": "Säte",
+        "ConfirmHint": "Bekräftelsen skriver över namn, nummer och säte med data som hämtas igen från registret.",
+        "Confirm": "Bekräfta och spara",
+        "Confirmed": "Registeruppgifter sparade"
+      },
+      "Members": {
+        "Title": "Medlemmar",
+        "Description": "Organisationsroller gäller bara organisationens tävlingar. E-postadresser är personuppgifter.",
+        "Name": "Namn",
+        "Email": "E-post",
+        "Roles": "Roller",
+        "RolesOf": "Roller för {{name}}",
+        "You": "du",
+        "EditRoles": "Ändra roller",
+        "EditRolesOf": "Ändra roller för {{name}}",
+        "Remove": "Ta bort",
+        "RemoveMember": "Ta bort {{name}}",
+        "RemoveTitle": "Ta bort medlem?",
+        "RemoveDescription": "{{name}} förlorar åtkomsten till organisationen och dess tävlingar.",
+        "Removed": "Medlem borttagen",
+        "RolesRequired": "Välj minst en roll.",
+        "RolesSaved": "Roller sparade",
+        "LastOwnerTitle": "Den sista ägaren kan inte lämna",
+        "LastOwner": "En organisation måste alltid ha minst en ägare. Ge först ägarrollen till en annan medlem."
+      },
+      "Invite": {
+        "Title": "Bjud in",
+        "OrganizationDescription": "Skapa en engångslänk. Den inbjudna personen måste logga in med den här e-postadressen.",
+        "EventDescription": "Bjud in en person till tävlingsteamet med bestämda roller. Personen måste logga in med den här e-postadressen.",
+        "Email": "E-post",
+        "Roles": "Roller",
+        "Submit": "Skapa inbjudan"
+      },
+      "BankAccounts": {
+        "Title": "Bankkonton",
+        "Description": "Konton för anmälningsavgifter.",
+        "Empty": "Inga bankkonton ännu.",
+        "Label": "Benämning",
+        "Iban": "IBAN",
+        "Bic": "BIC (valfritt)",
+        "Account": "IBAN eller kontonummer",
+        "AccountHint": "Tjeckiskt format 123456789/0100 konverteras till IBAN.",
+        "AccountName": "Kontoinnehavare (valfritt)",
+        "Currency": "Valuta",
+        "Default": "Standard",
+        "MakeDefault": "Använd som standardkonto",
+        "AddTitle": "Lägg till bankkonto",
+        "AddDescription": "Ange kontot manuellt; det kontrolleras innan det sparas.",
+        "Add": "Lägg till konto",
+        "Added": "Bankkonto tillagt",
+        "Archive": "Arkivera",
+        "ArchiveAccount": "Arkivera {{label}}",
+        "ArchiveTitle": "Arkivera bankkonto?",
+        "ArchiveDescription": "{{label}} erbjuds inte längre för nya betalningar. Tidigare betalningar behåller kopplingen.",
+        "Archived": "Bankkonto arkiverat"
+      },
+      "Events": {
+        "Title": "Tävlingar",
+        "Description": "Tävlingar som arrangeras i den här arbetsytan.",
+        "Empty": "Inga tävlingar ännu.",
+        "Name": "Tävling",
+        "Date": "Datum",
+        "Location": "Plats",
+        "Visibility": "Synlighet",
+        "Published": "Publicerad",
+        "Draft": "Inte publicerad"
+      },
+      "Accept": {
+        "OrganizationTitle": "Gå med i organisationen",
+        "EventTitle": "Gå med i tävlingsteamet",
+        "OrganizationDescription": "Du har bjudits in till en organisation på OFeed.",
+        "EventDescription": "Du har bjudits in till ett tävlingsteam på OFeed.",
+        "Hint": "Inbjudan gäller bara kontot med den inbjudna e-postadressen.",
+        "Submit": "Acceptera inbjudan",
+        "Later": "Inte nu",
+        "Joined": "Inbjudan accepterad",
+        "Failed": "Inbjudan kunde inte accepteras",
+        "Expired": "Inbjudan har gått ut. Be om en ny.",
+        "Invalid": "Inbjudan är ogiltig eller redan använd.",
+        "WrongAccount": "Inbjudan skickades till en annan e-postadress. Logga in med det inbjudna kontot."
+      }
+    },
+    "Manage": {
+      "Title": "Hantera tävlingen",
+      "Navigation": "Arrangörens avsnitt",
+      "Event": "Tävling",
+      "Entries": "Anmälningar",
+      "StartLists": "Startlistor",
+      "Office": "Tävlingsexpedition",
+      "Readout": "Avläsning",
+      "Results": "Resultat",
+      "Devices": "Enheter",
+      "Payments": "Betalningar",
+      "Anomalies": "Avvikelser",
+      "Reports": "Rapporter",
+      "Changes": "Ändringslogg",
+      "Settings": "Tävlingsinställningar",
+      "Overview": {
+        "Title": "Instrumentpanel",
+        "Start": "Start {{date}} ({{relative}})",
+        "Sections": "Snabbnavigering",
+        "Checklist": "Checklista",
+        "Progress": "{{done}} av {{total}} obligatoriska steg klara",
+        "Phase": {
+          "SETUP": "Förberedelser",
+          "BEFORE_EVENT": "Före tävlingen",
+          "AFTER_EVENT": "Efter tävlingen"
+        },
+        "Optional": "Valfritt",
+        "Due": "Rekommenderas senast {{date}}",
+        "OverdueSince": "Försenat, rekommenderades senast {{date}}",
+        "State": {
+          "Done": "Klart",
+          "Open": "Återstår",
+          "Overdue": "Försenat"
+        },
+        "Timeline": "Vad och när",
+        "TimelineNote": "Tävlingens datum och rekommenderade tidsgränser för återstående steg.",
+        "Today": "I dag",
+        "Milestone": {
+          "ENTRIES_OPEN": "Anmälan öppnar",
+          "ENTRIES_CLOSE": "Anmälan stänger",
+          "EVENT_START": "Första start"
+        },
+        "Task": {
+          "DETAILS": {
+            "Title": "Tävlingsuppgifter",
+            "Hint": "Fyll i arrangör, plats och land."
+          },
+          "DATA_SOURCE": {
+            "Title": "Datakälla",
+            "Hint": "Välj vilket system som håller klasser, anmälningar och resultat."
+          },
+          "CLASSES": {
+            "Title": "Klasser",
+            "Hint": "Skapa eller importera klasser."
+          },
+          "ENTRY_WINDOW": {
+            "Title": "Anmälningsperiod",
+            "Hint": "Ange när anmälan öppnar och stänger."
+          },
+          "PAYMENT_METHODS": {
+            "Title": "Betalningssätt",
+            "Hint": "Klasserna har en avgift: aktivera ett betalningssätt."
+          },
+          "PUBLISH": {
+            "Title": "Publicera tävlingen",
+            "Hint": "Deltagarna kan ännu inte se tävlingen."
+          },
+          "TEAM": {
+            "Title": "Tävlingsteam",
+            "Hint": "Bjud in personer och ge dem roller."
+          },
+          "COURSES": {
+            "Title": "Banor",
+            "Hint": "Tilldela varje klass en bana så att avlästa brickor kan kontrolleras."
+          },
+          "ENTRY_ORDERS": {
+            "Title": "Anmälningsbeställningar",
+            "Hint": "Godkänn och behandla mottagna beställningar."
+          },
+          "START_LIST": {
+            "Title": "Startlista",
+            "Hint": "Lotta och publicera startlistan eller importera starttider.",
+            "HintExternal": "Startlistan kommer från ett annat program. Importera de starttider som saknas därifrån; den kan inte lottas i OFeed."
+          },
+          "OUTSTANDING_PAYMENTS": {
+            "Title": "Obetalda anmälningar",
+            "Hint": "Några beställningar är inte betalda än."
+          },
+          "DEVICES": {
+            "Title": "Enhetskontroll",
+            "Hint": "Kontrollera strax före start att alla enheter kommunicerar. Övervakningen måste vara igång.",
+            "HintNone": "Tävlingen har inga enheter än. Om du använder onlinekontroller eller tidtagningsprogram, anslut dem och kontrollera anslutningen."
+          },
+          "OFFICIAL_RESULTS": {
+            "Title": "Officiella resultat",
+            "Hint": "Markera resultaten som officiella."
+          }
+        }
+      }
+    },
+    "Reports": {
+      "Title": "Rapporter",
+      "Description": "Välj en rapport, granska den och skriv ut den. Förhandsvisningen är exakt det som skrivs ut.",
+      "Choose": "Rapport",
+      "Refresh": "Uppdatera",
+      "Csv": "CSV",
+      "Print": "Skriv ut",
+      "Layout": {
+        "Columns": "Kolumner",
+        "Break": "Ny grupp",
+        "Breaks": {
+          "none": "Direkt efter den förra",
+          "auto": "Automatiskt (håll klassen hel om den ryms)",
+          "column": "I ny kolumn",
+          "page": "På ny sida"
+        },
+        "TimeFormat": "Format för starttid",
+        "TimeFormats": {
+          "clock": "Klockslag (HH:MM:SS)",
+          "relative": "Relativt start 00 (min:sek)"
+        },
+        "Vacant": "Visa lediga starttider",
+        "VacantRow": "ledig plats",
+        "VacantCount": "Lediga platser: {{count}}"
+      },
+      "AllClasses": "Alla klasser",
+      "NoClub": "Utan klubb",
+      "AllStarts": "Start",
+      "Loading": "Förbereder rapporten…",
+      "Empty": "Det finns inga uppgifter för rapporten ännu.",
+      "Failed": "Rapporten kunde inte läsas in: {{message}}",
+      "NoPermission": "Du har inte behörighet att skriva ut rapporter för tävlingen.",
+      "GeneratedAt": "Skapad {{date}}",
+      "Internal": "Internt – anslå inte",
+      "Kinds": {
+        "start-list": "Startlista",
+        "results": "Resultat",
+        "splits": "Sträcktider",
+        "on-course": "Möjligen ute på banan",
+        "payments": "Utestående betalningar",
+        "cashdesk": "Kassaavslut"
+      },
+      "By": {
+        "Label": "Gruppera efter",
+        "class": "Klass",
+        "club": "Klubb",
+        "start": "Start (för startpersonal)"
+      },
+      "Columns": {
+        "Group": "Grupp",
+        "Check": "✓",
+        "Start": "Start",
+        "SinceStart": "Sedan start",
+        "Bib": "Nr",
+        "Name": "Namn",
+        "Club": "Klubb",
+        "Class": "Klass",
+        "Registration": "Reg.",
+        "Card": "Bricka",
+        "StartPlace": "Startplats",
+        "Place": "Pl.",
+        "Time": "Tid",
+        "Behind": "Efter",
+        "Finish": "Mål",
+        "Leg": "sträcka",
+        "LastControl": "Senaste kontroll",
+        "Reference": "Referens",
+        "Contact": "Kontakt",
+        "Competitors": "Deltagare",
+        "Total": "Totalt",
+        "Received": "Mottaget",
+        "Outstanding": "Återstår",
+        "Item": "Post",
+        "Value": "Värde"
+      },
+      "Notes": {
+        "WithoutStart": "Utan starttid: {{count}}",
+        "Official": "Officiella resultat",
+        "Unofficial": "Inofficiella resultat",
+        "Pending": "Ännu utan resultat: {{count}}",
+        "Teams": "Klasser med lag ingår inte: {{classes}}",
+        "OnCourse": "Arbetslista utifrån de uppgifter som nått OFeed. Kontrollera varje namn innan tävlingen avslutas.",
+        "OpenSession": "En kassa är fortfarande öppen; beloppen är preliminära."
+      },
+      "OnCourse": {
+        "STARTED": "Har startat, ej i mål",
+        "EXPECTED": "Starttiden passerad, start ej bekräftad",
+        "UNKNOWN_START": "Utan starttid"
+      },
+      "Payments": {
+        "Title": "Obetalda anmälningar ({{currency}})",
+        "Orders": "Anmälningar: {{count}}",
+        "Total": "Återstår: {{amount}}"
+      },
+      "Cashdesk": {
+        "Session": "Kassa öppnad {{date}}",
+        "Opened": "Öppnad",
+        "Closed": "Stängd",
+        "Open": "fortfarande öppen",
+        "Opening": "Ingående kassa",
+        "Cash": "Mottaget kontant",
+        "Other": "Mottaget på annat sätt",
+        "Receipts": "Antal kvitton",
+        "Expected": "Förväntad kassa",
+        "Counted": "Räknad kassa",
+        "Difference": "Differens",
+        "Handed": "Överlämnat av",
+        "Accepted": "Mottaget av"
+      },
+      "Interval": {
+        "Zero": "Start 00",
+        "NoStart": "Utan starttid"
+      }
+    },
+    "StartList": {
+      "Title": "Startlistor",
+      "Description": "Lotta starten, kontrollera reglerna, justera utkastet och publicera det som officiella starttider.",
+      "PrintList": "Skriv ut startlista",
+      "NewDraw": "Ny lottning",
+      "Empty": "Startlistan har inte lottats ännu.",
+      "LoadFailed": "Startlistan kunde inte läsas in: {{message}}",
+      "Revision": "Revision",
+      "Revalidate": "Kontrollera igen",
+      "Publish": "Publicera",
+      "Lock": "Lås",
+      "Cancel": "Avbryt",
+      "Corridor": "Startfålla {{name}}",
+      "InputChanged": "Anmälningar, klasser eller banor har ändrats sedan senaste kontrollen. Kontrollera revisionen igen.",
+      "Status": {
+        "DRAFT": "Utkast med fel",
+        "VALIDATED": "Klar att publicera",
+        "PUBLISHED": "Publicerad",
+        "LOCKED": "Låst",
+        "SUPERSEDED": "Ersatt"
+      },
+      "Summary": {
+        "Status": "Status",
+        "Starts": "Startande",
+        "Vacancies": "Vakanta platser",
+        "Seed": "Seed"
+      },
+      "Columns": {
+        "Start": "Start",
+        "Bib": "Nr",
+        "Name": "Namn",
+        "Club": "Klubb",
+        "Class": "Klass",
+        "Corridor": "Startfålla",
+        "Actions": "Åtgärder",
+        "Findings": "Fynd"
+      },
+      "Timeline": {
+        "Title": "Tidslinje för starten",
+        "Start": "Deltagares start",
+        "Vacant": "Vakant plats",
+        "Problem": "Bryter mot en regel",
+        "Empty": "Ingen startar i denna fålla.",
+        "Lane": "{{name}}: startande {{starts}}, vakanta {{vacant}}, från {{from}} till {{to}}"
+      },
+      "Table": {
+        "Title": "Startande och vakanta platser",
+        "AllClasses": "Alla klasser",
+        "Search": "Sök namn, klubb eller nummer",
+        "Vacant": "vakant plats",
+        "NoStart": "utan start",
+        "Unknown": "(inte längre anmäld)",
+        "Pinned": "Fast tid",
+        "Edit": "Ändra",
+        "EditName": "Ändra start: {{name}}",
+        "NoMatch": "Inget matchar filtret.",
+        "ShowAll": "Visa alla rader ({{count}})",
+        "Legend": "Regelfärger",
+        "DragHint": "Dra en rad till en annan löpare i samma klass för att byta starttider, eller till en ledig plats för att flytta dit; den gamla tiden blir en ledig plats."
+      },
+      "Edit": {
+        "Current": "Startar {{time}}.",
+        "NoStart": "Har ingen start ännu.",
+        "Choose": "Vad ska ändras",
+        "Modes": {
+          "vacant": "Flytta till vakant plats",
+          "swap": "Byt med annan deltagare",
+          "time": "Ange annan tid",
+          "remove": "Ta bort starten"
+        },
+        "Vacancy": "Vakant plats",
+        "Other": "Deltagare",
+        "Time": "Starttid (HH:MM:SS)",
+        "Save": "Spara ändring"
+      },
+      "Draw": {
+        "Title": "Lottningsinställningar",
+        "Hint": "Lottningen skapar ett nytt utkast. Starttiderna ändras först när du publicerar.",
+        "ZeroTime": "Nolltid",
+        "Ruleset": "Regler",
+        "Level": "Tävlingsnivå",
+        "NoLevel": "Ej angiven",
+        "Levels": {
+          "CZ_REGIONAL": "Regional tävling (CZ)",
+          "CZ_ZB": "Ranking B (CZ)",
+          "CZ_ZA": "Ranking A (CZ)",
+          "CZ_CP": "Tjeckiska cupen",
+          "CZ_MCR": "Tjeckiska mästerskapen"
+        },
+        "FirstBib": "Första startnummer",
+        "KeepBibs": "behåll nummer",
+        "Corridors": "Startfållor",
+        "CorridorsHint": "I en fålla kan flera löpare starta i samma startintervall. Klasserna startar samtidigt, efter varandra eller varvade. ”Max per intervall” begränsar antalet; tomt betyder obegränsat.",
+        "CorridorName": "Namn på fålla {{number}}",
+        "AddCorridor": "Lägg till fålla",
+        "RemoveCorridor": "Ta bort fålla {{name}}",
+        "Distribute": "Fördela klasser",
+        "Classes": "Klasser",
+        "CopyFirst": "Använd första radens intervall, metod och platser för alla",
+        "NoClasses": "Ingen klass med deltagare har startmetoden ”startlista”. Ställ in den i tävlingsinställningarna.",
+        "Interval": "Intervall (min)",
+        "Method": "Lottningsmetod",
+        "Methods": {
+          "RANDOM": "Slumpmässigt",
+          "RANDOM_CLUB_SEPARATION": "Slumpmässigt, klubbar isär",
+          "BALANCED_CLUB_DISTRIBUTION": "Klubbar jämnt fördelade"
+        },
+        "FirstStart": "Första start",
+        "Auto": "automatiskt",
+        "VacantBefore": "Vakanta före",
+        "VacantAfter": "Vakanta efter",
+        "Window": "fönster {{from}}–{{to}}",
+        "Seed": "Seed",
+        "SeedRandom": "slumpmässigt",
+        "SeedHint": "Seed är lottningens startvärde. Ett tomt fält skapar ett slumpmässigt seed, så varje lottning blir olika. Samma seed med samma anmälningar och inställningar ger samma lottning, vilket är bra för att upprepa eller styrka den. Seed sparas med revisionen.",
+        "Advanced": "Avancerade inställningar",
+        "Invalid": "Rätta de markerade fälten. Ange tider som 10:30 eller 10:30:00 och intervall som 2 eller 1:30.",
+        "Submit": "Lotta",
+        "StartsHint": "Tävlingen har flera starter, inställda på klasserna. Varje start har egna fållor och ett valfritt startdatum.",
+        "Start": "Start {{name}}",
+        "UnnamedStart": "Huvudstart",
+        "StartFirst": "Starten börjar",
+        "StartFirstPlaceholder": "tid 00",
+        "MaxPerStart": "Max per intervall",
+        "Unlimited": "obegränsat",
+        "DrawAll": "Lotta alla klasser",
+        "DrawClass": "Lotta",
+        "MethodAll": "Ange för alla…",
+        "NotDrawn": "lottas inte, tiderna behålls",
+        "NoneDrawn": "Ingen klass lottas. Markera minst en."
+      },
+      "Findings": {
+        "Title": "Anmärkningar ({{count}})",
+        "None": "Regelkontrollen gav inga anmärkningar.",
+        "Blocking": "Hindrar publicering",
+        "Warning": "Varning",
+        "ShowAll": "Visa alla ({{count}})"
+      },
+      "Codes": {
+        "COMPLIANCE_NOT_CLAIMED": "Lottningen anges inte som regelenlig",
+        "START_BEFORE_ZERO_TIME": "Start före nolltiden",
+        "START_CLASS_GAP": "Klassens startintervall har ett hål",
+        "START_CLASS_MISMATCH": "Deltagaren är nu i en annan klass",
+        "START_CLUB_ADJACENT": "Deltagare från samma klubb startar efter varandra",
+        "START_CORRIDOR_COLLISION": "Flera startar samtidigt i fållan",
+        "START_CORRIDOR_OVERLOADED": "Fler löpare startar i fållan per intervall än gränsen",
+        "START_DRAW_METHOD_NOT_ALLOWED": "Reglerna tillåter inte lottningsmetoden",
+        "START_DUPLICATE_ASSIGNMENT": "Deltagaren har flera starter",
+        "START_FIXED_CHANGED": "En fast starttid har ändrats",
+        "START_FIXED_UNKNOWN_COMPETITOR": "En fast tid tillhör någon som inte är anmäld",
+        "START_INTERVAL_TOO_SHORT": "Intervallet är kortare än reglerna tillåter",
+        "START_INVALID_CONFIG": "Klassen saknar giltig inställning",
+        "START_IN_BLOCKED_SLOT": "Start under spärrad tid",
+        "START_LATE_ENTRY_NO_SLOT": "Ingen vakant plats för sen anmälan",
+        "START_MISSING_START_TIME": "Deltagaren saknar start",
+        "START_OUTSIDE_WINDOW": "Start utanför klassens fönster",
+        "START_PLACEMENT_FAILED": "Klassen fick inte plats i fållan",
+        "START_SAME_FIRST_CONTROL": "Klasser startar samtidigt mot samma första kontroll",
+        "START_SAME_TIME_IN_CLASS": "Två starter i en klass samtidigt",
+        "START_SHARED_COURSE_GAP": "Klasser på samma bana startar för tätt",
+        "START_UNEQUAL_INTERVAL": "Intervallen i klassen är olika",
+        "START_UNKNOWN_COMPETITOR": "En start tillhör någon som inte längre är anmäld"
+      },
+      "Notices": {
+        "Drawn": "Lottat. Kontrollera utkastet och publicera det.",
+        "Saved": "Ändringen sparad.",
+        "Checked": "Revisionen har kontrollerats mot aktuella anmälningar.",
+        "Published": "Startlistan är publicerad.",
+        "Locked": "Startlistan är låst."
+      },
+      "Confirm": {
+        "PublishTitle": "Publicera startlistan?",
+        "Publish": "Deltagarna får nya starttider ({{starts}}) och de vakanta platserna ({{vacant}}) ersätter de nuvarande. Följare aviseras.",
+        "ReplaceLocked": "Detta ersätter en låst startlista.",
+        "LockTitle": "Låsa startlistan?",
+        "Lock": "Expeditionen kan då inte ändra starttiden för den som är kvar i klassen. Sena starter från starten fungerar fortfarande."
+      },
+      "Errors": {
+        "DATA_SOURCE_MISMATCH": "OFeed lottar bara för tävlingar med datakällan OFeed eller ORIS. Ställ in den i tävlingsinställningarna.",
+        "START_LIST_BLOCKED": "Anmärkningar hindrar publicering. Åtgärda dem eller lotta om.",
+        "START_LIST_CHANGED": "Någon har ändrat revisionen. Aktuellt läge visas, försök igen.",
+        "START_LIST_EXTERNAL": "Startlistan skapades i ett annat program och kan därför inte lottas i OFeed.",
+        "START_LIST_OUTDATED": "En nyare revision är redan publicerad. Lotta en ny.",
+        "START_LIST_LOCKED": "Startlistan är låst. Bara den som får låsa kan ersätta den.",
+        "START_LIST_EVENT_STARTED": "Några vars tid skulle ändras har redan startat. Behåll deras tider i revisionen.",
+        "START_LIST_RESERVATIONS": "Obehandlade anmälningar håller platser i klasserna. Behandla dem först.",
+        "START_LIST_BIB_CONFLICT": "Ett startnummer tillhör redan någon utanför revisionen.",
+        "START_LIST_IMMUTABLE": "En publicerad eller ersatt revision kan inte ändras. Lotta en ny.",
+        "START_LIST_NOT_PUBLISHED": "Bara en publicerad revision kan låsas.",
+        "START_LIST_UNREADABLE": "Den sparade revisionen går inte att läsa. Lotta en ny."
+      },
+      "Overview": {
+        "Tabs": {
+          "Label": "Vyer av startlistan",
+          "Edit": "Översikt och ändringar",
+          "Intervals": "Per intervall",
+          "Classes": "Per klass"
+        },
+        "OnlyWarnings": "Endast med varning",
+        "Print": "Skriv ut",
+        "Summary": {
+          "Overloaded": "Överbelastade intervall: {{count}}",
+          "SameControl": "Samma första kontroll: {{count}}",
+          "Gaps": "Hål i rastret: {{count}}",
+          "Clubmates": "Klubbkamrater efter varandra: {{count}}",
+          "Clean": "Inga varningar"
+        },
+        "Warning": {
+          "Overloaded": "Överbelastad: {{count}} i fållan, gräns {{limit}}",
+          "SameControl": "Samma första kontroll {{control}}: {{classes}}",
+          "Gap": "Saknade intervall: {{count}}",
+          "Club": "Samma klubb som föregående löpare",
+          "Label": "Varning"
+        },
+        "ControlCourse": "bana",
+        "Intervals": {
+          "Title": "Startlista per intervall",
+          "Start": "Start {{name}}",
+          "Unnamed": "Huvudstart",
+          "Time": "Tid",
+          "Corridor": "Fålla",
+          "Count": "Antal",
+          "Competitors": "Löpare",
+          "FirstControl": "Första kontroll",
+          "Busiest": "Mest belastade intervallet i fålla {{corridor}}: {{count}} kl. {{time}}",
+          "Vacant": "ledig plats",
+          "Empty": "Ingen startar.",
+          "NoMatch": "Inget intervall med varning."
+        },
+        "Classes": {
+          "Title": "Startlista per klass",
+          "Interval": "intervall {{value}} min",
+          "Time": "Tid",
+          "Name": "Namn",
+          "Club": "Klubb",
+          "Corridor": "Fålla",
+          "Control": "Första kontroll",
+          "Vacant": "ledig plats",
+          "GapRow": "Hål i rastret: {{count}} intervall saknas",
+          "Empty": "Ingen startar.",
+          "NoMatch": "Ingen klass med varning.",
+          "Starts": "{{count}} starter",
+          "DragHint": "Dra en rad till en annan löpare i samma klass för att byta starttider, eller till en ledig plats för att flytta dit; den gamla tiden blir en ledig plats."
+        },
+        "Sheet": {
+          "Intervals": "Startlista per intervall",
+          "Classes": "Startlista per klass",
+          "Revision": "Revision {{revision}}",
+          "Draft": "Utkast, ej publicerat"
+        }
+      },
+      "CodeHelp": {
+        "START_CLUB_ADJACENT": "Två löpare från samma klubb startar efter varandra i klassen. Arrangörer brukar skilja klubbkamrater åt så att de inte följer varandra på banan.",
+        "START_CORRIDOR_OVERLOADED": "Fler löpare startar i fållan i ett intervall än gränsen tillåter. Höj gränsen eller flytta starter till en annan tid eller fålla.",
+        "START_SAME_FIRST_CONTROL": "Löpare i olika klasser startar samtidigt mot samma första kontroll vid en start. Reglerna och praxis avråder eftersom de kan följa varandra. Dela upp klasserna i tid.",
+        "START_CLASS_GAP": "Ett multipel av intervallet saknas mellan två starter i klassen, så rastret är brutet. Första starten efter hålet är markerad. Stäng hålet genom att flytta följande starter eller reservera platsen som ledig.",
+        "START_SAME_TIME_IN_CLASS": "Två löpare i en klass har samma starttid. Det blockerar publicering; flytta en av dem.",
+        "START_SHARED_COURSE_GAP": "Klasser på samma bana startar tätare än reglerna tillåter (CZ 10.2). Flytta isär starterna.",
+        "START_UNEQUAL_INTERVAL": "Intervallen mellan starterna i klassen är inte lika.",
+        "START_INTERVAL_TOO_SHORT": "Intervallet är kortare än reglerna för denna tävlingsnivå tillåter.",
+        "START_OUTSIDE_WINDOW": "Starten ligger utanför klassens startfönster.",
+        "START_IN_BLOCKED_SLOT": "Starten hamnar i en blockerad tidsperiod.",
+        "START_BEFORE_ZERO_TIME": "Starten ligger före tävlingens nolltid.",
+        "START_MISSING_START_TIME": "Löparen saknar starttid. Placera hen på en ledig plats eller ange en tid; publicering är blockerad tills dess.",
+        "COMPLIANCE_NOT_CLAIMED": "Tävlingsnivån eller regelverket stöder inget intyg om överensstämmelse, så lottningen redovisas inte som regelenlig. Det blockerar inte publicering."
+      }
     }
   },
   "Organisms": {
@@ -2472,7 +3978,8 @@
       "Menu": "Meny",
       "MenuDescription": "Huvudnavigering och kontoåtgärder.",
       "MainNavigation": "Huvudnavigering",
-      "Home": "OFeed startsida"
+      "Home": "OFeed startsida",
+      "Organizer": "Arrangör"
     },
     "DragDrop": {
       "UploadIofXml": {
@@ -2800,7 +4307,7 @@
     "Competitors": "Deltagare",
     "Categories": "Anmälningar per klass",
     "Class": "Klass",
-    "RaceDay": "Tävlingsdagens detaljer",
+    "EventDay": "Tävlingsdagens detaljer",
     "ReceivedAt": "Mottagen",
     "Competitor": "Deltagare",
     "Club": "Klubb",
@@ -2816,20 +4323,20 @@
     "FinanceWholeOrders": "Ekonomin omfattar hela beställningar med den valda klassen, inklusive övriga deltagare.",
     "ReceiptNote": "Mottagna betalningar bygger på kvitton. Äldre betalmarkeringar utan kvitto visas separat. Avbrutna och avvisade beställningar ingår inte i summorna.",
     "StartTime": "Evenemangets start",
-    "RaceDayNote": "Ackumulerade deltagaranmälningar under tävlingsdagen; tider i evenemangets tidszon.",
-    "NoRaceDayEntries": "Inga anmälningar för detta urval på tävlingsdagen.",
+    "EventDayNote": "Ackumulerade deltagaranmälningar under tävlingsdagen; tider i evenemangets tidszon.",
+    "NoEventDayEntries": "Inga anmälningar för detta urval på tävlingsdagen.",
     "EntryList": "Anmälningslista",
     "PriceNote": "Priset inkluderar brickhyra och fördelad kampanjrabatt. Betalstatus gäller hela beställningen.",
     "Partial": "Delvis",
     "Previous": "Föregående",
     "Next": "Nästa",
-    "HiddenAfterRace": "Anmälningar dolda efter den valda perioden",
-    "UntilRace": "Till tävlingsdagen eller idag",
+    "HiddenAfterEvent": "Anmälningar dolda efter den valda perioden",
+    "UntilEvent": "Till tävlingsdagen eller idag",
     "Location": "Plats",
     "Filters": "Period och omfattning",
     "PaymentReference": "Betalningsreferens",
-    "RaceStart": "Tävlingsstart",
-    "RaceStartNote": "Anmälningar till höger om markören togs emot efter tävlingsstarten. Tider i evenemangets tidszon."
+    "EventStart": "Tävlingsstart",
+    "EventStartNote": "Anmälningar till höger om markören togs emot efter tävlingsstarten. Tider i evenemangets tidszon."
   },
   "Notifications": {
     "Title": "Aviseringar",
@@ -2940,5 +4447,52 @@
     "AresHint": "Sök på organisationsnamn eller ange ett tjeckiskt företags-ID med åtta siffror.",
     "AresResults": "Organisationer i ARES",
     "CountriesFailed": "Kunde inte läsa in länder. Ladda om sidan."
+  },
+  "Organizer": {
+    "Roles": {
+      "Organization": {
+        "OWNER": "Ägare",
+        "ADMINISTRATOR": "Administratör",
+        "EVENT_MANAGER": "Tävlingsansvarig",
+        "FINANCE_MANAGER": "Ekonomiansvarig",
+        "MEMBER": "Medlem"
+      },
+      "Event": {
+        "OWNER": "Tävlingens ägare",
+        "EVENT_DIRECTOR": "Tävlingsledare",
+        "REFEREE": "Domare",
+        "TIMING": "Tidtagning",
+        "STARTER": "Startare",
+        "FINISH_OPERATOR": "Mål",
+        "EVENT_OFFICE": "Tävlingskansli",
+        "CASHDESK_OPERATOR": "Kassa",
+        "COURSE_SETTER": "Banläggare",
+        "COMMENTATOR": "Speaker",
+        "VIEWER": "Endast läsning"
+      }
+    },
+    "Kinds": {
+      "SPORTS_CLUB": "Idrottsförening",
+      "ORIENTEERING_CLUB": "Orienteringsklubb",
+      "FEDERATION": "Förbund",
+      "TIMING_COMPANY": "Tidtagningsföretag",
+      "EVENT_ORGANIZER": "Tävlingsarrangör",
+      "INFORMAL_GROUP": "Informell grupp"
+    },
+    "Precision": {
+      "SECONDS": "Hela sekunder",
+      "TENTHS": "Tiondels sekunder",
+      "HUNDREDTHS": "Hundradels sekunder"
+    },
+    "Invitation": {
+      "CreatedTitle": "Inbjudan skapad",
+      "ShownOnce": "Kopiera länken nu och skicka den till den inbjudna personen. Av säkerhetsskäl visas den bara en gång.",
+      "LinkLabel": "Inbjudningslänk",
+      "Copy": "Kopiera länk",
+      "Copied": "Kopierad",
+      "CopyFailed": "Länken kunde inte kopieras",
+      "ExpiresAt": "Giltig till {{date}}.",
+      "Dismiss": "Jag har kopierat länken"
+    }
   }
 }

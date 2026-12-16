@@ -20,6 +20,7 @@ import { createRoot } from 'react-dom/client';
 import { EventInsightsPage } from '../../src/pages/Event/Insights/EventInsightsPage';
 import { EventAnomalyInsightPage } from '../../src/pages/Event/Insights/EventAnomalyInsightPage';
 import i18n from '../../src/i18n/i18n';
+import { useAuthStore } from '../../src/stores/auth';
 import '../../src/index.css';
 
 const evidence: AnomalyFinding = {
@@ -159,6 +160,17 @@ const client = new ApolloClient({
           }
           if (operation.operationName === 'Event')
             observer.next({ data: { event } });
+          else if (operation.operationName === 'MyEventAccess')
+            observer.next({
+              data: {
+                myEventAccess: {
+                  eventId: 'fixture',
+                  organizationId: null,
+                  roles: [],
+                  permissions: [],
+                },
+              },
+            });
           else if (operation.operationName === 'EventAnomalyInsight')
             observer.next({ data: { eventAnomalyInsight: report } });
           else
@@ -173,6 +185,17 @@ const client = new ApolloClient({
       })
   ),
 });
+// The insights are open to the event author only.
+useAuthStore.setState({
+  token: 'fixture',
+  user: {
+    id: 7,
+    email: 'author@example.test',
+    firstname: 'Event',
+    lastname: 'Author',
+    role: 'USER',
+  },
+});
 const queryClient = new QueryClient();
 const root = createRootRoute({
   component: () => (
@@ -185,7 +208,7 @@ const root = createRootRoute({
 });
 const insights = createRoute({
   getParentRoute: () => root,
-  path: '/events/$eventId/insights',
+  path: '/events/$eventId/manage/insights',
   component: Outlet,
 });
 const catalog = createRoute({
@@ -207,7 +230,7 @@ const deepLink = new URLSearchParams(location.search).has('report');
 history.replaceState(
   null,
   '',
-  `/events/fixture/insights${deepLink ? '/anomalies' : '/'}`
+  `/events/fixture/manage/insights${deepLink ? '/anomalies' : '/'}`
 );
 const router = createRouter({
   routeTree: root.addChildren([

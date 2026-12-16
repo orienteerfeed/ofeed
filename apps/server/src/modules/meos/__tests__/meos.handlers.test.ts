@@ -65,6 +65,7 @@ const BINDING = {
     date: new Date('2024-06-15T00:00:00.000Z'),
     timezone: 'Europe/Prague',
     authorId: 11,
+    dataSource: null as string | null,
   },
 };
 
@@ -218,8 +219,40 @@ describe('POST /rest/v1/meos/mop', () => {
       select: {
         id: true,
         eventId: true,
-        event: { select: { id: true, date: true, timezone: true, authorId: true } },
+        event: {
+          select: { id: true, date: true, timezone: true, authorId: true, dataSource: true },
+        },
       },
+    });
+  });
+
+  it('refuses MeOS data when another system is the event data source', async () => {
+    mockPrisma.eventMeosBinding.findFirst.mockResolvedValue({
+      ...BINDING,
+      event: { ...BINDING.event, dataSource: 'QUICKEVENT' },
+    });
+    const app = buildApp();
+    const res = await post(app, COMPLETE_XML, { competition: '42', pwd: 'secret' });
+
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('status="ERROR"');
+    expect(processMopDocument).not.toHaveBeenCalled();
+  });
+
+  it('accepts MeOS data when MeOS is the event data source', async () => {
+    mockPrisma.eventMeosBinding.findFirst.mockResolvedValue({
+      ...BINDING,
+      event: { ...BINDING.event, dataSource: 'MEOS' },
+    });
+    const app = buildApp();
+    const res = await post(app, COMPLETE_XML, { competition: '42', pwd: 'secret' });
+
+    expect(await res.text()).toContain('status="OK"');
+    expect(processMopDocument).toHaveBeenCalledWith('cltestevt', expect.anything(), {
+      id: 'cltestevt',
+      date: BINDING.event.date,
+      timezone: 'Europe/Prague',
+      authorId: 11,
     });
   });
 

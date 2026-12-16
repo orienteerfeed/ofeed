@@ -2,13 +2,13 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { ClassesSettingsTab } from '@/pages/Event/Settings/ClassesSettingsTab';
 import {
-  ClassesSettingsTab,
-  CLASS_UPDATE,
   CLASS_DELETE,
+  CLASS_UPDATE,
   EVENT_CLASSES,
   LOAD_CLASS_DEFINITIONS_FROM_EXTERNAL_SYSTEM,
-} from '@/pages/Event/Settings/ClassesSettingsTab';
+} from '@/pages/Event/Settings/classes.gql';
 
 const t = ((key: string) => key) as never;
 
@@ -27,6 +27,7 @@ const baseClass = {
   lateEntryFeeDisabled: false,
   awardedPlaces: 3,
   startMode: null,
+  startName: null,
   startWindowFrom: null,
   startWindowTo: null,
   __typename: 'Class',
@@ -55,6 +56,38 @@ describe('ClassesSettingsTab', () => {
       '15'
     );
     expect(screen.getByLabelText('H21 maxNumberOfCompetitors')).toHaveValue(20);
+  });
+
+  it('offers adding and editing only with the data source OFeed', async () => {
+    const show = (dataSource: 'OFEED' | 'ORIS' | null) =>
+      render(
+        <MockedProvider mocks={[classesMock]}>
+          <ClassesSettingsTab
+            t={t}
+            eventId="event-1"
+            isRelay={false}
+            timezone="Europe/Prague"
+            dataSource={dataSource}
+          />
+        </MockedProvider>
+      );
+    const add = 'Pages.Event.Settings.Classes.Dialog.Add';
+    const hint = 'Pages.Event.Settings.Classes.SourceHint';
+
+    const oris = show('ORIS');
+    await screen.findByText('H21');
+    expect(screen.queryByRole('button', { name: add })).not.toBeInTheDocument();
+    expect(screen.queryByText(hint)).not.toBeInTheDocument();
+    oris.unmount();
+
+    const unset = show(null);
+    expect(await screen.findByText(hint)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: add })).not.toBeInTheDocument();
+    unset.unmount();
+
+    show('OFEED');
+    fireEvent.click(await screen.findByRole('button', { name: add }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('does not render team-size columns when not relay', async () => {
@@ -109,6 +142,42 @@ describe('ClassesSettingsTab', () => {
     // Value persists (no revert) only if the mutation matched the expected
     // variables and resolved successfully.
     await waitFor(() => expect(input).toHaveValue(25));
+  });
+
+  it('saves the trimmed start name of a class on blur', async () => {
+    const updateMock = {
+      request: {
+        query: CLASS_UPDATE,
+        variables: { input: { classId: 1, startName: 'Start B' } },
+      },
+      result: {
+        data: {
+          classUpdate: {
+            message: 'Class updated',
+            __typename: 'ResponseMessage',
+          },
+        },
+      },
+    };
+
+    render(
+      <MockedProvider mocks={[classesMock, updateMock]}>
+        <ClassesSettingsTab
+          t={t}
+          eventId="event-1"
+          isRelay={false}
+          timezone="Europe/Prague"
+        />
+      </MockedProvider>
+    );
+
+    const input = await screen.findByLabelText(
+      'Pages.Event.Settings.Classes.StartNameAria'
+    );
+    fireEvent.change(input, { target: { value: '  Start B ' } });
+    fireEvent.blur(input);
+
+    await waitFor(() => expect(input).toHaveValue('Start B'));
   });
 
   it('allows zero maxNumberOfCompetitors to close a class', async () => {

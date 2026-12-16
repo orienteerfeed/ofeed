@@ -53,6 +53,30 @@ describe('upload.handlers testing helpers', () => {
   });
 });
 
+describe('dataSourceRefusal (ADR 0022)', () => {
+  const { dataSourceRefusal } = parseXmlForTesting;
+
+  it('accepts start and result lists from QuickEvent, IOF XML or an unconfigured event', () => {
+    for (const source of ['QUICKEVENT', 'IOF_XML', null] as const) {
+      expect(dataSourceRefusal(source, ['StartList', 'ResultList'])).toBeNull();
+    }
+  });
+
+  it('refuses start and result lists when another system owns the event data', () => {
+    for (const source of ['ORIS', 'MEOS', 'OFEED'] as const) {
+      expect(dataSourceRefusal(source, ['ResultList'])).toMatchObject({
+        errorCode: 'DATA_SOURCE_MISMATCH',
+      });
+    }
+    expect(dataSourceRefusal('ORIS', ['StartList'])?.message).toMatch(/from ORIS/);
+  });
+
+  it('leaves course data to the course source lock', () => {
+    expect(dataSourceRefusal('ORIS', ['CourseData'])).toBeNull();
+    expect(dataSourceRefusal('MEOS', [null])).toBeNull();
+  });
+});
+
 describe('canUploadCourseData', () => {
   const status = (
     startListAvailable: boolean,

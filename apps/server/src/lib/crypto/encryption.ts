@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
 
 import env from '../../config/env.js';
 
@@ -165,3 +165,80 @@ export const decodeBase64 = (base64String: string): EncryptedPayload => {
 
   throw new Error('Invalid encrypted payload format');
 };
+
+// ─── Stored third-party secrets ────────────────────────────────────────────
+
+const STORED_SECRET_VERSION = 'v1';
+const STORED_SECRET_ALGORITHM = 'aes-256-gcm';
+const STORED_SECRET_KEY_ID_LENGTH = 8;
+
+/** Own key per purpose (HKDF, RFC 5869), so one leaked use does not open the other. */
+function deriveKey(masterKey: Buffer, info: string): Buffer {
+  return Buffer.from(hkdfSync('sha256', masterKey, Buffer.alloc(0), info, 32));
+}
+
+const storedSecretKey = deriveKey(secretKey, 'ofeed/stored-secret/v1/key');
+/** Not secret: tells which master key encrypted a value, e.g. after a rotation. */
+const storedSecretKeyId = deriveKey(secretKey, 'ofeed/stored-secret/v1/id')
+  .toString('hex')
+  .slice(0, STORED_SECRET_KEY_ID_LENGTH);
+
+/** The value was encrypted with another key, moved to another record or damaged. */
+export class StoredSecretUnreadableError extends Error {
+  constructor() {
+    super('The stored secret cannot be decrypted.');
+    this.name = 'StoredSecretUnreadableError';
+  }
+}
+
+/**
+ * Encrypts a third-party secret for the database: AES-256-GCM with a random
+ * 96-bit nonce. `context` names the owning record and is authenticated with
+ * the value, so a ciphertext copied to another record does not decrypt.
+ * Format: `v1.<key id>.<nonce>.<tag>.<ciphertext>` (base64url).
+ */
+export function encryptStoredSecret(value: string, context: string): string {
+  const iv = randomBytes(GCM_IV_LENGTH_BYTES);
+  const cipher = createCipheriv(STORED_SECRET_ALGORITHM, storedSecretKey, iv, {
+    authTagLength: GCM_TAG_LENGTH_BYTES,
+  });
+  cipher.setAAD(Buffer.from(`${STORED_SECRET_VERSION}:${context}`, 'utf8'));
+  const content = Buffer.concat([cipher.update(value, 'utf8'), cipher.final()]);
+  return [
+    STORED_SECRET_VERSION,
+    storedSecretKeyId,
+    ...[iv, cipher.getAuthTag(), content].map((part) => part.toString('base64url')),
+  ].join('.');
+}
+
+/** Throws {@link StoredSecretUnreadableError}; the message never holds the value. */
+export function decryptStoredSecret(stored: string, context: string): string {
+  const [version, keyId, iv, tag, content, ...rest] = stored.split('.');
+  if (
+    version !== STORED_SECRET_VERSION ||
+    keyId !== storedSecretKeyId ||
+    !iv ||
+    !tag ||
+    content === undefined ||
+    rest.length > 0
+  ) {
+    throw new StoredSecretUnreadableError();
+  }
+  try {
+    const decipher = createDecipheriv(
+      STORED_SECRET_ALGORITHM,
+      storedSecretKey,
+      Buffer.from(iv, 'base64url'),
+      { authTagLength: GCM_TAG_LENGTH_BYTES },
+    );
+    decipher.setAAD(Buffer.from(`${STORED_SECRET_VERSION}:${context}`, 'utf8'));
+    decipher.setAuthTag(Buffer.from(tag, 'base64url'));
+    return Buffer.concat([
+      decipher.update(Buffer.from(content, 'base64url')),
+      decipher.final(),
+    ]).toString('utf8');
+  } catch {
+    // The cause carries only OpenSSL text, but nothing useful either.
+    throw new StoredSecretUnreadableError();
+  }
+}

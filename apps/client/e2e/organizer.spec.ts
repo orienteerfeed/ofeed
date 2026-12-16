@@ -52,7 +52,7 @@ for (const viewport of viewports) {
       page,
     }) => {
       await signIn(page);
-      await page.goto(`/events/${EVENT_ID}/settings`);
+      await page.goto(`/events/${EVENT_ID}/manage/settings`);
       await expect(
         page.getByRole('heading', { level: 1, name: 'Event settings' })
       ).toBeVisible();
@@ -88,7 +88,7 @@ for (const viewport of viewports) {
 
     test('changelog report lists changes', async ({ page }) => {
       await signIn(page);
-      await page.goto(`/events/${EVENT_ID}/report`);
+      await page.goto(`/events/${EVENT_ID}/manage/report`);
       await expect(
         page.getByRole('heading', { level: 1, name: /Changelog report/ })
       ).toBeVisible();
@@ -99,7 +99,7 @@ for (const viewport of viewports) {
 
     test('insights overview links to every insight', async ({ page }) => {
       await signIn(page);
-      await page.goto(`/events/${EVENT_ID}/insights`);
+      await page.goto(`/events/${EVENT_ID}/manage/insights`);
       await expect(
         page.getByRole('heading', { level: 1, name: 'Insights' })
       ).toBeVisible();
@@ -108,6 +108,46 @@ for (const viewport of viewports) {
       ).toBeVisible();
       await expectNoHorizontalOverflow(page);
       await snapshot(page, `insights-${viewport.name}`);
+    });
+
+    test('the dashboard leads to the next step', async ({ page }) => {
+      await signIn(page);
+      await page.goto(`/events/${EVENT_ID}/manage`);
+      await expect(page.getByText('4 of 10 required steps done')).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: 'What to do and when' })
+      ).toBeVisible();
+      await page.getByRole('link', { name: /Draw and publish/ }).click();
+      await expect(page).toHaveURL(/\/manage\/start-list$/);
+    });
+
+    test('every management page keeps the event sidebar', async ({ page }) => {
+      await signIn(page);
+      for (const [path, section] of [
+        ['manage', 'Dashboard'],
+        ['entries', 'Entries'],
+        ['manage/start-list', 'Start lists'],
+        ['manage/office', 'Event office'],
+        ['manage/readout', 'Readout'],
+        ['manage/insights', 'Insights'],
+        ['manage/insights/devices', 'Devices'],
+        ['manage/insights/payments', 'Payments'],
+        ['manage/insights/anomalies', 'Anomalies'],
+        ['manage/insights/cards', 'Timing-card check'],
+        ['manage/insights/entries', 'Entries over time'],
+        ['manage/reports', 'Reports'],
+        ['manage/report', 'Change log'],
+        ['manage/settings', 'Event settings'],
+      ] as const) {
+        await page.goto(`/events/${EVENT_ID}/${path}`);
+        await expect(
+          page
+            .getByRole('navigation', { name: 'Organizer sections' })
+            .getByRole('link', { name: section, exact: true })
+        ).toHaveAttribute('aria-current', 'page');
+        await expectNoHorizontalOverflow(page);
+        await snapshot(page, `${path.replace('/', '-')}-${viewport.name}`);
+      }
     });
 
     test('admin dashboard shows the sidebar, KPIs and recent data', async ({
@@ -172,4 +212,33 @@ test('admin dashboard renders in the dark theme', async ({ page }) => {
     page.getByRole('heading', { level: 1, name: 'Administration overview' })
   ).toBeVisible();
   await snapshot(page, 'admin-dark');
+});
+
+test.describe('management routes', () => {
+  test('old links move under /manage and keep query and hash', async ({
+    page,
+  }) => {
+    await signIn(page);
+    for (const [from, to] of [
+      [`settings?tab=source`, `manage/settings?tab=source`],
+      [`start-list?revision=2`, `manage/start-list?revision=2`],
+      [`insights/payments`, `manage/insights/payments`],
+      [`reports#top`, `manage/reports#top`],
+    ] as const) {
+      await page.goto(`/events/${EVENT_ID}/${from}`);
+      await expect(page).toHaveURL(`/events/${EVENT_ID}/${to}`);
+      await expect(
+        page.getByRole('navigation', { name: 'Organizer sections' })
+      ).toBeVisible();
+    }
+  });
+
+  test('an unknown page below the event is not found', async ({ page }) => {
+    await signIn(page);
+    await page.goto(`/events/${EVENT_ID}/nothing-here`);
+    await expect(page).toHaveURL(`/events/${EVENT_ID}/nothing-here`);
+    await expect(
+      page.getByRole('navigation', { name: 'Organizer sections' })
+    ).toHaveCount(0);
+  });
 });

@@ -59,7 +59,6 @@ const event = {
   defaultStartMode: 'StartList',
   currency: 'CZK',
   relay: false,
-  hundredthPrecision: false,
   published: true,
   eventPassword: null,
   meosEventBindings: [],
@@ -80,6 +79,7 @@ const classes = Array.from({ length: 20 }, (_, index) => ({
   lateEntryFeeDisabled: false,
   awardedPlaces: 3,
   startMode: null,
+  startName: null,
   startWindowFrom: null,
   startWindowTo: null,
 }));
@@ -112,10 +112,10 @@ const root = createRootRoute({
 });
 const settings = createRoute({
   getParentRoute: () => root,
-  path: '/events/$eventId/settings',
+  path: '/events/$eventId/manage/settings',
   component: EventSettingsPage,
 });
-history.replaceState(null, '', '/events/fixture/settings?tab=classes');
+history.replaceState(null, '', '/events/fixture/manage/settings?tab=classes');
 const router = createRouter({ routeTree: root.addChildren([settings]) });
 void i18n
   .changeLanguage('cs')

@@ -1,16 +1,26 @@
 import { EventDeviceSettingsPanel } from '../Insights/EventDeviceInsightPage';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
+import { canPublishLiveResults } from '@repo/event-core';
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { AlertCircle, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { BackLink, Tabs } from '../../../components/molecules';
+import { Tabs } from '../../../components/molecules';
 import { useAuth } from '../../../hooks/useAuth';
+import { useEventAccess } from '../../../hooks/useEventAccess';
 import { NotAuthorizedPage } from '../../../pages';
-import { MainPageLayout } from '../../../templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { Event, EventFormData, StartMode } from '../../../types';
 import { ClassesSettingsTab } from './ClassesSettingsTab';
+import { CoursesSettingsTab } from './CoursesSettingsTab';
+import { EventCashdeskCard } from './EventCashdeskCard';
+import { EventDataSourceCard } from './EventDataSourceCard';
+import { EventIntegrationsTab } from './EventIntegrationsTab';
+import { EventIofExportCard } from './EventIofExportCard';
+import { EventStaffSettingsTab } from './EventStaffSettingsTab';
+import { EventTimingPrecisionCard } from './EventTimingPrecisionCard';
+import { ExternalSyncTab } from './ExternalSyncTab';
 import { EventVisibilityCard } from './EventVisibilityCard';
 import { FilesSettingsTab } from './FilesSettingsTab';
 import { GeneralSettingsTab } from './GeneralSettingsTab';
@@ -42,6 +52,7 @@ export const GET_EVENT = gql`
       discipline
       externalSource
       externalEventId
+      dataSource
       entriesOpenAt
       entriesCloseAt
       splitPublicationMode
@@ -54,7 +65,6 @@ export const GET_EVENT = gql`
       defaultStartMode
       currency
       relay
-      hundredthPrecision
       published
       authorId
       classes {
@@ -74,27 +84,64 @@ export const GET_EVENT = gql`
 
 export const EventSettingsPage = () => {
   const { t } = useTranslation();
-  const { eventId } = useParams({ from: '/events/$eventId/settings' });
+  const { eventId } = useParams({ from: '/events/$eventId/manage/settings' });
   const { user, isAdmin } = useAuth();
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
-  const activeTab =
-    search.tab === 'classes'
-      ? 'classes'
-      : search.tab === 'devices'
-        ? 'devices'
-        : search.tab === 'services'
-          ? 'services'
-          : search.tab === 'files'
-            ? 'files'
-            : 'general';
+  const access = useEventAccess(eventId);
 
   const [password, setPassword] = useState<string>('');
   const [expiresAt, setExpiresAt] = useState<string | undefined>(undefined);
 
+  // `errorPolicy: 'all'` keeps the event for staff without owner access:
+  // `eventPassword` is owner-only and fails as a field error for them.
   const { loading, error, data, refetch } = useQuery<EventData>(GET_EVENT, {
     variables: { eventId },
+    errorPolicy: 'all',
   });
+
+  const hasEventOwnerAccess =
+    !!data?.event &&
+    (user?.id === data.event.authorId ||
+      isAdmin() ||
+      access.roles.includes('OWNER'));
+  const canSeeTeam = access.can('event.members.read');
+  const canSeeTiming = access.can('event.read');
+  const orisEventId =
+    data?.event?.externalSource === 'ORIS'
+      ? (data.event.externalEventId ?? null)
+      : null;
+  // ADR 0022: ORIS synchronization only when ORIS is the chosen data source;
+  // a QuickEvent event takes ORIS entries through QuickEvent.
+  const canSeeSync =
+    orisEventId !== null &&
+    data?.event?.dataSource === 'ORIS' &&
+    access.can('event.integrations.manage');
+  // ADR 0030: timing software publishes its results itself.
+  const canSeeIntegrations =
+    canPublishLiveResults(data?.event?.dataSource ?? null) &&
+    access.can('event.integrations.manage');
+  // Other sources own their courses; OFeed lets the organizer edit them.
+  const canEditCourses = data?.event?.dataSource === 'OFEED';
+  const ownerTabs = [
+    'general',
+    'files',
+    'classes',
+    ...(canEditCourses ? ['courses'] : []),
+    'devices',
+    'services',
+  ];
+  const availableTabs = [
+    ...(hasEventOwnerAccess ? ownerTabs : []),
+    ...(canSeeTeam ? ['team'] : []),
+    ...(canSeeTiming ? ['timing', 'source'] : []),
+    ...(canSeeSync ? ['sync'] : []),
+    ...(canSeeIntegrations ? ['integrations'] : []),
+  ];
+  const activeTab =
+    search.tab && availableTabs.includes(search.tab)
+      ? search.tab
+      : (availableTabs[0] ?? 'general');
 
   const handleTabChange = (tabValue: string) => {
     if (tabValue === activeTab) {
@@ -102,7 +149,7 @@ export const EventSettingsPage = () => {
     }
 
     navigate({
-      to: `/events/${eventId}/settings`,
+      to: `/events/${eventId}/manage/settings`,
       search: { tab: tabValue },
       replace: true,
     });
@@ -150,7 +197,6 @@ export const EventSettingsPage = () => {
         ranking: data.event.ranking || false,
         coefRanking: data.event.coefRanking,
         relay: data.event.relay || false,
-        hundredthPrecision: data.event.hundredthPrecision || false,
         published: data.event.published || false,
         ...(data.event.externalSource
           ? { externalSource: data.event.externalSource }
@@ -161,9 +207,9 @@ export const EventSettingsPage = () => {
       }
     : null;
 
-  if (loading && !data) {
+  if ((loading && !data) || (access.loading && !hasEventOwnerAccess)) {
     return (
-      <MainPageLayout t={t}>
+      <EventManageLayout eventId={eventId} active="settings">
         <div
           role="status"
           className="flex min-h-[60vh] items-center justify-center"
@@ -178,14 +224,14 @@ export const EventSettingsPage = () => {
             </p>
           </div>
         </div>
-      </MainPageLayout>
+      </EventManageLayout>
     );
   }
 
-  if (error) {
+  if (error && !data?.event) {
     return (
-      <MainPageLayout t={t}>
-        <div className="container mx-auto px-4 py-8">
+      <EventManageLayout eventId={eventId} active="settings">
+        <div>
           <div
             role="alert"
             className="mx-auto flex max-w-xl items-start gap-3 rounded-xl border border-error/50 bg-raised p-4 text-ink"
@@ -201,22 +247,18 @@ export const EventSettingsPage = () => {
             </p>
           </div>
         </div>
-      </MainPageLayout>
+      </EventManageLayout>
     );
   }
 
-  const hasEventOwnerAccess =
-    !!data?.event && (user?.id === data.event.authorId || isAdmin());
-
-  if (!data?.event || !hasEventOwnerAccess) {
+  if (!data?.event || availableTabs.length === 0) {
     return <NotAuthorizedPage area="event" />;
   }
 
   return (
-    <MainPageLayout t={t}>
-      <div className="container mx-auto px-4 py-6 lg:py-8">
+    <EventManageLayout eventId={eventId} active="settings">
+      <div>
         <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:gap-8">
-          <BackLink to={`/events/${eventId}`} />
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -226,83 +268,196 @@ export const EventSettingsPage = () => {
                 {data.event.name}
               </p>
             </div>
-            <div className="sm:ml-auto">
-              <EventVisibilityCard
-                t={t}
-                eventId={eventId}
-                isPublished={data.event.published}
-                onUpdated={async () => {
-                  await refetch();
-                }}
-              />
-            </div>
+            {hasEventOwnerAccess ? (
+              <div className="sm:ml-auto">
+                <EventVisibilityCard
+                  t={t}
+                  eventId={eventId}
+                  isPublished={data.event.published}
+                  onUpdated={async () => {
+                    await refetch();
+                  }}
+                />
+              </div>
+            ) : null}
           </div>
 
           <Tabs
             tabs={[
-              {
-                value: 'general',
-                label: t('Pages.Event.Settings.Tabs.General'),
-              },
-              {
-                value: 'files',
-                label: t('Pages.Event.Settings.Tabs.Files'),
-              },
-              {
-                value: 'classes',
-                label: t('Pages.Event.Settings.Tabs.Classes'),
-              },
-              {
-                value: 'devices',
-                label: t('Pages.Event.Settings.Tabs.Devices'),
-              },
-              {
-                value: 'services',
-                label: t('Pages.Event.Settings.Tabs.Services'),
-              },
+              ...(hasEventOwnerAccess
+                ? [
+                    {
+                      value: 'general',
+                      label: t('Pages.Event.Settings.Tabs.General'),
+                    },
+                    {
+                      value: 'files',
+                      label: t('Pages.Event.Settings.Tabs.Files'),
+                    },
+                    {
+                      value: 'classes',
+                      label: t('Pages.Event.Settings.Tabs.Classes'),
+                    },
+                    ...(canEditCourses
+                      ? [
+                          {
+                            value: 'courses',
+                            label: t('Pages.Event.Settings.Tabs.Courses'),
+                          },
+                        ]
+                      : []),
+                    {
+                      value: 'devices',
+                      label: t('Pages.Event.Settings.Tabs.Devices'),
+                    },
+                    {
+                      value: 'services',
+                      label: t('Pages.Event.Settings.Tabs.Services'),
+                    },
+                  ]
+                : []),
+              ...(canSeeTeam
+                ? [
+                    {
+                      value: 'team',
+                      label: t('Pages.Event.Settings.Tabs.Team'),
+                    },
+                  ]
+                : []),
+              ...(canSeeTiming
+                ? [
+                    {
+                      value: 'timing',
+                      label: t('Pages.Event.Settings.Tabs.Timing'),
+                    },
+                    {
+                      value: 'source',
+                      label: t('Pages.Event.Settings.Tabs.DataSource'),
+                    },
+                  ]
+                : []),
+              ...(canSeeSync
+                ? [
+                    {
+                      value: 'sync',
+                      label: t('Pages.Event.Settings.Tabs.Sync'),
+                    },
+                  ]
+                : []),
+              ...(canSeeIntegrations
+                ? [
+                    {
+                      value: 'integrations',
+                      label: t('Pages.Event.Settings.Tabs.Integrations'),
+                    },
+                  ]
+                : []),
             ]}
             value={activeTab}
             onValueChange={handleTabChange}
             className="min-w-0 max-w-full space-y-6"
-            listClassName="grid w-full grid-cols-5 max-w-2xl"
-            triggerClassName="min-w-0 px-1 text-xs sm:px-3 sm:text-sm"
+            listClassName="flex h-auto w-max max-w-full justify-start overflow-x-auto [scrollbar-width:thin]"
+            triggerClassName="shrink-0 px-2 text-xs sm:px-3 sm:text-sm"
             contentClassName="min-w-0 max-w-full"
           >
-            <GeneralSettingsTab
-              key="general"
-              t={t}
-              eventId={eventId}
-              event={data.event}
-              initialData={initialData}
-              password={password}
-              expiresAt={expiresAt}
-              onPasswordUpdate={setPassword}
-              onEventDataDeleted={handleEventDataDeleted}
-              refetch={refetch}
-            />
-            <FilesSettingsTab key="files" t={t} eventId={eventId} />
-            <ClassesSettingsTab
-              key="classes"
-              t={t}
-              eventId={eventId}
-              isRelay={data.event.relay ?? false}
-              timezone={data.event.timezone || 'UTC'}
-              externalSource={data.event.externalSource ?? null}
-              externalEventId={data.event.externalEventId ?? null}
-            />
-            <EventDeviceSettingsPanel key="devices" eventId={eventId} />
-            <ServicesSettingsTab
-              key="services"
-              t={t}
-              eventId={eventId}
-              event={data.event}
-              onUpdated={async () => {
-                await refetch();
-              }}
-            />
+            {[
+              ...(hasEventOwnerAccess
+                ? [
+                    <GeneralSettingsTab
+                      key="general"
+                      t={t}
+                      eventId={eventId}
+                      event={data.event}
+                      initialData={initialData}
+                      password={password}
+                      expiresAt={expiresAt}
+                      onPasswordUpdate={setPassword}
+                      onEventDataDeleted={handleEventDataDeleted}
+                      refetch={refetch}
+                    />,
+                    <FilesSettingsTab key="files" t={t} eventId={eventId} />,
+                    <ClassesSettingsTab
+                      key="classes"
+                      t={t}
+                      eventId={eventId}
+                      isRelay={data.event.relay ?? false}
+                      timezone={data.event.timezone || 'UTC'}
+                      externalSource={data.event.externalSource ?? null}
+                      externalEventId={data.event.externalEventId ?? null}
+                      dataSource={data.event.dataSource ?? null}
+                    />,
+                    ...(canEditCourses
+                      ? [<CoursesSettingsTab key="courses" eventId={eventId} />]
+                      : []),
+                    <EventDeviceSettingsPanel
+                      key="devices"
+                      eventId={eventId}
+                    />,
+                    <ServicesSettingsTab
+                      key="services"
+                      t={t}
+                      eventId={eventId}
+                      event={data.event}
+                      onUpdated={async () => {
+                        await refetch();
+                      }}
+                    />,
+                  ]
+                : []),
+              ...(canSeeTeam
+                ? [
+                    <div key="team" className="space-y-6">
+                      <EventStaffSettingsTab
+                        eventId={eventId}
+                        access={access}
+                      />
+                      {access.can('payments.read') && (
+                        <EventCashdeskCard
+                          eventId={eventId}
+                          canUpdate={access.can('payments.refund')}
+                        />
+                      )}
+                    </div>,
+                  ]
+                : []),
+              ...(canSeeTiming
+                ? [
+                    <EventTimingPrecisionCard
+                      key="timing"
+                      eventId={eventId}
+                      canUpdate={access.can('event.update')}
+                    />,
+                    <div key="source" className="space-y-6">
+                      <EventDataSourceCard
+                        eventId={eventId}
+                        canUpdate={access.can('event.integrations.manage')}
+                        onChanged={() => refetch()}
+                      />
+                      <EventIofExportCard eventId={eventId} can={access.can} />
+                    </div>,
+                  ]
+                : []),
+              ...(canSeeSync && orisEventId
+                ? [
+                    <ExternalSyncTab
+                      key="sync"
+                      eventId={eventId}
+                      externalEventId={orisEventId}
+                    />,
+                  ]
+                : []),
+              ...(canSeeIntegrations
+                ? [
+                    <EventIntegrationsTab
+                      key="integrations"
+                      eventId={eventId}
+                    />,
+                  ]
+                : []),
+            ]}
           </Tabs>
         </div>
       </div>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 };

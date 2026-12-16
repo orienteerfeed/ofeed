@@ -1,7 +1,7 @@
 import type { ClubListItem, RegistrationLookupItem } from '@repo/shared';
 import { useField } from '@tanstack/react-form';
 import { Loader2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { AnyReactFormApi } from '@/components/organisms';
@@ -83,6 +83,7 @@ export function RegistrationAutocomplete({
   onMatch,
 }: RegistrationAutocompleteProps) {
   const { t } = useTranslation();
+  const id = useId();
   const field = useField({ name: 'registration', form });
   const [isFocused, setIsFocused] = useState(false);
   const lastAppliedRef = useRef<string | null>(null);
@@ -104,6 +105,7 @@ export function RegistrationAutocomplete({
     <div className="relative">
       <InputWithHelper
         type="text"
+        id={id}
         name="registration"
         label={label}
         placeholder={placeholder}
@@ -158,6 +160,7 @@ interface ClubAutocompleteProps {
 /** Free-text club search backed by the server-cached ORIS club directory. */
 export function ClubAutocomplete({ form, label }: ClubAutocompleteProps) {
   const { t } = useTranslation();
+  const id = useId();
   const field = useField({ name: 'organisation', form });
   const [isFocused, setIsFocused] = useState(false);
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -178,6 +181,7 @@ export function ClubAutocomplete({ form, label }: ClubAutocompleteProps) {
     <div className="relative">
       <InputWithHelper
         type="text"
+        id={id}
         name="organisation"
         label={label}
         value={value}

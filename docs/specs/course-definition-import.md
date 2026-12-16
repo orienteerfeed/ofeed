@@ -92,4 +92,6 @@ Nejednoznačné propojení na mapu se neodhaduje. Dříve nahraný soubor lze
 poslat znovu, aby se souřadnice doplnily; další identický upload se přeskočí.
 Vlastnictví zdroje, změny kategorií i tratí se zapisují společně;
 chybný import nezanechá částečný zápis ani zámek zdroje.
+Alternativní kódy kontrol se při novém nahrání zachovají podle kódu kontroly,
+ostatní [ruční úpravy tratí](course-management.md) soubor přepíše.
 Ostatní podmínky a chování dosavadního IOF uploadu zůstávají beze změny.

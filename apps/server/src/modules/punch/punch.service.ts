@@ -4,8 +4,15 @@ import type { Punch, PunchReceipt, ResultStatus } from '../../generated/prisma/c
 import { resolveEffectiveStartMode } from '@repo/shared';
 import { AuthzError, requireEventOwnerOrAdmin, type AuthzAuthContext } from '../../utils/authz.js';
 import { requiresStartSlot } from '../class/class.capacity.js';
+import { controlCodeOf, loadControlAliases, type ControlAliases } from '../course/control-codes.js';
 import { detectCompetitorChanges } from '../competitor/competitor-change.helpers.js';
 import { createCompetitorProtocolEntries } from '../competitor/competitor-change.service.js';
+import {
+  evaluateCardPunches,
+  evaluatePunchesIn,
+  loadReadoutContexts,
+  EFFECTIVE_READOUT_STATUSES,
+} from '../operations/readout-result.js';
 import {
   deleteMatchingStartSlotVacancy,
   restoreStartSlotVacancy,
@@ -53,6 +60,7 @@ async function projectCompetitor(
   eventId: string,
   competitorId: number,
   changes: PunchChanges,
+  aliases: ControlAliases,
 ): Promise<void> {
   const competitor = await tx.competitor.findUniqueOrThrow({
     where: { id: competitorId },
@@ -74,14 +82,23 @@ async function projectCompetitor(
   const finishTime = finishPunch?.punchTime ?? competitor.finishTime;
   const time = finishTime ? elapsedSeconds(finishTime, startTime) : competitor.time;
   let status: ResultStatus = competitor.status;
-  // NotCompeting is an organiser decision; finish punches still record times but never reclassify it.
-  if (
-    status !== 'NotCompeting' &&
-    finishPunch &&
-    finishPunch.appliedSource !== preferredReceipt(finishPunch).source
-  ) {
-    if (preferredReceipt(finishPunch).source === 'READOUT') status = 'OK';
-    else if (['Inactive', 'Active', 'Finished'].includes(status)) status = 'Finished';
+  // Finish punches always record times, but the status follows only a new
+  // finish observation: a card readout evaluates the run like a web readout
+  // (course, ruleset, decisions; organiser statuses such as NotCompeting or
+  // Disqualified are kept), a radio punch only marks the finish as awaiting readout.
+  if (finishPunch && finishPunch.appliedSource !== preferredReceipt(finishPunch).source) {
+    if (preferredReceipt(finishPunch).source === 'READOUT') {
+      const evaluation = await evaluateCardPunches(tx, {
+        eventId,
+        competitorId,
+        start: startPunch?.punchTime ?? null,
+        finish: finishPunch.punchTime,
+        punches,
+      });
+      if (evaluation) status = evaluation.status;
+    } else if (['Inactive', 'Active', 'Finished'].includes(status)) {
+      status = 'Finished';
+    }
   }
   const data = { startTime, finishTime, time, status };
   const fieldChanges = detectCompetitorChanges(competitor, data);
@@ -90,6 +107,8 @@ async function projectCompetitor(
     const receipt = preferredReceipt(punch);
     if (punch.controlCode > 0) {
       const splitTime = elapsedSeconds(punch.punchTime, startTime);
+      // Splits carry the code of the control, whichever unit was punched.
+      const controlCode = controlCodeOf(aliases, punch.controlCode);
       const split = punch.splitId
         ? await tx.split.findUnique({ where: { id: punch.splitId } })
         : null;
@@ -101,7 +120,7 @@ async function projectCompetitor(
             : await tx.split.findFirst({
                 where: {
                   competitorId,
-                  controlCode: punch.controlCode,
+                  controlCode,
                   time: splitTime,
                   punch: null,
                 },
@@ -110,12 +129,15 @@ async function projectCompetitor(
         const created =
           represented ??
           (await tx.split.create({
-            data: { competitorId, controlCode: punch.controlCode, time: splitTime },
+            data: { competitorId, controlCode, time: splitTime },
           }));
         await tx.punch.update({ where: { id: punch.id }, data: { splitId: created.id } });
         changed = true;
-      } else if (split.time !== splitTime) {
-        await tx.split.update({ where: { id: split.id }, data: { time: splitTime } });
+      } else if (split.time !== splitTime || split.controlCode !== controlCode) {
+        await tx.split.update({
+          where: { id: split.id },
+          data: { controlCode, time: splitTime },
+        });
         changed = true;
       }
     }
@@ -198,6 +220,7 @@ export async function reconcileEventPunches(
     ? [...new Set(scope.cards.filter((card): card is number => card != null))]
     : undefined;
   const competitorIds = scope?.competitorIds ?? [];
+  let aliases: ControlAliases | undefined;
   // A start can make another pending punch match. Continue until no assignment changes.
   for (;;) {
     const pending = await tx.punch.findMany({
@@ -234,9 +257,117 @@ export async function reconcileEventPunches(
       select: { competitorId: true },
     });
     for (const { competitorId } of active) {
-      if (competitorId !== null) await projectCompetitor(tx, eventId, competitorId, changes);
+      if (competitorId === null) continue;
+      aliases ??= await loadControlAliases(tx, eventId);
+      await projectCompetitor(tx, eventId, competitorId, changes, aliases);
     }
     if (assignments === 0 || assignments === pending.length) break;
+  }
+  return changes;
+}
+
+/**
+ * Runs a change of courses or control codes and brings the projections of the
+ * punch ledger up to date: splits carry the code of the control, and a status
+ * evaluated from delivered card punches is written again when it differs. A
+ * status corrected by hand stays when the change does not affect that run.
+ * Competitors with a web readout are handled by `reevaluateReadoutsAfter`.
+ */
+export async function reevaluateCardPunchesAfter(
+  tx: PunchTx,
+  { eventId, actorId }: { eventId: string; actorId: number },
+  change: () => Promise<void>,
+): Promise<PunchChanges> {
+  const observations = await tx.punch.findMany({
+    where: {
+      eventId,
+      superseded: false,
+      competitorId: { not: null },
+      receipts: { some: { source: 'READOUT' } },
+    },
+    include: { receipts: { orderBy: { id: 'asc' } } },
+  });
+  const webReadouts = new Set(
+    observations.length === 0
+      ? []
+      : (
+          await tx.cardReadout.findMany({
+            where: {
+              eventId,
+              competitorId: { not: null },
+              status: { in: [...EFFECTIVE_READOUT_STATUSES] },
+            },
+            select: { competitorId: true },
+          })
+        ).map((row) => row.competitorId),
+  );
+  const cards = new Map<number, Observation[]>();
+  for (const punch of observations) {
+    if (punch.competitorId === null || webReadouts.has(punch.competitorId)) continue;
+    cards.set(punch.competitorId, [...(cards.get(punch.competitorId) ?? []), punch]);
+  }
+  const evaluate = async () => {
+    const contexts = await loadReadoutContexts(tx, eventId, [...cards.keys()]);
+    return new Map(
+      [...contexts].flatMap(([id, context]) => {
+        const punches = cards.get(id) ?? [];
+        const start = earliest(punches, 0)?.punchTime ?? null;
+        const finish = earliest(punches, -1, start ?? context.competitor.startTime);
+        if (!finish) return [];
+        const evaluation = evaluatePunchesIn(context, eventId, {
+          start,
+          finish: finish.punchTime,
+          punches,
+        });
+        return evaluation ? [[id, { context, evaluation }] as const] : [];
+      }),
+    );
+  };
+
+  const before = await evaluate();
+  await change();
+  const changes: PunchChanges = new Map();
+
+  const aliases = await loadControlAliases(tx, eventId);
+  const projected = await tx.punch.findMany({
+    where: { eventId, superseded: false, splitId: { not: null } },
+    select: {
+      controlCode: true,
+      split: {
+        select: {
+          id: true,
+          controlCode: true,
+          competitor: { select: { id: true, classId: true } },
+        },
+      },
+    },
+  });
+  for (const { controlCode, split } of projected) {
+    const code = controlCodeOf(aliases, controlCode);
+    if (!split || split.controlCode === code) continue;
+    await tx.split.update({ where: { id: split.id }, data: { controlCode: code } });
+    changes.set(split.competitor.id, split.competitor.classId);
+  }
+
+  for (const [competitorId, { context, evaluation }] of await evaluate()) {
+    const previous = before.get(competitorId)?.evaluation;
+    if (previous?.evaluatedStatus === evaluation.evaluatedStatus) continue;
+    const { competitor } = context;
+    const data = { status: evaluation.status };
+    const fieldChanges = detectCompetitorChanges(competitor, data);
+    if (fieldChanges.length === 0) continue;
+    await tx.competitor.update({
+      where: { id: competitorId },
+      data: { ...data, updatedAt: new Date() },
+    });
+    await createCompetitorProtocolEntries(tx, {
+      eventId,
+      competitorId,
+      authorId: actorId,
+      origin: 'FINISH',
+      changes: fieldChanges,
+    });
+    changes.set(competitorId, competitor.classId);
   }
   return changes;
 }

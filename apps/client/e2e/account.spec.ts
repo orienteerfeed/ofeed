@@ -425,9 +425,9 @@ test.describe('404 and 403 pages', () => {
   test('403 event area (organizer pages, dark)', async ({ page }) => {
     await page.setViewportSize(mobile);
     await mockApi(page, { ...signedIn, theme: 'dark' });
-    await page.goto('/events/e1/settings');
+    await page.goto('/events/e1/manage/settings');
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Prostor závodu' })
+      page.getByRole('heading', { level: 1, name: 'Prostor akce' })
     ).toBeVisible();
     await expect(page.getByTestId('control-flag')).toBeVisible();
     await expect(page.getByTestId('out-of-bounds-stripes')).toHaveCount(0);

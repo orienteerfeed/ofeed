@@ -11,6 +11,7 @@ import {
 import { Link, useNavigate } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
 import {
+  Building2,
   CalendarCheck,
   LogOut,
   Settings,
@@ -80,6 +81,15 @@ export const UserMenu = ({ user, t }: UserMenuProps) => {
           >
             <CalendarCheck className="mr-2 h-4 w-4" />
             <span>{t('Pages.Event.MyEvents')}</span>
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link
+            {...PATHNAMES.organizer()}
+            className="flex w-full cursor-pointer items-center"
+          >
+            <Building2 className="mr-2 h-4 w-4" />
+            <span>{t('Organisms.Navbar.Organizer')}</span>
           </Link>
         </DropdownMenuItem>
         {user.role === 'ADMIN' && (

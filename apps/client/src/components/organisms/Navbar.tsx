@@ -180,6 +180,16 @@ export function Navbar({ navLinks, t }: NavbarProps) {
                       </Link>
                     )
                   )}
+                  {isLoggedIn ? (
+                    <Link
+                      to="/organizer"
+                      className="flex items-center justify-between border-b border-line py-3 text-base font-semibold text-ink-muted"
+                      activeProps={{ className: 'text-ink' }}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {t('Organisms.Navbar.Organizer')}
+                    </Link>
+                  ) : null}
                 </nav>
                 <div className="flex items-center gap-1">
                   <LanguageSelector />

@@ -40,12 +40,15 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'cs' },
   }),
 }));
-vi.mock('@/templates/MainPageLayout', () => ({
-  MainPageLayout: ({ children }: { children: ReactNode }) => (
-    <main>{children}</main>
-  ),
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: ReactNode;
+  }) => <main data-section={active}>{children}</main>,
 }));
-vi.mock('@/components/molecules', () => ({ BackLink: () => null }));
 vi.mock('@/components/ui/dropdown-menu', () => ({
   DropdownMenu: ({ children }: { children: ReactNode }) => (
     <div>{children}</div>

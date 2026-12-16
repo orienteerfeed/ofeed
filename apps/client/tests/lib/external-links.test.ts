@@ -8,7 +8,7 @@ describe('external link helpers', () => {
       buildLocalizedDocsUrl('en', {
         baseUrl: 'https://docs.orienteerfeed.com/',
         defaultLanguage: 'en',
-      }),
+      })
     ).toBe('https://docs.orienteerfeed.com/');
   });
 
@@ -17,7 +17,7 @@ describe('external link helpers', () => {
       buildLocalizedDocsUrl('cs', {
         baseUrl: 'https://docs.orienteerfeed.com/',
         defaultLanguage: 'en',
-      }),
+      })
     ).toBe('https://docs.orienteerfeed.com/cs/');
   });
 
@@ -26,7 +26,7 @@ describe('external link helpers', () => {
       buildLocalizedDocsUrl('de', {
         baseUrl: 'https://docs.orienteerfeed.com/',
         defaultLanguage: 'en',
-      }),
+      })
     ).toBe('https://docs.orienteerfeed.com/');
   });
 
@@ -35,7 +35,7 @@ describe('external link helpers', () => {
       buildLocalizedDocsUrl('cs-CZ', {
         baseUrl: 'https://docs.orienteerfeed.com',
         defaultLanguage: 'en',
-      }),
+      })
     ).toBe('https://docs.orienteerfeed.com/cs/');
   });
 
@@ -44,7 +44,7 @@ describe('external link helpers', () => {
       buildLocalizedDocsUrl('cs', {
         baseUrl: 'https://docs.orienteerfeed.com/getting-started',
         defaultLanguage: 'en',
-      }),
+      })
     ).toBe('https://docs.orienteerfeed.com/cs/getting-started/');
   });
 });

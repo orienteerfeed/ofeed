@@ -133,9 +133,15 @@ async function ensureEventOwnerAccess(
     throw new AuthzError(settings.invalidBasicMessage, settings.invalidBasicStatus);
   }
 
+  // Explicit OWNER memberships (ADR 0019) take precedence over `authorId`, which
+  // stays the historical author. Events without owner memberships fall back to it.
+  const ownerMembers = {
+    where: { roles: { some: { role: 'OWNER' as const } } },
+    select: { userId: true },
+  };
   const select: Prisma.EventSelect = options.select
-    ? { ...options.select, authorId: true }
-    : { authorId: true };
+    ? { ...options.select, authorId: true, members: ownerMembers }
+    : { authorId: true, members: ownerMembers };
 
   const event = await prisma.event.findUnique({
     where: { id: normalizedEventId },
@@ -152,7 +158,13 @@ async function ensureEventOwnerAccess(
     throw new AuthzError(settings.unauthenticatedMessage, settings.unauthenticatedStatus);
   }
 
-  const isEventOwner = event.authorId !== null && userId !== null && event.authorId === userId;
+  const owners = Array.isArray(event.members)
+    ? (event.members as Array<{ userId: number }>).map((member) => member.userId)
+    : [];
+  const isEventOwner =
+    owners.length > 0
+      ? owners.includes(userId)
+      : event.authorId !== null && event.authorId === userId;
   const isAdmin = allowAdmin && auth.type === 'jwt' && role === ADMIN_ROLE;
 
   if (!isEventOwner && !isAdmin) {

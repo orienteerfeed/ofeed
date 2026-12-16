@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { Alert } from '@/components/organisms';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
 import { gql } from '@apollo/client';
@@ -35,8 +36,12 @@ type Competitor = Parameters<typeof buildSplitDuel>[0][number] & {
 const nameOf = ({ firstname, lastname }: Competitor) =>
   `${lastname} ${firstname}`.trim();
 
+/** Only competitors with at least one recorded split can be compared. */
+const hasSplits = (competitor: Competitor) =>
+  competitor.splits.some(split => split.time != null);
+
 export function SplitDuel({
-  competitors,
+  competitors: allCompetitors,
   courseCodes,
   classId,
   active,
@@ -48,6 +53,7 @@ export function SplitDuel({
 }) {
   const { t, i18n } = useTranslation();
   const isAuthenticated = useIsAuthenticated();
+  const competitors = allCompetitors.filter(hasSplits);
   const { data } = useQuery<{ mySplitDuelCompetitorId: number | null }>(
     MY_SPLIT_DUEL_COMPETITOR,
     {
@@ -89,6 +95,20 @@ export function SplitDuel({
       }),
     [i18n.resolvedLanguage]
   );
+
+  if (competitors.length === 0) {
+    return (
+      <Alert
+        severity="info"
+        variant="outlined"
+        title={t('Pages.Event.Alert.EventDataNotAvailableTitle')}
+      >
+        {t('Pages.Event.Alert.EventDataNotAvailableMessage', {
+          view: t('Pages.Event.Alert.ViewSplits'),
+        })}
+      </Alert>
+    );
+  }
 
   if (competitors.length < 2) {
     return (

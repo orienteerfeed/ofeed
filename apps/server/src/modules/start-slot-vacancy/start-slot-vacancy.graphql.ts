@@ -64,12 +64,20 @@ const EntryAvailabilityClassRef = builder
         type: StartModeRef,
         resolve: (cls) => cls.startMode as never,
       }),
+      startTimeRequired: t.exposeBoolean('startTimeRequired', {
+        description:
+          'Whether an entry must choose one of the slots. False for a StartList class that ' +
+          'OFeed has not drawn yet.',
+      }),
       fee: t.field({
         type: EntryAvailabilityFeeRef,
         nullable: true,
         resolve: (cls) => cls.fee,
       }),
       availableCount: t.exposeInt('availableCount'),
+      unlimited: t.exposeBoolean('unlimited', {
+        description: 'The class has no limit; availableCount is then only a large number.',
+      }),
       isFull: t.exposeBoolean('isFull'),
       slots: t.field({
         type: [EntryAvailabilitySlotRef],

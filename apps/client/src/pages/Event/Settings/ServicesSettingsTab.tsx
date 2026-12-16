@@ -580,7 +580,6 @@ export const ServicesSettingsTab = ({
           ranking: event.ranking,
           coefRanking: event.coefRanking,
           published: event.published,
-          hundredthPrecision: event.hundredthPrecision ?? false,
           externalSource: event.externalSource ?? undefined,
           externalEventId: event.externalEventId ?? undefined,
           entriesOpenAt: toApiDateTime(entriesOpenAt),

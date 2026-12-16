@@ -40,15 +40,9 @@ export type EventResultsStatus = 'NONE' | 'LIVE' | 'UNOFFICIAL' | 'OFFICIAL';
 export type EventEntriesStatus = 'CLOSED' | 'OPEN';
 export type EventOfficialResultsSource = 'ORIS' | 'EVENTOR' | 'LOCAL';
 export type SplitPublicationMode =
-  | 'UNRESTRICTED'
-  | 'LAST_START'
-  | 'SCHEDULED'
-  | 'DISABLED';
+  'UNRESTRICTED' | 'LAST_START' | 'SCHEDULED' | 'DISABLED';
 export type SplitPublicationReason =
-  | 'PUBLISHED'
-  | 'WAITING_FOR_LAST_START'
-  | 'WAITING_FOR_SCHEDULED'
-  | 'DISABLED';
+  'PUBLISHED' | 'WAITING_FOR_LAST_START' | 'WAITING_FOR_SCHEDULED' | 'DISABLED';
 
 export interface EventStatusSummary {
   primary: EventStatusPrimary;
@@ -92,6 +86,8 @@ export interface Event {
   timezone?: string; // IANA timezone (e.g., 'Europe/Prague', 'America/New_York')
   externalSource?: 'ORIS' | 'EVENTOR';
   externalEventId?: string;
+  /** System of record (ADR 0022); null when not configured. */
+  dataSource?: 'OFEED' | 'ORIS' | 'QUICKEVENT' | 'MEOS' | 'IOF_XML' | null;
   entriesOpenAt?: string | null;
   entriesCloseAt?: string | null;
   splitPublicationMode?: SplitPublicationMode;
@@ -103,7 +99,6 @@ export interface Event {
   currency?: string | null;
   ranking: boolean;
   coefRanking?: number;
-  hundredthPrecision?: boolean; // Whether to use hundredth precision for times
   statusSummary: EventStatusSummary;
 
   // Classes and participation
@@ -156,11 +151,7 @@ export interface MeosEventBinding {
 }
 
 export type StartMode =
-  | 'StartList'
-  | 'MassStart'
-  | 'PursuitStart'
-  | 'WaveStart'
-  | 'FreeStart';
+  'StartList' | 'MassStart' | 'PursuitStart' | 'WaveStart' | 'FreeStart';
 
 export interface EventFormData {
   id?: string;
@@ -181,7 +172,6 @@ export interface EventFormData {
   ranking: boolean;
   coefRanking?: number | undefined;
   relay: boolean;
-  hundredthPrecision: boolean;
   published: boolean;
   externalSource?: 'ORIS' | 'EVENTOR';
   externalEventId?: string;
@@ -205,5 +195,4 @@ export interface EventFormValues {
   ranking: boolean;
   coefRanking: string;
   published: boolean;
-  hundredthPrecision: boolean;
 }

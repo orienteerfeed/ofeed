@@ -25,6 +25,7 @@ const GET_EVENT = gql`
       discipline
       externalSource
       externalEventId
+      dataSource
       entriesOpenAt
       entriesCloseAt
       resultsOfficialAt

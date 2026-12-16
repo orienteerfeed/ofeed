@@ -78,3 +78,81 @@ export async function createEntryPaymentInTransaction(
   await reconcileEntryPaymentState(tx, data.eventId, data.entryId, data.operatorId);
   return payment;
 }
+
+export interface EntryRefund {
+  eventId: string;
+  entryId: string;
+  clientPaymentId: string;
+  kind: 'REFUND' | 'CORRECTION';
+  method: 'CASH' | 'QR';
+  /** Returned amount, positive. */
+  amount: Prisma.Decimal;
+  reason: string;
+  paidAt: Date;
+  deviceId: string;
+  operatorId: number;
+  cashdeskClientId: string | null;
+}
+
+const PRICE_REASON_MAX = 191;
+
+/**
+ * Writes a negative receipt (ADR 0026). Caller holds the entry lock and has
+ * checked the currency. `REFUND` also lowers the order price, except for the
+ * part that only returns an overpayment, so nothing stays due. Returns null
+ * without writing when the entry has received less than the amount.
+ */
+export async function refundEntryPaymentInTransaction(
+  tx: Prisma.TransactionClient,
+  refund: EntryRefund,
+) {
+  const { eventId, entryId, amount } = refund;
+  const entry = await tx.entry.findUniqueOrThrow({
+    where: { id: entryId },
+    select: {
+      currency: true,
+      totalAmount: true,
+      priceAdjustment: true,
+      priceAdjustmentReason: true,
+    },
+  });
+  const totals = await tx.entryPayment.aggregate({
+    where: { eventId, entryId, currency: entry.currency },
+    _sum: { amount: true },
+  });
+  const received = totals._sum.amount ?? new Prisma.Decimal(0);
+  if (amount.greaterThan(received)) return null;
+
+  const receipt = await tx.entryPayment.create({
+    data: {
+      eventId,
+      entryId,
+      clientPaymentId: refund.clientPaymentId,
+      method: refund.method,
+      amount: amount.negated(),
+      currency: entry.currency,
+      paidAt: refund.paidAt,
+      deviceId: refund.deviceId,
+      operatorId: refund.operatorId,
+      cashdeskClientId: refund.cashdeskClientId,
+    },
+  });
+  const overpaid = Prisma.Decimal.max(0, received.minus(entry.totalAmount));
+  const reduction = Prisma.Decimal.max(0, amount.minus(overpaid));
+  if (refund.kind === 'REFUND' && reduction.greaterThan(0)) {
+    const reason = entry.priceAdjustmentReason
+      ? `${refund.reason}; ${entry.priceAdjustmentReason}`
+      : refund.reason;
+    await tx.entry.update({
+      where: { id: entryId },
+      data: {
+        totalAmount: entry.totalAmount.minus(reduction),
+        priceAdjustment: (entry.priceAdjustment ?? new Prisma.Decimal(0)).minus(reduction),
+        priceAdjustmentReason: reason.slice(0, PRICE_REASON_MAX),
+        priceAdjustedById: refund.operatorId,
+      },
+    });
+  }
+  await reconcileEntryPaymentState(tx, eventId, entryId, refund.operatorId);
+  return receipt;
+}

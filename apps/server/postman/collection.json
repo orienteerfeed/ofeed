@@ -2075,7 +2075,7 @@
                   "  longitude: previewData.longitude ?? null,",
                   "  zeroTime: String(previewData.zeroTime || pm.collectionVariables.get('runtimeEventZeroTime')),",
                   "  discipline: previewData.discipline || 'OTHER',",
-                  "  hundredthPrecision: previewData.hundredthPrecision === true,",
+                  "  timingPrecision: 'SECONDS',",
                   "  published: previewData.published === true,",
                   "  ranking: previewData.ranking === true,",
                   "  eventFormat: 'Standard',",
@@ -3203,7 +3203,8 @@
                   "pm.expect(body.results.data.zeroTime).to.eql(expected.zeroTime);",
                   "pm.expect(body.results.data.relay).to.eql(expected.discipline === 'RELAY' || expected.discipline === 'SPRINT_RELAY');",
                   "pm.expect(body.results.data.discipline).to.eql(expected.discipline);",
-                  "pm.expect(body.results.data.hundredthPrecision).to.eql(expected.hundredthPrecision);",
+                  "pm.expect(body.results.data.timingPrecision).to.eql(expected.timingPrecision);",
+                  "pm.expect(body.results.data).to.not.have.property('hundredthPrecision');",
                   "pm.expect(body.results.data.published).to.eql(expected.published);",
                   "pm.expect(body.results.data.ranking).to.eql(expected.ranking);",
                   "pm.expect(body.results.data.eventFormat).to.eql(expected.eventFormat);",
@@ -3371,7 +3372,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"sportId\": {{sportId}},\n  \"name\": \"{{updatedEventName}}\",\n  \"date\": \"{{eventDate}}\",\n  \"timezone\": \"{{eventTimezone}}\",\n  \"organizer\": \"Postman Club Updated\",\n  \"location\": \"{{updatedEventName}} HQ\",\n  \"latitude\": 50.0755381,\n  \"longitude\": 14.4378005,\n  \"zeroTime\": \"{{runtimeEventZeroTime}}\",\n  \"discipline\": \"MIDDLE\",\n  \"hundredthPrecision\": false,\n  \"published\": false,\n  \"ranking\": false,\n  \"eventFormat\": \"Standard\",\n  \"defaultStartMode\": \"MassStart\",\n  \"coefRanking\": 1.27,\n  \"countryCode\": \"{{eventCountryCode}}\",\n  \"externalSource\": \"{{externalImportProvider}}\",\n  \"externalEventId\": \"{{externalImportEventId}}\"\n}",
+              "raw": "{\n  \"sportId\": {{sportId}},\n  \"name\": \"{{updatedEventName}}\",\n  \"date\": \"{{eventDate}}\",\n  \"timezone\": \"{{eventTimezone}}\",\n  \"organizer\": \"Postman Club Updated\",\n  \"location\": \"{{updatedEventName}} HQ\",\n  \"latitude\": 50.0755381,\n  \"longitude\": 14.4378005,\n  \"zeroTime\": \"{{runtimeEventZeroTime}}\",\n  \"discipline\": \"MIDDLE\",\n  \"timingPrecision\": \"SECONDS\",\n  \"published\": false,\n  \"ranking\": false,\n  \"eventFormat\": \"Standard\",\n  \"defaultStartMode\": \"MassStart\",\n  \"coefRanking\": 1.27,\n  \"countryCode\": \"{{eventCountryCode}}\",\n  \"externalSource\": \"{{externalImportProvider}}\",\n  \"externalEventId\": \"{{externalImportEventId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3487,7 +3488,7 @@
                   "pm.expect(body.results.data.zeroTime).to.eql(requireCollectionVar('runtimeEventZeroTime'));",
                   "pm.expect(body.results.data.relay).to.eql(false);",
                   "pm.expect(body.results.data.discipline).to.eql('MIDDLE');",
-                  "pm.expect(body.results.data.hundredthPrecision).to.eql(false);",
+                  "pm.expect(body.results.data.timingPrecision).to.eql('SECONDS');",
                   "pm.expect(body.results.data.published).to.eql(false);",
                   "pm.expect(body.results.data.ranking).to.eql(false);",
                   "pm.expect(body.results.data.eventFormat).to.eql('Standard');",
@@ -4811,6 +4812,251 @@
                   "pm.expect(competitorItem.resolved.classId, 'competitorItem.resolved.classId should match requested class').to.eql(Number(requireCollectionVar('classId')));",
                   ""
                 ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/events/{{eventId}}/exports/iof/result-list.xml - Export result list (IOF XML 3.0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events/{{eventId}}/exports/iof/result-list.xml",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events", "{{eventId}}", "exports", "iof", "result-list.xml"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('XML attachment', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/xml');",
+                  "  pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment; filename=');",
+                  "  pm.expect(pm.response.headers.get('Cache-Control')).to.equal('private, no-store');",
+                  "});",
+                  "pm.test('IOF XML 3.0 ResultList created by OFeed', function () {",
+                  "  var body = pm.response.text();",
+                  "  pm.expect(body).to.include('<ResultList xmlns=\"http://www.orienteering.org/datastandard/3.0\"');",
+                  "  pm.expect(body).to.include('iofVersion=\"3.0\"');",
+                  "  pm.expect(body).to.match(/creator=\"OFeed [^\"]+\"/);",
+                  "  pm.expect(body).to.include('xmlns:ofeed=\"https://ofeed.live/xml/extensions/1\"');",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/events/{{eventId}}/exports/iof/start-list.xml - Export start list (IOF XML 3.0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events/{{eventId}}/exports/iof/start-list.xml",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events", "{{eventId}}", "exports", "iof", "start-list.xml"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('XML attachment', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/xml');",
+                  "  pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment; filename=');",
+                  "  pm.expect(pm.response.headers.get('Cache-Control')).to.equal('private, no-store');",
+                  "});",
+                  "pm.test('IOF XML 3.0 StartList created by OFeed', function () {",
+                  "  var body = pm.response.text();",
+                  "  pm.expect(body).to.include('<StartList xmlns=\"http://www.orienteering.org/datastandard/3.0\"');",
+                  "  pm.expect(body).to.include('iofVersion=\"3.0\"');",
+                  "  pm.expect(body).to.match(/creator=\"OFeed [^\"]+\"/);",
+                  "  pm.expect(body).to.include('xmlns:ofeed=\"https://ofeed.live/xml/extensions/1\"');",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/events/{{eventId}}/exports/iof/course-data.xml - Export course data (IOF XML 3.0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events/{{eventId}}/exports/iof/course-data.xml",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events", "{{eventId}}", "exports", "iof", "course-data.xml"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('XML attachment', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/xml');",
+                  "  pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment; filename=');",
+                  "  pm.expect(pm.response.headers.get('Cache-Control')).to.equal('private, no-store');",
+                  "});",
+                  "pm.test('IOF XML 3.0 CourseData created by OFeed', function () {",
+                  "  var body = pm.response.text();",
+                  "  pm.expect(body).to.include('<CourseData xmlns=\"http://www.orienteering.org/datastandard/3.0\"');",
+                  "  pm.expect(body).to.include('iofVersion=\"3.0\"');",
+                  "  pm.expect(body).to.match(/creator=\"OFeed [^\"]+\"/);",
+                  "  pm.expect(body).to.include('xmlns:ofeed=\"https://ofeed.live/xml/extensions/1\"');",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/events/{{eventId}}/exports/iof/entry-list.xml - Export entry list (IOF XML 3.0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events/{{eventId}}/exports/iof/entry-list.xml",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events", "{{eventId}}", "exports", "iof", "entry-list.xml"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('XML attachment', function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/xml');",
+                  "  pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment; filename=');",
+                  "  pm.expect(pm.response.headers.get('Cache-Control')).to.equal('private, no-store');",
+                  "});",
+                  "pm.test('IOF XML 3.0 EntryList created by OFeed', function () {",
+                  "  var body = pm.response.text();",
+                  "  pm.expect(body).to.include('<EntryList xmlns=\"http://www.orienteering.org/datastandard/3.0\"');",
+                  "  pm.expect(body).to.include('iofVersion=\"3.0\"');",
+                  "  pm.expect(body).to.match(/creator=\"OFeed [^\"]+\"/);",
+                  "  pm.expect(body).to.include('xmlns:ofeed=\"https://ofeed.live/xml/extensions/1\"');",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/events/{{eventId}}/exports/iof/competitors.xml - Reject unknown export document",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events/{{eventId}}/exports/iof/competitors.xml",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events", "{{eventId}}", "exports", "iof", "competitors.xml"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 404', function () { pm.response.to.have.status(404); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/events/{{eventId}}/exports/iof/result-list.xml - Reject unauthenticated export",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events/{{eventId}}/exports/iof/result-list.xml",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events", "{{eventId}}", "exports", "iof", "result-list.xml"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 401', function () { pm.response.to.have.status(401); });", ""]
               }
             }
           ]
@@ -9178,7 +9424,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"operationName\": \"GraphqlEventByIdOwner\",\n  \"query\": \"query GraphqlEventByIdOwner($id: String!) { event(id: $id) { id sportId name organizer date timezone externalSource externalEventId location latitude longitude zeroTime relay discipline ranking coefRanking hundredthPrecision eventFormat defaultStartMode countryId published demo authorId featuredImageKey featuredImage sport { id name } country { countryCode countryName } classes { id name externalId competitorsCount } user { id email firstname lastname } eventPassword { eventId password expiresAt } } }\",\n  \"variables\": {\n    \"id\": \"{{eventId}}\"\n  }\n}",
+                  "raw": "{\n  \"operationName\": \"GraphqlEventByIdOwner\",\n  \"query\": \"query GraphqlEventByIdOwner($id: String!) { event(id: $id) { id sportId name organizer date timezone externalSource externalEventId location latitude longitude zeroTime relay discipline ranking coefRanking timingPrecision eventFormat defaultStartMode countryId published demo authorId featuredImageKey featuredImage sport { id name } country { countryCode countryName } classes { id name externalId competitorsCount } user { id email firstname lastname } eventPassword { eventId password expiresAt } } }\",\n  \"variables\": {\n    \"id\": \"{{eventId}}\"\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -12069,6 +12315,2037 @@
       ]
     },
     {
+      "name": "11c - Offline operations",
+      "item": [
+        {
+          "name": "[POST] /rest/v1/operations/events/{{eventId}}/offline-grants - Issue offline grant",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/offline-grants",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "offline-grants"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"postman-device\",\n  \"hours\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const grant = pm.response.json().results.data;",
+                  "pm.test('Grant is signed and limited to 2 hours', function () {",
+                  "  pm.expect(grant.signature).to.be.a('string').and.not.be.empty;",
+                  "  pm.expect(grant.permissions).to.be.an('array').that.includes('payments.collect');",
+                  "  pm.expect(Date.parse(grant.expiresAt) - Date.parse(grant.issuedAt)).to.eql(2 * 3600 * 1000);",
+                  "});",
+                  "pm.collectionVariables.set('operationsGrantId', grant.grantId);",
+                  "pm.collectionVariables.set('operationsActorId', String(grant.actorId));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/operations/events/{{eventId}}/commands - Apply cashdesk session open",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/commands",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "commands"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commands\": [{{operationsCommand}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sessionId = pm.variables.replaceIn('{{$guid}}');",
+                  "const command = {",
+                  "  envelopeVersion: 1,",
+                  "  commandId: pm.variables.replaceIn('{{$guid}}'),",
+                  "  commandType: 'cashdesk.session.open',",
+                  "  schemaVersion: 1,",
+                  "  organizationId: null,",
+                  "  eventId: pm.collectionVariables.get('eventId'),",
+                  "  actorId: Number(pm.collectionVariables.get('operationsActorId')),",
+                  "  deviceId: 'postman-device',",
+                  "  deviceSequence: 1,",
+                  "  aggregateType: 'cashdeskSession',",
+                  "  aggregateId: sessionId,",
+                  "  expectedAggregateVersion: null,",
+                  "  createdAt: new Date().toISOString(),",
+                  "  payload: { sessionClientId: sessionId, currency: 'CZK', openingMinor: 50000 },",
+                  "  authorizationGrantId: null,",
+                  "  correlationId: pm.variables.replaceIn('{{$guid}}'),",
+                  "  dependencies: [],",
+                  "};",
+                  "pm.collectionVariables.set('operationsCommand', JSON.stringify(command));",
+                  "pm.collectionVariables.set('operationsCommandId', command.commandId);",
+                  "pm.collectionVariables.set('operationsSessionClientId', command.payload.sessionClientId);",
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const data = pm.response.json().results.data;",
+                  "pm.test('Command applied', function () {",
+                  "  pm.expect(data.outcomes[0].status).to.eql('APPLIED');",
+                  "  pm.expect(data.outcomes[0].commandId).to.eql(pm.collectionVariables.get('operationsCommandId'));",
+                  "  pm.expect(data.serverSequence).to.be.a('number');",
+                  "});",
+                  "pm.collectionVariables.set('operationsServerSequence', String(data.outcomes[0].serverSequence));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/operations/events/{{eventId}}/commands - Resend returns stored outcome",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/commands",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "commands"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commands\": [{{operationsCommand}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const outcome = pm.response.json().results.data.outcomes[0];",
+                  "pm.test('Same outcome, same server sequence', function () {",
+                  "  pm.expect(outcome.status).to.eql('APPLIED');",
+                  "  pm.expect(String(outcome.serverSequence)).to.eql(pm.collectionVariables.get('operationsServerSequence'));",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/changes - Read change feed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/changes?after=0&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "changes"],
+              "query": [
+                {
+                  "key": "after",
+                  "value": "0",
+                  "description": "Last server sequence already processed"
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Page size (max 500)"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const page = pm.response.json().results.data;",
+                  "pm.test('Feed contains the applied command', function () {",
+                  "  pm.expect(page.changes).to.be.an('array');",
+                  "  pm.expect(page.changes.map((c) => c.commandId)).to.include(pm.collectionVariables.get('operationsCommandId'));",
+                  "  pm.expect(page.nextCursor).to.be.a('number');",
+                  "  pm.expect(page.hasMore).to.be.a('boolean');",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/changes - Reject invalid cursor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/changes?after=-1",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "changes"],
+              "query": [
+                {
+                  "key": "after",
+                  "value": "-1",
+                  "description": "Invalid cursor"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 422', function () { pm.response.to.have.status(422); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/readouts - List readouts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/readouts?limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "readouts"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size (max 200)"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const readouts = pm.response.json().results.data;",
+                  "pm.test('Readouts are an array without raw evidence', function () {",
+                  "  pm.expect(readouts).to.be.an('array');",
+                  "  readouts.forEach((readout) => {",
+                  "    pm.expect(readout.transponderId).to.be.a('string');",
+                  "    pm.expect(readout.status).to.be.oneOf(['ASSIGNED', 'UNKNOWN_CARD', 'AMBIGUOUS', 'DUPLICATE']);",
+                  "    pm.expect(readout.punchCount).to.be.a('number');",
+                  "    pm.expect(readout).to.not.have.property('evidence');",
+                  "    if (readout.competitor) {",
+                  "      pm.expect(readout.competitor.status).to.be.a('string');",
+                  "      pm.expect(readout.competitor).to.have.property('time');",
+                  "    }",
+                  "  });",
+                  "});",
+                  "pm.collectionVariables.set('readoutId', readouts.length > 0 ? readouts[0].id : 'missing-readout');",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/readouts - List voided readouts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/readouts?status=VOIDED",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "readouts"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "VOIDED",
+                  "description": "Readout status filter"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Only voided readouts are listed', function () {",
+                  "  pm.response.json().results.data.forEach((readout) => pm.expect(readout.status).to.eql('VOIDED'));",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/readouts - Reject invalid status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/readouts?status=LOST",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "readouts"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "LOST",
+                  "description": "Readout status filter"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 422', function () { pm.response.to.have.status(422); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/readouts/{{readoutId}}/receipt - Readout receipt",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/readouts/{{readoutId}}/receipt",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "readouts", "{{readoutId}}", "receipt"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const readoutId = pm.collectionVariables.get('readoutId');",
+                  "if (readoutId === 'missing-readout') {",
+                  "  pm.test('Status is 404 without readouts', function () { pm.response.to.have.status(404); });",
+                  "} else {",
+                  "  pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "  const receipt = pm.response.json().results.data;",
+                  "  pm.test('Receipt carries the readout, card and evaluation', function () {",
+                  "    pm.expect(receipt.readoutId).to.eql(readoutId);",
+                  "    pm.expect(receipt.readoutStatus).to.be.oneOf(['ASSIGNED', 'UNKNOWN_CARD', 'AMBIGUOUS', 'DUPLICATE']);",
+                  "    pm.expect(receipt.timeZone).to.be.a('string');",
+                  "    pm.expect(receipt).to.have.property('card');",
+                  "    pm.expect(receipt.rentalCard).to.be.a('boolean');",
+                  "    if (receipt.card) pm.expect(receipt.card).to.have.property('battery');",
+                  "    if (receipt.result) {",
+                  "      pm.expect(receipt.result.status).to.be.a('string');",
+                  "      pm.expect(receipt.result.finishedCount).to.be.a('number');",
+                  "      receipt.result.splits.forEach((split) => pm.expect(split).to.include.keys('place', 'legPlace', 'legLossMs'));",
+                  "      pm.expect(receipt.result.evaluatedStatus).to.be.a('string');",
+                  "      pm.expect(receipt.result.statusKept).to.be.a('boolean');",
+                  "      pm.expect(receipt.result.resultsWritten).to.be.a('boolean');",
+                  "      pm.expect(receipt.result.splits).to.be.an('array');",
+                  "      pm.expect(receipt.result.reasons).to.be.an('array');",
+                  "    }",
+                  "  });",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/readouts/{{readoutId}}/receipt - Unknown readout",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/readouts/missing-readout/receipt",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "readouts", "missing-readout", "receipt"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 404', function () { pm.response.to.have.status(404); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/readouts/{{readoutId}}/receipt - Reject unauthenticated receipt",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/readouts/{{readoutId}}/receipt",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "readouts", "{{readoutId}}", "receipt"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 401', function () { pm.response.to.have.status(401); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/cashdesk-sessions - List cashdesk sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/cashdesk-sessions",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "cashdesk-sessions"],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const sessions = pm.response.json().results.data;",
+                  "pm.test('Sessions expose integer minor-unit totals', function () {",
+                  "  pm.expect(sessions).to.be.an('array');",
+                  "  sessions.forEach((session) => {",
+                  "    pm.expect(session.clientId).to.be.a('string');",
+                  "    pm.expect(session.openingMinor).to.be.a('number');",
+                  "    pm.expect(session.cashMinor).to.be.a('number');",
+                  "    pm.expect(session.receiptCount).to.be.a('number');",
+                  "  });",
+                  "});",
+                  "pm.test('Session opened earlier in this folder is listed', function () {",
+                  "  const clientId = pm.collectionVariables.get('operationsSessionClientId');",
+                  "  pm.expect(sessions.map((s) => s.clientId)).to.include(clientId);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/office/search - Race office search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/office/search?q=Po&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "office", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Po",
+                  "description": "Name, registration, card number or payment reference (2–100 characters)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maximum competitors and entries (1–50, default 20)"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const data = pm.response.json().results.data;",
+                  "pm.test('Returns competitors and entries with minor-unit balances', function () {",
+                  "  pm.expect(data.competitors).to.be.an('array');",
+                  "  data.competitors.forEach((competitor) => {",
+                  "    pm.expect(competitor.id).to.be.a('number');",
+                  "    pm.expect(competitor.className).to.be.a('string');",
+                  "  });",
+                  "  pm.expect(data.entries).to.be.an('array');",
+                  "  data.entries.forEach((entry) => {",
+                  "    pm.expect(entry.outstandingMinor).to.be.a('number');",
+                  "    pm.expect(entry.receivedMinor).to.be.a('number');",
+                  "    pm.expect(entry).to.not.have.property('contactEmail');",
+                  "  });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/operations/events/{{eventId}}/office/search - Reject too short query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/office/search?q=P",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "office", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "P",
+                  "description": "Shorter than the 2-character minimum"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 422', function () { pm.response.to.have.status(422); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/operations/events/{{eventId}}/commands - Reject empty batch",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/commands",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "commands"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commands\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 422', function () { pm.response.to.have.status(422); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/operations/events/{{eventId}}/commands - Reject unauthenticated batch",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/commands",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "commands"]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commands\": [{{operationsCommand}}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 401', function () { pm.response.to.have.status(401); });", ""]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[DELETE] /rest/v1/operations/events/{{eventId}}/offline-grants/{{operationsGrantId}} - Revoke offline grant",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/offline-grants/{{operationsGrantId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "operations", "events", "{{eventId}}", "offline-grants", "{{operationsGrantId}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Revoked', function () { pm.expect(pm.response.json().results.data).to.eql(true); });",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11d - External synchronization",
+      "item": [
+        {
+          "name": "[GET] /rest/v1/external-sync/events/{{eventId}}/runs - List import history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/external-sync/events/{{eventId}}/runs",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "external-sync", "events", "{{eventId}}", "runs"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Runs is an array', function () { pm.expect(pm.response.json().results.data).to.be.an('array'); });",
+                  "pm.test('Run fields', function () {",
+                  "  pm.response.json().results.data.forEach(function (run) {",
+                  "    pm.expect(run.id).to.be.a('string');",
+                  "    pm.expect(run.provider).to.be.a('string');",
+                  "    pm.expect(run.mode).to.be.a('string');",
+                  "    pm.expect(run.status).to.be.a('string');",
+                  "    pm.expect(run.startedAt).to.be.a('string');",
+                  "  });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/external-sync/events/{{eventId}}/preview - Reject unknown mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/external-sync/events/{{eventId}}/preview",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "external-sync", "events", "{{eventId}}", "preview"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"ORIS\",\n  \"mode\": \"EVERYTHING\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 422', function () { pm.response.to.have.status(422); });",
+                  "pm.test('Error envelope', function () { pm.expect(pm.response.json().error).to.eql(true); });",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/external-sync/events/{{eventId}}/apply - Reject missing plan hash",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/external-sync/events/{{eventId}}/apply",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "external-sync", "events", "{{eventId}}", "apply"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"ORIS\",\n  \"mode\": \"CREATE_ONLY\",\n  \"planHash\": \"not-a-hash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 422', function () { pm.response.to.have.status(422); });",
+                  "pm.test('Error envelope', function () { pm.expect(pm.response.json().error).to.eql(true); });",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[GET] /rest/v1/external-sync/events/{{eventId}}/runs - Reject unauthenticated history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/external-sync/events/{{eventId}}/runs",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "external-sync", "events", "{{eventId}}", "runs"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 401', function () { pm.response.to.have.status(401); });", ""]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11e - Event data source",
+      "description": "ADR 0022: one system of record per event. Runs after the XML uploads, so the event already holds IOF XML data and a source on another channel is refused with DATA_SOURCE_LOCKED. Switching to a free source and the DATA_SOURCE_MISMATCH / EXTERNAL_ID_* refusals need an event without imported data and are covered by the server unit tests.",
+      "item": [
+        {
+          "name": "[POST] /graphql - Read event data source settings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventDataSourceSettings\",\n  \"query\": \"query GraphqlEventDataSourceSettings($eventId: String!) { eventDataSourceSettings(eventId: $eventId) { eventId source detected suggested orisLinked allowed } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "const settings = body.data.eventDataSourceSettings;",
+                  "pm.test('Event has no data source chosen yet', function () { pm.expect(settings.eventId).to.eql(pm.collectionVariables.get('eventId')); pm.expect(settings.source).to.eql(null); });",
+                  "pm.test('Uploaded IOF XML files are detected', function () { pm.expect(settings.detected).to.be.an('array').that.includes('QUICKEVENT').and.includes('IOF_XML'); });",
+                  "pm.test('Sources on other channels are locked', function () { pm.expect(settings.allowed).to.be.an('array').that.does.not.include.members(['MEOS']); pm.expect(settings.allowed).to.not.include('OFEED'); pm.expect(settings.allowed).to.not.include('ORIS'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject MeOS source while IOF XML data exist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlSetEventDataSourceMeos\",\n  \"query\": \"mutation GraphqlSetEventDataSource($eventId: String!, $source: EventDataSource) { setEventDataSource(eventId: $eventId, source: $source) { eventId source } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"source\": \"MEOS\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status is 200 or 409', function () { pm.expect([200, 409]).to.include(pm.response.code); });",
+                  "pm.test('MEOS is refused with DATA_SOURCE_LOCKED', function () {",
+                  "  pm.expect(body.errors, JSON.stringify(body)).to.be.an('array').that.is.not.empty;",
+                  "  pm.expect(body.errors[0].extensions.code).to.eql('DATA_SOURCE_LOCKED');",
+                  "  pm.expect(body.errors[0].message).to.be.a('string').and.not.eql('');",
+                  "});",
+                  "pm.test('The data source stays unchanged', function () { pm.expect(body.data === null || body.data === undefined || body.data.setEventDataSource === null).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject clearing the source while imported data exist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlClearEventDataSource\",\n  \"query\": \"mutation GraphqlSetEventDataSource($eventId: String!, $source: EventDataSource) { setEventDataSource(eventId: $eventId, source: $source) { eventId source } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"source\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status is 200 or 409', function () { pm.expect([200, 409]).to.include(pm.response.code); });",
+                  "pm.test('Clearing the source is refused with DATA_SOURCE_LOCKED', function () {",
+                  "  pm.expect(body.errors, JSON.stringify(body)).to.be.an('array').that.is.not.empty;",
+                  "  pm.expect(body.errors[0].extensions.code).to.eql('DATA_SOURCE_LOCKED');",
+                  "  pm.expect(body.errors[0].message).to.be.a('string').and.not.eql('');",
+                  "});",
+                  "pm.test('The data source stays unchanged', function () { pm.expect(body.data === null || body.data === undefined || body.data.setEventDataSource === null).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject creating a class without the OFeed source",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlClassCreate\",\n  \"query\": \"mutation GraphqlClassCreate($input: CreateClassInput!) { classCreate(input: $input) { id name } }\",\n  \"variables\": {\n    \"input\": {\n      \"eventId\": \"{{eventId}}\",\n      \"name\": \"Postman class\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status is 200 or 409', function () { pm.expect([200, 409]).to.include(pm.response.code); });",
+                  "pm.test('It is refused with DATA_SOURCE_MISMATCH', function () { pm.expect(body.errors, JSON.stringify(body)).to.be.an('array').that.is.not.empty; pm.expect(body.errors[0].extensions.code).to.eql('DATA_SOURCE_MISMATCH'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - List courses and controls",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventCourses\",\n  \"query\": \"query GraphqlEventCourses($eventId: String!) { eventCourses(eventId: $eventId) { controls { id code alternativeCode radio } courses { id name controlCodes classIds } } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Courses and controls are lists', function () { pm.expect(body.errors, JSON.stringify(body)).to.be.undefined; pm.expect(body.data.eventCourses.controls).to.be.an('array'); pm.expect(body.data.eventCourses.courses).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject creating a control without the OFeed source",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlControlCreate\",\n  \"query\": \"mutation GraphqlControlCreate($input: ControlCreateInput!) { controlCreate(input: $input) { id updatedCompetitors } }\",\n  \"variables\": {\n    \"input\": {\n      \"eventId\": \"{{eventId}}\",\n      \"code\": \"31\",\n      \"alternativeCode\": \"131\",\n      \"radio\": true\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status is 200 or 409', function () { pm.expect([200, 409]).to.include(pm.response.code); });",
+                  "pm.test('It is refused with DATA_SOURCE_MISMATCH', function () { pm.expect(body.errors, JSON.stringify(body)).to.be.an('array').that.is.not.empty; pm.expect(body.errors[0].extensions.code).to.eql('DATA_SOURCE_MISMATCH'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11f - Start list revisions",
+      "description": "ADR 0025. The scenario event has no data source, so OFeed must not draw its start list. Drawing, publishing and locking need an OFeed or ORIS event and are covered by the server tests.",
+      "item": [
+        {
+          "name": "[POST] /graphql - List start list revisions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlStartListRevisions\",\n  \"query\": \"query GraphqlStartListRevisions($eventId: String!) { startListRevisions(eventId: $eventId) { id revision status seed compliant assignmentCount vacancyCount blockingCount warningCount createdAt publishedAt lockedAt } startListSetup(eventId: $eventId) { eventId zeroTime canPublish blockedBy rulesetId competitionLevel rulesets { id version defaultDrawMethod drawMethods } classes { classId className competitorCount } } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "pm.test('No start list was drawn yet', function () { pm.expect(body.data.startListRevisions).to.eql([]); });",
+                  "pm.test('Setup says OFeed may not publish', function () { pm.expect(body.data.startListSetup.eventId).to.eql(pm.collectionVariables.get('eventId')); pm.expect(body.data.startListSetup.canPublish).to.eql(false); pm.expect(body.data.startListSetup.blockedBy).to.be.oneOf(['EXTERNAL_START_LIST', 'NO_DATA_SOURCE']); pm.expect(body.data.startListSetup.rulesets).to.be.an('array').that.is.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject drawing without an OFeed or ORIS data source",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlGenerateStartList\",\n  \"query\": \"mutation GraphqlGenerateStartList($input: GenerateStartListInput!) { generateStartList(input: $input) { id contentHash summary { revision status } } }\",\n  \"variables\": {\n    \"input\": {\n      \"eventId\": \"{{eventId}}\",\n      \"seed\": \"postman\",\n      \"corridors\": [{ \"id\": \"A\", \"name\": \"Start\" }],\n      \"classes\": [{ \"classId\": {{classId}}, \"corridorId\": \"A\", \"intervalSeconds\": 120, \"drawMethod\": \"RANDOM\" }]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status is 200 or 409', function () { pm.expect([200, 409]).to.include(pm.response.code); });",
+                  "pm.test('Drawing is refused', function () {",
+                  "  pm.expect(body.errors, JSON.stringify(body)).to.be.an('array').that.is.not.empty;",
+                  "  pm.expect(body.errors[0].extensions.code).to.be.oneOf(['DATA_SOURCE_MISMATCH', 'START_LIST_EXTERNAL']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11g - Print reports",
+      "description": "Spec event-print-reports. Read-only; report contents are covered by the server tests.",
+      "item": [
+        {
+          "name": "[POST] /graphql - Start list print report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventReport\",\n  \"query\": \"query GraphqlEventReport($eventId: String!, $type: EventReportType!) { eventReport(eventId: $eventId, type: $type) { type generatedAt timezone classes { id name teams controls } competitors { id classId lastname status timeSeconds rank startTime onCourse } payments { entryId currency outstandingMinor } } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"type\": \"START_LIST\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "pm.test('Report has classes and competitors', function () { pm.expect(body.data.eventReport.type).to.eql('START_LIST'); pm.expect(body.data.eventReport.timezone).to.be.a('string').that.is.not.empty; pm.expect(body.data.eventReport.classes).to.be.an('array'); pm.expect(body.data.eventReport.competitors).to.be.an('array'); });",
+                  "pm.test('Start list contains no payments', function () { pm.expect(body.data.eventReport.payments).to.eql([]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject a print report without a token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventReport\",\n  \"query\": \"query GraphqlEventReport($eventId: String!, $type: EventReportType!) { eventReport(eventId: $eventId, type: $type) { type generatedAt timezone classes { id name teams controls } competitors { id classId lastname status timeSeconds rank startTime onCourse } payments { entryId currency outstandingMinor } } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"type\": \"PAYMENTS\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Request is unauthenticated', function () { pm.expect(body.errors).to.be.an('array').that.is.not.empty; pm.expect(body.errors[0].extensions.code).to.eql('UNAUTHENTICATED'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11h - Race office desk",
+      "description": "Spec race-office-desk. Writes are covered by the server unit and integration tests; here the read and the refusals.",
+      "item": [
+        {
+          "name": "[POST] /graphql - Reject an office entry without registration and birth year",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlOfficeTransaction\",\n  \"query\": \"mutation GraphqlOfficeTransaction($input: OfficeTransactionInput!) { officeTransactionCreate(input: $input) { entryId competitorIds paymentReference currency totalMinor qrPayment { payload amount } } }\",\n  \"variables\": {\n    \"input\": {\n      \"eventId\": \"{{eventId}}\",\n      \"requestId\": \"{{$guid}}\",\n      \"entries\": [\n        {\n          \"classId\": 1,\n          \"firstname\": \"Postman\",\n          \"lastname\": \"Late\",\n          \"card\": 8123456\n        }\n      ]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Input is refused', function () { pm.expect(body.errors[0].extensions.code).to.eql('BAD_USER_INPUT'); pm.expect(body.errors[0].message).to.include('registration'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject an office transaction without a token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlOfficeTransaction\",\n  \"query\": \"mutation GraphqlOfficeTransaction($input: OfficeTransactionInput!) { officeTransactionCreate(input: $input) { entryId competitorIds paymentReference currency totalMinor qrPayment { payload amount } } }\",\n  \"variables\": {\n    \"input\": {\n      \"eventId\": \"{{eventId}}\",\n      \"requestId\": \"{{$guid}}\",\n      \"entries\": [\n        {\n          \"classId\": 1,\n          \"firstname\": \"Postman\",\n          \"lastname\": \"Late\",\n          \"card\": 8123456,\n          \"birthYear\": 1995\n        }\n      ]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Request is unauthenticated', function () { pm.expect(body.errors[0].extensions.code).to.eql('UNAUTHENTICATED'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Read the office lists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlOfficeLists\",\n  \"query\": \"query GraphqlOfficeLists($eventId: String!) { officeCompetitors(eventId: $eventId) { id className startTime } officeOrders(eventId: $eventId) { waiting { id status } unpaid { id outstandingMinor } recent { id } rentalCards } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "pm.test('Lists are returned', function () { pm.expect(body.data.officeCompetitors).to.be.an('array'); pm.expect(body.data.officeOrders.waiting).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Set the cash desk refund limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlSetCashdeskRefundLimit\",\n  \"query\": \"mutation GraphqlSetCashdeskRefundLimit($eventId: String!, $refundLimitMinor: Float) { setEventCashdeskRefundLimit(eventId: $eventId, refundLimitMinor: $refundLimitMinor) { eventId currency refundLimitMinor } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"refundLimitMinor\": 50000\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "pm.test('Limit is stored', function () { pm.expect(body.data.setEventCashdeskRefundLimit.refundLimitMinor).to.eql(50000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Read the cash desk settings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventCashdeskSettings\",\n  \"query\": \"query GraphqlEventCashdeskSettings($eventId: String!) { eventCashdeskSettings(eventId: $eventId) { eventId currency refundLimitMinor } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "pm.test('Limit and currency are returned', function () { const s = body.data.eventCashdeskSettings; pm.expect(s.refundLimitMinor).to.eql(50000); pm.expect(s.currency).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject a zero refund limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlSetCashdeskRefundLimit\",\n  \"query\": \"mutation GraphqlSetCashdeskRefundLimit($eventId: String!, $refundLimitMinor: Float) { setEventCashdeskRefundLimit(eventId: $eventId, refundLimitMinor: $refundLimitMinor) { eventId currency refundLimitMinor } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"refundLimitMinor\": 0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Input is refused', function () { pm.expect(body.errors[0].extensions.code).to.eql('BAD_USER_INPUT'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Clear the cash desk refund limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlSetCashdeskRefundLimit\",\n  \"query\": \"mutation GraphqlSetCashdeskRefundLimit($eventId: String!, $refundLimitMinor: Float) { setEventCashdeskRefundLimit(eventId: $eventId, refundLimitMinor: $refundLimitMinor) { eventId currency refundLimitMinor } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"refundLimitMinor\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "pm.test('Limit is cleared', function () { pm.expect(body.data.setEventCashdeskRefundLimit.refundLimitMinor).to.eql(null); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject the refund limit without a token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlSetCashdeskRefundLimit\",\n  \"query\": \"mutation GraphqlSetCashdeskRefundLimit($eventId: String!, $refundLimitMinor: Float) { setEventCashdeskRefundLimit(eventId: $eventId, refundLimitMinor: $refundLimitMinor) { eventId currency refundLimitMinor } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"refundLimitMinor\": 50000\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Request is unauthenticated', function () { pm.expect(body.errors[0].extensions.code).to.eql('UNAUTHENTICATED'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11i - Event overview",
+      "item": [
+        {
+          "name": "[POST] /graphql - Read the event overview",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventOverview\",\n  \"query\": \"query GraphqlEventOverview($eventId: String!) { eventOverview(eventId: $eventId) { eventId timezone tasks { key phase done optional dueAt completed total external } milestones { key at } } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "pm.test('Tasks and the event start are returned', function () { const o = body.data.eventOverview; pm.expect(o.tasks.map(function (x) { return x.key; })).to.include.members(['DETAILS', 'CLASSES', 'PUBLISH', 'DEVICES']); o.tasks.forEach(function (x) { pm.expect(x.done).to.be.a('boolean'); pm.expect(x.external).to.be.a('boolean'); }); pm.expect(o.milestones.map(function (x) { return x.key; })).to.include('EVENT_START'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject the event overview without a token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventOverview\",\n  \"query\": \"query GraphqlEventOverview($eventId: String!) { eventOverview(eventId: $eventId) { eventId timezone tasks { key phase done optional dueAt completed total external } milestones { key at } } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is a GraphQL answer', function () { pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 403, 404, 409]); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Request is unauthenticated', function () { pm.expect(body.errors[0].extensions.code).to.eql('UNAUTHENTICATED'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11j - Event integrations",
+      "description": "ADR 0030: live results services. The event already holds IOF XML data and has no data source, so an integration is not available. Saving and uploading need an OFeed or ORIS event and are covered by the server unit tests; no request reaches the external service.",
+      "item": [
+        {
+          "name": "[POST] /graphql - Read event integrations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlEventIntegrations\",\n  \"query\": \"query GraphqlEventIntegrations($eventId: String!) { eventIntegrations(eventId: $eventId) { eventId provider available enabled hasApiKey apiKeyHint startListUploadedAt resultsUploadedAt lastErrorCode } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('GraphQL response has no errors', function () { pm.expect(body.errors, JSON.stringify(body.errors || null)).to.eql(undefined); });",
+                  "const oresults = body.data.eventIntegrations.find(function (item) { return item.provider === 'ORESULTS'; });",
+                  "pm.test('OResults is not connected nor available', function () { pm.expect(oresults.available).to.eql(false); pm.expect(oresults.enabled).to.eql(false); pm.expect(oresults.hasApiKey).to.eql(false); pm.expect(oresults.apiKeyHint).to.eql(null); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /graphql - Reject an integration without an OFeed or ORIS source",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operationName\": \"GraphqlSaveEventIntegration\",\n  \"query\": \"mutation GraphqlSaveEventIntegration($eventId: String!, $provider: EventIntegrationProvider!, $enabled: Boolean!, $apiKey: String) { saveEventIntegration(eventId: $eventId, provider: $provider, enabled: $enabled, apiKey: $apiKey) { eventId provider available enabled hasApiKey apiKeyHint startListUploadedAt resultsUploadedAt lastErrorCode } }\",\n  \"variables\": {\n    \"eventId\": \"{{eventId}}\",\n    \"provider\": \"ORESULTS\",\n    \"enabled\": true,\n    \"apiKey\": \"postman-placeholder\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status is 200 or 409', function () { pm.expect([200, 409]).to.include(pm.response.code); });",
+                  "pm.test('It is refused with DATA_SOURCE_MISMATCH', function () { pm.expect(body.errors, JSON.stringify(body)).to.be.an('array').that.is.not.empty; pm.expect(body.errors[0].extensions.code).to.eql('DATA_SOURCE_MISMATCH'); });",
+                  "pm.test('The answer does not repeat the API key', function () { pm.expect(pm.response.text()).to.not.include('postman-placeholder'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "12 - Cleanup",
       "description": "Revoke generated credentials and remove all scenario data from the local server.",
       "item": [
@@ -12788,5 +15065,10 @@
       }
     }
   ],
-  "variable": []
+  "variable": [
+    {
+      "key": "readoutId",
+      "value": "missing-readout"
+    }
+  ]
 }

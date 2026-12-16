@@ -29,9 +29,13 @@ split snapshots remain authoritative. No frontend or punch browsing API is added
   retained outside Split. A missing start leaves elapsed time null.
 - READOUT timing takes precedence over SRR; within a source choose earliest
   start and earliest finish at or after start. Existing start is the fallback.
-  SRR sets Finished from Inactive/Active/Finished only; READOUT sets OK even over
-  adjudication, except NotCompeting, which no finish punch changes (times are
-  still recorded). Later SRR cannot downgrade a readout result.
+  SRR sets Finished from Inactive/Active/Finished only. A new READOUT finish
+  evaluates the run like a web readout ([readout result](readout-result.md)):
+  course, ruleset and referee decisions give OK, MissingPunch or another
+  status, and the start punch of the card is required for punching/free
+  starts. Organiser statuses (NotCompeting, Disqualified, SportingWithdrawal,
+  DidNotEnter, Cancelled, Moved, MovedUp) are never changed by a finish punch;
+  times are still recorded. Later SRR cannot downgrade a readout result.
 - A closed result (any status other than Inactive, Active, Finished or
   NotCompeting, e.g. from an IOF XML ResultList, MOP or readout) is corrected
   only by READOUT observations. SRR observations are still stored and assigned

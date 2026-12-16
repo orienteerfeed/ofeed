@@ -68,6 +68,21 @@ PUNCH_TEST_DATABASE_URL='mysql://test-user:test-password@127.0.0.1:3306/ofeed_pu
   pnpm --filter ./apps/server exec vitest run src/modules/punch/__tests__/punch.integration.test.ts
 ```
 
+Use the engine the project targets (`mariadb:11.4`, see `compose.mysql.yaml`).
+A throwaway container keeps the shared `mysql` service and its `ofeed` database
+out of the run (zsh/bash; PowerShell users replace `$(...)` with a variable):
+
+```bash
+docker run -d --rm --name ofeed-punch-test-db -p 127.0.0.1:13379:3306 \
+  -e MARIADB_ROOT_PASSWORD="$(openssl rand -hex 16)" -e MARIADB_DATABASE=ofeed_punch_test \
+  mariadb:11.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+# Apply migrations with the same URL as DATABASE_URL (`prisma migrate deploy`
+# in apps/server), run the suite, then `docker stop ofeed-punch-test-db`.
+```
+
+The migration `20261113130000_registration_follows` uses `MD5()` and fails on
+the `mysql:latest` image, so do not substitute it for MariaDB.
+
 The suite refuses non-local databases and other database names, creates
 synthetic fixtures and removes them after each test. It verifies
 cross-connection locking, retry and physical uniqueness, atomic rollback,
@@ -75,6 +90,30 @@ pending assignment, timing/status precedence, snapshots and deletion. Default
 server tests skip this suite when the variable is absent. Never point this suite
 at a production or shared development database. Prisma generation and applying
 migrations are separate prerequisites.
+
+## Start list integration tests
+
+Opt-in like the punch suite: a disposable local MariaDB named
+`ofeed_start_list_test` (or `ofeed_start_list_test_*`) with current migrations.
+It covers the JSON columns, publication, the lock, concurrent draws and
+publications, and rollback.
+
+```bash
+START_LIST_TEST_DATABASE_URL='mysql://test-user:test-password@127.0.0.1:13384/ofeed_start_list_test' \
+  pnpm --filter ./apps/server exec vitest run src/modules/start-list
+```
+
+## Race office integration tests
+
+Opt-in like the punch suite: a disposable local MariaDB named
+`ofeed_race_office_test` (or `ofeed_race_office_test_*`) with current migrations.
+It covers desk transactions with start slots and repeated requests, two desks taking
+one slot, and refunds with the cash desk closing.
+
+```bash
+RACE_OFFICE_TEST_DATABASE_URL='mysql://test-user:test-password@127.0.0.1:13385/ofeed_race_office_test' \
+  pnpm --filter ./apps/server exec vitest run src/modules/operations
+```
 
 ## Payment concurrency integration tests
 

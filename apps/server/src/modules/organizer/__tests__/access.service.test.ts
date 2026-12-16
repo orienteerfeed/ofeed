@@ -1,0 +1,175 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  loadEventAccess,
+  requireEventPermission,
+  requireOrganizationPermission,
+} from '../access.service.js';
+
+type Member = { userId: number; roles: Array<{ role: string }> };
+
+function db(options: {
+  event?: {
+    id: string;
+    authorId: number | null;
+    organizerOrganizationId: string | null;
+    members: Member[];
+  } | null;
+  orgRoles?: string[] | null;
+  userRole?: 'USER' | 'ADMIN';
+  organization?: { id: string; members: Array<{ roles: Array<{ role: string }> }> } | null;
+}) {
+  return {
+    user: {
+      findUnique: vi.fn().mockResolvedValue({ role: options.userRole ?? 'USER', deletedAt: null }),
+    },
+    event: {
+      findUnique: vi.fn().mockImplementation(async (args: { where: { id: string } }) => {
+        const event = options.event;
+        if (!event || event.id !== args.where.id) return null;
+        return event;
+      }),
+    },
+    organizerMember: {
+      findUnique: vi
+        .fn()
+        .mockResolvedValue(
+          options.orgRoles ? { roles: options.orgRoles.map((role) => ({ role })) } : null,
+        ),
+    },
+    organizerOrganization: {
+      findUnique: vi
+        .fn()
+        .mockResolvedValue(
+          options.organization === undefined
+            ? null
+            : options.organization && { ...options.organization, archivedAt: null },
+        ),
+    },
+  };
+}
+
+const auth = (userId: number) => ({ isAuthenticated: true as const, type: 'jwt' as const, userId });
+
+describe('event access', () => {
+  it('treats the author as owner only while no explicit owner exists', async () => {
+    const legacy = db({
+      event: { id: 'e1', authorId: 5, organizerOrganizationId: null, members: [] },
+    });
+    const access = await loadEventAccess(legacy as never, auth(5), 'e1');
+    expect(access.subject.eventRoles.e1).toEqual(['OWNER']);
+
+    const transferred = db({
+      event: {
+        id: 'e1',
+        authorId: 5,
+        organizerOrganizationId: null,
+        members: [{ userId: 9, roles: [{ role: 'OWNER' }] }],
+      },
+    });
+    const after = await loadEventAccess(transferred as never, auth(5), 'e1');
+    expect(after.subject.eventRoles.e1).toEqual([]);
+    await expect(
+      requireEventPermission(transferred as never, auth(5), 'e1', 'event.update'),
+    ).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it('grants staff roles exactly their permissions', async () => {
+    const database = db({
+      event: {
+        id: 'e1',
+        authorId: 1,
+        organizerOrganizationId: null,
+        members: [{ userId: 7, roles: [{ role: 'CASHDESK_OPERATOR' }] }],
+      },
+    });
+    await expect(
+      requireEventPermission(database as never, auth(7), 'e1', 'payments.collect'),
+    ).resolves.toMatchObject({ userId: 7 });
+    await expect(
+      requireEventPermission(database as never, auth(7), 'e1', 'results.approve'),
+    ).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  it('hides events from unrelated users and rejects event basic credentials', async () => {
+    const database = db({
+      event: { id: 'e1', authorId: 1, organizerOrganizationId: null, members: [] },
+    });
+    await expect(
+      requireEventPermission(database as never, auth(99), 'e1', 'event.read'),
+    ).rejects.toMatchObject({ statusCode: 404 });
+    await expect(
+      requireEventPermission(
+        database as never,
+        { isAuthenticated: true, type: 'eventBasic', eventId: 'e1' },
+        'e1',
+        'event.read',
+      ),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    await expect(
+      requireEventPermission(
+        database as never,
+        { isAuthenticated: false, type: null },
+        'e1',
+        'event.read',
+      ),
+    ).rejects.toMatchObject({ statusCode: 401 });
+  });
+
+  it('applies organization roles only to events of that organization', async () => {
+    const orgEvent = db({
+      event: { id: 'e1', authorId: 1, organizerOrganizationId: 'o1', members: [] },
+      orgRoles: ['EVENT_MANAGER'],
+    });
+    await expect(
+      requireEventPermission(orgEvent as never, auth(3), 'e1', 'event.members.manage'),
+    ).resolves.toBeTruthy();
+    await expect(
+      requireEventPermission(orgEvent as never, auth(3), 'e1', 'payments.collect'),
+    ).rejects.toMatchObject({ statusCode: 403 });
+
+    const personalEvent = db({
+      event: { id: 'e2', authorId: 1, organizerOrganizationId: null, members: [] },
+      orgRoles: ['OWNER'],
+    });
+    await expect(
+      requireEventPermission(personalEvent as never, auth(3), 'e2', 'event.read'),
+    ).rejects.toMatchObject({ statusCode: 404 });
+    expect(personalEvent.organizerMember.findUnique).not.toHaveBeenCalled();
+  });
+});
+
+describe('organization access', () => {
+  it('a starter of an organization event cannot manage organization finances', async () => {
+    const database = db({ organization: { id: 'o1', members: [] } });
+    await expect(
+      requireOrganizationPermission(
+        database as never,
+        auth(4),
+        'o1',
+        'organization.finance.manage',
+      ),
+    ).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it('finance managers manage finances but not members', async () => {
+    const database = db({
+      organization: { id: 'o1', members: [{ roles: [{ role: 'FINANCE_MANAGER' }] }] },
+    });
+    await expect(
+      requireOrganizationPermission(
+        database as never,
+        auth(4),
+        'o1',
+        'organization.finance.manage',
+      ),
+    ).resolves.toBeTruthy();
+    await expect(
+      requireOrganizationPermission(
+        database as never,
+        auth(4),
+        'o1',
+        'organization.members.manage',
+      ),
+    ).rejects.toMatchObject({ statusCode: 403 });
+  });
+});

@@ -127,7 +127,7 @@ const EventActions = ({ t, event }: { t: TFunction; event: Event }) => (
         </Link>
       </DropdownMenuItem>
       <DropdownMenuItem asChild>
-        <Link to="/events/$eventId/settings" params={{ eventId: event.id }}>
+        <Link to="/events/$eventId/manage/settings" params={{ eventId: event.id }}>
           <Pencil aria-hidden className="mr-2 size-4" />
           {t('Pages.Event.Operations.EditEvent')}
         </Link>

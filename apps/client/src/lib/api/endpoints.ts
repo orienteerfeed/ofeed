@@ -32,6 +32,12 @@ export const ENDPOINTS = {
   entrySettlement: (eventId: string, entryId: string, access?: string) =>
     `${apiPrefix}/events/${encodeURIComponent(eventId)}/entries/${encodeURIComponent(entryId)}/settlement.pdf${qs({ access })}`,
 
+  iofExport: (
+    eventId: string,
+    document: 'start-list' | 'result-list' | 'course-data' | 'entry-list'
+  ) =>
+    `${apiPrefix}/events/${encodeURIComponent(eventId)}/exports/iof/${document}.xml`,
+
   // Auth endpoints
   signIn: (): string => `${apiPrefix}/auth/signin`,
   signUp: (): string => `${apiPrefix}/auth/signup`,
@@ -143,6 +149,35 @@ export const ENDPOINTS = {
     `${apiPrefix}/maps/tiles/raster/${mapset}/${tileSize}/${z}/${x}/${y}${qs(params)}`,
   mapTileSession: (): string => `${apiPrefix}/maps/tiles/session`,
   uploadIofXml: (): string => `${apiPrefix}/upload/iof`,
+
+  // Offline operations (ADR 0020)
+  operationCommands: (eventId: string): string =>
+    `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/commands`,
+  operationChanges: (
+    eventId: string,
+    params: { after: number; limit: number }
+  ): string =>
+    `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/changes${qs(params)}`,
+  eventReadouts: (
+    eventId: string,
+    params?: { status?: string; limit?: number }
+  ): string =>
+    `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/readouts${qs(params)}`,
+  readoutReceipt: (eventId: string, readoutId: string): string =>
+    `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/readouts/${encodeURIComponent(readoutId)}/receipt`,
+  cashdeskSessions: (eventId: string): string =>
+    `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/cashdesk-sessions`,
+  officeSearch: (
+    eventId: string,
+    params: { q: string; limit?: number }
+  ): string =>
+    `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/office/search${qs(params)}`,
+  externalSyncPreview: (eventId: string): string =>
+    `${apiPrefix}/external-sync/events/${encodeURIComponent(eventId)}/preview`,
+  externalSyncApply: (eventId: string): string =>
+    `${apiPrefix}/external-sync/events/${encodeURIComponent(eventId)}/apply`,
+  externalSyncRuns: (eventId: string): string =>
+    `${apiPrefix}/external-sync/events/${encodeURIComponent(eventId)}/runs`,
 } as const;
 
 export type EndpointKey = keyof typeof ENDPOINTS;

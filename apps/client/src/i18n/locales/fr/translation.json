@@ -76,7 +76,7 @@
         "Date": "Date",
         "Opens": "Ouverture",
         "Closes": "Clôture",
-        "Race": "Course",
+        "Event": "Course",
         "Table": "Valeurs quotidiennes",
         "Trend": "Tendance linéaire"
       },
@@ -402,10 +402,10 @@
         },
         "DeleteAllEventData": {
           "Title": "Supprimer toutes les données de l'événement",
-          "Description": "Si vous devez supprimer complètement toutes les données de l'événement, y compris les coureurs, les catégories, les relais et les résultats, utilisez ce bouton. Soyez prudent, car cette action est irréversible !",
+          "Description": "Si vous devez supprimer complètement toutes les données de l'événement, y compris les coureurs, les catégories, les relais, les lectures de puces et les résultats, utilisez ce bouton. Soyez prudent, car cette action est irréversible !",
           "Button": "Supprimer",
           "ConfirmTitle": "Supprimer toutes les données de l'événement",
-          "ConfirmDescription": "Êtes-vous sûr de vouloir supprimer toutes les données de l'événement ? Cela supprimera tous les résultats et est irréversible !",
+          "ConfirmDescription": "Êtes-vous sûr de vouloir supprimer toutes les données de l'événement ? Cela supprimera toutes les inscriptions, lectures de puces et tous les résultats et est irréversible !",
           "ConfirmButton": "Supprimer toutes les données"
         },
         "DeleteEvent": {
@@ -524,7 +524,6 @@
         "Loss": "Écart",
         "FinalLeg": "Dernier tronçon",
         "ErrorLoadingTimes": "Impossible de charger les temps intermédiaires",
-        "NoClasses": "Aucune catégorie n'est disponible pour cet événement.",
         "RelayComingSoon": "Les temps intermédiaires des relais arrivent bientôt.",
         "Chart": "Graphique"
       },
@@ -534,8 +533,14 @@
           "General": "General",
           "Files": "Fichiers",
           "Classes": "Classes",
+          "Courses": "Circuits et postes",
           "Services": "Services",
-          "Devices": "Devices & radios"
+          "Devices": "Devices & radios",
+          "Team": "Équipe",
+          "Timing": "Chronométrage",
+          "Sync": "Synchro ORIS",
+          "DataSource": "Source des données",
+          "Integrations": "Intégrations"
         },
         "Services": {
           "RegistrationDiscounts": {
@@ -764,6 +769,7 @@
             "Fee": "Fee",
             "LateEntryFeeDisabled": "Do not increase",
             "StartMode": "Start mode",
+            "StartName": "Départ",
             "AwardedPlaces": "Awarded places",
             "Actions": "Actions"
           },
@@ -835,6 +841,33 @@
             "Confirm": "Supprimer avec les données liées",
             "Success": "La catégorie et ses données liées ont été supprimées.",
             "Error": "Impossible de supprimer la catégorie."
+          },
+          "StartNameTooltip": "Nom du départ utilisé par la catégorie. Laissez vide si l'épreuve n'a qu'un départ. Les catégories portant le même nom partent ensemble.",
+          "StartNameAria": "Départ de la catégorie {{name}}",
+          "SourceHint": "Pour créer des catégories à la main, choisissez OFeed comme source de données de l'événement.",
+          "Dialog": {
+            "Add": "Ajouter une catégorie",
+            "Edit": "Modifier",
+            "CreateTitle": "Nouvelle catégorie",
+            "EditTitle": "Modifier la catégorie {{name}}",
+            "CreateText": "Seul le nom est obligatoire. Le reste peut être modifié plus tard.",
+            "EditText": "Les concurrents, inscriptions et heures de départ de la catégorie ne changent pas.",
+            "NameHint": "Attribuez le circuit à la catégorie dans l'onglet Circuits et postes.",
+            "StartNameHint": "Laissez vide si l'événement n'a qu'un départ.",
+            "Created": "Catégorie {{name}} créée",
+            "Updated": "Catégorie {{name}} enregistrée",
+            "Errors": {
+              "NameRequired": "Saisissez le nom de la catégorie.",
+              "NameTooLong": "Le nom peut comporter au plus 191 caractères.",
+              "NameTaken": "L'événement a déjà une catégorie de ce nom.",
+              "WholeNumber": "Saisissez un nombre entier.",
+              "PositiveNumber": "Saisissez un nombre entier à partir de 1.",
+              "BelowCount": "La catégorie compte déjà {{count}} concurrents.",
+              "BirthYear": "Saisissez une année à quatre chiffres qui n'est pas dans le futur.",
+              "BirthYearRange": "Ne doit pas précéder l'année de début.",
+              "TeamRange": "Ne doit pas être inférieur au minimum.",
+              "Fee": "Saisissez un montant avec 2 décimales au maximum."
+            }
           }
         },
         "Files": {
@@ -869,7 +902,342 @@
         },
         "Title": "Paramètres de l'événement",
         "ErrorLoading": "Impossible de charger les paramètres de l'événement : {{message}}",
-        "ShareUnsupported": "Le partage n'est pas pris en charge par ce navigateur."
+        "ShareUnsupported": "Le partage n'est pas pris en charge par ce navigateur.",
+        "Staff": {
+          "Title": "Équipe de la course",
+          "Description": "Personnes travaillant sur cette course et leurs rôles. Chaque rôle n’accorde que les droits nécessaires.",
+          "NoAccess": "Vous n'êtes pas autorisé à voir l'équipe de la course.",
+          "Empty": "Aucun membre de l'équipe pour l'instant.",
+          "OwnerLocked": "Modifiable par transfert de propriété",
+          "RolesRequired": "Sélectionnez au moins un rôle.",
+          "RolesSaved": "Rôles enregistrés",
+          "Removed": "Membre de l'équipe retiré",
+          "RemoveTitle": "Retirer de l'équipe ?",
+          "RemoveDescription": "{{name}} perdra l’accès à cette course.",
+          "Transfer": {
+            "Title": "Transférer la propriété",
+            "Description": "Le propriétaire contrôle entièrement la course. La propriété peut être transférée à un membre de l’équipe.",
+            "NoCandidates": "Invitez d'abord le nouveau propriétaire dans l'équipe.",
+            "NewOwner": "Nouveau propriétaire",
+            "Choose": "Choisir un membre de l'équipe",
+            "KeepAsDirector": "Me garder dans l'équipe comme directeur de course",
+            "Submit": "Transférer la propriété",
+            "ConfirmTitle": "Transférer la propriété de la course ?",
+            "ConfirmKeep": "{{name}} devient propriétaire. Vous restez dans l’équipe comme directeur de course. Annulation impossible sans le nouveau propriétaire.",
+            "ConfirmLeave": "{{name}} devient propriétaire et vous quittez l’équipe. Annulation impossible sans le nouveau propriétaire.",
+            "Done": "Propriété transférée"
+          },
+          "Workspace": {
+            "Title": "Espace de l'organisateur",
+            "Description": "Rattachez la course à une organisation pour que ses responsables puissent aider, ou gardez-la dans votre espace personnel.",
+            "Label": "Espace",
+            "Saved": "Espace mis à jour"
+          }
+        },
+        "Timing": {
+          "Title": "Précision du chronométrage",
+          "Description": "Résolution des temps officiels. Les lectures conservent la précision complète : un changement recalcule les résultats sans perte de données.",
+          "Legend": "Temps officiels en",
+          "NotAllowed": "Non autorisé par le règlement de la course",
+          "Restricted": "Certaines précisions ne sont pas autorisées par le règlement.",
+          "SecondsOnly": "Le règlement de la course ({{ruleset}}) impose des résultats en secondes entières.",
+          "ReadOnly": "Vous ne pouvez pas modifier la précision.",
+          "Saved": "Précision enregistrée",
+          "Hint": {
+            "SECONDS": "p. ex. 45:07",
+            "TENTHS": "p. ex. 45:07,3",
+            "HUNDREDTHS": "p. ex. 45:07,31"
+          }
+        },
+        "Sync": {
+          "Title": "Synchronisation ORIS",
+          "Description": "Charge les informations de l’événement, les catégories et les participants de l’événement ORIS {{externalEventId}}. ORIS est la source des données ; consultez d’abord l’aperçu, rien ne change avant votre confirmation.",
+          "ModeLegend": "Que synchroniser",
+          "Mode": {
+            "CREATE_ONLY": "Nouvelles inscriptions uniquement",
+            "CREATE_AND_UPDATE": "Inscriptions nouvelles et modifiées",
+            "CREATE_AND_ARCHIVE": "Inscriptions nouvelles et retirées",
+            "FULL": "Synchronisation complète"
+          },
+          "ModeHint": {
+            "CREATE_ONLY": "Ajoute les catégories et participants manquants et complète les informations vides de l’événement ; les valeurs renseignées ne changent pas.",
+            "CREATE_AND_UPDATE": "Ajoute les enregistrements manquants et reprend les modifications d’ORIS.",
+            "CREATE_AND_ARCHIVE": "Ajoute les enregistrements manquants et annule les inscriptions retirées dans ORIS.",
+            "FULL": "Reprend tout d’ORIS : ajoute, modifie et annule les inscriptions."
+          },
+          "Preview": "Charger l'aperçu",
+          "Refresh": "Actualiser l'aperçu",
+          "Apply": "Appliquer la synchronisation",
+          "ApplyFailed": "La synchronisation n'a pas été appliquée. L'aperçu a été actualisé ; vérifiez-le et appliquez à nouveau.",
+          "ConfirmTitle": "Appliquer la synchronisation ?",
+          "ConfirmDescription": "Informations de l’événement : {{eventChanges}} modifications. Catégories : {{classCreate}} nouvelles, {{classUpdate}} modifiées. Participants : {{create}} nouveaux, {{update}} modifiés, {{archive}} annulés. Les participants annulés reçoivent le statut Non partant ; rien n’est supprimé.",
+          "ConfirmConflicts_one": "{{count}} enregistrement en conflit reste inchangé jusqu’à votre décision.",
+          "ConfirmConflicts_other": "{{count}} enregistrements en conflit restent inchangés jusqu’à votre décision.",
+          "Cancel": "Annuler",
+          "Confirm": "Appliquer",
+          "Applied": "Synchronisation appliquée",
+          "AppliedDescription": "Catégories : {{classCreate}} créées, {{classUpdate}} modifiées. Participants : {{create}} créés, {{update}} modifiés, {{archive}} annulés.",
+          "LocalClass": "catégorie non liée à ORIS",
+          "More_one": "et {{count}} de plus",
+          "More_other": "et {{count}} de plus",
+          "Summary": {
+            "eventChanges": "Modifications de l’événement",
+            "classCreate": "Nouvelles catégories",
+            "classUpdate": "Catégories modifiées",
+            "create": "Nouveaux participants",
+            "matched": "Liés à l’existant",
+            "update": "Participants modifiés",
+            "unchanged": "Inchangés",
+            "conflict": "Conflits",
+            "archive": "À annuler",
+            "blockedArchive": "Conservés (protégés)",
+            "skipped": "Ignorés par le mode",
+            "blocked": "Non importées"
+          },
+          "Conflicts": {
+            "Title": "Conflits",
+            "Description": "La valeur a changé dans OFeed et dans ORIS. Choisissez celle à conserver.",
+            "KeepLocal": "garder la valeur OFeed",
+            "TakeIncoming": "prendre la valeur ORIS",
+            "KeepLocalValue": "OFeed : {{value}}",
+            "TakeIncomingValue": "ORIS : {{value}}",
+            "TakeAll": "Tout reprendre d’ORIS"
+          },
+          "Decisions": {
+            "Title": "Vos décisions",
+            "Undo": "Annuler"
+          },
+          "Changes": {
+            "Event": "Informations de l’événement",
+            "ClassCreate": "Nouvelles catégories",
+            "ClassUpdate": "Modifications des catégories",
+            "Create": "Nouveaux participants",
+            "Matched": "Liés à des participants existants",
+            "MatchedHint": "Ces participants étaient déjà dans OFeed. La synchronisation les lie à ORIS au lieu de les recréer ; les valeurs différentes apparaissent comme conflits.",
+            "Update": "Modifications des participants",
+            "Restore": "inscription renouvelée dans ORIS",
+            "Archive": "Inscriptions annulées",
+            "ArchiveHint": "Retirées dans ORIS. Elles reçoivent le statut Non participant et restent dans OFeed.",
+            "BlockedArchive": "Retirées dans ORIS mais conservées",
+            "Blocked": "Non importées"
+          },
+          "BlockReason": {
+            "PROTECTED": "protégé",
+            "EMPTY_RESPONSE": "ORIS n'a renvoyé aucune inscription",
+            "INCOMPLETE_RESPONSE": "réponse ORIS incomplète",
+            "CLASS_NOT_FOUND": "la catégorie {{className}} manque dans ORIS",
+            "AMBIGUOUS_MATCH": "correspond à {{candidates}} participants dans OFeed ; modifiez-les pour pouvoir les distinguer"
+          },
+          "Protection": {
+            "PAYMENTS": "paiements",
+            "START_TIME": "heure de départ",
+            "READOUTS": "lectures de puce",
+            "PUNCHES": "poinçons",
+            "RESULT_DECISIONS": "décisions de résultat",
+            "RESULT": "résultat"
+          },
+          "Field": {
+            "firstname": "Prénom",
+            "lastname": "Nom",
+            "registration": "Licence fédérale",
+            "card": "Puce SI",
+            "classExternalId": "Catégorie",
+            "license": "Niveau de licence",
+            "name": "Nom",
+            "organizer": "Organisateur",
+            "location": "Lieu",
+            "latitude": "Latitude",
+            "longitude": "Longitude",
+            "ranking": "Classement",
+            "coefRanking": "Coefficient de classement",
+            "startsAt": "Départ",
+            "length": "Longueur",
+            "climb": "Dénivelé",
+            "controlsCount": "Postes",
+            "fee": "Frais d’inscription",
+            "minAge": "Âge minimum",
+            "maxAge": "Âge maximum",
+            "sex": "Genre",
+            "nationality": "Nationalité",
+            "club": "Club"
+          },
+          "History": {
+            "Title": "Historique des imports",
+            "Loading": "Chargement de l'historique",
+            "Empty": "Aucune synchronisation n'a encore été appliquée.",
+            "Result": "Catégories +{{classCreate}}/~{{classUpdate}} · participants : {{create}} créés, {{update}} modifiés, {{archive}} annulés, {{conflict}} conflits"
+          },
+          "EventRecord": "Événement",
+          "ClassRecord": "Catégorie {{name}}",
+          "Yes": "oui",
+          "No": "non",
+          "Sex": {
+            "M": "hommes",
+            "F": "femmes",
+            "B": "ouverte"
+          },
+          "MatchedBy": {
+            "REGISTRATION": "par numéro de licence",
+            "NAME": "par nom dans la catégorie"
+          }
+        },
+        "DataSource": {
+          "Title": "Source des données de l’événement",
+          "Description": "Le système qui fait foi pour cet événement. Lui seul peut écrire les catégories, les participants et les résultats ; OFeed refuse les données des autres systèmes afin d’éviter les doublons et les données endommagées.",
+          "Legend": "Source qui fait foi",
+          "Source": {
+            "OFEED": "OFeed",
+            "ORIS": "ORIS",
+            "QUICKEVENT": "QuickEvent",
+            "MEOS": "MeOS",
+            "IOF_XML": "Autre logiciel (IOF XML 3)"
+          },
+          "Hint": {
+            "OFEED": "Les inscriptions et les résultats sont créés dans OFeed (inscription, secrétariat, chronométrage OFeed). Les imports depuis ORIS, QuickEvent et MeOS sont bloqués.",
+            "ORIS": "Les inscriptions, catégories et informations de l’événement viennent de la synchronisation ORIS ; le chronométrage se fait dans OFeed. Les envois de QuickEvent et MeOS sont bloqués.",
+            "QUICKEVENT": "QuickEvent envoie les listes de départ et les résultats en IOF XML 3 et récupère lui-même les inscriptions dans ORIS. La synchronisation ORIS et les données MeOS sont bloquées.",
+            "MEOS": "MeOS envoie les données via MOP. La synchronisation ORIS et les envois IOF XML sont bloqués.",
+            "IOF_XML": "Un autre logiciel de chronométrage envoie les listes de départ et les résultats en IOF XML 3. La synchronisation ORIS et les données MeOS sont bloquées."
+          },
+          "NotSet": {
+            "Title": "La source des données n’est pas définie",
+            "Description": "L’événement accepte encore les données de tous les systèmes, au risque de doublons. Choisissez le système qui fait foi."
+          },
+          "UseSuggestion": "Définir {{source}}",
+          "Detected": "L’événement contient déjà des données de : {{sources}}.",
+          "OrisNotLinked": "Liez d’abord l’événement à un événement ORIS.",
+          "Locked": "Verrouillé : l’événement contient des données d’un autre système. Supprimez toutes les données de l’événement pour le déverrouiller.",
+          "LockHint": "Dès que l’événement contient des données d’un système, la source ne peut plus passer à un système qui ne pourrait pas les synchroniser sans doublons. Seule la suppression de toutes les données de l’événement (General › Zone de danger) déverrouille le choix.",
+          "SaveFailed": "La source des données n’a pas été modifiée.",
+          "Saved": "Source des données enregistrée",
+          "ReadOnly": "Seuls les responsables des intégrations de l’événement peuvent modifier la source des données."
+        },
+        "IofExport": {
+          "Title": "Export IOF XML 3.0",
+          "Description": "Les fichiers suivent le schéma IOF XML 3.0. Vous pouvez téléverser la liste de départ ou les résultats dans ORIS, qui reconnaît les concurrents à leur numéro d'enregistrement, ou dans un autre système.",
+          "Documents": {
+            "start-list": "Liste de départ",
+            "result-list": "Résultats",
+            "course-data": "Circuits et postes",
+            "entry-list": "Inscriptions"
+          },
+          "PrivacyHint": "Les fichiers contiennent des données personnelles des concurrents (noms, numéros d'enregistrement, puces, clubs). Ne les partagez que pour les besoins de l'événement.",
+          "Failed": "L'export a échoué"
+        },
+        "Cashdesk": {
+          "Title": "Remboursements à la caisse",
+          "Description": "Montant qu’une personne ayant le rôle Caisse peut rendre par inscription. Le propriétaire et le directeur de course n’ont pas de limite.",
+          "Limit": "Limite par inscription ({{currency}})",
+          "Hint": "Tous les remboursements de l’inscription comptent. Laissez vide pour n’en autoriser aucun.",
+          "ReadOnly": "Seuls le propriétaire et le directeur de course peuvent modifier la limite.",
+          "Saved": "Limite de remboursement enregistrée"
+        },
+        "Integrations": {
+          "OResults": {
+            "Description": "Envoie la liste de départ et les résultats à OResults dès qu'ils changent, pour que le public suive aussi l'événement là-bas.",
+            "Status": {
+              "NotConnected": "Non connecté",
+              "Off": "Désactivé",
+              "On": "Activé",
+              "Failing": "Pas d'envoi"
+            },
+            "ApiKey": "Clé API de l'événement",
+            "KeyHint": "Copiez-la depuis les paramètres de votre événement dans OResults. Chaque événement a sa propre clé.",
+            "KeyStored": "La clé est enregistrée chiffrée et ne peut pas être affichée. Laissez le champ vide pour la conserver.",
+            "Docs": "Documentation d'OResults",
+            "KeyRequired": "Saisissez la clé API.",
+            "KeyInvalid": "La clé ne doit contenir ni espaces ni caractères spéciaux.",
+            "Enabled": "Envoyer automatiquement",
+            "PrivacyHint": "Les noms, numéros d'inscription, clubs, numéros de puce et temps sont envoyés, même si l'événement est masqué dans OFeed. Les temps intermédiaires pas encore publiés dans OFeed ne sont pas envoyés.",
+            "StartListSent": "Dernier envoi de la liste de départ",
+            "ResultsSent": "Dernier envoi des résultats",
+            "NotSent": "Pas encore",
+            "SendNow": "Envoyer à nouveau",
+            "Requested": "L'envoi commence dans quelques secondes",
+            "Saved": "Intégration enregistrée",
+            "Failed": "La modification n'a pas pu être enregistrée",
+            "Remove": "Retirer",
+            "Removed": "Intégration retirée",
+            "RemoveTitle": "Retirer OResults ?",
+            "RemoveText": "OFeed supprime la clé API et arrête l'envoi. Les données déjà envoyées restent dans OResults ; supprimez-les là-bas.",
+            "Error": {
+              "KEY_UNREADABLE": "La clé enregistrée est illisible. Saisissez-la à nouveau.",
+              "REJECTED": "OResults a refusé les données. Vérifiez la clé API.",
+              "UNAVAILABLE": "OResults ne répond pas. OFeed continue d’essayer.",
+              "INTERNAL": "Les données n’ont pas pu être préparées. OFeed continue d’essayer."
+            }
+          }
+        },
+        "CourseEditor": {
+          "Loading": "Chargement des circuits…",
+          "LoadError": "Impossible de charger les circuits.",
+          "SaveError": "Impossible d'enregistrer la modification.",
+          "Delete": "Supprimer",
+          "Deleted": "Supprimé",
+          "DeleteError": "La suppression a échoué.",
+          "DeleteText": "Cette action est irréversible.",
+          "Reevaluated": "Résultats recalculés : {{count}}",
+          "ClassesWithoutCourse": "Catégories sans circuit : {{classes}}. À la lecture de la puce, les postes manquants n'y sont pas contrôlés.",
+          "Courses": {
+            "Title": "Circuits",
+            "Text": "Une modification recalcule aussitôt les résultats des puces déjà lues. Un nouvel import d'un fichier de circuits écrase les modifications manuelles.",
+            "Add": "Ajouter un circuit",
+            "Empty": "L'événement n'a pas encore de circuits. Ajoutez-les à la main ou importez un fichier dans l'onglet Fichiers.",
+            "Name": "Nom",
+            "Classes": "Catégories",
+            "Length": "Longueur (m)",
+            "Climb": "Dénivelé (m)",
+            "LengthColumn": "Longueur",
+            "ClimbColumn": "Dénivelé",
+            "Controls": "Postes",
+            "ControlsHint": "Codes dans l'ordre de course, séparés par une virgule, une espace ou un tiret. N'indiquez ni le départ ni l'arrivée.",
+            "ControlsCount": "Nombre de postes : {{count}}",
+            "NewControls": "L'enregistrement créera de nouveaux postes : {{codes}}",
+            "ClassesHint": "Une catégorie ne peut avoir qu'un circuit. Le circuit qu'elle quitterait est entre parenthèses.",
+            "NoClasses": "L'événement n'a pas encore de catégories.",
+            "CreateTitle": "Nouveau circuit",
+            "EditTitle": "Modifier le circuit {{name}}",
+            "DialogText": "L'enregistrement recalcule les résultats concernés des puces déjà lues.",
+            "Saved": "Circuit enregistré",
+            "DeleteTitle": "Supprimer le circuit « {{name}} » ?",
+            "DeleteBlocked": "Le circuit pourra être supprimé lorsqu'aucune catégorie ne l'utilisera."
+          },
+          "Controls": {
+            "Title": "Postes",
+            "Text": "Utilisez un code alternatif lorsqu'un autre boîtier remplace celui du poste. Les poinçons sur les deux sont valables.",
+            "Add": "Ajouter un poste",
+            "Empty": "L'événement n'a pas encore de postes. Ils sont aussi créés à l'enregistrement d'un circuit.",
+            "Code": "Code",
+            "CodeHint": "La modification vaut pour tous les circuits. Pour un boîtier de remplacement, utilisez le code alternatif.",
+            "AlternativeCode": "Code alternatif",
+            "AlternativeCodeHint": "Un poinçon sur le boîtier portant ce code compte comme un poinçon à ce poste.",
+            "Name": "Nom",
+            "Radio": "Poste radio",
+            "RadioHint": "Les temps de ce poste s'affichent comme temps intermédiaires en ligne.",
+            "RadioAria": "Poste radio {{code}}",
+            "CreateTitle": "Nouveau poste",
+            "EditTitle": "Modifier le poste {{code}}",
+            "DialogText": "L'enregistrement recalcule les résultats concernés des puces déjà lues.",
+            "Saved": "Poste enregistré",
+            "DeleteTitle": "Supprimer le poste {{code}} ?",
+            "DeleteBlocked": "Le poste est utilisé dans les circuits : {{courses}}. Retirez-le d'abord de ceux-ci."
+          },
+          "Errors": {
+            "CodeRequired": "Saisissez le code du poste.",
+            "CodeInvalid": "Saisissez un nombre entier positif.",
+            "CodeTaken": "Ce code appartient déjà à un autre poste.",
+            "SameCode": "Il doit être différent du code du poste.",
+            "NameRequired": "Saisissez le nom du circuit.",
+            "NameTooLong": "Le nom peut comporter au plus 128 caractères.",
+            "NameTaken": "L'événement a déjà un circuit de ce nom.",
+            "LengthInvalid": "Saisissez la longueur en mètres entiers ou laissez le champ vide.",
+            "ClimbInvalid": "Saisissez le dénivelé en mètres entiers ou laissez le champ vide.",
+            "CodesInvalid": "Codes de poste non valides : {{codes}}. Un code est un nombre entier positif.",
+            "CodesAlternative": "Ces codes sont alternatifs : {{codes}}. Saisissez le code d'origine du poste.",
+            "CodesRepeated": "Le même poste figure deux fois de suite : {{codes}}.",
+            "TooManyControls": "Le circuit comporte trop de postes."
+          }
+        }
       },
       "Integration": {
         "Card": {
@@ -984,7 +1352,6 @@
         "Ranking": "Classement",
         "CoefRanking": "Coefficient de classement",
         "Relay": "Relais",
-        "HundredthPrecision": "Précision au centième",
         "Published": "Publié",
         "EntriesOpenAt": "Inscriptions ouvertes à partir de",
         "EntriesOpenAtHelper": "Laissez vide pour garder les inscriptions fermées jusqu'à ce que vous en décidiez autrement.",
@@ -1155,7 +1522,9 @@
             "Loading": "Recherche…",
             "NoMatch": "Aucun résultat trouvé"
           }
-        }
+        },
+        "Unlimited": "sans limite",
+        "Entered": "Inscrits : {{total}}"
       },
       "EntriesManage": {
         "Title": "Inscriptions",
@@ -1715,6 +2084,1145 @@
       "LoadError": "Impossible de charger les événements : {{message}}",
       "Empty": "Tu n’as encore aucun événement.",
       "NoMatch": "Aucun événement ne correspond à la recherche."
+    },
+    "Office": {
+      "Title": "Secrétariat de course",
+      "Cancel": "Annuler",
+      "InvalidAmount": "Saisissez un montant comme 350 ou 350,50.",
+      "Method": {
+        "CASH": "Espèces",
+        "QR": "Paiement QR"
+      },
+      "Errors": {
+        "SESSION_ALREADY_OPEN": "Une caisse est déjà ouverte sur cet appareil.",
+        "NO_OPEN_SESSION": "Ouvrez la caisse avant d’encaisser des espèces.",
+        "CURRENCY_MISMATCH": "La caisse utilise une autre devise que cette inscription.",
+        "NOT_SIGNED_IN": "Reconnectez-vous pour enregistrer les actions du secrétariat."
+      },
+      "Cashdesk": {
+        "Title": "Caisse",
+        "Closed": "Aucune caisse n’est ouverte sur cet appareil.",
+        "NoCurrency": "La course n’a pas de devise. Définissez-la dans les paramètres avant d’ouvrir la caisse.",
+        "Opening": "Fonds de caisse ({{currency}})",
+        "Open": "Ouvrir la caisse",
+        "Opened": "Caisse ouverte.",
+        "OpenedAt": "Ouverte",
+        "OpeningBalance": "Fonds de caisse",
+        "Receipts": "Encaissements",
+        "ExpectedCash": "Espèces attendues",
+        "Counted": "Espèces comptées ({{currency}})",
+        "Note": "Note",
+        "Close": "Clôturer la caisse",
+        "CloseQueued": "Clôture enregistrée. OFeed calcule l’écart final quand tous les encaissements sont arrivés sur le serveur.",
+        "LocalDifference": "Écart par rapport aux encaissements de cet appareil : {{amount}}",
+        "Description": "Ouverture, clôture et sessions de caisse de l'événement.",
+        "CloseBlocked": "Terminez ou videz d'abord l'opération en cours."
+      },
+      "Search": {
+        "Placeholder": "p. ex. Novák, ABC1234, 8123456",
+        "NoMatch": "Aucun résultat."
+      },
+      "Entries": {
+        "Paid": "Payé"
+      },
+      "Columns": {
+        "Class": "Catégorie",
+        "Total": "Total",
+        "Outstanding": "Reste à payer",
+        "Received": "Reçu"
+      },
+      "Collect": {
+        "Title": "Encaisser",
+        "Description": "Inscription {{reference}}, montants en {{currency}}.",
+        "Amount": "Montant ({{currency}})",
+        "Method": "Moyen de paiement",
+        "CashNeedsSession": "Les espèces nécessitent une caisse ouverte dans la devise de l’inscription.",
+        "Confirm": "Enregistrer le paiement",
+        "Queued": "Paiement de {{amount}} pour l’inscription {{reference}} enregistré."
+      },
+      "Card": {
+        "Title": "Changer de puce",
+        "Description": "{{name}}, puce actuelle {{card}}.",
+        "NewCard": "Nouveau numéro de puce SI",
+        "Invalid": "Saisissez un numéro de puce de 10 chiffres au plus.",
+        "Unchanged": "C’est la puce actuelle.",
+        "Confirm": "Changer de puce",
+        "Queued": "Puce {{card}} enregistrée pour {{name}}."
+      },
+      "Sessions": {
+        "Title": "Sessions de caisse",
+        "Unavailable": "Les sessions de caisse sont indisponibles pour le moment.",
+        "Empty": "Aucune session de caisse pour l’instant.",
+        "Opened": "Ouverte",
+        "Status": "Statut",
+        "Opening": "Fonds",
+        "Cash": "Espèces encaissées",
+        "Receipts": "Encaissements",
+        "Difference": "Écart",
+        "Closed": "Clôturée",
+        "Open": "Ouverte"
+      },
+      "Refund": {
+        "Open": "Rembourser",
+        "Title": "Rendre de l’argent",
+        "Description": "Inscription {{reference}}, reçu {{amount}}.",
+        "Kind": "Type",
+        "Kinds": {
+          "REFUND": {
+            "Label": "Remboursement",
+            "Hint": "Le prix de l’inscription baisse du montant rendu."
+          },
+          "CORRECTION": {
+            "Label": "Correction d’encaissement",
+            "Hint": "Le prix reste ; le montant est de nouveau dû."
+          }
+        },
+        "Amount": "Montant rendu ({{currency}})",
+        "Limit": "Au plus {{amount}}.",
+        "Method": "Rendu par",
+        "Transfer": "Virement bancaire",
+        "TransferHint": "OFeed enregistre seulement le remboursement. Envoyez l’argent depuis votre banque.",
+        "DrawerShort": "La caisse ne devrait contenir que {{amount}}.",
+        "Reason": "Motif",
+        "ReasonHint": "N’indiquez pas de données de santé ni d’autres données sensibles.",
+        "Confirm": "Enregistrer le remboursement",
+        "Queued": "Remboursement de {{amount}} pour l’inscription {{reference}} enregistré. L’inscription reste valable.",
+        "LimitCashdesk": "Au plus {{amount}} : le reste de la limite de caisse pour cette inscription.",
+        "Allowed": "Vous pouvez rendre au plus {{amount}} par inscription. Au-delà, adressez-vous au propriétaire ou au directeur de course.",
+        "NotAllowed": "Dans cette course, seuls le propriétaire ou le directeur peuvent rendre de l’argent."
+      },
+      "Back": "Retour",
+      "Loading": "Chargement…",
+      "NoAccess": "Vous n'avez pas l'autorisation de travailler au secrétariat de l'événement.",
+      "Gate": "Ouvrez d'abord la caisse. Les inscriptions, modifications et paiements seront ensuite accessibles.",
+      "PlacesUnavailable": "Impossible de charger les catégories et les places libres. Vérifiez la connexion.",
+      "Strip": {
+        "Open": "Caisse ouverte depuis {{time}}, espèces attendues {{amount}}",
+        "Without": "Sans caisse ouverte : paiement QR ou sans frais uniquement."
+      },
+      "Window": {
+        "NOT_CONFIGURED": "Aucune date d'inscription n'est définie, les inscriptions sont donc impossibles.",
+        "NOT_OPEN": "Les inscriptions ne sont pas encore ouvertes.",
+        "CLOSED": "Le délai d'inscription est passé. Prolongez-le dans les paramètres pour les inscriptions tardives.",
+        "Settings": "Paramètres de l'événement"
+      },
+      "Panel": {
+        "Title": "Inscriptions et participants",
+        "Search": "Rechercher",
+        "Waiting": "En attente d'approbation",
+        "WaitingEmpty": "Aucune inscription de l'application en attente.",
+        "Found": "Autres inscriptions trouvées",
+        "Entered": "Inscrits",
+        "EnteredEmpty": "Personne n'est encore inscrit.",
+        "Unavailable": "Impossible d'actualiser les listes. Vérifiez la connexion ; les paiements et puces enregistrés restent sur cet appareil."
+      },
+      "Home": {
+        "Quick": "Inscription rapide",
+        "NewEntry": "Nouvelle inscription",
+        "AllFull": "Aucune catégorie n'a de place libre. Avec une liste de départ, seules ses heures libres sont possibles ; si la source de données est le logiciel de chronométrage, importez d'abord la liste.",
+        "Free": "libres : {{free}}",
+        "Full": "complet",
+        "Unpaid": "Impayées",
+        "UnpaidEmpty": "Tout est payé.",
+        "Recent": "Dernières opérations",
+        "RecentEmpty": "Aucune opération pour le moment.",
+        "Places": "Places libres",
+        "Unlimited": "sans limite"
+      },
+      "Entry": {
+        "Title": "Nouvelle inscription",
+        "ChooseClass": "Choisir une catégorie",
+        "ClassFree": "{{name}} (libres : {{free}})",
+        "ClassFull": "{{name}} (complète)",
+        "ClassRequired": "Choisissez une catégorie.",
+        "CardRequired": "Saisissez le numéro de puce, même pour une puce louée.",
+        "Rental": "Puce louée à l’organisateur",
+        "Price": "À payer : {{amount}}",
+        "BeforeDraw": "La liste de départ n'est pas encore tirée : aucune heure n'est choisie et la puce peut être ajoutée plus tard.",
+        "NoRentalCards": "Aucune puce de location n'est libre."
+      },
+      "Change": {
+        "Title": "Modifier l'inscription",
+        "Card": "puce {{card}}",
+        "Bib": "dossard {{bib}}",
+        "FreeCard": "Changer la puce",
+        "NotOffered": "L'événement ne propose aucune modification. Elles se configurent dans les paramètres.",
+        "Started": "La personne est déjà partie ; la catégorie et l'heure de départ ne peuvent plus changer.",
+        "KeepStart": "Garder le départ actuel",
+        "Keys": {
+          "CLASS_CHANGE": "Catégorie",
+          "START_TIME_CHANGE": "Départ",
+          "CARD_CHANGE": "Puce",
+          "NAME_CHANGE": "Nom"
+        }
+      },
+      "Order": {
+        "Title": "Inscription {{reference}}",
+        "Contact": "Contact : {{name}}",
+        "Status": {
+          "RECEIVED": "Reçue",
+          "APPROVED": "Approuvée",
+          "PROCESSED": "Traitée",
+          "REJECTED": "Refusée",
+          "CANCELLED": "Annulée"
+        },
+        "Process": "Approuver et inscrire",
+        "Processed": "Inscription {{reference}} approuvée.",
+        "Reject": "Refuser",
+        "RejectTitle": "Refuser l'inscription ?",
+        "RejectText": "L'inscription {{reference}} ne sera pas traitée. Cette action est irréversible.",
+        "Rejected": "Inscription {{reference}} refusée.",
+        "NeedsCard": "Demande une puce de location",
+        "NoRentalCard": "Souhaite louer une puce, mais aucune n'est libre.",
+        "AssignCard": "Attribuer",
+        "NeedsStart": "La catégorie a été tirée depuis, l'inscription a besoin d'une heure de départ.",
+        "Edit": "Modifier l'inscription",
+        "Unsynchronized": "Un paiement enregistré ici attend la synchronisation."
+      },
+      "Cart": {
+        "Title": "Opération",
+        "Empty": "Ajoutez des inscriptions ou des modifications ; elles sont payées ensemble.",
+        "Clear": "Vider",
+        "Add": "Ajouter à l'opération",
+        "Remove": "Retirer : {{name}}",
+        "Entry": "Inscription, {{className}}",
+        "Contact": "Contact (facultatif)",
+        "ContactHint": "Une confirmation est envoyée à l'adresse e-mail. À remplir seulement si la personne le souhaite.",
+        "ContactLastname": "Nom du contact",
+        "ContactFirstname": "Prénom du contact",
+        "ContactEmail": "E-mail du contact",
+        "ContactInvalid": "L'e-mail du contact n'est pas valide.",
+        "Waive": "Sans frais",
+        "Total": "Total",
+        "NotPayable": "Aucun moyen de paiement : ouvrez la caisse ou configurez le paiement QR.",
+        "Pay": "Enregistrer et payer",
+        "SaveFree": "Enregistrer sans paiement",
+        "Saved": "Enregistré, référence de paiement {{reference}}.",
+        "DiscardTitle": "Abandonner l'opération ?",
+        "DiscardText": "Ses inscriptions et modifications ne sont pas enregistrées et seront perdues.",
+        "Discard": "Abandonner",
+        "Keep": "Conserver"
+      },
+      "Payment": {
+        "Title": "Paiement {{reference}}",
+        "QrLabel": "Code QR pour le paiement de {{amount}}",
+        "QrReceived": "Paiement QR reçu",
+        "QrNotOffered": "L'événement ne propose pas le paiement QR.",
+        "QrFailed": "Impossible de charger le code QR. Vérifiez la connexion.",
+        "QrStale": "Le code QR sera disponible après la synchronisation du paiement enregistré.",
+        "Received": "Espèces reçues ({{currency}})",
+        "Change": "Rendre {{amount}}",
+        "Missing": "Il manque {{amount}}",
+        "CashReceived": "Espèces reçues",
+        "NoCash": "Les espèces exigent une caisse ouverte et ce moyen de paiement dans l'événement.",
+        "Later": "Payer plus tard",
+        "OtherAmount": "Autre montant"
+      },
+      "TransactionErrors": {
+        "CASHDESK_NOT_OPEN": "Le serveur ne connaît pas encore votre caisse ouverte. Vérifiez la connexion et réessayez après la synchronisation.",
+        "PAYMENT_UNAVAILABLE": "L'événement ne permet pas de payer sans caisse. Ouvrez la caisse ou enregistrez sans frais.",
+        "ENTRIES_NOT_CONFIGURED": "Aucune date d'inscription n'est définie, les inscriptions sont donc impossibles.",
+        "ENTRIES_NOT_OPEN": "Les inscriptions ne sont pas encore ouvertes.",
+        "ENTRIES_CLOSED": "Le délai d'inscription est passé. Prolongez-le dans les paramètres pour les inscriptions tardives.",
+        "CLASS_FULL": "La catégorie est complète. Choisissez-en une autre.",
+        "SLOT_TAKEN": "L’heure de départ vient d’être prise. Choisissez-en une autre.",
+        "CARD_REQUIRED": "Il manque un numéro de puce dans une inscription.",
+        "CARD_TAKEN": "Un autre coureur de cette course utilise déjà cette puce.",
+        "RENTAL_CARD_UNAVAILABLE": "Cette puce ne fait pas partie des puces de location disponibles.",
+        "COMPETITOR_ALREADY_ENTERED": "Une inscription existe déjà avec cette licence.",
+        "COMPETITOR_NOT_FOUND": "La personne n'est plus inscrite. Retirez la modification.",
+        "CHANGE_NOT_OFFERED": "L'événement ne propose plus cette modification.",
+        "COMPETITOR_STARTED": "La personne est déjà partie ; la catégorie et l'heure de départ ne peuvent plus changer.",
+        "START_LIST_LOCKED": "La liste de départ est verrouillée, les heures ne peuvent pas changer.",
+        "BAD_USER_INPUT": "Le serveur a refusé les données. Vérifiez-les.",
+        "FORBIDDEN": "Vous n'avez pas l'autorisation pour cette action.",
+        "CONFLICT": "Les données ont été modifiées entre-temps. Vérifiez-les et réessayez.",
+        "UNKNOWN": "Le serveur n'a pas confirmé. Réessayez avec les mêmes données ; aucun doublon ne sera créé."
+      },
+      "Duplicate": {
+        "REGISTRATION": "La licence {{value}} est déjà inscrite : {{name}}, {{className}} ({{where}}).",
+        "CARD": "La puce {{value}} est déjà utilisée par {{name}}, {{className}} ({{where}}).",
+        "NAME": "Le même nom existe déjà : {{name}}, {{className}} ({{where}}).",
+        "Where": {
+          "CART": "dans cette opération",
+          "ENTERED": "inscription à l'événement",
+          "WAITING": "inscription en attente"
+        },
+        "Confirm": "Vérifié, ajouter quand même"
+      }
+    },
+    "Readout": {
+      "Title": "Lecture",
+      "Description": "Lire les puces SPORTident à l’arrivée. Chaque lecture est d’abord enregistrée sur cet appareil puis synchronisée dès qu’OFeed est joignable.",
+      "Station": {
+        "Title": "Station",
+        "Connect": "Connecter la station",
+        "Simulator": "Simulateur",
+        "Disconnect": "Déconnecter",
+        "BaudRate": "Débit (bauds)",
+        "Unsupported": "Ce navigateur ne peut pas accéder aux périphériques série. Utilisez Chrome ou Edge sur un ordinateur.",
+        "HardwareNote": "Le protocole est vérifié avec des enregistrements de stations réelles. Essayez tout de même votre station et vos puces avant l'événement. Les puces sont seulement lues, jamais effacées.",
+        "Reading": "Lecture de la puce {{card}}…",
+        "SimulatedCard": "Numéro de puce",
+        "Simulate": "Lire une puce simulée",
+        "InvalidCard": "Saisissez un numéro de puce valide.",
+        "StationCode": "station {{code}}",
+        "Phase": {
+          "disconnected": "Non connecté",
+          "connecting": "Connexion…",
+          "configuring": "Configuration de la station…",
+          "ready": "Prête",
+          "error": "Erreur"
+        },
+        "Source": {
+          "serial": "station USB",
+          "simulator": "simulateur",
+          "bluetooth": "Reader BT"
+        },
+        "Warnings": {
+          "EXTENDED_PROTOCOL_DISABLED": "La station utilise le protocole de base. Passez-la au protocole étendu.",
+          "AUTOSEND_ENABLED_UNSUPPORTED": "La station envoie les poinçons automatiquement (autosend). Passez-la en lecture avec acquittement.",
+          "HANDSHAKE_DISABLED": "L’acquittement (handshake) est désactivé sur la station.",
+          "NOT_READOUT_MODE": "La station n’est pas en mode lecture."
+        },
+        "NoPermission": "Vous n’avez pas l’autorisation de lecture des puces pour cette course.",
+        "ConnectBluetooth": "Connecter Reader BT",
+        "BluetoothUnsupported": "Ce navigateur n'a pas accès au Bluetooth. Utilisez Chrome ou Edge pour SPORTident Reader BT.",
+        "BluetoothHint": "Allumez Reader BT avec la carte Service/OFF ou n'importe quelle puce et choisissez-le dans les 20 secondes. Ne l'appairez pas dans les réglages Bluetooth de l'ordinateur. Il ne lit pas les SI-Card5 et SI-Card6."
+      },
+      "Local": {
+        "Title": "Lectures sur cet appareil",
+        "Empty": "Aucune puce n’a encore été lue sur cet appareil.",
+        "Status": {
+          "SAVING": "Enregistrement",
+          "RECORDED": "Enregistrée",
+          "FAILED": "Non enregistrée",
+          "READ_ERROR": "Échec de lecture"
+        },
+        "Duplicate": "Relue",
+        "Retry": "Réessayer"
+      },
+      "Columns": {
+        "Time": "Heure",
+        "Card": "Puce",
+        "Punches": "Poinçons",
+        "Start": "Départ",
+        "Finish": "Arrivée",
+        "Result": "Résultat",
+        "Status": "État",
+        "Competitor": "Concurrent"
+      },
+      "Server": {
+        "Title": "Lectures dans OFeed",
+        "Empty": "OFeed n’a encore aucune lecture pour cette course.",
+        "Unavailable": "OFeed n’est pas joignable. Les lectures restent sur cet appareil et seront envoyées plus tard.",
+        "Status": {
+          "ASSIGNED": "Attribuée",
+          "UNKNOWN_CARD": "Puce inconnue",
+          "AMBIGUOUS": "Puce ambiguë",
+          "DUPLICATE": "Doublon",
+          "VOIDED": "Supprimée"
+        },
+        "Assign": "Attribuer"
+      },
+      "Assign": {
+        "Title": "Attribuer la lecture",
+        "Description": "Choisissez le concurrent qui a couru avec la puce {{card}}.",
+        "Class": "Catégorie",
+        "Competitor": "Concurrent",
+        "Confirm": "Attribuer",
+        "Cancel": "Annuler"
+      },
+      "Receipt": {
+        "Title": "Temps intermédiaires de la lecture",
+        "AutoPrint": "Imprimer les temps intermédiaires après la lecture",
+        "PrintFailed": "L'impression a échoué : {{message}}",
+        "Empty": "Aucune lecture à afficher pour le moment.",
+        "Waiting": "En attente de l'évaluation de la lecture par OFeed…",
+        "Show": "Intermédiaires",
+        "Print": "Imprimer",
+        "CardOnly": "Puce {{card}}",
+        "Card": "puce {{card}}",
+        "Course": "circuit {{name}}",
+        "EvaluatedAs": "La puce seule donnerait : {{status}}",
+        "NotAssigned": "La puce {{card}} n'est attribuée à aucun concurrent. Attribuez-la dans le tableau des lectures.",
+        "Check": "Vérification",
+        "Start": "Départ",
+        "Finish": "Arrivée",
+        "Time": "Temps",
+        "ReadAt": "Lue à",
+        "Splits": "Temps intermédiaires",
+        "Control": "Poste",
+        "Leg": "Inter-poste",
+        "Split": "Intermédiaire",
+        "State": "État",
+        "Punches": "Poinçons sur la puce : {{codes}}",
+        "ExtraPunches": "Poinçons en trop : {{codes}}",
+        "SplitState": {
+          "OK": "OK",
+          "MISSING": "Manquant",
+          "ACCEPTED": "Accepté",
+          "WRONG_ORDER": "Mauvais ordre"
+        },
+        "Status": {
+          "OK": "OK",
+          "MissingPunch": "Poinçon manquant",
+          "DidNotFinish": "Abandon",
+          "DidNotStart": "Non partant",
+          "Disqualified": "Disqualifié",
+          "OverTime": "Hors délai",
+          "NotCompeting": "Hors concours",
+          "SportingWithdrawal": "Retiré",
+          "DidNotEnter": "Non inscrit",
+          "Cancelled": "Annulé",
+          "Moved": "Changé",
+          "MovedUp": "Surclassé",
+          "Active": "En course",
+          "Inactive": "En attente du départ",
+          "Finished": "En attente de lecture"
+        },
+        "Reasons": {
+          "MISSING_CONTROL": "Le poste {{control}} manque (n° {{position}} du circuit)",
+          "WRONG_ORDER": "Poste {{control}} (n° {{position}} du circuit) poinçonné dans le mauvais ordre",
+          "MISSING_PUNCH_ACCEPTED": "Poste manquant {{control}} accepté par une décision",
+          "MISSING_FINISH": "Le poinçon d'arrivée manque",
+          "MISSING_START": "Le poinçon de départ manque et l'heure de départ est inconnue",
+          "NO_SCHEDULED_START": "Le concurrent n'a pas d'heure de départ",
+          "LATE_START": "Départ en retard",
+          "EARLY_START": "Départ anticipé",
+          "FINISH_BEFORE_START": "L'heure d'arrivée précède l'heure de départ",
+          "PUNCH_WITHOUT_TIME": "Poinçon sans heure",
+          "NON_MONOTONIC_PUNCH_TIME": "Les heures de poinçonnage de la puce ne se suivent pas",
+          "OVER_TIME": "Temps maximal dépassé",
+          "DECISION_NOT_APPLICABLE": "Une décision de l'arbitre ne peut pas être appliquée",
+          "DID_NOT_START_WITH_EVIDENCE": "Le concurrent était noté non partant, mais la puce contient des poinçons",
+          "EVIDENCE_PRECISION_TOO_COARSE": "La précision horaire de la puce est insuffisante pour le règlement",
+          "EMPTY_CARD": "La puce est vide (ni départ, ni arrivée, ni poinçon)",
+          "NO_COURSE": "La catégorie n'a pas de circuit ; seul le temps a été évalué",
+          "COURSE_INVALID": "Le circuit de la catégorie ne peut pas être évalué",
+          "STATUS_KEPT": "L'état fixé par l'organisateur est conservé ; seuls les temps ont été repris de la puce",
+          "EXTERNAL_RESULTS": "Les résultats sont gérés par le chronométrage (QuickEvent, MeOS ou IOF XML) ; OFeed ne les modifie pas"
+        },
+        "NotPrinted": "Les temps de ces puces n'ont pas été imprimés automatiquement : {{cards}}. Ouvrez-les dans le tableau et imprimez-les manuellement.",
+        "Dismiss": "Masquer",
+        "PlaceOf": "Place {{position}} sur {{total}}",
+        "Length": "{{value}} km",
+        "Climb": "{{value}} m",
+        "RentalCard": "Puce louée",
+        "FinishShort": "Arr.",
+        "Standing": "Place provisoire",
+        "StandingValue": "{{position}} sur {{total}}",
+        "Behind": "Retard sur le premier",
+        "LossToBestSplits": "Perte sur les meilleurs",
+        "Pace": "Allure",
+        "PaceValue": "{{value}} min/km",
+        "Battery": "Batterie SIAC",
+        "BatteryOk": "OK",
+        "BatteryLow": "À REMPLACER",
+        "Loss": "Perte",
+        "CardNotAssigned": "La puce n'est attribuée à personne."
+      },
+      "Void": {
+        "Action": "Supprimer",
+        "Title": "Supprimer la lecture ?",
+        "DescriptionAssigned": "Vous supprimez la lecture de la puce {{card}} de {{competitor}}. Le résultat revient à son état avant cette lecture : état, départ, arrivée, temps et temps intermédiaires.",
+        "DescriptionUnassigned": "Vous supprimez la lecture de la puce {{card}}. La puce n'est attribuée à aucun concurrent ; aucun résultat ne change.",
+        "Kept": "Un état fixé par l'organisateur (par exemple Hors concours ou Disqualifié) est conservé. La lecture reste dans l'historique de l'épreuve et la puce peut être relue.",
+        "Reason": "Motif (facultatif)",
+        "Cancel": "Annuler",
+        "Confirm": "Supprimer la lecture",
+        "Failed": "La lecture n'a pas pu être supprimée : {{message}}",
+        "Removed": "Supprimée"
+      },
+      "Blocked": "Le logiciel de chronométrage lit les puces et envoie les résultats à OFeed. Pour les lire dans OFeed, changez la source de données dans les paramètres de l'événement.",
+      "BlockedTitle": "La source de données est {{source}}",
+      "Printer": {
+        "Title": "Imprimante",
+        "Output": "Mode d'impression",
+        "OutputBrowser": "Par le navigateur",
+        "OutputEscPos": "Directement sur l'imprimante à tickets",
+        "OutputNetwork": "Sur une imprimante réseau (Epson)",
+        "Address": "Adresse de l'imprimante",
+        "AddressInvalid": "Saisissez l'adresse IP ou le nom de l'imprimante.",
+        "Paper": "Largeur du papier",
+        "Mode": "Mode",
+        "ModeGraphics": "Graphique (avec accents)",
+        "ModeText": "Texte (rapide, sans accents)",
+        "Cut": "Couper le papier",
+        "Connect": "Connecter l'imprimante",
+        "Disconnect": "Déconnecter l'imprimante",
+        "Connected": "Connectée",
+        "Disconnected": "Non connectée",
+        "NotConnected": "L'imprimante n'est pas connectée.",
+        "TestPrint": "Test d'impression",
+        "HintBrowser": "Utilise une imprimante installée sur l'ordinateur. Pour imprimer sans dialogue, lancez Chrome ou Edge avec --kiosk-printing et définissez l'imprimante à tickets par défaut.",
+        "HintEscPos": "Pour les imprimantes à commandes ESC/POS sur un port série : RS-232, USB avec port COM virtuel ou appairées en Bluetooth. Imprime sans dialogue. Connectez l'imprimante à chaque ouverture de la page.",
+        "HintNetwork": "Pour les imprimantes à tickets Epson du même réseau avec ePOS-Print, à activer dans les réglages web de l'imprimante. Imprime sans dialogue. Lancez d'abord un test d'impression : Chrome et Edge demandent l'accès au réseau local. Installez les autres imprimantes réseau sur l'ordinateur et imprimez par le navigateur.",
+        "NetworkErrors": {
+          "Unreachable": "L'imprimante ne répond pas. Vérifiez son adresse, qu'ePOS-Print est activé, que le navigateur peut accéder au réseau local et que l'imprimante ne redirige pas vers HTTPS.",
+          "Timeout": "L'imprimante n'a pas confirmé l'impression à temps. Vérifiez si le ticket a été imprimé avant de recommencer.",
+          "NoPaper": "L'imprimante n'a plus de papier.",
+          "CoverOpen": "Le capot de l'imprimante est ouvert.",
+          "Failed": "L'imprimante a refusé l'impression ({{code}})."
+        }
+      }
+    },
+    "Organizer": {
+      "Eyebrow": "Organisateur",
+      "Loading": "Chargement…",
+      "Common": {
+        "Actions": "Actions",
+        "Save": "Enregistrer",
+        "Cancel": "Annuler"
+      },
+      "Errors": {
+        "Generic": "L'opération a échoué",
+        "Forbidden": "Vous n'avez pas l'autorisation pour cette action.",
+        "NotFound": "Élément introuvable ou vous n'êtes pas membre."
+      },
+      "Workspace": {
+        "Label": "Espace",
+        "Personal": "Espace personnel",
+        "Organizations": "Organisations",
+        "PersonalTitle": "Espace de l'organisateur",
+        "PersonalDescription": "Vos courses et les organisations avec lesquelles vous organisez.",
+        "NoOrganizations": "Vous n'êtes membre d'aucune organisation. Créez-en une pour votre club ou attendez une invitation.",
+        "PersonalEvents": "Mes courses et participations aux équipes"
+      },
+      "Tabs": {
+        "Details": "Informations",
+        "Members": "Membres",
+        "BankAccounts": "Comptes bancaires",
+        "Events": "Courses"
+      },
+      "Organization": {
+        "Title": "Organisation",
+        "Create": "Créer une organisation",
+        "CreateTitle": "Nouvelle organisation",
+        "CreateDescription": "Un club, une fédération ou une entreprise qui organise des courses. Vous en devenez propriétaire.",
+        "Created": "Organisation créée",
+        "DetailsTitle": "Informations sur l'organisation",
+        "DetailsDescription": "La modification des informations légales annule la vérification du registre jusqu’à nouvelle confirmation.",
+        "ReadOnly": "Seuls les propriétaires et administrateurs peuvent modifier.",
+        "Save": "Enregistrer",
+        "Saved": "Informations enregistrées",
+        "NoChanges": "Aucune modification"
+      },
+      "Form": {
+        "Basics": "Informations de base",
+        "Legal": "Informations légales",
+        "Defaults": "Valeurs par défaut",
+        "Slug": "Adresse (slug)",
+        "SlugHint": "3 à 64 minuscules, chiffres ou tirets ; non modifiable ensuite.",
+        "DisplayName": "Nom d'affichage",
+        "Kind": "Type",
+        "Email": "E-mail de contact",
+        "Phone": "Téléphone",
+        "Website": "Site web",
+        "WebsiteHint": "Adresse complète avec https://",
+        "LegalName": "Raison sociale",
+        "LegalForm": "Forme juridique",
+        "CompanyId": "Numéro d'entreprise (IČO)",
+        "TaxId": "N° TVA (DIČ)",
+        "Street": "Rue et numéro",
+        "City": "Ville",
+        "PostalCode": "Code postal",
+        "AddressCountry": "Pays de l'adresse",
+        "Country": "Pays",
+        "CountryHint": "Code à deux lettres, p. ex. CZ",
+        "Currency": "Devise par défaut",
+        "CurrencyHint": "Code à trois lettres, p. ex. CZK",
+        "Language": "Langue par défaut",
+        "Languages": {
+          "cs": "Tchèque",
+          "en": "Anglais"
+        }
+      },
+      "Validation": {
+        "Slug": "Utilisez 3 à 64 minuscules, chiffres ou tirets.",
+        "DisplayName": "Saisissez au moins 2 caractères.",
+        "Email": "Saisissez une adresse e-mail valide.",
+        "Website": "Saisissez une adresse web complète.",
+        "CountryCode": "Utilisez un code pays à deux lettres.",
+        "Currency": "Utilisez un code devise à trois lettres.",
+        "Address": "Remplissez l'adresse complète.",
+        "Iban": "Saisissez un IBAN valide ou un numéro de compte tchèque.",
+        "Bic": "Saisissez un BIC valide (8 ou 11 caractères).",
+        "Required": "Ce champ est obligatoire.",
+        "Invalid": "Vérifiez cette valeur."
+      },
+      "Registry": {
+        "Title": "Registre des entreprises (ARES)",
+        "Description": "Recherchez les informations légales par numéro d'entreprise. Rien n'est enregistré avant confirmation.",
+        "VerifiedAt": "Vérifié via {{source}} le {{date}}.",
+        "NotVerified": "Les informations légales ne sont pas vérifiées.",
+        "CompanyId": "Numéro d'entreprise (IČO)",
+        "InvalidCompanyId": "Saisissez un numéro à 8 chiffres.",
+        "Lookup": "Rechercher",
+        "NotFound": "Aucun enregistrement pour ce numéro.",
+        "PreviewTitle": "Aperçu du registre",
+        "Address": "Siège",
+        "ConfirmHint": "La confirmation remplace la raison sociale, les identifiants et le siège par les données du registre.",
+        "Confirm": "Confirmer et enregistrer",
+        "Confirmed": "Données du registre enregistrées"
+      },
+      "Members": {
+        "Title": "Membres",
+        "Description": "Les rôles ne valent que pour les courses de cette organisation. Les e-mails sont des données personnelles.",
+        "Name": "Nom",
+        "Email": "E-mail",
+        "Roles": "Rôles",
+        "RolesOf": "Rôles de {{name}}",
+        "You": "vous",
+        "EditRoles": "Modifier les rôles",
+        "EditRolesOf": "Modifier les rôles de {{name}}",
+        "Remove": "Retirer",
+        "RemoveMember": "Retirer {{name}}",
+        "RemoveTitle": "Retirer le membre ?",
+        "RemoveDescription": "{{name}} perdra l'accès à l'organisation et à ses courses.",
+        "Removed": "Membre retiré",
+        "RolesRequired": "Sélectionnez au moins un rôle.",
+        "RolesSaved": "Rôles enregistrés",
+        "LastOwnerTitle": "Le dernier propriétaire ne peut pas partir",
+        "LastOwner": "Une organisation doit toujours avoir au moins un propriétaire. Attribuez d’abord ce rôle à un autre membre."
+      },
+      "Invite": {
+        "Title": "Inviter",
+        "OrganizationDescription": "Créez un lien d'invitation unique. La personne invitée doit se connecter avec cette adresse e-mail.",
+        "EventDescription": "Invitez une personne dans l'équipe avec des rôles précis. Elle doit se connecter avec cette adresse e-mail.",
+        "Email": "E-mail",
+        "Roles": "Rôles",
+        "Submit": "Créer l'invitation"
+      },
+      "BankAccounts": {
+        "Title": "Comptes bancaires",
+        "Description": "Comptes utilisés pour les frais d'inscription.",
+        "Empty": "Aucun compte bancaire.",
+        "Label": "Libellé",
+        "Iban": "IBAN",
+        "Bic": "BIC (facultatif)",
+        "Account": "IBAN ou numéro de compte",
+        "AccountHint": "Le format tchèque 123456789/0100 est converti en IBAN.",
+        "AccountName": "Titulaire (facultatif)",
+        "Currency": "Devise",
+        "Default": "Par défaut",
+        "MakeDefault": "Utiliser comme compte par défaut",
+        "AddTitle": "Ajouter un compte",
+        "AddDescription": "Saisissez le compte ; il est vérifié avant enregistrement.",
+        "Add": "Ajouter le compte",
+        "Added": "Compte ajouté",
+        "Archive": "Archiver",
+        "ArchiveAccount": "Archiver {{label}}",
+        "ArchiveTitle": "Archiver le compte ?",
+        "ArchiveDescription": "{{label}} ne sera plus proposé pour les nouveaux paiements. Les paiements passés restent liés.",
+        "Archived": "Compte archivé"
+      },
+      "Events": {
+        "Title": "Courses",
+        "Description": "Courses organisées dans cet espace.",
+        "Empty": "Aucune course.",
+        "Name": "Course",
+        "Date": "Date",
+        "Location": "Lieu",
+        "Visibility": "Visibilité",
+        "Published": "Publiée",
+        "Draft": "Non publiée"
+      },
+      "Accept": {
+        "OrganizationTitle": "Rejoindre l'organisation",
+        "EventTitle": "Rejoindre l'équipe de la course",
+        "OrganizationDescription": "Vous avez été invité dans une organisation sur OFeed.",
+        "EventDescription": "Vous avez été invité dans l'équipe d'une course sur OFeed.",
+        "Hint": "L'invitation ne vaut que pour le compte avec l'adresse invitée.",
+        "Submit": "Accepter l'invitation",
+        "Later": "Pas maintenant",
+        "Joined": "Invitation acceptée",
+        "Failed": "L'invitation n'a pas pu être acceptée",
+        "Expired": "L'invitation a expiré. Demandez-en une nouvelle.",
+        "Invalid": "L'invitation est invalide ou a déjà été utilisée.",
+        "WrongAccount": "L'invitation a été envoyée à une autre adresse. Connectez-vous avec le compte invité."
+      }
+    },
+    "Manage": {
+      "Title": "Gestion de l’événement",
+      "Navigation": "Rubriques de l’organisateur",
+      "Event": "Événement",
+      "Entries": "Inscriptions",
+      "StartLists": "Listes de départ",
+      "Office": "Secrétariat",
+      "Readout": "Lecture des puces",
+      "Results": "Résultats",
+      "Devices": "Appareils",
+      "Payments": "Paiements",
+      "Anomalies": "Anomalies",
+      "Reports": "Rapports",
+      "Changes": "Journal des modifications",
+      "Settings": "Réglages de l’événement",
+      "Overview": {
+        "Title": "Tableau de bord",
+        "Start": "Départ {{date}} ({{relative}})",
+        "Sections": "Navigation rapide",
+        "Checklist": "Liste de contrôle",
+        "Progress": "{{done}} étapes obligatoires sur {{total}} terminées",
+        "Phase": {
+          "SETUP": "Préparation",
+          "BEFORE_EVENT": "Avant la course",
+          "AFTER_EVENT": "Après la course"
+        },
+        "Optional": "Facultatif",
+        "Due": "Recommandé avant le {{date}}",
+        "OverdueSince": "En retard, recommandé avant le {{date}}",
+        "State": {
+          "Done": "Terminé",
+          "Open": "À faire",
+          "Overdue": "En retard"
+        },
+        "Timeline": "Que faire et quand",
+        "TimelineNote": "Dates de l’événement et échéances recommandées des étapes restantes.",
+        "Today": "Aujourd’hui",
+        "Milestone": {
+          "ENTRIES_OPEN": "Ouverture des inscriptions",
+          "ENTRIES_CLOSE": "Clôture des inscriptions",
+          "EVENT_START": "Premier départ"
+        },
+        "Task": {
+          "DETAILS": {
+            "Title": "Informations sur l’événement",
+            "Hint": "Renseignez l’organisateur, le lieu et le pays."
+          },
+          "DATA_SOURCE": {
+            "Title": "Source des données",
+            "Hint": "Choisissez le système qui gère les catégories, inscriptions et résultats."
+          },
+          "CLASSES": {
+            "Title": "Catégories",
+            "Hint": "Créez ou importez les catégories."
+          },
+          "ENTRY_WINDOW": {
+            "Title": "Période d’inscription",
+            "Hint": "Définissez l’ouverture et la clôture des inscriptions."
+          },
+          "PAYMENT_METHODS": {
+            "Title": "Moyens de paiement",
+            "Hint": "Des catégories sont payantes : activez un moyen de paiement."
+          },
+          "PUBLISH": {
+            "Title": "Publier l’événement",
+            "Hint": "Les participants ne voient pas encore l’événement."
+          },
+          "TEAM": {
+            "Title": "Équipe de course",
+            "Hint": "Invitez des personnes et attribuez-leur des rôles."
+          },
+          "COURSES": {
+            "Title": "Circuits",
+            "Hint": "Attribuez un circuit à chaque catégorie pour pouvoir contrôler les puces lues."
+          },
+          "ENTRY_ORDERS": {
+            "Title": "Commandes d’inscription",
+            "Hint": "Approuvez et traitez les commandes reçues."
+          },
+          "START_LIST": {
+            "Title": "Liste de départ",
+            "Hint": "Tirez au sort et publiez la liste de départ ou importez les heures de départ.",
+            "HintExternal": "La liste de départ provient d’une autre application. Importez depuis celle-ci les heures manquantes ; le tirage au sort est impossible dans OFeed."
+          },
+          "OUTSTANDING_PAYMENTS": {
+            "Title": "Paiements en attente",
+            "Hint": "Certaines commandes ne sont pas encore payées."
+          },
+          "DEVICES": {
+            "Title": "Contrôle des appareils",
+            "Hint": "Juste avant le départ, vérifiez que tous les appareils communiquent. La surveillance doit être active.",
+            "HintNone": "L’événement n’a pas encore d’appareil. Si vous utilisez des postes en ligne ou un logiciel de chronométrage, connectez-les et vérifiez la connexion."
+          },
+          "OFFICIAL_RESULTS": {
+            "Title": "Résultats officiels",
+            "Hint": "Marquez les résultats comme officiels."
+          }
+        }
+      }
+    },
+    "Reports": {
+      "Title": "Rapports",
+      "Description": "Choisissez un rapport, vérifiez-le et imprimez-le. L’aperçu correspond exactement à l’impression.",
+      "Choose": "Rapport",
+      "Refresh": "Actualiser",
+      "Csv": "CSV",
+      "Print": "Imprimer",
+      "Layout": {
+        "Columns": "Colonnes",
+        "Break": "Nouveau groupe",
+        "Breaks": {
+          "none": "Juste après le précédent",
+          "auto": "Automatique (classe entière si elle tient)",
+          "column": "Dans une nouvelle colonne",
+          "page": "Sur une nouvelle page"
+        },
+        "TimeFormat": "Format de l'heure de départ",
+        "TimeFormats": {
+          "clock": "Heure du jour (HH:MM:SS)",
+          "relative": "Relative au départ 00 (min:s)"
+        },
+        "Vacant": "Afficher les créneaux de départ libres",
+        "VacantRow": "créneau libre",
+        "VacantCount": "Créneaux libres : {{count}}"
+      },
+      "AllClasses": "Toutes les catégories",
+      "NoClub": "Sans club",
+      "AllStarts": "Départ",
+      "Loading": "Préparation du rapport…",
+      "Empty": "Il n’y a pas encore de données pour ce rapport.",
+      "Failed": "Impossible de charger le rapport : {{message}}",
+      "NoPermission": "Vous n’êtes pas autorisé à imprimer les rapports de cet événement.",
+      "GeneratedAt": "Créé le {{date}}",
+      "Internal": "Interne – ne pas afficher",
+      "Kinds": {
+        "start-list": "Liste de départ",
+        "results": "Résultats",
+        "splits": "Temps intermédiaires",
+        "on-course": "Peut-être en course",
+        "payments": "Paiements en attente",
+        "cashdesk": "Clôture de caisse"
+      },
+      "By": {
+        "Label": "Grouper par",
+        "class": "Catégorie",
+        "club": "Club",
+        "start": "Départ (pour le starter)"
+      },
+      "Columns": {
+        "Group": "Groupe",
+        "Check": "✓",
+        "Start": "Départ",
+        "SinceStart": "Depuis le départ",
+        "Bib": "Dossard",
+        "Name": "Nom",
+        "Club": "Club",
+        "Class": "Catégorie",
+        "Registration": "Lic.",
+        "Card": "Puce",
+        "StartPlace": "Lieu de départ",
+        "Place": "Pl.",
+        "Time": "Temps",
+        "Behind": "Écart",
+        "Finish": "Arrivée",
+        "Leg": "tronçon",
+        "LastControl": "Dernier poste",
+        "Reference": "Référence",
+        "Contact": "Contact",
+        "Competitors": "Concurrents",
+        "Total": "Total",
+        "Received": "Reçu",
+        "Outstanding": "Restant",
+        "Item": "Élément",
+        "Value": "Valeur"
+      },
+      "Notes": {
+        "WithoutStart": "Sans heure de départ : {{count}}",
+        "Official": "Résultats officiels",
+        "Unofficial": "Résultats provisoires",
+        "Pending": "Encore sans résultat : {{count}}",
+        "Teams": "Les catégories par équipes ne sont pas incluses : {{classes}}",
+        "OnCourse": "Liste de travail établie à partir des données reçues par OFeed. Vérifiez chaque nom avant de clore la course.",
+        "OpenSession": "Une caisse est encore ouverte ; ses montants sont provisoires."
+      },
+      "OnCourse": {
+        "STARTED": "Partis, pas encore arrivés",
+        "EXPECTED": "Heure de départ passée, départ non confirmé",
+        "UNKNOWN_START": "Sans heure de départ"
+      },
+      "Payments": {
+        "Title": "Inscriptions impayées ({{currency}})",
+        "Orders": "Inscriptions : {{count}}",
+        "Total": "Restant : {{amount}}"
+      },
+      "Cashdesk": {
+        "Session": "Caisse ouverte le {{date}}",
+        "Opened": "Ouverture",
+        "Closed": "Clôture",
+        "Open": "encore ouverte",
+        "Opening": "Fonds de caisse",
+        "Cash": "Reçu en espèces",
+        "Other": "Reçu autrement",
+        "Receipts": "Reçus",
+        "Expected": "Espèces attendues",
+        "Counted": "Espèces comptées",
+        "Difference": "Différence",
+        "Handed": "Remis par",
+        "Accepted": "Reçu par"
+      },
+      "Interval": {
+        "Zero": "Départ 00",
+        "NoStart": "Sans heure de départ"
+      }
+    },
+    "StartList": {
+      "Title": "Listes de départ",
+      "Description": "Tirez au sort les départs, vérifiez les règles, ajustez le brouillon et publiez-le comme heures de départ officielles.",
+      "PrintList": "Imprimer la liste de départ",
+      "NewDraw": "Nouveau tirage",
+      "Empty": "La liste de départ n’a pas encore été tirée au sort.",
+      "LoadFailed": "Impossible de charger la liste de départ : {{message}}",
+      "Revision": "Révision",
+      "Revalidate": "Vérifier à nouveau",
+      "Publish": "Publier",
+      "Lock": "Verrouiller",
+      "Cancel": "Annuler",
+      "Corridor": "Couloir {{name}}",
+      "InputChanged": "Les inscriptions, catégories ou circuits ont changé depuis la dernière vérification. Vérifiez à nouveau la révision.",
+      "Status": {
+        "DRAFT": "Brouillon avec erreurs",
+        "VALIDATED": "Prête à publier",
+        "PUBLISHED": "Publiée",
+        "LOCKED": "Verrouillée",
+        "SUPERSEDED": "Remplacée"
+      },
+      "Summary": {
+        "Status": "État",
+        "Starts": "Partants",
+        "Vacancies": "Places libres",
+        "Seed": "Seed"
+      },
+      "Columns": {
+        "Start": "Départ",
+        "Bib": "Dossard",
+        "Name": "Nom",
+        "Club": "Club",
+        "Class": "Catégorie",
+        "Corridor": "Couloir",
+        "Actions": "Actions",
+        "Findings": "Constats"
+      },
+      "Timeline": {
+        "Title": "Chronologie des départs",
+        "Start": "Départ d’un concurrent",
+        "Vacant": "Place libre",
+        "Problem": "Enfreint une règle",
+        "Empty": "Personne ne part dans ce couloir.",
+        "Lane": "{{name}} : partants {{starts}}, places libres {{vacant}}, de {{from}} à {{to}}"
+      },
+      "Table": {
+        "Title": "Partants et places libres",
+        "AllClasses": "Toutes les catégories",
+        "Search": "Rechercher nom, club ou dossard",
+        "Vacant": "place libre",
+        "NoStart": "sans départ",
+        "Unknown": "(n’est plus inscrit)",
+        "Pinned": "Heure fixe",
+        "Edit": "Modifier",
+        "EditName": "Modifier le départ : {{name}}",
+        "NoMatch": "Aucun résultat pour ce filtre.",
+        "ShowAll": "Afficher toutes les lignes ({{count}})",
+        "Legend": "Couleurs des règles",
+        "DragHint": "Faites glisser une ligne sur un autre coureur de la même catégorie pour échanger leurs heures de départ, ou sur un créneau libre pour l'y déplacer ; l'heure d'origine devient un créneau libre."
+      },
+      "Edit": {
+        "Current": "Part à {{time}}.",
+        "NoStart": "N’a pas encore de départ.",
+        "Choose": "Que modifier",
+        "Modes": {
+          "vacant": "Déplacer vers une place libre",
+          "swap": "Échanger avec un autre concurrent",
+          "time": "Saisir une autre heure",
+          "remove": "Supprimer le départ"
+        },
+        "Vacancy": "Place libre",
+        "Other": "Concurrent",
+        "Time": "Heure de départ (HH:MM:SS)",
+        "Save": "Enregistrer"
+      },
+      "Draw": {
+        "Title": "Configuration du tirage",
+        "Hint": "Le tirage crée un nouveau brouillon. Les heures de départ ne changent qu’à la publication.",
+        "ZeroTime": "Heure zéro",
+        "Ruleset": "Règlement",
+        "Level": "Niveau de compétition",
+        "NoLevel": "Non défini",
+        "Levels": {
+          "CZ_REGIONAL": "Course régionale (CZ)",
+          "CZ_ZB": "Classement B (CZ)",
+          "CZ_ZA": "Classement A (CZ)",
+          "CZ_CP": "Coupe tchèque",
+          "CZ_MCR": "Championnat de Tchéquie"
+        },
+        "FirstBib": "Premier dossard",
+        "KeepBibs": "garder les dossards",
+        "Corridors": "Couloirs de départ",
+        "CorridorsHint": "Un couloir peut accueillir plusieurs concurrents dans un même intervalle de départ. Les catégories partent en parallèle, l'une après l'autre ou en alternance. « Max. par intervalle » limite le nombre ; vide signifie sans limite.",
+        "CorridorName": "Nom du couloir {{number}}",
+        "AddCorridor": "Ajouter un couloir",
+        "RemoveCorridor": "Supprimer le couloir {{name}}",
+        "Distribute": "Répartir les catégories",
+        "Classes": "Catégories",
+        "CopyFirst": "Appliquer intervalle, méthode et places de la première ligne à toutes",
+        "NoClasses": "Aucune catégorie avec des concurrents n’utilise le mode de départ « liste de départ ». Réglez-le dans l’événement.",
+        "Interval": "Intervalle (min)",
+        "Method": "Méthode de tirage",
+        "Methods": {
+          "RANDOM": "Aléatoire",
+          "RANDOM_CLUB_SEPARATION": "Aléatoire, clubs séparés",
+          "BALANCED_CLUB_DISTRIBUTION": "Clubs répartis"
+        },
+        "FirstStart": "Premier départ",
+        "Auto": "automatique",
+        "VacantBefore": "Libres avant",
+        "VacantAfter": "Libres après",
+        "Window": "fenêtre {{from}}–{{to}}",
+        "Seed": "Seed",
+        "SeedRandom": "aléatoire",
+        "SeedHint": "Le seed est la valeur de départ du tirage. Un champ vide crée un seed aléatoire : chaque tirage donne un résultat différent. Le même seed avec les mêmes inscriptions et réglages donne le même tirage, utile pour le répéter ou le justifier. Le seed est enregistré avec la révision.",
+        "Advanced": "Paramètres avancés",
+        "Invalid": "Corrigez les champs signalés. Heures : 10:30 ou 10:30:00, intervalles : 2 ou 1:30.",
+        "Submit": "Tirer au sort",
+        "StartsHint": "L'épreuve a plusieurs départs, définis sur les catégories. Chaque départ a ses couloirs et un début facultatif.",
+        "Start": "Départ {{name}}",
+        "UnnamedStart": "Départ principal",
+        "StartFirst": "Début du départ",
+        "StartFirstPlaceholder": "heure 00",
+        "MaxPerStart": "Max. par intervalle",
+        "Unlimited": "sans limite",
+        "DrawAll": "Tirer toutes les catégories",
+        "DrawClass": "Tirer",
+        "MethodAll": "Appliquer à toutes…",
+        "NotDrawn": "non tirée, heures conservées",
+        "NoneDrawn": "Aucune catégorie n'est tirée. Cochez-en au moins une."
+      },
+      "Findings": {
+        "Title": "Constats ({{count}})",
+        "None": "Le contrôle des règles n’a rien relevé.",
+        "Blocking": "Empêche la publication",
+        "Warning": "Avertissement",
+        "ShowAll": "Tout afficher ({{count}})"
+      },
+      "Codes": {
+        "COMPLIANCE_NOT_CLAIMED": "Le tirage n'est pas déclaré conforme aux règles de la compétition",
+        "START_BEFORE_ZERO_TIME": "Départ avant l’heure zéro",
+        "START_CLASS_GAP": "La grille d'intervalles d'une catégorie a un trou",
+        "START_CLASS_MISMATCH": "Le concurrent est désormais dans une autre catégorie",
+        "START_CLUB_ADJACENT": "Des concurrents du même club partent à la suite",
+        "START_CORRIDOR_COLLISION": "Plusieurs concurrents partent en même temps dans le couloir",
+        "START_CORRIDOR_OVERLOADED": "Plus de concurrents par intervalle dans le couloir que sa limite",
+        "START_DRAW_METHOD_NOT_ALLOWED": "Le règlement n’autorise pas cette méthode de tirage",
+        "START_DUPLICATE_ASSIGNMENT": "Le concurrent a plusieurs départs",
+        "START_FIXED_CHANGED": "Une heure de départ fixe a été modifiée",
+        "START_FIXED_UNKNOWN_COMPETITOR": "Une heure fixe concerne une personne non inscrite",
+        "START_INTERVAL_TOO_SHORT": "L’intervalle est plus court que permis",
+        "START_INVALID_CONFIG": "La catégorie n’a pas de configuration valide",
+        "START_IN_BLOCKED_SLOT": "Départ dans une plage bloquée",
+        "START_LATE_ENTRY_NO_SLOT": "Aucune place pour une inscription tardive",
+        "START_MISSING_START_TIME": "Le concurrent n’a pas de départ",
+        "START_OUTSIDE_WINDOW": "Départ hors de la fenêtre de la catégorie",
+        "START_PLACEMENT_FAILED": "La catégorie ne tient pas dans le couloir",
+        "START_SAME_FIRST_CONTROL": "Des catégories partent en même temps vers le même premier poste",
+        "START_SAME_TIME_IN_CLASS": "Deux départs d'une catégorie à la même heure",
+        "START_SHARED_COURSE_GAP": "Des catégories du même circuit partent trop rapprochées",
+        "START_UNEQUAL_INTERVAL": "Les intervalles de la catégorie sont inégaux",
+        "START_UNKNOWN_COMPETITOR": "Un départ concerne une personne qui n’est plus inscrite"
+      },
+      "Notices": {
+        "Drawn": "Tirage effectué. Vérifiez le brouillon et publiez-le.",
+        "Saved": "Modification enregistrée.",
+        "Checked": "La révision a été vérifiée avec les inscriptions actuelles.",
+        "Published": "La liste de départ est publiée.",
+        "Locked": "La liste de départ est verrouillée."
+      },
+      "Confirm": {
+        "PublishTitle": "Publier la liste de départ ?",
+        "Publish": "Les concurrents reçoivent de nouvelles heures ({{starts}}) et les places libres ({{vacant}}) remplacent les actuelles. Les abonnés sont avertis.",
+        "ReplaceLocked": "Cela remplace une liste verrouillée.",
+        "LockTitle": "Verrouiller la liste de départ ?",
+        "Lock": "Le secrétariat ne pourra plus modifier l’heure d’un concurrent qui reste dans sa catégorie. Les départs tardifs signalés au départ restent possibles."
+      },
+      "Errors": {
+        "DATA_SOURCE_MISMATCH": "OFeed ne tire au sort que pour les événements dont la source de données est OFeed ou ORIS. Réglez-la dans l’événement.",
+        "START_LIST_BLOCKED": "Des constats empêchent la publication. Corrigez-les ou refaites le tirage.",
+        "START_LIST_CHANGED": "La révision a été modifiée entre-temps. L’état actuel est affiché ; réessayez.",
+        "START_LIST_EXTERNAL": "La liste de départ a été créée par une autre application ; elle ne peut donc pas être tirée au sort dans OFeed.",
+        "START_LIST_OUTDATED": "Une révision plus récente est déjà publiée. Faites un nouveau tirage.",
+        "START_LIST_LOCKED": "La liste est verrouillée. Seule une personne autorisée à la verrouiller peut la remplacer.",
+        "START_LIST_EVENT_STARTED": "Certains concurrents dont l’heure changerait sont déjà partis. Conservez leurs heures dans la révision.",
+        "START_LIST_RESERVATIONS": "Des inscriptions non traitées occupent des places dans ces catégories. Traitez-les d’abord.",
+        "START_LIST_BIB_CONFLICT": "Un dossard appartient déjà à quelqu’un hors de cette révision.",
+        "START_LIST_IMMUTABLE": "Une révision publiée ou remplacée ne peut pas être modifiée. Faites un nouveau tirage.",
+        "START_LIST_NOT_PUBLISHED": "Seule une révision publiée peut être verrouillée.",
+        "START_LIST_UNREADABLE": "La révision enregistrée est illisible. Faites un nouveau tirage."
+      },
+      "Overview": {
+        "Tabs": {
+          "Label": "Vues de la liste de départ",
+          "Edit": "Aperçu et modifications",
+          "Intervals": "Par intervalles",
+          "Classes": "Par catégories"
+        },
+        "OnlyWarnings": "Avertissements seulement",
+        "Print": "Imprimer",
+        "Summary": {
+          "Overloaded": "Intervalles surchargés : {{count}}",
+          "SameControl": "Même premier poste : {{count}}",
+          "Gaps": "Trous dans la grille : {{count}}",
+          "Clubmates": "Même club à la suite : {{count}}",
+          "Clean": "Aucun avertissement"
+        },
+        "Warning": {
+          "Overloaded": "Surchargé : {{count}} dans le couloir, limite {{limit}}",
+          "SameControl": "Même premier poste {{control}} : {{classes}}",
+          "Gap": "Intervalles manquants : {{count}}",
+          "Club": "Même club que le concurrent précédent",
+          "Label": "Avertissement"
+        },
+        "ControlCourse": "parcours",
+        "Intervals": {
+          "Title": "Liste de départ par intervalles",
+          "Start": "Départ {{name}}",
+          "Unnamed": "Départ principal",
+          "Time": "Heure",
+          "Corridor": "Couloir",
+          "Count": "Nombre",
+          "Competitors": "Concurrents",
+          "FirstControl": "Premier poste",
+          "Busiest": "Intervalle le plus chargé du couloir {{corridor}} : {{count}} à {{time}}",
+          "Vacant": "créneau libre",
+          "Empty": "Personne ne part.",
+          "NoMatch": "Aucun intervalle avec avertissement."
+        },
+        "Classes": {
+          "Title": "Liste de départ par catégories",
+          "Interval": "intervalle {{value}} min",
+          "Time": "Heure",
+          "Name": "Nom",
+          "Club": "Club",
+          "Corridor": "Couloir",
+          "Control": "Premier poste",
+          "Vacant": "créneau libre",
+          "GapRow": "Trou dans la grille : {{count}} intervalles manquants",
+          "Empty": "Personne ne part.",
+          "NoMatch": "Aucune catégorie avec avertissement.",
+          "Starts": "{{count}} départs",
+          "DragHint": "Faites glisser une ligne sur un autre coureur de la même catégorie pour échanger leurs heures de départ, ou sur un créneau libre pour l'y déplacer ; l'heure d'origine devient un créneau libre."
+        },
+        "Sheet": {
+          "Intervals": "Liste de départ par intervalles",
+          "Classes": "Liste de départ par catégories",
+          "Revision": "Révision {{revision}}",
+          "Draft": "Brouillon, non publié"
+        }
+      },
+      "CodeHelp": {
+        "START_CLUB_ADJACENT": "Deux concurrents du même club partent l'un après l'autre dans la catégorie. Les organisateurs séparent en général les coéquipiers pour qu'ils ne se suivent pas sur le parcours.",
+        "START_CORRIDOR_OVERLOADED": "Plus de concurrents partent dans ce couloir sur un intervalle que sa limite ne le permet. Augmentez la limite ou déplacez des départs vers une autre heure ou un autre couloir.",
+        "START_SAME_FIRST_CONTROL": "Des concurrents de catégories différentes partent en même temps vers le même premier poste à un départ. Les règles et la pratique le déconseillent, ils peuvent se suivre. Décalez les catégories dans le temps.",
+        "START_CLASS_GAP": "Un multiple de l'intervalle manque entre deux départs de la catégorie, la grille est rompue. Le premier départ après le trou est marqué. Comblez le trou en décalant les départs suivants ou réservez le créneau comme libre.",
+        "START_SAME_TIME_IN_CLASS": "Deux concurrents d'une catégorie ont la même heure de départ. Cela bloque la publication ; déplacez l'un d'eux.",
+        "START_SHARED_COURSE_GAP": "Des catégories sur le même parcours partent plus près que les règles ne le permettent (CZ 10.2). Éloignez leurs départs.",
+        "START_UNEQUAL_INTERVAL": "Les intervalles entre les départs de la catégorie ne sont pas égaux.",
+        "START_INTERVAL_TOO_SHORT": "L'intervalle est plus court que ne le permettent les règles de ce niveau de compétition.",
+        "START_OUTSIDE_WINDOW": "Le départ est hors de la fenêtre de départ de la catégorie.",
+        "START_IN_BLOCKED_SLOT": "Le départ tombe dans une plage horaire bloquée.",
+        "START_BEFORE_ZERO_TIME": "Le départ est avant l'heure zéro de l'épreuve.",
+        "START_MISSING_START_TIME": "Le concurrent n'a pas d'heure de départ. Placez-le dans un créneau libre ou fixez une heure ; la publication est bloquée d'ici là.",
+        "COMPLIANCE_NOT_CLAIMED": "Le niveau de compétition ou le règlement ne permet pas de déclaration de conformité, le tirage n'est donc pas présenté comme conforme. Cela ne bloque pas la publication."
+      }
     }
   },
   "Components": {
@@ -1820,7 +3328,8 @@
       "Menu": "Menu",
       "MenuDescription": "Navigation principale et actions du compte.",
       "MainNavigation": "Navigation principale",
-      "Home": "Accueil OFeed"
+      "Home": "Accueil OFeed",
+      "Organizer": "Organisateur"
     },
     "BottomNav": {
       "Label": "Sections de l’application",
@@ -1948,7 +3457,7 @@
     "Competitors": "Participants",
     "Categories": "Inscriptions par catégorie",
     "Class": "Catégorie",
-    "RaceDay": "Détail du jour de course",
+    "EventDay": "Détail du jour de course",
     "ReceivedAt": "Inscription reçue",
     "Competitor": "Participant",
     "Club": "Club",
@@ -1964,20 +3473,20 @@
     "FinanceWholeOrders": "Les finances couvrent les commandes complètes contenant la catégorie sélectionnée, y compris leurs autres participants.",
     "ReceiptNote": "Les paiements reçus proviennent des reçus. Les anciens statuts payés sans reçu sont indiqués séparément. Les commandes annulées et rejetées sont exclues des totaux.",
     "StartTime": "Début de l’événement",
-    "RaceDayNote": "Participants inscrits cumulés pendant le jour de course ; horaires dans le fuseau de l’événement.",
-    "NoRaceDayEntries": "Aucune inscription dans cette sélection le jour de course.",
+    "EventDayNote": "Participants inscrits cumulés pendant le jour de course ; horaires dans le fuseau de l’événement.",
+    "NoEventDayEntries": "Aucune inscription dans cette sélection le jour de course.",
     "EntryList": "Liste des inscriptions",
     "PriceNote": "Le prix inclut la location de puce et la part attribuée de la remise promotionnelle. Le statut de paiement concerne toute la commande.",
     "Partial": "Partiel",
     "Previous": "Précédent",
     "Next": "Suivant",
-    "HiddenAfterRace": "Inscriptions masquées après la période sélectionnée",
-    "UntilRace": "Jusqu’au jour de course ou à aujourd’hui",
+    "HiddenAfterEvent": "Inscriptions masquées après la période sélectionnée",
+    "UntilEvent": "Jusqu’au jour de course ou à aujourd’hui",
     "Location": "Lieu",
     "Filters": "Période et portée",
     "PaymentReference": "Référence de paiement",
-    "RaceStart": "Départ de la course",
-    "RaceStartNote": "Les inscriptions à droite du repère ont été reçues après le départ. Horaires dans le fuseau de l’événement."
+    "EventStart": "Départ de la course",
+    "EventStartNote": "Les inscriptions à droite du repère ont été reçues après le départ. Horaires dans le fuseau de l’événement."
   },
   "Notifications": {
     "Title": "Notifications",
@@ -2104,6 +3613,53 @@
     "UserAvatar": {
       "Label": "Avatar de {{name}}",
       "Image": "Photo de profil de {{name}}"
+    }
+  },
+  "Organizer": {
+    "Roles": {
+      "Organization": {
+        "OWNER": "Propriétaire",
+        "ADMINISTRATOR": "Administrateur",
+        "EVENT_MANAGER": "Responsable des courses",
+        "FINANCE_MANAGER": "Responsable financier",
+        "MEMBER": "Membre"
+      },
+      "Event": {
+        "OWNER": "Propriétaire de la course",
+        "EVENT_DIRECTOR": "Directeur de course",
+        "REFEREE": "Arbitre",
+        "TIMING": "Chronométrage",
+        "STARTER": "Starter",
+        "FINISH_OPERATOR": "Arrivée",
+        "EVENT_OFFICE": "Secrétariat de course",
+        "CASHDESK_OPERATOR": "Caisse",
+        "COURSE_SETTER": "Traceur",
+        "COMMENTATOR": "Commentateur",
+        "VIEWER": "Lecture seule"
+      }
+    },
+    "Kinds": {
+      "SPORTS_CLUB": "Club sportif",
+      "ORIENTEERING_CLUB": "Club de course d'orientation",
+      "FEDERATION": "Fédération",
+      "TIMING_COMPANY": "Société de chronométrage",
+      "EVENT_ORGANIZER": "Organisateur d'événements",
+      "INFORMAL_GROUP": "Groupe informel"
+    },
+    "Precision": {
+      "SECONDS": "Secondes entières",
+      "TENTHS": "Dixièmes de seconde",
+      "HUNDREDTHS": "Centièmes de seconde"
+    },
+    "Invitation": {
+      "CreatedTitle": "Invitation créée",
+      "ShownOnce": "Copiez le lien maintenant et envoyez-le à la personne invitée. Pour des raisons de sécurité, il n'est affiché qu'une seule fois.",
+      "LinkLabel": "Lien d'invitation",
+      "Copy": "Copier le lien",
+      "Copied": "Copié",
+      "CopyFailed": "Le lien n'a pas pu être copié",
+      "ExpiresAt": "Valable jusqu'au {{date}}.",
+      "Dismiss": "J'ai copié le lien"
     }
   }
 }

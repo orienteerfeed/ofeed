@@ -14,6 +14,7 @@ import {
   requiresStartSlot,
   type CapacityMode,
 } from '../class/class.capacity.js';
+import { isStartListPending, START_LIST_EVENT_SELECT } from '../class/class.start-slots.js';
 import {
   SYSTEM_EVENT_SERVICE_KEYS,
   type EventServiceSystemKey,
@@ -409,9 +410,13 @@ export interface EntryAvailabilityClass {
   /** Confirmed competitors plus active registrations awaiting processing. */
   competitorCount: number;
   startMode: string;
+  /** Whether an entry must choose one of `slots`. */
+  startTimeRequired: boolean;
   /** null when no fee is configured for this class. */
   fee: EntryAvailabilityFee | null;
   availableCount: number;
+  /** The class has no limit; `availableCount` is then only a large number. */
+  unlimited: boolean;
   isFull: boolean;
   slots: EntryAvailabilitySlot[];
 }
@@ -467,6 +472,7 @@ export async function listEventEntryAvailability(
       entriesOpenAt: true,
       entriesCloseAt: true,
       defaultStartMode: true,
+      ...START_LIST_EVENT_SELECT,
       vatPayer: true,
       vatRate: true,
       lateEntryFeePercent: true,
@@ -560,6 +566,14 @@ export async function listEventEntryAvailability(
       return true;
     });
     const vacancyCount = availableSlots.length;
+    const startListPending = isStartListPending({
+      effectiveStartMode,
+      event,
+      vacancyCount: eventClass.startSlotVacancies.length,
+      timedCount: (eventClass.competitors ?? []).filter((competitor) => competitor.startTime)
+        .length,
+    });
+    const slotBased = requiresStartSlot(effectiveStartMode) && !startListPending;
 
     const { currentFee, feeNet, feeVat } = computeClassFee({
       baseFee: eventClass.fee?.toNumber() ?? null,
@@ -576,18 +590,19 @@ export async function listEventEntryAvailability(
         ? { amount: currentFee, net: feeNet, vat: feeVat }
         : null;
 
-    const { availableCount, capacityMode, isFull } = computeClassCapacity({
+    const { availableCount, unlimited, capacityMode, isFull } = computeClassCapacity({
       effectiveStartMode,
       maxNumberOfCompetitors: eventClass.maxNumberOfCompetitors,
       competitorCount,
       pendingEntryCount,
       vacancyCount,
+      startListPending,
     });
 
-    const configuredMax = eventClass.maxNumberOfCompetitors ?? competitorCount;
-    const effectiveMax = !requiresStartSlot(effectiveStartMode)
-      ? configuredMax
-      : Math.min(configuredMax, competitorCount + pendingEntryCount + vacancyCount);
+    const taken = competitorCount + pendingEntryCount;
+    const effectiveMax = slotBased
+      ? Math.min(eventClass.maxNumberOfCompetitors ?? Infinity, taken + vacancyCount)
+      : (eventClass.maxNumberOfCompetitors ?? taken);
 
     return {
       id: eventClass.id,
@@ -598,8 +613,10 @@ export async function listEventEntryAvailability(
       maxNumberOfCompetitors: effectiveMax,
       competitorCount: competitorCount + pendingEntryCount,
       startMode: effectiveStartMode,
+      startTimeRequired: slotBased,
       fee,
       availableCount,
+      unlimited,
       isFull,
       slots: capacityMode === 'StartSlot' ? availableSlots : [],
     };

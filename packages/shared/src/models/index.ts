@@ -4,6 +4,7 @@ export * from './class.js';
 export * from './common.js';
 export * from './competitor.js';
 export * from './country.js';
+export * from './course.js';
 export * from './entry.js';
 export * from './entry-payment.js';
 export * from './event.js';
@@ -28,3 +29,11 @@ export * from './registration-fee-discount.js';
 export * from './promo-code.js';
 
 export * from './live-status.js';
+
+export * from './organizer-organization.js';
+export * from './operations.js';
+export * from './external-sync.js';
+export * from './event-data-source.js';
+export * from './event-integration.js';
+export * from './start-list.js';
+export * from './race-office.js';

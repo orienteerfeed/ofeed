@@ -990,7 +990,9 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
         401: okJson('Unauthorized'),
         403: okJson('Forbidden'),
         404: okJson('Event or class not found'),
-        409: okJson('Conflict or Idempotency-Key body mismatch'),
+        409: okJson(
+          'Conflict or Idempotency-Key body mismatch; or externalId refused by the event data source (errorCode EXTERNAL_ID_NOT_ALLOWED for OFeed/ORIS events, EXTERNAL_ID_TAKEN when another competitor of the event has it)',
+        ),
         422: okJson('Validation error'),
       },
     },
@@ -1030,7 +1032,9 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
       requestBody: jsonBody(competitorUpdateBodySchema),
       responses: {
         200: okJson('Competitor updated'),
-        409: okJson('Start slot unavailable or bib number already assigned'),
+        409: okJson(
+          'Start slot unavailable or bib number already assigned; or the start list is locked and the start time would change (errorCode START_LIST_LOCKED, not for origin START); or externalId refused by the event data source (errorCode EXTERNAL_ID_NOT_ALLOWED for OFeed/ORIS events, EXTERNAL_ID_TAKEN when another competitor of the event has it)',
+        ),
         401: okJson('Unauthorized'),
         403: okJson('Forbidden'),
         422: okJson('Validation error'),
@@ -1089,7 +1093,9 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
       requestBody: jsonBody(competitorExternalUpdateRequestBodySchema),
       responses: {
         200: okJson('Competitor updated'),
-        409: okJson('Start slot unavailable or bib number already assigned'),
+        409: okJson(
+          'Start slot unavailable or bib number already assigned; or the start list is locked and the start time would change (errorCode START_LIST_LOCKED, not for origin START); or externalId refused by the event data source (errorCode EXTERNAL_ID_NOT_ALLOWED for OFeed/ORIS events, EXTERNAL_ID_TAKEN when another competitor of the event has it)',
+        ),
         401: okJson('Unauthorized'),
         403: okJson('Forbidden'),
         404: okJson('Competitor not found'),

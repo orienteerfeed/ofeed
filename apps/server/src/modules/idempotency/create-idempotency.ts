@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { Context } from 'hono';
 import type { AppPrismaClient } from '../../db/prisma-client.js';
+import { ConflictError } from '../../exceptions/index.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { eventPunchTransaction } from '../punch/punch-write.js';
 import { error, validation } from '../../utils/responseApi.js';
@@ -110,4 +111,46 @@ export async function idempotentCreate(
     }
   }
   return response;
+}
+
+/**
+ * Transport-independent variant for callers that already hold the event
+ * transaction: returns the stored result of the same request, or runs `action`
+ * and stores its JSON result for 24 hours. A failed action rolls back with the
+ * caller's transaction and stores nothing. Keep personal data out of results.
+ */
+export async function idempotentResult<T>(
+  tx: Prisma.TransactionClient,
+  identity: Identity & { key: string },
+  parse: (stored: unknown) => T,
+  action: () => Promise<T>,
+): Promise<T> {
+  const { eventId, userId, operation, key, body } = identity;
+  const id = digest([eventId, userId, operation, key]);
+  const requestHash = digest(body);
+  const now = new Date();
+  await tx.idempotencyResponse.deleteMany({ where: { eventId, expiresAt: { lte: now } } });
+  const stored = await tx.idempotencyResponse.findUnique({ where: { id } });
+  if (stored) {
+    if (stored.requestHash !== requestHash) {
+      throw new ConflictError(
+        'The request id was already used with different data.',
+        'REQUEST_ID_REUSED',
+      );
+    }
+    return parse(JSON.parse(stored.body));
+  }
+  const result = await action();
+  await tx.idempotencyResponse.create({
+    data: {
+      id,
+      eventId,
+      requestHash,
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(result),
+      expiresAt: new Date(now.getTime() + 24 * 60 * 60 * 1000),
+    },
+  });
+  return result;
 }

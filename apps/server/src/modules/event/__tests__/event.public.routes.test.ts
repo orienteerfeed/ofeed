@@ -56,6 +56,28 @@ describe('public event routes', () => {
     ).toEqual({ competitors: true, teams: true });
   });
 
+  it('exposes timingPrecision and the derived deprecated hundredthPrecision', async () => {
+    prismaMock.event.findUnique.mockResolvedValue({
+      id: 'sprint',
+      name: 'Sprint',
+      date: new Date('2026-10-20T00:00:00Z'),
+      discipline: 'SPRINT',
+      timingPrecision: 'HUNDREDTHS',
+      classes: [],
+    });
+    const app = new Hono();
+    app.route('/', publicEventRoutes as any);
+    const response = await app.request('http://localhost/sprint');
+    const body = await response.json();
+    expect(body.results.data).toMatchObject({
+      timingPrecision: 'HUNDREDTHS',
+      hundredthPrecision: true,
+    });
+    expect(prismaMock.event.findUnique.mock.calls[0][0].select).toMatchObject({
+      timingPrecision: true,
+    });
+  });
+
   it('serves featured image for unpublished events when the image exists', async () => {
     prismaMock.event.findUnique.mockResolvedValue({
       featuredImageKey: 'events/test-event/featured-image.png',

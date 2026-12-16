@@ -140,7 +140,7 @@ export function EntryReportDetails({
         aria-labelledby="entry-race-day-title"
       >
         <h2 id="entry-race-day-title" className="text-xl font-semibold">
-          {r('RaceDay')}
+          {r('EventDay')}
         </h2>
         {report.raceDay.length ? (
           <>
@@ -185,10 +185,10 @@ export function EntryReportDetails({
                 </AreaChart>
               </ResponsiveContainer>
             </div>
-            <p className="text-sm text-muted-foreground">{r('RaceDayNote')}</p>
+            <p className="text-sm text-muted-foreground">{r('EventDayNote')}</p>
           </>
         ) : (
-          <p className="text-muted-foreground">{r('NoRaceDayEntries')}</p>
+          <p className="text-muted-foreground">{r('NoEventDayEntries')}</p>
         )}
       </section>
       <div className="grid gap-6 lg:grid-cols-2">

@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
+const access = vi.hoisted(() => ({ requireEventPermission: vi.fn() }));
+vi.mock('../../organizer/access.service.js', () => access);
+
+import { AuthzError } from '../../../utils/authz.js';
 import {
   entryOrderPaidUpdateForGraphQL,
   entryOrderStatusUpdateForGraphQL,
@@ -46,6 +50,33 @@ function createPrismaMock() {
   };
   return { ...prisma, $transaction: vi.fn(async (callback) => callback(prisma)) };
 }
+
+describe('order processing by the race office', () => {
+  it.each([
+    ['allows', ['entries.update']],
+    ['refuses without', ['entries.read']],
+  ])('%s entries.update', async (_, permissions) => {
+    access.requireEventPermission.mockImplementation(async (_db, _auth, _event, permission) => {
+      if (!permissions.includes(permission)) throw new AuthzError('Forbidden', 403);
+      return { userId: 42 };
+    });
+    const prisma = createPrismaMock();
+    prisma.entry.findUnique.mockResolvedValue(makeEntryRow({ userId: 1 }));
+    prisma.entry.findFirst.mockResolvedValue(makeEntryRow({ userId: 1 }));
+    const result = entryOrderStatusUpdateForGraphQL(
+      prisma as never,
+      { isAuthenticated: true, type: 'jwt', userId: 42 } as never,
+      { entryId: 'entry-1', status: 'APPROVED' },
+    );
+    if (permissions.includes('entries.update')) {
+      await result.catch(() => undefined);
+      expect(prisma.entry.update).toHaveBeenCalled();
+    } else {
+      await expect(result).rejects.toMatchObject({ statusCode: 403 });
+      expect(prisma.entry.update).not.toHaveBeenCalled();
+    }
+  });
+});
 
 describe('entryOrderStatusUpdateForGraphQL', () => {
   it('rejects unauthenticated payment updates before reading any entry', async () => {

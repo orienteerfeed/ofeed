@@ -4,6 +4,7 @@ import { useNavigate, useParams } from '@tanstack/react-router';
 import {
   applyRegistrationFeeDiscount,
   type PaymentMethodType,
+  requiresStartTime,
 } from '@repo/shared';
 import { AlertCircle, Loader2, Plus, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -25,7 +26,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { toast } from '@/utils';
 
 import {
@@ -190,17 +191,17 @@ export function EventEntryOrderEditPage() {
 
   if (loading || availabilityLoading)
     return (
-      <MainPageLayout t={t} pageName={t('Loading', { ns: 'common' })}>
+      <EventManageLayout eventId={eventId} active="entries">
         <div className="flex min-h-[50vh] items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
-      </MainPageLayout>
+      </EventManageLayout>
     );
 
   if (entryError || availabilityError || !entry || !availability) {
     return (
-      <MainPageLayout t={t} pageName={t('Pages.Event.EntriesManage.Title')}>
-        <section className="container mx-auto px-4 py-6">
+      <EventManageLayout eventId={eventId} active="entries">
+        <section>
           <BackLink to={`/events/${eventId}/entries`} className="mb-4" />
           {entryError || availabilityError ? (
             <Alert variant="destructive">
@@ -216,7 +217,7 @@ export function EventEntryOrderEditPage() {
             </p>
           )}
         </section>
-      </MainPageLayout>
+      </EventManageLayout>
     );
   }
 
@@ -306,11 +307,8 @@ export function EventEntryOrderEditPage() {
     }
   };
   return (
-    <MainPageLayout
-      t={t}
-      pageName={t('Pages.Event.EntriesManage.Actions.Edit')}
-    >
-      <section className="container mx-auto max-w-4xl px-4 py-6">
+    <EventManageLayout eventId={eventId} active="entries">
+      <section className="max-w-4xl">
         <BackLink to={`/events/${eventId}/entries/${entryId}`} />
         <form
           className="mt-6 space-y-6"
@@ -568,7 +566,7 @@ export function EventEntryOrderEditPage() {
                         </Label>
                       </div>
                     )}
-                    {cls && cls.startMode === 'StartList' && (
+                    {cls && requiresStartTime(cls) && (
                       <div className="space-y-2">
                         <Label htmlFor={`start-time-${item.id}`}>
                           {t('Pages.Event.Entries.Form.StartTime')}
@@ -640,6 +638,6 @@ export function EventEntryOrderEditPage() {
           </div>
         </form>
       </section>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

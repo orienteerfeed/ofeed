@@ -8,7 +8,7 @@ const auth = { isAuthenticated: true, type: 'jwt', userId: 7 } as const;
 function database() {
   const calls: string[] = [];
   const tx = {
-    $queryRaw: vi.fn().mockResolvedValue([{ id: 42 }]),
+    $queryRaw: vi.fn().mockResolvedValue([{ id: 42, name: 'D21' }]),
     punch: {
       deleteMany: vi.fn(async () => {
         calls.push('punch');
@@ -52,6 +52,7 @@ function database() {
         calls.push('class');
       }),
     },
+    auditLog: { create: vi.fn() },
   };
   const db = {
     event: { findUnique: vi.fn().mockResolvedValue({ authorId: 7 }) },
@@ -91,6 +92,9 @@ describe('deleteClassForGraphQL', () => {
     expect(tx.$queryRaw).toHaveBeenNthCalledWith(1, expect.anything(), 'event-1');
     expect(tx.$queryRaw).toHaveBeenNthCalledWith(2, expect.anything(), 42, 'event-1');
     expect(tx.class.delete).toHaveBeenCalledWith({ where: { id: 42, eventId: 'event-1' } });
+    expect(tx.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ action: 'class.delete', details: { name: 'D21' } }),
+    });
     const scope = { classId: 42, class: { eventId: 'event-1' } };
     expect(tx.entryItem.deleteMany).toHaveBeenCalledWith({
       where: { ...scope, entry: { eventId: 'event-1' } },

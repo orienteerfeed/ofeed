@@ -7,8 +7,8 @@
 ## Goal and acceptance criteria
 
 Give event owners and administrators an extensible Insights (Přehledy) catalog
-at `/events/{eventId}/insights`. The received-payments card opens
-`/events/{eventId}/insights/payments`. Existing `/report` and payment APIs remain
+at `/events/{eventId}/manage/insights`. The received-payments card opens
+`/events/{eventId}/manage/insights/payments`. Existing `/manage/report` and payment APIs remain
 unchanged. The catalog also offers the timing-card check described below and
 [anomaly analysis](anomaly-analysis.md) for suspicious split and start times
 (issue [#164](https://github.com/orienteerfeed/ofeed/issues/164)).
@@ -30,7 +30,7 @@ on focus and every 15 seconds while visible to include external POS writes.
 
 ## API
 
-Add owner/admin JWT-only `GET /rest/v1/events/{eventId}/insights/payments` in the
+Add owner/admin JWT-only `GET /rest/v1/events/{eventId}/manage/insights/payments` in the
 entry module. Return `results.data` containing all receipt fields plus
 `paymentReference`, `contactFirstname` and `contactLastname` from the linked
 entry. Use a shared Zod response contract and a batched relation read. The client
@@ -57,7 +57,7 @@ filtering, CSV/print output and failure/retry states.
 - Status: implemented; approved in the implementation conversation.
 - Issue: no matching GitHub issue found for `card insight`; link pending.
 
-At `/events/{eventId}/insights/cards`, owners and administrators can inspect
+At `/events/{eventId}/manage/insights/cards`, owners and administrators can inspect
 missing and duplicate timing cards. Include every Competitor in the event,
 regardless of result status, excluding unprocessed EntryItems. NULL and zero are
 missing; only positive numbers participate in duplicates across all classes.

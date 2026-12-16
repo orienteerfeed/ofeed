@@ -59,9 +59,11 @@ export function EntryPaymentLedger({
     () => payments.reduce((sum, payment) => sum + payment.amount, 0),
     [payments]
   );
-  const balance = totalAmount - received;
+  // Whole cents: refunds must not leave a rounding rest.
+  const balance = Math.round((totalAmount - received) * 100) / 100;
+  // After a full refund nothing was kept and nothing is due.
   const state =
-    received === 0
+    balance > 0 && balance >= totalAmount
       ? 'Unpaid'
       : balance > 0
         ? 'Partial'
