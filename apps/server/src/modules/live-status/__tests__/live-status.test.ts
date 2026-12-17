@@ -84,7 +84,11 @@ function database() {
   };
   const tx = {
     $queryRaw: vi.fn(),
-    liveDevice: { findUniqueOrThrow: vi.fn().mockResolvedValue(device), update: vi.fn() },
+    liveDevice: {
+      findUniqueOrThrow: vi.fn().mockResolvedValue(device),
+      findFirst: vi.fn().mockResolvedValue(null),
+      update: vi.fn(),
+    },
     liveMonitoring: {
       findUnique: vi.fn().mockResolvedValue({
         startedAt: new Date(Date.now() - 3600_000),
@@ -192,5 +196,41 @@ describe('durable heartbeat ingest', () => {
     await expect(ingestHeartbeat(db, 'device', message())).rejects.toThrow('not active');
     tx.liveDevice.findUniqueOrThrow.mockRejectedValue(new Error('database unavailable'));
     await expect(ingestHeartbeat(db, 'device', message())).rejects.toThrow('database unavailable');
+  });
+  describe('heartbeat-driven instance rename', () => {
+    const renamed = (tx: ReturnType<typeof database>['tx']) =>
+      tx.liveDevice.update.mock.calls.some(([arg]) => 'name' in arg.data);
+    it('renames in the same transaction as a fresh accepted heartbeat', async () => {
+      const { db, tx } = database();
+      await ingestHeartbeat(db, 'device', message(), undefined, undefined, 'Start (id)');
+      expect(tx.liveDevice.update).toHaveBeenCalledWith({
+        where: { id: 'device' },
+        data: { name: 'Start (id)' },
+      });
+    });
+    it('keeps the current name for duplicate, stale and rejected heartbeats', async () => {
+      const duplicate = database();
+      duplicate.tx.liveHeartbeatReceipt.findUnique.mockResolvedValue({});
+      await ingestHeartbeat(duplicate.db, 'device', message(), undefined, undefined, 'Finish (id)');
+      expect(renamed(duplicate.tx)).toBe(false);
+
+      const stale = database();
+      Object.assign(stale.device, { measuredAt: new Date(Date.now() + 30_000) });
+      await ingestHeartbeat(stale.db, 'device', message(), undefined, undefined, 'Finish (id)');
+      expect(renamed(stale.tx)).toBe(false);
+
+      const rejected = database();
+      rejected.tx.liveMonitoring.findUnique.mockResolvedValue(null);
+      await expect(
+        ingestHeartbeat(rejected.db, 'device', message(), undefined, undefined, 'Finish (id)'),
+      ).rejects.toThrow('not active');
+      expect(renamed(rejected.tx)).toBe(false);
+    });
+    it('ignores a name already used by another device in the event', async () => {
+      const { db, tx } = database();
+      tx.liveDevice.findFirst.mockResolvedValue({ id: 'other' });
+      await ingestHeartbeat(db, 'device', message(), undefined, undefined, 'Start (id)');
+      expect(renamed(tx)).toBe(false);
+    });
   });
 });
