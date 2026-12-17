@@ -126,6 +126,8 @@ GraphQL contracts remain supported without changed required fields or responses.
 The application owns the instance name: a registration or heartbeat with a
 different `name` renames the device (shown as `name (sourceId)`); an omitted name
 or one already used by another device in the event keeps the current name.
+A heartbeat-provided name is applied in the same transaction that accepts a fresh
+heartbeat, so duplicate, stale and rejected heartbeats never change it.
 
 IOF upload recognition uses optional headers X-OFeed-Source-Type and X-OFeed-Source-Id
 or the XML creator. Legacy uploads without instance identity represent one source

@@ -52,6 +52,18 @@ describe('event-password application onboarding', () => {
     });
     expect(device.name).toBe(`Start (${sourceId})`);
   });
+  it('skips the rename when the caller defers it to heartbeat ingest', async () => {
+    const { db, update } = database();
+    const device = await registerExternalDevice(
+      db,
+      auth,
+      'race',
+      { sourceType: 'quickevent', sourceId, name: 'Start' },
+      { applyName: false },
+    );
+    expect(update).not.toHaveBeenCalled();
+    expect(device.name).toBe(`Finish (${sourceId})`);
+  });
   it('keeps the previous name when the new one is taken', async () => {
     const { db, update } = database();
     update.mockRejectedValue(Object.assign(new Error('unique'), { code: 'P2002' }));
