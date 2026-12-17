@@ -66,6 +66,9 @@ and this project adheres to
   notification defaults unchanged when settings are toggled, and make
   `useFormField` report use outside a form field. Fixes #710.
 
+- Apply a changed instance name sent by QuickEvent/OChecklist on registration
+  or heartbeat instead of keeping the name from the first registration.
+
 - Upgrade optional YAROC reception to 0.1.4 with a working main package loader,
   macOS ARM64 binaries and corrected MQTT timezone offsets. Keep DST-crossing
   sessions blocked until IANA-aware decoding is supported upstream. Refs #435.
