@@ -147,7 +147,7 @@ export async function findCompetitorsByTeamWithLegacyShape(
   return competitors.map((competitor) => flattenOrganisation(competitor)).filter(isNonNull);
 }
 
-export function findCompetitorsByOrganisation(
+export async function findCompetitorsByOrganisation(
   prisma: AppPrismaClient,
   input: CompetitorsByOrganisationInput,
   query: CompetitorFindManySelection = {},
@@ -169,12 +169,21 @@ export function findCompetitorsByOrganisation(
   if (typeof input.organisationId === 'number') {
     where.organisationId = input.organisationId;
   } else if (organisation) {
-    where.organisation = {
-      is: {
-        eventId: input.eventId,
-        OR: [{ name: { equals: organisation } }, { shortName: { equals: organisation } }],
+    // Keep legacy name lookup insensitive to case and accents without using
+    // folded names for writes or changing the exact organisationId filter.
+    const clubs = await prisma.organisation.findMany({
+      where: { eventId: input.eventId },
+      select: { id: true, name: true },
+    });
+    const name = foldForSearch(organisation);
+    where.OR = [
+      {
+        organisationId: {
+          in: clubs.filter((club) => foldForSearch(club.name) === name).map((club) => club.id),
+        },
       },
-    };
+      { organisation: { is: { eventId: input.eventId, shortName: { equals: organisation } } } },
+    ];
   }
 
   return prisma.competitor.findMany({
