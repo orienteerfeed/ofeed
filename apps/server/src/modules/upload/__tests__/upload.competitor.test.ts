@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   detectCompetitorChanges,
+  getCompetitorKeys,
+  keepStoredRegistration,
   normalizeOrganisationInput,
   upsertCompetitor,
 } from '../upload.competitor.js';
@@ -16,6 +18,7 @@ const mockPrisma = vi.hoisted(() => ({
   competitor: {
     findUnique: vi.fn(),
     findFirst: vi.fn(),
+    findMany: vi.fn(),
     create: vi.fn(),
     update: vi.fn(),
   },
@@ -990,3 +993,130 @@ vi.mock('../../favorites/favorites.notifications.js', () => ({
   captureFavoriteCompetitors: vi.fn().mockResolvedValue([]),
   enqueueFavoriteChanges: vi.fn(),
 }));
+
+// ---------------------------------------------------------------------------
+// keepStoredRegistration — registration must not flip with Person.Id order
+// ---------------------------------------------------------------------------
+
+describe('keepStoredRegistration', () => {
+  const person = (...ids: Array<[string, string]>) =>
+    ({ Id: ids.map(([type, value]) => ({ _: value, ATTR: { type } })) }) as never;
+
+  it('keeps the stored registration when id order differs between start and result lists', () => {
+    const startList = person(['QuickEvent', '1038'], ['ORIS', '26044']);
+    const resultList = person(['ORIS', '26044'], ['QuickEvent', '1038']);
+    const first = getCompetitorKeys(1, startList).registration;
+    expect(first).toBe('1038');
+
+    const second = getCompetitorKeys(1, resultList).registration;
+    expect(second).toBe('26044');
+    expect(keepStoredRegistration(resultList, second, first)).toBe('1038');
+    expect(keepStoredRegistration(startList, first, first)).toBe('1038');
+  });
+
+  it('takes the incoming registration when the stored one is no longer among the ids', () => {
+    const p = person(['QuickEvent', '1038']);
+    expect(keepStoredRegistration(p, '1038', '26044')).toBe('1038');
+  });
+
+  it('always follows a CZE id', () => {
+    const p = person(['QuickEvent', '397'], ['CZE', '0120001']);
+    expect(keepStoredRegistration(p, '0120001', '397')).toBe('0120001');
+  });
+
+  it('takes the incoming value when nothing is stored', () => {
+    expect(keepStoredRegistration(person(['ORIS', '1']), '1', null)).toBe('1');
+  });
+});
+
+describe('IOF competitor identity with multiple generic IDs', () => {
+  const localId = { _: 'z-local', ATTR: { type: 'Local' } };
+  const registryId = { _: 'a-registry', ATTR: { type: 'Registry' } };
+  const person = (reverse: boolean) =>
+    ({
+      ...minimalPerson,
+      Id: reverse ? [registryId, localId] : [localId, registryId],
+    }) as never;
+  const importRunner = (reverse: boolean) =>
+    upsertCompetitor('event-abc', 1, person(reverse), null, null, null, 'UTC', null, null, 5);
+
+  function setTransaction() {
+    vi.clearAllMocks();
+    mockPrisma.competitor.findUnique.mockResolvedValue(null);
+    mockPrisma.competitor.findFirst.mockResolvedValue(null);
+    mockPrisma.competitor.findMany.mockResolvedValue([]);
+    mockPrisma.competitor.create.mockResolvedValue({ id: 77 });
+    mockPrisma.competitor.update.mockResolvedValue({});
+    mockPrisma.protocol.createMany.mockResolvedValue({ count: 1 });
+    const tx = {
+      ...mockPrisma,
+      $queryRaw: vi.fn().mockResolvedValue([]),
+      punch: { findMany: vi.fn().mockResolvedValue([]), updateMany: vi.fn() },
+    };
+    mockPrisma.$transaction.mockImplementation(async (cb: (client: typeof tx) => unknown) =>
+      cb(tx),
+    );
+  }
+
+  const storedRunner = (externalId: string) => ({
+    id: 77,
+    classId: 1,
+    firstname: 'Jan',
+    lastname: 'Novák',
+    nationality: 'CZE',
+    registration: localId._,
+    license: null,
+    organisationId: null,
+    organisation: null,
+    card: null,
+    bibNumber: null,
+    startTime: null,
+    finishTime: null,
+    time: null,
+    status: 'Inactive',
+    lateStart: false,
+    leg: null,
+    note: null,
+    externalId,
+  });
+
+  it('imports reversed ID order under the same stored identity without a second create', async () => {
+    setTransaction();
+    expect((await importRunner(false)).id).toBe(77);
+    expect(mockPrisma.competitor.create).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ externalId: registryId._ }) }),
+    );
+    mockPrisma.competitor.findUnique.mockResolvedValue(storedRunner(registryId._));
+    expect(await importRunner(true)).toEqual({ id: 77, updated: false });
+    expect(mockPrisma.competitor.create).toHaveBeenCalledTimes(1);
+    expect(mockPrisma.protocol.createMany).toHaveBeenCalledTimes(1);
+  });
+
+  it('reuses a corroborated legacy row without rewriting its ID or creating a duplicate', async () => {
+    setTransaction();
+    mockPrisma.competitor.findMany.mockResolvedValue([storedRunner(localId._)]);
+    expect(await importRunner(true)).toEqual({ id: 77, updated: false });
+    expect(mockPrisma.competitor.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          class: { eventId: 'event-abc' },
+          externalId: { in: [localId._] },
+          firstname: 'Jan',
+          lastname: 'Novák',
+        },
+        take: 2,
+      }),
+    );
+    expect(mockPrisma.competitor.create).not.toHaveBeenCalled();
+    expect(mockPrisma.competitor.update).not.toHaveBeenCalled();
+  });
+
+  it('refuses ambiguous legacy rows rather than updating or creating a runner', async () => {
+    setTransaction();
+    const row = storedRunner(localId._);
+    mockPrisma.competitor.findMany.mockResolvedValue([row, { ...row, id: 78 }]);
+    await expect(importRunner(true)).rejects.toThrow('Ambiguous legacy competitor external IDs');
+    expect(mockPrisma.competitor.create).not.toHaveBeenCalled();
+    expect(mockPrisma.competitor.update).not.toHaveBeenCalled();
+  });
+});
