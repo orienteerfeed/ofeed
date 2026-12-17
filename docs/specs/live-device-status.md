@@ -117,8 +117,10 @@ must implement the documented heartbeat API in their own repositories.
 Device registration, monitoring/YAROC configuration and radio code mappings belong
 in event settings; Insights is a read-only status/history view. Existing radio
 control flags remain in the Files settings tab. QuickEvent/oChecklist instances
-self-register with event-password Basic auth (event ID as username), using stable
-sourceId UUIDs. Support an explicit registration endpoint, first heartbeat and
+self-register with event-password Basic auth (event ID as username), using
+event-specific sourceId UUIDs: random per event and installation, stable within
+the event across restarts, never reused for another event (no cross-event
+installation tracking; see the 2026-12-17 privacy review with oChecklist). Support an explicit registration endpoint, first heartbeat and
 successful IOF upload. Registration is event-scoped and idempotent; it cannot
 reactivate revoked devices. It issues no token and requires event-password auth
 on subsequent application requests. Existing scoped bearer-token heartbeat and
