@@ -59,6 +59,11 @@ and this project adheres to
 
 ### Fixed
 
+- Stop logging the same organisation, short name and registration change on
+  every IOF XML upload. Clubs whose names differ only by diacritics or case
+  (for example Kotlarka and Kotlářka) are no longer merged into one
+  organisation, and a registration without a CZE id no longer flips with the
+  order of person ids between start and result lists.
 - Run the local development database on MariaDB 11.4 (LTS) in a named Docker
   volume instead of `mysql:latest` with a host bind mount, which failed
   migrations on current MySQL (`MD5()` missing) and on case-insensitive macOS
@@ -69,6 +74,9 @@ and this project adheres to
 - Log GraphQL and network errors again with Apollo Client 4, keep the shared
   notification defaults unchanged when settings are toggled, and make
   `useFormField` report use outside a form field. Fixes #710.
+
+- Apply a changed instance name sent by QuickEvent/OChecklist on registration
+  or heartbeat instead of keeping the name from the first registration.
 
 - Upgrade optional YAROC reception to 0.1.4 with a working main package loader,
   macOS ARM64 binaries and corrected MQTT timezone offsets. Keep DST-crossing
