@@ -22,6 +22,7 @@ import { metricsMiddleware } from '../middlewares/metrics.middleware.js';
 import { AUTH_OPENAPI } from '../modules/auth/auth.openapi.js';
 import { EVENT_OPENAPI } from '../modules/event/event.openapi.js';
 import { GRAPHQL_OPENAPI } from '../modules/graphql/graphql.openapi.js';
+import { FEEDBACK_OPENAPI } from '../modules/feedback/feedback.openapi.js';
 import { MAP_OPENAPI } from '../modules/map/map.openapi.js';
 import { UPLOAD_OPENAPI } from '../modules/upload/upload.openapi.js';
 import { structuredLogger } from '../middlewares/pino-logger.js';
@@ -198,6 +199,12 @@ export default function createApp() {
   });
 
   app.use('*', async (c, next) => {
+    // The feedback route applies its own, larger per-route limit (see feedback.routes.ts).
+    if (c.req.path.replace(/\/+$/, '') === FEEDBACK_OPENAPI.basePath) {
+      await next();
+      return;
+    }
+
     if (shouldUseUploadBodyLimit(c.req.path)) {
       return uploadBodyLimit(c as never, next as never);
     }

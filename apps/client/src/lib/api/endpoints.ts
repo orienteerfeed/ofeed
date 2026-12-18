@@ -32,6 +32,10 @@ export const ENDPOINTS = {
   entrySettlement: (eventId: string, entryId: string, access?: string) =>
     `${apiPrefix}/events/${encodeURIComponent(eventId)}/entries/${encodeURIComponent(entryId)}/settlement.pdf${qs({ access })}`,
 
+  // Public feedback and roadmap (anonymous, no auth header)
+  feedback: (): string => `${apiPrefix}/feedback`,
+  roadmap: (): string => `${apiPrefix}/roadmap`,
+
   // Auth endpoints
   signIn: (): string => `${apiPrefix}/auth/signin`,
   signUp: (): string => `${apiPrefix}/auth/signup`,

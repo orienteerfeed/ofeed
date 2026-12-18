@@ -1,3 +1,4 @@
+import { ReportDialogHost } from '@/components/organisms/ReportDialogHost';
 import { AppProviders } from '@/providers';
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -51,6 +52,7 @@ function RootComponent() {
     <AppProviders>
       {/* Outlet renderuje aktuální stránku */}
       <Outlet />
+      <ReportDialogHost />
     </AppProviders>
   );
 }

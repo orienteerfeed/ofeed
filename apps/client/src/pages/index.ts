@@ -8,3 +8,5 @@ export * from './MyEvents';
 export * from './NotAuthorized';
 export * from './NotFound';
 export * from './Profile';
+export * from './Report';
+export * from './Roadmap';

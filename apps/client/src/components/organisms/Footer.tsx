@@ -1,8 +1,11 @@
 import { TFunction } from 'i18next';
 import { Code2, Coffee, Heart, MessageCircle } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 import React from 'react';
 import { externalLinks } from '../../lib/paths/externalLinks';
+import { PATHNAMES } from '../../lib/paths/pathnames';
 import { BrandLogo, ExternalLink, Tooltip } from '../atoms';
+import { ReportTrigger } from '../molecules/ReportTrigger';
 
 interface FooterProps {
   t: TFunction;
@@ -57,6 +60,22 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
               </span>
             </div>
           </div>
+
+          {/* Roadmap and feedback */}
+          <nav
+            aria-label={t('Organisms.Footer.SupportNav')}
+            className="flex items-center gap-4 text-sm text-ink-muted"
+          >
+            <Link
+              {...PATHNAMES.roadmap()}
+              className="rounded-sm underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t('Organisms.Footer.Roadmap')}
+            </Link>
+            <ReportTrigger className="rounded-sm underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {t('Organisms.Footer.ReportIssue')}
+            </ReportTrigger>
+          </nav>
 
           {/* Right side - Social links with tooltips */}
           <div className="flex items-center gap-1">
