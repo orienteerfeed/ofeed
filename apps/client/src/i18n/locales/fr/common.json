@@ -21,7 +21,7 @@
   "Settings": "Paramètres",
   "Loading": "Chargement en cours...",
   "Error": "Erreur",
-  "ErrorMessage": "Oops! Il y a un problème.",
+  "ErrorMessage": "Une erreur s'est produite",
   "UploadFail": "Echec du chargement",
   "Orienteering": {
     "Class": "Catégorie"
