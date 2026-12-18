@@ -1,5 +1,5 @@
 import type { EventEntryTimeline } from '@repo/shared';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import en from '@/i18n/locales/en/translation.json';
 
@@ -45,7 +45,8 @@ vi.mock('@/components/molecules', () => ({
     <a href={to}>{children}</a>
   ),
 }));
-vi.mock('@/utils', () => ({ toast: vi.fn() }));
+const toastMock = vi.hoisted(() => vi.fn());
+vi.mock('@/utils', () => ({ toast: toastMock }));
 
 import { EventEntryInsightPage } from '@/pages/Event/Insights/EventEntryInsightPage';
 
@@ -115,5 +116,67 @@ describe('EventEntryInsightPage', () => {
         .getByRole('table', { name: entries.Table })
         .querySelectorAll('tbody tr')
     ).toHaveLength(2);
+  });
+
+  it('filters by class, refreshes and exports the timeline as CSV', () => {
+    query.data = { eventEntryTimeline: timeline };
+    const createObjectURL = vi.fn(() => 'blob:x');
+    Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() });
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => undefined);
+    render(<EventEntryInsightPage />);
+    expect(
+      screen.getByRole('heading', { level: 1, name: entries.Title })
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(entries.Class), {
+      target: { value: '1' },
+    });
+    fireEvent.click(
+      screen.getByRole('button', { name: en.Pages.Insights.Refresh })
+    );
+    expect(query.refetch).toHaveBeenCalled();
+    fireEvent.click(
+      screen.getByRole('button', { name: en.Pages.Insights.Export })
+    );
+    expect(createObjectURL).toHaveBeenCalled();
+    expect(click).toHaveBeenCalled();
+    click.mockRestore();
+  });
+
+  it('prints the report and reports a blocked popup', async () => {
+    query.data = { eventEntryTimeline: timeline };
+    const write = vi.fn();
+    const print = vi.fn();
+    const open = vi.spyOn(window, 'open').mockReturnValueOnce({
+      opener: {},
+      document: { write, close: vi.fn(), images: [] },
+      focus: vi.fn(),
+      print,
+    } as unknown as Window);
+    render(<EventEntryInsightPage />);
+    const printButton = screen.getByRole('button', {
+      name: en.Pages.Insights.Print,
+    });
+    fireEvent.click(printButton);
+    expect(write).toHaveBeenCalledWith(expect.stringContaining('<html'));
+    await vi.waitFor(() => expect(print).toHaveBeenCalled());
+    open.mockReturnValueOnce(null);
+    fireEvent.click(printButton);
+    expect(toastMock).toHaveBeenCalledWith(
+      expect.objectContaining({ variant: 'error' })
+    );
+    open.mockRestore();
+  });
+
+  it('keeps stale data visible with a retry when refreshing fails', () => {
+    query.data = { eventEntryTimeline: timeline };
+    query.error = new Error('offline');
+    render(<EventEntryInsightPage />);
+    expect(screen.getByRole('alert')).toHaveTextContent(entries.Stale);
+    fireEvent.click(
+      screen.getByRole('button', { name: en.Pages.Insights.Retry })
+    );
+    expect(query.refetch).toHaveBeenCalled();
   });
 });

@@ -111,14 +111,30 @@ Details: [conventions](docs/dev/conventions.md),
 - Keep PRs focused and include scope, checks and contract/config changes.
 - Preserve contributor-facing [CLA.md](CLA.md) links; follow
   [CONTRIBUTING.md](CONTRIBUTING.md).
-- Releases on `main` use semantic-release and `vX.Y.Z` tags, with explicit
-  release intent. `fix` means patch, `feat` minor, and `BREAKING CHANGE:` /
-  `type!:` major intent; the workflow requires a release label/trailer/manual
-  request. See [release guidance](CONTRIBUTING.md#release-requests). Changes to
-  release semantics must update `.releaserc.json`,
-  `.github/workflows/release.yaml` and README.
+- Stable releases run after green CI on `main` and use `vX.Y.Z`; dispatch
+  from `develop` creates `vX.Y.Z-rc.N`. Conventional Commits determine
+  SemVer; release labels/trailers remain fallbacks. See
+  [release guidance](CONTRIBUTING.md#release-requests). Changes to release
+  semantics must update `.releaserc.json`, the release workflow and README.
 - Respect tool-specific permission settings, including `.claude/settings.json`.
-  These docs do not authorize git mutation, deployment or external publication.
+  Routine feature work is authorized to stage its own files, commit, fetch,
+  create/switch branches, save/apply stashes, create worktrees, push feature
+  branches and create/update PRs without repeated confirmation. Inspect status
+  first and stage explicit paths; never include unrelated changes. Before a
+  push, verify the current branch uses an approved feature/bugfix/hotfix/release
+  prefix and push that branch with an explicit destination refspec. Do not use
+  bare `git push`, force flags, remote deletion or main/develop destinations.
+  Request approval for PR merging and destructive operations. See
+  [autonomous development](docs/dev/autonomous-development.md). Agents may
+  branch, commit, push feature branches, open/update/merge PRs and run local
+  Docker Compose as allowed there. Never push or force-push to `main`/`develop`,
+  bypass branch protection, deploy, or publish releases.
+- Parallel agents/worktrees (`claude --worktree`, subagent
+  `isolation: worktree`) live in `.claude/worktrees/` and branch from the
+  current `HEAD`; app `.env` files are copied via `.worktreeinclude`. Run
+  `pnpm install` first in a new worktree. All worktrees share the single `mysql`
+  container (port 3306): do not start a second DB, and coordinate Prisma
+  migrations across worktrees.
 
 <!-- BEGIN:turborepo-agent-rules -->
 

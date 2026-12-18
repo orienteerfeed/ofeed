@@ -33,7 +33,7 @@ export const Testing = ({ className, tooltipContent }: TestingProps) => {
         <Badge
           variant="outline"
           className={cn(
-            'cursor-help border-sky-400/60 bg-sky-50 text-sky-900 shadow-none hover:bg-sky-100 dark:border-sky-500/50 dark:bg-sky-500/10 dark:text-sky-200 dark:hover:bg-sky-500/15',
+            'cursor-help border-info/50 bg-info/10 text-info shadow-none hover:bg-info/15',
             className
           )}
           icon={<Microscope className="h-3 w-3" />}

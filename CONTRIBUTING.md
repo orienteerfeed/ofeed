@@ -93,17 +93,12 @@ git commit -m "chore(server): update aws sdk dependencies"
 
 ## Release Requests
 
-Releases are created only when explicitly requested.
-
-- For pull requests, add one label: `release:patch`, `release:minor`, or
-  `release:major`.
-- For direct pushes to `main`, you do not need a label. Use a commit trailer
-  instead:
-
-```bash
-git commit -m "fix(auth): handle invalid refresh token" -m "Release-Type: patch"
-git push origin main
-```
+Stable releases run after green CI on `main`. Use Conventional Commits:
+`fix` for patch, `feat` for minor, and `!` or `BREAKING CHANGE` for major.
+Use `release:patch`, `release:minor` or `release:major` as a fallback on a
+PR whose changes should ship but whose commit type does not imply a release.
+Keep notable user-facing changes under `[Unreleased]` in `CHANGELOG.md`.
+See [release workflow](README.md#automated-versioning-and-github-releases).
 
 ## Code of Conduct
 

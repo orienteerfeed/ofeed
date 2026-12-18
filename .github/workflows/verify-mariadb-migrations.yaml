@@ -1,0 +1,76 @@
+name: Validate MariaDB migrations
+
+on:
+  workflow_call:
+    inputs:
+      mariadb:
+        type: string
+        required: true
+      advisory:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Apply migrations and check schema drift
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    continue-on-error: ${{ inputs.advisory }}
+
+    services:
+      mariadb:
+        image: mariadb:${{ inputs.mariadb }}
+        env:
+          # Disposable service container without data; no credentials needed.
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+          MARIADB_DATABASE: ofeed
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: mysql://root@127.0.0.1:3306/ofeed
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply all migrations
+        run: pnpm --filter ./apps/server exec prisma migrate deploy
+
+      - name: Check schema drift against schema.prisma
+        run: >-
+          pnpm --filter ./apps/server exec prisma migrate diff
+          --from-config-datasource
+          --to-schema prisma/schema.prisma
+          --exit-code
+
+      - name: Run real REST and IOF course import tests
+        if: ${{ !inputs.advisory }}
+        env:
+          RUN_COURSE_IMPORT_DB_TESTS: "1"
+        run: |
+          pnpm --filter @repo/shared build
+          pnpm --filter ./apps/server db:generate
+          pnpm --filter ./apps/server exec vitest run src/modules/course/__tests__/course-definition.integration.test.ts

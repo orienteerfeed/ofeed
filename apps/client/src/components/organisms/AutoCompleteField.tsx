@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 import { useField, useForm } from '@tanstack/react-form';
 import { Loader2, Search, X } from 'lucide-react';
 import React, { forwardRef, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge, Button } from '../atoms';
 import { InputWithHelper } from '../molecules';
 
@@ -33,6 +34,7 @@ const useClubSuggestions = (query: string, maxSuggestions: number = 10) => {
   const [suggestions, setSuggestions] = useState<Club[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const fetchSuggestions = async () => {
@@ -70,7 +72,7 @@ const useClubSuggestions = (query: string, maxSuggestions: number = 10) => {
         setSuggestions(filteredSuggestions);
       } catch (err) {
         console.error('Error fetching suggestions:', err);
-        setError('Nepodařilo se načíst návrhy');
+        setError(t('Organisms.AutoCompleteField.LoadError'));
         setSuggestions([]);
       } finally {
         setIsLoading(false);
@@ -79,7 +81,7 @@ const useClubSuggestions = (query: string, maxSuggestions: number = 10) => {
 
     const debounceTimer = setTimeout(fetchSuggestions, 300);
     return () => clearTimeout(debounceTimer);
-  }, [query, maxSuggestions]);
+  }, [query, maxSuggestions, t]);
 
   return { suggestions, isLoading, error };
 };
@@ -92,7 +94,7 @@ export const AutoCompleteField = forwardRef<
     {
       name,
       label,
-      placeholder = 'Začněte psát název klubu...',
+      placeholder,
       required = false,
       className,
       disabled = false,
@@ -102,6 +104,7 @@ export const AutoCompleteField = forwardRef<
     },
     ref
   ) => {
+    const { t } = useTranslation();
     const [localValue, setLocalValue] = useState('');
     const [showSuggestions, setShowSuggestions] = useState(false);
     const [fieldError, setFieldError] = useState<string>('');
@@ -120,14 +123,14 @@ export const AutoCompleteField = forwardRef<
         onChange: ({ value }: { value: unknown }) => {
           const stringValue = value as string;
           if (required && !stringValue) {
-            return 'Toto pole je povinné';
+            return t('Validations.Required');
           }
           return undefined;
         },
         onBlur: ({ value }: { value: unknown }) => {
           const stringValue = value as string;
           if (required && !stringValue) {
-            return 'Toto pole je povinné';
+            return t('Validations.Required');
           }
           return undefined;
         },
@@ -193,7 +196,7 @@ export const AutoCompleteField = forwardRef<
       <div className={cn('space-y-2', className)}>
         <div className="relative">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+            <Search className="absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-ink-muted" />
 
             <InputWithHelper
               ref={ref}
@@ -203,7 +206,9 @@ export const AutoCompleteField = forwardRef<
               onChange={handleInputChange}
               onBlur={handleBlur}
               onFocus={handleFocus}
-              placeholder={placeholder}
+              placeholder={
+                placeholder ?? t('Organisms.AutoCompleteField.Placeholder')
+              }
               disabled={disabled}
               {...(label && { label })}
               error={displayError}
@@ -211,8 +216,7 @@ export const AutoCompleteField = forwardRef<
               required={required}
               className={cn(
                 'pl-10 pr-10',
-                displayError &&
-                  'border-destructive focus-visible:ring-destructive'
+                displayError && 'border-error focus-visible:ring-error'
               )}
               autoComplete="off"
               {...props}
@@ -226,20 +230,28 @@ export const AutoCompleteField = forwardRef<
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0 hover:bg-transparent z-10"
                 onClick={handleClear}
               >
-                <X className="h-4 w-4" />
-                <span className="sr-only">Vymazat</span>
+                <X className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">
+                  {t('Organisms.AutoCompleteField.Clear')}
+                </span>
               </Button>
             )}
           </div>
 
           {/* Suggestions Dropdown */}
           {showSuggestions && (isLoading || suggestions.length > 0) && (
-            <div className="absolute z-50 w-full mt-1 bg-popover border border-border rounded-md shadow-lg max-h-60 overflow-auto">
+            <div className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-line bg-raised shadow-lg">
               {isLoading && (
-                <div className="flex items-center justify-center p-4">
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  <span className="text-sm text-muted-foreground">
-                    Načítání...
+                <div
+                  role="status"
+                  className="flex items-center justify-center p-4"
+                >
+                  <Loader2
+                    className="mr-2 h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm text-ink-muted">
+                    {t('Loading', { ns: 'common' })}
                   </span>
                 </div>
               )}
@@ -251,7 +263,7 @@ export const AutoCompleteField = forwardRef<
                       <Button
                         type="button"
                         variant="ghost"
-                        className="w-full justify-start h-auto py-2 px-3 text-left hover:bg-accent"
+                        className="h-auto w-full justify-start px-3 py-2 text-left hover:bg-surface"
                         onClick={() => handleSuggestionClick(club)}
                       >
                         <div className="flex flex-col items-start">
@@ -263,7 +275,7 @@ export const AutoCompleteField = forwardRef<
                               {club.Abbr}
                             </Badge>
                             {club.Region && (
-                              <span className="text-xs text-muted-foreground">
+                              <span className="text-xs text-ink-muted">
                                 {club.Region}
                               </span>
                             )}
@@ -280,9 +292,9 @@ export const AutoCompleteField = forwardRef<
 
         {/* Selected Value Display - only show when there's a value and no suggestions are shown */}
         {displayValue && !showSuggestions && (
-          <div className="text-sm text-muted-foreground pt-1">
-            Vybráno:{' '}
-            <span className="font-medium text-foreground">{displayValue}</span>
+          <div className="pt-1 text-sm text-ink-muted">
+            {t('Organisms.AutoCompleteField.Selected')}{' '}
+            <span className="font-medium text-ink">{displayValue}</span>
           </div>
         )}
       </div>

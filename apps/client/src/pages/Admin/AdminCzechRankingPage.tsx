@@ -6,6 +6,7 @@ import type {
   CzechRankingCategory,
   CzechRankingType,
 } from '@repo/shared';
+import { MonthPicker } from '@/components/molecules/MonthPicker';
 import { Link } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
@@ -45,7 +46,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
@@ -110,20 +110,20 @@ function SummaryCard({
   icon: ComponentType<{ className?: string }>;
 }) {
   return (
-    <Card className="border-border/70">
+    <Card className="rounded-xl border-line bg-raised">
       <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-3">
         <div>
           <CardDescription>{title}</CardDescription>
-          <CardTitle className="mt-2 text-3xl">
+          <CardTitle className="mt-2 text-3xl font-bold tabular-nums">
             {value.toLocaleString()}
           </CardTitle>
         </div>
-        <div className="rounded-lg border border-border/70 bg-muted/50 p-2">
-          <Icon className="h-4 w-4 text-muted-foreground" />
+        <div className="rounded-md border border-line bg-surface p-2">
+          <Icon className="h-4 w-4 text-ink-muted" />
         </div>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="text-sm text-ink-muted">{description}</p>
       </CardContent>
     </Card>
   );
@@ -154,7 +154,7 @@ function FieldLabelWithHelp({
           type="button"
           variant="ghost"
           size="icon"
-          className="h-5 w-5 text-muted-foreground hover:text-foreground"
+          className="h-5 w-5 text-ink-muted hover:text-foreground"
         >
           <CircleHelp className="h-3.5 w-3.5" />
           <span className="sr-only">{label}</span>
@@ -175,7 +175,7 @@ function SnapshotDetailTable({
     <div className="rounded-lg border">
       <ScrollArea className="h-[26rem]">
         <Table>
-          <TableHeader>
+          <TableHeader className="bg-surface">
             <TableRow>
               <TableHead>
                 {t('Pages.Admin.CzechRanking.Detail.Place')}
@@ -222,7 +222,7 @@ function EventResultDetailTable({
     <div className="rounded-lg border">
       <ScrollArea className="h-[26rem]">
         <Table>
-          <TableHeader>
+          <TableHeader className="bg-surface">
             <TableRow>
               <TableHead>
                 {t('Pages.Admin.CzechRanking.Detail.Class')}
@@ -544,10 +544,10 @@ export function AdminCzechRankingPage() {
       <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
         <section className="flex flex-col gap-4 px-4 lg:flex-row lg:items-start lg:justify-between lg:px-6">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
               {t('Pages.Admin.CzechRanking.Title')}
             </h1>
-            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+            <p className="mt-2 max-w-3xl text-sm text-ink-muted">
               {t('Pages.Admin.CzechRanking.Description')}
             </p>
           </div>
@@ -633,7 +633,7 @@ export function AdminCzechRankingPage() {
                   </div>
                 }
                 renderHeader={
-                  <TableHeader>
+                  <TableHeader className="bg-surface">
                     <TableRow>
                       <TableHead>
                         {t(
@@ -724,7 +724,7 @@ export function AdminCzechRankingPage() {
                   </div>
                 }
                 renderHeader={
-                  <TableHeader>
+                  <TableHeader className="bg-surface">
                     <TableRow>
                       <TableHead>
                         {t('Pages.Admin.CzechRanking.EventResultsTable.Event')}
@@ -765,7 +765,7 @@ export function AdminCzechRankingPage() {
                         <span>
                           {dataset.localEventName || dataset.externalEventId}
                         </span>
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs text-ink-muted">
                           ORIS ID: {dataset.externalEventId}
                         </span>
                       </div>
@@ -894,11 +894,10 @@ export function AdminCzechRankingPage() {
                   'Pages.Admin.CzechRanking.UploadDialog.Help.ValidForMonth'
                 )}
               />
-              <Input
+              <MonthPicker
                 id="valid-for-month"
-                type="month"
                 value={uploadValidForMonth}
-                onChange={event => setUploadValidForMonth(event.target.value)}
+                onValueChange={setUploadValidForMonth}
               />
             </div>
           </div>
@@ -1026,7 +1025,7 @@ export function AdminCzechRankingPage() {
           </DialogHeader>
 
           {snapshotDetailQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-ink-muted">
               {t('Pages.Admin.CzechRanking.Detail.Loading')}
             </p>
           ) : snapshotDetailQuery.error ? (
@@ -1074,7 +1073,7 @@ export function AdminCzechRankingPage() {
           </DialogHeader>
 
           {eventDetailQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-ink-muted">
               {t('Pages.Admin.CzechRanking.Detail.Loading')}
             </p>
           ) : eventDetailQuery.error ? (

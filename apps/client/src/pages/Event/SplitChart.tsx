@@ -26,9 +26,7 @@ import {
 } from './split-chart.utils';
 import { getResultStatusPriority } from './result-list.utils';
 import { rankByTime } from './result-ranking.utils';
-import {
-  filterValidSplitResultCompetitors,
-} from './split-results.utils';
+import { filterValidSplitResultCompetitors } from './split-results.utils';
 import type {
   SplitChartCheckpoint,
   SplitCourseDistances,
@@ -84,6 +82,30 @@ interface RechartsCustomTooltipProps {
 type PositionsByLeg = Array<Record<string, number>>;
 type SplitChartComparisonMode = 'leader' | 'fastest';
 
+/** Chart series use the design tokens; beyond five series the dash pattern
+ *  keeps lines distinguishable without relying on colour alone. */
+const SPLIT_CHART_COLORS = [
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+  'var(--chart-5)',
+] as const;
+const SPLIT_CHART_DASHES = ['none', '6 3', '2 3', '8 3 2 3'] as const;
+
+export const getSplitChartLineStyle = (
+  index: number
+): { color: string; dash: string } => {
+  const safeIndex = Math.max(0, Math.floor(index));
+  return {
+    color: SPLIT_CHART_COLORS[safeIndex % SPLIT_CHART_COLORS.length]!,
+    dash: SPLIT_CHART_DASHES[
+      Math.floor(safeIndex / SPLIT_CHART_COLORS.length) %
+        SPLIT_CHART_DASHES.length
+    ]!,
+  };
+};
+
 // Helper function - competitor display name
 const getCompetitorLabel = (c: Competitor) =>
   `${c.firstname} ${c.lastname}${c.organisation ? ` (${c.organisation})` : ''}`;
@@ -94,7 +116,7 @@ const makeCustomTooltip =
     formatCheckpointLabel: (
       checkpointKind: SplitChartCheckpoint['kind'],
       legIndex: number | undefined,
-      controlCode: string,
+      controlCode: string
     ) => string,
     competitorsById: Record<string, Competitor>,
     positionsByCheckpoint: PositionsByLeg
@@ -114,7 +136,7 @@ const makeCustomTooltip =
     const positionMap = positionsByCheckpoint[checkpointIndex] || {};
 
     return (
-      <div className="rounded-md border bg-background px-3 py-2 text-xs shadow-md">
+      <div className="rounded-md border border-line bg-raised px-3 py-2 text-xs shadow-md">
         <div className="mb-1 font-medium">
           {formatCheckpointLabel(checkpointKind, legIndex, controlCode)}
         </div>
@@ -142,7 +164,7 @@ const makeCustomTooltip =
                     {getCompetitorLabel(competitor)}
                   </span>
                 </span>
-                <span className="text-right font-mono">
+                <span className="text-right tabular-nums">
                   +{formatSecondsToTime(lossSeconds)}
                   {position ? ` (#${position})` : ''}
                 </span>
@@ -180,12 +202,12 @@ export const SplitChart: React.FC<SplitChartProps> = ({
   // Non-null only when the uploaded course fully covers the recorded splits.
   const checkpointDistances = useMemo(
     () => createSplitChartDistances(checkpoints, courseDistances),
-    [checkpoints, courseDistances],
+    [checkpoints, courseDistances]
   );
 
   const validReferenceCompetitors = useMemo(
     () => filterValidSplitResultCompetitors(sortedCompetitors),
-    [sortedCompetitors],
+    [sortedCompetitors]
   );
 
   // Competitor visibility state for checkboxes
@@ -194,7 +216,7 @@ export const SplitChart: React.FC<SplitChartProps> = ({
   // Initialize visibility state when competitors change
   useEffect(() => {
     setVisible(prev =>
-      createInitialSplitChartVisibility(sortedCompetitors, prev),
+      createInitialSplitChartVisibility(sortedCompetitors, prev)
     );
   }, [sortedCompetitors]);
 
@@ -206,7 +228,7 @@ export const SplitChart: React.FC<SplitChartProps> = ({
 
   const getCheckpointAxisLabel = (
     checkpointKind: SplitChartCheckpoint['kind'],
-    controlCode: string,
+    controlCode: string
   ) => {
     if (checkpointKind === 'start') {
       return String(t('Pages.Event.Splits.Start'));
@@ -224,10 +246,10 @@ export const SplitChart: React.FC<SplitChartProps> = ({
     const competitorsById: Record<string, Competitor> = {};
     const fastestReferenceTimes = createFastestSplitChartReferenceTimes(
       checkpoints,
-      validReferenceCompetitors,
+      validReferenceCompetitors
     );
     const validReferenceCompetitorIds = new Set(
-      validReferenceCompetitors.map(competitor => competitor.id),
+      validReferenceCompetitors.map(competitor => competitor.id)
     );
 
     sortedCompetitors.forEach(c => {
@@ -268,13 +290,16 @@ export const SplitChart: React.FC<SplitChartProps> = ({
       const leaderTime = bestTime ?? null;
       const referenceTime =
         comparisonMode === 'fastest'
-          ? fastestReferenceTimes[checkpointIndex] ?? leaderTime
+          ? (fastestReferenceTimes[checkpointIndex] ?? leaderTime)
           : leaderTime;
 
       positionsByLeg[checkpointIndex] = Object.fromEntries(rankById);
 
       const point: ChartPoint = {
-        axisLabel: getCheckpointAxisLabel(checkpoint.kind, checkpoint.controlCode),
+        axisLabel: getCheckpointAxisLabel(
+          checkpoint.kind,
+          checkpoint.controlCode
+        ),
         checkpointIndex,
         checkpointKind: checkpoint.kind,
         controlCode: checkpoint.controlCode,
@@ -311,28 +336,13 @@ export const SplitChart: React.FC<SplitChartProps> = ({
   // distance, so every plotted point carries one.
   const useDistanceAxis = checkpointDistances !== null;
 
-  // Predefined colors for chart lines
-  const lineColors = [
-    '#2563eb', // blue-600
-    '#16a34a', // green-600
-    '#dc2626', // red-600
-    '#7c3aed', // violet-600
-    '#f97316', // orange-500
-    '#0891b2', // cyan-600
-    '#4b5563', // gray-600
-    '#db2777', // pink-600
-  ];
-
-  const getLineColor = (index: number) =>
-    lineColors[index % lineColors.length] ?? '#2563eb';
-
-  const competitorColorById = useMemo(
+  const competitorStyleById = useMemo(
     () =>
       Object.fromEntries(
         sortedCompetitors.map((competitor, index) => [
           competitor.id,
-          getLineColor(index),
-        ]),
+          getSplitChartLineStyle(index),
+        ])
       ),
     [sortedCompetitors]
   );
@@ -351,11 +361,11 @@ export const SplitChart: React.FC<SplitChartProps> = ({
           }
 
           return String(
-            t('Pages.Event.Splits.LegLabel', { legIndex, controlCode }),
+            t('Pages.Event.Splits.LegLabel', { legIndex, controlCode })
           );
         },
         competitorsById,
-        positionsByLeg,
+        positionsByLeg
       ),
     [t, competitorsById, positionsByLeg]
   );
@@ -419,9 +429,7 @@ export const SplitChart: React.FC<SplitChartProps> = ({
           <Tabs
             value={comparisonMode}
             onValueChange={value =>
-              setComparisonMode(
-                value === 'fastest' ? 'fastest' : 'leader',
-              )
+              setComparisonMode(value === 'fastest' ? 'fastest' : 'leader')
             }
             className="w-auto"
           >
@@ -439,13 +447,13 @@ export const SplitChart: React.FC<SplitChartProps> = ({
 
       <CardContent className="flex flex-col gap-6 lg:flex-row">
         {/* Chart on the left */}
-        <div className="h-[320px] flex-1">
+        <div className="h-[320px] w-full min-w-0 lg:flex-1">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={chartData}
               margin={{ top: 10, right: 10, left: 0, bottom: 20 }}
             >
-              <CartesianGrid strokeDasharray="3 3" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
               <XAxis
                 {...(useDistanceAxis
                   ? {
@@ -459,7 +467,8 @@ export const SplitChart: React.FC<SplitChartProps> = ({
                         chartData[index]?.axisLabel ?? '',
                     }
                   : { dataKey: 'axisLabel' })}
-                tick={{ fontSize: 10 }}
+                tick={{ fontSize: 10, fill: 'var(--ink-muted)' }}
+                stroke="var(--line-strong)"
                 angle={-35}
                 textAnchor="end"
                 height={50}
@@ -467,6 +476,8 @@ export const SplitChart: React.FC<SplitChartProps> = ({
               <YAxis
                 reversed
                 allowDecimals={false}
+                tick={{ fontSize: 10, fill: 'var(--ink-muted)' }}
+                stroke="var(--line-strong)"
                 tickFormatter={value =>
                   `+${formatSecondsToTime(Math.max(0, value as number))}`
                 }
@@ -480,7 +491,14 @@ export const SplitChart: React.FC<SplitChartProps> = ({
                   type="linear"
                   dataKey={c.id}
                   name={getCompetitorLabel(c)}
-                  stroke={competitorColorById[c.id] ?? getLineColor(0)}
+                  stroke={
+                    (competitorStyleById[c.id] ?? getSplitChartLineStyle(0))
+                      .color
+                  }
+                  strokeDasharray={
+                    (competitorStyleById[c.id] ?? getSplitChartLineStyle(0))
+                      .dash
+                  }
                   dot={false}
                   strokeWidth={1.5}
                   activeDot={{ r: 3 }}
@@ -531,7 +549,7 @@ export const SplitChart: React.FC<SplitChartProps> = ({
               {sortedCompetitors.map((c, idx) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between gap-2 rounded-md border bg-muted/40 px-2 py-1.5"
+                  className="flex items-center justify-between gap-2 rounded-md border border-line bg-surface px-2 py-1.5"
                 >
                   <div className="flex items-center gap-2">
                     <Checkbox
@@ -559,12 +577,31 @@ export const SplitChart: React.FC<SplitChartProps> = ({
                     </Label>
                   </div>
 
-                  <div
-                    className="h-3 w-3 rounded-full"
-                    style={{
-                      backgroundColor: competitorColorById[c.id] ?? getLineColor(idx),
-                    }}
-                  />
+                  <svg
+                    aria-hidden="true"
+                    className="h-3 w-6 shrink-0"
+                    viewBox="0 0 24 12"
+                  >
+                    <line
+                      x1="0"
+                      y1="6"
+                      x2="24"
+                      y2="6"
+                      strokeWidth="2"
+                      stroke={
+                        (
+                          competitorStyleById[c.id] ??
+                          getSplitChartLineStyle(idx)
+                        ).color
+                      }
+                      strokeDasharray={
+                        (
+                          competitorStyleById[c.id] ??
+                          getSplitChartLineStyle(idx)
+                        ).dash
+                      }
+                    />
+                  </svg>
                 </div>
               ))}
             </div>

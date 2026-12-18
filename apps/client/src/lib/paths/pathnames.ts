@@ -1,9 +1,12 @@
 export const PATHNAMES = {
   home: () => ({ to: '/', params: {} as const }),
   about: () => ({ to: '/about', params: {} as const }),
+  roadmap: () => ({ to: '/roadmap', params: {} as const }),
+  report: () => ({ to: '/report', params: {} as const }),
   contact: () => ({ to: '/contact', params: {} as const }),
   event: () => ({ to: '/event', params: {} as const }),
   myEvents: () => ({ to: '/my-events', params: {} as const }),
+  adminDevices: () => ({ to: '/admin/devices', params: {} as const }),
   adminDashboard: () => ({ to: '/admin', params: {} as const }),
   adminUsers: () => ({ to: '/admin/users', params: {} as const }),
   adminEvents: () => ({ to: '/admin/events', params: {} as const }),

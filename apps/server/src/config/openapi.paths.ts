@@ -1,3 +1,5 @@
+import { ENTRY_SETTLEMENT_OPENAPI_PATHS } from '../modules/entry/entry-settlement.openapi.js';
+import { LIVE_STATUS_OPENAPI_PATHS } from '../modules/live-status/live-status.openapi.js';
 import { PUNCH_OPENAPI_PATHS } from '../modules/punch/punch.openapi.js';
 import { ENTRY_PAYMENT_OPENAPI_PATHS } from '../modules/entry/entry-payment.openapi.js';
 import { BANK_CONNECTION_OPENAPI, BANK_OPENAPI_PATHS } from '../modules/bank/bank.openapi.js';
@@ -5,9 +7,11 @@ import { DEVICES_OPENAPI, DEVICES_OPENAPI_PATHS } from '../modules/devices/devic
 import { ADMIN_OPENAPI, ADMIN_OPENAPI_PATHS } from '../modules/admin/admin.openapi.js';
 import { AUTH_OPENAPI, AUTH_OPENAPI_PATHS } from '../modules/auth/auth.openapi.js';
 import { EVENT_OPENAPI, EVENT_OPENAPI_PATHS } from '../modules/event/event.openapi.js';
+import { FEEDBACK_OPENAPI, FEEDBACK_OPENAPI_PATHS } from '../modules/feedback/feedback.openapi.js';
 import { MAP_OPENAPI, MAP_OPENAPI_PATHS } from '../modules/map/map.openapi.js';
 import { GRAPHQL_OPENAPI, GRAPHQL_OPENAPI_PATHS } from '../modules/graphql/graphql.openapi.js';
 import { UPLOAD_OPENAPI, UPLOAD_OPENAPI_PATHS } from '../modules/upload/upload.openapi.js';
+import { COURSE_DEFINITION_OPENAPI_PATHS } from '../modules/course/course-definition.openapi.js';
 import { MEOS_OPENAPI, MEOS_OPENAPI_PATHS } from '../modules/meos/meos.openapi.js';
 import {
   REGISTRATION_OPENAPI,
@@ -32,6 +36,7 @@ export const OPENAPI_TAGS = [
     name: EVENT_OPENAPI.tag,
     description: 'Events and competitor management endpoints',
   },
+  { name: FEEDBACK_OPENAPI.tag, description: 'Public feedback form and roadmap' },
   { name: DEVICES_OPENAPI.tag, description: 'Push notification devices and settings' },
   { name: MAP_OPENAPI.tag, description: 'Map tile proxy endpoints' },
   { name: MEOS_OPENAPI.tag, description: 'MeOS MOP and MIP protocol endpoints' },
@@ -44,6 +49,8 @@ export const OPENAPI_TAGS = [
 ] as const;
 
 export const OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
+  ...LIVE_STATUS_OPENAPI_PATHS,
+  ...ENTRY_SETTLEMENT_OPENAPI_PATHS,
   '/doc': {
     get: {
       tags: ['Index'],
@@ -74,8 +81,10 @@ export const OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
   ...ENTRY_PAYMENT_OPENAPI_PATHS,
   ...BANK_OPENAPI_PATHS,
   ...DEVICES_OPENAPI_PATHS,
+  ...FEEDBACK_OPENAPI_PATHS,
   ...MAP_OPENAPI_PATHS,
   ...UPLOAD_OPENAPI_PATHS,
+  ...COURSE_DEFINITION_OPENAPI_PATHS,
   ...MEOS_OPENAPI_PATHS,
   ...REGISTRATION_OPENAPI_PATHS,
   ...USER_OPENAPI_PATHS,

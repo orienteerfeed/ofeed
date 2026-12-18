@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { DatePicker } from '@/components/molecules/DatePicker';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { fromZonedTime, formatInTimeZone } from 'date-fns-tz';
 import { TFunction } from 'i18next';
@@ -243,7 +244,9 @@ export const ClassStartTimesDialog = ({
 
     const startTime = createUtcStartTime(form.date, form.time, timezone);
     if (!startTime) {
-      setFormError(t('Pages.Event.Settings.Classes.StartTimes.Form.InvalidTime'));
+      setFormError(
+        t('Pages.Event.Settings.Classes.StartTimes.Form.InvalidTime')
+      );
       return;
     }
 
@@ -253,7 +256,9 @@ export const ClassStartTimesDialog = ({
       rawBibNumber &&
       (bibNumber === null || !Number.isInteger(bibNumber) || bibNumber < 0)
     ) {
-      setFormError(t('Pages.Event.Settings.Classes.StartTimes.Form.InvalidBib'));
+      setFormError(
+        t('Pages.Event.Settings.Classes.StartTimes.Form.InvalidBib')
+      );
       return;
     }
 
@@ -354,17 +359,13 @@ export const ClassStartTimesDialog = ({
                 <Label htmlFor="start-slot-date">
                   {t('Pages.Event.Settings.Classes.StartTimes.Form.Date')}
                 </Label>
-                <Input
+                <DatePicker
                   id="start-slot-date"
-                  type="date"
                   value={form.date}
                   min={windowFrom?.date}
                   max={windowTo?.date}
-                  onChange={event =>
-                    setForm(current => ({
-                      ...current,
-                      date: event.target.value,
-                    }))
+                  onValueChange={date =>
+                    setForm(current => ({ ...current, date }))
                   }
                 />
               </div>
@@ -376,13 +377,12 @@ export const ClassStartTimesDialog = ({
                   id="start-slot-time"
                   value={form.time}
                   step={60}
-                  min={form.date === windowFrom?.date ? windowFrom.time : undefined}
+                  min={
+                    form.date === windowFrom?.date ? windowFrom.time : undefined
+                  }
                   max={form.date === windowTo?.date ? windowTo.time : undefined}
-                  onChange={event =>
-                    setForm(current => ({
-                      ...current,
-                      time: event.target.value,
-                    }))
+                  onValueChange={time =>
+                    setForm(current => ({ ...current, time }))
                   }
                 />
               </div>

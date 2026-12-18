@@ -114,6 +114,8 @@ vault:
     - JWT_TOKEN_SECRET_KEY
     - MAPY_API_KEY
     - MAP_TILE_COOKIE_SECRET
+    - TURNSTILE_SECRET_KEY
+    - DISCORD_FEEDBACK_WEBHOOK_URL
 
 migrations:
   enabled: true

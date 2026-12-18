@@ -15,4 +15,4 @@ allowBuilds:
   vue-demi: true
 
 patchedDependencies:
-  "@pothos/plugin-prisma@4.17.0": patches/@pothos__plugin-prisma@4.17.0.patch
+  "@pothos/plugin-prisma@4.17.3": patches/@pothos__plugin-prisma@4.17.3.patch

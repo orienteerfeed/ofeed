@@ -62,7 +62,7 @@ export function createFakePrisma(seed: FakeSeed = {}) {
     events: [...(seed.events ?? [])],
     classes: [...(seed.classes ?? [])],
     controls: [...(seed.controls ?? [])],
-    courses: [...(seed.courses ?? [])],
+    courses: (seed.courses ?? []).map<Row>(row => ({ archivedAt: null, ...row })),
     courseControls: [...(seed.courseControls ?? [])],
     courseMaps: [...(seed.courseMaps ?? [])],
     competitors: [...(seed.competitors ?? [])],
@@ -176,6 +176,12 @@ export function createFakePrisma(seed: FakeSeed = {}) {
     courseControl: courseControlDelegate,
     courseMap: courseMapDelegate,
     competitor: competitorDelegate,
+    async $queryRaw(_query: TemplateStringsArray, eventId: string) {
+      return store.events.filter(row => row.id === eventId).map(row => ({
+        courseDefinitionSource: row.courseDefinitionSource ?? null,
+        courseDefinitionRevision: row.courseDefinitionRevision ?? 0,
+      }));
+    },
     async $transaction(fn: (tx: any) => Promise<unknown>) {
       return fn(prisma);
     },

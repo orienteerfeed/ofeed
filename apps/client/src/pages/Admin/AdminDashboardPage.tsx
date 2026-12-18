@@ -1,13 +1,7 @@
 import type { AdminEventListItem, AdminUserListItem } from '@repo/shared';
 import { Link } from '@tanstack/react-router';
 import { format } from 'date-fns';
-import {
-  Activity,
-  CalendarRange,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { Activity, CalendarRange, ShieldCheck, Users } from 'lucide-react';
 import {
   Area,
   AreaChart,
@@ -124,7 +118,7 @@ function DashboardActivityChart({
   return (
     <div ref={containerRef} className="h-[320px] min-h-[320px] min-w-0">
       {isLoading || chartSize.width <= 0 || chartSize.height <= 0 ? (
-        <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-border/60 bg-muted/20">
+        <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-line bg-muted/20">
           <LoadingState label={loadingLabel} />
         </div>
       ) : (
@@ -187,7 +181,7 @@ function RecentUsersCard({
   const { t } = useTranslation();
 
   return (
-    <Card className="border-border/70">
+    <Card className="rounded-xl border-line bg-raised">
       <CardHeader>
         <CardTitle>{t('Pages.Admin.Dashboard.RecentUsersTitle')}</CardTitle>
         <CardDescription>
@@ -202,20 +196,20 @@ function RecentUsersCard({
             />
           </div>
         ) : users.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink-muted">
             {t('Pages.Admin.Table.Empty')}
           </p>
         ) : (
           users.map(user => (
             <div
               key={user.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-border/60 px-3 py-2"
+              className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2"
             >
               <div className="min-w-0">
                 <div className="truncate font-medium">
                   {user.firstname} {user.lastname}
                 </div>
-                <div className="truncate text-sm text-muted-foreground">
+                <div className="truncate text-sm text-ink-muted">
                   {user.email}
                 </div>
               </div>
@@ -251,7 +245,7 @@ function RecentEventsTable({
       emptyStateText={t('Pages.Admin.Table.Empty')}
       emptyState={isLoading ? <LoadingState label={loadingLabel} /> : undefined}
       renderHeader={
-        <TableHeader>
+        <TableHeader className="bg-surface">
           <TableRow>
             <TableHead>{t('Pages.Admin.Table.Event')}</TableHead>
             <TableHead>{t('Pages.Admin.Table.Date')}</TableHead>
@@ -267,7 +261,7 @@ function RecentEventsTable({
           <TableCell className="font-medium">
             <Link
               {...PATHNAMES.eventDetail(event.id)}
-              className="transition-colors hover:text-primary"
+              className="underline-offset-4 hover:underline"
             >
               {event.name}
             </Link>
@@ -352,12 +346,11 @@ export function AdminDashboardPage() {
         <section className="px-4 lg:px-6">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
-              <h1 className="text-2xl font-semibold tracking-tight">
+              <h1 className="text-3xl font-bold tracking-tight text-ink">
                 {t('Pages.Admin.Dashboard.Title')}
               </h1>
             </div>
-            <p className="max-w-3xl text-sm text-muted-foreground">
+            <p className="max-w-3xl text-sm text-ink-muted">
               {t('Pages.Admin.Dashboard.Description')}
             </p>
           </div>
@@ -379,23 +372,23 @@ export function AdminDashboardPage() {
             const Icon = card.icon;
 
             return (
-              <Card key={card.key} className="border-border/70">
+              <Card key={card.key} className="rounded-xl border-line bg-raised">
                 <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-3">
                   <div>
                     <CardDescription>{card.label}</CardDescription>
-                    <CardTitle className="mt-2 text-3xl">
+                    <CardTitle className="mt-2 text-3xl font-bold tabular-nums">
                       {isLoading ? (
                         <LoadingDots
                           className="mt-1"
-                          dotClassName="h-2.5 w-2.5 bg-foreground/70"
+                          dotClassName="h-2.5 w-2.5 bg-ink/70"
                         />
                       ) : (
                         card.value.toLocaleString()
                       )}
                     </CardTitle>
                   </div>
-                  <div className="rounded-lg border border-border/70 bg-muted/50 p-2">
-                    <Icon className="h-4 w-4 text-muted-foreground" />
+                  <div className="rounded-md border border-line bg-surface p-2">
+                    <Icon className="h-4 w-4 text-ink-muted" />
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -405,9 +398,7 @@ export function AdminDashboardPage() {
                       <span className="sr-only">{loadingLabel}</span>
                     </div>
                   ) : (
-                    <p className="text-sm text-muted-foreground">
-                      {card.detail}
-                    </p>
+                    <p className="text-sm text-ink-muted">{card.detail}</p>
                   )}
                 </CardContent>
               </Card>
@@ -416,7 +407,7 @@ export function AdminDashboardPage() {
         </section>
 
         <section className="grid gap-4 px-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:px-6">
-          <Card className="min-w-0 border-border/70">
+          <Card className="min-w-0 rounded-xl border-line bg-raised">
             <CardHeader>
               <CardTitle>{t('Pages.Admin.Dashboard.ChartTitle')}</CardTitle>
               <CardDescription>
@@ -442,7 +433,7 @@ export function AdminDashboardPage() {
             <h2 className="text-lg font-semibold">
               {t('Pages.Admin.Dashboard.RecentEventsTitle')}
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-ink-muted">
               {t('Pages.Admin.Dashboard.RecentEventsDescription')}
             </p>
           </div>

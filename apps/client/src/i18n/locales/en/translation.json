@@ -77,7 +77,8 @@
         "Opens": "Opens",
         "Closes": "Deadline",
         "Race": "Race",
-        "Table": "Daily values"
+        "Table": "Daily values",
+        "Trend": "Linear trend"
       },
       "Anomalies": {
         "Title": "Anomaly analysis",
@@ -117,12 +118,123 @@
         "NO_RELIABLE_GRID": "No reliable start grid",
         "Loading": "Loading anomaly report…",
         "Error": "Could not load the anomaly report."
+      },
+      "Devices": {
+        "Title": "Device status",
+        "Description": "Availability, battery, signal and outage history",
+        "Manage": "Manage devices",
+        "Refresh": "Refresh",
+        "MonitoringUntil": "Monitoring until",
+        "Loading": "Loading…",
+        "Stale": "Live connection unavailable or data stale; snapshots refresh every 30 seconds.",
+        "Error": "Unable to load device history",
+        "Name": "Name",
+        "Source": "Source",
+        "Interval": "Heartbeat interval (seconds)",
+        "Register": "Register device",
+        "TokenOnce": "Save this device token now. It is shown only once.",
+        "Dismiss": "Dismiss token",
+        "Hours": "Monitoring duration (hours, maximum 72)",
+        "Monitor": "Start monitoring",
+        "Check": "Check unit code",
+        "Start": "Start unit code",
+        "Finish": "Finish unit code",
+        "Channel": "Meshtastic channel",
+        "PublicBroker": "The default public MQTT broker does not authenticate the sender of device messages.",
+        "StartReception": "Start YAROC reception",
+        "StopReception": "Stop reception",
+        "Empty": "No devices registered",
+        "Status": "Status",
+        "LastSeen": "Last heartbeat",
+        "Battery": "Battery",
+        "Gsm": "GSM RSRP / SNR",
+        "Lora": "LoRa RSSI / SNR",
+        "online": "Online",
+        "delayed": "Delayed",
+        "offline": "Offline",
+        "waiting": "Waiting for heartbeat",
+        "stopped": "Monitoring stopped",
+        "Rotate": "Rotate token",
+        "Revoke": "Revoke device",
+        "Position": "Last position",
+        "Range": "History range",
+        "Hour": "Last hour",
+        "Run": "Monitoring run",
+        "Custom": "Custom range",
+        "From": "From (browser timezone)",
+        "To": "To (browser timezone)",
+        "NoHistory": "No measurements in this interval",
+        "Heartbeats": "Heartbeats per minute",
+        "Outages": "Outage intervals",
+        "Unknown": "Monitoring unavailable",
+        "LastPunch": "Last punch",
+        "Broker": "MQTT broker profile",
+        "GsmRsrp": "GSM RSRP",
+        "GsmSnr": "GSM SNR",
+        "LoraRssi": "LoRa RSSI",
+        "LoraSnr": "LoRa SNR",
+        "RadioControls": "Radio control settings",
+        "SaveSettings": "Save YAROC configuration",
+        "SettingsTitle": "Devices and radio controls",
+        "RadioDevices": "Radio devices",
+        "Monitoring": "Monitoring",
+        "Upload": "Latest import",
+        "Upload_processing": "Processing import",
+        "Upload_completed": "Completed",
+        "Upload_skipped": "Unchanged",
+        "Upload_failed": "Import failed",
+        "OtherApp": "Other application",
+        "Session_starting": "Starting",
+        "Session_running": "Listening",
+        "Session_stopped": "Stopped",
+        "Session_error": "Reception error",
+        "NoOutages": "No outages recorded in the selected period.",
+        "Action_StateUnavailable": "Load the current reception state first.",
+        "Action_InvalidSettings": "Check the 1–72 hour duration, distinct unit codes from 1 to 65535 and the Meshtastic channel format.",
+        "Action_InvalidBroker": "Select an available MQTT broker profile.",
+        "Action_AlreadyRunning": "Reception is running or starting. Stop it before changing the configuration.",
+        "Action_NativeUnavailable": "YAROC is unavailable on the server. Reception cannot be started.",
+        "Action_NoRadioDevices": "Register at least one active YAROC or Meshtastic unit first.",
+        "Action_InvalidRadioDevice": "Check the registered radio unit configuration.",
+        "Action_InvalidTimezone": "The event needs a valid timezone.",
+        "Action_TimezoneTransition": "The reception window cannot span a daylight-saving offset change.",
+        "ConfigurationUnchanged": "There are no unsaved configuration changes.",
+        "InvalidDevice": "Check the unit name, type, MAC address and heartbeat interval.",
+        "InvalidInterval": "The interval must be a whole number from 5 to 3600 seconds.",
+        "CustomValue": "Custom value",
+        "Recommended": "Recommended",
+        "OptionalName": "Name (optional)",
+        "AutomaticName": "Name generated from the device ID",
+        "RegistrationHelp": "Choose the unit type and paste its ID. You can leave the name blank; OFeed will create one from the ID.",
+        "YarocMacHelp": "12 hexadecimal characters. Colons, hyphens and spaces are accepted.",
+        "MeshtasticMacHelp": "8 hexadecimal characters. You can paste the node ID including its ! prefix.",
+        "InvalidYarocMac": "Enter a YAROC address with exactly 12 hexadecimal characters.",
+        "InvalidMeshtasticMac": "Enter a Meshtastic node ID with exactly 8 hexadecimal characters.",
+        "AdvancedDevice": "Advanced: availability detection",
+        "IntervalHelp": "Expected time between status updates. This affects online/offline detection; it does not change how often the unit sends messages. Match the interval configured on the unit.",
+        "RadioTokenHelp": "Radio reception uses the device MAC address and does not require a token.",
+        "OptionalToken": "Optional token for an external heartbeat integration",
+        "MonitoringHelp": "Monitor availability and device history without receiving radio punches. Starting YAROC reception also starts monitoring automatically for the reception duration.",
+        "ReceptionHelp": "Receive radio punches from the registered units. Times use the event timezone shown above. Reception stops automatically after the selected duration.",
+        "ReceptionHours": "Reception duration (hours, maximum 72)",
+        "CodesHelp": "Enter the actual station codes programmed into your Check, Start and Finish units. The initial values are suggestions; verify them against the stations. Each code must be different.",
+        "ChannelHelp": "For battery and status updates, enter the main channel name from your Meshtastic units. Leave blank if you only need punches.",
+        "AdvancedReception": "Advanced: MQTT connection",
+        "DefaultBroker": "Default — broker.emqx.io",
+        "UnitType": "Device type",
+        "SystemDevice": "System device",
+        "PreviouslyAssigned": "Previously assigned",
+        "SystemDevices": "System devices",
+        "SystemDevicesHelp": "Automatically assigned by an application administrator. Configuration and collection are managed in the Admin zone.",
+        "SystemCollection": "System collection",
+        "OwnReception": "Your radio reception"
       }
     },
     "Admin": {
       "Common": {
         "Zone": "Admin Zone",
-        "Navigation": "Navigation"
+        "Navigation": "Navigation",
+        "ToggleSidebar": "Toggle sidebar"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -457,6 +569,34 @@
           "SyncErrorTitle": "Synchronization failed",
           "UnknownError": "An unknown error occurred."
         }
+      },
+      "SystemDevices": {
+        "Title": "System devices",
+        "Description": "Reusable platform radio units managed by application administrators.",
+        "Workflow": "Select an event, assign units below, then start collection for all assigned system devices. Stop collection before changing assignments or device settings.",
+        "EventCollection": "Event collection",
+        "SearchEvents": "Find event by name or ID",
+        "Event": "Event",
+        "SelectEvent": "Select an event",
+        "AssignedCount": "Assigned devices",
+        "StartCollection": "Start system collection",
+        "StopCollection": "Stop system collection",
+        "AddDevice": "Add system device",
+        "SearchDevices": "Find device or event",
+        "Filter": "Show devices",
+        "all": "All",
+        "assigned": "Assigned",
+        "unassigned": "Unassigned",
+        "archived": "Archived",
+        "Empty": "No matching system devices.",
+        "Edit": "Edit device",
+        "Assign": "Assign to selected event",
+        "Unassign": "Unassign",
+        "Restore": "Restore",
+        "Archive": "Archive",
+        "SaveDevice": "Save device",
+        "DeviceHelp": "Configure the connection used by this unit. The device ID is reserved across the platform.",
+        "Error": "Unable to complete the operation."
       }
     },
     "Auth": {
@@ -492,7 +632,9 @@
       "SignUpPage": {
         "AlreadyHaveAnAccount": "Already have an account?",
         "CreateAccount": "Create Account",
-        "CreatingAccount": "Creating account..."
+        "CreatingAccount": "Creating account...",
+        "AccountCreated": "Account created",
+        "SignInToContinue": "Sign in to continue."
       },
       "VerifyEmailPage": {
         "Verifying": "Verifying your email",
@@ -531,6 +673,13 @@
         "NewPassword": "New password",
         "ResettingPassword": "Resetting password...",
         "ResetPassword": "Reset Password"
+      },
+      "Eyebrow": {
+        "SignIn": "Sign in",
+        "SignUp": "Registration",
+        "PasswordReset": "Password reset",
+        "VerifyEmail": "E-mail verification",
+        "Sso": "External sign-in"
       }
     },
     "Event": {
@@ -609,6 +758,14 @@
           "Club": "Club",
           "Time": "Time",
           "Status": "Status"
+        },
+        "Synced": "Synchronised",
+        "SyncedAgo": "Synchronised · {{ago}}",
+        "Place": "place {{rank}}",
+        "Kind": {
+          "Result": "Result",
+          "DidNotStart": "Did not start",
+          "StatusChange": "Status change"
         }
       },
       "Alert": {
@@ -637,7 +794,8 @@
           "ExportPdf": "Export PDF",
           "ClearFilters": "Clear filters",
           "ShowProcessed": "Show processed",
-          "HideProcessed": "Hide processed"
+          "HideProcessed": "Hide processed",
+          "MoreActions": "More actions"
         },
         "Presets": {
           "CardChanges": "Card changes",
@@ -701,7 +859,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Page {{page}} of {{total}}",
           "Previous": "Previous page",
-          "Next": "Next page"
+          "Next": "Next page",
+          "Label": "Pagination"
         },
         "Table": {
           "Id": "ID",
@@ -712,7 +871,8 @@
           "Firstname": "Firstname",
           "PreviousValue": "Previous value",
           "NewValue": "New value",
-          "Origin": "Origin"
+          "Origin": "Origin",
+          "Processed": "Processed"
         },
         "ProcessedToast": {
           "Title": "Marked as processed",
@@ -726,7 +886,8 @@
           "Integration": "Processed by {{source}}",
           "System": "Processed by system: {{source}}",
           "Unknown": "Processed"
-        }
+        },
+        "RemoveFilter": "Remove filter {{filter}}"
       },
       "EntriesManage": {
         "Title": "Entry orders",
@@ -812,7 +973,9 @@
           "Edit": "Edit",
           "EditUnavailable": "Editing entry orders is not available yet.",
           "ExpandItems": "Show items",
-          "CollapseItems": "Hide items"
+          "CollapseItems": "Hide items",
+          "MarkCashPaid": "Receive cash payment",
+          "RecordConfirmedCash": "Record confirmed cash payment"
         },
         "RejectDialog": {
           "ConfirmTitle": "Reject this entry order?",
@@ -865,6 +1028,7 @@
             "Title": "Payment",
             "Method": "Payment method",
             "Account": "Account number",
+            "Iban": "IBAN",
             "VariableSymbol": "Variable symbol",
             "ConstantSymbol": "Constant symbol",
             "RecipientMessage": "Message for recipient",
@@ -925,9 +1089,22 @@
           "General": "General",
           "Files": "Files",
           "Classes": "Classes",
-          "Services": "Services"
+          "Services": "Services",
+          "Devices": "Devices & radios"
         },
         "Services": {
+          "RegistrationDiscounts": {
+            "Title": "Discounts by registration",
+            "Description": "ABC* matches registrations starting with ABC; ? matches one character. The highest matching discount applies to the entry fee including surcharges and to card rental. A 100% discount makes both free. Saved orders are not automatically repriced.",
+            "Pattern": "Registration pattern",
+            "Percent": "Discount (%)",
+            "Free": "Free entry",
+            "Remove": "Remove rule",
+            "Add": "Add rule",
+            "Save": "Save discounts",
+            "Empty": "No discount rules configured yet.",
+            "Validation": "Enter a pattern (1–100 characters: letters, digits, space, _, -, * or ?) and a 0–100% discount with at most two decimal places. Maximum 30 rules."
+          },
           "Title": "Services",
           "Description": "Configure services offered by this event, their prices, and late-entry fee increase.",
           "PaymentMethods": {
@@ -1202,8 +1379,18 @@
           "MaxCompetitorsOverCapacityTooltip": "The number of registered competitors ({{count}}) exceeds the configured limit. Adjust the limit or remove competitors.",
           "LateEntryFeeDisabledTooltip": "Do not increase the fee for late entries.",
           "LateEntryFeeDisabledAria": "Do not increase the fee for late entries in class {{name}}",
+          "ActionsMenu": "Actions for class {{name}}",
           "BirthYearInvalid": "Enter a valid year (min. 4 digits).",
-          "BirthYearRangeError": "Birth year from must be less than or equal to birth year to."
+          "BirthYearRangeError": "Birth year from must be less than or equal to birth year to.",
+          "Delete": {
+            "Action": "Delete",
+            "Aria": "Delete class {{name}}",
+            "Title": "Delete class “{{name}}”?",
+            "Description": "Permanently delete this class, its competitors, teams, results, splits, control punches, protocols, start slots and entry items. Orders, their original amounts and payments, shared courses and organisations remain. This does not refund payments. This action cannot be undone.",
+            "Confirm": "Delete with dependent data",
+            "Success": "The class and its dependent data were deleted.",
+            "Error": "Failed to delete the class."
+          }
         },
         "Files": {
           "StartList": "Start list",
@@ -1214,6 +1401,8 @@
           "Missing": "Not available",
           "Locked": "Upload not available yet",
           "CoursesDisabledHint": "Upload a start list or results first to enable course data upload.",
+          "CoursesSource": "Only {{source}} can upload courses. Uploads from any other source are rejected.",
+          "CoursesSourceUnset": "No course source is set yet. The first course upload sets the only source allowed to upload courses.",
           "RadioControls": {
             "Title": "Select which controls to show as online split times",
             "Helper": "Competitors and spectators will see intermediate times at the selected controls.",
@@ -1232,7 +1421,10 @@
             "CopyHash": "Copy hash",
             "HashCopied": "Hash copied!"
           }
-        }
+        },
+        "Title": "Event settings",
+        "ErrorLoading": "Event settings could not be loaded: {{message}}",
+        "ShareUnsupported": "Sharing is not supported in this browser."
       },
       "Detail": {
         "EventInformation": "Event Information",
@@ -1271,7 +1463,8 @@
           },
           "Entries": {
             "OPEN": "Entries open",
-            "CLOSED": "Entries closed"
+            "CLOSED": "Entries closed",
+            "CLOSING_SOON": "Entries closing soon"
           }
         },
         "StatusText": {
@@ -1293,7 +1486,10 @@
         },
         "ErrorTitle": "Error loading event",
         "ErrorDescription": "Failed to load event data",
-        "Loading": "Loading event"
+        "Loading": "Loading event",
+        "StartAt": "start {{time}}",
+        "OrganizedByName": "organised by {{organizer}}",
+        "Actions": "Event actions"
       },
       "Results": {
         "Loading": "Loading results",
@@ -1322,9 +1518,52 @@
           "GenericType": "ranking",
           "TooltipCounts": "This result counts towards the athlete's {{rankingType}}.",
           "TooltipDoesNotCount": "This result does not count towards the athlete's {{rankingType}}."
+        },
+        "View": {
+          "Label": "Results view",
+          "Category": "Category"
+        },
+        "RunnersCount_one": "{{count}} competitor",
+        "RunnersCount_few": "{{count}} competitors",
+        "RunnersCount_other": "{{count}} competitors",
+        "ControlsCount_one": "{{count}} control",
+        "ControlsCount_few": "{{count}} controls",
+        "ControlsCount_other": "{{count}} controls",
+        "ErrorLoading": "Error loading results",
+        "Columns": {
+          "Bib": "Bib",
+          "Card": "Card",
+          "Points": "Points"
+        },
+        "LateStart": "Late start",
+        "FastestAtControl": "fastest at this control",
+        "Running": "running",
+        "Reconnecting": "Reconnecting, data may be outdated",
+        "LiveUpdated": "Live · updated {{ago}}",
+        "Updated": "Updated {{ago}}",
+        "FinishedOf": "{{finished}} of {{total}} finished",
+        "Print": "Print",
+        "PrintReport": {
+          "Title": "Results",
+          "PrintedAt": "Printed {{date}}",
+          "Source": "Live results: {{url}}"
         }
       },
       "Splits": {
+        "AllCompetitors": "All",
+        "Duel": {
+          "LegTime": "Leg time",
+          "CumulativeTime": "Cumulative time",
+          "SelectCompetitors": "Select runners",
+          "NeedsCompetitors": "A duel requires at least two runners in the class.",
+          "ClearSelection": "Clear selection",
+          "Title": "Duel",
+          "Search": "Search by runner or club",
+          "NoMatches": "No matching runners",
+          "SelectAnother": "Select another runner to compare.",
+          "Leg": "Leg",
+          "LargestLoss": "Largest percentage loss"
+        },
         "ChartTitle": "Race progression (time loss to leader)",
         "ChartTitleFastest": "Race progression (time loss to fastest time)",
         "CompareTo": "Compare to",
@@ -1341,6 +1580,7 @@
         "LegendSignificantDeviation": "Significant deviation (>1.5σ)",
         "LoadingChart": "Loading split chart",
         "LoadingTimes": "Loading split times",
+        "ShowClubs": "Show clubs",
         "ResetSort": "Reset sort",
         "Runners": "Runners",
         "RunnersCount_one": "{{count}} runner",
@@ -1362,13 +1602,15 @@
         "TooltipCriticalDeviation": "Critical deviation: +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Cumulative time at {{controlCode}}",
         "TooltipFastestLeg": "Fastest leg!",
+        "TooltipAheadOfNext": "{{time}} ahead of the next",
+        "TooltipFavorites": "Favourites (+ loss, − lead)",
+        "TooltipFinalLegFrom": "Finish leg from {{controlCode}}",
+        "TooltipLossToLeader": "Loss to leader: +{{time}}",
         "TooltipLeadingAtPoint": "Leading at this point!",
         "TooltipLegTimeTo": "Leg time to {{controlCode}}",
         "TooltipLossToBest": "Loss to best: +{{time}}",
         "TooltipMajorDeviation": "Major deviation: +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Significantly above average: +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Time loss: +{{time}}",
-        "TooltipTimeLossDeviation": "Time loss: +{{time}} ({{deviation}}σ)",
         "Publication": {
           "ErrorTitle": "Split publication settings could not be loaded",
           "DisabledTitle": "Split publication is disabled",
@@ -1379,7 +1621,13 @@
           "ScheduledPending": "Split times will be published at the configured time.",
           "ScheduledDescription": "Split times will be published at {{datetime}}.",
           "CountdownLabel": "Countdown to publication"
-        }
+        },
+        "Loss": "Loss",
+        "FinalLeg": "Final leg",
+        "ErrorLoadingTimes": "Error loading split times",
+        "NoClasses": "No categories are available for this event.",
+        "RelayComingSoon": "Relay split times are coming soon.",
+        "Chart": "Chart"
       },
       "Form": {
         "EventName": "Event name",
@@ -1638,7 +1886,11 @@
               "DeleteSuccess": "MeOS binding removed."
             }
           },
-          "ViewProject": "View project"
+          "ViewProject": "View project",
+          "CopyApiBaseUrl": "Copy API base URL",
+          "CopyEventId": "Copy event ID",
+          "ShowPassword": "Show password",
+          "HidePassword": "Hide password"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -1708,7 +1960,12 @@
       },
       "ClassSelect": {
         "Title": "Select Class",
-        "Description": "Choose a class to view event results."
+        "Description": "Choose a class to view event results.",
+        "AllCategories": "All categories",
+        "ResizePanel": "Resize panel",
+        "Categories": "Categories",
+        "Filter": "Filter",
+        "NoMatches": "No matching category"
       },
       "ClubSelect": {
         "Title": "Select Club",
@@ -1782,6 +2039,18 @@
             "NoMatch": "No matches found"
           }
         }
+      },
+      "Share": {
+        "Title": "Share event",
+        "Trigger": "Event QR code",
+        "QrAlt": "QR code linking to the event",
+        "DownloadPng": "Download PNG",
+        "CopyError": "Could not copy the link.",
+        "DownloadError": "Could not download the QR code."
+      },
+      "Notifications": {
+        "Sound": "Sound",
+        "Push": "Notifications"
       }
     },
     "Home": {
@@ -1789,7 +2058,21 @@
         "Subtitle": "Live overview of sport events. Runner tracking, continuous updates, and a steady stream of information in one place.",
         "LiveEventSynchronization": "Live event synchronization",
         "LastMinuteChanges": "Last-minute changes",
-        "DetailedSplitAnalysis": "Deep Split Analysis"
+        "DetailedSplitAnalysis": "Deep Split Analysis",
+        "Claim": "Every punch. Every change. Live.",
+        "Headline": "Sports events, broadcast live",
+        "LiveNow": "Live now",
+        "NoLiveNow": "No event is live right now",
+        "NextEvent": "Next event",
+        "WatchLive": "Watch live",
+        "EventDetail": "Event detail",
+        "OtherLive": "Other live events",
+        "QuickLinks": "Quick links",
+        "Calendar": "Calendar",
+        "ResultsArchive": "Results archive",
+        "ForOrganizers": "For organisers",
+        "NoLiveNowHint": "As soon as someone starts, every punch will show up here live.",
+        "NoLiveNowTitle": "The forest is quiet right now."
       },
       "Infinite": {
         "LoadingInitial": "Loading events...",
@@ -1802,16 +2085,70 @@
         "FoundCount": "You found {{count}} events",
         "FoundCount_one": "You found {{count}} event",
         "LoadError": "Error loading events: {{message}}",
-        "NoEvents": "No events found",
-        "NoEventsHint": "Try changing the filter or check back later.",
+        "NoEvents": "The course is empty for now",
+        "NoEventsHint": "The controls are out, the runners just haven't shown up yet. Try another tab or check back later.",
         "MapNoCoordinates": "No events with valid coordinates are available for map view.",
         "MapTileUnavailable": "Map background is temporarily unavailable. Please reload the page and try again.",
         "MapZoomIn": "Zoom in",
         "MapZoomOut": "Zoom out",
-        "MapAttributionOthers": "and others"
+        "MapAttributionOthers": "and others",
+        "MapAreaEmpty": "Not a single control around here. Pan or zoom out the map."
+      },
+      "Sections": {
+        "Upcoming": "Upcoming events",
+        "Recent": "Recent results",
+        "Calendar": "Calendar",
+        "Archive": "Archive",
+        "Events": "Events"
+      },
+      "Organizers": {
+        "Eyebrow": "For organisers",
+        "Title": "From entry to the finish line.",
+        "Cta": "Create event",
+        "Entries": {
+          "Title": "Entries and payments",
+          "Text": "Online entries, bank transfer payments with a QR code and promo codes."
+        },
+        "Management": {
+          "Title": "Event management",
+          "Text": "Classes, start lists, late entries and card changes in one place, instantly visible to competitors."
+        },
+        "Sync": {
+          "Title": "Live synchronisation",
+          "Text": "Results, splits and online punches straight from the timing system, no manual uploads."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "A standalone results screen for the arena."
+        }
+      },
+      "ViewMode": "View",
+      "Map": {
+        "SearchArea": "Search this area",
+        "ShowAll": "Show all events",
+        "Locate": "Show my location",
+        "LocateError": "Your location is not available.",
+        "ListLabel": "Events on the map"
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Registrations",
+        "Description": "Registration numbers from ORIS.",
+        "VerifiedIdentity": "Verified identity",
+        "Empty": "There are no verified ORIS registrations for the current season.",
+        "LinkOris": "Link your ORIS account under Security to see your registrations.",
+        "Loading": "Loading registrations…",
+        "Error": "Could not load registrations.",
+        "Season": "Season {{year}}",
+        "CheckedAt": "Checked {{date}}",
+        "Sports": {
+          "OB": "Foot orienteering (OB)",
+          "LOB": "Ski orienteering (LOB)",
+          "MTBO": "Mountain bike orienteering (MTBO)",
+          "TRAIL": "Trail orienteering (Trail-O)"
+        }
+      },
       "MyEntries": {
         "Title": "My entries",
         "Description": "Here you can find all your entries and changes made to event registrations. You can view them, edit them, or track their status."
@@ -1917,7 +2254,8 @@
         "EditDescription": "Update card settings for the selected sport",
         "SportRequired": "Sport is required",
         "CardNumberRequired": "Card number is required",
-        "SaveSuccess": "Card saved successfully"
+        "SaveSuccess": "Card saved successfully",
+        "Add": "Add card"
       },
       "Notifications": {
         "Title": "Notifications",
@@ -1932,9 +2270,13 @@
         "Description": "Manage your billing settings and payment methods.",
         "NoPaymentMethods": "No payment methods added yet.",
         "AddPaymentMethod": "Add payment method"
+      },
+      "Nav": {
+        "Label": "Profile sections"
       }
     },
     "Checkout": {
+      "NoPaymentRequired": "This order is free. No payment is required and the order is marked as paid.",
       "Title": "Entry checkout",
       "CartAriaLabel": "Entry cart ({{count}})",
       "EmptyCart": "Your entry cart is empty.",
@@ -1998,13 +2340,328 @@
           "LastnameRequired": "Last name is required"
         }
       }
+    },
+    "About": {
+      "Eyebrow": "About the project",
+      "Title": "Live data from orienteering events. In one place.",
+      "Lead": "OFeed synchronises data during the event. Organisers keep a continuous overview of what happens on the course and in the arena, starters see late entries and changes instantly, and athletes, coaches and fans get results, splits and event information in one place.",
+      "Facts": {
+        "License": {
+          "Label": "License",
+          "Value": "Open source · GPL v3"
+        },
+        "Languages": {
+          "Label": "Languages",
+          "Value": "6 languages · translated on Weblate"
+        },
+        "Integrations": {
+          "Label": "Integrations",
+          "Value": "Import from ORIS and Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Results screen for the arena"
+        }
+      },
+      "Capabilities": {
+        "Title": "What OFeed does",
+        "LiveSync": {
+          "Title": "Live event synchronisation",
+          "Description": "Continuous updates give organisers a constant overview of the event."
+        },
+        "LateChanges": {
+          "Title": "Last-minute changes",
+          "Description": "Starters see late entries and registration edits instantly."
+        },
+        "ReliableResults": {
+          "Title": "Reliable online results",
+          "Description": "Results stay correct even when a runner starts with a different card."
+        },
+        "OnSiteEntries": {
+          "Title": "On-site entries and edits",
+          "Description": "Sign up at the event or change your registration on the spot."
+        },
+        "SplitAnalysis": {
+          "Title": "Results and split analysis",
+          "Description": "Control-by-control breakdown, comparisons and time-loss detection."
+        },
+        "ResultBoards": {
+          "Title": "Result screens",
+          "Description": "Dynamic live standings projected in the arena."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Authors",
+        "Title": "The people behind OFeed",
+        "Lead": "We are orienteers who enjoy connecting technology with the sport. After years of using the core of OFeed privately, we opened it to the whole community to make organising events simpler and more reliable.",
+        "MartinKrivda": {
+          "Role": "Project author · K.O.B. Choceň",
+          "Bio": "Leads development and shapes the direction of OFeed."
+        },
+        "LukasKettner": {
+          "Role": "Co-author · OK Kamenice",
+          "Bio": "Looks after integrations, community outreach and documentation."
+        },
+        "Others": "Also contributed: {{names}} and the translators on Weblate.",
+        "AllContributors": "All contributors on GitHub"
+      },
+      "OpenSource": {
+        "Title": "Open source",
+        "Description": "OFeed is free software under the GPL v3 licence. Source code, bug reports and feature requests are on GitHub. You can help with code, translations or feedback from your event."
+      },
+      "Help": {
+        "Title": "Need help?",
+        "Docs": {
+          "Title": "Documentation",
+          "Description": "Guides for organisers, timing integration and the API."
+        },
+        "Troubleshooting": {
+          "Title": "Troubleshooting",
+          "Description": "Report a problem or browse known issues on GitHub."
+        },
+        "Support": {
+          "Title": "Support the project",
+          "Description": "Help cover hosting and development."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Home",
+      "Generic": "Something went wrong",
+      "NotFound": {
+        "Title": "This control is not on the map",
+        "Description": "The page does not exist or has moved. Check the address or go back to the home page."
+      },
+      "EventArea": {
+        "Title": "Embargoed area",
+        "Description": "Only the event organisers can access this part of the event. Sign in with an organiser account or go back."
+      },
+      "OutOfBounds": {
+        "Title": "Out-of-bounds area",
+        "Description": "Application administration is for OFeed administrators only. Entering an out-of-bounds area means disqualification."
+      },
+      "ReportProblem": "Report a problem"
+    },
+    "MyEvents": {
+      "Search": "Search my events",
+      "Count_one": "{{count}} event",
+      "Count_few": "{{count}} events",
+      "Count_many": "{{count}} events",
+      "Count_other": "{{count}} events",
+      "Format": {
+        "Individual": "Individual",
+        "Relay": "Relay"
+      },
+      "ViewEvent": "View event",
+      "ActionsFor": "Actions for {{name}}",
+      "AddShort": "Add",
+      "Loading": "Loading events…",
+      "LoadError": "Events could not be loaded: {{message}}",
+      "Empty": "You have no events yet.",
+      "NoMatch": "No events match your search."
+    },
+    "Roadmap": {
+      "Eyebrow": "Roadmap",
+      "Title": "What we are building",
+      "Lead": "The OFeed plan comes from GitHub milestones. Report an issue, leave a comment or tell us what you are missing.",
+      "Fetched": "Loaded from GitHub · {{when}}",
+      "Loading": "Loading roadmap",
+      "Actions": {
+        "Report": "Report a bug",
+        "Suggest": "Suggest a feature",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "Building now",
+        "Next": "Up next",
+        "Done": "Recently done",
+        "NowShort": "Now",
+        "NextShort": "Next",
+        "DoneShort": "Done"
+      },
+      "Empty": {
+        "Now": "Nothing is scheduled right now.",
+        "Next": "No upcoming milestones yet.",
+        "Done": "Nothing finished in the last 90 days."
+      },
+      "Card": {
+        "Due": "Due {{date}}",
+        "NoDue": "No due date",
+        "Released": "Released {{date}}",
+        "Tasks": "{{closed}} / {{total}} tasks",
+        "NoTasks": "No tasks yet",
+        "ViewOnGitHub": "View on GitHub",
+        "ProgressLabel": "{{title}}: {{percent}} % complete"
+      },
+      "Stale": {
+        "Title": "Showing the last known state",
+        "Text": "GitHub could not be reached just now, so this data may be out of date.",
+        "Link": "Open milestones on GitHub"
+      },
+      "Error": {
+        "Title": "The roadmap could not be loaded",
+        "Text": "Try again, or follow the plan directly on GitHub.",
+        "Retry": "Try again",
+        "OpenGitHub": "Open milestones on GitHub"
+      },
+      "Cta": {
+        "Title": "Found a bug or missing something?",
+        "Text": "Report it from the app, with a screenshot. The development team reads every report.",
+        "Report": "Report a bug",
+        "Contact": "Contact us"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Support",
+      "Lead": "Reports go straight to the development team. The more precise the description and screenshot, the faster we can fix it.",
+      "Title": {
+        "Page": "Report a bug or write to us",
+        "Label": "Short title",
+        "Placeholder": {
+          "bug": "Results do not update after switching category",
+          "feature": "Notify me when a start list is published",
+          "contact": "Question about organising an event"
+        }
+      },
+      "Dialog": {
+        "Title": "Report a bug or write to us",
+        "Description": "The report goes to the OFeed development team."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Where the report goes",
+          "Text": "To a private channel of the development team (Discord). We reply by e-mail."
+        },
+        "Roadmap": {
+          "Title": "Roadmap",
+          "Text": "See what we are building now and what is planned."
+        },
+        "Docs": {
+          "Title": "Documentation",
+          "Text": "Guides for organisers and solutions to common problems."
+        },
+        "Privacy": {
+          "Title": "Privacy",
+          "Text": "A screenshot may contain personal data. Cover it before sending. We delete reports once resolved, within 12 months at the latest."
+        }
+      },
+      "Type": {
+        "Bug": "Bug",
+        "Feature": "Feature idea",
+        "Contact": "Contact"
+      },
+      "Message": {
+        "Label": {
+          "bug": "What happened and how to reproduce it",
+          "feature": "What should OFeed do, and why",
+          "contact": "Your message"
+        },
+        "Placeholder": {
+          "bug": "1. I opened the results\n2. I switched the category\n3. The table did not change",
+          "feature": "Describe the situation and what would help.",
+          "contact": "Write what you need."
+        }
+      },
+      "Attachments": {
+        "Label": "Attachments",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · up to {{count}} files, {{size}} MB each",
+        "Drop": "Drag files here or choose them",
+        "Choose": "Choose files",
+        "AddFile": "Add a file",
+        "Remove": "Remove {{name}}",
+        "Error": {
+          "type": "This file type is not allowed",
+          "size": "The file is larger than {{size}} MB",
+          "count": "At most {{count}} files can be attached",
+          "empty": "The file is empty"
+        },
+        "FormError": {
+          "blocked": "Remove the files marked above before sending.",
+          "total": "The attachments together are larger than {{size}} MB.",
+          "count": "At most {{count}} files can be attached, including the screenshot.",
+          "screenshotExport": "The screenshot could not be exported. Retry or remove it before sending.",
+          "screenshotSize": "The screenshot exceeds {{fileSize}} MB. Remove it or choose a smaller image before sending."
+        }
+      },
+      "Screenshot": {
+        "Title": "Screenshot attached",
+        "Hint": "Cover names and other sensitive data before sending.",
+        "Cover": "Cover",
+        "Highlight": "Highlight",
+        "Undo": "Undo",
+        "Remove": "Remove screenshot",
+        "CanvasLabel": "Screenshot preview. Drag to draw a rectangle.",
+        "Capture": "Take a screenshot",
+        "PickImage": "Choose or take an image",
+        "Notice": {
+          "denied": "The browser did not allow screen sharing. Choose an image from a file or camera instead.",
+          "failed": "The screenshot could not be taken. Choose an image from a file or camera instead.",
+          "invalid": "This image cannot be used. Use PNG, JPG, WebP or GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Include technical data",
+        "Summary": "Screen {{route}}, OFeed version {{version}}, browser, window size {{width}} × {{height}}, language {{locale}}, theme."
+      },
+      "Email": {
+        "Label": "E-mail for the reply",
+        "Placeholder": "name@example.com",
+        "Hint": "We reply to this address."
+      },
+      "Consent": {
+        "Label": "I agree to my report, including my e-mail address, being sent to Discord (USA), where the development team reads it. Reports are deleted once resolved, within 12 months at the latest."
+      },
+      "Spam": {
+        "Verified": "Verified",
+        "Loading": "Loading spam protection",
+        "Waiting": "Complete the spam check",
+        "Unavailable": {
+          "Title": "The spam check did not load",
+          "Unconfigured": "The report form is not fully set up on this server, so it cannot be submitted from here.",
+          "Failed": "A browser extension, network filter or content blocker probably blocked it. Reload the page and try again, or contact us another way.",
+          "Mailto": "Write to us by e-mail",
+          "GitHub": "Open an issue on GitHub"
+        }
+      },
+      "Validation": {
+        "Required": "This field is required.",
+        "TooShort": "Enter at least {{min}} characters.",
+        "TooLong": "Use at most {{max}} characters.",
+        "InvalidEmail": "Enter a valid e-mail address.",
+        "ConsentRequired": "Without consent the report cannot be sent.",
+        "Server": "The server did not accept this value.",
+        "Verify": "Wait for the spam check to finish, then send again."
+      },
+      "Error": {
+        "Validation": "The server rejected some of the data. Check the marked fields.",
+        "Turnstile": "The spam check failed. Complete it again and resend.",
+        "TooLarge": "The attachments are too large. Make them smaller or remove some.",
+        "UnsupportedType": "An attachment has an unsupported type. Remove it and try again.",
+        "RateLimited": "Too many reports were sent from this connection. Try again later.",
+        "Unavailable": "The report could not be delivered right now. Your text is still in the form; try again.",
+        "Network": "Could not reach the server. Check your connection; your text is still in the form.",
+        "Unknown": "The report could not be sent. Your text is still in the form; try again.",
+        "Retry": "Try again"
+      },
+      "Actions": {
+        "Cancel": "Cancel",
+        "Submit": "Send report",
+        "Submitting": "Sending…"
+      },
+      "Sent": {
+        "Title": "Report sent",
+        "Text": "Thank you. We will reply to {{email}}. Follow the fixes on the roadmap.",
+        "Close": "Close",
+        "Another": "Send another report",
+        "OpenRoadmap": "Open the roadmap"
+      }
     }
   },
   "Organisms": {
     "DragDrop": {
       "UploadIofXml": {
         "Title": "Upload IOF XML",
-        "Description": "Upload IOF XML files with start lists and results."
+        "Description": "Upload an IOF XML file with a start list, courses or results. The file type is detected automatically."
       },
       "Toast": {
         "UploadSuccess": "Files uploaded successfully!",
@@ -2025,7 +2682,12 @@
       "LogOut": "Log out",
       "MyProfile": "My Profile",
       "AdminZone": "Admin Zone",
-      "Pages": "Pages"
+      "Pages": "Pages",
+      "Menu": "Menu",
+      "MenuDescription": "Main navigation and account actions.",
+      "MainNavigation": "Main navigation",
+      "Home": "OFeed home",
+      "ReportIssue": "Report a bug"
     },
     "Footer": {
       "Collaborate": "Collaborate",
@@ -2033,16 +2695,51 @@
       "Donate": "Donate",
       "Blog": "Blog",
       "MadeWith": "Made with",
-      "ForOrienteering": "for orienteering"
+      "ForOrienteering": "for orienteering",
+      "Roadmap": "Roadmap",
+      "ReportIssue": "Report a bug",
+      "SupportNav": "Roadmap and feedback"
     },
     "AppDataTable": {
       "Empty": "No data available.",
       "Loading": "Loading data...",
       "Error": "Failed to load data."
+    },
+    "BottomNav": {
+      "Label": "App sections",
+      "Events": "Events",
+      "MyEvents": "My events",
+      "Notifications": "Alerts",
+      "Profile": "Profile",
+      "About": "About",
+      "SignIn": "Sign in"
+    },
+    "SportIdentReader": {
+      "Title": "SportIdent reader",
+      "Status": {
+        "Connected": "Connected to SportIdent reader",
+        "Connecting": "Connecting…",
+        "Error": "Connection failed",
+        "Disconnected": "Disconnected"
+      },
+      "Errors": {
+        "NotSupported": "WebUSB API is not supported in this browser. Please use Chrome, Edge or Opera."
+      },
+      "Connect": "Connect reader",
+      "Disconnect": "Disconnect reader",
+      "NotSupported": "WebUSB not supported",
+      "LatestPunch": "Latest punch"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Failed to load suggestions",
+      "Placeholder": "Start typing a club name…",
+      "Clear": "Clear",
+      "Selected": "Selected:"
     }
   },
   "Molecules": {
     "DragDrop": {
+      "FileUpload": "File upload",
       "ClickToUpload": "Click to upload",
       "Delete": "Delete",
       "OrdDragAndDrop": "or drag and drop",
@@ -2085,6 +2782,21 @@
     },
     "SearchBox": {
       "SearchResults": "Search results"
+    },
+    "PasswordStrength": {
+      "Label": "Password strength",
+      "Levels": {
+        "VeryWeak": "Very weak",
+        "Weak": "Weak",
+        "Fair": "Fair",
+        "Good": "Good",
+        "Strong": "Strong",
+        "VeryStrong": "Very strong"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar of {{name}}",
+      "Image": "Profile picture of {{name}}"
     }
   },
   "Route": {
@@ -2103,6 +2815,9 @@
       "Contact": "Contact",
       "Board": "Board",
       "GitHub": "GitHub"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Live synchronization"
     }
   },
   "Validations": {
@@ -2136,6 +2851,34 @@
     "EmailVerifiedBadge": {
       "Label": "Verified email",
       "Tooltip": "Verified email"
+    },
+    "Sidebar": {
+      "Toggle": "Toggle sidebar"
+    },
+    "Table": {
+      "DragColumn": "Drag column"
+    },
+    "DatePicker": {
+      "Placeholder": "Select date",
+      "PlaceholderTime": "Select time",
+      "PlaceholderDateTime": "Select date and time",
+      "PlaceholderMonth": "Select month",
+      "Clear": "Clear",
+      "Today": "Today",
+      "Now": "Now",
+      "Done": "Done",
+      "Hours": "Hours",
+      "Minutes": "Minutes",
+      "Seconds": "Seconds",
+      "Time": "Time",
+      "TypeHint": "You can also type {{example}}",
+      "OpenTime": "Choose time",
+      "PreviousYear": "Previous year",
+      "NextYear": "Next year",
+      "PreviousMonth": "Previous month",
+      "NextMonth": "Next month",
+      "MonthLabel": "Month",
+      "YearLabel": "Year"
     }
   },
   "validation": {
@@ -2178,6 +2921,7 @@
     "RevocationDelay": "Revoked devices can use an existing access token for up to 15 minutes."
   },
   "Sso": {
+    "SignInAction": "Sign in with",
     "ContinueWith": "Continue with {{provider}}",
     "StartFailed": "Could not start sign-in",
     "Completing": "Completing sign-in…",
@@ -2203,11 +2947,198 @@
       "NotLinked": "Not linked",
       "UnlinkSuccess": "Account unlinked",
       "UnlinkFailed": "Unlinking failed"
-    }
+    },
+    "SignInWith": "Sign in with {{provider}}",
+    "OrWithEmail": "or with e-mail"
   },
   "EntryPaymentExpiry": {
     "Label": "Payment deadline (hours)",
     "Help": "Empty = no automatic cancellation. 1–8760 hours after a new order is received. Cash is excluded. Existing orders are unaffected.",
     "Deadline": "If payment is not received by {{date}}, this order will be automatically cancelled."
+  },
+  "PromoCodes": {
+    "Title": "Promo codes",
+    "Description": "Create a percentage discount for this event. Codes can be reused until revoked.",
+    "Code": "Promo code",
+    "Percent": "Discount (%)",
+    "Create": "Create code",
+    "Empty": "No promo codes yet.",
+    "Active": "Active",
+    "Revoked": "Revoked",
+    "Uses": "Orders using code: {{count}}",
+    "Copy": "Copy",
+    "Revoke": "Revoke code",
+    "RevokeDescription": "This code will no longer work for new orders. Existing orders keep their discount.",
+    "Validation": "Enter a unique 3–40 character code (A–Z, 0–9, _ or -) and a discount greater than 0 and at most 100%, with up to two decimal places.",
+    "SaveError": "Unable to save code. Check that it is unique and try again.",
+    "LoadError": "Unable to load promo codes.",
+    "CopyError": "Unable to copy code.",
+    "AllowCombination": "Allow combining with a promo code",
+    "Apply": "Apply",
+    "Remove": "Remove",
+    "Checking": "Checking price…",
+    "Invalid": "The promo code is invalid or the price could not be checked. Check the code and try again.",
+    "NoEligible": "None of these items are eligible for a promo discount.",
+    "Excluded": "Some items are excluded because their registration discount does not allow combining with a promo code.",
+    "Subtotal": "Price before promo discount",
+    "Cancel": "Cancel"
+  },
+  "EntryReport": {
+    "FinancialSummary": "Financial summary",
+    "Currency": "Currency",
+    "OrderTotal": "Order total",
+    "Received": "Received payments",
+    "Outstanding": "Outstanding balance",
+    "LegacyPaid": "Marked paid without receipt",
+    "PaidOrders": "Paid orders",
+    "UnpaidOrders": "Unpaid orders",
+    "PaymentMethods": "Payment method (orders)",
+    "Orders": "Orders",
+    "PaymentMethod": "Payment method",
+    "DailyOrders": "Entries and orders per day",
+    "Date": "Date",
+    "Competitors": "Competitors",
+    "Categories": "Entries by class",
+    "Class": "Class",
+    "RaceDay": "Race-day detail",
+    "ReceivedAt": "Received at",
+    "Competitor": "Competitor",
+    "Club": "Club",
+    "Card": "Card",
+    "Price": "Price",
+    "Paid": "Paid",
+    "PromoCode": "Promo code",
+    "Yes": "Yes",
+    "No": "No",
+    "Unknown": "Not specified",
+    "Excluded": "Cancelled / rejected orders",
+    "FinanceAllClasses": "Finances cover all classes in the selected period.",
+    "FinanceWholeOrders": "Finances cover whole orders containing the selected class, including their other competitors.",
+    "ReceiptNote": "Received payments come from receipts. Historical paid flags without receipts are shown separately. Cancelled and rejected orders are excluded from totals.",
+    "StartTime": "Event start",
+    "RaceDayNote": "Cumulative competitors entered during race day; times use the event timezone.",
+    "NoRaceDayEntries": "No entries in this selection on race day.",
+    "EntryList": "Entry list",
+    "PriceNote": "Price includes card rental and the allocated promo discount. Payment status applies to the whole order.",
+    "Partial": "Partial",
+    "Previous": "Previous",
+    "Next": "Next",
+    "HiddenAfterRace": "Entries hidden beyond the selected period",
+    "UntilRace": "Through race day or today",
+    "Location": "Location",
+    "Filters": "Period and scope",
+    "PaymentReference": "Payment reference",
+    "RaceStart": "Race start",
+    "RaceStartNote": "Entries to the right of the milestone were received after the race started. Times use the event timezone."
+  },
+  "Notifications": {
+    "Title": "Notifications",
+    "MarkAllRead": "Mark all read",
+    "Loading": "Loading notifications…",
+    "LoadError": "Could not load notifications.",
+    "Retry": "Try again",
+    "ActionError": "The action failed. Please try again.",
+    "Empty": "No notifications",
+    "Unread": "Unread",
+    "NewOrder": "New entry order",
+    "NewPayment": "Payment received",
+    "OrderDetails": "Competitors: {{count}}",
+    "PaymentDetails": "{{amount}} · {{method}}",
+    "Cash": "Cash",
+    "Qr": "QR / bank transfer",
+    "BellLabel": "Notifications: {{count}} unread",
+    "ViewAll": "View all notifications",
+    "Previous": "Previous",
+    "Next": "Next",
+    "Pagination": "Notification pages",
+    "UnreadCount_one": "{{count}} unread",
+    "UnreadCount_few": "{{count}} unread",
+    "UnreadCount_many": "{{count}} unread",
+    "UnreadCount_other": "{{count}} unread"
+  },
+  "Favorites": {
+    "Title": "Favorites",
+    "Add": "Add to favorites",
+    "Remove": "Remove from favorites",
+    "UpdateError": "Could not save your selection. Try again; you can follow up to 100 competitors per event.",
+    "LoadError": "Could not load favorite competitors.",
+    "AccountHint": "Registered competitors are followed across events. Pause or cancel following from your profile.",
+    "GuestHint": "Your selection is saved only in this browser. Sign in and select competitors in your account to receive notifications.",
+    "Empty": "No favorites yet. Use the stars in the results to follow competitors.",
+    "Unavailable": "The selected competitors are no longer available.",
+    "Start": "Start",
+    "Time": "Time",
+    "Started": "Competitor started",
+    "Radio": "Radio control passed",
+    "Finished": "Competitor finished",
+    "Readout": "Chip read out",
+    "Changed": "Result changed",
+    "CompetitorDetails": "{{name}} · {{status}} · {{time}}",
+    "RadioDetails": "{{name}} · control {{code}} · {{time}}",
+    "RemoveUnavailable": "Remove unavailable competitors",
+    "Status": {
+      "OK": "OK",
+      "Active": "On course",
+      "Inactive": "Waiting for start",
+      "Finished": "Waiting for readout",
+      "MissingPunch": "Missing punch",
+      "Disqualified": "Disqualified",
+      "DidNotFinish": "Did not finish",
+      "OverTime": "Over time limit",
+      "SportingWithdrawal": "Withdrawn",
+      "NotCompeting": "Not competing",
+      "Moved": "Moved",
+      "MovedUp": "Moved up",
+      "DidNotStart": "Did not start",
+      "DidNotEnter": "Did not enter",
+      "Cancelled": "Cancelled"
+    }
+  },
+  "AthleteFollows": {
+    "Tab": "Following",
+    "Title": "Followed competitors",
+    "Description": "Saved follows use registration number and registration source across events.",
+    "Active": "Active",
+    "Paused": "Paused",
+    "Pause": "Pause",
+    "Resume": "Resume",
+    "Remove": "Stop following",
+    "Keep": "Keep following",
+    "PauseLabel": "Pause following: {{name}}",
+    "ResumeLabel": "Resume following: {{name}}",
+    "RemoveLabel": "Stop following: {{name}}",
+    "Empty": "No registration follows yet. Use a star in the results to follow a competitor.",
+    "LoadError": "Could not load followed competitors.",
+    "ActionError": "Could not save the change. Please try again.",
+    "PauseHint": "Pausing keeps the competitor saved and stops new notifications. Resuming sends only subsequent changes.",
+    "EventOnlyHint": "Competitors without a registration number remain favorites only in their specific event.",
+    "LocalSource": "Registration source unspecified",
+    "ConfirmTitle": "Stop following this competitor?",
+    "ConfirmDescription": "Stop following {{name}} ({{registration}}) in all events from the same registration source. You can follow them again from the results later."
+  },
+  "Billing": {
+    "Name": "Name / company name",
+    "Street": "Street and number",
+    "City": "City",
+    "PostalCode": "Postal code",
+    "Country": "Country",
+    "CompanyId": "Company ID",
+    "VatId": "VAT ID",
+    "OrganizerTitle": "Organizer details",
+    "PayerTitle": "Payer billing details",
+    "UsePayer": "Enter billing details",
+    "Save": "Save",
+    "Saved": "Details saved",
+    "Failed": "Operation failed",
+    "Invalid": "Enter a name and complete address; the organizer also needs a company ID.",
+    "Loading": "Loading…",
+    "Download": "Download settlement PDF",
+    "AresVerified": "Verified with ARES",
+    "AresLoading": "Searching ARES…",
+    "AresEmpty": "No matching organization found in ARES. You can enter details manually.",
+    "AresFailed": "ARES is currently unavailable. You can enter details manually.",
+    "AresHint": "Search by organization name or enter an eight-digit Czech company ID.",
+    "AresResults": "ARES organizations",
+    "CountriesFailed": "Unable to load countries. Please reload the page."
   }
 }

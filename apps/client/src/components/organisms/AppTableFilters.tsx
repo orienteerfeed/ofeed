@@ -1,4 +1,5 @@
-import { Button, Checkbox, Input } from '@/components/atoms';
+import { Button, Checkbox, TimePickerInput } from '@/components/atoms';
+
 import { Calendar } from '@/components/ui/calendar';
 import {
   Popover,
@@ -46,8 +47,8 @@ export const AppMultiSelectFilter = ({
     selected.length === 0
       ? placeholder
       : selected.length === 1
-      ? selected[0]
-      : selectedCountLabel(selected.length);
+        ? selected[0]
+        : selectedCountLabel(selected.length);
 
   return (
     <div className="mt-2">
@@ -167,28 +168,22 @@ export const AppDateRangeFilter = ({
                 <span className="text-xs text-muted-foreground">
                   {timeFromLabel}
                 </span>
-                <Input
-                  type="time"
+                <TimePickerInput
                   step="1"
+                  popover={false}
                   value={value.fromTime}
-                  onChange={event =>
-                    onChange({ ...value, fromTime: event.target.value })
-                  }
-                  className="h-9"
+                  onValueChange={fromTime => onChange({ ...value, fromTime })}
                 />
               </label>
               <label className="grid gap-1">
                 <span className="text-xs text-muted-foreground">
                   {timeToLabel}
                 </span>
-                <Input
-                  type="time"
+                <TimePickerInput
                   step="1"
+                  popover={false}
                   value={value.toTime}
-                  onChange={event =>
-                    onChange({ ...value, toTime: event.target.value })
-                  }
-                  className="h-9"
+                  onValueChange={toTime => onChange({ ...value, toTime })}
                 />
               </label>
             </div>

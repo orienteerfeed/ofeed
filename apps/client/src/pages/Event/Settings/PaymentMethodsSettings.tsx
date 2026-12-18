@@ -820,7 +820,7 @@ export function PaymentMethodsSettings({
                                           type="button"
                                           variant="outline"
                                           size="sm"
-                                          className="h-7 shrink-0 px-2 font-mono text-xs"
+                                          className="h-7 shrink-0 px-2 text-xs tabular-nums"
                                           onClick={() =>
                                             insertVariable(variable)
                                           }
@@ -845,8 +845,11 @@ export function PaymentMethodsSettings({
                               </div>
                             </div>
 
-                            <Alert className="border-amber-500/50 bg-amber-500/10">
-                              <TriangleAlert className="text-amber-700 dark:text-amber-300" />
+                            <Alert className="border-warning/50 bg-warning/10">
+                              <TriangleAlert
+                                aria-hidden
+                                className="text-warning"
+                              />
                               <AlertDescription>
                                 {t(
                                   'Pages.Event.Settings.Services.PaymentMethods.CustomPaymentLink.Warning'

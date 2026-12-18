@@ -52,13 +52,15 @@ export const AppDataTable = <T, K extends string = string>({
   const resolvedEmptyState =
     emptyState ??
     (isLoading ? (
-      <div className="text-sm text-muted-foreground">
+      <div role="status" className="text-sm text-ink-muted">
         {resolvedLoadingText}
       </div>
     ) : error ? (
-      <div className="text-sm text-destructive">{resolvedErrorText}</div>
+      <div role="alert" className="text-sm text-error">
+        {resolvedErrorText}
+      </div>
     ) : (
-      <div className="text-sm text-muted-foreground">{resolvedEmptyText}</div>
+      <div className="text-sm text-ink-muted">{resolvedEmptyText}</div>
     ));
 
   const hasHydratedRef = useRef(false);
@@ -102,7 +104,7 @@ export const AppDataTable = <T, K extends string = string>({
           <div className="flex-1">{renderToolbar}</div>
         </div>
       )}
-      <div className="rounded-lg border bg-card">
+      <div className="overflow-hidden rounded-xl border border-line bg-raised">
         <Table>
           {renderHeader}
           <TableBody>

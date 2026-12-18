@@ -77,7 +77,8 @@
         "Opens": "Öppnar",
         "Closes": "Anmälningsstopp",
         "Race": "Tävling",
-        "Table": "Dagliga värden"
+        "Table": "Dagliga värden",
+        "Trend": "Linjär trend"
       },
       "Anomalies": {
         "Title": "Anomalianalys",
@@ -117,12 +118,123 @@
         "NO_RELIABLE_GRID": "Inget tillförlitligt startmönster",
         "Loading": "Läser in anomalirapport…",
         "Error": "Kunde inte läsa in anomalirapporten."
+      },
+      "Devices": {
+        "Title": "Device status",
+        "Description": "Availability, battery, signal and outage history",
+        "Manage": "Manage devices",
+        "Refresh": "Refresh",
+        "MonitoringUntil": "Monitoring until",
+        "Loading": "Loading…",
+        "Stale": "Live connection unavailable or data stale; snapshots refresh every 30 seconds.",
+        "Error": "Unable to load device history",
+        "Name": "Name",
+        "Source": "Source",
+        "Interval": "Heartbeat interval (seconds)",
+        "Register": "Register device",
+        "TokenOnce": "Save this device token now. It is shown only once.",
+        "Dismiss": "Dismiss token",
+        "Hours": "Monitoring duration (hours, maximum 72)",
+        "Monitor": "Start monitoring",
+        "Check": "Kontrollenhetens kod",
+        "Start": "Startenhetens kod",
+        "Finish": "Målenhetens kod",
+        "Channel": "Meshtastic channel",
+        "PublicBroker": "The default public MQTT broker does not authenticate the sender of device messages.",
+        "StartReception": "Start YAROC reception",
+        "StopReception": "Stop reception",
+        "Empty": "No devices registered",
+        "Status": "Status",
+        "LastSeen": "Last heartbeat",
+        "Battery": "Battery",
+        "Gsm": "GSM RSRP / SNR",
+        "Lora": "LoRa RSSI / SNR",
+        "online": "Online",
+        "delayed": "Delayed",
+        "offline": "Offline",
+        "waiting": "Waiting for heartbeat",
+        "stopped": "Monitoring stopped",
+        "Rotate": "Rotate token",
+        "Revoke": "Revoke device",
+        "Position": "Last position",
+        "Range": "History range",
+        "Hour": "Last hour",
+        "Run": "Monitoring run",
+        "Custom": "Custom range",
+        "From": "From (browser timezone)",
+        "To": "To (browser timezone)",
+        "NoHistory": "No measurements in this interval",
+        "Heartbeats": "Heartbeats per minute",
+        "Outages": "Outage intervals",
+        "Unknown": "Monitoring unavailable",
+        "LastPunch": "Last punch",
+        "Broker": "MQTT broker profile",
+        "GsmRsrp": "GSM RSRP",
+        "GsmSnr": "GSM SNR",
+        "LoraRssi": "LoRa RSSI",
+        "LoraSnr": "LoRa SNR",
+        "RadioControls": "Radio control settings",
+        "SaveSettings": "Save YAROC configuration",
+        "SettingsTitle": "Devices and radio controls",
+        "RadioDevices": "Radio devices",
+        "Monitoring": "Monitoring",
+        "Upload": "Latest import",
+        "Upload_processing": "Processing import",
+        "Upload_completed": "Completed",
+        "Upload_skipped": "Unchanged",
+        "Upload_failed": "Import failed",
+        "OtherApp": "Other application",
+        "Session_starting": "Starting",
+        "Session_running": "Listening",
+        "Session_stopped": "Stopped",
+        "Session_error": "Reception error",
+        "NoOutages": "No outages recorded in the selected period.",
+        "Action_StateUnavailable": "Load the current reception state first.",
+        "Action_InvalidSettings": "Check the 1–72 hour duration, distinct unit codes from 1 to 65535 and the Meshtastic channel format.",
+        "Action_InvalidBroker": "Select an available MQTT broker profile.",
+        "Action_AlreadyRunning": "Reception is running or starting. Stop it before changing the configuration.",
+        "Action_NativeUnavailable": "YAROC is unavailable on the server. Reception cannot be started.",
+        "Action_NoRadioDevices": "Register at least one active YAROC or Meshtastic unit first.",
+        "Action_InvalidRadioDevice": "Check the registered radio unit configuration.",
+        "Action_InvalidTimezone": "The event needs a valid timezone.",
+        "Action_TimezoneTransition": "The reception window cannot span a daylight-saving offset change.",
+        "ConfigurationUnchanged": "There are no unsaved configuration changes.",
+        "InvalidDevice": "Check the unit name, type, MAC address and heartbeat interval.",
+        "InvalidInterval": "The interval must be a whole number from 5 to 3600 seconds.",
+        "CustomValue": "Eget värde",
+        "Recommended": "Rekommenderas",
+        "OptionalName": "Namn (valfritt)",
+        "AutomaticName": "Namn skapas från enhetens ID",
+        "RegistrationHelp": "Välj enhetstyp och klistra in dess ID. Lämna namnet tomt så skapar OFeed ett namn från ID:t.",
+        "YarocMacHelp": "12 hexadecimala tecken. Kolon, bindestreck och mellanslag tillåts.",
+        "MeshtasticMacHelp": "8 hexadecimala tecken. Nodens ID kan klistras in med inledande !.",
+        "InvalidYarocMac": "Ange en YAROC-adress med exakt 12 hexadecimala tecken.",
+        "InvalidMeshtasticMac": "Ange ett Meshtastic-nod-ID med exakt 8 hexadecimala tecken.",
+        "AdvancedDevice": "Avancerat: tillgänglighetskontroll",
+        "IntervalHelp": "Förväntad tid mellan statusmeddelanden. Påverkar tillgänglighetskontrollen, inte hur ofta enheten sänder. Anpassa till enhetens intervall.",
+        "RadioTokenHelp": "Radiomottagning använder enhetens MAC-adress och kräver ingen token.",
+        "OptionalToken": "Valfri token för externa statusmeddelanden",
+        "MonitoringHelp": "Övervaka tillgänglighet och historik utan radiostämplingar. YAROC-mottagning aktiverar också övervakning automatiskt under mottagningstiden.",
+        "ReceptionHelp": "Ta emot radiostämplingar från registrerade enheter. Tiderna använder tävlingens tidszon som visas ovan. Mottagningen stoppas automatiskt efter vald tid.",
+        "ReceptionHours": "Mottagningstid (timmar, högst 72)",
+        "CodesHelp": "Ange de faktiska koderna i check-, start- och målenheterna. Startvärdena är förslag; kontrollera dem mot stationerna. Alla koder måste vara olika.",
+        "ChannelHelp": "För batteri och status anger du huvudkanalens namn från Meshtastic-enheterna. Lämna tomt om du bara behöver stämplingar.",
+        "AdvancedReception": "Avancerat: MQTT-anslutning",
+        "DefaultBroker": "Standard — broker.emqx.io",
+        "UnitType": "Enhetstyp",
+        "SystemDevice": "Systemenhet",
+        "PreviouslyAssigned": "Tidigare tilldelad",
+        "SystemDevices": "Systemenheter",
+        "SystemDevicesHelp": "Automatiskt tilldelade av en administratör. Inställningar och insamling hanteras i adminområdet.",
+        "SystemCollection": "Systeminsamling",
+        "OwnReception": "Mottagning från egna radioenheter"
       }
     },
     "Admin": {
       "Common": {
         "Zone": "Adminzon",
-        "Navigation": "Navigering"
+        "Navigation": "Navigering",
+        "ToggleSidebar": "Visa eller dölj sidofältet"
       },
       "Navigation": {
         "Dashboard": "Dashboard",
@@ -457,6 +569,34 @@
           "SyncErrorTitle": "Synkroniseringen misslyckades",
           "UnknownError": "Ett okänt fel uppstod."
         }
+      },
+      "SystemDevices": {
+        "Title": "Systemenheter",
+        "Description": "Delade radioenheter som hanteras av applikationens administratörer.",
+        "Workflow": "Välj en tävling, tilldela enheter och starta gemensam insamling. Stoppa insamlingen innan tilldelning eller enhetsinställningar ändras.",
+        "EventCollection": "Tävlingens insamling",
+        "SearchEvents": "Sök tävling efter namn eller ID",
+        "Event": "Tävling",
+        "SelectEvent": "Välj en tävling",
+        "AssignedCount": "Tilldelade enheter",
+        "StartCollection": "Starta systeminsamling",
+        "StopCollection": "Stoppa systeminsamling",
+        "AddDevice": "Lägg till systemenhet",
+        "SearchDevices": "Sök enhet eller tävling",
+        "Filter": "Visa enheter",
+        "all": "Alla",
+        "assigned": "Tilldelade",
+        "unassigned": "Ej tilldelade",
+        "archived": "Arkiverade",
+        "Empty": "Inga matchande systemenheter.",
+        "Edit": "Redigera enhet",
+        "Assign": "Tilldela vald tävling",
+        "Unassign": "Ta bort tilldelning",
+        "Restore": "Återställ",
+        "Archive": "Arkivera",
+        "SaveDevice": "Spara enhet",
+        "DeviceHelp": "Konfigurera enhetens anslutning. Enhetens ID är reserverat på hela plattformen.",
+        "Error": "Åtgärden kunde inte slutföras."
       }
     },
     "Auth": {
@@ -492,7 +632,9 @@
       "SignUpPage": {
         "AlreadyHaveAnAccount": "Har du redan ett konto?",
         "CreateAccount": "Skapa konto",
-        "CreatingAccount": "Skapar konto…"
+        "CreatingAccount": "Skapar konto…",
+        "AccountCreated": "Konto skapat",
+        "SignInToContinue": "Logga in för att fortsätta."
       },
       "VerifyEmailPage": {
         "Verifying": "Verifierar e-post",
@@ -531,6 +673,13 @@
         "NewPassword": "Nytt lösenord",
         "ResettingPassword": "Återställer lösenordet…",
         "ResetPassword": "Återställ lösenord"
+      },
+      "Eyebrow": {
+        "SignIn": "Inloggning",
+        "SignUp": "Registrering",
+        "PasswordReset": "Återställ lösenord",
+        "VerifyEmail": "Verifiering av e-post",
+        "Sso": "Extern inloggning"
       }
     },
     "Event": {
@@ -609,6 +758,14 @@
           "Club": "Klubb",
           "Time": "Tid",
           "Status": "Status"
+        },
+        "Synced": "Synkroniserat",
+        "SyncedAgo": "Synkroniserat · {{ago}}",
+        "Place": "plats {{rank}}",
+        "Kind": {
+          "Result": "Resultat",
+          "DidNotStart": "Ej startat",
+          "StatusChange": "Statusändring"
         }
       },
       "Alert": {
@@ -637,7 +794,8 @@
           "ExportPdf": "Exportera PDF",
           "ClearFilters": "Rensa filter",
           "ShowProcessed": "Visa bearbetade",
-          "HideProcessed": "Dölj bearbetade"
+          "HideProcessed": "Dölj bearbetade",
+          "MoreActions": "Fler åtgärder"
         },
         "Presets": {
           "CardChanges": "Brickändringar",
@@ -701,7 +859,8 @@
           "RowsOption": "{{count}}",
           "PageOf": "Sida {{page}} av {{total}}",
           "Previous": "Föregående sida",
-          "Next": "Nästa sida"
+          "Next": "Nästa sida",
+          "Label": "Sidnumrering"
         },
         "Table": {
           "Id": "ID",
@@ -712,7 +871,8 @@
           "Firstname": "Förnamn",
           "PreviousValue": "Föregående värde",
           "NewValue": "Nytt värde",
-          "Origin": "Ursprung"
+          "Origin": "Ursprung",
+          "Processed": "Behandlad"
         },
         "ProcessedToast": {
           "Title": "Markerat som behandlat",
@@ -726,7 +886,8 @@
           "Integration": "Behandlat av {{source}}",
           "System": "Behandlat av systemet: {{source}}",
           "Unknown": "Behandlat"
-        }
+        },
+        "RemoveFilter": "Ta bort filtret {{filter}}"
       },
       "EntriesManage": {
         "Title": "Anmälningar",
@@ -812,7 +973,9 @@
           "Edit": "Redigera",
           "EditUnavailable": "Det går ännu inte att redigera anmälningar.",
           "ExpandItems": "Visa rader",
-          "CollapseItems": "Dölj rader"
+          "CollapseItems": "Dölj rader",
+          "MarkCashPaid": "Ta emot kontantbetalning",
+          "RecordConfirmedCash": "Registrera bekräftad kontantbetalning"
         },
         "RejectDialog": {
           "ConfirmTitle": "Reject this entry order?",
@@ -865,6 +1028,7 @@
             "Title": "Betalning",
             "Method": "Betalningsmetod",
             "Account": "Kontonummer",
+            "Iban": "IBAN",
             "VariableSymbol": "Variabel symbol",
             "ConstantSymbol": "Konstant symbol",
             "RecipientMessage": "Meddelande till mottagaren",
@@ -925,9 +1089,22 @@
           "General": "General",
           "Files": "Filer",
           "Classes": "Classes",
-          "Services": "Services"
+          "Services": "Services",
+          "Devices": "Devices & radios"
         },
         "Services": {
+          "RegistrationDiscounts": {
+            "Title": "Rabatter efter registrering",
+            "Description": "ABC* matchar registreringar som börjar med ABC; ? ersätter ett tecken. Den högsta matchande rabatten gäller startavgiften inklusive tillägg och hyrbrickan. Vid 100 % är båda gratis. Sparade beställningar räknas inte om automatiskt.",
+            "Pattern": "Registreringsmönster",
+            "Percent": "Rabatt (%)",
+            "Free": "Gratis",
+            "Remove": "Ta bort regel",
+            "Add": "Lägg till regel",
+            "Save": "Spara rabatter",
+            "Empty": "Inga rabattregler har konfigurerats.",
+            "Validation": "Ange ett mönster med 1–100 tecken: bokstäver, siffror, mellanslag, _, -, * eller ?. Rabatt 0–100 % med högst två decimaler; högst 30 regler."
+          },
           "Title": "Services",
           "Description": "Configure services offered by this event, their prices, and late-entry fee increase.",
           "PaymentMethods": {
@@ -1202,8 +1379,18 @@
           "MaxCompetitorsOverCapacityTooltip": "The number of registered competitors ({{count}}) exceeds the configured limit. Adjust the limit or remove competitors.",
           "LateEntryFeeDisabledTooltip": "Do not increase the fee for late entries.",
           "LateEntryFeeDisabledAria": "Do not increase the fee for late entries in class {{name}}",
+          "ActionsMenu": "Åtgärder för klassen {{name}}",
           "BirthYearInvalid": "Ange ett giltigt år (min. 4 siffror).",
-          "BirthYearRangeError": "Födelseår från måste vara mindre än eller lika med födelseår till."
+          "BirthYearRangeError": "Födelseår från måste vara mindre än eller lika med födelseår till.",
+          "Delete": {
+            "Action": "Ta bort",
+            "Aria": "Ta bort klassen {{name}}",
+            "Title": "Ta bort klassen ”{{name}}”?",
+            "Description": "Klassen, dess deltagare, lag, resultat, sträcktider, stämplingar, protokoll, starttider och anmälningsrader tas bort permanent. Beställningar, deras ursprungliga belopp och betalningar samt delade banor och föreningar behålls. Inga betalningar återbetalas. Åtgärden kan inte ångras.",
+            "Confirm": "Ta bort med beroende data",
+            "Success": "Klassen och dess beroende data har tagits bort.",
+            "Error": "Det gick inte att ta bort klassen."
+          }
         },
         "Files": {
           "StartList": "Startlista",
@@ -1214,6 +1401,8 @@
           "Missing": "Inte tillgänglig",
           "Locked": "Uppladdning inte tillgänglig ännu",
           "CoursesDisabledHint": "Ladda upp en startlista eller resultat först för att möjliggöra uppladdning av bandata.",
+          "CoursesSource": "Endast {{source}} får ladda upp banor. Uppladdningar från andra källor avvisas.",
+          "CoursesSourceUnset": "Ingen bankälla är vald ännu. Den första banuppladdningen bestämmer den enda källa som får ladda upp banor.",
           "RadioControls": {
             "Title": "Välj vilka kontroller som ska visas som online mellantider",
             "Helper": "Tävlande och åskådare ser mellantider vid de valda kontrollerna.",
@@ -1232,7 +1421,10 @@
             "CopyHash": "Kopiera hash",
             "HashCopied": "Hash kopierat!"
           }
-        }
+        },
+        "Title": "Inställningar för tävlingen",
+        "ErrorLoading": "Inställningarna för tävlingen kunde inte laddas: {{message}}",
+        "ShareUnsupported": "Delning stöds inte i den här webbläsaren."
       },
       "Detail": {
         "EventInformation": "Tävlingsinfo",
@@ -1271,7 +1463,8 @@
           },
           "Entries": {
             "OPEN": "Anmälan öppen",
-            "CLOSED": "Anmälan stängd"
+            "CLOSED": "Anmälan stängd",
+            "CLOSING_SOON": "Anmälan stänger snart"
           }
         },
         "StatusText": {
@@ -1293,7 +1486,10 @@
         },
         "ErrorTitle": "Fel vid inläsning av tävling",
         "ErrorDescription": "Kunde inte läsa in tävlingsdata",
-        "Loading": "Läser in tävlingen"
+        "Loading": "Läser in tävlingen",
+        "StartAt": "start {{time}}",
+        "OrganizedByName": "arrangeras av {{organizer}}",
+        "Actions": "Åtgärder för evenemanget"
       },
       "Results": {
         "Loading": "Läser in resultat",
@@ -1322,9 +1518,53 @@
           "GenericType": "rankingen",
           "TooltipCounts": "Detta resultat räknas till löparens {{rankingType}}.",
           "TooltipDoesNotCount": "Detta resultat räknas inte till löparens {{rankingType}}."
+        },
+        "View": {
+          "Label": "Resultatvy",
+          "Category": "Klass"
+        },
+        "RunnersCount_one": "{{count}} deltagare",
+        "RunnersCount_few": "{{count}} deltagare",
+        "RunnersCount_other": "{{count}} deltagare",
+        "ControlsCount_one": "{{count}} kontroll",
+        "ControlsCount_few": "{{count}} kontroller",
+        "ControlsCount_other": "{{count}} kontroller",
+        "ErrorLoading": "Resultaten kunde inte laddas",
+        "Columns": {
+          "Bib": "Nr",
+          "Card": "Bricka",
+          "Points": "Poäng"
+        },
+        "LateStart": "Sen start",
+        "FastestAtControl": "snabbast vid denna kontroll",
+        "Running": "springer",
+        "Reconnecting": "Återansluter, data kan vara inaktuella",
+        "LiveUpdated": "Live · uppdaterat {{ago}}",
+        "Updated": "Uppdaterat {{ago}}",
+        "FinishedOf": "{{finished}} av {{total}} i mål",
+        "Print": "Skriv ut",
+        "PrintReport": {
+          "Title": "Resultat",
+          "PrintedAt": "Utskrivet {{date}}",
+          "Source": "Resultat online: {{url}}"
         }
       },
       "Splits": {
+        "AllCompetitors": "Alla",
+        "Duel": {
+          "LegTime": "Sträcktid",
+          "CumulativeTime": "Kumulativ tid",
+          "SelectCompetitors": "Välj löpare",
+          "NeedsCompetitors": "En duell kräver minst två löpare i klassen.",
+          "ClearSelection": "Rensa urvalet",
+          "Title": "Duell",
+          "Search": "Sök efter löpare eller klubb",
+          "NoMatches": "Inga matchande löpare",
+          "SelectAnother": "Välj en löpare till för att jämföra.",
+          "Leg": "Sträcka",
+          "LargestLoss": "Största procentuella tidstapp"
+        },
+        "ShowClubs": "Visa klubbar",
         "ChartTitle": "Loppets utveckling (tapp mot ledaren)",
         "ChartTitleFastest": "Loppets utveckling (tapp mot bästa tid)",
         "CompareTo": "Jämför med",
@@ -1362,13 +1602,15 @@
         "TooltipCriticalDeviation": "Kritisk avvikelse: +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Ackumulerad tid vid {{controlCode}}",
         "TooltipFastestLeg": "Snabbaste sträckan!",
+        "TooltipAheadOfNext": "{{time}} före nästa",
+        "TooltipFavorites": "Favoriter (+ tapp, − försprång)",
+        "TooltipFinalLegFrom": "Upplopp från {{controlCode}}",
+        "TooltipLossToLeader": "Tapp mot ledaren: +{{time}}",
         "TooltipLeadingAtPoint": "Leder vid denna punkt!",
         "TooltipLegTimeTo": "Sträcktid till {{controlCode}}",
         "TooltipLossToBest": "Tapp mot bästa: +{{time}}",
         "TooltipMajorDeviation": "Stor avvikelse: +{{time}} ({{deviation}}σ)",
         "TooltipSignificantDeviation": "Tydligt över genomsnittet: +{{time}} ({{deviation}}σ)",
-        "TooltipTimeLoss": "Tidstapp: +{{time}}",
-        "TooltipTimeLossDeviation": "Tidstapp: +{{time}} ({{deviation}}σ)",
         "Publication": {
           "ErrorTitle": "Inställningarna för publicering av mellantider kunde inte läsas in",
           "DisabledTitle": "Publicering av mellantider är avstängd",
@@ -1379,7 +1621,13 @@
           "ScheduledPending": "Mellantiderna publiceras vid den konfigurerade tiden.",
           "ScheduledDescription": "Mellantiderna publiceras {{datetime}}.",
           "CountdownLabel": "Nedräkning till publicering"
-        }
+        },
+        "Loss": "Tidsförlust",
+        "FinalLeg": "Upplopp",
+        "ErrorLoadingTimes": "Sträcktiderna kunde inte laddas",
+        "NoClasses": "Inga klasser finns för detta arrangemang.",
+        "RelayComingSoon": "Sträcktider för stafetter kommer snart.",
+        "Chart": "Diagram"
       },
       "Form": {
         "EventName": "Tävlingsnamn",
@@ -1638,7 +1886,11 @@
               "DeleteSuccess": "MeOS-koppling borttagen."
             }
           },
-          "ViewProject": "Visa projekt"
+          "ViewProject": "Visa projekt",
+          "CopyApiBaseUrl": "Kopiera API:ets bas-URL",
+          "CopyEventId": "Kopiera tävlings-ID",
+          "ShowPassword": "Visa lösenord",
+          "HidePassword": "Dölj lösenord"
         },
         "PrintWindow": {
           "Header": "OFeed",
@@ -1708,7 +1960,12 @@
       },
       "ClassSelect": {
         "Title": "Välj klass",
-        "Description": "Välj en klass för att se tävlingens resultat."
+        "Description": "Välj en klass för att se tävlingens resultat.",
+        "AllCategories": "Alla klasser",
+        "ResizePanel": "Ändra panelens storlek",
+        "Categories": "Klasser",
+        "Filter": "Filtrera",
+        "NoMatches": "Ingen matchande klass"
       },
       "ClubSelect": {
         "Title": "Välj klubb",
@@ -1782,9 +2039,38 @@
             "NoMatch": "Inga träffar hittades"
           }
         }
+      },
+      "Share": {
+        "Title": "Dela evenemanget",
+        "Trigger": "Evenemangets QR-kod",
+        "QrAlt": "QR-kod som länkar till evenemanget",
+        "DownloadPng": "Ladda ner PNG",
+        "CopyError": "Det gick inte att kopiera länken.",
+        "DownloadError": "Det gick inte att ladda ner QR-koden."
+      },
+      "Notifications": {
+        "Sound": "Ljud",
+        "Push": "Aviseringar"
       }
     },
     "Profile": {
+      "Registrations": {
+        "Title": "Registreringar",
+        "Description": "Registreringsnummer från ORIS.",
+        "VerifiedIdentity": "Verifierad identitet",
+        "Empty": "Det finns inga verifierade ORIS-registreringar för den aktuella säsongen.",
+        "LinkOris": "Koppla ditt ORIS-konto under Säkerhet för att se dina registreringar.",
+        "Loading": "Läser in registreringar…",
+        "Error": "Det gick inte att läsa in registreringarna.",
+        "Season": "Säsong {{year}}",
+        "CheckedAt": "Kontrollerad {{date}}",
+        "Sports": {
+          "OB": "Orientering (OB)",
+          "LOB": "Skidorientering (LOB)",
+          "MTBO": "Mountainbikeorientering (MTBO)",
+          "TRAIL": "Precisionsorientering (Trail-O)"
+        }
+      },
       "MyEntries": {
         "Title": "Mina anmälningar",
         "Description": "Här hittar du alla dina anmälningar och ändringar i tävlingsregistreringar. Du kan visa, redigera och följa status."
@@ -1814,7 +2100,8 @@
         "EditDescription": "Uppdatera brickinställningar för vald sport",
         "SportRequired": "Sport är obligatorisk",
         "CardNumberRequired": "Bricknummer är obligatoriskt",
-        "SaveSuccess": "Brickan har sparats"
+        "SaveSuccess": "Brickan har sparats",
+        "Add": "Lägg till bricka"
       },
       "OAuth2": {
         "Title": "OAuth2 API-åtkomst",
@@ -1905,6 +2192,9 @@
         "Security": "Säkerhet",
         "Notifications": "Aviseringar",
         "billing": "Fakturering"
+      },
+      "Nav": {
+        "Label": "Profilavsnitt"
       }
     },
     "Home": {
@@ -1912,7 +2202,21 @@
         "Subtitle": "Liveöversikt över sportevenemang. Löparspårning, kontinuerliga uppdateringar och ett stadigt informationsflöde på ett ställe.",
         "LiveEventSynchronization": "Live-synkronisering av tävling",
         "LastMinuteChanges": "Sista-minuten-ändringar",
-        "DetailedSplitAnalysis": "Detaljerad analys av mellantider"
+        "DetailedSplitAnalysis": "Detaljerad analys av mellantider",
+        "Claim": "Varje stämpling. Varje ändring. Live.",
+        "Headline": "Idrottsevenemang i direktsändning",
+        "LiveNow": "Live nu",
+        "NoLiveNow": "Inget evenemang pågår just nu",
+        "NextEvent": "Nästa evenemang",
+        "WatchLive": "Följ live",
+        "EventDetail": "Evenemangsdetaljer",
+        "OtherLive": "Fler evenemang live",
+        "QuickLinks": "Snabblänkar",
+        "Calendar": "Kalender",
+        "ResultsArchive": "Resultatarkiv",
+        "ForOrganizers": "För arrangörer",
+        "NoLiveNowHint": "Så fort någon startar ser du varje stämpling här live.",
+        "NoLiveNowTitle": "Det är lugnt i skogen just nu."
       },
       "Infinite": {
         "MapNoCoordinates": "Det finns inga t�vlingar med giltiga koordinater f�r kartvyn.",
@@ -1930,11 +2234,49 @@
         "FoundCount": "Du hittade {{count}} tävlingar",
         "FoundCount_one": "Du hittade {{count}} tävling",
         "LoadError": "Fel vid inläsning av tävlingar: {{message}}",
-        "NoEvents": "Inga tävlingar hittades",
-        "NoEventsHint": "Prova att byta filter eller kom tillbaka senare."
+        "NoEvents": "Banan är tom än så länge",
+        "NoEventsHint": "Kontrollerna hänger ute, löparna har bara inte dykt upp än. Titta i en annan flik eller kom tillbaka senare.",
+        "MapAreaEmpty": "Inte en enda kontroll här. Flytta kartan eller zooma ut."
+      },
+      "Sections": {
+        "Upcoming": "Kommande evenemang",
+        "Recent": "Senaste resultat",
+        "Calendar": "Kalender",
+        "Archive": "Arkiv",
+        "Events": "Evenemang"
+      },
+      "Organizers": {
+        "Eyebrow": "För arrangörer",
+        "Title": "Från anmälan till mållinjen.",
+        "Cta": "Skapa evenemang",
+        "Entries": {
+          "Title": "Anmälningar och betalningar",
+          "Text": "Anmälningar online, betalning via banköverföring med QR-kod och kampanjkoder."
+        },
+        "Management": {
+          "Title": "Evenemangshantering",
+          "Text": "Klasser, startlistor, efteranmälningar och brickbyten på ett ställe, direkt synliga för deltagarna."
+        },
+        "Sync": {
+          "Title": "Livesynkronisering",
+          "Text": "Resultat, sträcktider och onlinestämplingar direkt från tidtagningen, utan manuell uppladdning."
+        },
+        "Board": {
+          "Title": "OFeed Board",
+          "Text": "En fristående resultatskärm för arenan."
+        }
+      },
+      "ViewMode": "Visning",
+      "Map": {
+        "SearchArea": "Sök i det här området",
+        "ShowAll": "Visa alla evenemang",
+        "Locate": "Visa min position",
+        "LocateError": "Din position är inte tillgänglig.",
+        "ListLabel": "Evenemang på kartan"
       }
     },
     "Checkout": {
+      "NoPaymentRequired": "Den här beställningen är gratis. Ingen betalning krävs och beställningen är markerad som betald.",
       "Title": "Anmälningskorg",
       "CartAriaLabel": "Anmälningskorg ({{count}})",
       "EmptyCart": "Din anmälningskorg är tom.",
@@ -1998,6 +2340,321 @@
           "LastnameRequired": "Efternamn krävs"
         }
       }
+    },
+    "About": {
+      "Eyebrow": "Om projektet",
+      "Title": "Livedata från orienteringsevenemang. På ett ställe.",
+      "Lead": "OFeed synkroniserar data under evenemanget. Arrangörer har en löpande överblick över vad som händer i banan och på arenan, startfunktionärer ser efteranmälningar och ändringar direkt, och löpare, tränare och fans får resultat, sträcktider och information om evenemanget på ett ställe.",
+      "Facts": {
+        "License": {
+          "Label": "Licens",
+          "Value": "Öppen källkod · GPL v3"
+        },
+        "Languages": {
+          "Label": "Språk",
+          "Value": "6 språk · översatta via Weblate"
+        },
+        "Integrations": {
+          "Label": "Integrationer",
+          "Value": "Import från ORIS och Eventor"
+        },
+        "Board": {
+          "Label": "Board",
+          "Value": "Resultatskärm för arenan"
+        }
+      },
+      "Capabilities": {
+        "Title": "Vad OFeed kan",
+        "LiveSync": {
+          "Title": "Livesynkronisering",
+          "Description": "Löpande uppdateringar ger arrangörer ständig överblick."
+        },
+        "LateChanges": {
+          "Title": "Ändringar i sista minuten",
+          "Description": "Startfunktionärer ser efteranmälningar och ändringar direkt."
+        },
+        "ReliableResults": {
+          "Title": "Pålitliga onlineresultat",
+          "Description": "Resultaten stämmer även om en löpare startar med en annan bricka."
+        },
+        "OnSiteEntries": {
+          "Title": "Anmälan och ändringar på plats",
+          "Description": "Anmäl dig på evenemanget eller ändra anmälan på plats."
+        },
+        "SplitAnalysis": {
+          "Title": "Resultat och sträcktidsanalys",
+          "Description": "Analys kontroll för kontroll, jämförelser och upptäckt av tidsförluster."
+        },
+        "ResultBoards": {
+          "Title": "Resultatskärmar",
+          "Description": "Dynamiska ställningar som visas på arenan."
+        }
+      },
+      "Authors": {
+        "Eyebrow": "Upphovspersoner",
+        "Title": "Vilka som står bakom OFeed",
+        "Lead": "Vi är orienterare som gillar att förena teknik med sporten. Efter att ha använt kärnan i OFeed privat i många år öppnar vi den för hela gemenskapen, så att det blir enklare och mer pålitligt att arrangera tävlingar.",
+        "MartinKrivda": {
+          "Role": "Projektets upphovsman · K.O.B. Choceň",
+          "Bio": "Leder utvecklingen och formar riktningen för OFeed."
+        },
+        "LukasKettner": {
+          "Role": "Medförfattare · OK Kamenice",
+          "Bio": "Ansvarar för integrationer, kontakt med gemenskapen och dokumentation."
+        },
+        "Others": "Bidrog gjorde även {{names}} och översättarna på Weblate.",
+        "AllContributors": "Alla bidragsgivare på GitHub"
+      },
+      "OpenSource": {
+        "Title": "Öppen källkod",
+        "Description": "OFeed är fri programvara under licensen GPL v3. Källkod, felrapporter och förslag finns på GitHub. Du kan bidra med kod, översättningar eller återkoppling från ditt evenemang."
+      },
+      "Help": {
+        "Title": "Behöver du hjälp?",
+        "Docs": {
+          "Title": "Dokumentation",
+          "Description": "Guider för arrangörer, tidtagningsintegration och API."
+        },
+        "Troubleshooting": {
+          "Title": "Felsökning",
+          "Description": "Rapportera ett problem eller se kända fel på GitHub."
+        },
+        "Support": {
+          "Title": "Stöd projektet",
+          "Description": "Hjälp till att täcka drift och utveckling."
+        }
+      }
+    },
+    "ErrorPages": {
+      "Home": "Till start",
+      "Generic": "Något gick fel",
+      "NotFound": {
+        "Title": "Den här kontrollen finns inte på kartan",
+        "Description": "Sidan finns inte eller har flyttats. Kontrollera adressen eller gå tillbaka till start."
+      },
+      "EventArea": {
+        "Title": "Tävlingsområde",
+        "Description": "Bara arrangörerna har åtkomst till den här delen av evenemanget. Logga in med ett arrangörskonto eller gå tillbaka."
+      },
+      "OutOfBounds": {
+        "Title": "Förbjudet område",
+        "Description": "Administrationen är bara för OFeed-administratörer. Den som går in i förbjudet område diskvalificeras."
+      },
+      "ReportProblem": "Rapportera ett problem"
+    },
+    "MyEvents": {
+      "Search": "Sök bland mina evenemang",
+      "Count_one": "{{count}} evenemang",
+      "Count_few": "{{count}} evenemang",
+      "Count_many": "{{count}} evenemang",
+      "Count_other": "{{count}} evenemang",
+      "Format": {
+        "Individual": "Individuell",
+        "Relay": "Stafett"
+      },
+      "ViewEvent": "Visa evenemang",
+      "ActionsFor": "Åtgärder för {{name}}",
+      "AddShort": "Lägg till",
+      "Loading": "Läser in evenemang…",
+      "LoadError": "Evenemangen kunde inte läsas in: {{message}}",
+      "Empty": "Du har inga evenemang än.",
+      "NoMatch": "Inga evenemang matchar sökningen."
+    },
+    "Roadmap": {
+      "Eyebrow": "Roadmap",
+      "Title": "Vad vi bygger just nu",
+      "Lead": "OFeeds plan bygger på milstolpar på GitHub. Rapportera fel, kommentera eller berätta vad du saknar.",
+      "Fetched": "Hämtat från GitHub · {{when}}",
+      "Loading": "Laddar roadmap",
+      "Actions": {
+        "Report": "Rapportera fel",
+        "Suggest": "Föreslå en funktion",
+        "GitHub": "GitHub"
+      },
+      "Column": {
+        "Now": "Pågår nu",
+        "Next": "Nästa",
+        "Done": "Nyligen klart",
+        "NowShort": "Pågår",
+        "NextShort": "Nästa",
+        "DoneShort": "Klart"
+      },
+      "Empty": {
+        "Now": "Just nu finns inget planerat med fast datum.",
+        "Next": "Inga kommande milstolpar ännu.",
+        "Done": "Inget har blivit klart de senaste 90 dagarna."
+      },
+      "Card": {
+        "Due": "Datum {{date}}",
+        "NoDue": "Inget datum",
+        "Released": "Släppt {{date}}",
+        "Tasks": "{{closed}} / {{total}} uppgifter",
+        "NoTasks": "Inga uppgifter ännu",
+        "ViewOnGitHub": "Visa på GitHub",
+        "ProgressLabel": "{{title}}: {{percent}} % klart"
+      },
+      "Stale": {
+        "Title": "Visar senast kända läge",
+        "Text": "GitHub kunde inte nås just nu, så uppgifterna kan vara inaktuella.",
+        "Link": "Öppna milstolpar på GitHub"
+      },
+      "Error": {
+        "Title": "Roadmapen kunde inte laddas",
+        "Text": "Försök igen eller följ planen direkt på GitHub.",
+        "Retry": "Försök igen",
+        "OpenGitHub": "Öppna milstolpar på GitHub"
+      },
+      "Cta": {
+        "Title": "Hittat ett fel eller saknar du något?",
+        "Text": "Rapportera direkt i appen, gärna med skärmdump. Utvecklingsteamet läser allt.",
+        "Report": "Rapportera fel",
+        "Contact": "Kontakta oss"
+      }
+    },
+    "Report": {
+      "Eyebrow": "Support",
+      "Lead": "Rapporter går direkt till utvecklingsteamet. Ju tydligare beskrivning och skärmdump, desto snabbare åtgärdar vi felet.",
+      "Title": {
+        "Page": "Rapportera fel eller skriv till oss",
+        "Label": "Kort rubrik",
+        "Placeholder": {
+          "bug": "Resultaten uppdateras inte efter byte av klass",
+          "feature": "Avisera mig när en startlista publiceras",
+          "contact": "Fråga om att arrangera en tävling"
+        }
+      },
+      "Dialog": {
+        "Title": "Rapportera fel eller skriv till oss",
+        "Description": "Rapporten går till OFeeds utvecklingsteam."
+      },
+      "Info": {
+        "Where": {
+          "Title": "Vart rapporten går",
+          "Text": "Till en privat kanal hos utvecklingsteamet (Discord). Vi svarar via e-post."
+        },
+        "Roadmap": {
+          "Title": "Roadmap",
+          "Text": "Se vad vi bygger nu och vad som är planerat."
+        },
+        "Docs": {
+          "Title": "Dokumentation",
+          "Text": "Guider för arrangörer och lösningar på vanliga problem."
+        },
+        "Privacy": {
+          "Title": "Integritet",
+          "Text": "En skärmdump kan innehålla personuppgifter. Dölj dem före sändning. Vi raderar rapporter när de är lösta, senast efter 12 månader."
+        }
+      },
+      "Type": {
+        "Bug": "Fel",
+        "Feature": "Funktionsidé",
+        "Contact": "Kontakt"
+      },
+      "Message": {
+        "Label": {
+          "bug": "Vad hände och hur det kan återskapas",
+          "feature": "Vad OFeed bör kunna och varför",
+          "contact": "Ditt meddelande"
+        },
+        "Placeholder": {
+          "bug": "1. Jag öppnade resultaten\n2. Jag bytte klass\n3. Tabellen ändrades inte",
+          "feature": "Beskriv situationen och vad som skulle hjälpa.",
+          "contact": "Skriv vad du behöver hjälp med."
+        }
+      },
+      "Attachments": {
+        "Label": "Bilagor",
+        "Hint": "PNG, JPG, WebP, GIF, PDF, TXT · högst {{count}} filer à {{size}} MB",
+        "Drop": "Dra filer hit eller välj dem",
+        "Choose": "Välj filer",
+        "AddFile": "Lägg till fil",
+        "Remove": "Ta bort {{name}}",
+        "Error": {
+          "type": "Den här filtypen är inte tillåten",
+          "size": "Filen är större än {{size}} MB",
+          "count": "Högst {{count}} filer kan bifogas",
+          "empty": "Filen är tom"
+        },
+        "FormError": {
+          "blocked": "Ta bort filerna som markerats ovan innan du skickar.",
+          "total": "Bilagorna tillsammans är större än {{size}} MB.",
+          "count": "Högst {{count}} filer får bifogas, skärmdumpen inräknad.",
+          "screenshotExport": "Skärmbilden kunde inte exporteras. Försök igen eller ta bort den innan du skickar.",
+          "screenshotSize": "Skärmbilden överstiger {{fileSize}} MB. Ta bort den eller välj en mindre bild innan du skickar."
+        }
+      },
+      "Screenshot": {
+        "Title": "Skärmdump bifogad",
+        "Hint": "Dölj namn och andra känsliga uppgifter före sändning.",
+        "Cover": "Dölj",
+        "Highlight": "Markera",
+        "Undo": "Ångra",
+        "Remove": "Ta bort skärmdump",
+        "CanvasLabel": "Förhandsvisning av skärmdump. Dra för att rita en rektangel.",
+        "Capture": "Ta skärmdump",
+        "PickImage": "Välj eller ta en bild",
+        "Notice": {
+          "denied": "Webbläsaren tillät inte skärmdelning. Välj i stället en bild från fil eller kamera.",
+          "failed": "Skärmdumpen kunde inte tas. Välj i stället en bild från fil eller kamera.",
+          "invalid": "Bilden kan inte användas. Använd PNG, JPG, WebP eller GIF."
+        }
+      },
+      "Technical": {
+        "Label": "Bifoga tekniska uppgifter",
+        "Summary": "Vy {{route}}, OFeed-version {{version}}, webbläsare, fönsterstorlek {{width}} × {{height}}, språk {{locale}}, tema."
+      },
+      "Email": {
+        "Label": "E-post för svar",
+        "Placeholder": "namn@exempel.se",
+        "Hint": "Vi svarar till den här adressen."
+      },
+      "Consent": {
+        "Label": "Jag samtycker till att min rapport, inklusive e-postadress, skickas till Discord (USA), där utvecklingsteamet läser den. Rapporter raderas när de är lösta, senast efter 12 månader."
+      },
+      "Spam": {
+        "Verified": "Verifierad",
+        "Loading": "Laddar spamskydd",
+        "Waiting": "Slutför spamkontrollen",
+        "Unavailable": {
+          "Title": "Spamkontrollen laddades inte",
+          "Unconfigured": "Rapportformuläret är inte helt konfigurerat på den här servern och kan inte skickas härifrån.",
+          "Failed": "Troligen blockerades den av ett tillägg, ett nätverksfilter eller en innehållsblockerare. Ladda om sidan och försök igen, eller kontakta oss på annat sätt.",
+          "Mailto": "Skriv till oss via e-post",
+          "GitHub": "Skapa ett ärende på GitHub"
+        }
+      },
+      "Validation": {
+        "Required": "Fältet är obligatoriskt.",
+        "TooShort": "Ange minst {{min}} tecken.",
+        "TooLong": "Använd högst {{max}} tecken.",
+        "InvalidEmail": "Ange en giltig e-postadress.",
+        "ConsentRequired": "Utan samtycke kan rapporten inte skickas.",
+        "Server": "Servern godtog inte värdet.",
+        "Verify": "Vänta tills spamkontrollen är klar och skicka igen."
+      },
+      "Error": {
+        "Validation": "Servern avvisade vissa uppgifter. Kontrollera de markerade fälten.",
+        "Turnstile": "Spamkontrollen misslyckades. Gör om den och skicka igen.",
+        "TooLarge": "Bilagorna är för stora. Gör dem mindre eller ta bort några.",
+        "UnsupportedType": "En bilaga har en filtyp som inte stöds. Ta bort den och försök igen.",
+        "RateLimited": "För många rapporter har skickats från den här anslutningen. Försök igen senare.",
+        "Unavailable": "Rapporten kunde inte levereras just nu. Din text finns kvar i formuläret; försök igen.",
+        "Network": "Kunde inte nå servern. Kontrollera anslutningen; din text finns kvar i formuläret.",
+        "Unknown": "Rapporten kunde inte skickas. Din text finns kvar i formuläret; försök igen.",
+        "Retry": "Försök igen"
+      },
+      "Actions": {
+        "Cancel": "Avbryt",
+        "Submit": "Skicka rapport",
+        "Submitting": "Skickar…"
+      },
+      "Sent": {
+        "Title": "Rapport skickad",
+        "Text": "Tack. Vi svarar till {{email}}. Följ åtgärderna i roadmapen.",
+        "Close": "Stäng",
+        "Another": "Skicka en ny rapport",
+        "OpenRoadmap": "Öppna roadmapen"
+      }
     }
   },
   "Organisms": {
@@ -2008,12 +2665,17 @@
       "SignUp": "Registrera dig",
       "LogOut": "Logga ut",
       "MyProfile": "Min profil",
-      "Pages": "Sidor"
+      "Pages": "Sidor",
+      "Menu": "Meny",
+      "MenuDescription": "Huvudnavigering och kontoåtgärder.",
+      "MainNavigation": "Huvudnavigering",
+      "Home": "OFeed startsida",
+      "ReportIssue": "Rapportera fel"
     },
     "DragDrop": {
       "UploadIofXml": {
         "Title": "Ladda upp IOF XML",
-        "Description": "Ladda upp IOF XML-filer med start- och resultatlistor."
+        "Description": "Ladda upp en IOF XML-fil med startlista, banor eller resultat. Filtypen identifieras automatiskt."
       },
       "Toast": {
         "UploadSuccess": "Filerna har laddats upp!",
@@ -2033,12 +2695,46 @@
       "Donate": "Donera",
       "Blog": "Blog",
       "MadeWith": "Skapad med",
-      "ForOrienteering": "för orientering"
+      "ForOrienteering": "för orientering",
+      "Roadmap": "Roadmap",
+      "ReportIssue": "Rapportera fel",
+      "SupportNav": "Roadmap och feedback"
     },
     "AppDataTable": {
       "Empty": "Inga data tillgängliga.",
       "Loading": "Hämtar data...",
       "Error": "Det gick inte att hämta data."
+    },
+    "BottomNav": {
+      "Label": "Appens avsnitt",
+      "Events": "Evenemang",
+      "MyEvents": "Mina evenemang",
+      "Notifications": "Aviseringar",
+      "Profile": "Profil",
+      "About": "Om oss",
+      "SignIn": "Logga in"
+    },
+    "SportIdentReader": {
+      "Title": "SportIdent-läsare",
+      "Status": {
+        "Connected": "Ansluten till SportIdent-läsaren",
+        "Connecting": "Ansluter…",
+        "Error": "Anslutningen misslyckades",
+        "Disconnected": "Frånkopplad"
+      },
+      "Errors": {
+        "NotSupported": "Den här webbläsaren stöder inte WebUSB API. Använd Chrome, Edge eller Opera."
+      },
+      "Connect": "Anslut läsare",
+      "Disconnect": "Koppla från läsare",
+      "NotSupported": "WebUSB stöds inte",
+      "LatestPunch": "Senaste stämpling"
+    },
+    "AutoCompleteField": {
+      "LoadError": "Det gick inte att läsa in förslag",
+      "Placeholder": "Börja skriva klubbens namn…",
+      "Clear": "Rensa",
+      "Selected": "Valt:"
     }
   },
   "Errors": {
@@ -2077,6 +2773,7 @@
   },
   "Molecules": {
     "DragDrop": {
+      "FileUpload": "File upload",
       "ClickToUpload": "Klicka för att ladda upp",
       "Delete": "Radera",
       "OrdDragAndDrop": "eller dra och släpp",
@@ -2119,6 +2816,21 @@
     },
     "SearchBox": {
       "SearchResults": "Sök resultat"
+    },
+    "PasswordStrength": {
+      "Label": "Lösenordsstyrka",
+      "Levels": {
+        "VeryWeak": "Mycket svagt",
+        "Weak": "Svagt",
+        "Fair": "Godtagbart",
+        "Good": "Bra",
+        "Strong": "Starkt",
+        "VeryStrong": "Mycket starkt"
+      }
+    },
+    "UserAvatar": {
+      "Label": "Avatar för {{name}}",
+      "Image": "Profilbild för {{name}}"
     }
   },
   "Route": {
@@ -2138,6 +2850,9 @@
       "MRB": "Mina resultat",
       "Board": "Board",
       "GitHub": "GitHub"
+    },
+    "Auth": {
+      "BrandPanelLabel": "Live-synkronisering"
     }
   },
   "Validations": {
@@ -2162,6 +2877,34 @@
     "EmailVerifiedBadge": {
       "Tooltip": "Verifierad e-postadress",
       "Label": "Verifierad e-postadress"
+    },
+    "Sidebar": {
+      "Toggle": "Växla sidofält"
+    },
+    "Table": {
+      "DragColumn": "Dra kolumn"
+    },
+    "DatePicker": {
+      "Placeholder": "Välj datum",
+      "PlaceholderTime": "Välj tid",
+      "PlaceholderDateTime": "Välj datum och tid",
+      "PlaceholderMonth": "Välj månad",
+      "Clear": "Rensa",
+      "Today": "Idag",
+      "Now": "Nu",
+      "Done": "Klar",
+      "Hours": "Timmar",
+      "Minutes": "Minuter",
+      "Seconds": "Sekunder",
+      "Time": "Tid",
+      "TypeHint": "Du kan också skriva {{example}}",
+      "OpenTime": "Välj tid",
+      "PreviousYear": "Föregående år",
+      "NextYear": "Nästa år",
+      "PreviousMonth": "Föregående månad",
+      "NextMonth": "Nästa månad",
+      "MonthLabel": "Månad",
+      "YearLabel": "År"
     }
   },
   "Sessions": {
@@ -2179,6 +2922,7 @@
     "RevocationDelay": "Återkallade enheter kan använda en befintlig åtkomsttoken i upp till 15 minuter."
   },
   "Sso": {
+    "SignInAction": "Logga in med",
     "ContinueWith": "Fortsätt med {{provider}}",
     "StartFailed": "Det gick inte att starta inloggningen",
     "Completing": "Slutför inloggningen…",
@@ -2204,11 +2948,198 @@
       "NotLinked": "Inte kopplat",
       "UnlinkSuccess": "Konto frånkopplat",
       "UnlinkFailed": "Frånkopplingen misslyckades"
-    }
+    },
+    "SignInWith": "Logga in med {{provider}}",
+    "OrWithEmail": "eller med e-post"
   },
   "EntryPaymentExpiry": {
     "Label": "Betalningsfrist (timmar)",
     "Help": "Tomt = ingen automatisk avbokning. 1–8760 timmar efter att en ny anmälan tagits emot. Kontantbetalning undantas. Befintliga anmälningar påverkas inte.",
     "Deadline": "Om betalningen inte har kommit in senast {{date}} avbokas anmälan automatiskt."
+  },
+  "PromoCodes": {
+    "Title": "Kampanjkoder",
+    "Description": "Skapa en procentrabatt för detta evenemang. Koder kan användas flera gånger tills de återkallas.",
+    "Code": "Kampanjkod",
+    "Percent": "Rabatt (%)",
+    "Create": "Skapa kod",
+    "Empty": "Inga kampanjkoder ännu.",
+    "Active": "Aktiv",
+    "Revoked": "Återkallad",
+    "Uses": "Beställningar med koden: {{count}}",
+    "Copy": "Kopiera",
+    "Revoke": "Återkalla kod",
+    "RevokeDescription": "Koden fungerar inte längre för nya beställningar. Befintliga beställningar behåller sin rabatt.",
+    "Validation": "Ange en unik kod med 3–40 tecken (A–Z, 0–9, _ eller -) och en rabatt större än 0 och högst 100 %, med högst två decimaler.",
+    "SaveError": "Koden kunde inte sparas. Kontrollera att den är unik och försök igen.",
+    "LoadError": "Kampanjkoderna kunde inte laddas.",
+    "CopyError": "Koden kunde inte kopieras.",
+    "AllowCombination": "Tillåt kombination med kampanjkod",
+    "Apply": "Använd",
+    "Remove": "Ta bort",
+    "Checking": "Kontrollerar pris…",
+    "Invalid": "Koden är ogiltig eller priset kunde inte kontrolleras. Kontrollera koden och försök igen.",
+    "NoEligible": "Ingen av dessa poster är berättigad till kampanjrabatt.",
+    "Excluded": "Vissa poster är undantagna eftersom deras registreringsrabatt inte tillåter kombination.",
+    "Subtotal": "Pris före kampanjrabatt",
+    "Cancel": "Avbryt"
+  },
+  "EntryReport": {
+    "FinancialSummary": "Ekonomisk översikt",
+    "Currency": "Valuta",
+    "OrderTotal": "Beställningssumma",
+    "Received": "Mottagna betalningar",
+    "Outstanding": "Kvar att betala",
+    "LegacyPaid": "Markerad betald utan kvitto",
+    "PaidOrders": "Betalda beställningar",
+    "UnpaidOrders": "Obetalda beställningar",
+    "PaymentMethods": "Betalningsmetod (beställningar)",
+    "Orders": "Beställningar",
+    "PaymentMethod": "Betalningsmetod",
+    "DailyOrders": "Anmälningar och beställningar per dag",
+    "Date": "Datum",
+    "Competitors": "Deltagare",
+    "Categories": "Anmälningar per klass",
+    "Class": "Klass",
+    "RaceDay": "Tävlingsdagens detaljer",
+    "ReceivedAt": "Mottagen",
+    "Competitor": "Deltagare",
+    "Club": "Klubb",
+    "Card": "Bricka",
+    "Price": "Pris",
+    "Paid": "Betald",
+    "PromoCode": "Kampanjkod",
+    "Yes": "Ja",
+    "No": "Nej",
+    "Unknown": "Ej angivet",
+    "Excluded": "Avbrutna / avvisade beställningar",
+    "FinanceAllClasses": "Ekonomin omfattar alla klasser under den valda perioden.",
+    "FinanceWholeOrders": "Ekonomin omfattar hela beställningar med den valda klassen, inklusive övriga deltagare.",
+    "ReceiptNote": "Mottagna betalningar bygger på kvitton. Äldre betalmarkeringar utan kvitto visas separat. Avbrutna och avvisade beställningar ingår inte i summorna.",
+    "StartTime": "Evenemangets start",
+    "RaceDayNote": "Ackumulerade deltagaranmälningar under tävlingsdagen; tider i evenemangets tidszon.",
+    "NoRaceDayEntries": "Inga anmälningar för detta urval på tävlingsdagen.",
+    "EntryList": "Anmälningslista",
+    "PriceNote": "Priset inkluderar brickhyra och fördelad kampanjrabatt. Betalstatus gäller hela beställningen.",
+    "Partial": "Delvis",
+    "Previous": "Föregående",
+    "Next": "Nästa",
+    "HiddenAfterRace": "Anmälningar dolda efter den valda perioden",
+    "UntilRace": "Till tävlingsdagen eller idag",
+    "Location": "Plats",
+    "Filters": "Period och omfattning",
+    "PaymentReference": "Betalningsreferens",
+    "RaceStart": "Tävlingsstart",
+    "RaceStartNote": "Anmälningar till höger om markören togs emot efter tävlingsstarten. Tider i evenemangets tidszon."
+  },
+  "Notifications": {
+    "Title": "Aviseringar",
+    "MarkAllRead": "Markera alla som lästa",
+    "Loading": "Läser in aviseringar…",
+    "LoadError": "Det gick inte att läsa in aviseringarna.",
+    "Retry": "Försök igen",
+    "ActionError": "Åtgärden misslyckades. Försök igen.",
+    "Empty": "Inga aviseringar",
+    "Unread": "Oläst",
+    "NewOrder": "Ny anmälan",
+    "NewPayment": "Betalning mottagen",
+    "OrderDetails": "Deltagare: {{count}}",
+    "PaymentDetails": "{{amount}} · {{method}}",
+    "Cash": "Kontant",
+    "Qr": "QR / banköverföring",
+    "BellLabel": "Aviseringar: {{count}} olästa",
+    "ViewAll": "Visa alla aviseringar",
+    "Previous": "Föregående",
+    "Next": "Nästa",
+    "Pagination": "Aviseringssidor",
+    "UnreadCount_one": "{{count}} oläst",
+    "UnreadCount_few": "{{count}} olästa",
+    "UnreadCount_many": "{{count}} olästa",
+    "UnreadCount_other": "{{count}} olästa"
+  },
+  "Favorites": {
+    "Title": "Favoriter",
+    "Add": "Lägg till som favorit",
+    "Remove": "Ta bort favorit",
+    "UpdateError": "Kunde inte spara urvalet. Försök igen; högst 100 deltagare per tävling.",
+    "LoadError": "Kunde inte läsa in favoriter.",
+    "AccountHint": "Registrerade deltagare följs mellan tävlingar. Pausa eller avsluta följningen i din profil.",
+    "GuestHint": "Urvalet sparas bara i denna webbläsare. Logga in och välj deltagare i kontot för att få aviseringar.",
+    "Empty": "Inga favoriter ännu. Använd stjärnorna i resultaten för att följa deltagare.",
+    "Unavailable": "De valda deltagarna är inte längre tillgängliga.",
+    "Start": "Start",
+    "Time": "Tid",
+    "Started": "Deltagaren har startat",
+    "Radio": "Radiokontroll passerad",
+    "Finished": "Deltagaren i mål",
+    "Readout": "Brickan avläst",
+    "Changed": "Resultatet ändrat",
+    "CompetitorDetails": "{{name}} · {{status}} · {{time}}",
+    "RadioDetails": "{{name}} · kontroll {{code}} · {{time}}",
+    "RemoveUnavailable": "Ta bort otillgängliga deltagare",
+    "Status": {
+      "OK": "OK",
+      "Active": "På banan",
+      "Inactive": "Väntar på start",
+      "Finished": "Väntar på avläsning",
+      "MissingPunch": "Felstämpling",
+      "Disqualified": "Diskvalificerad",
+      "DidNotFinish": "Ej fullföljt",
+      "OverTime": "Överskriden maxtid",
+      "SportingWithdrawal": "Utgått",
+      "NotCompeting": "Utom tävlan",
+      "Moved": "Flyttad",
+      "MovedUp": "Uppflyttad",
+      "DidNotStart": "Ej start",
+      "DidNotEnter": "Ej anmäld",
+      "Cancelled": "Inställd"
+    }
+  },
+  "AthleteFollows": {
+    "Tab": "Följer",
+    "Title": "Följda deltagare",
+    "Description": "Sparade följningar gäller mellan tävlingar utifrån registreringsnummer och källa.",
+    "Active": "Aktiv",
+    "Paused": "Pausad",
+    "Pause": "Pausa",
+    "Resume": "Återuppta",
+    "Remove": "Sluta följa",
+    "Keep": "Fortsätt följa",
+    "PauseLabel": "Pausa följning: {{name}}",
+    "ResumeLabel": "Återuppta följning: {{name}}",
+    "RemoveLabel": "Sluta följa: {{name}}",
+    "Empty": "Inga registreringsnummer följs ännu. Använd en stjärna i resultaten.",
+    "LoadError": "Kunde inte läsa in följda deltagare.",
+    "ActionError": "Kunde inte spara ändringen. Försök igen.",
+    "PauseHint": "Paus sparar deltagaren och stoppar nya aviseringar. Vid återupptagning skickas bara efterföljande ändringar.",
+    "EventOnlyHint": "Deltagare utan registreringsnummer är favoriter endast i den aktuella tävlingen.",
+    "LocalSource": "Registreringskälla saknas",
+    "ConfirmTitle": "Sluta följa deltagaren?",
+    "ConfirmDescription": "Sluta följa {{name}} ({{registration}}) i alla tävlingar med samma registreringskälla. Du kan följa deltagaren igen från resultaten."
+  },
+  "Billing": {
+    "Name": "Namn / företagsnamn",
+    "Street": "Gata och nummer",
+    "City": "Ort",
+    "PostalCode": "Postnummer",
+    "Country": "Land",
+    "CompanyId": "Organisationsnummer",
+    "VatId": "Momsnummer",
+    "OrganizerTitle": "Arrangörsuppgifter",
+    "PayerTitle": "Betalarens fakturauppgifter",
+    "UsePayer": "Ange fakturauppgifter",
+    "Save": "Spara",
+    "Saved": "Uppgifterna sparade",
+    "Failed": "Åtgärden misslyckades",
+    "Invalid": "Ange namn och fullständig adress; arrangören behöver också organisationsnummer.",
+    "Loading": "Laddar…",
+    "Download": "Ladda ner avräkning som PDF",
+    "AresVerified": "Verifierat i ARES",
+    "AresLoading": "Söker i ARES…",
+    "AresEmpty": "Ingen organisation hittades i ARES. Du kan fylla i uppgifterna manuellt.",
+    "AresFailed": "ARES är inte tillgängligt just nu. Du kan fylla i uppgifterna manuellt.",
+    "AresHint": "Sök på organisationsnamn eller ange ett tjeckiskt företags-ID med åtta siffror.",
+    "AresResults": "Organisationer i ARES",
+    "CountriesFailed": "Kunde inte läsa in länder. Ladda om sidan."
   }
 }

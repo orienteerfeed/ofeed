@@ -1,11 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
 import { Link, useParams } from '@tanstack/react-router';
@@ -14,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../../components/atoms';
 import { AuthPageLayout } from '../../../templates';
+import { AuthHeading } from '../AuthHeading';
 
 type VerificationStatus =
   'loading' | 'success' | 'already_verified' | 'expired' | 'error';
@@ -84,12 +77,12 @@ export const VerifyEmailPage = () => {
 
   const icon = {
     loading: (
-      <Loader2 className="h-12 w-12 animate-spin text-muted-foreground" />
+      <Loader2 aria-hidden className="size-10 animate-spin text-ink-muted" />
     ),
-    success: <CheckCircle2 className="h-12 w-12 text-green-500" />,
-    already_verified: <MailCheck className="h-12 w-12 text-blue-500" />,
-    expired: <AlertCircle className="h-12 w-12 text-yellow-500" />,
-    error: <AlertCircle className="h-12 w-12 text-destructive" />,
+    success: <CheckCircle2 aria-hidden className="size-10 text-success" />,
+    already_verified: <MailCheck aria-hidden className="size-10 text-info" />,
+    expired: <AlertCircle aria-hidden className="size-10 text-warning" />,
+    error: <AlertCircle aria-hidden className="size-10 text-error" />,
   }[status];
 
   const title = {
@@ -112,35 +105,38 @@ export const VerifyEmailPage = () => {
 
   return (
     <AuthPageLayout t={t}>
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="space-y-1 text-center">
-          <div className="flex justify-center mb-4">{icon}</div>
-          <CardTitle className="text-2xl font-bold">{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </CardHeader>
+      <AuthHeading
+        eyebrow={t('Pages.Auth.Eyebrow.VerifyEmail')}
+        title={title}
+        icon={icon}
+        description={description}
+        descriptionRole={
+          status === 'error' || status === 'expired' ? 'alert' : 'status'
+        }
+      />
 
-        <CardContent className="text-center text-sm text-muted-foreground">
-          {status === 'success' &&
-            t('Pages.Auth.VerifyEmailPage.ContinueDescription')}
-        </CardContent>
+      {status === 'success' && (
+        <p className="mb-5 text-sm text-ink-muted">
+          {t('Pages.Auth.VerifyEmailPage.ContinueDescription')}
+        </p>
+      )}
 
-        <CardFooter className="flex flex-col space-y-4">
-          {(status === 'success' || status === 'already_verified') && (
-            <Link to="/auth/signin" className="w-full">
-              <Button className="w-full">
-                {t('Pages.Auth.VerifyEmailPage.BackToSignIn')}
-              </Button>
-            </Link>
-          )}
-          {(status === 'error' || status === 'expired') && (
-            <Link to="/auth/signin" className="w-full">
-              <Button variant="outline" className="w-full bg-transparent">
-                {t('Pages.Auth.VerifyEmailPage.BackToSignIn')}
-              </Button>
-            </Link>
-          )}
-        </CardFooter>
-      </Card>
+      {status !== 'loading' && (
+        <Button
+          asChild
+          size="lg"
+          variant={
+            status === 'success' || status === 'already_verified'
+              ? 'default'
+              : 'outline'
+          }
+          className="w-full"
+        >
+          <Link to="/auth/signin">
+            {t('Pages.Auth.VerifyEmailPage.BackToSignIn')}
+          </Link>
+        </Button>
+      )}
     </AuthPageLayout>
   );
 };

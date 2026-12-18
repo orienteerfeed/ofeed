@@ -7,7 +7,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
-import { ChevronDown, Eye, EyeOff, Filter, FilterX, RefreshCw, X } from 'lucide-react';
+import {
+  ChevronDown,
+  Eye,
+  EyeOff,
+  Filter,
+  FilterX,
+  RefreshCw,
+  X,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -66,11 +74,12 @@ export const ReportFilters = ({
                   type="button"
                   variant="outline"
                   onClick={() => onTogglePresetFilter(filter.key)}
+                  aria-pressed={isActive}
                   className={cn(
                     'gap-2 text-xs shrink-0',
                     isActive
-                      ? 'bg-accent text-accent-foreground border-primary shadow-sm hover:bg-accent/80 dark:bg-white/90 dark:text-slate-900 dark:hover:bg-white'
-                      : 'border-border'
+                      ? 'border-ink bg-ink text-background hover:bg-ink/90 hover:text-background'
+                      : 'border-line-strong'
                   )}
                 >
                   {filter.icon}
@@ -82,7 +91,12 @@ export const ReportFilters = ({
           <div className="sm:hidden">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button type="button" variant="outline" size="sm" className="gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="gap-2"
+                >
                   <Filter className="h-4 w-4" />
                   {t('Pages.Event.Report.PresetsTitle')}
                   <ChevronDown className="h-4 w-4 opacity-60" />
@@ -108,23 +122,25 @@ export const ReportFilters = ({
       }
       renderActive={
         activeFilters.length > 0 ? (
-          <div className="rounded-lg border bg-muted/40 p-3 text-sm">
+          <div className="rounded-xl border border-line bg-surface p-3 text-sm text-ink">
             <div>{t('Pages.Event.Report.ActiveFilters')}</div>
             <div className="mt-2 flex flex-wrap gap-2">
               {activeFilters.map(filter => (
                 <Badge
                   key={filter}
                   variant="default"
-                  className="gap-1 bg-primary text-primary-foreground"
+                  className="gap-1 bg-ink text-background"
                 >
                   {filterLabels[filter]}
                   <button
                     type="button"
                     onClick={() => onTogglePresetFilter(filter)}
-                    className="rounded-full p-0.5 hover:bg-primary/70"
-                    aria-label={`Odebrat filtr ${filterLabels[filter]}`}
+                    className="rounded-full p-0.5 hover:bg-background/20 focus-visible:outline-2 focus-visible:outline-ring"
+                    aria-label={t('Pages.Event.Report.RemoveFilter', {
+                      filter: filterLabels[filter],
+                    })}
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-3 w-3" aria-hidden="true" />
                   </button>
                 </Badge>
               ))}
@@ -158,7 +174,9 @@ export const ReportFilters = ({
               ? t('Pages.Event.Report.Buttons.ShowProcessed')
               : t('Pages.Event.Report.Buttons.HideProcessed')}
           </Button>
-          <span className="text-sm text-muted-foreground">{refreshLabel}</span>
+          <span className="text-sm tabular-nums text-ink-muted">
+            {refreshLabel}
+          </span>
         </div>
       }
     />

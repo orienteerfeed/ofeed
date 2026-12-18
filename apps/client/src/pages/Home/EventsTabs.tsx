@@ -1,50 +1,38 @@
 import { TFunction } from 'i18next';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Tabs } from '../../components/molecules';
 import { EventList } from './EventList';
 import { EventsOverview } from './EventsOverview';
 
+export type EventsTabValue = 'overview' | 'upcoming' | 'recent' | 'all';
+
 interface EventTabsProps {
   t: TFunction;
+  /** Controlled tab (landing quick links); uncontrolled when omitted. */
+  value?: EventsTabValue;
+  onValueChange?: (value: EventsTabValue) => void;
 }
 
-export const EventsTabs: React.FC<EventTabsProps> = ({ t }) => {
+const isEventsTabValue = (value: string): value is EventsTabValue =>
+  value === 'overview' ||
+  value === 'upcoming' ||
+  value === 'recent' ||
+  value === 'all';
+
+export const EventsTabs: React.FC<EventTabsProps> = ({
+  t,
+  value,
+  onValueChange,
+}) => {
   const tabsContainerRef = useRef<HTMLDivElement>(null);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [internalTab, setInternalTab] = useState<EventsTabValue>('overview');
+  const activeTab = value ?? internalTab;
 
   const tabs = [
-    {
-      value: 'overview',
-      label: (
-        <span className="font-mono">
-          {t('Pages.Event.Tabs.Overview').toUpperCase()}
-        </span>
-      ),
-    },
-    {
-      value: 'upcoming',
-      label: (
-        <span className="font-mono">
-          {t('Pages.Event.Tabs.Upcoming').toUpperCase()}
-        </span>
-      ),
-    },
-    {
-      value: 'recent',
-      label: (
-        <span className="font-mono">
-          {t('Pages.Event.Tabs.Recent').toUpperCase()}
-        </span>
-      ),
-    },
-    {
-      value: 'all',
-      label: (
-        <span className="font-mono">
-          {t('Pages.Event.Tabs.All').toUpperCase()}
-        </span>
-      ),
-    },
+    { value: 'overview', label: t('Pages.Event.Tabs.Overview') },
+    { value: 'upcoming', label: t('Pages.Event.Tabs.Upcoming') },
+    { value: 'recent', label: t('Pages.Event.Tabs.Recent') },
+    { value: 'all', label: t('Pages.Event.Tabs.All') },
   ];
 
   const scrollToTabs = useCallback(() => {
@@ -72,12 +60,24 @@ export const EventsTabs: React.FC<EventTabsProps> = ({ t }) => {
     }, 50);
   }, []);
 
+  // Scroll to the tabs when a landing quick link switches the tab.
+  const previousValueRef = useRef(value);
+  useEffect(() => {
+    if (value !== undefined && value !== previousValueRef.current) {
+      scrollToTabs();
+    }
+    previousValueRef.current = value;
+  }, [scrollToTabs, value]);
+
   const handleValueChange = useCallback(
     (newValue: string) => {
-      setActiveTab(newValue);
+      if (!isEventsTabValue(newValue)) return;
+      setInternalTab(newValue);
+      previousValueRef.current = newValue;
+      onValueChange?.(newValue);
       scrollToTabs();
     },
-    [scrollToTabs]
+    [onValueChange, scrollToTabs]
   );
 
   return (
@@ -87,8 +87,8 @@ export const EventsTabs: React.FC<EventTabsProps> = ({ t }) => {
         onValueChange={handleValueChange}
         tabs={tabs}
         className="space-y-6"
-        listClassName="sticky top-18 z-50 grid w-full grid-cols-4 max-w-2xl mx-auto"
-        triggerClassName="font-mono"
+        listClassName="sticky top-16 z-40 md:top-18 flex w-full justify-start overflow-x-auto sm:w-auto"
+        triggerClassName="flex-1 sm:flex-none"
         contentClassName="space-y-4"
       >
         <EventsOverview t={t} onTabChange={handleValueChange} />

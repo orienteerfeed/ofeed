@@ -28,6 +28,7 @@ export interface GraphQLEvent {
   sport: EventSport;
   discipline: EventDiscipline;
   relay: boolean;
+  entriesCloseAt?: string | null;
   statusSummary: {
     primary: EventStatusPrimary;
     entries: EventEntriesStatus;
@@ -79,6 +80,7 @@ export const EVENTS_QUERY = gql`
           }
           relay
           discipline
+          entriesCloseAt
           statusSummary {
             primary
             entries
@@ -130,6 +132,7 @@ export const convertGraphQLEventToHomeEvent = (
     slug,
     name: graphqlEvent.name,
     date: formattedDate,
+    dateValue: graphqlEvent.date,
     ...(zeroTime ? { zeroTime } : {}),
     ...(graphqlEvent.organizer ? { organizer: graphqlEvent.organizer } : {}),
     ...(graphqlEvent.location ? { location: graphqlEvent.location } : {}),
@@ -148,6 +151,9 @@ export const convertGraphQLEventToHomeEvent = (
     status: graphqlEvent.statusSummary.primary,
     entriesStatus: graphqlEvent.statusSummary.entries,
     entriesConfigured: graphqlEvent.statusSummary.entriesConfigured,
+    ...(graphqlEvent.entriesCloseAt
+      ? { entriesCloseAt: graphqlEvent.entriesCloseAt }
+      : {}),
     relay: graphqlEvent.relay,
   };
 };

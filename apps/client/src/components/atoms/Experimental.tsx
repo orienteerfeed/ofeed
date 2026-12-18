@@ -36,7 +36,7 @@ export const Experimental = ({
         <Badge
           variant="outline"
           className={cn(
-            'cursor-help border-amber-400/60 bg-amber-50 text-amber-900 shadow-none hover:bg-amber-100 dark:border-amber-500/50 dark:bg-amber-500/10 dark:text-amber-200 dark:hover:bg-amber-500/15',
+            'cursor-help border-draft/50 bg-draft/10 text-draft shadow-none hover:bg-draft/15',
             className
           )}
           icon={<FlaskConical className="h-3 w-3" />}

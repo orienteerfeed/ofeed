@@ -62,32 +62,81 @@ describe('parseCourseData', () => {
     });
   });
 
-  it('parses controls including start and finish without storing positions', async () => {
+  it('parses controls including start and finish with GPS and map positions', async () => {
     const parsed = await parseFixture();
     const byCode = Object.fromEntries(parsed.controls.map((c) => [c.code, c]));
 
     expect(parsed.controls.map((c) => c.code)).toEqual(['S1', '100', '101', 'F1']);
     expect(byCode.S1.type).toBe('START');
     expect(byCode.F1.type).toBe('FINISH');
-    expect(byCode.S1.longitude).toBeNull();
-    expect(byCode.S1.latitude).toBeNull();
-    expect(byCode.S1.altitude).toBeNull();
-    expect(byCode.S1.mapX).toBeNull();
-    expect(byCode.S1.mapY).toBeNull();
-    expect(byCode.S1.mapUnit).toBe('MM');
+    expect(byCode.S1).toMatchObject({
+      longitude: 16.21053,
+      latitude: 49.976484,
+      altitude: 300.9,
+      mapX: -79.2,
+      mapY: -86.3,
+      mapUnit: 'MM',
+      positions: [], // This export has no map ID.
+    });
   });
 
-  it('imports a control while ignoring IOF position data', async () => {
+  it('reads GPS without an optional altitude', async () => {
     const parsed = await parseFixture();
     const control100 = parsed.controls.find((c) => c.code === '100');
     expect(control100).toBeDefined();
     expect(control100).toMatchObject({
+      latitude: 49.983008,
+      longitude: 16.198932,
+      altitude: null,
+      mapX: -168.6,
+      mapY: -21.7,
+    });
+  });
+
+  it('keeps separate positions for the same control on different named maps', async () => {
+    const race = (id: string, x: number) => `<RaceCourseData>
+      <Map><Id>${id}</Id><Scale>10000</Scale>
+        <MapPositionTopLeft x="0" y="0" unit="px"/>
+        <MapPositionBottomRight x="100" y="100" unit="px"/>
+      </Map>
+      <Control><Id>31</Id><Position lat="50" lng="14"/><MapPosition x="${x}" y="20" unit="px"/></Control>
+    </RaceCourseData>`;
+    const parsed = parseCourseData(
+      await parser.parseStringPromise(`<CourseData>${race('A', 0)}${race('B', 5)}</CourseData>`),
+    );
+    expect(parsed.controls).toHaveLength(1);
+    expect(parsed.controls[0]).toMatchObject({
+      latitude: 50,
+      longitude: 14,
+      mapX: null,
+      mapY: null,
+      positions: [
+        { mapExternalId: 'A', x: 0, y: 20 },
+        { mapExternalId: 'B', x: 5, y: 20 },
+      ],
+    });
+  });
+
+  it('leaves absent positions null and rejects invalid coordinate pairs before a write', async () => {
+    const xml = (position: string) => `<CourseData><RaceCourseData>
+      <Control><Id>31</Id>${position}</Control>
+    </RaceCourseData></CourseData>`;
+    const parsed = parseCourseData(await parser.parseStringPromise(xml('')));
+    expect(parsed.controls[0]).toMatchObject({
       latitude: null,
       longitude: null,
-      altitude: null,
       mapX: null,
       mapY: null,
     });
+    for (const bad of [
+      '<Position lat="91" lng="14" />',
+      '<Position lat="50abc" lng="14" />',
+      '<MapPosition x="1" />',
+      '<MapPosition x="1" y="2" unit="cm" />',
+    ]) {
+      const root = await parser.parseStringPromise(xml(bad));
+      expect(() => parseCourseData(root)).toThrow(/invalid.*control "31"/);
+    }
   });
 
   it('keeps CourseControl XML order in sequence and records control codes', async () => {

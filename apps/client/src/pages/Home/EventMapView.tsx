@@ -6,6 +6,7 @@ import {
   USE_SAME_ORIGIN_MAP_TILE_ACCESS,
 } from '@/lib/maps/mapy';
 import { PATHNAMES } from '@/lib/paths/pathnames';
+import { cn } from '@/lib/utils';
 import {
   resolveSupportedMapTileLang,
   type SupportedMapTileMapset,
@@ -14,7 +15,7 @@ import { useNavigate } from '@tanstack/react-router';
 import i18n, { type TFunction } from 'i18next';
 import * as Leaflet from 'leaflet';
 import { divIcon, marker } from 'leaflet';
-import { Loader2 } from 'lucide-react';
+import { LocateFixed, Loader2, Minus, Plus, Search, X } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import {
   useCallback,
@@ -28,10 +29,17 @@ import {
   LeafletMap,
   loadLeafletMarkerCluster,
   MapTileLayer,
-  markerPresets,
   useLeafletMap,
+  type MapTheme,
 } from 'react-mapy';
+import { EventRow } from './EventListParts';
 import './EventMapView.css';
+import {
+  filterEventsInBounds,
+  getEventDateParts,
+  splitLiveEvents,
+  type GeoBoundsLike,
+} from './eventListUtils';
 import type { HomeEventListItem } from './types';
 
 interface EventMapViewProps {
@@ -48,6 +56,11 @@ interface MappableEvent {
   id: string;
   name: string;
   date: string;
+  /** Short marker label, e.g. `7. 12.`. */
+  shortDate: string;
+  live: boolean;
+  status: HomeEventListItem['status'];
+  statusLabel: string;
   zeroTime?: string;
   featuredImage?: string;
   latitude: number;
@@ -55,19 +68,53 @@ interface MappableEvent {
   longitude: number;
 }
 
-type EventMarkerColorScheme = 'dark' | 'light';
-type OfeedMarkerPreset = (typeof markerPresets)['ofeed'] & {
-  assetSrcByColorScheme?: Partial<Record<EventMarkerColorScheme, string>>;
-};
-
 const DEFAULT_CENTER = { lat: 49.8175, lng: 15.473 };
 const DEFAULT_ZOOM = 7;
 const DETAIL_ZOOM = 13;
-const MAX_BOUNDS_ZOOM = 17;
+const MAX_BOUNDS_ZOOM = 15;
 const MAP_VARIANT: SupportedMapTileMapset = 'outdoor';
-const OFEED_MARKER_PRESET = markerPresets.ofeed as OfeedMarkerPreset;
-const MARKER_SIZE = OFEED_MARKER_PRESET.size;
 const CLUSTER_DISABLE_AT_ZOOM = 18;
+const DESKTOP_QUERY = '(min-width: 1024px)';
+/** Width reserved for the event list that floats over the map on desktop. */
+const DESKTOP_LIST_PADDING = 520;
+
+/**
+ * Desaturated base map (AC-04e). Surfaces take the theme tokens; tiles are
+ * greyed with CSS filters. Pale grey with white streets (light) and
+ * near-black with muted streets (dark) are approximated by the filters; a
+ * true street mask needs a styled tile set (see report).
+ */
+const SURFACE_TOKENS = {
+  accentColor: 'var(--ink)',
+  backgroundColor: 'var(--background)',
+  controlBackground: 'var(--raised)',
+  controlBorderColor: 'var(--line)',
+  controlColor: 'var(--ink)',
+  disabledColor: 'var(--ink-muted)',
+  foregroundColor: 'var(--ink)',
+  mutedColor: 'var(--ink-muted)',
+  popupBackground: 'var(--raised)',
+  popupBorderColor: 'var(--line)',
+  popupColor: 'var(--ink)',
+  tileMask: 'var(--ofeed-event-map-tile-mask, none)',
+} as const;
+
+export const OFEED_MAP_THEMES = {
+  light: {
+    ...SURFACE_TOKENS,
+    extends: 'neutral',
+    id: 'ofeed-light',
+    tileFilter: 'grayscale(1) contrast(0.9) brightness(1.08)',
+    tileOpacity: 0.9,
+  },
+  dark: {
+    ...SURFACE_TOKENS,
+    extends: 'dark',
+    id: 'ofeed-dark',
+    tileFilter: 'grayscale(1) invert(1) brightness(0.62) contrast(1.15)',
+    tileOpacity: 0.92,
+  },
+} satisfies Record<'light' | 'dark', MapTheme>;
 
 type MarkerClusterGroupInstance = Leaflet.Layer & {
   addLayer(layer: Leaflet.Layer): MarkerClusterGroupInstance;
@@ -117,21 +164,12 @@ const addMarkerLayersToMap = (
   };
 };
 
-const escapeHtml = (value: string): string =>
+export const escapeHtml = (value: string): string =>
   value
     .replaceAll('&', '&amp;')
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
-
-const ICON_CALENDAR =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>';
-
-const ICON_CLOCK =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
-
-const ICON_MAP_PIN =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
 
 const normalizeTileLanguage = (value: string | undefined): string => {
   return resolveSupportedMapTileLang(value) ?? 'en';
@@ -147,7 +185,11 @@ const hasValidCoordinate = (
   value >= min &&
   value <= max;
 
-const toMappableEvent = (event: HomeEventListItem): MappableEvent | null => {
+const toMappableEvent = (
+  event: HomeEventListItem,
+  t: TFunction,
+  language: string
+): MappableEvent | null => {
   if (
     !hasValidCoordinate(event.latitude, -90, 90) ||
     !hasValidCoordinate(event.longitude, -180, 180)
@@ -159,6 +201,10 @@ const toMappableEvent = (event: HomeEventListItem): MappableEvent | null => {
     id: event.id,
     name: event.name,
     date: event.date,
+    shortDate: getEventDateParts(event, language)?.short ?? event.date,
+    live: event.status === 'LIVE',
+    status: event.status,
+    statusLabel: t(`Pages.Event.Detail.Status.Primary.${event.status}`),
     ...(event.zeroTime ? { zeroTime: event.zeroTime } : {}),
     location: event.location || '',
     ...(event.featuredImage ? { featuredImage: event.featuredImage } : {}),
@@ -167,136 +213,101 @@ const toMappableEvent = (event: HomeEventListItem): MappableEvent | null => {
   };
 };
 
-const buildEventTooltipHtml = (event: MappableEvent): string => {
+export const buildEventTooltipHtml = (
+  event: MappableEvent,
+  detailLabel: string
+): string => {
   const imageUrl = resolveFeaturedImageUrl(event.featuredImage);
   const imageMarkup = imageUrl
-    ? `<img alt="${escapeHtml(event.name)}" class="event-map-tooltip-card__image" loading="lazy" src="${escapeHtml(imageUrl)}" />`
+    ? `<img alt="" class="event-map-tooltip-card__image" loading="lazy" src="${escapeHtml(imageUrl)}" />`
     : '';
-
-  const zeroTimeMarkup = event.zeroTime
-    ? `<span class="event-map-tooltip-card__meta-sep">·</span>${ICON_CLOCK}<span>${escapeHtml(formatTimeToHms(event.zeroTime, { dropZeroSeconds: true }))}</span>`
+  const time = event.zeroTime
+    ? ` · ${escapeHtml(formatTimeToHms(event.zeroTime, { dropZeroSeconds: true }))}`
     : '';
+  const location = event.location ? ` · ${escapeHtml(event.location)}` : '';
+  const statusClass = `event-map-tooltip-card__status event-map-tooltip-card__status--${event.status.toLowerCase()}`;
 
   return `
     <div class="event-map-tooltip-card">
       ${imageMarkup}
       <div class="event-map-tooltip-card__body">
+        <span class="${statusClass}">${escapeHtml(event.statusLabel)}</span>
         <div class="event-map-tooltip-card__title">${escapeHtml(event.name)}</div>
-        <div class="event-map-tooltip-card__meta">${ICON_CALENDAR}<span>${escapeHtml(event.date)}</span>${zeroTimeMarkup}</div>
-        <div class="event-map-tooltip-card__meta">${ICON_MAP_PIN}<span>${escapeHtml(event.location)}</span></div>
+        <div class="event-map-tooltip-card__meta"><span class="tabular">${escapeHtml(event.date)}${time}</span>${location}</div>
+        <div class="event-map-tooltip-card__action">${escapeHtml(detailLabel)} →</div>
       </div>
     </div>
   `.trim();
 };
 
-const resolveMarkerSize = (zoom: number): readonly [number, number] => {
-  const [baseWidth, baseHeight] = MARKER_SIZE;
-
-  if (zoom >= 12) {
-    return [baseWidth, baseHeight] as const;
-  }
-
-  if (zoom >= 10) {
-    return [
-      Math.round(baseWidth * 0.88),
-      Math.round(baseHeight * 0.88),
-    ] as const;
-  }
-
-  if (zoom >= 8) {
-    return [
-      Math.round(baseWidth * 0.76),
-      Math.round(baseHeight * 0.76),
-    ] as const;
-  }
-
-  return [Math.round(baseWidth * 0.64), Math.round(baseHeight * 0.64)] as const;
-};
-
-const buildOfeedMarkerIcon = (
-  colorScheme: EventMarkerColorScheme,
-  zoom: number
+/**
+ * Round dot with a contrasting ring; LIVE uses the live colour; the selected
+ * event becomes a larger ring marker labelled with its name (AC-04e).
+ */
+export const buildEventMarkerIcon = (
+  event: MappableEvent,
+  selected: boolean,
+  liveLabel: string
 ) => {
-  const assetSrc =
-    OFEED_MARKER_PRESET.assetSrcByColorScheme?.[colorScheme] ??
-    OFEED_MARKER_PRESET.assetSrc;
-
-  if (!assetSrc) {
-    return undefined;
-  }
-
-  const [width, height] = resolveMarkerSize(zoom);
-  const iconHtml = `
-    <div class="react-mapy-marker-icon__inner" style="align-items:center;display:flex;height:100%;justify-content:center;width:100%">
-      <img
-        alt=""
-        class="react-mapy-marker-icon__asset"
-        draggable="false"
-        height="${height}"
-        src="${escapeHtml(assetSrc)}"
-        style="display:block;height:100%;width:100%;"
-        width="${width}"
-      />
-    </div>
-  `.trim();
+  const label = selected
+    ? event.name
+    : event.live
+      ? `${liveLabel} · ${event.shortDate}`
+      : event.shortDate;
+  const classes = [
+    'event-map-marker',
+    event.live ? 'event-map-marker--live' : '',
+    selected ? 'event-map-marker--selected' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const size = selected ? 30 : 16;
 
   return divIcon({
-    className: ['react-mapy-marker-icon', OFEED_MARKER_PRESET.className]
-      .filter(Boolean)
-      .join(' '),
-    html: iconHtml,
-    iconAnchor: [Math.round(width / 2), height],
-    iconSize: [width, height],
+    className: 'event-map-marker-wrapper',
+    html: `<span class="${classes}"><span class="event-map-marker__label">${escapeHtml(label)}</span><span class="event-map-marker__dot"></span></span>`,
+    iconAnchor: [size / 2, size / 2],
+    iconSize: [size, size],
   });
 };
 
-const buildClusterIcon = (
-  count: number,
-  zoom: number,
-  colorScheme: EventMarkerColorScheme
-) => {
-  const tierClassName =
-    count >= 25
-      ? 'event-map-cluster-icon--large'
-      : count >= 10
-        ? 'event-map-cluster-icon--medium'
-        : 'event-map-cluster-icon--small';
-
-  const zoomClassName =
-    zoom >= 12
-      ? 'event-map-cluster-icon--zoomed'
-      : 'event-map-cluster-icon--far';
-
-  return divIcon({
+export const buildClusterIcon = (count: number) =>
+  divIcon({
     className: 'event-map-cluster-icon-wrapper',
-    html: `
-      <div class="event-map-cluster-icon ${tierClassName} ${zoomClassName} event-map-cluster-icon--${colorScheme}">
-        <span>${count}</span>
-      </div>
-    `.trim(),
+    html: `<span class="event-map-cluster-icon tabular">${count}</span>`,
+    iconAnchor: [17, 17],
+    iconSize: [34, 34],
+  });
+
+const userLocationIcon = () =>
+  divIcon({
+    className: 'event-map-user-wrapper',
+    html: '<span class="event-map-user"></span>',
     iconAnchor: [22, 22],
     iconSize: [44, 44],
   });
+
+const isDesktop = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(DESKTOP_QUERY).matches;
+
+/** Keeps markers clear of the floating list (left) and the map controls. */
+export const getFitBoundsOptions = (
+  desktop: boolean
+): Leaflet.FitBoundsOptions => ({
+  animate: false,
+  maxZoom: MAX_BOUNDS_ZOOM,
+  paddingTopLeft: [desktop ? DESKTOP_LIST_PADDING : 32, desktop ? 96 : 48],
+  paddingBottomRight: [desktop ? 80 : 48, desktop ? 96 : 64],
+});
+
+const fitToPoints = (map: Leaflet.Map, points: readonly MapPoint[]) => {
+  map.fitBounds(
+    points.map(({ lat, lng }) => [lat, lng] as [number, number]),
+    getFitBoundsOptions(isDesktop())
+  );
 };
-
-function useMapZoom() {
-  const map = useLeafletMap();
-  const [zoom, setZoom] = useState(() => map.getZoom());
-
-  useEffect(() => {
-    const handleZoomEnd = () => {
-      setZoom(map.getZoom());
-    };
-
-    map.on('zoomend', handleZoomEnd);
-
-    return () => {
-      map.off('zoomend', handleZoomEnd);
-    };
-  }, [map]);
-
-  return zoom;
-}
 
 function FitMapToEvents({ points }: { points: readonly MapPoint[] }) {
   const map = useLeafletMap();
@@ -312,14 +323,7 @@ function FitMapToEvents({ points }: { points: readonly MapPoint[] }) {
       return;
     }
 
-    map.fitBounds(
-      points.map(({ lat, lng }) => [lat, lng] as [number, number]),
-      {
-        animate: false,
-        maxZoom: MAX_BOUNDS_ZOOM,
-        padding: [32, 32],
-      }
-    );
+    fitToPoints(map, points);
   }, [map, points]);
 
   return null;
@@ -336,14 +340,7 @@ function InitializeMapViewport({
 
   useLayoutEffect(() => {
     if (points.length > 1) {
-      map.fitBounds(
-        points.map(({ lat, lng }) => [lat, lng] as [number, number]),
-        {
-          animate: false,
-          maxZoom: MAX_BOUNDS_ZOOM,
-          padding: [32, 32],
-        }
-      );
+      fitToPoints(map, points);
     }
 
     onReady();
@@ -355,105 +352,172 @@ function InitializeMapViewport({
 function EventMarkersLayer({
   clusteringEnabled,
   events,
-  markerColorScheme,
+  selectedId,
+  t,
 }: {
   clusteringEnabled: boolean;
   events: readonly MappableEvent[];
-  markerColorScheme: EventMarkerColorScheme;
+  selectedId: string | null;
+  t: TFunction;
 }) {
   const map = useLeafletMap();
   const navigate = useNavigate();
-  const zoom = useMapZoom();
+  const markersRef = useRef(new Map<string, Leaflet.Marker>());
+  const selectedIdRef = useRef(selectedId);
+  const liveLabel = t('Pages.Event.Detail.Status.Primary.LIVE');
+  const detailLabel = t('Pages.Home.Hero.EventDetail');
 
   useEffect(() => {
-    const markerIcon = buildOfeedMarkerIcon(markerColorScheme, zoom);
     const markerLayers = events.map(event => {
-      const markerLayer = marker(
-        [event.latitude, event.longitude],
-        markerIcon
-          ? {
-              icon: markerIcon,
-              riseOnHover: true,
-            }
-          : {
-              riseOnHover: true,
-            }
-      );
+      const markerLayer = marker([event.latitude, event.longitude], {
+        icon: buildEventMarkerIcon(
+          event,
+          event.id === selectedIdRef.current,
+          liveLabel
+        ),
+        keyboard: true,
+        riseOnHover: true,
+        title: event.name,
+        ...(event.live ? { zIndexOffset: 500 } : {}),
+      });
 
-      markerLayer.bindTooltip(buildEventTooltipHtml(event), {
+      markerLayer.bindTooltip(buildEventTooltipHtml(event, detailLabel), {
         className: 'event-map-tooltip',
         direction: 'top',
-        offset: [0, -16],
+        offset: [0, -14],
         opacity: 1,
       });
 
       markerLayer.on('click', () => {
         const eventPath = PATHNAMES.eventDetail(event.id);
-        navigate({ params: eventPath.params, to: eventPath.to });
+        void navigate({ params: eventPath.params, to: eventPath.to });
       });
 
+      markersRef.current.set(event.id, markerLayer);
       return markerLayer;
     });
+    const markers = markersRef.current;
+
+    const cleanupMarkers = () => {
+      markers.clear();
+    };
 
     const shouldCluster = clusteringEnabled && events.length > 1;
+    const markerClusterFactory = shouldCluster
+      ? getMarkerClusterFactory()
+      : undefined;
 
-    if (shouldCluster) {
-      const markerClusterFactory = getMarkerClusterFactory();
-
-      if (!markerClusterFactory) {
-        return addMarkerLayersToMap(map, markerLayers);
-      }
-
-      let clusterGroup: MarkerClusterGroupInstance;
-
+    if (markerClusterFactory) {
+      let clusterGroup: MarkerClusterGroupInstance | undefined;
       try {
         clusterGroup = markerClusterFactory({
           chunkedLoading: true,
           disableClusteringAtZoom: CLUSTER_DISABLE_AT_ZOOM,
           iconCreateFunction: cluster =>
-            buildClusterIcon(cluster.getChildCount(), zoom, markerColorScheme),
+            buildClusterIcon(cluster.getChildCount()),
           maxClusterRadius: currentZoom => (currentZoom >= 12 ? 36 : 52),
           showCoverageOnHover: false,
           spiderfyOnMaxZoom: true,
           zoomToBoundsOnClick: true,
         });
       } catch {
-        return addMarkerLayersToMap(map, markerLayers);
+        clusterGroup = undefined;
       }
 
-      markerLayers.forEach(layer => {
-        clusterGroup.addLayer(layer);
-      });
+      if (clusterGroup) {
+        const group = clusterGroup;
+        markerLayers.forEach(layer => {
+          group.addLayer(layer);
+        });
+        group.addTo(map);
 
-      clusterGroup.addTo(map);
-
-      return () => {
-        clusterGroup.clearLayers();
-        clusterGroup.remove();
-      };
+        return () => {
+          group.clearLayers();
+          group.remove();
+          cleanupMarkers();
+        };
+      }
     }
 
-    return addMarkerLayersToMap(map, markerLayers);
-  }, [clusteringEnabled, events, map, markerColorScheme, navigate, zoom]);
+    const removeMarkers = addMarkerLayersToMap(map, markerLayers);
+    return () => {
+      removeMarkers();
+      cleanupMarkers();
+    };
+  }, [clusteringEnabled, detailLabel, events, liveLabel, map, navigate]);
+
+  // Swap only the icons whose selection changed (list hover/focus).
+  useEffect(() => {
+    const previousId = selectedIdRef.current;
+    selectedIdRef.current = selectedId;
+    for (const id of [previousId, selectedId]) {
+      if (!id) continue;
+      const markerLayer = markersRef.current.get(id);
+      const event = events.find(entry => entry.id === id);
+      if (!markerLayer || !event) continue;
+      markerLayer.setIcon(
+        buildEventMarkerIcon(event, id === selectedId, liveLabel)
+      );
+      markerLayer.setZIndexOffset(
+        id === selectedId ? 1000 : event.live ? 500 : 0
+      );
+    }
+  }, [events, liveLabel, selectedId]);
 
   return null;
 }
 
+function UserLocationLayer({ position }: { position: MapPoint | null }) {
+  const map = useLeafletMap();
+
+  useEffect(() => {
+    if (!position) return;
+    const layer = marker([position.lat, position.lng], {
+      icon: userLocationIcon(),
+      interactive: false,
+      keyboard: false,
+    }).addTo(map);
+    map.setView([position.lat, position.lng], Math.max(map.getZoom(), 11));
+    return () => {
+      layer.remove();
+    };
+  }, [map, position]);
+
+  return null;
+}
+
+const controlButtonClassName =
+  'flex size-10 items-center justify-center text-ink transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:opacity-50';
+
 export const EventMapView = ({ events, t }: EventMapViewProps) => {
   const { resolvedTheme } = useTheme();
-  const tileLanguage = normalizeTileLanguage(
-    i18n.resolvedLanguage ?? i18n.language
-  );
-  const mapTheme = resolvedTheme === 'dark' ? 'dark' : 'neutral';
-  const markerColorScheme = resolvedTheme === 'dark' ? 'dark' : 'light';
+  const language = i18n.resolvedLanguage ?? i18n.language;
+  const tileLanguage = normalizeTileLanguage(language);
+  const mapTheme =
+    resolvedTheme === 'dark' ? OFEED_MAP_THEMES.dark : OFEED_MAP_THEMES.light;
 
-  const mapEvents = useMemo(
-    () =>
-      events
-        .map(toMappableEvent)
-        .filter((event): event is MappableEvent => event !== null),
-    [events]
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [areaBounds, setAreaBounds] = useState<GeoBoundsLike | null>(null);
+  const [mapInstance, setMapInstance] = useState<Leaflet.Map | null>(null);
+  const [userPosition, setUserPosition] = useState<MapPoint | null>(null);
+  const [locateState, setLocateState] = useState<'idle' | 'loading' | 'error'>(
+    'idle'
   );
+
+  const mapEvents = useMemo(() => {
+    // LIVE markers first so they render on top and are listed first.
+    const { live, other } = splitLiveEvents(events);
+    return [...live, ...other]
+      .map(event => toMappableEvent(event, t, language))
+      .filter((event): event is MappableEvent => event !== null);
+  }, [events, language, t]);
+
+  const listEvents = useMemo(() => {
+    const { live, other } = splitLiveEvents(
+      filterEventsInBounds(events, areaBounds)
+    );
+    return [...live, ...other];
+  }, [areaBounds, events]);
 
   const boundsPoints = useMemo(
     () =>
@@ -481,7 +545,7 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
       }
     : DEFAULT_CENTER;
   const mapZoom = singleEvent ? DETAIL_ZOOM : DEFAULT_ZOOM;
-  const mapInstanceKey = `${tileLanguage}:${mapTheme}`;
+  const mapInstanceKey = `${tileLanguage}:${mapTheme.id}`;
   const shouldDelayTileLayer = boundsPoints.length > 1;
   const [isTileLayerReady, setIsTileLayerReady] =
     useState(!shouldDelayTileLayer);
@@ -560,6 +624,39 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
     setIsTileLayerReady(true);
   }, []);
 
+  const handleSearchArea = () => {
+    if (!mapInstance) return;
+    const bounds = mapInstance.getBounds();
+    setAreaBounds({
+      south: bounds.getSouth(),
+      west: bounds.getWest(),
+      north: bounds.getNorth(),
+      east: bounds.getEast(),
+    });
+  };
+
+  const handleLocate = () => {
+    if (!('geolocation' in navigator)) {
+      setLocateState('error');
+      return;
+    }
+    setLocateState('loading');
+    // The position stays in the browser: it only centres the map.
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        setUserPosition({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+        setLocateState('idle');
+      },
+      () => {
+        setLocateState('error');
+      },
+      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 10_000 }
+    );
+  };
+
   const canRenderMapTiles = isTileLayerReady && tileAccessStatus === 'ready';
   const showTileSessionOverlay =
     USE_SAME_ORIGIN_MAP_TILE_ACCESS && tileAccessStatus === 'loading';
@@ -567,13 +664,18 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
     USE_SAME_ORIGIN_MAP_TILE_ACCESS && tileAccessStatus === 'error';
 
   return (
-    <div className="event-map-view space-y-3">
-      <div className="relative isolate h-[520px] w-full overflow-hidden rounded-lg border bg-muted/20">
+    <div
+      data-testid="event-map-view"
+      className="event-map-view relative -mx-4 md:-mx-8 lg:mx-0 lg:-mt-14 lg:h-[55dvh] lg:min-h-[440px]"
+    >
+      <div className="relative isolate h-[35dvh] min-h-[240px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0">
         <LeafletMap
           key={mapInstanceKey}
           center={mapCenter}
           className="h-full w-full"
+          mapOptions={{ zoomControl: false }}
           theme={mapTheme}
+          whenReady={setMapInstance}
           zoom={mapZoom}
         >
           {!isTileLayerReady ? (
@@ -582,7 +684,19 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
               points={boundsPoints}
             />
           ) : null}
-          {canRenderMapTiles ? <MapTileLayer provider={provider} /> : null}
+          {canRenderMapTiles ? (
+            <MapTileLayer
+              provider={provider}
+              tileErrorFallback={
+                <p
+                  role="status"
+                  className="absolute top-14 right-4 max-w-xs rounded-md border border-line bg-raised px-3 py-2 text-sm text-ink-muted shadow-sm lg:top-32 lg:right-4"
+                >
+                  {t('Pages.Home.Infinite.MapTileUnavailable')}
+                </p>
+              }
+            />
+          ) : null}
           {canRenderMapTiles && boundsPoints.length > 1 ? (
             <FitMapToEvents points={boundsPoints} />
           ) : null}
@@ -590,12 +704,14 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
             <EventMarkersLayer
               clusteringEnabled={clusterPluginReady}
               events={mapEvents}
-              markerColorScheme={markerColorScheme}
+              selectedId={selectedId}
+              t={t}
             />
           ) : null}
+          <UserLocationLayer position={userPosition} />
         </LeafletMap>
         {showTileSessionOverlay ? (
-          <div className="absolute inset-0 z-[400] flex items-center justify-center bg-background/70 backdrop-blur-sm">
+          <div className="absolute inset-0 z-[400] flex items-center justify-center bg-background/70">
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : null}
@@ -610,14 +726,112 @@ export const EventMapView = ({ events, t }: EventMapViewProps) => {
           </div>
         ) : null}
       </div>
-      {mapEvents.length === 0 ? (
-        <p className="text-xs text-muted-foreground">
-          {t('Pages.Home.Infinite.MapNoCoordinates', {
-            defaultValue:
-              'No events with valid coordinates are available for map view.',
-          })}
+
+      {/* Map controls: zoom, locate, search this area (outside the masked layer). */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] h-[35dvh] min-h-[240px] lg:bottom-0 lg:h-auto lg:min-h-0">
+        <div className="pointer-events-auto absolute right-4 bottom-10 flex flex-col overflow-hidden rounded-md border border-line bg-raised shadow-sm lg:right-4">
+          <button
+            type="button"
+            aria-label={t('Pages.Home.Infinite.MapZoomIn')}
+            className={controlButtonClassName}
+            disabled={!mapInstance}
+            onClick={() => mapInstance?.zoomIn()}
+          >
+            <Plus aria-hidden className="size-4" />
+          </button>
+          <button
+            type="button"
+            aria-label={t('Pages.Home.Infinite.MapZoomOut')}
+            className={cn(controlButtonClassName, 'border-t border-line')}
+            disabled={!mapInstance}
+            onClick={() => mapInstance?.zoomOut()}
+          >
+            <Minus aria-hidden className="size-4" />
+          </button>
+          <button
+            type="button"
+            aria-label={t('Pages.Home.Map.Locate')}
+            className={cn(controlButtonClassName, 'border-t border-line')}
+            disabled={locateState === 'loading'}
+            onClick={handleLocate}
+          >
+            {locateState === 'loading' ? (
+              <Loader2 aria-hidden className="size-4 animate-spin" />
+            ) : (
+              <LocateFixed aria-hidden className="size-4" />
+            )}
+          </button>
+        </div>
+        <div className="pointer-events-auto absolute bottom-10 left-1/2 flex -translate-x-1/2 items-center gap-2 lg:left-[calc(50%+220px)]">
+          <button
+            type="button"
+            onClick={handleSearchArea}
+            disabled={!mapInstance}
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-raised px-4 text-sm font-semibold whitespace-nowrap shadow-sm transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+          >
+            <Search aria-hidden className="size-4" />
+            {t('Pages.Home.Map.SearchArea')}
+          </button>
+        </div>
+        <p
+          aria-live="polite"
+          className="pointer-events-auto absolute top-4 right-4 max-w-xs rounded-md border border-line bg-raised px-3 py-2 text-xs text-ink-muted empty:hidden lg:top-20 lg:right-4"
+        >
+          {locateState === 'error' ? t('Pages.Home.Map.LocateError') : ''}
         </p>
-      ) : null}
+      </div>
+
+      {/* Event list: on the page background, over the faded map edge (desktop). */}
+      <div className="relative z-[450] px-4 pt-4 md:px-8 lg:absolute lg:top-20 lg:bottom-6 lg:left-0 lg:w-[440px] lg:overflow-y-auto lg:px-0 lg:pt-0">
+        {areaBounds ? (
+          <div className="flex items-center justify-between gap-3 border-b border-line py-2 text-sm">
+            <span className="tabular text-ink-muted">
+              {t('Pages.Home.Infinite.EventsCount', {
+                count: listEvents.length,
+              })}
+            </span>
+            <button
+              type="button"
+              onClick={() => setAreaBounds(null)}
+              className="inline-flex items-center gap-1 rounded-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <X aria-hidden className="size-3.5" />
+              {t('Pages.Home.Map.ShowAll')}
+            </button>
+          </div>
+        ) : null}
+        <ul aria-label={t('Pages.Home.Map.ListLabel')}>
+          {listEvents.map(event => (
+            <li key={event.id}>
+              <EventRow
+                event={event}
+                t={t}
+                dateVariant="month"
+                showEntries={false}
+                organizer={false}
+                onHighlight={setSelectedId}
+                className={cn(
+                  'px-2',
+                  selectedId === event.id ? 'bg-surface' : undefined
+                )}
+              />
+            </li>
+          ))}
+        </ul>
+        {mapEvents.length === 0 ? (
+          <p className="py-4 text-xs text-muted-foreground">
+            {t('Pages.Home.Infinite.MapNoCoordinates', {
+              defaultValue:
+                'No events with valid coordinates are available for map view.',
+            })}
+          </p>
+        ) : null}
+        {areaBounds && listEvents.length === 0 ? (
+          <p className="py-4 text-sm text-ink-muted">
+            {t('Pages.Home.Infinite.MapAreaEmpty')}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 };

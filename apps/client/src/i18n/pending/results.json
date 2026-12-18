@@ -1,0 +1,306 @@
+{
+  "Pages.Event.ClassSelect.AllCategories": {
+    "en": "All categories",
+    "cs": "Všechny kategorie",
+    "de": "Alle Kategorien",
+    "fr": "Toutes les catégories",
+    "es": "Todas las categorías",
+    "sv": "Alla klasser"
+  },
+  "Pages.Event.ClassSelect.ResizePanel": {
+    "en": "Resize panel",
+    "cs": "Změnit velikost panelu",
+    "de": "Panelgröße ändern",
+    "fr": "Redimensionner le panneau",
+    "es": "Cambiar tamaño del panel",
+    "sv": "Ändra panelens storlek"
+  },
+  "Pages.Event.ClassSelect.Categories": {
+    "en": "Categories",
+    "cs": "Kategorie",
+    "de": "Kategorien",
+    "fr": "Catégories",
+    "es": "Categorías",
+    "sv": "Klasser"
+  },
+  "Pages.Event.ClassSelect.Filter": {
+    "en": "Filter",
+    "cs": "Filtrovat",
+    "de": "Filtern",
+    "fr": "Filtrer",
+    "es": "Filtrar",
+    "sv": "Filtrera"
+  },
+  "Pages.Event.ClassSelect.NoMatches": {
+    "en": "No matching category",
+    "cs": "Žádná odpovídající kategorie",
+    "de": "Keine passende Kategorie",
+    "fr": "Aucune catégorie correspondante",
+    "es": "Ninguna categoría coincide",
+    "sv": "Ingen matchande klass"
+  },
+  "Pages.Event.Results.View.Label": {
+    "en": "Results view",
+    "cs": "Zobrazení výsledků",
+    "de": "Ergebnisansicht",
+    "fr": "Vue des résultats",
+    "es": "Vista de resultados",
+    "sv": "Resultatvy"
+  },
+  "Pages.Event.Results.View.Category": {
+    "en": "Category",
+    "cs": "Kategorie",
+    "de": "Kategorie",
+    "fr": "Catégorie",
+    "es": "Categoría",
+    "sv": "Klass"
+  },
+  "Pages.Event.Results.RunnersCount_one": {
+    "en": "{{count}} competitor",
+    "cs": "{{count}} závodník",
+    "de": "{{count}} Teilnehmer",
+    "fr": "{{count}} concurrent",
+    "es": "{{count}} competidor",
+    "sv": "{{count}} deltagare"
+  },
+  "Pages.Event.Results.RunnersCount_few": {
+    "en": "{{count}} competitors",
+    "cs": "{{count}} závodníci",
+    "de": "{{count}} Teilnehmer",
+    "fr": "{{count}} concurrents",
+    "es": "{{count}} competidores",
+    "sv": "{{count}} deltagare"
+  },
+  "Pages.Event.Results.RunnersCount_other": {
+    "en": "{{count}} competitors",
+    "cs": "{{count}} závodníků",
+    "de": "{{count}} Teilnehmer",
+    "fr": "{{count}} concurrents",
+    "es": "{{count}} competidores",
+    "sv": "{{count}} deltagare"
+  },
+  "Pages.Event.Results.ControlsCount_one": {
+    "en": "{{count}} control",
+    "cs": "{{count}} kontrola",
+    "de": "{{count}} Posten",
+    "fr": "{{count}} poste",
+    "es": "{{count}} control",
+    "sv": "{{count}} kontroll"
+  },
+  "Pages.Event.Results.ControlsCount_few": {
+    "en": "{{count}} controls",
+    "cs": "{{count}} kontroly",
+    "de": "{{count}} Posten",
+    "fr": "{{count}} postes",
+    "es": "{{count}} controles",
+    "sv": "{{count}} kontroller"
+  },
+  "Pages.Event.Results.ControlsCount_other": {
+    "en": "{{count}} controls",
+    "cs": "{{count}} kontrol",
+    "de": "{{count}} Posten",
+    "fr": "{{count}} postes",
+    "es": "{{count}} controles",
+    "sv": "{{count}} kontroller"
+  },
+  "Pages.Event.Results.ErrorLoading": {
+    "en": "Error loading results",
+    "cs": "Výsledky se nepodařilo načíst",
+    "de": "Ergebnisse konnten nicht geladen werden",
+    "fr": "Impossible de charger les résultats",
+    "es": "Error al cargar los resultados",
+    "sv": "Resultaten kunde inte laddas"
+  },
+  "Pages.Event.Results.Columns.Bib": {
+    "en": "Bib",
+    "cs": "Číslo",
+    "de": "Startnr.",
+    "fr": "Dossard",
+    "es": "Dorsal",
+    "sv": "Nr"
+  },
+  "Pages.Event.Results.Columns.Card": {
+    "en": "Card",
+    "cs": "Čip",
+    "de": "Chip",
+    "fr": "Puce",
+    "es": "Tarjeta",
+    "sv": "Bricka"
+  },
+  "Pages.Event.Results.Columns.Points": {
+    "en": "Points",
+    "cs": "Body",
+    "de": "Punkte",
+    "fr": "Points",
+    "es": "Puntos",
+    "sv": "Poäng"
+  },
+  "Pages.Event.Results.LateStart": {
+    "en": "Late start",
+    "cs": "Pozdní start",
+    "de": "Verspäteter Start",
+    "fr": "Départ tardif",
+    "es": "Salida tardía",
+    "sv": "Sen start"
+  },
+  "Pages.Event.Results.FastestAtControl": {
+    "en": "fastest at this control",
+    "cs": "nejrychlejší na této kontrole",
+    "de": "schnellste Zeit an diesem Posten",
+    "fr": "le plus rapide à ce poste",
+    "es": "el más rápido en este control",
+    "sv": "snabbast vid denna kontroll"
+  },
+  "Pages.Event.Results.Running": {
+    "en": "running",
+    "cs": "běží",
+    "de": "läuft",
+    "fr": "en course",
+    "es": "en carrera",
+    "sv": "springer"
+  },
+  "Pages.Event.Results.Reconnecting": {
+    "en": "Reconnecting, data may be outdated",
+    "cs": "Obnovuji spojení, data mohou být zastaralá",
+    "de": "Verbindung wird wiederhergestellt, Daten können veraltet sein",
+    "fr": "Reconnexion, les données peuvent être obsolètes",
+    "es": "Reconectando, los datos pueden estar desactualizados",
+    "sv": "Återansluter, data kan vara inaktuella"
+  },
+  "Pages.Event.Results.LiveUpdated": {
+    "en": "Live · updated {{ago}}",
+    "cs": "Živě · aktualizováno {{ago}}",
+    "de": "Live · aktualisiert {{ago}}",
+    "fr": "En direct · mis à jour {{ago}}",
+    "es": "En directo · actualizado {{ago}}",
+    "sv": "Live · uppdaterat {{ago}}"
+  },
+  "Pages.Event.Results.Updated": {
+    "en": "Updated {{ago}}",
+    "cs": "Aktualizováno {{ago}}",
+    "de": "Aktualisiert {{ago}}",
+    "fr": "Mis à jour {{ago}}",
+    "es": "Actualizado {{ago}}",
+    "sv": "Uppdaterat {{ago}}"
+  },
+  "Pages.Event.Results.FinishedOf": {
+    "en": "{{finished}} of {{total}} finished",
+    "cs": "{{finished}} v cíli z {{total}}",
+    "de": "{{finished}} von {{total}} im Ziel",
+    "fr": "{{finished}} arrivés sur {{total}}",
+    "es": "{{finished}} de {{total}} en meta",
+    "sv": "{{finished}} av {{total}} i mål"
+  },
+  "Pages.Event.Results.Print": {
+    "en": "Print",
+    "cs": "Tisk",
+    "de": "Drucken",
+    "fr": "Imprimer",
+    "es": "Imprimir",
+    "sv": "Skriv ut"
+  },
+  "Pages.Event.Live.Synced": {
+    "en": "Synchronised",
+    "cs": "Synchronizováno",
+    "de": "Synchronisiert",
+    "fr": "Synchronisé",
+    "es": "Sincronizado",
+    "sv": "Synkroniserat"
+  },
+  "Pages.Event.Live.SyncedAgo": {
+    "en": "Synchronised · {{ago}}",
+    "cs": "Synchronizováno · {{ago}}",
+    "de": "Synchronisiert · {{ago}}",
+    "fr": "Synchronisé · {{ago}}",
+    "es": "Sincronizado · {{ago}}",
+    "sv": "Synkroniserat · {{ago}}"
+  },
+  "Pages.Event.Live.Place": {
+    "en": "place {{rank}}",
+    "cs": "{{rank}}. místo",
+    "de": "Platz {{rank}}",
+    "fr": "{{rank}}e place",
+    "es": "puesto {{rank}}",
+    "sv": "plats {{rank}}"
+  },
+  "Pages.Event.Live.Kind.Result": {
+    "en": "Result",
+    "cs": "Výsledek",
+    "de": "Ergebnis",
+    "fr": "Résultat",
+    "es": "Resultado",
+    "sv": "Resultat"
+  },
+  "Pages.Event.Live.Kind.DidNotStart": {
+    "en": "Did not start",
+    "cs": "Nestartoval",
+    "de": "Nicht gestartet",
+    "fr": "Non partant",
+    "es": "No tomó la salida",
+    "sv": "Ej startat"
+  },
+  "Pages.Event.Live.Kind.StatusChange": {
+    "en": "Status change",
+    "cs": "Změna stavu",
+    "de": "Statusänderung",
+    "fr": "Changement de statut",
+    "es": "Cambio de estado",
+    "sv": "Statusändring"
+  },
+  "Pages.Event.Splits.Finish": {
+    "en": "Finish",
+    "cs": "Cíl",
+    "de": "Ziel",
+    "fr": "Arrivée",
+    "es": "Meta",
+    "sv": "Mål"
+  },
+  "Pages.Event.Splits.Loss": {
+    "en": "Loss",
+    "cs": "Ztráta",
+    "de": "Rückstand",
+    "fr": "Écart",
+    "es": "Diferencia",
+    "sv": "Tidsförlust"
+  },
+  "Pages.Event.Splits.FinalLeg": {
+    "en": "Final leg",
+    "cs": "Doběh",
+    "de": "Zieleinlauf",
+    "fr": "Dernier tronçon",
+    "es": "Último tramo",
+    "sv": "Upplopp"
+  },
+  "Pages.Event.Splits.ErrorLoadingTimes": {
+    "en": "Error loading split times",
+    "cs": "Mezičasy se nepodařilo načíst",
+    "de": "Zwischenzeiten konnten nicht geladen werden",
+    "fr": "Impossible de charger les temps intermédiaires",
+    "es": "Error al cargar los tiempos parciales",
+    "sv": "Sträcktiderna kunde inte laddas"
+  },
+  "Pages.Event.Splits.NoClasses": {
+    "en": "No categories are available for this event.",
+    "cs": "Tato akce nemá žádné kategorie.",
+    "de": "Für diese Veranstaltung sind keine Kategorien verfügbar.",
+    "fr": "Aucune catégorie n'est disponible pour cet événement.",
+    "es": "No hay categorías disponibles para este evento.",
+    "sv": "Inga klasser finns för detta arrangemang."
+  },
+  "Pages.Event.Splits.RelayComingSoon": {
+    "en": "Relay split times are coming soon.",
+    "cs": "Mezičasy štafet připravujeme.",
+    "de": "Zwischenzeiten für Staffeln folgen in Kürze.",
+    "fr": "Les temps intermédiaires des relais arrivent bientôt.",
+    "es": "Los tiempos parciales de relevos llegarán pronto.",
+    "sv": "Sträcktider för stafetter kommer snart."
+  },
+  "Pages.Event.Splits.Chart": {
+    "en": "Chart",
+    "cs": "Graf",
+    "de": "Diagramm",
+    "fr": "Graphique",
+    "es": "Gráfico",
+    "sv": "Diagram"
+  }
+}

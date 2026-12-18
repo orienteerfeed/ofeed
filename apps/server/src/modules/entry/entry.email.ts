@@ -4,7 +4,11 @@ import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import type { Attachment } from 'resend';
 
-import type { PaymentMethodType, QrPaymentInstruction } from '@repo/shared';
+import {
+  formatCzechBankAccount,
+  type PaymentMethodType,
+  type QrPaymentInstruction,
+} from '@repo/shared';
 
 import env from '../../config/env.js';
 import { logger } from '../../lib/logging.js';
@@ -45,6 +49,7 @@ type EntryEmailTemplateInput = {
   preheader: string;
   paragraphs: string[];
   details: EmailDetail[];
+  attachments?: Attachment[];
   payment?: EntryEmailPaymentSection;
   entryDetailUrl?: string;
 };
@@ -151,6 +156,7 @@ async function paymentSection(
         };
       }
 
+      const domesticAccount = formatCzechBankAccount(qrPayment.bankAccountIban);
       let qrCode: Attachment | undefined;
       try {
         const content = await QRCode.toBuffer(qrPayment.payload, {
@@ -183,6 +189,7 @@ async function paymentSection(
           ...(qrPayment.bankAccountName
             ? [{ label: 'Název účtu', value: qrPayment.bankAccountName }]
             : []),
+          ...(domesticAccount ? [{ label: 'Číslo účtu', value: domesticAccount }] : []),
           { label: 'IBAN', value: qrPayment.bankAccountIban },
           { label: 'Konstantní symbol', value: qrPayment.constantSymbol },
           { label: 'Zpráva pro příjemce', value: qrPayment.recipientMessage },
@@ -221,7 +228,14 @@ async function sendEntryEmail(input: EntryEmailTemplateInput): Promise<void> {
       text: notificationText(input),
       subject: input.subject,
       emailTo: input.emailTo,
-      ...(input.payment?.qrCode ? { attachments: [input.payment.qrCode] } : {}),
+      ...(input.attachments?.length || input.payment?.qrCode
+        ? {
+            attachments: [
+              ...(input.attachments ?? []),
+              ...(input.payment?.qrCode ? [input.payment.qrCode] : []),
+            ],
+          }
+        : {}),
       onSuccess: () => logger.info('Entry notification email sent', { action: 'entry-email' }),
       onError: (error) =>
         logger.error('Failed to send entry notification email', { action: 'entry-email', error }),
@@ -243,7 +257,8 @@ export async function notifyEntryOrderReceived(
   const details = orderDetails(order, event);
   const entrantName = `${order.contactFirstname} ${order.contactLastname}`.trim();
   const detailUrl = entryDetailUrl(order, event);
-  const paymentDetails = await paymentSection(payment, detailUrl);
+  const paymentDetails =
+    order.totalAmount === 0 ? undefined : await paymentSection(payment, detailUrl);
 
   await sendEntryEmail({
     emailTo: order.contactEmail,
@@ -253,6 +268,9 @@ export async function notifyEntryOrderReceived(
     paragraphs: [
       'Potvrzujeme přijetí vaší přihlášky. Pořadatel ji nyní zpracuje.',
       'Tento e-mail slouží jako potvrzení o přijetí objednávky.',
+      ...(order.totalAmount === 0
+        ? ['Objednávka je zdarma. Platba není potřeba a objednávka je označena jako zaplacená.']
+        : []),
     ],
     details,
     payment: paymentDetails,
@@ -278,13 +296,30 @@ export async function notifyEntryOrderReceived(
 export async function notifyEntryOrderProcessed(
   order: EntryEmailOrder,
   event: EntryEmailEvent,
+  settlement?: { filename: string; content: Buffer } | null,
 ): Promise<void> {
   await sendEntryEmail({
     emailTo: order.contactEmail,
     recipientName: `${order.contactFirstname} ${order.contactLastname}`.trim(),
     subject: `OFeed – přihláška zpracována: ${event.name}`,
     preheader: `Vaše přihláška na závod ${event.name} byla zpracována.`,
-    paragraphs: ['Vaše přihláška byla pořadatelem zpracována a závodníci byli zařazeni do závodu.'],
+    paragraphs: [
+      'Vaše přihláška byla pořadatelem zpracována a závodníci byli zařazeni do závodu.',
+      ...(settlement === null
+        ? ['PDF vyúčtování se nepodařilo přiložit. Zkuste jej stáhnout v detailu přihlášky.']
+        : []),
+    ],
+    ...(settlement
+      ? {
+          attachments: [
+            {
+              filename: settlement.filename,
+              content: settlement.content.toString('base64'),
+              contentType: 'application/pdf',
+            },
+          ],
+        }
+      : {}),
     details: orderDetails(order, event),
     entryDetailUrl: entryDetailUrl(order, event),
   });

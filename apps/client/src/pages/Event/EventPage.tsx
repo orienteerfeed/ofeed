@@ -1,18 +1,19 @@
-import { notFound, useNavigate } from '@tanstack/react-router';
+import { Link, notFound, useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import {
-  Calendar,
+  ArrowLeft,
   ChartNoAxesCombined,
   ClipboardList,
   FileText,
   Loader2,
-  MapPin,
   MonitorUp,
   MoreHorizontal,
   Settings,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button, CountryFlag } from '../../components/atoms';
+import { EventShareQr } from '../../components/molecules/EventShareQr';
+import { OrisBadge } from '../../components/molecules/OrisBadge';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,66 +21,43 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../../components/ui/dropdown-menu';
+import { config } from '../../config';
 import { useAuth } from '../../hooks/useAuth';
 import { useEvent } from '../../hooks/useEvent';
-import { formatDateWithDay, getLocaleKey } from '../../lib/date';
+import {
+  formatDateWithDay,
+  formatStoredUtcTimeForTimezone,
+  getLocaleKey,
+} from '../../lib/date';
 import { buildBoardEventUrl } from '../../lib/paths/externalLinks';
 import PATHNAMES from '../../lib/paths/pathnames';
 import { MainPageLayout } from '../../templates/MainPageLayout';
 import { EventDetailTabs } from './EventDetailTabs';
+import { EventFavoritesProvider } from './EventFavoritesProvider';
+import type { Event } from '@/types/event';
 import { NotificationControlPanel } from './NotificationControlPanel';
 
 interface EventPageProps {
   eventId: string;
   tab?: string | undefined;
+  showFavorites?: boolean;
 }
 
-export const EventPage = ({ eventId, tab }: EventPageProps) => {
-  const { t, i18n } = useTranslation();
+export const EventPage = ({
+  eventId,
+  tab,
+  showFavorites = false,
+}: EventPageProps) => {
+  const { t } = useTranslation();
   const { event, loading, error } = useEvent(eventId);
-  const { user, isAuthenticated, isAdmin } = useAuth();
   const navigate = useNavigate();
-
-  console.log('Event ID:', eventId, 'Tab:', tab);
-
-  const hasEventOwnerAccess =
-    isAuthenticated &&
-    user &&
-    event &&
-    (user.id === event.authorId || isAdmin());
-
-  const handleSettingsClick = () => {
-    if (event) {
-      navigate(PATHNAMES.eventSettings(event.id));
-    }
-  };
-  const handleReportClick = () => {
-    if (event) {
-      navigate(PATHNAMES.eventReport(event.id));
-    }
-  };
-  const handleInsightsClick = () => {
-    if (event) navigate(PATHNAMES.eventInsights(event.id));
-  };
-  const handleEntriesClick = () => {
-    if (event) {
-      navigate(PATHNAMES.eventEntries(event.id));
-    }
-  };
-  const boardEventUrl = event ? buildBoardEventUrl(event.id) : null;
-  const handleBoardClick = () => {
-    if (!boardEventUrl) {
-      return;
-    }
-
-    window.open(boardEventUrl, '_blank', 'noopener,noreferrer');
-  };
 
   useEffect(() => {
     if (event && event.id !== eventId) {
       navigate({
         to: '/events/$eventId',
         params: { eventId: event.id },
+        search: previous => previous,
         replace: true,
       });
     }
@@ -89,11 +67,12 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
     return (
       <MainPageLayout t={t} pageName={t('Templates.Routes.Events')}>
         <div className="min-h-screen flex items-center justify-center">
-          <div className="flex flex-col items-center gap-4">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            <p className="text-muted-foreground">
-              {t('Pages.Event.Detail.Loading')}
-            </p>
+          <div role="status" className="flex flex-col items-center gap-4">
+            <Loader2
+              aria-hidden="true"
+              className="h-8 w-8 animate-spin text-ink-muted"
+            />
+            <p className="text-ink-muted">{t('Pages.Event.Detail.Loading')}</p>
           </div>
         </div>
       </MainPageLayout>
@@ -105,11 +84,11 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
     return (
       <MainPageLayout t={t} pageName={t('Templates.Routes.Events')}>
         <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h2 className="text-xl font-semibold text-destructive mb-2">
+          <div role="alert" className="text-center">
+            <h2 className="text-xl font-semibold text-error mb-2">
               {t('Pages.Event.Detail.ErrorTitle')}
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-ink-muted">
               {error.message || t('Pages.Event.Detail.ErrorDescription')}
             </p>
           </div>
@@ -124,94 +103,196 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
   }
 
   return (
+    <EventFavoritesProvider key={event.id} eventId={event.id}>
+      <EventPageContent event={event} tab={tab} showFavorites={showFavorites} />
+    </EventFavoritesProvider>
+  );
+};
+
+/** Public share URL, built the same way as the settings link card. */
+function buildEventShareUrl(event: Event): string {
+  return new URL(
+    config.PUBLIC_URL + PATHNAMES.eventDetail(event.slug || event.id).url,
+    config.PUBLIC_URL
+  ).toString();
+}
+
+function getStartTime(event: Event): string {
+  if (!event.date) return '';
+  const parsed = new Date(event.date);
+  if (Number.isNaN(parsed.getTime())) return '';
+  return formatStoredUtcTimeForTimezone(
+    parsed.toISOString().slice(11, 19),
+    event.date,
+    event.timezone || 'UTC'
+  ).slice(0, 5);
+}
+
+const actionButtonClass = 'h-9 px-3 text-[13px]';
+
+function EventPageContent({
+  event,
+  tab,
+  showFavorites,
+}: Omit<EventPageProps, 'eventId'> & { event: Event }) {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  // Favorites live in the results tab; `view=favorites` and the legacy
+  // `tab=favorites` open it there.
+  const openFavorites = !!showFavorites || tab === 'favorites';
+  const activeTab = openFavorites ? 'results' : tab;
+
+  const { user, isAuthenticated, isAdmin } = useAuth();
+  const hasEventOwnerAccess =
+    isAuthenticated && user && (user.id === event.authorId || isAdmin());
+
+  const handleSettingsClick = () => {
+    navigate(PATHNAMES.eventSettings(event.id));
+  };
+  const handleReportClick = () => {
+    navigate(PATHNAMES.eventReport(event.id));
+  };
+  const handleInsightsClick = () => {
+    navigate(PATHNAMES.eventInsights(event.id));
+  };
+  const handleEntriesClick = () => {
+    navigate(PATHNAMES.eventEntries(event.id));
+  };
+  const boardEventUrl = buildBoardEventUrl(event.id);
+  const handleBoardClick = () => {
+    if (!boardEventUrl) {
+      return;
+    }
+
+    window.open(boardEventUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const localeKey = getLocaleKey(i18n.language);
+  const startTime = getStartTime(event);
+  const disciplineLabel = event.discipline
+    ? t(`Pages.Event.Form.DisciplineOptions.${event.discipline}`, {
+        defaultValue: event.discipline,
+      })
+    : '';
+  const locationLabel = [event.location, event.country?.countryName]
+    .filter(Boolean)
+    .join(', ');
+  const subtitle = [
+    locationLabel,
+    disciplineLabel,
+    event.organizer
+      ? t('Pages.Event.Detail.OrganizedByName', { organizer: event.organizer })
+      : '',
+  ].filter(Boolean);
+
+  return (
     <MainPageLayout t={t} pageName={event.name}>
-      {/* Event Header - Clean design without hero image */}
-      <section className="container mx-auto px-4 pt-5 pb-4 sm:pt-8 sm:pb-6">
-        {/* Header row with metadata and settings button */}
-        <div className="flex justify-between items-start gap-3 mb-4">
-          {/* Event metadata */}
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 sm:items-start">
-            <CountryFlag
-              countryCode={event.country.countryCode}
-              className="h-5 w-7 shrink-0 shadow-md sm:h-6 sm:w-8"
-            />
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-tight text-muted-foreground sm:text-sm">
-              <div className="flex min-w-0 items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                <span className="font-mono whitespace-nowrap">
-                  {formatDateWithDay(event.date, getLocaleKey(i18n.language))}
+      <section
+        aria-labelledby="event-title"
+        data-event-header
+        className="container mx-auto px-4 pt-3 pb-3 sm:pt-7 sm:pb-5"
+      >
+        <div className="flex items-start gap-2 sm:items-end sm:gap-6">
+          <Link
+            to="/"
+            aria-label={t('Back', { ns: 'common' })}
+            className="-ml-2 inline-flex size-9 shrink-0 items-center justify-center rounded-md text-ink hover:bg-sunk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:hidden"
+          >
+            <ArrowLeft aria-hidden="true" className="size-5" />
+          </Link>
+          <div className="flex min-w-0 flex-1 flex-col gap-1 sm:gap-2">
+            <div className="order-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:order-1">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted tabular-nums sm:text-sm">
+                <CountryFlag
+                  countryCode={event.country.countryCode}
+                  className="h-3 w-4 shrink-0 rounded-[2px]"
+                />
+                <span className="first-letter:uppercase">
+                  {formatDateWithDay(event.date, localeKey)}
                 </span>
-              </div>
-              <div className="flex min-w-0 items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                <span className="min-w-0 truncate">
-                  {event.location}, {event.country.countryName}
-                </span>
-              </div>
+                {startTime && (
+                  <span>
+                    {'· '}
+                    {t('Pages.Event.Detail.StartAt', { time: startTime })}
+                  </span>
+                )}
+              </span>
+              <span className="flex items-center gap-2">
+                <EventShareQr
+                  url={buildEventShareUrl(event)}
+                  fileName={`ofeed-${event.slug || event.id}-qr`}
+                />
+                {event.externalSource === 'ORIS' && (
+                  <OrisBadge externalEventId={event.externalEventId} />
+                )}
+              </span>
             </div>
+            <h1
+              id="event-title"
+              className="order-1 text-lg leading-tight font-bold tracking-tight text-ink sm:order-2 sm:text-4xl"
+            >
+              {event.name}
+            </h1>
+            {subtitle.length > 0 && (
+              <p className="order-3 text-xs text-ink-muted sm:text-base">
+                {subtitle.join(' · ')}
+              </p>
+            )}
           </div>
-          <div className="hidden shrink-0 items-center gap-2 sm:inline-flex sm:gap-3">
+          <div
+            role="group"
+            aria-label={t('Pages.Event.Detail.Actions')}
+            className="hidden max-w-[62%] flex-wrap items-center justify-end gap-2 sm:flex"
+          >
             <NotificationControlPanel />
             {boardEventUrl && (
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleBoardClick}
-                className="flex items-center gap-2"
+                className={actionButtonClass}
               >
-                <MonitorUp className="w-4 h-4" />
-                <span className="hidden sm:block">
-                  {t('Pages.Event.Detail.OpenBoard')}
-                </span>
+                <MonitorUp aria-hidden="true" />
+                {t('Pages.Event.Detail.OpenBoard')}
               </Button>
             )}
-            {/* Settings button for event owner or admin */}
             {hasEventOwnerAccess && (
               <>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleReportClick}
-                  className="flex items-center gap-2"
+                  className={actionButtonClass}
                 >
-                  <FileText className="w-4 h-4" />
-                  <span className="hidden sm:block">
-                    {t('Pages.Event.Detail.Report')}
-                  </span>
+                  <FileText aria-hidden="true" />
+                  {t('Pages.Event.Detail.Report')}
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleInsightsClick}
-                  className="flex items-center gap-2"
-                  aria-label={t('Pages.Insights.Title')}
+                  className={actionButtonClass}
                 >
-                  <ChartNoAxesCombined className="h-4 w-4" />
-                  <span className="hidden sm:block">
-                    {t('Pages.Insights.Title')}
-                  </span>
+                  <ChartNoAxesCombined aria-hidden="true" />
+                  {t('Pages.Insights.Title')}
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleEntriesClick}
-                  className="flex items-center gap-2"
+                  className={actionButtonClass}
                 >
-                  <ClipboardList className="w-4 h-4" />
-                  <span className="hidden sm:block">
-                    {t('Pages.Event.Detail.EntriesManage')}
-                  </span>
+                  <ClipboardList aria-hidden="true" />
+                  {t('Pages.Event.Detail.EntriesManage')}
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleSettingsClick}
-                  className="flex items-center gap-2"
+                  className={actionButtonClass}
                 >
-                  <Settings className="w-4 h-4" />
-                  <span className="hidden sm:block">
-                    {t('Settings', { ns: 'common' })}
-                  </span>
+                  <Settings aria-hidden="true" />
+                  {t('Settings', { ns: 'common' })}
                 </Button>
               </>
             )}
@@ -220,18 +301,18 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 w-8 p-0"
+                  variant="ghost"
+                  size="icon"
+                  className="-mr-2"
                   aria-label={t('OpenMenu', {
                     ns: 'common',
                     defaultValue: 'Open menu',
                   })}
                 >
-                  <MoreHorizontal className="h-4 w-4" />
+                  <MoreHorizontal aria-hidden="true" className="size-5" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuContent align="end" className="w-56">
                 <div className="flex px-2 py-1.5">
                   <NotificationControlPanel />
                 </div>
@@ -240,26 +321,29 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
                 )}
                 {boardEventUrl && (
                   <DropdownMenuItem onSelect={handleBoardClick}>
-                    <MonitorUp className="h-4 w-4" />
+                    <MonitorUp aria-hidden="true" className="h-4 w-4" />
                     {t('Pages.Event.Detail.OpenBoard')}
                   </DropdownMenuItem>
                 )}
                 {hasEventOwnerAccess && (
                   <>
                     <DropdownMenuItem onSelect={handleReportClick}>
-                      <FileText className="h-4 w-4" />
+                      <FileText aria-hidden="true" className="h-4 w-4" />
                       {t('Pages.Event.Detail.Report')}
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={handleInsightsClick}>
-                      <ChartNoAxesCombined className="h-4 w-4" />
+                      <ChartNoAxesCombined
+                        aria-hidden="true"
+                        className="h-4 w-4"
+                      />
                       {t('Pages.Insights.Title')}
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={handleEntriesClick}>
-                      <ClipboardList className="h-4 w-4" />
+                      <ClipboardList aria-hidden="true" className="h-4 w-4" />
                       {t('Pages.Event.Detail.EntriesManage')}
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={handleSettingsClick}>
-                      <Settings className="h-4 w-4" />
+                      <Settings aria-hidden="true" className="h-4 w-4" />
                       {t('Settings', { ns: 'common' })}
                     </DropdownMenuItem>
                   </>
@@ -268,55 +352,16 @@ export const EventPage = ({ eventId, tab }: EventPageProps) => {
             </DropdownMenu>
           </div>
         </div>
-
-        {/* Event title and organizer */}
-        <div className="mb-6 sm:mb-8">
-          <h1 className="mb-2 text-2xl font-bold leading-tight sm:text-3xl md:text-4xl">
-            {event.name}
-          </h1>
-          {event.organizer && (
-            <p className="text-base text-muted-foreground sm:text-lg">
-              {t('Pages.Event.OrganizedBy')}: {event.organizer}
-            </p>
-          )}
-        </div>
-
-        {/* Event Stats */}
-        {/* TODO: refactor needed
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <div className="text-2xl font-bold text-primary">
-              {event.classes?.length || 0}
-            </div>
-            <div className="text-sm text-muted-foreground">
-              {t('Pages.Event.Classes')}
-            </div>
-          </div>
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <div className="text-2xl font-bold text-primary">
-              {event.published ? 'Published' : 'Draft'}
-            </div>
-            <div className="text-sm text-muted-foreground">Status</div>
-          </div>
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <div className="text-2xl font-bold text-primary">
-              {event.relay ? 'Relay' : 'Individual'}
-            </div>
-            <div className="text-sm text-muted-foreground">Format</div>
-          </div>
-          <div className="text-center p-4 bg-muted rounded-lg">
-            <div className="text-2xl font-bold text-primary">
-              {event.ranking || 'N/A'}
-            </div>
-            <div className="text-sm text-muted-foreground">Ranking</div>
-          </div>
-        </div> */}
       </section>
 
-      {/* Event Detail Tabs */}
       <section className="container mx-auto px-4 pb-8">
-        <EventDetailTabs t={t} event={event} defaultTab={tab} />
+        <EventDetailTabs
+          t={t}
+          event={event}
+          defaultTab={activeTab}
+          resultsViewMode={openFavorites ? 'favorites' : undefined}
+        />
       </section>
     </MainPageLayout>
   );
-};
+}

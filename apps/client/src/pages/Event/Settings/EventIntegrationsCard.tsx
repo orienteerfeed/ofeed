@@ -32,6 +32,7 @@ import type { ComponentType, RefObject } from 'react';
 import { useRef, useState } from 'react';
 import { Button, Testing } from '../../../components/atoms';
 import { Alert } from '../../../components/organisms';
+import { PRINT_FONT_FAMILY, PRINT_PALETTE } from '@/lib/print-palette';
 import type { MeosEventBinding } from '../../../types/event';
 import { toast } from '../../../utils';
 
@@ -88,7 +89,7 @@ interface QrTabPanelProps {
   projectIcon?: ComponentType<{ className?: string }>;
 }
 
-const panelClassName = 'rounded-lg border bg-card p-6 shadow-sm';
+const panelClassName = 'rounded-xl border border-line bg-raised p-6';
 
 const ProjectLink = ({
   url,
@@ -104,7 +105,7 @@ const ProjectLink = ({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors duration-150"
+      className="group inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink transition-colors duration-150"
     >
       <Icon className="h-3.5 w-3.5 shrink-0" />
       <span>{label}</span>
@@ -148,10 +149,11 @@ const QrTabPanel = ({
   return (
     <div className={panelClassName}>
       <div className="space-y-2 mb-6">
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="text-sm text-ink-muted">{description}</p>
       </div>
       <div className="flex justify-center">
-        <div className="p-2 rounded-xl bg-white">
+        {/* White backing keeps the QR code scannable in dark mode. */}
+        <div className="rounded-xl bg-white p-2">
           <QRCodeCanvas
             value={deepLink}
             size={codeSize}
@@ -303,7 +305,9 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
   const quickEventCredentialsLink = quickEventLinkUrl.toString();
   const codeSize = 256;
   const errorCorrectionLevel = 'Q' as const;
-  const qrBackgroundColor = '#ffffff';
+  // QR codes need a white quiet zone and black modules to stay scannable
+  // in both themes, so they use the print palette instead of theme tokens.
+  const qrBackgroundColor = PRINT_PALETTE.paper;
 
   const handleShare = async (
     ref: React.RefObject<HTMLCanvasElement | null>,
@@ -326,10 +330,10 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
         offscreenCanvas.height =
           canvas.height + padding * 2 + border * 2 + textHeight;
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = PRINT_PALETTE.paper;
         ctx.fillRect(0, 0, offscreenCanvas.width, offscreenCanvas.height);
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = PRINT_PALETTE.paper;
         ctx.fillRect(
           padding,
           padding,
@@ -339,8 +343,8 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
 
         ctx.drawImage(canvas, padding + border, padding + border);
 
-        ctx.fillStyle = '#000000';
-        ctx.font = '14px Arial';
+        ctx.fillStyle = PRINT_PALETTE.ink;
+        ctx.font = `14px ${PRINT_FONT_FAMILY}`;
         ctx.textAlign = 'center';
 
         let truncatedEventName = eventName;
@@ -378,7 +382,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
         console.error('Error sharing QR code:', error);
       }
     } else {
-      alert('Web Share API is not supported in your browser.');
+      alert(t('Pages.Event.Settings.ShareUnsupported'));
     }
   };
 
@@ -404,13 +408,13 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
       printWindow.document.write(`
         <html>
           <head>
-            <title>Print QR Code</title>
+            <title>${t('Pages.Event.Integration.Card.PrintQrCode')}</title>
             <style>
               body {
-                font-family: Arial, sans-serif;
+                font-family: ${PRINT_FONT_FAMILY};
                 margin: 20px;
                 padding: 0;
-                color: #333;
+                color: ${PRINT_PALETTE.ink};
                 line-height: 1.6;
               }
               .container {
@@ -425,7 +429,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
               .subheader {
                 font-size: 18px;
                 margin-bottom: 20px;
-                color: #555;
+                color: ${PRINT_PALETTE.inkMuted};
               }
               .qr-code {
                 margin: 20px auto;
@@ -446,7 +450,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
               .footer {
                 margin-top: 20px;
                 font-size: 14px;
-                color: #777;
+                color: ${PRINT_PALETTE.inkMuted};
               }
             </style>
           </head>
@@ -459,7 +463,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                 'Pages.Event.Integration.PrintWindow.Subheader',
                 { appName }
               )}</div>
-              <img src="${dataUrl}" class="qr-code" alt="QR Code" />
+              <img src="${dataUrl}" class="qr-code" alt="${t('Pages.Event.Link.PrintWindow.EventQR')}" />
               <div class="details">
                 <span><strong>${t(
                   'Pages.Event.Integration.Card.EventName'
@@ -546,9 +550,9 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
   };
 
   return (
-    <Card className="w-full">
+    <Card className="w-full rounded-xl border-line bg-raised">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl font-bold">
+        <CardTitle className="text-xl font-bold tracking-tight">
           {t('Pages.Event.Integration.Card.Title')}
         </CardTitle>
         <CardDescription>
@@ -608,9 +612,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                 errorCorrectionLevel={errorCorrectionLevel}
                 qrBackgroundColor={qrBackgroundColor}
                 projectUrl="https://stigning.se/checklist/news.html"
-                projectLinkLabel={t(
-                  'Pages.Event.Integration.Card.ViewProject'
-                )}
+                projectLinkLabel={t('Pages.Event.Integration.Card.ViewProject')}
                 projectIcon={Globe}
               />
             </TabsContent>
@@ -618,7 +620,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
             <TabsContent value="quickevent" className="space-y-4">
               <div className={panelClassName}>
                 <div className="space-y-2 mb-6">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-ink-muted">
                     {t(
                       'Pages.Event.Integration.Card.Tabs.QuickEvent.Description'
                     )}
@@ -630,7 +632,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                         'Pages.Event.Integration.Card.Tabs.QuickEvent.ExportInterval'
                       )}
                     </Label>
-                    <p className="text-sm text-muted-foreground">60 s</p>
+                    <p className="text-sm tabular-nums text-ink-muted">60 s</p>
                   </div>
 
                   <div className="flex justify-between items-center gap-2">
@@ -638,7 +640,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                       {t('Pages.Event.Integration.Card.ApiBaseUrl')}
                     </Label>
                     <div className="flex items-center gap-2">
-                      <p className="text-sm text-muted-foreground truncate max-w-[200px]">
+                      <p className="text-sm text-ink-muted truncate max-w-[200px]">
                         {config.BASE_API_URL}
                       </p>
                       <Button
@@ -654,7 +656,9 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                         className="h-6 w-6 p-0 shrink-0"
                       >
                         <Copy className="h-3 w-3" />
-                        <span className="sr-only">Copy API base URL</span>
+                        <span className="sr-only">
+                          {t('Pages.Event.Integration.Card.CopyApiBaseUrl')}
+                        </span>
                       </Button>
                     </div>
                   </div>
@@ -664,7 +668,9 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                       {t('Pages.Event.Integration.Card.EventId')}
                     </Label>
                     <div className="flex items-center gap-2">
-                      <p className="text-sm text-muted-foreground">{eventId}</p>
+                      <p className="text-sm tabular-nums text-ink-muted">
+                        {eventId}
+                      </p>
                       <Button
                         type="button"
                         onClick={() =>
@@ -678,7 +684,9 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                         className="h-6 w-6 p-0 shrink-0"
                       >
                         <Copy className="h-3 w-3" />
-                        <span className="sr-only">Copy event ID</span>
+                        <span className="sr-only">
+                          {t('Pages.Event.Integration.Card.CopyEventId')}
+                        </span>
                       </Button>
                     </div>
                   </div>
@@ -717,8 +725,8 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                           )}
                           <span className="sr-only">
                             {passwordVisible
-                              ? 'Hide password'
-                              : 'Show password'}
+                              ? t('Pages.Event.Integration.Card.HidePassword')
+                              : t('Pages.Event.Integration.Card.ShowPassword')}
                           </span>
                         </Button>
                       </div>
@@ -787,9 +795,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                 errorCorrectionLevel={errorCorrectionLevel}
                 qrBackgroundColor={qrBackgroundColor}
                 projectUrl="https://github.com/orienteerfeed/ofeed-sidroid-connector"
-                projectLinkLabel={t(
-                  'Pages.Event.Integration.Card.ViewProject'
-                )}
+                projectLinkLabel={t('Pages.Event.Integration.Card.ViewProject')}
                 projectIcon={Github}
               />
             </TabsContent>
@@ -798,7 +804,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
               <div className={panelClassName}>
                 <div className="space-y-2 mb-4">
                   <Testing />
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-ink-muted">
                     {t('Pages.Event.Integration.Card.Tabs.MeOS.Description')}
                   </p>
 
@@ -806,12 +812,10 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                     <>
                       <div className="flex justify-between items-center gap-2">
                         <Label className="text-sm font-medium shrink-0">
-                          {t(
-                            'Pages.Event.Integration.Card.Tabs.MeOS.MopUrl'
-                          )}
+                          {t('Pages.Event.Integration.Card.Tabs.MeOS.MopUrl')}
                         </Label>
                         <div className="flex items-center gap-2">
-                          <p className="text-sm text-muted-foreground truncate max-w-[200px]">
+                          <p className="text-sm text-ink-muted truncate max-w-[200px]">
                             {meosUploadEndpoint}
                           </p>
                           <Button
@@ -841,7 +845,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                           {t('Pages.Event.Integration.Card.Tabs.MeOS.MipUrl')}
                         </Label>
                         <div className="flex items-center gap-2">
-                          <p className="text-sm text-muted-foreground truncate max-w-[200px]">
+                          <p className="text-sm text-ink-muted truncate max-w-[200px]">
                             {meosMipEndpoint}
                           </p>
                           <Button
@@ -895,8 +899,12 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                               )}
                               <span className="sr-only">
                                 {passwordVisible
-                                  ? 'Hide password'
-                                  : 'Show password'}
+                                  ? t(
+                                      'Pages.Event.Integration.Card.HidePassword'
+                                    )
+                                  : t(
+                                      'Pages.Event.Integration.Card.ShowPassword'
+                                    )}
                               </span>
                             </Button>
                           </div>
@@ -937,7 +945,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                                 'Pages.Event.Integration.Card.Tabs.MeOS.CompetitionId'
                               )}
                             </Label>
-                            <span className="text-sm text-muted-foreground font-mono">
+                            <span className="text-sm tabular-nums text-ink-muted">
                               {binding.id}
                             </span>
                             <Button
@@ -972,6 +980,9 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                             title={t(
                               'Pages.Event.Integration.Card.Tabs.MeOS.DeleteBinding'
                             )}
+                            aria-label={t(
+                              'Pages.Event.Integration.Card.Tabs.MeOS.DeleteBinding'
+                            )}
                           >
                             {deletingBinding ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
@@ -983,7 +994,7 @@ export const EventIntegrationsCard: React.FC<EventIntegrationsCardProps> = ({
                       ))}
                     </>
                   ) : (
-                    <p className="text-sm text-muted-foreground italic">
+                    <p className="text-sm text-ink-muted italic">
                       {t('Pages.Event.Integration.Card.Tabs.MeOS.NoBinding')}
                     </p>
                   )}

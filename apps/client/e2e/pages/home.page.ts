@@ -1,5 +1,15 @@
 import type { Page } from '@playwright/test';
 
+/** Event discovery tabs (cs labels; specs run the app with `mockApi`). */
+export const HOME_TABS = {
+  OVERVIEW: 'Přehled',
+  UPCOMING: 'Plánované',
+  RECENT: 'Nedávné',
+  ALL: 'Všechny',
+} as const;
+
+export type HomeTab = keyof typeof HOME_TABS;
+
 export class HomePage {
   constructor(private page: Page) {}
 
@@ -7,24 +17,31 @@ export class HomePage {
     await this.page.goto('/');
   }
 
-  getTab(name: 'ALL' | 'TODAY' | 'UPCOMING' | 'RECENT') {
-    return this.page.getByRole('tab', { name: new RegExp(name, 'i') });
+  getClaim() {
+    return this.page.getByRole('heading', { level: 1 });
   }
 
-  getEventRows() {
-    return this.page.locator('[data-testid="event-row"]');
+  getEventsSection() {
+    return this.page.getByRole('region', { name: 'Akce', exact: true });
   }
 
-  getEventList() {
-    return this.page.locator('table, [role="table"], ul[class*="event"]').first();
+  getTab(name: HomeTab) {
+    return this.getEventsSection().getByRole('tab', {
+      name: HOME_TABS[name],
+      exact: true,
+    });
   }
 
-  async switchTab(name: 'ALL' | 'TODAY' | 'UPCOMING' | 'RECENT') {
+  getEventCards() {
+    return this.page.getByTestId('event-card');
+  }
+
+  async switchTab(name: HomeTab) {
     await this.getTab(name).click();
   }
 
   getNavbar() {
-    return this.page.locator('header');
+    return this.page.locator('header[data-navbar]');
   }
 
   getSearchDialog() {

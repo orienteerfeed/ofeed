@@ -1,3 +1,7 @@
+import { ValidationError } from '../../exceptions/index.js';
+import { CourseDefinitionError } from '../course/course-definition.source.js';
+import { registerUploadSource } from '../live-status/live-status.external.js';
+import type { LiveMetrics } from '@repo/shared';
 import { z } from '@hono/zod-openapi';
 import { DOMParser } from '@xmldom/xmldom';
 import { isRelayDiscipline } from '../../utils/relay.js';
@@ -48,6 +52,10 @@ import {
 } from './upload.split.js';
 import { getXsdSchema } from './upload.xsd-cache.js';
 import {
+  readClassStartFields,
+  rememberClassExtensionNamespaces,
+} from './upload.start-extensions.js';
+import {
   ImportSourceType,
   computeRawHash,
   detectXmlRootElement,
@@ -75,6 +83,7 @@ type UploadedFile = MultipartFile;
 type UploadLogLevel = 'info' | 'warn' | 'error';
 type CompressionType = 'none' | 'gzip' | 'zlib' | 'deflate' | 'unknown';
 type UploadContext = {
+  req?: { header: (name: string) => string | undefined };
   get: <K extends keyof AppBindings['Variables']>(key: K) => AppBindings['Variables'][K];
   json: (body: unknown, status?: number) => Response;
 };
@@ -158,7 +167,9 @@ async function parseXml(buffer: Buffer): Promise<Record<string, unknown>> {
    * If successful, it calls the callback function with null as the first parameter and iofXml3 as the second parameter.
    * If an error occurs, it logs it to the console and calls the callback function with err as its only parameter.  */
   try {
-    return await parser.parseStringPromise(buffer.toString('utf-8').replace(/^﻿/, ''));
+    const parsed = await parser.parseStringPromise(buffer.toString('utf-8').replace(/^﻿/, ''));
+    if (parsed && typeof parsed === 'object') rememberClassExtensionNamespaces(parsed);
+    return parsed;
   } catch (err: unknown) {
     console.error(err);
     const message = err instanceof Error ? err.message : 'Unknown parse error';
@@ -306,24 +317,6 @@ function hasOwnProperty(record: object | null | undefined, property: string): bo
 }
 
 /**
- * Extensions children live in a non-IOF namespace (the IOF XSD requires it), so
- * producers may either declare it inline (`<StartMode xmlns="...">`) or bind a
- * prefix on the root and use it here (`<qe:StartMode>`). xml2js keeps the raw
- * qualified name as the key, so strip the prefix to read both forms. Use the
- * same normalization for StartWindow children and field-presence checks.
- */
-function getClassStartExtensionRecord(extensions: unknown): Record<string, unknown> | null {
-  const ext = Array.isArray(extensions) ? extensions[0] : extensions;
-  if (!ext || typeof ext !== 'object') return null;
-  return Object.fromEntries(
-    Object.entries(ext as Record<string, unknown>).map(([key, value]) => [
-      key.replace(/^[^:]+:/, ''),
-      value,
-    ]),
-  );
-}
-
-/**
  * Parses an IOF `<Class><Extensions>` block for the OrienteerFeed start-mode
  * override and optional start window. Returns nulls when the extension or its
  * fields are absent. Exported for direct unit testing without Prisma.
@@ -336,20 +329,19 @@ export function parseClassStartExtension(
   startWindowFrom: Date | null;
   startWindowTo: Date | null;
 } {
-  const record = getClassStartExtensionRecord(extensions);
-  if (!record) {
-    return { startMode: null, startWindowFrom: null, startWindowTo: null };
-  }
-  const startMode = toStartMode(getIofTextValue(record.StartMode));
-  const window = getClassStartExtensionRecord(record.StartWindow);
+  return parseStartFields(readClassStartFields(extensions), timeZone);
+}
+
+function parseStartFields(fields: ReturnType<typeof readClassStartFields>, timeZone: string) {
   return {
-    startMode,
-    startWindowFrom: getIofDateTime(window?.StartTime, timeZone) ?? null,
-    startWindowTo: getIofDateTime(window?.EndTime, timeZone) ?? null,
+    startMode: toStartMode(getIofTextValue(fields.StartMode)),
+    startWindowFrom: getIofDateTime(fields.StartWindow?.StartTime, timeZone) ?? null,
+    startWindowTo: getIofDateTime(fields.StartWindow?.EndTime, timeZone) ?? null,
   };
 }
 
 type ClassListEntry = {
+  courseImportExternalId?: string | null;
   id: number;
   externalId: string | null;
   name: string;
@@ -368,6 +360,7 @@ async function getClassLists(eventId: string): Promise<ClassListEntry[]> {
       select: {
         id: true,
         externalId: true,
+        courseImportExternalId: true,
         name: true,
         sex: true,
         maxNumberOfCompetitors: true,
@@ -398,7 +391,10 @@ function findExistingClass(
   dbClassLists: ClassListEntry[],
 ): ClassListEntry | undefined {
   if (sourceClassId) {
-    return dbClassLists.find((cls) => cls.externalId === sourceClassId);
+    return (
+      dbClassLists.find((cls) => cls.externalId === sourceClassId) ??
+      dbClassLists.find((cls) => cls.courseImportExternalId === sourceClassId)
+    );
   }
   return dbClassLists.find((cls) => cls.name === className);
 }
@@ -428,10 +424,13 @@ async function upsertClass(
   eventTimeZone: string,
   additionalData: Record<string, unknown> = {},
   options: { derivedMaxNumberOfCompetitors?: number } = {},
+  db: Pick<Prisma.TransactionClient, 'class'> = prisma,
 ): Promise<number> {
   const sourceClassId = classDetails.Id?.shift() ?? null;
   const className = classDetails.Name.shift() ?? sourceClassId ?? '';
   const existingClass = findExistingClass(sourceClassId, className, dbClassLists);
+  // Start lists and results reuse the API-defined category without changing its settings.
+  if (existingClass?.courseImportExternalId) return existingClass.id;
 
   const classSex = toSex(classDetails.ATTR?.sex, inferClassSex(className));
   const classAttr = classDetails.ATTR ?? {};
@@ -451,15 +450,12 @@ async function upsertClass(
     ? incomingResultListMode
     : (existingClass?.resultListMode ?? null);
 
-  const extensionRecord = getClassStartExtensionRecord(classDetails.Extensions);
-  const startWindowRecord = getClassStartExtensionRecord(extensionRecord?.StartWindow);
+  const extensionRecord = readClassStartFields(classDetails.Extensions);
+  const startWindowRecord = extensionRecord.StartWindow;
   const hasStartModeExtension = hasOwnProperty(extensionRecord, 'StartMode');
   const hasStartWindowFrom = hasOwnProperty(startWindowRecord, 'StartTime');
   const hasStartWindowTo = hasOwnProperty(startWindowRecord, 'EndTime');
-  const parsedClassStartExtension = parseClassStartExtension(
-    classDetails.Extensions,
-    eventTimeZone,
-  );
+  const parsedClassStartExtension = parseStartFields(extensionRecord, eventTimeZone);
   const startMode = hasStartModeExtension
     ? parsedClassStartExtension.startMode
     : (existingClass?.startMode ?? null);
@@ -471,7 +467,19 @@ async function upsertClass(
     : (existingClass?.startWindowTo ?? null);
 
   if (!existingClass) {
-    const dbClassInsert = await prisma.class.create({
+    if (
+      dbClassLists.some(
+        (c) =>
+          c.courseImportExternalId &&
+          c.name.trim().toLowerCase() === className.trim().toLowerCase(),
+      )
+    ) {
+      throw new CourseDefinitionError(
+        409,
+        `Category ${className} has a different external ID. Reuse its configured IOF ID.`,
+      );
+    }
+    const dbClassInsert = await db.class.create({
       data: {
         eventId: eventId,
         externalId: sourceClassId,
@@ -507,7 +515,7 @@ async function upsertClass(
     return existingClass.id;
   }
 
-  await prisma.class.update({
+  await db.class.update({
     where: { id: existingClass.id },
     data: {
       name: className,
@@ -812,9 +820,7 @@ async function processClassStarts(
       if (isRelayDiscipline(dbResponseEvent.discipline)) {
         const firstCourseEl =
           (classStart.TeamStart as Array<Record<string, any>> | undefined)?.[0]
-            ?.TeamMemberStart?.[0]
-            ?.Start?.[0]
-            ?.Course?.[0] ?? null;
+            ?.TeamMemberStart?.[0]?.Start?.[0]?.Course?.[0] ?? null;
         if (firstCourseEl) {
           relayCourseId = await upsertEmbeddedCourse(eventId, firstCourseEl);
         }
@@ -975,9 +981,7 @@ async function processClassResults(
       if (isRelayDiscipline(dbResponseEvent.discipline)) {
         const firstCourseEl =
           (classResult.TeamResult as Array<Record<string, any>> | undefined)?.[0]
-            ?.TeamMemberResult?.[0]
-            ?.Result?.[0]
-            ?.Course?.[0] ?? null;
+            ?.TeamMemberResult?.[0]?.Result?.[0]?.Course?.[0] ?? null;
         if (firstCourseEl) {
           relayCourseId = await upsertEmbeddedCourse(eventId, firstCourseEl);
         }
@@ -1106,6 +1110,42 @@ async function processClassResults(
   return [...updatedClasses];
 }
 
+/** Observe successful imports without changing their responses. */
+async function noteSuccessfulApplicationUpload(
+  c: UploadContext,
+  eventId: string,
+  creator?: string | null,
+  rawHash?: string,
+  metrics?: LiveMetrics,
+) {
+  try {
+    const auth = c.get('authContext');
+    if (!auth?.isAuthenticated || auth.type !== 'eventBasic' || auth.eventId !== eventId) return;
+    const sourceType = c.req?.header('X-OFeed-Source-Type');
+    if (!creator && !sourceType && rawHash)
+      creator = (
+        await prisma.eventImportState.findFirst({
+          where: { eventId, rawHash, sourceType: 'IOF_XML' },
+          select: { creator: true },
+        })
+      )?.creator;
+    await registerUploadSource(
+      prisma,
+      auth,
+      eventId,
+      creator,
+      sourceType,
+      c.req?.header('X-OFeed-Source-Id'),
+      metrics,
+    );
+  } catch (error) {
+    logUploadEvent(c, 'warn', 'Successful upload: auxiliary device registration failed', {
+      eventId,
+      error: error instanceof Error ? { name: error.name, message: error.message } : String(error),
+    });
+  }
+}
+
 /**
  * Handles the upload of IOF XML files.
  *
@@ -1218,8 +1258,14 @@ async function handleIofXmlUpload(
   }
 
   // Early return: skip identical re-uploads before expensive XML parsing
-  const rawHash = computeRawHash(xmlBuffer);
   const detectedPayloadType = detectXmlRootElement(xmlBuffer);
+  // Files imported before coordinate support must be accepted once again,
+  // even when identical bytes already have an import state.
+  const hashInput =
+    detectedPayloadType === 'CourseData'
+      ? Buffer.concat([Buffer.from('ofeed-course-positions-v1\0'), xmlBuffer])
+      : xmlBuffer;
+  const rawHash = computeRawHash(hashInput);
 
   if (detectedPayloadType !== null && isIofPayloadType(detectedPayloadType)) {
     const isIdentical = await findImportStateByHash(
@@ -1236,6 +1282,11 @@ async function handleIofXmlUpload(
         stage: 'skipped-identical',
         rawHash,
         detectedPayloadType,
+      });
+      await noteSuccessfulApplicationUpload(c, eventId, undefined, rawHash, {
+        uploadState: 'skipped',
+        uploadBytes: file.size,
+        uploadCompletedAt: new Date().toISOString(),
       });
       return c.json(
         success('OK', { data: 'Skipped: identical upload already processed', skipped: true }, 200),
@@ -1404,118 +1455,62 @@ async function handleIofXmlUpload(
             });
           }
         } else if (type.jsonKey === 'CourseData') {
-          // Process CourseData
-          let dbClassLists: ClassListEntry[];
-          try {
-            dbClassLists = await prisma.class.findMany({
-              where: { eventId: eventId },
-              select: {
-                id: true,
-                externalId: true,
-                name: true,
-                sex: true,
-                maxNumberOfCompetitors: true,
-                resultListMode: true,
-                startMode: true,
-                startWindowFrom: true,
-                startWindowTo: true,
-              },
-            });
-          } catch (err) {
-            logUploadEvent(c, 'error', 'IOF upload failed while loading classes for course data', {
-              ...uploadDetails,
-              success: false,
-              stage: 'course-data-load-classes',
-              reason: err instanceof Error ? err.message : 'Unable to load classes',
-            });
-            return;
-          }
-
           const courseData = iofXml3.CourseData.RaceCourseData[0].Course;
-          logUploadEvent(c, 'info', 'IOF upload processing CourseData', {
-            ...uploadDetails,
-            success: false,
-            stage: 'processing-course-data',
-            courseCount: Array.isArray(courseData) ? courseData.length : 0,
-          });
-          await Promise.all(
-            courseData.map(async (course) => {
-              const assignment = Array.isArray(course.ClassAssignment)
-                ? course.ClassAssignment[0]
-                : null;
-              const legNumber = assignment?.Leg ? getIofIntegerValue(assignment.Leg) : null;
-              const length = getIofIntegerValue(course.Length);
-              const climb = getIofIntegerValue(course.Climb);
-
-              // Per-leg course: ClassAssignment carries a Leg number and class name.
-              // Pass course metrics so the class row carries at least the last
-              // processed leg's length/climb (importCourseDataXml below sets the
-              // definitive Class.courseId linkage for full CourseData uploads).
-              if (legNumber != null && assignment) {
-                const className: string =
-                  (Array.isArray(assignment.ClassName) ? assignment.ClassName[0] : null) ??
-                  (Array.isArray(assignment.ClassShortName)
-                    ? assignment.ClassShortName[0]
-                    : null) ??
-                  course.Name[0];
-                const classDetails = { Name: [className], Id: [], ATTR: {} };
-                const additionalData = {
-                  ...normalizeCourseMetrics({
-                    length,
-                    climb,
-                    controlsCount: Array.isArray(course.CourseControl)
-                      ? course.CourseControl.length - 2
-                      : null,
-                  }),
-                };
-                await upsertClass(
-                  eventId,
-                  classDetails,
-                  dbClassLists,
-                  dbResponseEvent.timezone ?? 'UTC',
-                  additionalData,
-                );
-                return;
-              }
-
-              // Standard (non-relay) course: update the class-level length/climb
-              const classDetails = {
-                Name: [course.Name[0]],
-                Id: [],
-                ATTR: {},
-              };
-              const additionalData = {
-                ...normalizeCourseMetrics({
-                  length,
-                  climb,
-                  controlsCount: Array.isArray(course.CourseControl)
-                    ? course.CourseControl.length - 2
-                    : null,
-                }),
-              };
-
-              await upsertClass(
-                eventId,
-                classDetails,
-                dbClassLists,
-                dbResponseEvent.timezone ?? 'UTC',
-                additionalData,
-              );
-            }),
-          );
-          logUploadEvent(c, 'info', 'IOF upload CourseData processed', {
-            ...uploadDetails,
-            success: false,
-            stage: 'processed-course-data',
-            courseCount: Array.isArray(courseData) ? courseData.length : 0,
-          });
-
-          // Populate the dedicated course-data tables (Control / Course /
-          // CourseControl / CourseMap) and Class.courseId assignments. Manually
-          // managed Control.radio flags are preserved across reimports.
           const courseImportResult = await importCourseDataXml(
             eventId,
             xmlBuffer.toString('utf-8'),
+            {
+              prepareClasses: async (tx) => {
+                const classSelect = {
+                  id: true,
+                  externalId: true,
+                  name: true,
+                  sex: true,
+                  courseImportExternalId: true,
+                  maxNumberOfCompetitors: true,
+                  resultListMode: true,
+                  startMode: true,
+                  startWindowFrom: true,
+                  startWindowTo: true,
+                } as const;
+                const classes = await tx.class.findMany({
+                  where: { eventId },
+                  select: classSelect,
+                });
+                for (const course of courseData) {
+                  const assignment = Array.isArray(course.ClassAssignment)
+                    ? course.ClassAssignment[0]
+                    : null;
+                  const legNumber = assignment?.Leg ? getIofIntegerValue(assignment.Leg) : null;
+                  const className =
+                    (legNumber != null && assignment
+                      ? (assignment.ClassName?.[0] ?? assignment.ClassShortName?.[0])
+                      : null) ?? course.Name[0];
+                  const classId = await upsertClass(
+                    eventId,
+                    { Name: [className], Id: [], ATTR: {} },
+                    classes,
+                    dbResponseEvent.timezone ?? 'UTC',
+                    normalizeCourseMetrics({
+                      length: getIofIntegerValue(course.Length),
+                      climb: getIofIntegerValue(course.Climb),
+                      controlsCount: Array.isArray(course.CourseControl)
+                        ? course.CourseControl.length - 2
+                        : null,
+                    }),
+                    {},
+                    tx,
+                  );
+                  if (!classes.some(({ id }) => id === classId)) {
+                    const row = await tx.class.findUniqueOrThrow({
+                      where: { id: classId },
+                      select: classSelect,
+                    });
+                    classes.push(row);
+                  }
+                }
+              },
+            },
           );
           logUploadEvent(c, 'info', 'IOF upload CourseData tables imported', {
             ...uploadDetails,
@@ -1531,6 +1526,9 @@ async function handleIofXmlUpload(
       }),
     );
   } catch (err) {
+    if (err instanceof CourseDefinitionError)
+      return c.json(error(err.message, err.status), err.status);
+    if (err instanceof ValidationError) return c.json(validation(err.message, 422), 422);
     const message = err instanceof Error ? err.message : 'Upload processing failed';
     logUploadEvent(c, 'error', 'IOF upload failed during processing', {
       ...uploadDetails,
@@ -1570,6 +1568,11 @@ async function handleIofXmlUpload(
     eventName,
   });
 
+  await noteSuccessfulApplicationUpload(c, eventId, iofRootMeta.creator, undefined, {
+    uploadState: 'completed',
+    uploadBytes: file.size,
+    uploadCompletedAt: new Date().toISOString(),
+  });
   return c.json(success('OK', { data: 'Iof xml uploaded successfully: ' + eventName }, 200), 200);
 }
 
@@ -1871,4 +1874,5 @@ export const parseXmlForTesting = {
   loadSplitCache,
   processClassResults,
   processClassStarts,
+  noteSuccessfulApplicationUpload,
 };

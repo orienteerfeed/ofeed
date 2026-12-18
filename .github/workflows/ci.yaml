@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   CI: true
@@ -19,18 +19,18 @@ env:
 jobs:
   validate:
     name: Validate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
@@ -58,18 +58,37 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Test Claude Code project settings and hooks
+        run: node --test .claude/hooks/*.test.mjs
+
+      - name: Test release policy
+        run: node --test --test-isolation=none scripts/tests/release-*.test.mjs
+
       - name: Build
         run: pnpm build
+
+  migrations:
+    name: Migrations (MariaDB 11.4)
+    uses: ./.github/workflows/verify-mariadb-migrations.yaml
+    with:
+      mariadb: "11.4"
+
+  migrations-advisory:
+    name: Migrations (MariaDB latest)
+    uses: ./.github/workflows/verify-mariadb-migrations.yaml
+    with:
+      mariadb: latest
+      advisory: true
 
   deployment-contract:
     name: Validate deployment contract
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: azure/setup-helm@v4.3.1
+      - uses: azure/setup-helm@v5.1.0
         with:
           version: v3.18.6
       - run: ruby scripts/delivery/test-chart.rb
@@ -78,7 +97,7 @@ jobs:
 
   deploy-dev:
     name: Deploy develop to dev
-    needs: [validate, deployment-contract]
+    needs: [validate, deployment-contract, migrations]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     permissions:
       contents: read
@@ -87,3 +106,16 @@ jobs:
     secrets:
       gitops-deploy-key: ${{ secrets.OFEED_GITOPS_DEPLOY_KEY }}
       argocd-dev-token: ${{ secrets.OFEED_ARGOCD_DEV_TOKEN }}
+
+  release-main:
+    name: Release validated main
+    needs: [validate, deployment-contract, migrations]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: write
+      packages: write
+      pull-requests: write
+    uses: ./.github/workflows/release.yaml
+    secrets:
+      RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}

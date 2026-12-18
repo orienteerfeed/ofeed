@@ -250,7 +250,10 @@ const OAuth2CredentialsForm = () => {
             )}
           </div>
           {showSecretValue && (
-            <p className="text-sm text-amber-600 bg-amber-50 p-2 rounded-md border border-amber-200">
+            <p
+              role="alert"
+              className="rounded-md border border-warning/40 bg-surface p-2 text-sm text-ink"
+            >
               <strong>{t('Pages.Profile.OAuth2.SecretWarning')}:</strong>{' '}
               {t('Pages.Profile.OAuth2.SecretWarningDescription')}
             </p>
@@ -280,7 +283,7 @@ const OAuth2CredentialsForm = () => {
               variant="outline"
               onClick={handleRevokeCredentials}
               disabled={revokeMutation.isPending}
-              className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700 flex items-center gap-2"
+              className="flex items-center gap-2 border-error/40 text-error hover:bg-surface hover:text-error"
               type="button"
             >
               {revokeMutation.isPending ? (
@@ -292,17 +295,17 @@ const OAuth2CredentialsForm = () => {
         </div>
 
         {/* Information */}
-        <div className="rounded-md border bg-blue-50/80 p-4 dark:border-blue-800 dark:bg-blue-950/40">
-          <h4 className="mb-2 font-medium text-blue-900 dark:text-blue-100">
+        <div className="rounded-md border border-line bg-surface p-4">
+          <h4 className="mb-2 font-semibold text-ink">
             {t('Pages.Profile.OAuth2.HowToUse.Title')}
           </h4>
 
-          <p className="text-sm text-blue-800 dark:text-blue-100/90">
+          <p className="text-sm text-ink-muted">
             {t('Pages.Profile.OAuth2.HowToUse.Description')}
           </p>
 
           {credentials?.client_id && (
-            <div className="mt-3 rounded border bg-white/90 p-3 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <div className="mt-3 rounded border border-line bg-raised p-3 font-mono text-xs text-ink">
               <pre className="whitespace-pre-wrap break-words">
                 {`curl -X POST \\
   ${config.BASE_API_URL}/rest/v1/auth/oauth2/token \\

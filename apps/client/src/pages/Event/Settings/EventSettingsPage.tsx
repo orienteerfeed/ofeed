@@ -1,7 +1,9 @@
+import { EventDeviceSettingsPanel } from '../Insights/EventDeviceInsightPage';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BackLink, Tabs } from '../../../components/molecules';
 import { useAuth } from '../../../hooks/useAuth';
@@ -79,11 +81,13 @@ export const EventSettingsPage = () => {
   const activeTab =
     search.tab === 'classes'
       ? 'classes'
-      : search.tab === 'services'
-        ? 'services'
-        : search.tab === 'files'
-          ? 'files'
-          : 'general';
+      : search.tab === 'devices'
+        ? 'devices'
+        : search.tab === 'services'
+          ? 'services'
+          : search.tab === 'files'
+            ? 'files'
+            : 'general';
 
   const [password, setPassword] = useState<string>('');
   const [expiresAt, setExpiresAt] = useState<string | undefined>(undefined);
@@ -160,10 +164,16 @@ export const EventSettingsPage = () => {
   if (loading && !data) {
     return (
       <MainPageLayout t={t}>
-        <div className="min-h-screen flex items-center justify-center">
+        <div
+          role="status"
+          className="flex min-h-[60vh] items-center justify-center"
+        >
           <div className="flex flex-col items-center gap-4">
-            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-            <p className="text-muted-foreground">
+            <Loader2
+              aria-hidden
+              className="h-8 w-8 animate-spin text-ink-muted"
+            />
+            <p className="text-ink-muted">
               {t('Pages.Event.Settings.Loading')}
             </p>
           </div>
@@ -175,9 +185,20 @@ export const EventSettingsPage = () => {
   if (error) {
     return (
       <MainPageLayout t={t}>
-        <div className="flex items-center justify-center py-8">
-          <div className="text-center text-destructive">
-            <p>Error: {error.message}</p>
+        <div className="container mx-auto px-4 py-8">
+          <div
+            role="alert"
+            className="mx-auto flex max-w-xl items-start gap-3 rounded-xl border border-error/50 bg-raised p-4 text-ink"
+          >
+            <AlertCircle
+              aria-hidden
+              className="mt-0.5 h-5 w-5 shrink-0 text-error"
+            />
+            <p>
+              {t('Pages.Event.Settings.ErrorLoading', {
+                message: error.message,
+              })}
+            </p>
           </div>
         </div>
       </MainPageLayout>
@@ -188,15 +209,23 @@ export const EventSettingsPage = () => {
     !!data?.event && (user?.id === data.event.authorId || isAdmin());
 
   if (!data?.event || !hasEventOwnerAccess) {
-    return <NotAuthorizedPage />;
+    return <NotAuthorizedPage area="event" />;
   }
 
   return (
     <MainPageLayout t={t}>
-      <div className="container mx-auto px-4 py-6">
-        <div className="grid items-start gap-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <BackLink to={`/events/${eventId}`} />
+      <div className="container mx-auto px-4 py-6 lg:py-8">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:gap-8">
+          <BackLink to={`/events/${eventId}`} />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                {t('Pages.Event.Settings.Title')}
+              </h1>
+              <p className="mt-1 truncate text-sm text-ink-muted sm:text-base">
+                {data.event.name}
+              </p>
+            </div>
             <div className="sm:ml-auto">
               <EventVisibilityCard
                 t={t}
@@ -224,14 +253,20 @@ export const EventSettingsPage = () => {
                 label: t('Pages.Event.Settings.Tabs.Classes'),
               },
               {
+                value: 'devices',
+                label: t('Pages.Event.Settings.Tabs.Devices'),
+              },
+              {
                 value: 'services',
                 label: t('Pages.Event.Settings.Tabs.Services'),
               },
             ]}
             value={activeTab}
             onValueChange={handleTabChange}
-            className="space-y-6"
-            listClassName="grid w-full grid-cols-4 max-w-xl"
+            className="min-w-0 max-w-full space-y-6"
+            listClassName="grid w-full grid-cols-5 max-w-2xl"
+            triggerClassName="min-w-0 px-1 text-xs sm:px-3 sm:text-sm"
+            contentClassName="min-w-0 max-w-full"
           >
             <GeneralSettingsTab
               key="general"
@@ -255,6 +290,7 @@ export const EventSettingsPage = () => {
               externalSource={data.event.externalSource ?? null}
               externalEventId={data.event.externalEventId ?? null}
             />
+            <EventDeviceSettingsPanel key="devices" eventId={eventId} />
             <ServicesSettingsTab
               key="services"
               t={t}

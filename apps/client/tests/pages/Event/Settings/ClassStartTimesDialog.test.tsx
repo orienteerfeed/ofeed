@@ -10,6 +10,7 @@ import {
   CREATE_START_SLOT_VACANCY,
   ClassStartTimesDialog,
 } from '@/pages/Event/Settings/ClassStartTimesDialog';
+import { pickDate, typeTime } from '../../../utils/pickers';
 
 const t = ((key: string) => key) as never;
 
@@ -173,7 +174,7 @@ describe('ClassStartTimesDialog', () => {
     );
     expect(
       screen.getByLabelText('Pages.Event.Settings.Classes.StartTimes.Form.Date')
-    ).toHaveValue('2026-06-15');
+    ).toHaveTextContent(/15/);
     expect(
       screen.getByLabelText('Pages.Event.Settings.Classes.StartTimes.Form.Time')
     ).toHaveValue('10:04');
@@ -343,10 +344,10 @@ describe('ClassStartTimesDialog', () => {
       'Pages.Event.Settings.Classes.StartTimes.Form.Time'
     );
 
-    fireEvent.change(dateInput, { target: { value: '2026-06-15' } });
-    fireEvent.change(timeInput, { target: { value: '10:12' } });
+    await pickDate(dateInput, '2026-06-15');
+    typeTime(timeInput, '10:12');
 
-    expect(dateInput).toHaveValue('2026-06-15');
+    expect(dateInput).toHaveTextContent(/15/);
     expect(timeInput).toHaveValue('10:12');
 
     await act(async () => {

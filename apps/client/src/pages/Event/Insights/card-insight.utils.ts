@@ -1,4 +1,5 @@
 import type { CardInsightCompetitor, EventCardInsight } from '@repo/shared';
+import { PRINT_FONT_FAMILY, PRINT_PALETTE } from '@/lib/print-palette';
 
 export type CardInsightFilters = { search: string; classId: string };
 
@@ -72,5 +73,5 @@ export function cardInsightPrintHtml(
 ) {
   const table = (rows: (string | number)[][]) =>
     `<table>${rows.map((row, index) => `<tr>${row.map(value => `<${index === 0 ? 'th' : 'td'}>${escapeInsightHtml(value)}</${index === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</table>`;
-  return `<!doctype html><html lang="${escapeInsightHtml(language)}"><head><meta charset="utf-8"><title>${escapeInsightHtml(title)}</title><style>@page{size:landscape;margin:12mm}body{font:12px Arial,sans-serif;color:#111}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #ccc;text-align:left;padding:6px;overflow-wrap:anywhere}tr{break-inside:avoid}th{background:#eee}</style></head><body><h1>${escapeInsightHtml(title)}</h1>${sections.map((rows, index) => (index === 0 ? table(rows) : `<h2>${escapeInsightHtml(rows[0]?.[0] ?? '')}</h2>${table(rows.slice(1))}`)).join('')}</body></html>`;
+  return `<!doctype html><html lang="${escapeInsightHtml(language)}"><head><meta charset="utf-8"><title>${escapeInsightHtml(title)}</title><style>@page{size:landscape;margin:12mm}body{font:12px ${PRINT_FONT_FAMILY};color:${PRINT_PALETTE.ink}}table{border-collapse:collapse;width:100%;margin:16px 0;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid ${PRINT_PALETTE.line};text-align:left;padding:6px;overflow-wrap:anywhere}tr{break-inside:avoid}th{background:${PRINT_PALETTE.surface};font-weight:600}</style></head><body><h1>${escapeInsightHtml(title)}</h1>${sections.map((rows, index) => (index === 0 ? table(rows) : `<h2>${escapeInsightHtml(rows[0]?.[0] ?? '')}</h2>${table(rows.slice(1))}`)).join('')}</body></html>`;
 }

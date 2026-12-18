@@ -22,9 +22,11 @@ import {
   eventOfficialResultsSyncBodySchema,
   externalCompetitorUpdateBodySchema,
   generatePasswordBodySchema,
+  markProtocolProcessedBodySchema,
   stateChangeBodySchema,
   updateEventRentalCardReturnedBodySchema,
 } from './event.schema.js';
+import { protocolProcessedByTypeSchema } from '../changelog/changelog.schema.js';
 import {
   createEntryOrderBodySchema,
   updateEntryOrderStatusBodySchema,
@@ -117,6 +119,54 @@ const createdEntryResponseSchema = zodToOpenApiSchema(
   entryOrderSchema.extend({
     createdAt: dateTimeSchema,
     items: z.array(entryOrderItemSchema.extend({ startTime: dateTimeSchema.nullable() })),
+  }),
+);
+
+const changelogProcessingRequestBody: NonNullable<OpenApiOperation['requestBody']> = {
+  required: false,
+  content: {
+    'application/json': {
+      schema: {
+        ...zodToOpenApiSchema(markProtocolProcessedBodySchema),
+        // OpenAPI 3.0 cannot express a Zod refinement directly.
+        anyOf: [
+          { required: ['processedBySource'] },
+          { required: ['processed'], properties: { processed: { enum: [false] } } },
+          { properties: { processedByType: { enum: ['USER'] } } },
+        ],
+      },
+      examples: {
+        integration: {
+          summary: 'Acknowledge an entry from an integration',
+          value: { processedByType: 'INTEGRATION', processedBySource: 'quickevent' },
+        },
+        revertUi: {
+          summary: 'Undo an OFeed UI acknowledgement',
+          value: { processed: false },
+        },
+      },
+    },
+  },
+};
+const changelogValidationError = okJson(
+  'Invalid protocol ID, malformed JSON, or invalid processing fields',
+);
+const changelogValidationErrorSchema = changelogValidationError.content['application/json'].schema;
+
+const changelogProcessingResponseSchema = zodToOpenApiSchema(
+  z.object({
+    id: z.number().int().positive(),
+    processed: z.boolean(),
+    processedAt: dateTimeSchema.nullable(),
+    processedByType: protocolProcessedByTypeSchema.nullable(),
+    processedBySource: z.string().nullable(),
+    processedByUser: z
+      .object({
+        id: z.number().int().positive(),
+        firstname: z.string(),
+        lastname: z.string(),
+      })
+      .nullable(),
   }),
 );
 
@@ -761,7 +811,12 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
         'net excludes VAT and vat is the VAT component. The surcharge uses event.lateEntryFeePercent ' +
         'after entriesCloseAt unless class.lateEntryFeeDisabled is true (base 100 plus 50% = amount 150). ' +
         'GraphQL eventClasses.fee is the base amount as Float; currentFee, feeNet and feeVat are separate Float fields. ' +
-        'Slots contain each unoccupied, unreserved class/time once. No authentication required.',
+        'Slots contain each unoccupied, unreserved class/time once. ' +
+        'registrationFeeDiscounts lists the event registration discount rules ' +
+        '({pattern, discountPercent, allowPromoCode?}; pattern is a case-insensitive whole-string ' +
+        'wildcard with * and ?). The highest matching discountPercent applies to the entry fee and ' +
+        'card rental; the server reprices every order, so the list is informational for previews. ' +
+        'No authentication required.',
       security: [],
       parameters: [eventIdParam],
       responses: {
@@ -821,12 +876,18 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
         'displaying or printing the payload discloses the contact name. ' +
         'The public event statusSummary.entriesConfigured is true when at least one of entriesOpenAt or entriesCloseAt is set. ' +
         'When both are unset, creation returns 409 with "Entries are not configured for this event." ' +
-        'An unavailable payment method returns 422 during payment-method validation. Null class fees are treated as zero.',
+        'An unavailable payment method returns 422 during payment-method validation. Null class fees are treated as zero. ' +
+        'Optional priceAdjustment (signed, two decimals, |value| <= 99999999.99; negative = discount, ' +
+        'positive = extra charge) is added to the total after promo discounts; a non-zero value requires ' +
+        'priceAdjustmentReason (1-191 chars, 422 otherwise). Sending priceAdjustment (including 0) requires ' +
+        'a bearer token of the event owner or an admin, otherwise 403. A resulting negative total returns ' +
+        '422 PRICE_ADJUSTMENT_NEGATIVE_TOTAL. Zero is stored as no adjustment (null).',
       security: [],
       parameters: [eventIdParam, idempotencyKeyParam],
       requestBody: jsonBody(createEntryOrderRequestBodySchema),
       responses: {
         201: dataResponse('Entry order created', createdEntryResponseSchema),
+        403: okJson('priceAdjustment sent without event owner/admin authentication'),
         404: okJson('Event not found'),
         409: okJson(
           'Entries not configured, entries closed, class full, start slot unavailable (errorCode SLOT_TAKEN), or Idempotency-Key body mismatch',
@@ -1090,6 +1151,57 @@ export const EVENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
         401: okJson('Unauthorized'),
         403: okJson('Forbidden'),
         422: okJson('Validation error'),
+      },
+    },
+  },
+  [`${eventsBase}/{eventId}/changelog/{protocolId}/processed`]: {
+    patch: {
+      tags: [EVENT_OPENAPI.tag],
+      operationId: 'markChangelogProcessed',
+      summary: 'Set the processed state of an event changelog entry',
+      description:
+        'The REST counterpart of GraphQL markChangelogProcessed. For an integration acknowledgement, ' +
+        'send processedByType INTEGRATION (or SYSTEM) and a non-blank processedBySource. ' +
+        'processed defaults to true. Repeating an acknowledgement preserves the recorded time and attribution. ' +
+        'For the event report, omitted attribution defaults to USER and ofeed-ui. ' +
+        'Only entries processed by a user in the OFeed UI can be reverted with processed: false. ' +
+        'Requires event owner access, an admin bearer, or Basic credentials for this event.',
+      security: bearerOrBasicSecurity,
+      parameters: [
+        eventIdParam,
+        {
+          name: 'protocolId',
+          in: 'path',
+          required: true,
+          description: 'ID of the entry returned by the event changelog.',
+          schema: { type: 'integer', minimum: 1, maximum: 4_294_967_295 },
+        },
+      ],
+      requestBody: changelogProcessingRequestBody,
+      responses: {
+        200: dataResponse('Current processing state', changelogProcessingResponseSchema),
+        401: okJson('Missing, invalid or mismatched credentials'),
+        403: okJson('Insufficient event permissions'),
+        404: okJson('Event or protocol entry not found'),
+        409: okJson('Entry was not processed by a user in the OFeed UI'),
+        422: {
+          ...changelogValidationError,
+          content: {
+            'application/json': {
+              schema: {
+                ...changelogValidationErrorSchema,
+                required: ['message', 'error', 'code', 'meta', 'errors'],
+                properties: {
+                  ...changelogValidationErrorSchema.properties,
+                  error: { type: 'boolean', enum: [true] },
+                  code: { type: 'integer', enum: [422] },
+                  errors: { type: 'string' },
+                },
+              },
+            },
+          },
+        },
+        500: okJson('Could not update the processing state'),
       },
     },
   },

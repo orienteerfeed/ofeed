@@ -7,7 +7,7 @@ vi.mock('../../config/env.js', () => ({ default: config }));
 
 import { getEmailLogoUrl } from '../email-assets.js';
 
-const logoPath = 'images/logos/2025-04-11_orienteerfeed_logo_48x48px_logo_favicon.png';
+const logoPath = 'images/logos/ofeed-symbol-light-192.png';
 
 describe('email logo assets', () => {
   it.each([

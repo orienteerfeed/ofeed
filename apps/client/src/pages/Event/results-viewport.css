@@ -33,9 +33,41 @@
   max-width: 100%;
 }
 
+.results-viewport-splits {
+  --split-rank-width: 48px;
+  --split-name-width: 200px;
+  --split-data-width: 104px;
+}
+
 .results-viewport-splits table {
   /* Explicit colgroup widths define the total width. */
   min-width: 0;
+}
+
+/* Share responsive colgroup widths with SplitTable. Keep
+   header cells inside the translated thead so both scroll axes stay aligned. */
+.results-viewport-splits :is(th, td):nth-child(-n + 2) {
+  position: sticky;
+  z-index: 10;
+  background: var(--background);
+}
+
+.results-viewport-splits :is(th, td):first-child {
+  left: 0;
+}
+
+.results-viewport-splits :is(th, td):nth-child(2) {
+  left: var(--split-rank-width);
+  box-shadow: 2px 0 4px -2px var(--muted-foreground);
+}
+
+/* Sticky cells follow the results-table look: surface header, row hover. */
+.results-viewport-splits thead th:nth-child(-n + 2) {
+  background: var(--surface);
+}
+
+.results-viewport-splits tbody tr:hover td:nth-child(-n + 2) {
+  background: var(--surface);
 }
 
 .results-refresh-error {
@@ -52,6 +84,13 @@
 
 .results-viewport:not(.results-viewport-splits) th:nth-child(2) {
   width: 10rem;
+}
+
+/* The ranking badge needs a real column budget. `w-px` makes a fixed-layout
+   table allocate only one pixel on desktop, clipping the value at the right
+   edge when all desktop metadata columns are visible. */
+.results-viewport [data-results-table='category'] th[data-col='points'] {
+  width: 4.5rem;
 }
 
 @media (min-width: 640px) {
@@ -73,6 +112,19 @@
   }
 }
 
+/* Desktop radio cells show time, rank and loss on a single line. Reserve the
+   full budget in both the column and the table's scrolling minimum width. */
+@media (min-width: 768px) {
+  .results-viewport [data-results-table='category'] th[data-col='radio'] {
+    width: 12rem;
+  }
+
+  .results-viewport:not(.results-viewport-splits)
+    [data-results-table='category'] {
+    min-width: calc(40rem + var(--radio-count, 0) * 12rem);
+  }
+}
+
 /* Budget mobile columns independently of incoming data. Names take the
    remaining space; numeric columns keep enough room for hour-long times.
    Container units also handle results inside a narrow club panel. */
@@ -81,6 +133,16 @@
 }
 
 @media (max-width: 639px) {
+  .results-viewport-splits {
+    --split-rank-width: 32px;
+    --split-name-width: 112px;
+    --split-data-width: 88px;
+  }
+
+  .results-viewport-splits table[data-show-clubs='true'] {
+    --split-name-width: 192px;
+  }
+
   .results-viewport:not(.results-viewport-splits) table {
     --result-font-size: clamp(0.75rem, 3.2cqi, 0.8125rem);
     --result-cell-padding: clamp(0.125rem, 0.7cqi, 0.25rem);
@@ -132,9 +194,13 @@
     width: 2.25rem;
   }
 
-  .results-viewport [data-results-table='club'] th:nth-child(3),
-  .results-viewport [data-results-table='live'] th:nth-child(3) {
+  .results-viewport [data-results-table='club'] th:nth-child(3) {
     width: 3rem;
+  }
+
+  /* Include badge and cell padding for four-character category names. */
+  .results-viewport [data-results-table='live'] th:nth-child(3) {
+    width: 4rem;
   }
 
   .results-viewport [data-results-table='club'] th:nth-child(5),
@@ -176,5 +242,117 @@
 
   .results-viewport:not(.results-viewport-splits) td .text-xs {
     font-size: 0.6875rem;
+  }
+}
+
+/* Preserve the separate desktop loss column. Mobile one-radio results share
+   finish time/loss vertically to leave usable space for competitor names. */
+.single-radio-loss {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .results-viewport:not(.results-viewport-splits)
+    [data-results-table='category'][data-single-radio='true'] {
+    min-width: 0;
+  }
+
+  .results-viewport [data-single-radio='true'] [data-col='diff'] {
+    display: none;
+  }
+
+  /* Contain MobileClubName's invisible absolute text-measurement span. */
+  .results-viewport [data-single-radio='true'] td:nth-child(2) {
+    position: relative;
+  }
+
+  .results-viewport [data-single-radio='true'] .single-radio-loss {
+    display: block;
+    line-height: 1.25;
+  }
+
+  .results-viewport [data-single-radio='true'] th[data-col='time'] {
+    width: 5.25rem;
+  }
+
+  .results-viewport [data-single-radio='true'] th[data-col='radio'] {
+    width: 4.5rem;
+  }
+
+  .results-viewport [data-single-radio='true'] td[data-col='radio'] > div {
+    white-space: normal;
+  }
+
+  .results-viewport [data-single-radio='true'] td[data-col='radio'] span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .results-viewport
+    [data-single-radio='true']
+    td[data-col='radio']
+    span:last-child {
+    display: block;
+  }
+}
+
+/* AC-05a: every radio control stays next to the finish; when they do not fit,
+   the table scrolls horizontally with rank and competitor pinned. Sticky
+   cells inherit the row background so highlights and hover stay intact. */
+.results-viewport [data-results-table='category'] {
+  --category-rank-width: 4rem;
+}
+
+.results-viewport [data-results-table='category'] th:first-child {
+  width: var(--category-rank-width);
+}
+
+.results-viewport
+  [data-results-table='category']
+  :is(th, td):nth-child(-n + 2) {
+  position: sticky;
+  z-index: 5;
+  background-color: inherit;
+}
+
+.results-viewport [data-results-table='category'] :is(th, td):first-child {
+  left: 0;
+}
+
+.results-viewport [data-results-table='category'] :is(th, td):nth-child(2) {
+  left: var(--category-rank-width);
+  box-shadow: inset -1px 0 0 var(--line);
+}
+
+@media (max-width: 639px) {
+  .results-viewport [data-results-table='category'] {
+    --category-rank-width: 2.25rem;
+  }
+}
+
+/* Print the whole table: no scroll containers, pinned cells or moved headers. */
+@media print {
+  .results-viewport,
+  .results-viewport [data-slot='table-container'],
+  .results-viewport [data-result-scroll] {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  .results-viewport thead {
+    transform: none !important;
+  }
+
+  .results-viewport table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+  }
+
+  .results-viewport :is(th, td) {
+    position: static !important;
+    box-shadow: none !important;
+    width: auto !important;
+    white-space: normal !important;
   }
 }

@@ -1,10 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import {
   appendUniqueEvents,
+  canEnterEvent,
+  filterEventsInBounds,
+  getEventDateParts,
   getEventLocationLabel,
-  getEventStatusClassName,
+  groupEventsByMonth,
+  isEventListViewMode,
   mapFilterToGraphQL,
   mergeUniqueEvents,
+  resolveInitialViewMode,
+  splitLiveEvents,
+  VIEW_MODE_KEY,
 } from '../../../src/pages/Home/eventListUtils';
 import type { HomeEventListItem } from '../../../src/pages/Home/types';
 
@@ -62,8 +69,85 @@ describe('eventListUtils', () => {
       )
     ).toBe('Prague, Czechia');
     expect(getEventLocationLabel(event({}))).toBe('—');
-    expect(getEventStatusClassName('LIVE')).toBe(
-      'bg-primary text-primary-foreground'
+  });
+
+  it('splits event dates into day, weekday and month parts', () => {
+    const parts = getEventDateParts(
+      event({ dateValue: '2026-12-07T00:00:00.000Z' }),
+      'cs'
     );
+    expect(parts).toMatchObject({
+      day: '07',
+      month: 'prosinec',
+      monthYear: 'prosinec 2026',
+      monthKey: '2026-12',
+    });
+    expect(parts?.weekday.toLowerCase()).toBe('po');
+    expect(getEventDateParts(event({}), 'cs')).toBeNull();
+    expect(getEventDateParts(event({ dateValue: 'nope' }), 'cs')).toBeNull();
+    expect(
+      getEventDateParts(event({ dateValue: '2026-12-07T00:00:00.000Z' }), '')
+        ?.day
+    ).toBe('07');
+  });
+
+  it('groups consecutive events by month', () => {
+    const groups = groupEventsByMonth(
+      [
+        event({ id: 'a', dateValue: '2026-12-07T00:00:00.000Z' }),
+        event({ id: 'b', dateValue: '2026-12-21T00:00:00.000Z' }),
+        event({ id: 'c', dateValue: '2027-01-09T00:00:00.000Z' }),
+        event({ id: 'd' }),
+      ],
+      'en'
+    );
+    expect(groups.map(group => group.key)).toEqual([
+      '2026-12',
+      '2027-01',
+      'unknown',
+    ]);
+    expect(groups[0]?.events.map(item => item.id)).toEqual(['a', 'b']);
+    expect(groups[0]?.label).toBe('December 2026');
+    expect(groups[2]?.label).toBe('');
+  });
+
+  it('puts LIVE events first and keeps the order of the rest', () => {
+    const { live, other } = splitLiveEvents([
+      event({ id: 'a' }),
+      event({ id: 'b', status: 'LIVE' }),
+      event({ id: 'c', status: 'DONE' }),
+    ]);
+    expect(live.map(item => item.id)).toEqual(['b']);
+    expect(other.map(item => item.id)).toEqual(['a', 'c']);
+  });
+
+  it('allows entering only open, configured, individual events', () => {
+    expect(canEnterEvent(event({}))).toBe(true);
+    expect(canEnterEvent(event({ relay: true }))).toBe(false);
+    expect(canEnterEvent(event({ entriesStatus: 'CLOSED' }))).toBe(false);
+    expect(canEnterEvent(event({ entriesConfigured: false }))).toBe(false);
+  });
+
+  it('filters events to map bounds', () => {
+    const inside = event({ id: 'in', latitude: 50, longitude: 14 });
+    const outside = event({ id: 'out', latitude: 40, longitude: 14 });
+    const noCoordinates = event({ id: 'none' });
+    const all = [inside, outside, noCoordinates];
+    expect(filterEventsInBounds(all, null)).toEqual(all);
+    expect(
+      filterEventsInBounds(all, { south: 49, west: 13, north: 51, east: 15 })
+    ).toEqual([inside]);
+  });
+
+  it('resolves the stored view mode', () => {
+    expect(isEventListViewMode('map')).toBe(true);
+    expect(isEventListViewMode('grid')).toBe(false);
+    localStorage.setItem(VIEW_MODE_KEY, 'map');
+    expect(resolveInitialViewMode(true)).toBe('map');
+    expect(resolveInitialViewMode(false)).toBe('card');
+    localStorage.setItem(VIEW_MODE_KEY, 'list');
+    expect(resolveInitialViewMode(false)).toBe('list');
+    localStorage.removeItem(VIEW_MODE_KEY);
+    expect(resolveInitialViewMode(true)).toBe('card');
   });
 });

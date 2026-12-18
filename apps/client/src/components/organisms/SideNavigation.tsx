@@ -52,7 +52,7 @@ export const SideNavigation: React.FC<SideNavigationProps> = ({ t }) => {
 
   return (
     <aside className="hidden w-[200px] flex-col md:flex">
-      <nav className="grid items-start gap-2">
+      <nav className="grid items-start gap-1">
         {navigationItems.map(item => {
           const active = isActive(item.path, item.exact);
 
@@ -60,17 +60,17 @@ export const SideNavigation: React.FC<SideNavigationProps> = ({ t }) => {
             <Link
               key={item.path}
               to={item.path}
+              aria-current={active ? 'page' : undefined}
               className={cn(
-                'group flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                'hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-                'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+                'group flex h-10 items-center gap-3 rounded-md px-3 text-sm transition-colors',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                 active
-                  ? 'bg-accent text-accent-foreground'
-                  : 'text-muted-foreground'
+                  ? 'bg-sunk font-medium text-ink'
+                  : 'text-ink-muted hover:bg-surface hover:text-ink'
               )}
             >
-              {item.icon}
-              <span className="ml-2">{item.label}</span>
+              <span aria-hidden="true">{item.icon}</span>
+              <span>{item.label}</span>
             </Link>
           );
         })}

@@ -1,10 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import PATHNAMES from '@/lib/paths/pathnames';
 import { useAuthStore } from '@/stores/auth/auth-store';
 import { bootstrapSession } from '@/stores/auth/session-manager';
@@ -12,6 +5,8 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AuthPageLayout } from '../../../templates';
+import { AuthHeading } from '../AuthHeading';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import { toast } from '../../../utils';
 
 export const SSO_ERROR_CODES = [
@@ -59,28 +54,36 @@ export const SsoCallbackPage = ({
 
   return (
     <AuthPageLayout t={t}>
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold">
-            {failed ? t('Sso.FailedTitle') : t('Sso.Completing')}
-          </CardTitle>
-          {failed && (
-            <CardDescription role="alert">
-              {t(`Sso.Errors.${errorKey ?? 'provider_unavailable'}`)}
-            </CardDescription>
-          )}
-        </CardHeader>
-        {failed && (
-          <CardContent className="text-center">
-            <Link
-              {...backLink}
-              className="text-foreground hover:underline font-medium"
-            >
-              {mode === 'link' ? t('Sso.BackToProfile') : t('Sso.BackToSignIn')}
-            </Link>
-          </CardContent>
-        )}
-      </Card>
+      <AuthHeading
+        eyebrow={t('Pages.Auth.Eyebrow.Sso')}
+        title={failed ? t('Sso.FailedTitle') : t('Sso.Completing')}
+        icon={
+          failed ? (
+            <AlertCircle aria-hidden className="size-10 text-error" />
+          ) : (
+            <Loader2
+              aria-hidden
+              className="size-10 animate-spin text-ink-muted"
+            />
+          )
+        }
+        description={
+          failed
+            ? t(`Sso.Errors.${errorKey ?? 'provider_unavailable'}`)
+            : undefined
+        }
+        descriptionRole={failed ? 'alert' : undefined}
+      />
+      {failed && (
+        <p className="border-t border-line pt-5 text-sm">
+          <Link
+            {...backLink}
+            className="rounded-sm font-semibold text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {mode === 'link' ? t('Sso.BackToProfile') : t('Sso.BackToSignIn')}
+          </Link>
+        </p>
+      )}
     </AuthPageLayout>
   );
 };

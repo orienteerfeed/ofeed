@@ -7,10 +7,10 @@ import type { ReactNode } from 'react';
 import { ChangelogEntry, SortColumn } from '@/types/reportTable';
 
 const typeBadgeClassName: Record<string, string> = {
-  status_change: 'bg-blue-100 text-blue-800 border-blue-200',
-  si_card_change: 'bg-amber-100 text-amber-800 border-amber-200',
-  note_change: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  late_start_change: 'bg-slate-100 text-slate-800 border-slate-200',
+  status_change: 'border-info/40 bg-info/10 text-info',
+  si_card_change: 'border-warning/40 bg-warning/10 text-warning',
+  note_change: 'border-success/40 bg-success/10 text-success',
+  late_start_change: 'border-line-strong bg-surface text-ink',
 };
 
 type ReportTableRowProps = {
@@ -22,12 +22,12 @@ type ReportTableRowProps = {
 };
 
 const tableRowTone = (item: ChangelogEntry, isProcessed: boolean) => {
-  if (isProcessed) return 'bg-emerald-50 dark:bg-emerald-950/40';
+  if (isProcessed) return 'bg-success/5';
   if (item.type === 'si_card_change') {
-    return 'bg-amber-50 dark:bg-amber-950/30';
+    return 'bg-warning/5';
   }
   if (item.type === 'status_change' && item.newValue === 'DidNotStart') {
-    return 'bg-rose-50 dark:bg-rose-950/30';
+    return 'bg-live-soft/60';
   }
   return '';
 };
@@ -91,7 +91,11 @@ export const ReportTableRow = ({
 
   const cellByColumn: Record<string, ReactNode> = {
     id: item.id,
-    createdAt: new Date(item.createdAt).toLocaleString('cs-CZ'),
+    createdAt: (
+      <span className="tabular-nums">
+        {new Date(item.createdAt).toLocaleString('cs-CZ')}
+      </span>
+    ),
     origin: originLabel,
     type: (
       <Badge
@@ -99,7 +103,7 @@ export const ReportTableRow = ({
         className={cn(
           'capitalize',
           typeBadgeClassName[item.type] ??
-            'bg-violet-100 text-violet-800 border-violet-200'
+            'border-line-strong bg-surface text-ink'
         )}
       >
         {typeLabel}

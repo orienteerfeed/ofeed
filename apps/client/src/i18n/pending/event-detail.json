@@ -1,0 +1,90 @@
+{
+  "Pages.Event.Detail.StartAt": {
+    "en": "start {{time}}",
+    "cs": "start {{time}}",
+    "de": "Start {{time}}",
+    "fr": "départ {{time}}",
+    "es": "salida {{time}}",
+    "sv": "start {{time}}"
+  },
+  "Pages.Event.Detail.OrganizedByName": {
+    "en": "organised by {{organizer}}",
+    "cs": "pořádá {{organizer}}",
+    "de": "veranstaltet von {{organizer}}",
+    "fr": "organisé par {{organizer}}",
+    "es": "organizado por {{organizer}}",
+    "sv": "arrangeras av {{organizer}}"
+  },
+  "Pages.Event.Detail.Actions": {
+    "en": "Event actions",
+    "cs": "Ovládání akce",
+    "de": "Aktionen zur Veranstaltung",
+    "fr": "Actions de l'événement",
+    "es": "Acciones del evento",
+    "sv": "Åtgärder för evenemanget"
+  },
+  "Pages.Event.Share.Title": {
+    "en": "Share event",
+    "cs": "Sdílet akci",
+    "de": "Veranstaltung teilen",
+    "fr": "Partager l'événement",
+    "es": "Compartir evento",
+    "sv": "Dela evenemanget"
+  },
+  "Pages.Event.Share.Trigger": {
+    "en": "Event QR code",
+    "cs": "QR kód akce",
+    "de": "QR-Code der Veranstaltung",
+    "fr": "QR code de l'événement",
+    "es": "Código QR del evento",
+    "sv": "Evenemangets QR-kod"
+  },
+  "Pages.Event.Share.QrAlt": {
+    "en": "QR code linking to the event",
+    "cs": "QR kód s odkazem na akci",
+    "de": "QR-Code mit Link zur Veranstaltung",
+    "fr": "QR code menant à l'événement",
+    "es": "Código QR con enlace al evento",
+    "sv": "QR-kod som länkar till evenemanget"
+  },
+  "Pages.Event.Share.DownloadPng": {
+    "en": "Download PNG",
+    "cs": "Stáhnout PNG",
+    "de": "PNG herunterladen",
+    "fr": "Télécharger le PNG",
+    "es": "Descargar PNG",
+    "sv": "Ladda ner PNG"
+  },
+  "Pages.Event.Share.CopyError": {
+    "en": "Could not copy the link.",
+    "cs": "Odkaz se nepodařilo zkopírovat.",
+    "de": "Der Link konnte nicht kopiert werden.",
+    "fr": "Impossible de copier le lien.",
+    "es": "No se pudo copiar el enlace.",
+    "sv": "Det gick inte att kopiera länken."
+  },
+  "Pages.Event.Share.DownloadError": {
+    "en": "Could not download the QR code.",
+    "cs": "QR kód se nepodařilo stáhnout.",
+    "de": "Der QR-Code konnte nicht heruntergeladen werden.",
+    "fr": "Impossible de télécharger le QR code.",
+    "es": "No se pudo descargar el código QR.",
+    "sv": "Det gick inte att ladda ner QR-koden."
+  },
+  "Pages.Event.Notifications.Sound": {
+    "en": "Sound",
+    "cs": "Zvuk",
+    "de": "Ton",
+    "fr": "Son",
+    "es": "Sonido",
+    "sv": "Ljud"
+  },
+  "Pages.Event.Notifications.Push": {
+    "en": "Notifications",
+    "cs": "Upozornění",
+    "de": "Benachrichtigungen",
+    "fr": "Notifications",
+    "es": "Notificaciones",
+    "sv": "Aviseringar"
+  }
+}

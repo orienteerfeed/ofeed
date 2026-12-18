@@ -1,4 +1,5 @@
-import { Experimental, Input, Select, ToggleSwitch } from '@/components/atoms';
+import { Experimental, Select, ToggleSwitch } from '@/components/atoms';
+import { DateTimePicker } from '@/components/molecules/DateTimePicker';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -275,11 +276,10 @@ export const EventPublishingScheduleCard: React.FC<
                   'Split publication time'
                 )}
               </Label>
-              <Input
+              <DateTimePicker
                 id="split-publication-at"
-                type="datetime-local"
                 value={splitPublicationAt}
-                onChange={e => setSplitPublicationAt(e.target.value)}
+                onValueChange={setSplitPublicationAt}
                 disabled={isSaving}
               />
               {splitPublicationValidationError && (

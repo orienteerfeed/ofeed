@@ -1,8 +1,11 @@
 import { TFunction } from 'i18next';
 import { Code2, Coffee, Heart, MessageCircle } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 import React from 'react';
 import { externalLinks } from '../../lib/paths/externalLinks';
-import { ExternalLink, Tooltip } from '../atoms';
+import { PATHNAMES } from '../../lib/paths/pathnames';
+import { BrandLogo, ExternalLink, Tooltip } from '../atoms';
+import { ReportTrigger } from '../molecules/ReportTrigger';
 
 interface FooterProps {
   t: TFunction;
@@ -30,9 +33,10 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
   ];
 
   return (
-    <footer className="border-t bg-background">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between gap-4">
+    <footer className="no-print border-t border-line bg-background">
+      <div className="mx-auto max-w-[1440px] px-4 py-6 md:px-8 lg:px-12">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <BrandLogo size="sm" className="hidden md:inline-flex" />
           {/* Left side - Copyright + License + Heart */}
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <div className="hidden md:inline-flex gap-2">
@@ -50,12 +54,28 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
             </div>
             <div className="flex items-center gap-1">
               <span className="text-xs">{t('Organisms.Footer.MadeWith')}</span>
-              <Heart className="w-3 h-3 fill-red-500 text-red-500" />
+              <Heart aria-hidden className="size-3 fill-live text-live" />
               <span className="text-xs">
                 {t('Organisms.Footer.ForOrienteering')}
               </span>
             </div>
           </div>
+
+          {/* Roadmap and feedback */}
+          <nav
+            aria-label={t('Organisms.Footer.SupportNav')}
+            className="flex items-center gap-4 text-sm text-ink-muted"
+          >
+            <Link
+              {...PATHNAMES.roadmap()}
+              className="rounded-sm underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t('Organisms.Footer.Roadmap')}
+            </Link>
+            <ReportTrigger className="rounded-sm underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {t('Organisms.Footer.ReportIssue')}
+            </ReportTrigger>
+          </nav>
 
           {/* Right side - Social links with tooltips */}
           <div className="flex items-center gap-1">
@@ -73,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
                     <ExternalLink
                       href={social.href}
                       variant="minimal"
-                      className="text-muted-foreground hover:text-foreground transition-colors p-1 hover:bg-accent rounded"
+                      className="inline-flex size-9 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface hover:text-ink"
                       showIcon={false}
                     >
                       <Icon className="w-4 h-4" />

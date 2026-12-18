@@ -101,6 +101,7 @@ type OrisRegistrationItem = {
 };
 
 type OrisRegistrationResponse = {
+  Status?: string;
   Data?: Record<string, OrisRegistrationItem>;
 };
 
@@ -171,6 +172,13 @@ export async function syncRegistrationsFromOris(params: {
     sport: String(ORIS_SPORT_CODES[sport]),
     year: String(year),
   });
+  if (
+    (payload?.Status !== undefined && payload.Status !== 'OK') ||
+    !payload?.Data ||
+    typeof payload.Data !== 'object'
+  ) {
+    throw new Error('ORIS returned an invalid registration export.');
+  }
 
   const clubs = await prisma.club.findMany({
     where: { source: 'ORIS' },
@@ -179,7 +187,7 @@ export async function syncRegistrationsFromOris(params: {
   const clubIdByExternalId = new Map(clubs.map((club) => [club.externalId, club.id]));
 
   const now = new Date();
-  const rows = Object.values(payload.Data ?? {})
+  const rows = Object.values(payload.Data)
     .map((item) => {
       const registration = item.RegNo?.trim().toUpperCase();
       const externalId = item.UserID?.trim();
@@ -437,7 +445,15 @@ export async function ensureRegistrationsSynchronized(options: {
     select: { syncedAt: true },
   });
 
-  if (latest && now.getTime() - new Date(latest.syncedAt).getTime() < REGISTRATION_SYNC_TTL_MS) {
+  const lastSuccess =
+    latest?.syncedAt ??
+    (
+      await prisma.registrationSyncState.findUnique({
+        where: { source_sport_year: { source: 'ORIS', sport, year } },
+        select: { lastSuccessfulSyncAt: true },
+      })
+    )?.lastSuccessfulSyncAt;
+  if (lastSuccess && now.getTime() - lastSuccess.getTime() < REGISTRATION_SYNC_TTL_MS) {
     return false;
   }
 

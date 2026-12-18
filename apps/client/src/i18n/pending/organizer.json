@@ -1,0 +1,282 @@
+{
+  "Organisms.SportIdentReader.Title": {
+    "en": "SportIdent reader",
+    "cs": "Čtečka SportIdent",
+    "de": "SportIdent-Lesegerät",
+    "fr": "Lecteur SportIdent",
+    "es": "Lector SportIdent",
+    "sv": "SportIdent-läsare"
+  },
+  "Organisms.SportIdentReader.Status.Connected": {
+    "en": "Connected to SportIdent reader",
+    "cs": "Připojeno ke čtečce SportIdent",
+    "de": "Mit SportIdent-Lesegerät verbunden",
+    "fr": "Connecté au lecteur SportIdent",
+    "es": "Conectado al lector SportIdent",
+    "sv": "Ansluten till SportIdent-läsaren"
+  },
+  "Organisms.SportIdentReader.Status.Connecting": {
+    "en": "Connecting…",
+    "cs": "Připojování…",
+    "de": "Verbindung wird hergestellt…",
+    "fr": "Connexion…",
+    "es": "Conectando…",
+    "sv": "Ansluter…"
+  },
+  "Organisms.SportIdentReader.Status.Error": {
+    "en": "Connection failed",
+    "cs": "Připojení se nezdařilo",
+    "de": "Verbindung fehlgeschlagen",
+    "fr": "Échec de la connexion",
+    "es": "La conexión ha fallado",
+    "sv": "Anslutningen misslyckades"
+  },
+  "Organisms.SportIdentReader.Status.Disconnected": {
+    "en": "Disconnected",
+    "cs": "Odpojeno",
+    "de": "Getrennt",
+    "fr": "Déconnecté",
+    "es": "Desconectado",
+    "sv": "Frånkopplad"
+  },
+  "Organisms.SportIdentReader.Errors.NotSupported": {
+    "en": "WebUSB API is not supported in this browser. Please use Chrome, Edge or Opera.",
+    "cs": "Tento prohlížeč nepodporuje WebUSB API. Použijte Chrome, Edge nebo Operu.",
+    "de": "Dieser Browser unterstützt die WebUSB-API nicht. Bitte verwende Chrome, Edge oder Opera.",
+    "fr": "Ce navigateur ne prend pas en charge l'API WebUSB. Utilisez Chrome, Edge ou Opera.",
+    "es": "Este navegador no admite la API WebUSB. Usa Chrome, Edge u Opera.",
+    "sv": "Den här webbläsaren stöder inte WebUSB API. Använd Chrome, Edge eller Opera."
+  },
+  "Organisms.SportIdentReader.Connect": {
+    "en": "Connect reader",
+    "cs": "Připojit čtečku",
+    "de": "Lesegerät verbinden",
+    "fr": "Connecter le lecteur",
+    "es": "Conectar lector",
+    "sv": "Anslut läsare"
+  },
+  "Organisms.SportIdentReader.Disconnect": {
+    "en": "Disconnect reader",
+    "cs": "Odpojit čtečku",
+    "de": "Lesegerät trennen",
+    "fr": "Déconnecter le lecteur",
+    "es": "Desconectar lector",
+    "sv": "Koppla från läsare"
+  },
+  "Organisms.SportIdentReader.NotSupported": {
+    "en": "WebUSB not supported",
+    "cs": "WebUSB není podporováno",
+    "de": "WebUSB nicht unterstützt",
+    "fr": "WebUSB non pris en charge",
+    "es": "WebUSB no compatible",
+    "sv": "WebUSB stöds inte"
+  },
+  "Organisms.SportIdentReader.LatestPunch": {
+    "en": "Latest punch",
+    "cs": "Poslední ražení",
+    "de": "Letzter Stempel",
+    "fr": "Dernier poinçonnage",
+    "es": "Última picada",
+    "sv": "Senaste stämpling"
+  },
+  "Molecules.PasswordStrength.Label": {
+    "en": "Password strength",
+    "cs": "Síla hesla",
+    "de": "Passwortstärke",
+    "fr": "Robustesse du mot de passe",
+    "es": "Seguridad de la contraseña",
+    "sv": "Lösenordsstyrka"
+  },
+  "Molecules.PasswordStrength.Levels.VeryWeak": {
+    "en": "Very weak",
+    "cs": "Velmi slabé",
+    "de": "Sehr schwach",
+    "fr": "Très faible",
+    "es": "Muy débil",
+    "sv": "Mycket svagt"
+  },
+  "Molecules.PasswordStrength.Levels.Weak": {
+    "en": "Weak",
+    "cs": "Slabé",
+    "de": "Schwach",
+    "fr": "Faible",
+    "es": "Débil",
+    "sv": "Svagt"
+  },
+  "Molecules.PasswordStrength.Levels.Fair": {
+    "en": "Fair",
+    "cs": "Průměrné",
+    "de": "Mittel",
+    "fr": "Moyen",
+    "es": "Aceptable",
+    "sv": "Godtagbart"
+  },
+  "Molecules.PasswordStrength.Levels.Good": {
+    "en": "Good",
+    "cs": "Dobré",
+    "de": "Gut",
+    "fr": "Bon",
+    "es": "Buena",
+    "sv": "Bra"
+  },
+  "Molecules.PasswordStrength.Levels.Strong": {
+    "en": "Strong",
+    "cs": "Silné",
+    "de": "Stark",
+    "fr": "Fort",
+    "es": "Fuerte",
+    "sv": "Starkt"
+  },
+  "Molecules.PasswordStrength.Levels.VeryStrong": {
+    "en": "Very strong",
+    "cs": "Velmi silné",
+    "de": "Sehr stark",
+    "fr": "Très fort",
+    "es": "Muy fuerte",
+    "sv": "Mycket starkt"
+  },
+  "Pages.Admin.Common.ToggleSidebar": {
+    "en": "Toggle sidebar",
+    "cs": "Přepnout postranní panel",
+    "de": "Seitenleiste umschalten",
+    "fr": "Afficher ou masquer la barre latérale",
+    "es": "Mostrar u ocultar la barra lateral",
+    "sv": "Visa eller dölj sidofältet"
+  },
+  "Pages.Event.Report.Table.Processed": {
+    "en": "Processed",
+    "cs": "Zpracováno",
+    "de": "Bearbeitet",
+    "fr": "Traité",
+    "es": "Procesado",
+    "sv": "Behandlad"
+  },
+  "Organisms.AutoCompleteField.LoadError": {
+    "en": "Failed to load suggestions",
+    "cs": "Nepodařilo se načíst návrhy",
+    "de": "Vorschläge konnten nicht geladen werden",
+    "fr": "Impossible de charger les suggestions",
+    "es": "No se pudieron cargar las sugerencias",
+    "sv": "Det gick inte att läsa in förslag"
+  },
+  "Organisms.AutoCompleteField.Placeholder": {
+    "en": "Start typing a club name…",
+    "cs": "Začněte psát název klubu…",
+    "de": "Vereinsnamen eingeben…",
+    "fr": "Commencez à saisir le nom du club…",
+    "es": "Empieza a escribir el nombre del club…",
+    "sv": "Börja skriva klubbens namn…"
+  },
+  "Organisms.AutoCompleteField.Clear": {
+    "en": "Clear",
+    "cs": "Vymazat",
+    "de": "Leeren",
+    "fr": "Effacer",
+    "es": "Borrar",
+    "sv": "Rensa"
+  },
+  "Organisms.AutoCompleteField.Selected": {
+    "en": "Selected:",
+    "cs": "Vybráno:",
+    "de": "Ausgewählt:",
+    "fr": "Sélectionné :",
+    "es": "Seleccionado:",
+    "sv": "Valt:"
+  },
+  "Pages.Event.Report.Pagination.Label": {
+    "en": "Pagination",
+    "cs": "Stránkování",
+    "de": "Seitennavigation",
+    "fr": "Pagination",
+    "es": "Paginación",
+    "sv": "Sidnumrering"
+  },
+  "Pages.Event.Report.RemoveFilter": {
+    "en": "Remove filter {{filter}}",
+    "cs": "Odebrat filtr {{filter}}",
+    "de": "Filter {{filter}} entfernen",
+    "fr": "Supprimer le filtre {{filter}}",
+    "es": "Quitar el filtro {{filter}}",
+    "sv": "Ta bort filtret {{filter}}"
+  },
+  "Pages.Event.Settings.Title": {
+    "en": "Event settings",
+    "cs": "Nastavení akce",
+    "de": "Veranstaltungseinstellungen",
+    "fr": "Paramètres de l'événement",
+    "es": "Configuración del evento",
+    "sv": "Inställningar för tävlingen"
+  },
+  "Pages.Event.Settings.ErrorLoading": {
+    "en": "Event settings could not be loaded: {{message}}",
+    "cs": "Nastavení akce se nepodařilo načíst: {{message}}",
+    "de": "Die Veranstaltungseinstellungen konnten nicht geladen werden: {{message}}",
+    "fr": "Impossible de charger les paramètres de l'événement : {{message}}",
+    "es": "No se pudo cargar la configuración del evento: {{message}}",
+    "sv": "Inställningarna för tävlingen kunde inte laddas: {{message}}"
+  },
+  "Pages.Event.Settings.ShareUnsupported": {
+    "en": "Sharing is not supported in this browser.",
+    "cs": "Tento prohlížeč sdílení nepodporuje.",
+    "de": "Teilen wird in diesem Browser nicht unterstützt.",
+    "fr": "Le partage n'est pas pris en charge par ce navigateur.",
+    "es": "Este navegador no admite compartir.",
+    "sv": "Delning stöds inte i den här webbläsaren."
+  },
+  "Pages.Event.Integration.Card.CopyApiBaseUrl": {
+    "en": "Copy API base URL",
+    "cs": "Kopírovat základní URL API",
+    "de": "API-Basis-URL kopieren",
+    "fr": "Copier l'URL de base de l'API",
+    "es": "Copiar la URL base de la API",
+    "sv": "Kopiera API:ets bas-URL"
+  },
+  "Pages.Event.Integration.Card.CopyEventId": {
+    "en": "Copy event ID",
+    "cs": "Kopírovat ID akce",
+    "de": "Veranstaltungs-ID kopieren",
+    "fr": "Copier l'identifiant de l'événement",
+    "es": "Copiar el ID del evento",
+    "sv": "Kopiera tävlings-ID"
+  },
+  "Pages.Event.Integration.Card.ShowPassword": {
+    "en": "Show password",
+    "cs": "Zobrazit heslo",
+    "de": "Passwort anzeigen",
+    "fr": "Afficher le mot de passe",
+    "es": "Mostrar contraseña",
+    "sv": "Visa lösenord"
+  },
+  "Pages.Event.Integration.Card.HidePassword": {
+    "en": "Hide password",
+    "cs": "Skrýt heslo",
+    "de": "Passwort verbergen",
+    "fr": "Masquer le mot de passe",
+    "es": "Ocultar contraseña",
+    "sv": "Dölj lösenord"
+  },
+  "Molecules.UserAvatar.Label": {
+    "en": "Avatar of {{name}}",
+    "cs": "Avatar uživatele {{name}}",
+    "de": "Avatar von {{name}}",
+    "fr": "Avatar de {{name}}",
+    "es": "Avatar de {{name}}",
+    "sv": "Avatar för {{name}}"
+  },
+  "Molecules.UserAvatar.Image": {
+    "en": "Profile picture of {{name}}",
+    "cs": "Profilový obrázek {{name}}",
+    "de": "Profilbild von {{name}}",
+    "fr": "Photo de profil de {{name}}",
+    "es": "Foto de perfil de {{name}}",
+    "sv": "Profilbild för {{name}}"
+  },
+  "Pages.Event.Report.Buttons.MoreActions": {
+    "en": "More actions",
+    "cs": "Další akce",
+    "de": "Weitere Aktionen",
+    "fr": "Plus d’actions",
+    "es": "Más acciones",
+    "sv": "Fler åtgärder"
+  }
+}

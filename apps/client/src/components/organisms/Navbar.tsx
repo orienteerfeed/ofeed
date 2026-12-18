@@ -9,10 +9,10 @@ import {
 import { useIsAuthenticated, useUser } from '@/stores/auth/auth-store';
 import { Link } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
-import { Menu, User } from 'lucide-react';
+import { ArrowUpRight, Menu, User } from 'lucide-react';
 import { useState } from 'react';
 import { NavLink } from '../../templates/MainPageLayout';
-import { ExternalLink } from '../atoms';
+import { BrandLogo } from '../atoms';
 import {
   CartButton,
   EventSearchDialog,
@@ -27,63 +27,72 @@ interface NavbarProps {
   t: TFunction;
 }
 
+export function getInitials(
+  ...parts: Array<string | undefined | null>
+): string {
+  return parts
+    .flatMap(p => (p ?? '').trim().split(/\s+/))
+    .filter(Boolean)
+    .map(s => s[0] as string)
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
+}
+
+const navItemClass =
+  'inline-flex h-10 items-center gap-1 text-sm font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm';
+
+/**
+ * Global header. Desktop: logo, main navigation, search field, actions and
+ * account. Mobile: compact top bar (logo, search, notifications, menu); the
+ * section navigation lives in `BottomNav`.
+ */
 export function Navbar({ navLinks, t }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const isLoggedIn = useIsAuthenticated();
   const user = useUser();
 
-  // Generate initials from user name
-  const getInitials = (...parts: Array<string | undefined | null>) => {
-    const letters = parts
-      .flatMap(p => (p ?? '').trim().split(/\s+/)) // rozdělit víceslovná jména
-      .filter(Boolean)
-      .map(s => s[0] as string);
-
-    return letters.join('').toUpperCase().slice(0, 2);
-  };
-
-  // Use with separately stored first and last names
   const userWithInitials = user
-    ? {
-        ...user,
-        initials: getInitials(user.firstname, user.lastname),
-      }
+    ? { ...user, initials: getInitials(user.firstname, user.lastname) }
     : undefined;
 
   return (
     <header
       data-navbar
-      className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur-sm"
+      className="no-print sticky top-0 z-50 border-b border-line bg-background/95 backdrop-blur-sm safe-area-top"
     >
-      <div className="container mx-auto flex items-center justify-between px-4 py-3">
-        {/* Logo - vlevo */}
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-4 px-4 md:h-16 md:gap-8 md:px-8 lg:px-12">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2"
-          activeProps={{
-            className: 'text-primary',
-          }}
+          aria-label={t('Organisms.Navbar.Home')}
+          className="flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <div className="text-2xl font-bold tracking-tight md:text-3xl">
-            <span className="text-primary">O</span>FEED
-          </div>
+          <BrandLogo size="md" className="max-md:[&_span:last-child]:text-lg" />
         </Link>
 
-        {/* Desktop Navigation - uprostřed */}
-        <nav className="hidden flex-1 items-center justify-center gap-6 md:flex">
+        <nav
+          aria-label={t('Organisms.Navbar.MainNavigation')}
+          className="hidden items-center gap-6 lg:flex"
+        >
           {navLinks.map(link =>
             link.external ? (
-              <ExternalLink key={link.path} href={link.path}>
+              <a
+                key={link.path}
+                href={link.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={navItemClass}
+              >
                 {link.label}
-              </ExternalLink>
+                <ArrowUpRight aria-hidden className="size-3.5" />
+              </a>
             ) : (
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-sm font-medium transition-colors hover:text-primary"
-                activeProps={{
-                  className: 'text-primary font-semibold',
-                }}
+                activeOptions={{ exact: link.path === '/' }}
+                className={navItemClass}
+                activeProps={{ className: 'text-ink font-semibold' }}
               >
                 {link.label}
               </Link>
@@ -91,75 +100,80 @@ export function Navbar({ navLinks, t }: NavbarProps) {
           )}
         </nav>
 
-        {/* Desktop Actions - vpravo */}
-        <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-1 sm:flex">
+        <div className="ml-auto flex min-w-0 items-center gap-1 md:gap-2">
+          <div className="hidden w-64 md:block xl:w-80">
+            <EventSearchDialog trigger="field" />
+          </div>
+          <div className="md:hidden">
             <EventSearchDialog />
-            <CartButton />
-            {isLoggedIn && <NotificationBell />}
+          </div>
+          <div className="hidden items-center gap-1 md:flex">
             <LanguageSelector />
             <ThemeToggleButton />
           </div>
+          {isLoggedIn && <NotificationBell />}
+          <CartButton />
 
-          {/* User Menu / Sign In */}
-          {isLoggedIn && userWithInitials ? (
-            <UserMenu user={userWithInitials} t={t} />
-          ) : (
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/auth/signin">
-                <User className="mr-2 h-4 w-4" />
-                <span className="hidden sm:inline">Sign In</span>
-              </Link>
-            </Button>
-          )}
+          <div className="hidden md:block">
+            {isLoggedIn && userWithInitials ? (
+              <UserMenu user={userWithInitials} t={t} />
+            ) : (
+              <Button variant="outline" size="sm" className="h-9" asChild>
+                <Link to="/auth/signin">
+                  <User aria-hidden />
+                  {t('Organisms.Navbar.SignIn')}
+                </Link>
+              </Button>
+            )}
+          </div>
 
-          {/* Mobile Menu Trigger - vpravo v mobilním zobrazení */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="sm" className="ml-2">
-                <Menu className="h-5 w-5" />
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label={t('Organisms.Navbar.Menu')}
+              >
+                <Menu className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-64">
-              <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+            <SheetContent side="right" className="w-72 bg-background">
+              <SheetTitle className="sr-only">
+                {t('Organisms.Navbar.Menu')}
+              </SheetTitle>
               <SheetDescription className="sr-only">
-                Main navigation and account actions.
+                {t('Organisms.Navbar.MenuDescription')}
               </SheetDescription>
-              <div className="flex flex-col gap-6">
-                {/* Mobile Actions */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <EventSearchDialog />
-                    <CartButton />
-                    {isLoggedIn && <NotificationBell />}
-                    <LanguageSelector />
-                    <ThemeToggleButton />
-                  </div>
-                </div>
-
-                {/* Mobile Navigation - roztažený obsah */}
-                <nav className="flex flex-col gap-4">
+              <div className="flex h-full flex-col gap-6 pt-2">
+                <BrandLogo size="sm" />
+                <nav
+                  aria-label={t('Organisms.Navbar.MainNavigation')}
+                  className="flex flex-col"
+                >
                   {navLinks.map(link =>
                     link.external ? (
                       <a
                         key={link.path}
                         href={link.path}
-                        className="flex items-center justify-between py-2 text-lg font-medium transition-colors hover:text-primary"
+                        className="flex items-center justify-between border-b border-line py-3 text-base font-semibold text-ink"
                         onClick={() => setIsOpen(false)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         {link.label}
-                        <span className="text-xs text-muted-foreground">↗</span>
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-4 text-ink-muted"
+                        />
                       </a>
                     ) : (
                       <Link
                         key={link.path}
                         to={link.path}
-                        className="flex items-center justify-between py-2 text-lg font-medium transition-colors hover:text-primary"
-                        activeProps={{
-                          className: 'text-primary font-semibold',
-                        }}
+                        activeOptions={{ exact: link.path === '/' }}
+                        className="flex items-center justify-between border-b border-line py-3 text-base font-semibold text-ink-muted"
+                        activeProps={{ className: 'text-ink' }}
                         onClick={() => setIsOpen(false)}
                       >
                         {link.label}
@@ -167,36 +181,40 @@ export function Navbar({ navLinks, t }: NavbarProps) {
                     )
                   )}
                 </nav>
-
-                {/* User Info / Sign In v mobilním menu */}
-                {isLoggedIn && userWithInitials ? (
-                  <div className="border-t pt-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-medium">
+                <div className="flex items-center gap-1">
+                  <LanguageSelector />
+                  <ThemeToggleButton />
+                </div>
+                <div className="mt-auto border-t border-line pt-4">
+                  {isLoggedIn && userWithInitials ? (
+                    <Link
+                      to="/profile"
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3"
+                    >
+                      <span className="flex size-10 items-center justify-center rounded-full bg-ink text-sm font-bold text-background">
                         {userWithInitials.initials}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate">
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">
                           {userWithInitials.firstname}{' '}
                           {userWithInitials.lastname}
-                        </p>
-                        <p className="text-xs text-muted-foreground truncate">
+                        </span>
+                        <span className="block truncate text-xs text-ink-muted">
                           {userWithInitials.organisation ??
                             userWithInitials.club}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="border-t pt-4">
-                    <Button variant="outline" className="w-full" asChild>
+                        </span>
+                      </span>
+                    </Link>
+                  ) : (
+                    <Button className="w-full" asChild>
                       <Link to="/auth/signin" onClick={() => setIsOpen(false)}>
-                        <User className="mr-2 h-4 w-4" />
-                        Sign In
+                        <User aria-hidden />
+                        {t('Organisms.Navbar.SignIn')}
                       </Link>
                     </Button>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </SheetContent>
           </Sheet>

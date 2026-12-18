@@ -22,6 +22,10 @@ OAuth without schema or route changes.
     and its start and callback routes return 404.
   - The sign-in and sign-up pages and the profile "Linked accounts" card show
     nothing for disabled providers.
+  - On the sign-in page, the ORIS button pairs a localized sign-in action
+    with the ORIS logo. Together they form the accessible button name.
+  - When Google is enabled, its sign-in button uses the Google G and a
+    localized sign-in label.
 - **Start:** `GET /sso/:provider/start?deviceId&deviceName&mode` sets a signed,
   single-use, 10-minute state cookie and returns `authorizeUrl`. For ORIS that
   is `${ORIS_SSO_BASE_URL}/ssologin?cid=<ORIS_SSO_CLIENT_ID>&uid=<state>`.

@@ -146,3 +146,24 @@ export function rankFeedRows(
 
   return ranks;
 }
+
+/**
+ * Localised "4 s ago" style freshness label for live data. Presentation only:
+ * rounds to whole seconds, then minutes and hours, and never goes negative
+ * when the clock and the last sync race each other.
+ */
+export function formatLiveFeedAgo(
+  language: string,
+  since: number,
+  now: number
+): string {
+  const seconds = Math.max(0, Math.round((now - since) / 1000));
+  const format = new Intl.RelativeTimeFormat(language, {
+    numeric: 'always',
+    style: 'narrow',
+  });
+  if (seconds < 60) return format.format(-seconds, 'second');
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return format.format(-minutes, 'minute');
+  return format.format(-Math.floor(minutes / 60), 'hour');
+}

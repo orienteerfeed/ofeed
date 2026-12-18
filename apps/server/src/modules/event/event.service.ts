@@ -1592,6 +1592,11 @@ export const deleteAllEventData = async (
     await db.courseMap.deleteMany({
       where: { eventId: eventId },
     });
+    // without courses any source may upload them again
+    await db.event.update({
+      where: { id: eventId },
+      data: { courseDefinitionSource: null },
+    });
 
     // Step 4: Delete Event Passwords
     await db.eventPassword.deleteMany({

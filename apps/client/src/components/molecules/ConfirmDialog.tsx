@@ -42,7 +42,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                 className={`h-5 w-5 ${
                   variant === 'destructive'
                     ? 'text-destructive'
-                    : 'text-amber-500'
+                    : 'text-warning'
                 }`}
               />
             </div>

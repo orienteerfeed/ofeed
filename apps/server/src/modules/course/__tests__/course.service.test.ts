@@ -158,6 +158,15 @@ describe('sortControlCodes', () => {
 });
 
 describe('getEventFilesStatus', () => {
+  it('reports the only source allowed to upload the courses', async () => {
+    fake = createFakePrisma({ events: [{ id: 'evt1', courseDefinitionSource: 'api:quickevent' }] });
+    expect((await getEventFilesStatus(asPrisma(), 'evt1')).courses.definitionSource).toBe(
+      'api:quickevent',
+    );
+    fake = createFakePrisma({ events: [{ id: 'evt1' }] });
+    expect((await getEventFilesStatus(asPrisma(), 'evt1')).courses.definitionSource).toBeNull();
+  });
+
   it('reports start list unavailable when the event has no competitors', async () => {
     fake = createFakePrisma({
       events: [{ id: 'evt1' }],

@@ -30,3 +30,45 @@ generated contracts or copy production data into examples.
 
 See [entry integration](../entry-api-integration.md) and
 [GraphQL architecture](../GRAPHQL_ARCHITECTURE.md).
+
+The [personal notification inbox](../specs/user-notifications.md) uses
+[shared notification contracts](../../packages/shared/src/notifications.ts) and
+[feature GraphQL operations](../../apps/server/src/modules/notifications/notifications.graphql.ts).
+All operations derive the recipient from the user JWT; event passwords cannot
+access an inbox.
+
+[Competitor favorites](../specs/competitor-favorites.md) add private selection
+queries/mutations and a bounded event-scoped public competitor selection query.
+Competitor notification kinds carry nullable `competitorId`, name, status,
+result time and radio data; `entryId` is nullable for these messages. See the
+[favorite GraphQL module](../../apps/server/src/modules/favorites/favorites.graphql.ts).
+
+The [registration-follow extension](../specs/registration-follows.md) adds
+`myAthleteFollows`, `setAthleteFollowPaused` and `removeAthleteFollow` for account
+preferences. Identity combines normalized registration and its issuer; paused
+preferences remain selected but do not receive new competitor messages.
+
+## Entry settlements
+
+Optional `payerDetails` on entry creation/update follows the shared billing-details
+Zod contract. Owner/admin GraphQL operations `eventSettlementSettings` and
+`updateEventSettlementSettings` configure event organizer details and enablement;
+`entryOrderPayerUpdate` corrects payer details without repricing processed entries.
+GET `/rest/v1/events/{eventId}/entries/{entryId}/settlement.pdf` returns a current
+private PDF attachment for processed entries with settlement enabled. Authenticate
+with an event owner/admin JWT or the existing entry-specific `access` token.
+See [feature spec](../specs/entry-settlement-pdf.md) and code-owned OpenAPI.
+
+Organizer ARES lookup uses owner/admin-protected `searchOrganizerAres(eventId, name)`
+and `organizerAres(eventId, companyId)` GraphQL queries. Organizer output adds
+optional `aresVerifiedAt` (server-generated on save after matching ARES); input
+never accepts verification metadata. Club codes are removed from organizer contracts.
+
+
+## Changelog acknowledgement
+
+`PATCH /rest/v1/events/{eventId}/changelog/{protocolId}/processed` is the REST
+counterpart of GraphQL `markChangelogProcessed`. Send
+`{"processedByType":"INTEGRATION","processedBySource":"quickevent"}` to acknowledge
+an entry. The state is returned in `results.data`; retries preserve the timestamp
+and attribution. See `/reference` and the [feature spec](../specs/changelog-processing-rest.md).

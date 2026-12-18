@@ -1,4 +1,5 @@
 import { Banknote, CreditCard, Plus, ReceiptText } from 'lucide-react';
+import { DateTimePicker } from '@/components/molecules/DateTimePicker';
 import { useMemo, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -250,11 +251,10 @@ export function EntryPaymentLedger({
                 <Label htmlFor="payment-time">
                   {t('Pages.Event.EntriesManage.PaymentLedger.PaidAt')}
                 </Label>
-                <Input
+                <DateTimePicker
                   id="payment-time"
-                  type="datetime-local"
                   value={paidAt}
-                  onChange={e => setPaidAt(e.target.value)}
+                  onValueChange={setPaidAt}
                   required
                 />
               </div>

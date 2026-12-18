@@ -29,6 +29,11 @@ export function getLocaleKey(language?: string): LocaleKey {
   return 'enGB';
 }
 
+/** date-fns locale for an i18n language code (cs, de, es, fr, sv; en -> en-GB) */
+export function getDateFnsLocale(language?: string): Locale {
+  return LOCALES[getLocaleKey(language)];
+}
+
 /** build date-fns options only when we actually have a locale (exactOptionalPropertyTypes-safe) */
 function fmtOpts(key?: LocaleKey) {
   return key ? { locale: LOCALES[key] } : undefined;

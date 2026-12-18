@@ -167,14 +167,14 @@ export function getEntryStatusBadgeVariant(status: EntryStatus): {
     case 'PROCESSED':
       return {
         variant: 'outline',
-        className: 'border-green-600 text-green-700 dark:text-green-500',
+        className: 'border-success/50 text-success',
       };
     case 'REJECTED':
       return { variant: 'destructive' };
     case 'CANCELLED':
       return {
         variant: 'outline',
-        className: 'border-muted-foreground/40 text-muted-foreground',
+        className: 'border-line-strong text-ink-muted',
       };
     default:
       return { variant: 'secondary' };

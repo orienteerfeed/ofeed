@@ -222,8 +222,90 @@ model User {
   bankConnections          BankConnection[]
   pushDevices              PushDevice[]
   bankPaymentNotifications BankPaymentNotification[]
+  notifications            UserNotification[]
+  competitorFavorites      CompetitorFavorite[]
+  athleteFollows           AthleteFollow[]
   // Per-status bank payment push switches, e.g. {"UNMATCHED": false}; missing keys are on.
   bankPushStatuses         Json?
+}
+
+enum NotificationKind {
+  ENTRY_ORDER_RECEIVED
+  ENTRY_PAYMENT_RECEIVED
+  COMPETITOR_STARTED
+  COMPETITOR_RADIO
+  COMPETITOR_FINISHED
+  COMPETITOR_READOUT
+  COMPETITOR_RESULT_CHANGED
+}
+
+// Durable inbox and transactional invalidation outbox.
+model UserNotification {
+  athleteFollowId String?
+  athleteFollow   AthleteFollow?   @relation(fields: [athleteFollowId], references: [id], onDelete: SetNull)
+  id              String           @id @default(cuid())
+  userId          Int              @db.UnsignedInt
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventId         String
+  event           Event            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  entryId         String?
+  entry           Entry?           @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  competitorId    Int?             @db.UnsignedInt
+  competitor      Competitor?      @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  competitorName  String?          @db.VarChar(511)
+  status          ResultStatus?
+  raceTime        Int?
+  controlCode     Int?
+  splitTime       Int?
+  kind            NotificationKind
+  sourceKey       String           @db.VarChar(191)
+  eventName       String           @db.VarChar(255)
+  itemCount       Int?             @db.UnsignedInt
+  amount          Decimal?         @db.Decimal(10, 2)
+  currency        String?          @db.Char(3)
+  method          String?          @db.VarChar(32)
+  createdAt       DateTime         @default(now()) @db.DateTime(3)
+  readAt          DateTime?        @db.DateTime(3)
+  publishedAt     DateTime?        @db.DateTime(3)
+
+  @@unique([userId, sourceKey], map: "UserNotification_user_source_uq")
+  @@index([userId, createdAt, id], map: "UserNotification_user_created_idx")
+  @@index([userId, readAt], map: "UserNotification_unread_idx")
+  @@index([publishedAt, createdAt], map: "UserNotification_pending_idx")
+  @@index([createdAt], map: "UserNotification_created_idx")
+}
+
+enum AthleteFollowSource {
+  ORIS
+  EVENTOR
+  LOCAL
+}
+
+model AthleteFollow {
+  id            String              @id @default(cuid())
+  userId        Int                 @db.UnsignedInt
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  registration  String              @db.VarChar(10)
+  source        AthleteFollowSource
+  displayName   String              @db.VarChar(511)
+  pausedAt      DateTime?           @db.DateTime(3)
+  createdAt     DateTime            @default(now()) @db.DateTime(3)
+  updatedAt     DateTime            @updatedAt @db.DateTime(3)
+  notifications UserNotification[]
+
+  @@unique([userId, source, registration], map: "AthleteFollow_user_identity_uq")
+  @@index([source, registration, pausedAt], map: "AthleteFollow_identity_idx")
+}
+
+model CompetitorFavorite {
+  userId       Int        @db.UnsignedInt
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  competitorId Int        @db.UnsignedInt
+  competitor   Competitor @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now()) @db.DateTime(3)
+
+  @@id([userId, competitorId])
+  @@index([competitorId], map: "CompetitorFavorite_competitor_idx")
 }
 
 model UserCard {
@@ -263,6 +345,16 @@ model Currency {
 }
 
 model Event {
+  courseDefinitionSource       String?                        @db.VarChar(72)
+  courseDefinitionRevision     Int                            @default(0)
+  settlementEnabled            Boolean                        @default(false)
+  organizerDetails             Json?
+  yarocSettings                Json?
+  liveDevices                  LiveDevice[]
+  liveMonitoring               LiveMonitoring?
+  yarocSession                 YarocSession[]
+  systemRadioAssignments       SystemRadioAssignment[]
+  promoCodes                   PromoCode[]
   punches                      Punch[]
   punchReceipts                PunchReceipt[]
   id                           String                         @id @default(cuid())
@@ -296,6 +388,7 @@ model Event {
   vatPayer                     Boolean                        @default(false)
   vatRate                      Decimal?                       @db.Decimal(5, 2)
   lateEntryFeePercent          Decimal?                       @db.Decimal(5, 2)
+  registrationFeeDiscounts     Json?
   ofeedPaymentAvailable        Boolean                        @default(false)
   entryPaymentLifetimeHours    Int?
   paymentReferencePrefix       String?                        @db.VarChar(2)
@@ -312,6 +405,7 @@ model Event {
   classes                      Class[]
   protocols                    Protocol[]
   eventPasswords               EventPassword[]
+  notifications                UserNotification[]
   externalResultsSync          EventExternalResultsSyncState?
   organisations                Organisation[]
   importStates                 EventImportState[]
@@ -331,14 +425,14 @@ model Event {
 }
 
 model Class {
-  id                     Int                @id @default(autoincrement()) @db.UnsignedInt
-  event                  Event              @relation(fields: [eventId], references: [id])
+  id                     Int                  @id @default(autoincrement()) @db.UnsignedInt
+  event                  Event                @relation(fields: [eventId], references: [id])
   eventId                String
-  externalId             String?            @db.VarChar(64)
+  externalId             String?              @db.VarChar(64)
   name                   String
   startName              String?
-  course                 Course?            @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  courseId               Int?               @db.UnsignedInt
+  course                 Course?              @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  courseId               Int?                 @db.UnsignedInt
   length                 Int?
   climb                  Int?
   controlsCount          Int?
@@ -347,20 +441,23 @@ model Class {
   maxAge                 Int?
   minTeamMembers         Int?
   maxTeamMembers         Int?
-  sex                    Sex                @default(B)
+  sex                    Sex                  @default(B)
   resultListMode         ResultListMode?
   startMode              StartMode?
   startWindowFrom        DateTime?
   startWindowTo          DateTime?
-  fee                    Decimal?           @db.Decimal(10, 2)
-  lateEntryFeeDisabled   Boolean            @default(false)
-  awardedPlaces          Int?               @default(3) @db.SmallInt
-  status                 ClassStatus        @default(NORMAL)
+  fee                    Decimal?             @db.Decimal(10, 2)
+  lateEntryFeeDisabled   Boolean              @default(false)
+  awardedPlaces          Int?                 @default(3) @db.SmallInt
+  status                 ClassStatus          @default(NORMAL)
+  courseImportExternalId String?              @db.VarChar(64)
+  courseVariants         ClassCourseVariant[]
   competitors            Competitor[]
   teams                  Team[]
   startSlotVacancies     StartSlotVacancy[]
   entryItems             EntryItem[]
 
+  @@unique([eventId, courseImportExternalId], map: "Class_event_course_import_uq")
   @@unique([eventId, externalId], map: "Class_event_external_uq")
   @@index([courseId], map: "Class_course_idx")
 }
@@ -421,34 +518,64 @@ model EventRentalCard {
   @@index([eventId], map: "EventRentalCard_event_idx")
 }
 
+// Event-scoped reusable codes. Revocation preserves existing order snapshots.
+model PromoCode {
+  id              String    @id @default(cuid())
+  event           Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId         String
+  code            String    @db.VarChar(40)
+  discountPercent Decimal   @db.Decimal(5, 2)
+  createdAt       DateTime  @default(now())
+  createdById     Int       @db.UnsignedInt
+  revokedAt       DateTime?
+  revokedById     Int?      @db.UnsignedInt
+  entries         Entry[]
+
+  @@unique([eventId, code])
+  @@unique([eventId, id])
+}
+
 // An entry order: a batch of competitor entries submitted through the public
 // entry shop. Competitors are propagated into `Competitor` only after the
 // order is approved and processed (see EntryItem.competitorId).
 model Entry {
-  id               String                  @id @default(cuid())
-  event            Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  eventId          String
-  status           EntryStatus             @default(RECEIVED)
-  paid             Boolean                 @default(false)
-  paymentMethod    EventPaymentMethodType?
+  payerDetails          Json?
+  promoCodeId           String?
+  appliedPromoCode      PromoCode?              @relation(fields: [eventId, promoCodeId], references: [eventId, id])
+  promoCode             String?                 @db.VarChar(40)
+  promoPercent          Decimal?                @db.Decimal(5, 2)
+  promoEligibleAmount   Decimal?                @db.Decimal(10, 2)
+  promoDiscountAmount   Decimal?                @db.Decimal(10, 2)
+  // Manual operator correction applied after promo; negative = discount, positive = extra charge.
+  priceAdjustment       Decimal?                @db.Decimal(10, 2)
+  priceAdjustmentReason String?                 @db.VarChar(191)
+  // Plain user ID snapshot (like PromoCode.createdById): who last set the adjustment.
+  priceAdjustedById     Int?                    @db.UnsignedInt
+  id                    String                  @id @default(cuid())
+  event                 Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId               String
+  status                EntryStatus             @default(RECEIVED)
+  paid                  Boolean                 @default(false)
+  paymentMethod         EventPaymentMethodType?
   // Variable symbol used to pair incoming payments; unique per event.
-  paymentDueAt     DateTime?
-  paymentReference String                  @db.VarChar(10)
-  user             User?                   @relation(fields: [userId], references: [id], onDelete: SetNull)
-  userId           Int?                    @db.UnsignedInt
-  contactEmail     String                  @db.VarChar(254)
-  contactFirstname String                  @db.VarChar(191)
-  contactLastname  String                  @db.VarChar(191)
-  totalAmount      Decimal                 @db.Decimal(10, 2)
+  paymentDueAt          DateTime?
+  paymentReference      String                  @db.VarChar(10)
+  user                  User?                   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId                Int?                    @db.UnsignedInt
+  contactEmail          String                  @db.VarChar(254)
+  contactFirstname      String                  @db.VarChar(191)
+  contactLastname       String                  @db.VarChar(191)
+  totalAmount           Decimal                 @db.Decimal(10, 2)
   // ISO 4217 alpha-3 snapshot of the event currency at order time.
-  currency         String                  @db.Char(3)
-  createdAt        DateTime                @default(now())
-  updatedAt        DateTime                @updatedAt
-  items            EntryItem[]
-  addOnItems       EntryAddOnItem[]
-  statusHistory    EntryStatusHistory[]
-  payments         EntryPayment[]
-  bankTransactions BankTransaction[]
+  currency              String                  @db.Char(3)
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  items                 EntryItem[]
+  addOnItems            EntryAddOnItem[]
+  statusHistory         EntryStatusHistory[]
+  notifications         UserNotification[]
+  payments              EntryPayment[]
+  bankTransactions      BankTransaction[]
 
   @@unique([eventId, id], map: "Entry_event_id_uq")
   @@unique([eventId, paymentReference], map: "Entry_event_payment_reference_uq")
@@ -650,34 +777,36 @@ model BankPaymentNotification {
 // A single competitor entry inside an entry order. Fee amounts are snapshots
 // taken at order time so later fee changes never alter a submitted order.
 model EntryItem {
-  id            Int                @id @default(autoincrement()) @db.UnsignedInt
-  entry         Entry              @relation(fields: [entryId], references: [id], onDelete: Cascade)
-  entryId       String
-  class         Class              @relation(fields: [classId], references: [id])
-  classId       Int                @db.UnsignedInt
-  firstname     String
-  lastname      String
-  registration  String?            @db.VarChar(10)
-  birthYear     Int?               @db.UnsignedSmallInt
-  organisation  String?            @db.VarChar(191)
-  license       String?            @db.Char(1)
-  note          String?            @db.Text
-  card          Int?               @db.UnsignedInt
-  cardRental    Boolean            @default(false)
+  registrationDiscountPercent Decimal?           @db.Decimal(5, 2)
+  allowPromoCode              Boolean            @default(true)
+  id                          Int                @id @default(autoincrement()) @db.UnsignedInt
+  entry                       Entry              @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  entryId                     String
+  class                       Class              @relation(fields: [classId], references: [id])
+  classId                     Int                @db.UnsignedInt
+  firstname                   String
+  lastname                    String
+  registration                String?            @db.VarChar(10)
+  birthYear                   Int?               @db.UnsignedSmallInt
+  organisation                String?            @db.VarChar(191)
+  license                     String?            @db.Char(1)
+  note                        String?            @db.Text
+  card                        Int?               @db.UnsignedInt
+  cardRental                  Boolean            @default(false)
   // Requested start time; must match a StartSlotVacancy for StartList classes.
-  startTime     DateTime?
-  fee           Decimal            @db.Decimal(10, 2)
-  cardRentalFee Decimal?           @db.Decimal(10, 2)
+  startTime                   DateTime?
+  fee                         Decimal            @db.Decimal(10, 2)
+  cardRentalFee               Decimal?           @db.Decimal(10, 2)
   // What this item is: a new registration, or a requested change against an
   // already-submitted one (see EntryItemActionKey).
-  actionKey     EntryItemActionKey @default(NEW_ENTRY)
+  actionKey                   EntryItemActionKey @default(NEW_ENTRY)
   // Snapshot of the field(s) `actionKey` replaced (e.g. `{ "card": 123456 }`
   // for CARD_CHANGE); shape depends on actionKey. Null for NEW_ENTRY.
-  previousValue Json?
-  competitor    Competitor?        @relation(fields: [competitorId], references: [id], onDelete: SetNull)
-  competitorId  Int?               @db.UnsignedInt
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
+  previousValue               Json?
+  competitor                  Competitor?        @relation(fields: [competitorId], references: [id], onDelete: SetNull)
+  competitorId                Int?               @db.UnsignedInt
+  createdAt                   DateTime           @default(now())
+  updatedAt                   DateTime           @updatedAt
 
   @@index([entryId], map: "EntryItem_entry_idx")
   @@index([classId], map: "EntryItem_class_idx")
@@ -748,7 +877,8 @@ model CourseMap {
 
   externalId String? @db.VarChar(64)
 
-  scale Float?
+  scale     Float?
+  rendering Json?
 
   mapTopLeftX     Float?
   mapTopLeftY     Float?
@@ -778,7 +908,10 @@ model Control {
   // Used to show split times in the UI.
   // Managed manually in administration.
   // Must be preserved by default during IOF CourseData reimport.
-  radio Boolean @default(false)
+  radio       Boolean @default(false)
+  radioManual Boolean @default(false)
+  positions   Json?
+  description String? @db.Text
 
   name String? @db.VarChar(128)
 
@@ -822,16 +955,30 @@ model Course {
   map   CourseMap? @relation(fields: [mapId], references: [id], onDelete: SetNull)
   mapId Int?       @db.UnsignedInt
 
+  importSource   String?              @db.VarChar(64)
+  archivedAt     DateTime?
+  classVariants  ClassCourseVariant[]
   classes        Class[]
   courseControls CourseControl[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([eventId, importSource, externalId], map: "Course_event_source_external_uq")
   @@unique([eventId, name], map: "Course_event_name_uq")
   @@index([eventId], map: "Course_event_idx")
   @@index([courseFamily], map: "Course_family_idx")
   @@index([mapId], map: "Course_map_idx")
+}
+
+model ClassCourseVariant {
+  classId  Int    @db.UnsignedInt
+  courseId Int    @db.UnsignedInt
+  category Class  @relation(fields: [classId], references: [id], onDelete: Cascade)
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([classId, courseId])
+  @@index([courseId])
 }
 
 model CourseControl {
@@ -891,35 +1038,37 @@ model StartSlotVacancy {
 }
 
 model Competitor {
-  id                    Int           @id @default(autoincrement()) @db.UnsignedInt
-  class                 Class         @relation(fields: [classId], references: [id])
-  classId               Int           @db.UnsignedInt
+  id                    Int                  @id @default(autoincrement()) @db.UnsignedInt
+  class                 Class                @relation(fields: [classId], references: [id])
+  classId               Int                  @db.UnsignedInt
   firstname             String
   lastname              String
   bibNumber             Int?
-  nationality           String?       @db.Char(3)
-  registration          String        @db.VarChar(10)
-  license               String?       @db.Char(1)
-  rankingPoints         Int?          @db.UnsignedInt
-  rankingReferenceValue Int?          @db.UnsignedInt
-  organisationId        Int?          @db.UnsignedInt
-  organisation          Organisation? @relation(fields: [organisationId], references: [id], onDelete: SetNull)
-  card                  Int?          @db.UnsignedInt
+  nationality           String?              @db.Char(3)
+  registration          String               @db.VarChar(10)
+  license               String?              @db.Char(1)
+  rankingPoints         Int?                 @db.UnsignedInt
+  rankingReferenceValue Int?                 @db.UnsignedInt
+  organisationId        Int?                 @db.UnsignedInt
+  organisation          Organisation?        @relation(fields: [organisationId], references: [id], onDelete: SetNull)
+  card                  Int?                 @db.UnsignedInt
   startTime             DateTime?
   finishTime            DateTime?
   time                  Int?
-  team                  Team?         @relation(fields: [teamId], references: [id])
-  teamId                Int?          @db.UnsignedInt
-  leg                   Int?          @db.UnsignedInt
-  status                ResultStatus  @default(Inactive)
-  lateStart             Boolean       @default(false)
+  team                  Team?                @relation(fields: [teamId], references: [id])
+  teamId                Int?                 @db.UnsignedInt
+  leg                   Int?                 @db.UnsignedInt
+  status                ResultStatus         @default(Inactive)
+  lateStart             Boolean              @default(false)
   note                  String?
-  updatedAt             DateTime      @default(now()) @updatedAt
+  updatedAt             DateTime             @default(now()) @updatedAt
   externalId            String?
   protocols             Protocol[]
   punches               Punch[]
   splits                Split[]
   entryItems            EntryItem[]
+  favorites             CompetitorFavorite[]
+  notifications         UserNotification[]
 
   @@unique([classId, externalId], map: "Competitor_class_external_uq")
   @@index([card, classId], map: "Competitor_card_class_idx")
@@ -1324,6 +1473,7 @@ enum ExternalResultsSyncStatus {
 enum ImportSourceType {
   IOF_XML
   MEOS
+  API
 }
 
 enum ControlType {
@@ -1393,17 +1543,17 @@ enum PunchSource {
 }
 
 model DeviceSession {
-  id                String   @id @default(uuid()) @db.VarChar(36)
-  userId            Int      @db.UnsignedInt
-  deviceId          String   @db.VarChar(36)
-  deviceName        String   @db.VarChar(100)
-  createdAt         DateTime @default(now())
-  lastRefreshedAt   DateTime @default(now())
+  id                String                @id @default(uuid()) @db.VarChar(36)
+  userId            Int                   @db.UnsignedInt
+  deviceId          String                @db.VarChar(36)
+  deviceName        String                @db.VarChar(100)
+  createdAt         DateTime              @default(now())
+  lastRefreshedAt   DateTime              @default(now())
   expiresAt         DateTime
   absoluteExpiresAt DateTime
   revokedAt         DateTime?
-  revocationReason  String?  @db.VarChar(32)
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revocationReason  String?               @db.VarChar(32)
+  user              User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
   generations       SessionRefreshToken[]
 
   @@index([userId, deviceId])
@@ -1411,13 +1561,145 @@ model DeviceSession {
 }
 
 model SessionRefreshToken {
-  id           String   @id @default(uuid()) @db.VarChar(36)
-  familyId     String   @db.VarChar(36)
-  tokenHash    String   @unique @db.Char(64)
-  generation   Int
-  consumedAt   DateTime?
-  replacementId String? @db.VarChar(36)
-  family       DeviceSession @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  id            String        @id @default(uuid()) @db.VarChar(36)
+  familyId      String        @db.VarChar(36)
+  tokenHash     String        @unique @db.Char(64)
+  generation    Int
+  consumedAt    DateTime?
+  replacementId String?       @db.VarChar(36)
+  family        DeviceSession @relation(fields: [familyId], references: [id], onDelete: Cascade)
 
   @@unique([familyId, generation])
+}
+
+model LiveMonitoring {
+  eventId   String    @id
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  checkedAt DateTime? @db.DateTime(3)
+  startedAt DateTime  @db.DateTime(3)
+  until     DateTime  @db.DateTime(3)
+}
+
+model LiveDevice {
+  id                String                  @id @default(uuid()) @db.VarChar(36)
+  eventId           String
+  event             Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name              String                  @db.VarChar(100)
+  sourceType        String                  @db.VarChar(20)
+  sourceId          String?                 @db.VarChar(36)
+  macAddress        String?                 @db.VarChar(12)
+  intervalSeconds   Int                     @default(10)
+  tokenHash         String?                 @unique @db.Char(64)
+  revokedAt         DateTime?               @db.DateTime(3)
+  lastSeenAt        DateTime?               @db.DateTime(3)
+  measuredAt        DateTime?               @db.DateTime(3)
+  metrics           Json
+  version           Int                     @default(0)
+  samples           LiveDeviceSample[]
+  messages          LiveHeartbeatReceipt[]
+  outages           LiveDeviceOutage[]
+  systemDeviceId    String?                 @db.VarChar(36)
+  systemDevice      SystemRadioDevice?      @relation(fields: [systemDeviceId], references: [id], onDelete: Restrict)
+  systemAssignments SystemRadioAssignment[]
+
+  @@unique([eventId, systemDeviceId])
+  @@unique([eventId, sourceType, sourceId])
+  @@unique([eventId, name])
+  @@unique([eventId, macAddress])
+}
+
+model LiveDeviceSample {
+  deviceId String     @db.VarChar(36)
+  device   LiveDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  minute   DateTime   @db.DateTime(3)
+  count    Int
+  firstAt  DateTime   @db.DateTime(3)
+  lastAt   DateTime   @db.DateTime(3)
+  maxGapMs Int        @default(0)
+  metrics  Json
+  minimum  Json
+  maximum  Json
+
+  @@id([deviceId, minute])
+  @@index([minute])
+}
+
+model LiveHeartbeatReceipt {
+  deviceId   String     @db.VarChar(36)
+  device     LiveDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  messageId  String     @db.VarChar(36)
+  receivedAt DateTime   @db.DateTime(3)
+
+  @@id([deviceId, messageId])
+  @@index([receivedAt])
+}
+
+model LiveDeviceOutage {
+  id        String     @id @default(uuid()) @db.VarChar(36)
+  deviceId  String     @db.VarChar(36)
+  device    LiveDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  kind      String     @default("offline") @db.VarChar(10)
+  startedAt DateTime   @db.DateTime(3)
+  endedAt   DateTime?  @db.DateTime(3)
+
+  @@unique([deviceId, startedAt])
+}
+
+model YarocSession {
+  eventId    String
+  scope      String    @default("event") @db.VarChar(10)
+  startedAt  DateTime  @default(now()) @db.DateTime(3)
+  event      Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  authorId   Int       @db.UnsignedInt
+  until      DateTime  @db.DateTime(3)
+  settings   Json
+  owner      String?   @db.VarChar(36)
+  generation Int       @default(0)
+  leaseUntil DateTime? @db.DateTime(3)
+  state      String    @db.VarChar(20)
+  error      String?   @db.VarChar(500)
+
+  @@id([eventId, scope])
+}
+
+// Serializes rare fleet registration/assignment changes across server replicas.
+model PlatformRadioLock {
+  id Int @id
+}
+
+model SystemRadioDevice {
+  id                  String                  @id @default(uuid()) @db.VarChar(36)
+  name                String                  @unique @db.VarChar(100)
+  sourceType          String                  @db.VarChar(20)
+  macAddress          String                  @unique @db.VarChar(12)
+  intervalSeconds     Int                     @default(60)
+  brokerProfile       String                  @default("default") @db.VarChar(50)
+  meshtasticChannel   String?                 @db.VarChar(100)
+  archivedAt          DateTime?               @db.DateTime(3)
+  createdAt           DateTime                @default(now()) @db.DateTime(3)
+  updatedAt           DateTime                @updatedAt @db.DateTime(3)
+  createdById         Int                     @db.UnsignedInt
+  updatedById         Int                     @db.UnsignedInt
+  currentAssignmentId String?                 @unique @db.VarChar(36)
+  currentAssignment   SystemRadioAssignment?  @relation("CurrentRadioAssignment", fields: [currentAssignmentId], references: [id], onDelete: SetNull)
+  assignments         SystemRadioAssignment[] @relation("RadioAssignments")
+  liveDevices         LiveDevice[]
+}
+
+model SystemRadioAssignment {
+  id             String             @id @default(uuid()) @db.VarChar(36)
+  systemDeviceId String             @db.VarChar(36)
+  systemDevice   SystemRadioDevice  @relation("RadioAssignments", fields: [systemDeviceId], references: [id], onDelete: Restrict)
+  currentFor     SystemRadioDevice? @relation("CurrentRadioAssignment")
+  eventId        String
+  event          Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  liveDeviceId   String             @db.VarChar(36)
+  liveDevice     LiveDevice         @relation(fields: [liveDeviceId], references: [id], onDelete: Cascade)
+  assignedAt     DateTime           @default(now()) @db.DateTime(3)
+  endedAt        DateTime?          @db.DateTime(3)
+  assignedById   Int                @db.UnsignedInt
+  endedById      Int?               @db.UnsignedInt
+
+  @@index([systemDeviceId, assignedAt])
+  @@index([eventId, endedAt])
 }

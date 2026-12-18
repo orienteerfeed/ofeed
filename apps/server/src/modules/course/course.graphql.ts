@@ -90,6 +90,7 @@ const EventFilesCoursesStatusRef = builder
       controlsCount: t.exposeInt('controlsCount'),
       courseControlsCount: t.exposeInt('courseControlsCount'),
       source: t.exposeString('source', { nullable: true }),
+      definitionSource: t.exposeString('definitionSource', { nullable: true }),
     }),
   });
 

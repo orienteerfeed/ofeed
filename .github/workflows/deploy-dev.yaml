@@ -73,6 +73,8 @@ jobs:
       - name: Publish both architectures
         id: build
         uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
         with:
           context: .
           file: ${{ matrix.dockerfile }}
@@ -220,7 +222,7 @@ jobs:
         with:
           name: dev-candidate
           path: dist/
-          retention-days: 14
+          retention-days: 7
 
   verify:
     name: Wait for Argo CD and smoke test dev

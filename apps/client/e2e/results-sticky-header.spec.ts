@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test';
 for (const width of [1280, 390]) {
   test.describe(`${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
-    for (const view of ['splits', 'category', 'club', 'relay', 'live']) {
+    // The live view is a feed list without a table header (Živě design).
+    for (const view of ['splits', 'category', 'club', 'relay']) {
       test(`${view} pins its real header below the navbar`, async ({
         page,
       }) => {
@@ -11,11 +12,8 @@ for (const width of [1280, 390]) {
           `/e2e/fixtures/results-refresh.html?view=${view}&sticky&class=H21`
         );
         await expect(page.locator('tbody tr').first()).toBeVisible();
-        if (view === 'club' || view === 'live') {
-          await page
-            .getByRole('button', { name: view === 'club' ? /Club/ : /Live/ })
-            .first()
-            .click();
+        if (view === 'club') {
+          await page.getByRole('button', { name: /Club/ }).first().click();
         }
         const table = page.locator('table').first();
         const header = table.locator('thead');
@@ -57,6 +55,22 @@ for (const width of [1280, 390]) {
           });
         });
         expect(aligned).toBe(true);
+        if (view === 'splits') {
+          const pinned = await table.evaluate(element => {
+            const left = element.parentElement!.getBoundingClientRect().left;
+            const row = element.querySelector('tbody tr')!;
+            return [0, 1].map(index =>
+              Math.abs(
+                row.children[index]!.getBoundingClientRect().left -
+                  left -
+                  (index === 0
+                    ? 0
+                    : row.children[0]!.getBoundingClientRect().width)
+              )
+            );
+          });
+          for (const offset of pinned) expect(offset).toBeLessThanOrEqual(1);
+        }
         await navbar.evaluate(element => {
           element.style.height = '80px';
         });

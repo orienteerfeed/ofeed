@@ -85,33 +85,25 @@ const TimerElement: React.FC<TimerElementProps> = ({ label, value }) => {
   return (
     <div className="flex flex-col items-center">
       <div
-        className="
-    relative rounded-md min-w-[56px] h-10 px-3
-    bg-gray-900 text-white
-    dark:bg-gray-200 dark:text-gray-900
-  "
+        className="relative h-10 min-w-[56px] rounded-md bg-ink px-3 text-background"
+        aria-hidden="true"
       >
         {/* dividing line */}
-        <div
-          className="
-      absolute inset-y-0 left-1/2 -translate-x-1/2 w-px
-      bg-white/40 dark:bg-black/40
-      z-10
-    "
-        />
+        <div className="absolute inset-y-0 left-1/2 z-10 w-px -translate-x-1/2 bg-background/40" />
 
         {/* two digits */}
-        <div className="grid grid-cols-2 h-full w-full place-items-center gap-x-2">
-          <span className="font-mono tabular-nums text-lg leading-none z-20">
+        <div className="grid h-full w-full grid-cols-2 place-items-center gap-x-2">
+          <span className="z-20 text-lg font-semibold leading-none tabular-nums">
             {s[0]}
           </span>
-          <span className="font-mono tabular-nums text-lg leading-none z-20">
+          <span className="z-20 text-lg font-semibold leading-none tabular-nums">
             {s[1]}
           </span>
         </div>
       </div>
 
-      <p className="text-sm font-normal text-gray-900 dark:text-white mt-1 text-center">
+      <p className="mt-1 text-center text-sm font-normal text-ink-muted">
+        <span className="sr-only">{s} </span>
         {label}
       </p>
     </div>

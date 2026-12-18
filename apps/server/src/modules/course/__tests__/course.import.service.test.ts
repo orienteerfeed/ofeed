@@ -59,8 +59,8 @@ describe('importCourseDataXml', () => {
     expect(store.courses.map((c) => c.name)).toEqual(['A', 'B']);
   });
 
-  it('creates start, control and finish records without stored coordinates', async () => {
-    await importCourseDataXml('evt1', fixtureXml);
+  it('persists GPS, map coordinates and altitude for start, controls and finish', async () => {
+    await importCourseDataXml('evt1', fixtureXml.replace('<Map>', '<Map><Id>main-map</Id>'));
     const { store } = holder.prisma;
     const s1 = store.controls.find((c) => c.code === 'S1');
     const c100 = store.controls.find((c) => c.code === '100');
@@ -68,20 +68,22 @@ describe('importCourseDataXml', () => {
 
     expect(s1).toMatchObject({
       type: 'START',
-      longitude: null,
-      latitude: null,
-      altitude: null,
-      mapX: null,
-      mapY: null,
+      longitude: 16.21053,
+      latitude: 49.976484,
+      altitude: 300.9,
+      mapX: -79.2,
+      mapY: -86.3,
+      mapUnit: 'MM',
+      positions: [{ mapExternalId: 'main-map', x: -79.2, y: -86.3 }],
     });
     expect(c100).toMatchObject({
-      longitude: null,
-      latitude: null,
+      longitude: 16.198932,
+      latitude: 49.983008,
       altitude: null,
-      mapX: null,
-      mapY: null,
+      mapX: -168.6,
+      mapY: -21.7,
     });
-    expect(f1?.type).toBe('FINISH');
+    expect(f1).toMatchObject({ type: 'FINISH', latitude: 49.982359, longitude: 16.197631 });
   });
 
   it('defaults newly imported controls to radio = false', async () => {

@@ -126,7 +126,9 @@ export const ReportTableHeader = ({
         <Input
           placeholder={t('Pages.Event.Report.Filters.LastnamePlaceholder')}
           value={columnFilters.lastname}
-          onChange={event => onColumnFilterChange('lastname', event.target.value)}
+          onChange={event =>
+            onColumnFilterChange('lastname', event.target.value)
+          }
           className="mt-2 h-8 bg-background text-xs"
         />
       ),
@@ -184,7 +186,9 @@ export const ReportTableHeader = ({
         <Input
           placeholder={t('Pages.Event.Report.Filters.NewValuePlaceholder')}
           value={columnFilters.newValue}
-          onChange={event => onColumnFilterChange('newValue', event.target.value)}
+          onChange={event =>
+            onColumnFilterChange('newValue', event.target.value)
+          }
           className="mt-2 h-8 bg-background text-xs"
         />
       ),
@@ -199,7 +203,11 @@ export const ReportTableHeader = ({
       sortConfig={sortConfig}
       onSort={onSort}
       leadingCellClassName="w-10"
-      leadingCell={<span className="sr-only">Select</span>}
+      leadingCell={
+        <span className="sr-only">
+          {t('Pages.Event.Report.Table.Processed')}
+        </span>
+      }
     />
   );
 };

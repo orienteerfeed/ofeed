@@ -78,8 +78,12 @@ describe('split background refresh', () => {
     const scroller = table.parentElement!;
     scroller.scrollLeft = 420;
     scroller.scrollTop = 40;
-    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Pages.Event.Splits.Finish' })
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Pages.Event.Splits.Finish' })
+    );
     expect(tableRows(view.container)[0]).toContain('Name2');
     const headers = table.querySelectorAll('th').length;
     view.rerender(

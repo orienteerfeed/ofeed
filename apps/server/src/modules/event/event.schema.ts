@@ -1,5 +1,9 @@
 import { z } from '@hono/zod-openapi';
 import { updateCompetitorSchema } from '../../utils/validateCompetitor.js';
+import {
+  processedBySourceSchema,
+  protocolProcessedByTypeSchema,
+} from '../changelog/changelog.schema.js';
 
 export const eventIdParamsSchema = z.object({
   eventId: z.string().min(1),
@@ -64,16 +68,18 @@ export const eventCompetitorParamsSchema = z.object({
 
 export const eventProtocolParamsSchema = z.object({
   eventId: z.string().min(1),
-  protocolId: z.string().regex(/^\d+$/),
+  protocolId: z
+    .string()
+    .regex(/^\d+$/)
+    .transform(Number)
+    .pipe(z.number().int().min(1).max(4_294_967_295)),
 });
-
-export const protocolProcessedByTypeSchema = z.enum(['USER', 'INTEGRATION', 'SYSTEM']);
 
 export const markProtocolProcessedBodySchema = z
   .object({
     processed: z.boolean().default(true),
     processedByType: protocolProcessedByTypeSchema.optional(),
-    processedBySource: z.string().trim().min(1).max(128).optional(),
+    processedBySource: processedBySourceSchema.optional(),
   })
   .superRefine((value, ctx) => {
     if (

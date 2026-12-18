@@ -1,3 +1,6 @@
+import { PromoCodeSettings } from './PromoCodeSettings';
+import { DateTimePicker } from '@/components/molecules/DateTimePicker';
+import { RegistrationFeeDiscountSettings } from './RegistrationFeeDiscountSettings';
 import { gql } from '@apollo/client';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { TFunction } from 'i18next';
@@ -694,11 +697,11 @@ export const ServicesSettingsTab = ({
             >
               {t('Pages.Event.Form.EntriesOpenAt', 'Entries open at')}
             </Label>
-            <Input
+            <DateTimePicker
               id="services-entries-open-at"
-              type="datetime-local"
               value={entriesOpenAt}
-              onChange={e => setEntriesOpenAt(e.target.value)}
+              clearable
+              onValueChange={setEntriesOpenAt}
               onBlur={() => void saveEntryWindow()}
               disabled={entriesSaving}
             />
@@ -717,11 +720,11 @@ export const ServicesSettingsTab = ({
             >
               {t('Pages.Event.Form.EntriesCloseAt', 'Entries close at')}
             </Label>
-            <Input
+            <DateTimePicker
               id="services-entries-close-at"
-              type="datetime-local"
               value={entriesCloseAt}
-              onChange={e => setEntriesCloseAt(e.target.value)}
+              clearable
+              onValueChange={setEntriesCloseAt}
               onBlur={() => void saveEntryWindow()}
               disabled={entriesSaving}
             />
@@ -985,6 +988,9 @@ export const ServicesSettingsTab = ({
           </Table>
         </div>
       </section>
+
+      <RegistrationFeeDiscountSettings eventId={eventId} />
+      <PromoCodeSettings eventId={eventId} />
 
       <PaymentMethodsSettings t={t} eventId={eventId} />
 

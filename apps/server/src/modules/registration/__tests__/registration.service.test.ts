@@ -18,6 +18,7 @@ const { prismaMock, loggerMock } = vi.hoisted(() => ({
     },
     registrationSyncState: {
       upsert: vi.fn(async (_args: { create: unknown; update: unknown }) => ({})),
+      findUnique: vi.fn(async (): Promise<{ lastSuccessfulSyncAt: Date } | null> => null),
       findMany: vi.fn(async () => []),
     },
     clubSyncState: {
@@ -109,6 +110,7 @@ describe('registration.service', () => {
     prismaMock.registration.findMany.mockClear().mockResolvedValue([]);
     prismaMock.registration.count.mockClear().mockResolvedValue(0);
     prismaMock.registrationSyncState.upsert.mockClear();
+    prismaMock.registrationSyncState.findUnique.mockReset().mockResolvedValue(null);
     prismaMock.registrationSyncState.findMany.mockClear().mockResolvedValue([]);
     prismaMock.clubSyncState.upsert.mockClear();
     prismaMock.clubSyncState.findUnique.mockClear().mockResolvedValue(null);
@@ -155,6 +157,13 @@ describe('registration.service', () => {
   });
 
   describe('syncRegistrationsFromOris', () => {
+    it('retains cached registrations when ORIS returns an unsuccessful export', async () => {
+      vi.spyOn(globalThis, 'fetch').mockResolvedValue(jsonResponse({ Status: 'ERROR', Data: {} }));
+      await expect(syncRegistrationsFromOris({ sport: 'OB', year: 2026 })).rejects.toThrow(
+        'invalid registration export',
+      );
+      expect(prismaMock.registration.deleteMany).not.toHaveBeenCalled();
+    });
     it('maps ORIS getRegistration fields, resolving the internal club id from the local cache', async () => {
       prismaMock.club.findMany.mockResolvedValue([{ id: 1, externalId: '1' }]);
       vi.spyOn(globalThis, 'fetch').mockResolvedValue(
@@ -237,6 +246,17 @@ describe('registration.service', () => {
   });
 
   describe('ensureClubsSynchronized / ensureRegistrationsSynchronized', () => {
+    it('treats a recent successful empty registration export as fresh', async () => {
+      const now = new Date();
+      prismaMock.registrationSyncState.findUnique.mockResolvedValue({
+        lastSuccessfulSyncAt: now,
+      });
+      const fetchSpy = vi.spyOn(globalThis, 'fetch');
+      await expect(
+        ensureRegistrationsSynchronized({ sport: 'TRAIL', year: 2026, now }),
+      ).resolves.toBe(false);
+      expect(fetchSpy).not.toHaveBeenCalled();
+    });
     it('skips the sync when a recent copy already exists', async () => {
       prismaMock.club.findFirst.mockResolvedValue({ syncedAt: new Date() });
       const fetchSpy = vi.spyOn(globalThis, 'fetch');

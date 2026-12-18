@@ -67,9 +67,14 @@ interface Event {
 
 interface EventSearchDialogProps {
   events?: Event[];
+  /** `field` renders the header search field look (desktop). */
+  trigger?: 'icon' | 'field';
 }
 
-export const EventSearchDialog = ({ events = [] }: EventSearchDialogProps) => {
+export const EventSearchDialog = ({
+  events = [],
+  trigger = 'icon',
+}: EventSearchDialogProps) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -174,9 +179,25 @@ export const EventSearchDialog = ({ events = [] }: EventSearchDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <Search className="h-5 w-5" />
-        </Button>
+        {trigger === 'field' ? (
+          <button
+            type="button"
+            className="flex h-10 w-full min-w-0 items-center gap-2 rounded-md border border-line bg-surface px-3 text-left text-sm text-ink-muted transition-colors hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Search aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">
+              {t('Molecules.EventSearchDialog.Title')}
+            </span>
+          </button>
+        ) : (
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t('Molecules.EventSearchDialog.Title')}
+          >
+            <Search className="h-5 w-5" />
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent
         className="flex max-h-[80vh] max-w-2xl flex-col overflow-hidden p-0"

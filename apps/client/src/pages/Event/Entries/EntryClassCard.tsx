@@ -77,7 +77,7 @@ export function EntryClassCard({
               </CardTitle>
               <Badge
                 variant="secondary"
-                className="hidden shrink-0 font-mono sm:inline-flex"
+                className="hidden shrink-0 tabular-nums sm:inline-flex"
               >
                 {entryClass.competitorCount} /{' '}
                 {entryClass.maxNumberOfCompetitors}

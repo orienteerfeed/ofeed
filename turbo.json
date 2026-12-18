@@ -6,6 +6,8 @@
     "PORT",
     "API_BASE_URL",
     "DATABASE_URL",
+    "REDIS_URL",
+    "YAROC_BROKER_PROFILES",
     "ACCESS_JWT_KEY_FILE",
     "ACCESS_JWT_ISSUER",
     "ACCESS_JWT_AUDIENCE",
@@ -18,6 +20,13 @@
     "GRAPHQL_RATE_LIMIT_MAX",
     "UPLOAD_RATE_LIMIT_MAX",
     "SESSION_RATE_LIMIT_MAX",
+    "TURNSTILE_SECRET_KEY",
+    "DISCORD_FEEDBACK_WEBHOOK_URL",
+    "FEEDBACK_RATE_LIMIT_HOURLY",
+    "FEEDBACK_RATE_LIMIT_DAILY",
+    "GITHUB_ROADMAP_OWNER",
+    "GITHUB_ROADMAP_REPO",
+    "GITHUB_ROADMAP_TOKEN",
     "VITE_BASE_URL",
     "VITE_API_BASE_URL",
     "VITE_OFEED_API_URL",
@@ -27,7 +36,9 @@
     "VITE_PUBLIC_URL",
     "VITE_BOARD_APP_URL",
     "VITE_DEBUG_LOGGING",
-    "VITE_DEFAULT_LANGUAGE"
+    "VITE_DEFAULT_LANGUAGE",
+    "VITE_TURNSTILE_SITE_KEY",
+    "VITE_FEEDBACK_EMAIL"
   ],
   "tasks": {
     "dev": {
@@ -49,7 +60,7 @@
       "dependsOn": ["^type-check"]
     },
     "test": {
-      "env": ["PUNCH_TEST_DATABASE_URL", "SESSION_TEST_DATABASE_URL"],
+      "env": ["PUNCH_TEST_DATABASE_URL", "SESSION_TEST_DATABASE_URL", "YAROC_NATIVE_TEST", "TZ"],
       "dependsOn": ["^build", "^test"]
     },
     "test:watch": {

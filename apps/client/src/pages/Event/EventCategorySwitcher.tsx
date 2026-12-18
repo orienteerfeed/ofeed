@@ -1,7 +1,8 @@
+import { cn } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ClassSelect } from './ClassSelect';
+import { ClassChips, ClassSelect } from './ClassSelect';
 
 interface EventClass {
   id: number;
@@ -17,8 +18,10 @@ interface EventCategorySwitcherProps {
   currentClass: EventClass;
   competitorsCount?: number | null;
   loading?: boolean;
+  className?: string;
 }
 
+/** Category chips plus the full category sheet; takes a row of its own. */
 export const EventCategorySwitcher: React.FC<EventCategorySwitcherProps> = ({
   classes,
   selectedClass,
@@ -26,19 +29,34 @@ export const EventCategorySwitcher: React.FC<EventCategorySwitcherProps> = ({
   currentClass,
   competitorsCount,
   loading = false,
+  className,
 }) => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center gap-4">
+    <div
+      className={cn(
+        'no-print flex w-full min-w-0 basis-full items-center gap-2',
+        className
+      )}
+    >
+      <ClassChips
+        classes={classes}
+        selectedClass={selectedClass}
+        onClassChange={onClassChange}
+        className="flex-1"
+      />
+
       {typeof competitorsCount === 'number' && (
         <div
-          className="hidden items-center gap-2 text-sm text-muted-foreground sm:flex"
+          role="status"
+          className="hidden shrink-0 items-center gap-2 text-sm text-ink-muted sm:flex"
         >
           <Loader2
-            className={`w-4 h-4 ${loading ? 'animate-spin' : 'opacity-0'}`}
+            aria-hidden="true"
+            className={`size-4 ${loading ? 'animate-spin' : 'opacity-0'}`}
           />
-          <span>
+          <span className="tabular-nums">
             {competitorsCount}{' '}
             {t('Pages.Event.Tables.Competitors').toLowerCase()}
           </span>

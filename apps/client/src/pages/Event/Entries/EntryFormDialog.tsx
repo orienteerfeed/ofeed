@@ -2,6 +2,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import {
   registrationPattern,
+  applyRegistrationFeeDiscount,
   type EntryAvailabilityClass,
   type EventEntryAvailability,
   type RegistrationLookupItem,
@@ -17,7 +18,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/atoms';
+import { Button, Checkbox } from '@/components/atoms';
 import { Field } from '@/components/organisms';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import {
@@ -202,7 +203,10 @@ export function EntryFormDialog({
   );
 
   const form = useForm({
-    defaultValues: EMPTY_ENTRY_FORM_VALUES,
+    defaultValues: {
+      ...EMPTY_ENTRY_FORM_VALUES,
+      cardRental: cardRentalEnabled,
+    },
     validators: {
       onChange: ({ value }) => {
         if (!entryClass) return undefined;
@@ -236,18 +240,23 @@ export function EntryFormDialog({
           ...(value.organisation.trim()
             ? { organisation: value.organisation.trim() }
             : {}),
-          ...(value.license.trim()
-            ? { license: value.license.trim().toUpperCase() }
-            : {}),
           ...(value.note.trim() ? { note: value.note.trim() } : {}),
           ...(value.card.trim()
             ? { card: Number.parseInt(value.card.trim(), 10) }
             : {}),
           cardRental: value.cardRental,
           ...(value.startTime ? { startTime: value.startTime } : {}),
-          fee: entryClass.fee?.amount ?? 0,
+          fee: applyRegistrationFeeDiscount(
+            entryClass.fee?.amount ?? 0,
+            registration,
+            availability.registrationFeeDiscounts
+          ),
           cardRentalFee: value.cardRental
-            ? (cardRentalAction?.price ?? null)
+            ? applyRegistrationFeeDiscount(
+                cardRentalAction?.price ?? 0,
+                registration,
+                availability.registrationFeeDiscounts
+              )
             : null,
         },
         { exclusiveStartSlot: entryClass.startMode === 'StartList' }
@@ -272,19 +281,13 @@ export function EntryFormDialog({
     if (item.lastname) form.setFieldValue('lastname', item.lastname);
     if (item.organisation)
       form.setFieldValue('organisation', item.organisation);
-    if (item.license) form.setFieldValue('license', item.license);
     if (item.birthYear !== null) {
       form.setFieldValue('birthYear', String(item.birthYear));
     }
     // Only present for a registration-code lookup (never for a card-number
     // lookup) — see registrationLookupItemSchema. Don't overwrite a card the
-    // user already typed in by hand, and skip it entirely when chip rental
-    // is checked (the card field is cleared/disabled in that case).
-    if (
-      item.card !== null &&
-      !form.state.values.cardRental &&
-      !form.state.values.card
-    ) {
+    // user already typed in by hand. A matched card turns rental off.
+    if (item.card !== null && !form.state.values.card.trim()) {
       form.setFieldValue('card', String(item.card));
     }
   };
@@ -324,7 +327,7 @@ export function EntryFormDialog({
       form.setFieldValue('organisation', currentUser.organisation);
     }
 
-    if (form.state.values.cardRental || form.state.values.card.trim()) {
+    if (form.state.values.card.trim()) {
       return;
     }
 
@@ -406,13 +409,10 @@ export function EntryFormDialog({
     .map(formatExistingCompetitor)
     .join(', ');
 
-  // Renting a chip and entering an own card number are mutually exclusive —
-  // clear whatever the user had typed into Card number once rental is checked.
+  // Keep rental in sync with manual input as well as profile/registration prefill.
   useEffect(() => {
-    if (cardRentalChecked) {
-      form.setFieldValue('card', '');
-    }
-  }, [cardRentalChecked, form]);
+    form.setFieldValue('cardRental', cardRentalEnabled && !cardValue.trim());
+  }, [cardRentalEnabled, cardValue, form]);
 
   const formErrors = useStore(form.store, state => state.errors);
   const crossFieldCodes = new Set<EntryFormErrorCode>();
@@ -506,7 +506,7 @@ export function EntryFormDialog({
           <>
             <DialogHeader>
               <div className="mb-2 flex justify-center">
-                <CheckCircle2 className="h-10 w-10 text-green-600" />
+                <CheckCircle2 className="h-10 w-10 text-success" aria-hidden />
               </div>
               <DialogTitle className="text-center">
                 {t('Pages.Event.Entries.Form.AddedTitle')}
@@ -545,7 +545,11 @@ export function EntryFormDialog({
                 {entryClass.fee
                   ? t('Pages.Event.Entries.Form.Description', {
                       fee: formatEntryFee(
-                        entryClass.fee.amount,
+                        applyRegistrationFeeDiscount(
+                          entryClass.fee.amount,
+                          registrationValue,
+                          availability.registrationFeeDiscounts
+                        ),
                         currencyCode,
                         i18n.language
                       ),
@@ -580,7 +584,7 @@ export function EntryFormDialog({
                   onMatch={handleRegistrationMatch}
                 />
                 {matchedRegistration ? (
-                  <div className="mt-3 flex items-start gap-2 text-sm text-green-700 dark:text-green-400">
+                  <div className="mt-3 flex items-start gap-2 text-sm text-success">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       {t('Pages.Event.Entries.Form.RegistrationStep.Found')}
@@ -628,17 +632,10 @@ export function EntryFormDialog({
                   form={form}
                   label={t('Pages.Event.Entries.Form.Organisation')}
                 />
-                <Field
-                  form={form}
-                  name="license"
-                  label={t('Pages.Event.Entries.Form.License')}
-                  placeholder="A"
-                  autoCapitalize="characters"
-                />
                 {debouncedRegistration &&
                   competitorsWithSameRegistration.length > 0 && (
-                    <Alert className="border-amber-300 bg-amber-50 text-amber-950 sm:col-span-2 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
-                      <AlertTriangle className="h-4 w-4" />
+                    <Alert className="border-warning/50 bg-warning/10 text-ink sm:col-span-2">
+                      <AlertTriangle className="h-4 w-4 text-warning" />
                       <AlertDescription>
                         {t(
                           'Pages.Event.Entries.Form.Warnings.RegistrationAlreadyUsed',
@@ -657,8 +654,8 @@ export function EntryFormDialog({
                     placeholder="8123456"
                   />
                   {debouncedCard && competitorsWithSameCard.length > 0 && (
-                    <Alert className="border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
-                      <AlertTriangle className="h-4 w-4" />
+                    <Alert className="border-warning/50 bg-warning/10 text-ink">
+                      <AlertTriangle className="h-4 w-4 text-warning" />
                       <AlertDescription>
                         {t(
                           'Pages.Event.Entries.Form.Warnings.CardAlreadyUsed',
@@ -687,22 +684,38 @@ export function EntryFormDialog({
               </div>
 
               {cardRentalEnabled && (
-                <Field
-                  form={form}
-                  name="cardRental"
-                  type="checkbox"
-                  label={
-                    cardRentalAction?.price != null
-                      ? t('Pages.Event.Entries.Form.CardRentalWithPrice', {
-                          price: formatEntryFee(
-                            cardRentalAction.price,
-                            currencyCode,
-                            i18n.language
-                          ),
-                        })
-                      : t('Pages.Event.Entries.Form.CardRentalFree')
-                  }
-                />
+                <form.Field name="cardRental">
+                  {field => (
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="entry-card-rental"
+                        name="cardRental"
+                        checked={field.state.value}
+                        onCheckedChange={(
+                          checked: boolean | 'indeterminate'
+                        ) => {
+                          field.handleChange(checked === true);
+                          if (checked === true) form.setFieldValue('card', '');
+                        }}
+                      />
+                      <Label htmlFor="entry-card-rental">
+                        {cardRentalAction?.price != null
+                          ? t('Pages.Event.Entries.Form.CardRentalWithPrice', {
+                              price: formatEntryFee(
+                                applyRegistrationFeeDiscount(
+                                  cardRentalAction.price,
+                                  registrationValue,
+                                  availability.registrationFeeDiscounts
+                                ),
+                                currencyCode,
+                                i18n.language
+                              ),
+                            })
+                          : t('Pages.Event.Entries.Form.CardRentalFree')}
+                      </Label>
+                    </div>
+                  )}
+                </form.Field>
               )}
 
               <form.Field name="note">

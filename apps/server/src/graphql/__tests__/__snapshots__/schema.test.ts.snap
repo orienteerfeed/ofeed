@@ -53,10 +53,45 @@ enum AnomalyType {
   START_PUNCH
 }
 
+type AthleteFollow {
+  createdAt: String!
+  displayName: String!
+  id: ID!
+  pausedAt: String
+  registration: String!
+  source: AthleteFollowSource!
+}
+
+enum AthleteFollowSource {
+  EVENTOR
+  LOCAL
+  ORIS
+}
+
 type AuthPayload {
   accessToken: String!
   expiresIn: Int!
   user: User
+}
+
+type BillingDetails {
+  city: String!
+  companyId: String
+  country: String!
+  name: String!
+  postalCode: String!
+  street: String!
+  vatId: String
+}
+
+input BillingDetailsInput {
+  city: String!
+  companyId: String
+  country: String!
+  name: String!
+  postalCode: String!
+  street: String!
+  vatId: String
 }
 
 type CardInsightCompetitor {
@@ -239,6 +274,11 @@ type Currency {
   name: String!
 }
 
+type CurrentUserRegistrations {
+  orisLinked: Boolean!
+  registrations: [VerifiedUserRegistration!]!
+}
+
 """
 Date scalar type representing a date in format YYYY-MM-DD (no time part).
 """
@@ -277,9 +317,17 @@ type Entry {
   id: String!
   items: [EntryItem!]!
   paid: Boolean!
+  payerDetails: BillingDetails
+  paymentCount: Int!
   paymentDueAt: DateTime
   paymentMethod: PaymentMethodType
   paymentReference: String!
+  priceAdjustment: Float
+  priceAdjustmentReason: String
+  promoCode: String
+  promoDiscountAmount: Float
+  promoEligibleAmount: Float
+  promoPercent: Float
   qrPayment: QrPaymentInstruction
   status: EntryStatus!
   statusHistory: [EntryStatusHistory!]!
@@ -310,6 +358,7 @@ type EntryAvailability {
   entriesCloseAt: DateTime
   entriesOpenAt: DateTime
   entryActions: [EntryAction!]!
+  registrationFeeDiscounts: [RegistrationFeeDiscount!]!
   vatPayer: Boolean!
   vatRate: Float
 }
@@ -389,10 +438,47 @@ input EntryOrderUpdateInput {
   contactFirstname: String!
   contactLastname: String!
   items: [EntryOrderUpdateItemInput!]!
+  payerDetails: BillingDetailsInput
   paymentMethod: PaymentMethodType!
+
+  """
+  Signed manual order price correction (negative = discount). Omit to keep the stored value, null to clear it, a number to set it.
+  """
+  priceAdjustment: Float
+
+  """
+  Required (1-191 chars) when priceAdjustment is set to a non-zero number.
+  """
+  priceAdjustmentReason: String
 }
 
 input EntryOrderUpdateItemInput {
+  birthYear: Int
+  card: Int
+  cardRental: Boolean!
+  classId: Int!
+  entryItemId: Int
+  firstname: String!
+  lastname: String!
+  license: String
+  note: String
+  organisation: String
+  registration: String
+  startTime: DateTime
+}
+
+type EntryPromoQuote {
+  code: String!
+  currency: String!
+  discountAmount: Float!
+  discountPercent: Float!
+  eligibleAmount: Float!
+  excludedItems: Int!
+  subtotal: Float!
+  totalAmount: Float!
+}
+
+input EntryPromoQuoteItemInput {
   birthYear: Int
   card: Int
   cardRental: Boolean!
@@ -403,7 +489,36 @@ input EntryOrderUpdateItemInput {
   note: String
   organisation: String
   registration: String
-  startTime: DateTime
+  startTime: String
+}
+
+type EntryReportItem {
+  amount: Float!
+  card: Int
+  cardRental: Boolean!
+  classId: Int!
+  className: String!
+  firstname: String!
+  id: Int!
+  lastname: String!
+  organisation: String
+}
+
+type EntryReportOrder {
+  currency: String!
+  id: String!
+  items: [EntryReportItem!]!
+  legacyPaid: Boolean!
+  outstandingAmount: Float!
+  paid: Boolean!
+  paymentMethod: String
+  paymentReference: String!
+  promoCode: String
+  promoDiscountAmount: Float!
+  receivedAmount: Float!
+  receivedAt: String!
+  status: String!
+  totalAmount: Float!
 }
 
 enum EntryStatus {
@@ -464,6 +579,7 @@ type Event {
   relay: Boolean!
   resultsOfficialAt: DateTime
   resultsOfficialManuallySetAt: DateTime
+  settlementEnabled: Boolean!
   slug: String
   splitPublicationAt: DateTime
   splitPublicationMode: SplitPublicationMode!
@@ -529,7 +645,11 @@ type EventEntryTimeline {
   days: [EntryTimelineDay!]!
   entriesCloseOn: String
   entriesOpenOn: String
+  eventName: String
   eventOn: String!
+  location: String
+  orders: [EntryReportOrder!]
+  startAt: String
   timezone: String!
 }
 
@@ -538,6 +658,7 @@ type EventFilesCoursesStatus {
   controlsCount: Int!
   courseControlsCount: Int!
   coursesCount: Int!
+  definitionSource: String
   source: String
 }
 
@@ -598,6 +719,21 @@ enum EventLifecycleStatus {
   DRAFT
   LIVE
   UPCOMING
+}
+
+type EventLiveStatus {
+  brokerProfiles: [String!]!
+  devices: [LiveDeviceStatus!]!
+  monitoringStartedAt: String
+  monitoringUntil: String
+  sessionError: String
+  sessionState: String!
+  sessionUntil: String
+  systemSessionError: String
+  systemSessionState: String!
+  systemSessionUntil: String
+  yarocAvailable: Boolean!
+  yarocSettings: EventYarocSettings!
 }
 
 type EventMeosBinding {
@@ -697,6 +833,7 @@ type EventServiceSetting {
 type EventServiceSettings {
   eventId: String!
   lateEntryFeePercent: Float
+  registrationFeeDiscounts: [RegistrationFeeDiscount!]!
   services: [EventServiceSetting!]!
 }
 
@@ -709,6 +846,11 @@ enum EventServiceSystemKey {
   START_TIME_CHANGE
 }
 
+type EventSettlementSettings {
+  enabled: Boolean!
+  organizer: OrganizerDetails
+}
+
 type EventStatusSummary {
   entries: EventEntriesStatus!
   entriesConfigured: Boolean!
@@ -719,6 +861,15 @@ type EventStatusSummary {
   results: EventResultsStatus!
   resultsOfficialAt: DateTime
   resultsOfficialCheckedAt: DateTime
+}
+
+type EventYarocSettings {
+  brokerProfile: String!
+  checkCode: Int!
+  finishCode: Int!
+  hours: Float!
+  meshtasticChannel: String
+  startCode: Int!
 }
 
 input EventsInput {
@@ -744,6 +895,62 @@ type LeafletCoursePoint {
   type: String!
 }
 
+type LiveDeviceHistory {
+  outages: [LiveDeviceOutage!]!
+  samples: [LiveDeviceSample!]!
+}
+
+type LiveDeviceOutage {
+  endedAt: String
+  kind: String!
+  startedAt: String!
+}
+
+type LiveDeviceRegistration {
+  deviceId: ID!
+  token: String!
+}
+
+type LiveDeviceSample {
+  batteryPercent: Float
+  count: Int!
+  gsmRsrpDbm: Float
+  gsmSnrDb: Float
+  loraRssiDbm: Float
+  loraSnrDb: Float
+  maxGapMs: Int!
+  minute: String!
+}
+
+type LiveDeviceStatus {
+  batteryPercent: Float
+  currentlyAssigned: Boolean!
+  errorMessage: String
+  gsmRsrpDbm: Float
+  gsmRssiDbm: Float
+  gsmSnrDb: Float
+  id: ID!
+  intervalSeconds: Int!
+  lastPunchAt: String
+  lastSeenAt: String
+  latitude: Float
+  longitude: Float
+  loraRssiDbm: Float
+  loraSnrDb: Float
+  macAddress: String
+  name: String!
+  positionAt: String
+  revoked: Boolean!
+  signalBars: Int
+  sourceType: String!
+  status: String!
+  systemDevice: Boolean!
+  uploadBytes: Float
+  uploadCompletedAt: String
+  uploadDurationMs: Float
+  uploadState: String
+}
+
 input LoginInput {
   deviceId: String!
   deviceName: String!
@@ -753,13 +960,17 @@ input LoginInput {
 
 type Mutation {
   _empty(nothing: String): String
+  archiveSystemRadioDevice(archived: Boolean!, id: String!): SystemRadioDevice!
   assignEntryItemRentalCard(cardNumber: Int!, entryItemId: Int!): Entry!
+  assignSystemRadioDevice(eventId: String, id: String!): SystemRadioDevice!
   changeCurrentUserPassword(input: ChangeCurrentUserPasswordInput!): ResetResponse!
+  classDelete(classId: Int!, eventId: String!): ResponseMessage!
   classFeeUpdate(input: UpdateClassFeeInput!): ResponseMessage!
   classUpdate(input: UpdateClassInput!): ResponseMessage!
   competitorCreate(input: StoreCompetitorInput!): StoreCompetitorResponse!
   competitorStatusChange(input: StatusChange!): ResponseMessage!
   competitorUpdate(input: UpdateCompetitorInput!): ResponseMessage!
+  createEventPromoCode(code: String!, discountPercent: Float!, eventId: String!): ResponseMessage!
   createEventRentalCard(input: CreateEventRentalCardInput!): EventRentalCard!
   createMeosEventBinding(eventId: String!): EventMeosBinding!
   createStartSlotVacancy(input: CreateStartSlotVacancyInput!): ClassStartSlotVacancy!
@@ -771,30 +982,68 @@ type Mutation {
   deleteMeosEventBinding(id: Int!): Boolean!
   deleteStartSlotVacancy(id: Int!): ResponseMessage!
   deleteUserCard(id: Int!): Boolean!
-  entryOrderPaidUpdate(entryId: String!, paid: Boolean!): Entry!
+  entryOrderPaidUpdate(deviceId: String, entryId: String!, paid: Boolean!): Entry!
+  entryOrderPayerUpdate(entryId: String!, payer: BillingDetailsInput): Entry!
   entryOrderProcess(entryId: String!): Entry!
   entryOrderStatusUpdate(entryId: String!, status: EntryStatus!): Entry!
   entryOrderUpdate(entryId: String!, input: EntryOrderUpdateInput!): Entry!
   loadClassDefinitionsFromExternalSystem(eventId: String!): ResponseMessage!
+  markAllNotificationsRead: Boolean!
   markChangelogProcessed(eventId: String!, processedBySource: String!, processedByType: ProtocolProcessedByType, protocolId: Int!): ChangelogProcessing!
+  markNotificationRead(id: ID!): Boolean!
+  registerLiveDevice(eventId: String!, intervalSeconds: Int, macAddress: String, name: String!, sourceType: String!): LiveDeviceRegistration!
+  removeAthleteFollow(id: ID!): Boolean!
   requestPasswordReset(email: String!): ResetResponse!
   resendEmailVerification: ResetResponse!
   resetPassword(newPassword: String!, token: String!): ResetResponse!
   revokeDevice(deviceId: String!): Boolean!
+  revokeEventPromoCode(eventId: String!, id: String!): ResponseMessage!
+  revokeLiveDevice(deviceId: String!, eventId: String!): Boolean!
+  rotateLiveDeviceToken(deviceId: String!, eventId: String!): LiveDeviceRegistration!
   saveCustomEventService(input: SaveCustomEventServiceInput!): EventServiceSetting!
+  saveSystemRadioCollection(eventId: String!, input: SystemRadioCollectionInput!): SystemRadioCollection!
+  saveSystemRadioDevice(id: String, input: SystemRadioDeviceInput!): SystemRadioDevice!
+  setAthleteFollowPaused(id: ID!, paused: Boolean!): Boolean!
+  setCompetitorFavorite(competitorId: Int!, eventId: String!, favorite: Boolean!): Boolean!
   setDefaultUserCard(id: Int!): UserCard!
   signin(input: LoginInput): AuthPayload
   signup(input: UserInput): ResetResponse
+  startLiveMonitoring(eventId: String!, hours: Int): Boolean!
+  startSystemRadioCollection(eventId: String!, input: SystemRadioCollectionInput!): SystemRadioCollection!
+  startYaroc(brokerProfile: String, checkCode: Int!, eventId: String!, finishCode: Int!, hours: Int, meshtasticChannel: String, startCode: Int!): Boolean!
+  stopSystemRadioCollection(eventId: String!): SystemRadioCollection!
+  stopYaroc(eventId: String!): Boolean!
   updateControlRadioFlag(controlId: Int!, eventId: String!, radio: Boolean!): Control!
   updateCurrentUser(input: UpdateCurrentUserInput!): User!
   updateEventPaymentMethods(eventId: String!, input: UpdateEventPaymentMethodsInput!): EventPaymentMethodSettings!
   updateEventRentalCard(input: UpdateEventRentalCardInput!): EventRentalCard!
+  updateEventSettlementSettings(enabled: Boolean!, eventId: String!, organizer: OrganizerDetailsInput): EventSettlementSettings!
   updateEventVisibility(eventId: String!, published: Boolean!): EventResponse!
+  updateEventYarocSettings(brokerProfile: String, checkCode: Int!, eventId: String!, finishCode: Int!, hours: Int, meshtasticChannel: String, startCode: Int!): Boolean!
   updateLateEntryFeePercent(eventId: String!, lateEntryFeePercent: Float): ResponseMessage!
+  updateLiveDeviceInterval(deviceId: String!, eventId: String!, intervalSeconds: Int!): Boolean!
+  updateRegistrationFeeDiscounts(eventId: String!, rules: [RegistrationFeeDiscountInput!]!): ResponseMessage!
   updateStartSlotVacancy(input: UpdateStartSlotVacancyInput!): ClassStartSlotVacancy!
   updateSystemEventService(input: UpdateSystemEventServiceInput!): ResponseMessage!
   updateUserCard(input: UpdateUserCardInput!): UserCard!
   verifyEmail(token: String!): ResetResponse!
+}
+
+enum NotificationKind {
+  COMPETITOR_FINISHED
+  COMPETITOR_RADIO
+  COMPETITOR_READOUT
+  COMPETITOR_RESULT_CHANGED
+  COMPETITOR_STARTED
+  ENTRY_ORDER_RECEIVED
+  ENTRY_PAYMENT_RECEIVED
+}
+
+type NotificationPage {
+  endCursor: String
+  hasNextPage: Boolean!
+  notifications: [UserNotification!]!
+  unreadCount: Int!
 }
 
 type Organisation {
@@ -814,6 +1063,27 @@ type OrganisationName {
   countryCode: String
   id: Int!
   name: String!
+}
+
+type OrganizerDetails {
+  aresVerifiedAt: String
+  city: String!
+  companyId: String!
+  country: String!
+  name: String!
+  postalCode: String!
+  street: String!
+  vatId: String
+}
+
+input OrganizerDetailsInput {
+  city: String!
+  companyId: String!
+  country: String!
+  name: String!
+  postalCode: String!
+  street: String!
+  vatId: String
 }
 
 type PageInfo {
@@ -837,6 +1107,15 @@ enum PaymentMethodType {
   QR_PAYMENT
 }
 
+type PromoCode {
+  code: String!
+  createdAt: DateTime!
+  discountPercent: Float!
+  id: String!
+  revokedAt: DateTime
+  usageCount: Int!
+}
+
 enum ProtocolProcessedByType {
   INTEGRATION
   SYSTEM
@@ -856,6 +1135,9 @@ type QrPaymentInstruction {
 type Query {
   _empty: String
   activeSystemMessages: [SystemMessage!]!
+  adminSystemRadioCollection(eventId: String!): SystemRadioCollection!
+  adminSystemRadioEvents(search: String): [SystemRadioEventOption!]!
+  adminSystemRadios(search: String): SystemRadioInventory!
   changelogByEvent(classId: Int, eventId: String!, origin: String, since: DateTime): [Changelog!]
   classById(id: Int!): Class!
   classCompetitorStartTimes(classId: Int!): [ClassCompetitorStartTime!]!
@@ -879,29 +1161,42 @@ type Query {
   currentSessions: [DeviceSession!]!
   currentUser: User!
   currentUserCards: [UserCard!]!
+  currentUserRegistrations: CurrentUserRegistrations!
   entryOrderById(accessToken: String, entryId: String!): Entry
   entryOrdersByEvent(eventId: String!): [Entry!]!
+  entryPromoQuote(code: String!, eventId: String!, items: [EntryPromoQuoteItemInput!]!): EntryPromoQuote!
   event(id: String!): Event
   eventAnomalyInsight(eventId: String!): EventAnomalyInsight!
   eventCardInsight(eventId: String!): EventCardInsight!
   eventClasses(eventId: String!): [Class!]
   eventClassesByIds(eventId: String!, ids: [Int!]): [Class!]
+  eventDeviceHistory(deviceId: String!, eventId: String!, from: String!, to: String!): LiveDeviceHistory!
   eventEntryAvailability(eventId: String!): EntryAvailability
   eventEntryTimeline(eventId: String!): EventEntryTimeline!
+  eventFavoriteCompetitors(competitorIds: [Int!]!, eventId: String!): [Competitor!]!
   eventFilesStatus(eventId: String!): EventFilesStatus!
   eventImportStates(eventId: String!): [EventImportState!]!
+  eventLiveStatus(eventId: String!): EventLiveStatus!
   eventPaymentMethods(eventId: String!): EventPaymentMethodSettings!
+  eventPromoCodes(eventId: String!): [PromoCode!]!
   eventRentalCards(eventId: String!): [EventRentalCard!]!
   eventServiceSettings(eventId: String!): EventServiceSettings!
+  eventSettlementSettings(eventId: String!): EventSettlementSettings!
   events(input: EventsInput): EventConnection!
   eventsBySport(sportId: Int!): [Event!]
   eventsByUser(userId: Int!): [Event!]
+  myAthleteFollows: [AthleteFollow!]!
+  myEventFavoriteCompetitorIds(eventId: String!): [Int!]!
   myEvents: [Event!]
+  myNotifications(after: String, first: Int = 20): NotificationPage!
+  mySplitDuelCompetitorId(classId: Int!): Int
   organisationNames(eventId: String!): [OrganisationName!]!
   organisations(eventId: String!): [Organisation!]!
+  organizerAres(companyId: String!, eventId: String!): OrganizerDetails
   resultFeedByEvent(eventId: String!): [Competitor!]!
   searchEvents(query: String!): [Event]!
   searchOrganisationNames(eventId: String!, q: String!): [OrganisationName!]!
+  searchOrganizerAres(eventId: String!, name: String!): [OrganizerDetails!]!
   splitCourseDistances(classId: Int!): SplitCourseDistances
   splitPublicationStatus(classId: Int!): SplitPublicationStatus!
   sport(id: Int!): Sport
@@ -916,6 +1211,25 @@ type RadioCoursePoint {
   legLength: Float
   longitude: Float
   sequence: Int!
+}
+
+type RegistrationFeeDiscount {
+  allowPromoCode: Boolean!
+  discountPercent: Float!
+  pattern: String!
+}
+
+input RegistrationFeeDiscountInput {
+  allowPromoCode: Boolean
+  discountPercent: Float!
+  pattern: String!
+}
+
+enum RegistrationSport {
+  LOB
+  MTBO
+  OB
+  TRAIL
 }
 
 type ResetResponse {
@@ -1036,6 +1350,8 @@ type Subscription {
   classesUpdated(eventId: String!): String!
   competitorUpdated(eventId: String!): Competitor!
   competitorsByClassUpdated(classId: Int!): [Competitor!]
+  eventLiveStatusChanged(eventId: String!): EventLiveStatus!
+  myNotificationsChanged: Boolean!
   splitCompetitorsByClassUpdated(classId: Int!): [Competitor!]
   winnerUpdated(eventId: String!): WinnerNotification
 }
@@ -1056,6 +1372,67 @@ enum SystemMessageSeverity {
   INFO
   SUCCESS
   WARNING
+}
+
+type SystemRadioCollection {
+  error: String
+  eventId: String!
+  settings: SystemRadioCollectionSettings!
+  state: String!
+  timezone: String!
+  until: String
+}
+
+input SystemRadioCollectionInput {
+  checkCode: Int!
+  finishCode: Int!
+  hours: Int
+  startCode: Int!
+}
+
+type SystemRadioCollectionSettings {
+  checkCode: Int!
+  finishCode: Int!
+  hours: Int!
+  startCode: Int!
+}
+
+type SystemRadioDevice {
+  archived: Boolean!
+  brokerProfile: String!
+  collectionError: String
+  collectionState: String!
+  eventDate: String
+  eventId: String
+  eventName: String
+  id: ID!
+  intervalSeconds: Int!
+  lastSeenAt: String
+  macAddress: String!
+  meshtasticChannel: String
+  name: String!
+  sourceType: String!
+}
+
+input SystemRadioDeviceInput {
+  brokerProfile: String
+  intervalSeconds: Int
+  macAddress: String!
+  meshtasticChannel: String
+  name: String!
+  sourceType: String!
+}
+
+type SystemRadioEventOption {
+  date: String!
+  id: String!
+  name: String!
+}
+
+type SystemRadioInventory {
+  available: Boolean!
+  brokerProfiles: [String!]!
+  devices: [SystemRadioDevice!]!
 }
 
 type Team {
@@ -1201,9 +1578,36 @@ input UserInput {
   password: password_String_NotNull_maxLength_255!
 }
 
+type UserNotification {
+  amount: String
+  competitorId: Int
+  competitorName: String
+  controlCode: Int
+  createdAt: String!
+  currency: String
+  entryId: String
+  eventId: String!
+  eventName: String!
+  id: ID!
+  itemCount: Int
+  kind: NotificationKind!
+  method: String
+  raceTime: Int
+  readAt: String
+  splitTime: Int
+  status: String
+}
+
 enum UserRole {
   ADMIN
   USER
+}
+
+type VerifiedUserRegistration {
+  registration: String!
+  sport: RegistrationSport!
+  syncedAt: DateTime!
+  year: Int!
 }
 
 type WinnerNotification {

@@ -12,7 +12,7 @@ export const AlertDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ShadAlertDescription
     ref={ref}
-    className={cn('text-sm [&_p]:leading-relaxed', className)} // keep shadcn default + extend
+    className={cn('text-sm text-ink-muted [&_p]:leading-relaxed', className)} // keep shadcn default + extend
     {...props}
   />
 ));

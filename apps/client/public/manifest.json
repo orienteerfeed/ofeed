@@ -1,7 +1,7 @@
 {
-  "name": "OrienteerFeed - Live Orienteering Platform",
+  "name": "OFeed – live orienteering",
   "short_name": "OFeed",
-  "description": "Real-time orienteering results, splits analysis, and event management platform",
+  "description": "Live results, splits, online punches and event changes for orienteering events.",
   "version": "1.0.0",
   "lang": "en",
   "dir": "ltr",
@@ -9,29 +9,35 @@
   "start_url": "/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
-  "theme_color": "#2e7d32",
-  "background_color": "#ffffff",
+  "theme_color": "#FCFCFC",
+  "background_color": "#FCFCFC",
   "orientation": "portrait-primary",
   "scope": "/",
   "categories": ["sports", "navigation", "events"],
   "screenshots": [],
   "icons": [
     {
-      "src": "images/logos/2025-04-11_orienteerfeed_logo_48x48px_logo_favicon.png",
-      "sizes": "48x48",
+      "src": "pwa-192x192.png",
+      "sizes": "192x192",
       "type": "image/png"
     },
     {
       "src": "pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [],
   "related_applications": [
     {
       "platform": "web",
-      "url": "https://ofeed.example.com"
+      "url": "https://ofeed.live"
     }
   ],
   "prefer_related_applications": false,

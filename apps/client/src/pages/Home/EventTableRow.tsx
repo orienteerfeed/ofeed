@@ -1,15 +1,13 @@
-import { Badge } from '@/components/ui/badge';
+import { CountryFlag, StatusBadge } from '@/components/atoms';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { formatTimeToHms } from '@/lib/date';
 import { cn } from '@/lib/utils';
 import { Link } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
-import { Calendar, Clock, MapPin } from 'lucide-react';
-import { Button, CountryFlag } from '../../components/atoms';
-import {
-  getEventLocationLabel,
-  getEventStatusClassName,
-} from './eventListUtils';
+import { ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { EventEntriesStatus } from './EventListParts';
+import { getEventDateParts } from './eventListUtils';
 import type { HomeEventListItem } from './types';
 
 interface EventTableRowProps {
@@ -19,124 +17,116 @@ interface EventTableRowProps {
   style?: React.CSSProperties;
 }
 
+/** Table view row (d-events-table). */
 export function EventTableRow({
   t,
   event,
   className,
   style,
 }: EventTableRowProps) {
-  const locationLabel = getEventLocationLabel(event);
+  const { i18n } = useTranslation();
+  const parts = getEventDateParts(
+    event,
+    i18n.resolvedLanguage ?? i18n.language
+  );
+  const discipline = t(
+    `Pages.Event.Form.DisciplineOptions.${event.discipline}`,
+    { defaultValue: '' }
+  );
 
   return (
     <TableRow
-      className={cn('hover:bg-muted/50 transition-colors', className)}
+      className={cn('border-line hover:bg-surface', className)}
       style={style}
       data-event-id={event.id}
     >
-      <TableCell className="font-medium">
+      <TableCell className="py-3.5 align-middle whitespace-nowrap">
+        <time
+          dateTime={event.dateValue}
+          className="tabular block font-semibold"
+        >
+          {parts ? (
+            <>
+              <span className="capitalize">{parts.weekday}</span> {event.date}
+            </>
+          ) : (
+            event.date
+          )}
+        </time>
+        {event.zeroTime ? (
+          <span className="tabular block text-xs text-ink-muted">
+            {formatTimeToHms(event.zeroTime, { dropZeroSeconds: true })}
+          </span>
+        ) : null}
+      </TableCell>
+
+      <TableCell className="min-w-56 py-3.5">
         <Link
           to="/events/$eventId"
           params={{ eventId: event.id }}
-          className="hover:underline transition-colors"
+          className="rounded-sm font-semibold break-words hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {event.name}
         </Link>
-        {event.organizer && (
-          <div className="text-sm text-muted-foreground mt-1">
-            {event.organizer}
-          </div>
-        )}
+        {event.organizer ? (
+          <div className="text-xs text-ink-muted">{event.organizer}</div>
+        ) : null}
       </TableCell>
 
-      <TableCell>
-        <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-muted-foreground" />
-          <span className="font-mono text-sm">{event.date}</span>
-        </div>
-      </TableCell>
-
-      <TableCell>
-        {event.zeroTime ? (
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-muted-foreground" />
-            <span className="font-mono text-sm">
-              {formatTimeToHms(event.zeroTime, { dropZeroSeconds: true })}
-            </span>
-          </div>
-        ) : (
-          <span className="text-sm text-muted-foreground">—</span>
-        )}
-      </TableCell>
-
-      <TableCell>
-        <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-muted-foreground" />
-          <span className="text-sm line-clamp-1">{locationLabel}</span>
-        </div>
-      </TableCell>
-
-      <TableCell>
+      <TableCell className="py-3.5 text-ink-muted">
         <div className="flex items-center gap-2">
           {event.country?.countryCode ? (
             <CountryFlag
               countryCode={event.country.countryCode.toLowerCase()}
-              size="sm"
-              className="shadow-sm"
+              size="xs"
+              className="shrink-0"
             />
           ) : null}
-          <span className="text-sm">{event.country?.countryName || '—'}</span>
+          <span className="line-clamp-1" title={event.country?.countryName}>
+            {event.location || event.country?.countryName || '—'}
+          </span>
         </div>
       </TableCell>
 
-      <TableCell>
-        <Badge className={cn('font-mono text-xs')}>{event.sport.name}</Badge>
+      <TableCell className="py-3.5 text-ink-muted">
+        <span className="block">{discipline || '—'}</span>
+        <span className="block text-xs">{event.sport.name}</span>
       </TableCell>
 
-      <TableCell>
-        <Badge
-          className={cn(
-            'font-mono text-xs',
-            getEventStatusClassName(event.status)
-          )}
-        >
-          {t(`Pages.Event.Detail.Status.Primary.${event.status}`)}
-        </Badge>
+      <TableCell className="py-3.5">
+        <StatusBadge
+          status={event.status}
+          label={t(`Pages.Event.Detail.Status.Primary.${event.status}`)}
+        />
       </TableCell>
 
-      <TableCell>
-        {event.entriesConfigured ? (
-          <Badge
-            variant={event.entriesStatus === 'OPEN' ? 'outline' : 'secondary'}
-            className="font-mono text-xs"
+      <TableCell className="py-3.5">
+        <EventEntriesStatus event={event} t={t} />
+        {!event.entriesConfigured ? (
+          <span className="text-ink-muted">—</span>
+        ) : null}
+      </TableCell>
+
+      <TableCell className="py-3.5 text-right whitespace-nowrap">
+        <span className="inline-flex items-center gap-4 text-sm">
+          <Link
+            to="/events/$eventId"
+            params={{ eventId: event.id }}
+            search={{ tab: 'results' }}
+            className="rounded-sm text-ink-muted hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {t(`Pages.Event.Detail.Status.Entries.${event.entriesStatus}`)}
-          </Badge>
-        ) : (
-          <span className="text-sm text-muted-foreground">—</span>
-        )}
-      </TableCell>
-
-      <TableCell>
-        <div className="flex gap-2 justify-end">
-          <Button asChild variant="outline" size="sm">
-            <Link
-              to="/events/$eventId"
-              params={{ eventId: event.id }}
-              search={{ tab: 'results' }}
-            >
-              {t('Pages.Event.Tabs.Results')}
-            </Link>
-          </Button>
-          <Button asChild variant="default" size="sm">
-            <Link
-              to="/events/$eventId"
-              params={{ eventId: event.id }}
-              search={{ tab: 'info' }}
-            >
-              {t('Pages.Event.Tabs.Detail')}
-            </Link>
-          </Button>
-        </div>
+            {t('Pages.Event.Tabs.Results')}
+          </Link>
+          <Link
+            to="/events/$eventId"
+            params={{ eventId: event.id }}
+            search={{ tab: 'info' }}
+            className="inline-flex items-center gap-1 rounded-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {t('Pages.Event.Tabs.Detail')}
+            <ArrowRight aria-hidden className="size-3.5" />
+          </Link>
+        </span>
       </TableCell>
     </TableRow>
   );

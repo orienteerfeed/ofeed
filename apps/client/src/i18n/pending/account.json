@@ -1,0 +1,626 @@
+{
+  "Pages.Auth.Eyebrow.SignIn": {
+    "en": "Sign in",
+    "cs": "Přihlášení",
+    "de": "Anmeldung",
+    "fr": "Connexion",
+    "es": "Inicio de sesión",
+    "sv": "Inloggning"
+  },
+  "Pages.Auth.Eyebrow.SignUp": {
+    "en": "Registration",
+    "cs": "Registrace",
+    "de": "Registrierung",
+    "fr": "Inscription",
+    "es": "Registro",
+    "sv": "Registrering"
+  },
+  "Pages.Auth.Eyebrow.PasswordReset": {
+    "en": "Password reset",
+    "cs": "Obnova hesla",
+    "de": "Passwort zurücksetzen",
+    "fr": "Réinitialisation du mot de passe",
+    "es": "Restablecer contraseña",
+    "sv": "Återställ lösenord"
+  },
+  "Pages.Auth.Eyebrow.VerifyEmail": {
+    "en": "E-mail verification",
+    "cs": "Ověření e-mailu",
+    "de": "E-Mail-Bestätigung",
+    "fr": "Vérification de l’e-mail",
+    "es": "Verificación del correo",
+    "sv": "Verifiering av e-post"
+  },
+  "Pages.Auth.Eyebrow.Sso": {
+    "en": "External sign-in",
+    "cs": "Externí přihlášení",
+    "de": "Externe Anmeldung",
+    "fr": "Connexion externe",
+    "es": "Inicio de sesión externo",
+    "sv": "Extern inloggning"
+  },
+  "Sso.SignInWith": {
+    "en": "Sign in with {{provider}}",
+    "cs": "Přihlásit se přes {{provider}}",
+    "de": "Mit {{provider}} anmelden",
+    "fr": "Se connecter avec {{provider}}",
+    "es": "Iniciar sesión con {{provider}}",
+    "sv": "Logga in med {{provider}}"
+  },
+  "Sso.OrWithEmail": {
+    "en": "or with e-mail",
+    "cs": "nebo e-mailem",
+    "de": "oder per E-Mail",
+    "fr": "ou par e-mail",
+    "es": "o con correo",
+    "sv": "eller med e-post"
+  },
+  "Pages.About.Eyebrow": {
+    "en": "About the project",
+    "cs": "O projektu",
+    "de": "Über das Projekt",
+    "fr": "À propos du projet",
+    "es": "Sobre el proyecto",
+    "sv": "Om projektet"
+  },
+  "Pages.About.Title": {
+    "en": "Live data from orienteering events. In one place.",
+    "cs": "Živá data z orientačních akcí. Na jednom místě.",
+    "de": "Live-Daten von Orientierungslauf-Veranstaltungen. An einem Ort.",
+    "fr": "Les données en direct des événements de course d’orientation. Au même endroit.",
+    "es": "Datos en vivo de eventos de orientación. En un solo lugar.",
+    "sv": "Livedata från orienteringsevenemang. På ett ställe."
+  },
+  "Pages.About.Lead": {
+    "en": "OFeed synchronises data during the event. Organisers keep a continuous overview of what happens on the course and in the arena, starters see late entries and changes instantly, and athletes, coaches and fans get results, splits and event information in one place.",
+    "cs": "OFeed synchronizuje data přímo během akce. Pořadatelé mají průběžný přehled o dění na trati i v aréně, startéři vidí pozdní přihlášky a změny okamžitě a závodníci, trenéři i fanoušci mají výsledky, mezičasy a informace o akci na jednom místě.",
+    "de": "OFeed synchronisiert die Daten während der Veranstaltung. Veranstalter behalten laufend den Überblick über das Geschehen auf der Strecke und in der Arena, Starter sehen Nachmeldungen und Änderungen sofort, und Läufer, Trainer und Fans finden Ergebnisse, Zwischenzeiten und Veranstaltungsinfos an einem Ort.",
+    "fr": "OFeed synchronise les données pendant l’événement. Les organisateurs gardent une vue continue de ce qui se passe sur le parcours et dans l’aréna, les starters voient immédiatement les inscriptions tardives et les modifications, et coureurs, entraîneurs et supporters retrouvent résultats, temps intermédiaires et informations au même endroit.",
+    "es": "OFeed sincroniza los datos durante el evento. Los organizadores tienen una visión continua de lo que ocurre en el recorrido y en la arena, los jueces de salida ven al instante las inscripciones tardías y los cambios, y corredores, entrenadores y aficionados tienen resultados, parciales e información del evento en un solo lugar.",
+    "sv": "OFeed synkroniserar data under evenemanget. Arrangörer har en löpande överblick över vad som händer i banan och på arenan, startfunktionärer ser efteranmälningar och ändringar direkt, och löpare, tränare och fans får resultat, sträcktider och information om evenemanget på ett ställe."
+  },
+  "Pages.About.Facts.License.Label": {
+    "en": "License",
+    "cs": "Licence",
+    "de": "Lizenz",
+    "fr": "Licence",
+    "es": "Licencia",
+    "sv": "Licens"
+  },
+  "Pages.About.Facts.License.Value": {
+    "en": "Open source · GPL v3",
+    "cs": "Open source · GPL v3",
+    "de": "Open Source · GPL v3",
+    "fr": "Open source · GPL v3",
+    "es": "Código abierto · GPL v3",
+    "sv": "Öppen källkod · GPL v3"
+  },
+  "Pages.About.Facts.Languages.Label": {
+    "en": "Languages",
+    "cs": "Jazyky",
+    "de": "Sprachen",
+    "fr": "Langues",
+    "es": "Idiomas",
+    "sv": "Språk"
+  },
+  "Pages.About.Facts.Languages.Value": {
+    "en": "6 languages · translated on Weblate",
+    "cs": "6 jazyků · překlady přes Weblate",
+    "de": "6 Sprachen · übersetzt mit Weblate",
+    "fr": "6 langues · traduites sur Weblate",
+    "es": "6 idiomas · traducidos en Weblate",
+    "sv": "6 språk · översatta via Weblate"
+  },
+  "Pages.About.Facts.Integrations.Label": {
+    "en": "Integrations",
+    "cs": "Napojení",
+    "de": "Anbindung",
+    "fr": "Intégrations",
+    "es": "Integraciones",
+    "sv": "Integrationer"
+  },
+  "Pages.About.Facts.Integrations.Value": {
+    "en": "Import from ORIS and Eventor",
+    "cs": "Import z ORIS a Eventoru",
+    "de": "Import aus ORIS und Eventor",
+    "fr": "Import depuis ORIS et Eventor",
+    "es": "Importación desde ORIS y Eventor",
+    "sv": "Import från ORIS och Eventor"
+  },
+  "Pages.About.Facts.Board.Label": {
+    "en": "Board",
+    "cs": "Board",
+    "de": "Board",
+    "fr": "Board",
+    "es": "Board",
+    "sv": "Board"
+  },
+  "Pages.About.Facts.Board.Value": {
+    "en": "Results screen for the arena",
+    "cs": "Výsledková obrazovka pro arénu",
+    "de": "Ergebnisbildschirm für die Arena",
+    "fr": "Écran de résultats pour l’aréna",
+    "es": "Pantalla de resultados para la arena",
+    "sv": "Resultatskärm för arenan"
+  },
+  "Pages.About.Capabilities.Title": {
+    "en": "What OFeed does",
+    "cs": "Co OFeed umí",
+    "de": "Was OFeed kann",
+    "fr": "Ce que fait OFeed",
+    "es": "Qué hace OFeed",
+    "sv": "Vad OFeed kan"
+  },
+  "Pages.About.Capabilities.LiveSync.Title": {
+    "en": "Live event synchronisation",
+    "cs": "Živá synchronizace akce",
+    "de": "Live-Synchronisierung",
+    "fr": "Synchronisation en direct",
+    "es": "Sincronización en vivo",
+    "sv": "Livesynkronisering"
+  },
+  "Pages.About.Capabilities.LiveSync.Description": {
+    "en": "Continuous updates give organisers a constant overview of the event.",
+    "cs": "Průběžné aktualizace dávají pořadatelům nepřetržitý přehled o dění.",
+    "de": "Laufende Aktualisierungen geben Veranstaltern stets den Überblick.",
+    "fr": "Des mises à jour continues donnent aux organisateurs une vue permanente.",
+    "es": "Las actualizaciones continuas dan a los organizadores una visión constante.",
+    "sv": "Löpande uppdateringar ger arrangörer ständig överblick."
+  },
+  "Pages.About.Capabilities.LateChanges.Title": {
+    "en": "Last-minute changes",
+    "cs": "Změny na poslední chvíli",
+    "de": "Änderungen in letzter Minute",
+    "fr": "Changements de dernière minute",
+    "es": "Cambios de última hora",
+    "sv": "Ändringar i sista minuten"
+  },
+  "Pages.About.Capabilities.LateChanges.Description": {
+    "en": "Starters see late entries and registration edits instantly.",
+    "cs": "Startéři okamžitě vidí pozdní přihlášky a úpravy registrací.",
+    "de": "Starter sehen Nachmeldungen und Änderungen sofort.",
+    "fr": "Les starters voient instantanément les inscriptions tardives et les modifications.",
+    "es": "Los jueces de salida ven al instante inscripciones tardías y cambios.",
+    "sv": "Startfunktionärer ser efteranmälningar och ändringar direkt."
+  },
+  "Pages.About.Capabilities.ReliableResults.Title": {
+    "en": "Reliable online results",
+    "cs": "Spolehlivé online výsledky",
+    "de": "Verlässliche Online-Ergebnisse",
+    "fr": "Résultats en ligne fiables",
+    "es": "Resultados en línea fiables",
+    "sv": "Pålitliga onlineresultat"
+  },
+  "Pages.About.Capabilities.ReliableResults.Description": {
+    "en": "Results stay correct even when a runner starts with a different card.",
+    "cs": "Výsledky sedí, i když závodník startuje s jiným čipem.",
+    "de": "Ergebnisse stimmen auch, wenn jemand mit einem anderen Chip startet.",
+    "fr": "Les résultats restent justes même si un coureur part avec une autre puce.",
+    "es": "Los resultados son correctos aunque un corredor salga con otra tarjeta.",
+    "sv": "Resultaten stämmer även om en löpare startar med en annan bricka."
+  },
+  "Pages.About.Capabilities.OnSiteEntries.Title": {
+    "en": "On-site entries and edits",
+    "cs": "Přihlášky a úpravy na místě",
+    "de": "Anmeldung und Änderungen vor Ort",
+    "fr": "Inscriptions et modifications sur place",
+    "es": "Inscripciones y cambios in situ",
+    "sv": "Anmälan och ändringar på plats"
+  },
+  "Pages.About.Capabilities.OnSiteEntries.Description": {
+    "en": "Sign up at the event or change your registration on the spot.",
+    "cs": "Přihlášení přímo na akci nebo změna registrace na místě.",
+    "de": "Direkt bei der Veranstaltung anmelden oder die Anmeldung vor Ort ändern.",
+    "fr": "Inscrivez-vous sur place ou modifiez votre inscription.",
+    "es": "Inscríbete en el evento o cambia tu inscripción allí mismo.",
+    "sv": "Anmäl dig på evenemanget eller ändra anmälan på plats."
+  },
+  "Pages.About.Capabilities.SplitAnalysis.Title": {
+    "en": "Results and split analysis",
+    "cs": "Výsledky a analýza mezičasů",
+    "de": "Ergebnisse und Zwischenzeitanalyse",
+    "fr": "Résultats et analyse des temps intermédiaires",
+    "es": "Resultados y análisis de parciales",
+    "sv": "Resultat och sträcktidsanalys"
+  },
+  "Pages.About.Capabilities.SplitAnalysis.Description": {
+    "en": "Control-by-control breakdown, comparisons and time-loss detection.",
+    "cs": "Rozbor po kontrolách, porovnání a odhalení časových ztrát.",
+    "de": "Auswertung je Posten, Vergleiche und Erkennung von Zeitverlusten.",
+    "fr": "Analyse poste par poste, comparaisons et détection des pertes de temps.",
+    "es": "Desglose por controles, comparaciones y detección de pérdidas de tiempo.",
+    "sv": "Analys kontroll för kontroll, jämförelser och upptäckt av tidsförluster."
+  },
+  "Pages.About.Capabilities.ResultBoards.Title": {
+    "en": "Result screens",
+    "cs": "Výsledkové obrazovky",
+    "de": "Ergebnisbildschirme",
+    "fr": "Écrans de résultats",
+    "es": "Pantallas de resultados",
+    "sv": "Resultatskärmar"
+  },
+  "Pages.About.Capabilities.ResultBoards.Description": {
+    "en": "Dynamic live standings projected in the arena.",
+    "cs": "Dynamické průběžné pořadí promítané v aréně.",
+    "de": "Dynamische Zwischenstände, in der Arena projiziert.",
+    "fr": "Classements dynamiques projetés dans l’aréna.",
+    "es": "Clasificaciones dinámicas proyectadas en la arena.",
+    "sv": "Dynamiska ställningar som visas på arenan."
+  },
+  "Pages.About.Authors.Eyebrow": {
+    "en": "Authors",
+    "cs": "Autoři",
+    "de": "Autoren",
+    "fr": "Auteurs",
+    "es": "Autores",
+    "sv": "Upphovspersoner"
+  },
+  "Pages.About.Authors.Title": {
+    "en": "The people behind OFeed",
+    "cs": "Kdo za OFeed stojí",
+    "de": "Wer hinter OFeed steht",
+    "fr": "Qui est derrière OFeed",
+    "es": "Quién está detrás de OFeed",
+    "sv": "Vilka som står bakom OFeed"
+  },
+  "Pages.About.Authors.Lead": {
+    "en": "We are orienteers who enjoy connecting technology with the sport. After years of using the core of OFeed privately, we opened it to the whole community to make organising events simpler and more reliable.",
+    "cs": "Jsme orientační běžci, které baví propojovat techniku s orientačním během. Jádro OFeed jsme roky používali soukromě, teď ho otevíráme celé komunitě, aby pořádání závodů bylo jednodušší a spolehlivější.",
+    "de": "Wir sind Orientierungsläufer, die gern Technik und Sport verbinden. Nachdem wir den Kern von OFeed jahrelang privat genutzt haben, öffnen wir ihn für die ganze Community, damit die Organisation von Veranstaltungen einfacher und zuverlässiger wird.",
+    "fr": "Nous sommes des orienteurs qui aiment relier la technologie et ce sport. Après avoir utilisé le cœur d’OFeed en privé pendant des années, nous l’ouvrons à toute la communauté pour rendre l’organisation des courses plus simple et plus fiable.",
+    "es": "Somos orientadores a los que nos gusta unir la tecnología con este deporte. Tras años usando el núcleo de OFeed en privado, lo abrimos a toda la comunidad para que organizar eventos sea más sencillo y fiable.",
+    "sv": "Vi är orienterare som gillar att förena teknik med sporten. Efter att ha använt kärnan i OFeed privat i många år öppnar vi den för hela gemenskapen, så att det blir enklare och mer pålitligt att arrangera tävlingar."
+  },
+  "Pages.About.Authors.MartinKrivda.Role": {
+    "en": "Project author · K.O.B. Choceň",
+    "cs": "Autor projektu · K.O.B. Choceň",
+    "de": "Projektautor · K.O.B. Choceň",
+    "fr": "Auteur du projet · K.O.B. Choceň",
+    "es": "Autor del proyecto · K.O.B. Choceň",
+    "sv": "Projektets upphovsman · K.O.B. Choceň"
+  },
+  "Pages.About.Authors.MartinKrivda.Bio": {
+    "en": "Leads development and shapes the direction of OFeed.",
+    "cs": "Vede vývoj a určuje, kam se OFeed ubírá.",
+    "de": "Leitet die Entwicklung und prägt die Ausrichtung von OFeed.",
+    "fr": "Dirige le développement et fixe le cap d’OFeed.",
+    "es": "Dirige el desarrollo y marca el rumbo de OFeed.",
+    "sv": "Leder utvecklingen och formar riktningen för OFeed."
+  },
+  "Pages.About.Authors.LukasKettner.Role": {
+    "en": "Co-author · OK Kamenice",
+    "cs": "Spoluautor · OK Kamenice",
+    "de": "Mitautor · OK Kamenice",
+    "fr": "Co-auteur · OK Kamenice",
+    "es": "Coautor · OK Kamenice",
+    "sv": "Medförfattare · OK Kamenice"
+  },
+  "Pages.About.Authors.LukasKettner.Bio": {
+    "en": "Looks after integrations, community outreach and documentation.",
+    "cs": "Stará se o integrace, komunikaci s komunitou a dokumentaci.",
+    "de": "Kümmert sich um Integrationen, die Community und die Dokumentation.",
+    "fr": "S’occupe des intégrations, du lien avec la communauté et de la documentation.",
+    "es": "Se encarga de las integraciones, la comunidad y la documentación.",
+    "sv": "Ansvarar för integrationer, kontakt med gemenskapen och dokumentation."
+  },
+  "Pages.About.Authors.Others": {
+    "en": "Also contributed: {{names}} and the translators on Weblate.",
+    "cs": "Přispěli také {{names}} a překladatelé na Weblate.",
+    "de": "Ebenfalls beigetragen haben {{names}} und die Übersetzer auf Weblate.",
+    "fr": "Ont aussi contribué : {{names}} et les traducteurs sur Weblate.",
+    "es": "También contribuyeron {{names}} y los traductores de Weblate.",
+    "sv": "Bidrog gjorde även {{names}} och översättarna på Weblate."
+  },
+  "Pages.About.Authors.AllContributors": {
+    "en": "All contributors on GitHub",
+    "cs": "Všichni přispěvatelé na GitHubu",
+    "de": "Alle Mitwirkenden auf GitHub",
+    "fr": "Tous les contributeurs sur GitHub",
+    "es": "Todos los colaboradores en GitHub",
+    "sv": "Alla bidragsgivare på GitHub"
+  },
+  "Pages.About.OpenSource.Title": {
+    "en": "Open source",
+    "cs": "Open source",
+    "de": "Open Source",
+    "fr": "Open source",
+    "es": "Código abierto",
+    "sv": "Öppen källkod"
+  },
+  "Pages.About.OpenSource.Description": {
+    "en": "OFeed is free software under the GPL v3 licence. Source code, bug reports and feature requests are on GitHub. You can help with code, translations or feedback from your event.",
+    "cs": "OFeed je svobodný software pod licencí GPL v3. Zdrojový kód, hlášení chyb i návrhy nových funkcí najdete na GitHubu. Zapojit se můžete kódem, překladem nebo zpětnou vazbou z vaší akce.",
+    "de": "OFeed ist freie Software unter der Lizenz GPL v3. Quellcode, Fehlermeldungen und Funktionswünsche finden Sie auf GitHub. Helfen Sie mit Code, Übersetzungen oder Feedback von Ihrer Veranstaltung.",
+    "fr": "OFeed est un logiciel libre sous licence GPL v3. Le code source, les rapports de bugs et les demandes de fonctionnalités sont sur GitHub. Vous pouvez contribuer par du code, des traductions ou vos retours d’événement.",
+    "es": "OFeed es software libre con licencia GPL v3. El código fuente, los informes de errores y las propuestas están en GitHub. Puedes colaborar con código, traducciones o comentarios de tu evento.",
+    "sv": "OFeed är fri programvara under licensen GPL v3. Källkod, felrapporter och förslag finns på GitHub. Du kan bidra med kod, översättningar eller återkoppling från ditt evenemang."
+  },
+  "Pages.About.Help.Title": {
+    "en": "Need help?",
+    "cs": "Potřebujete pomoc?",
+    "de": "Brauchen Sie Hilfe?",
+    "fr": "Besoin d’aide ?",
+    "es": "¿Necesitas ayuda?",
+    "sv": "Behöver du hjälp?"
+  },
+  "Pages.About.Help.Docs.Title": {
+    "en": "Documentation",
+    "cs": "Dokumentace",
+    "de": "Dokumentation",
+    "fr": "Documentation",
+    "es": "Documentación",
+    "sv": "Dokumentation"
+  },
+  "Pages.About.Help.Docs.Description": {
+    "en": "Guides for organisers, timing integration and the API.",
+    "cs": "Návody pro pořadatele, napojení časomíry a API.",
+    "de": "Anleitungen für Veranstalter, Zeitmessungsanbindung und API.",
+    "fr": "Guides pour les organisateurs, le chronométrage et l’API.",
+    "es": "Guías para organizadores, cronometraje y la API.",
+    "sv": "Guider för arrangörer, tidtagningsintegration och API."
+  },
+  "Pages.About.Help.Troubleshooting.Title": {
+    "en": "Troubleshooting",
+    "cs": "Řešení potíží",
+    "de": "Fehlerbehebung",
+    "fr": "Dépannage",
+    "es": "Solución de problemas",
+    "sv": "Felsökning"
+  },
+  "Pages.About.Help.Troubleshooting.Description": {
+    "en": "Report a problem or browse known issues on GitHub.",
+    "cs": "Nahlaste problém nebo projděte známé chyby na GitHubu.",
+    "de": "Problem melden oder bekannte Fehler auf GitHub ansehen.",
+    "fr": "Signalez un problème ou consultez les problèmes connus sur GitHub.",
+    "es": "Informa de un problema o consulta los errores conocidos en GitHub.",
+    "sv": "Rapportera ett problem eller se kända fel på GitHub."
+  },
+  "Pages.About.Help.Support.Title": {
+    "en": "Support the project",
+    "cs": "Podpořit projekt",
+    "de": "Projekt unterstützen",
+    "fr": "Soutenir le projet",
+    "es": "Apoyar el proyecto",
+    "sv": "Stöd projektet"
+  },
+  "Pages.About.Help.Support.Description": {
+    "en": "Help cover hosting and development.",
+    "cs": "Pomozte pokrýt provoz a vývoj.",
+    "de": "Helfen Sie, Betrieb und Entwicklung zu finanzieren.",
+    "fr": "Aidez à financer l’hébergement et le développement.",
+    "es": "Ayuda a cubrir el alojamiento y el desarrollo.",
+    "sv": "Hjälp till att täcka drift och utveckling."
+  },
+  "Pages.ErrorPages.Home": {
+    "en": "Home",
+    "cs": "Na úvod",
+    "de": "Zur Startseite",
+    "fr": "Accueil",
+    "es": "Inicio",
+    "sv": "Till start"
+  },
+  "Pages.ErrorPages.Generic": {
+    "en": "Something went wrong",
+    "cs": "Něco se pokazilo",
+    "de": "Etwas ist schiefgelaufen",
+    "fr": "Une erreur s’est produite",
+    "es": "Algo salió mal",
+    "sv": "Något gick fel"
+  },
+  "Pages.ErrorPages.NotFound.Title": {
+    "en": "This control is not on the map",
+    "cs": "Tahle kontrola na mapě není",
+    "de": "Dieser Posten ist nicht auf der Karte",
+    "fr": "Ce poste n’est pas sur la carte",
+    "es": "Este control no está en el mapa",
+    "sv": "Den här kontrollen finns inte på kartan"
+  },
+  "Pages.ErrorPages.NotFound.Description": {
+    "en": "The page does not exist or has moved. Check the address or go back to the home page.",
+    "cs": "Stránka neexistuje nebo byla přesunuta. Zkontroluj adresu, nebo se vrať na úvod.",
+    "de": "Die Seite existiert nicht oder wurde verschoben. Prüfe die Adresse oder kehre zur Startseite zurück.",
+    "fr": "La page n’existe pas ou a été déplacée. Vérifie l’adresse ou reviens à l’accueil.",
+    "es": "La página no existe o se ha movido. Revisa la dirección o vuelve al inicio.",
+    "sv": "Sidan finns inte eller har flyttats. Kontrollera adressen eller gå tillbaka till start."
+  },
+  "Pages.ErrorPages.EventArea.Title": {
+    "en": "Embargoed area",
+    "cs": "Prostor závodu",
+    "de": "Wettkampfgebiet",
+    "fr": "Zone d’embargo",
+    "es": "Zona de embargo",
+    "sv": "Tävlingsområde"
+  },
+  "Pages.ErrorPages.EventArea.Description": {
+    "en": "Only the event organisers can access this part of the event. Sign in with an organiser account or go back.",
+    "cs": "Do téhle části akce mají přístup jen její pořadatelé. Přihlas se účtem pořadatele, nebo se vrať zpět.",
+    "de": "Auf diesen Teil der Veranstaltung haben nur die Veranstalter Zugriff. Melde dich mit einem Veranstalterkonto an oder geh zurück.",
+    "fr": "Seuls les organisateurs ont accès à cette partie de l’événement. Connecte-toi avec un compte organisateur ou reviens en arrière.",
+    "es": "Solo los organizadores pueden acceder a esta parte del evento. Inicia sesión con una cuenta de organizador o vuelve atrás.",
+    "sv": "Bara arrangörerna har åtkomst till den här delen av evenemanget. Logga in med ett arrangörskonto eller gå tillbaka."
+  },
+  "Pages.ErrorPages.OutOfBounds.Title": {
+    "en": "Out-of-bounds area",
+    "cs": "Zakázaný prostor",
+    "de": "Verbotenes Gebiet",
+    "fr": "Zone interdite",
+    "es": "Zona prohibida",
+    "sv": "Förbjudet område"
+  },
+  "Pages.ErrorPages.OutOfBounds.Description": {
+    "en": "Application administration is for OFeed administrators only. Entering an out-of-bounds area means disqualification.",
+    "cs": "Administrace aplikace je jen pro správce OFeed. Vstup do zakázaného prostoru se trestá diskvalifikací.",
+    "de": "Die Administration ist nur für OFeed-Administratoren. Wer verbotenes Gebiet betritt, wird disqualifiziert.",
+    "fr": "L’administration est réservée aux administrateurs d’OFeed. Entrer dans une zone interdite entraîne la disqualification.",
+    "es": "La administración es solo para los administradores de OFeed. Entrar en una zona prohibida supone la descalificación.",
+    "sv": "Administrationen är bara för OFeed-administratörer. Den som går in i förbjudet område diskvalificeras."
+  },
+  "Pages.MyEvents.Search": {
+    "en": "Search my events",
+    "cs": "Hledat v mých akcích",
+    "de": "Meine Veranstaltungen durchsuchen",
+    "fr": "Rechercher dans mes événements",
+    "es": "Buscar en mis eventos",
+    "sv": "Sök bland mina evenemang"
+  },
+  "Pages.MyEvents.Count_one": {
+    "en": "{{count}} event",
+    "cs": "{{count}} akce",
+    "de": "{{count}} Veranstaltung",
+    "fr": "{{count}} événement",
+    "es": "{{count}} evento",
+    "sv": "{{count}} evenemang"
+  },
+  "Pages.MyEvents.Count_few": {
+    "en": "{{count}} events",
+    "cs": "{{count}} akce",
+    "de": "{{count}} Veranstaltungen",
+    "fr": "{{count}} événements",
+    "es": "{{count}} eventos",
+    "sv": "{{count}} evenemang"
+  },
+  "Pages.MyEvents.Count_many": {
+    "en": "{{count}} events",
+    "cs": "{{count}} akcí",
+    "de": "{{count}} Veranstaltungen",
+    "fr": "{{count}} événements",
+    "es": "{{count}} eventos",
+    "sv": "{{count}} evenemang"
+  },
+  "Pages.MyEvents.Count_other": {
+    "en": "{{count}} events",
+    "cs": "{{count}} akcí",
+    "de": "{{count}} Veranstaltungen",
+    "fr": "{{count}} événements",
+    "es": "{{count}} eventos",
+    "sv": "{{count}} evenemang"
+  },
+  "Pages.MyEvents.Format.Individual": {
+    "en": "Individual",
+    "cs": "Jednotlivci",
+    "de": "Einzel",
+    "fr": "Individuel",
+    "es": "Individual",
+    "sv": "Individuell"
+  },
+  "Pages.MyEvents.Format.Relay": {
+    "en": "Relay",
+    "cs": "Štafety",
+    "de": "Staffel",
+    "fr": "Relais",
+    "es": "Relevos",
+    "sv": "Stafett"
+  },
+  "Pages.MyEvents.ViewEvent": {
+    "en": "View event",
+    "cs": "Zobrazit akci",
+    "de": "Veranstaltung anzeigen",
+    "fr": "Voir l’événement",
+    "es": "Ver evento",
+    "sv": "Visa evenemang"
+  },
+  "Pages.MyEvents.ActionsFor": {
+    "en": "Actions for {{name}}",
+    "cs": "Akce pro {{name}}",
+    "de": "Aktionen für {{name}}",
+    "fr": "Actions pour {{name}}",
+    "es": "Acciones para {{name}}",
+    "sv": "Åtgärder för {{name}}"
+  },
+  "Pages.MyEvents.AddShort": {
+    "en": "Add",
+    "cs": "Přidat",
+    "de": "Hinzufügen",
+    "fr": "Ajouter",
+    "es": "Añadir",
+    "sv": "Lägg till"
+  },
+  "Pages.MyEvents.Loading": {
+    "en": "Loading events…",
+    "cs": "Načítám akce…",
+    "de": "Veranstaltungen werden geladen…",
+    "fr": "Chargement des événements…",
+    "es": "Cargando eventos…",
+    "sv": "Läser in evenemang…"
+  },
+  "Pages.MyEvents.LoadError": {
+    "en": "Events could not be loaded: {{message}}",
+    "cs": "Akce se nepodařilo načíst: {{message}}",
+    "de": "Veranstaltungen konnten nicht geladen werden: {{message}}",
+    "fr": "Impossible de charger les événements : {{message}}",
+    "es": "No se pudieron cargar los eventos: {{message}}",
+    "sv": "Evenemangen kunde inte läsas in: {{message}}"
+  },
+  "Pages.MyEvents.Empty": {
+    "en": "You have no events yet.",
+    "cs": "Zatím nemáš žádné akce.",
+    "de": "Du hast noch keine Veranstaltungen.",
+    "fr": "Tu n’as encore aucun événement.",
+    "es": "Todavía no tienes eventos.",
+    "sv": "Du har inga evenemang än."
+  },
+  "Pages.MyEvents.NoMatch": {
+    "en": "No events match your search.",
+    "cs": "Hledání neodpovídá žádná akce.",
+    "de": "Keine Veranstaltung entspricht der Suche.",
+    "fr": "Aucun événement ne correspond à la recherche.",
+    "es": "Ningún evento coincide con la búsqueda.",
+    "sv": "Inga evenemang matchar sökningen."
+  },
+  "Pages.Profile.Nav.Label": {
+    "en": "Profile sections",
+    "cs": "Sekce profilu",
+    "de": "Profilbereiche",
+    "fr": "Sections du profil",
+    "es": "Secciones del perfil",
+    "sv": "Profilavsnitt"
+  },
+  "Pages.Profile.Cards.Add": {
+    "en": "Add card",
+    "cs": "Přidat čip",
+    "de": "Chip hinzufügen",
+    "fr": "Ajouter une puce",
+    "es": "Añadir tarjeta",
+    "sv": "Lägg till bricka"
+  },
+  "Notifications.Pagination": {
+    "en": "Notification pages",
+    "cs": "Stránky notifikací",
+    "de": "Benachrichtigungsseiten",
+    "fr": "Pages de notifications",
+    "es": "Páginas de notificaciones",
+    "sv": "Aviseringssidor"
+  },
+  "Notifications.UnreadCount_one": {
+    "en": "{{count}} unread",
+    "cs": "{{count}} nepřečtená",
+    "de": "{{count}} ungelesen",
+    "fr": "{{count}} non lue",
+    "es": "{{count}} sin leer",
+    "sv": "{{count}} oläst"
+  },
+  "Notifications.UnreadCount_few": {
+    "en": "{{count}} unread",
+    "cs": "{{count}} nepřečtené",
+    "de": "{{count}} ungelesen",
+    "fr": "{{count}} non lues",
+    "es": "{{count}} sin leer",
+    "sv": "{{count}} olästa"
+  },
+  "Notifications.UnreadCount_many": {
+    "en": "{{count}} unread",
+    "cs": "{{count}} nepřečtených",
+    "de": "{{count}} ungelesen",
+    "fr": "{{count}} non lues",
+    "es": "{{count}} sin leer",
+    "sv": "{{count}} olästa"
+  },
+  "Notifications.UnreadCount_other": {
+    "en": "{{count}} unread",
+    "cs": "{{count}} nepřečtených",
+    "de": "{{count}} ungelesen",
+    "fr": "{{count}} non lues",
+    "es": "{{count}} sin leer",
+    "sv": "{{count}} olästa"
+  }
+}

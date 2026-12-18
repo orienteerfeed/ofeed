@@ -27,6 +27,8 @@ window.__OFEED_RUNTIME_CONFIG__ = Object.freeze({
   VITE_DISCORD_INVITE_URL: "$(escape_json "${OFEED_DISCORD_INVITE_URL:-${VITE_DISCORD_INVITE_URL:-https://discord.gg/QMvnurgKzU}}")",
   VITE_GITHUB_REPO_URL: "$(escape_json "${OFEED_GITHUB_REPO_URL:-${VITE_GITHUB_REPO_URL:-https://github.com/orienteerfeed/orienteerfeed}}")",
   VITE_ENABLE_MAP_VIEW: "$(escape_json "${OFEED_ENABLE_MAP_VIEW:-${VITE_ENABLE_MAP_VIEW:-true}}")",
+  VITE_TURNSTILE_SITE_KEY: "$(escape_json "${OFEED_TURNSTILE_SITE_KEY:-${VITE_TURNSTILE_SITE_KEY:-}}")",
+  VITE_FEEDBACK_EMAIL: "$(escape_json "${OFEED_FEEDBACK_EMAIL:-${VITE_FEEDBACK_EMAIL:-}}")",
   VITE_DEBUG_LOGGING: "$(escape_json "${OFEED_DEBUG_LOGGING:-${VITE_DEBUG_LOGGING:-false}}")"
 });
 EOF

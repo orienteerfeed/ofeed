@@ -44,6 +44,11 @@ globalThis.ResizeObserver = vi.fn().mockImplementation(function () {
 // Mock scrollTo
 window.scrollTo = vi.fn();
 
+// jsdom lacks the pointer and scroll APIs Radix Select relies on.
+Element.prototype.scrollIntoView = vi.fn();
+Element.prototype.hasPointerCapture = vi.fn(() => false);
+Element.prototype.releasePointerCapture = vi.fn();
+
 // =============================================================================
 // CONSOLE MOCKING
 // =============================================================================
