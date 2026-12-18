@@ -87,7 +87,7 @@ describe('notification inbox', () => {
       expect(state.navigate).toHaveBeenCalledWith({
         to: '/events/$eventId',
         params: { eventId: 'race' },
-        search: { view: 'favorites' },
+        search: { tab: 'results', view: 'favorites' },
       })
     );
     expect(screen.getByText(/Runner Test/)).toBeInTheDocument();

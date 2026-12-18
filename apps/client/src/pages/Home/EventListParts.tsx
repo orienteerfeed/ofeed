@@ -6,7 +6,7 @@ import type { TFunction } from 'i18next';
 import { ChevronRight, Hourglass, Lock, PenLine } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getEventDateParts } from './eventListUtils';
+import { getEventDateParts, getEventStartTime } from './eventListUtils';
 import type { HomeEventListItem } from './types';
 
 /** Location, discipline and organizer joined for a one-line subtitle. */
@@ -63,7 +63,7 @@ export function EventMeta({
   );
 }
 
-/** Large tabular day with the weekday underneath (list rows, cards). */
+/** Large tabular day with the weekday and start time underneath (list rows). */
 export function EventDateBlock({
   event,
   variant = 'weekday',
@@ -89,6 +89,7 @@ export function EventDateBlock({
   }
 
   const caption = variant === 'month' ? parts.month.slice(0, 3) : parts.weekday;
+  const startTime = getEventStartTime(event);
 
   return (
     <time
@@ -102,6 +103,11 @@ export function EventDateBlock({
       <span className="mt-1 text-[11px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
         {caption}
       </span>
+      {startTime ? (
+        <span className="tabular mt-0.5 text-[11px] font-semibold text-ink-muted">
+          {startTime}
+        </span>
+      ) : null}
     </time>
   );
 }

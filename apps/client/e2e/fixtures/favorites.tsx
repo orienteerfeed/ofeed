@@ -17,18 +17,12 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { UserNotification } from '@repo/shared';
-import { EventFavoritesProvider } from '../../src/pages/Event/EventFavoritesProvider';
+import {
+  EventFavoritesProvider,
+  useEventFavorites,
+} from '../../src/pages/Event/EventFavoritesProvider';
+import { EventFavoritesView } from '../../src/pages/Event/EventFavoritesView';
 import { ResultCompetitorName } from '../../src/pages/Event/ResultCompetitorName';
-import {
-  EventFavoritesAction,
-  EventFavoritesDialog,
-} from '../../src/pages/Event/EventFavoritesDialog';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '../../src/components/ui/dropdown-menu';
-import { NotificationControlPanel } from '../../src/pages/Event/NotificationControlPanel';
 import { NotificationBell } from '../../src/components/molecules/NotificationBell';
 import { AthleteFollows } from '../../src/pages/Profile/AthleteFollows';
 import { ThemeProvider } from '../../src/providers/ThemeProvider';
@@ -268,33 +262,37 @@ function Scope() {
     </ApolloProvider>
   );
 }
-function Fixture() {
-  const user = useAuthStore(state => state.user);
-  const [open, setOpen] = useState(() => {
-    const search = new URLSearchParams(location.search);
-    return (
-      search.get('view') === 'favorites' || search.get('tab') === 'favorites'
-    );
-  });
+/** Mirrors the results view switcher: Favorites appears with a selection and
+ *  stays while open, then shows the table in place of the results. */
+function ResultsModes({ initialFavorites }: { initialFavorites: boolean }) {
+  const favorites = useEventFavorites();
+  const [mode, setMode] = useState<'category' | 'favorites'>(
+    initialFavorites ? 'favorites' : 'category'
+  );
+  const showFavorites = !!favorites?.ids.size || mode === 'favorites';
   return (
-    <main className="mx-auto max-w-3xl p-4">
-      <h1>Favorite race</h1>
-      {user && <NotificationBell />}
-      {user && <Link to="/profile">Manage following</Link>}
-      <EventFavoritesProvider key={user?.id ?? 'guest'} eventId="race">
-        <EventFavoritesDialog open={open} onOpenChange={setOpen} />
-        <div className="hidden justify-end sm:flex">
-          <EventFavoritesAction onOpen={() => setOpen(true)} />
-        </div>
-        <div className="flex justify-end sm:hidden">
-          <DropdownMenu>
-            <DropdownMenuTrigger>Event actions</DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <NotificationControlPanel />
-              <EventFavoritesAction inMenu onOpen={() => setOpen(true)} />
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+    <>
+      <div role="group" aria-label="Results view" className="flex gap-2">
+        <button
+          type="button"
+          aria-pressed={mode === 'category'}
+          onClick={() => setMode('category')}
+        >
+          Categories
+        </button>
+        {showFavorites && (
+          <button
+            type="button"
+            aria-pressed={mode === 'favorites'}
+            onClick={() => setMode('favorites')}
+          >
+            Favorites
+          </button>
+        )}
+      </div>
+      {mode === 'favorites' ? (
+        <EventFavoritesView />
+      ) : (
         <ul>
           {rows.map(row => (
             <li className="border-b p-2" key={row.id}>
@@ -302,6 +300,23 @@ function Fixture() {
             </li>
           ))}
         </ul>
+      )}
+    </>
+  );
+}
+
+function Fixture() {
+  const user = useAuthStore(state => state.user);
+  const search = new URLSearchParams(location.search);
+  const initialFavorites =
+    search.get('view') === 'favorites' || search.get('tab') === 'favorites';
+  return (
+    <main className="mx-auto max-w-3xl p-4">
+      <h1>Favorite race</h1>
+      {user && <NotificationBell />}
+      {user && <Link to="/profile">Manage following</Link>}
+      <EventFavoritesProvider key={user?.id ?? 'guest'} eventId="race">
+        <ResultsModes initialFavorites={initialFavorites} />
       </EventFavoritesProvider>
     </main>
   );

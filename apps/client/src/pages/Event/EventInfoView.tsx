@@ -1,7 +1,6 @@
 import { EventorIcon } from '@/assets/icons';
 import { EventCover } from '@/components/atoms/EventCover';
 import { StatusBadge } from '@/components/atoms/StatusBadge';
-import { OrisLogo } from '@/components/molecules/OrisBadge';
 import { Button } from '@/components/ui/button';
 import { useEntriesPhase } from '@/hooks/useEntriesPhase';
 import {
@@ -17,7 +16,6 @@ import { resolveFeaturedImageUrl } from '@/lib/images';
 import {
   buildExternalEventUrl,
   externalEventSystems,
-  type ExternalEventSystemProvider,
 } from '@/lib/paths/externalLinks';
 import { cn } from '@/lib/utils';
 import { Event } from '@/types/event';
@@ -135,13 +133,11 @@ export function EventInfoView({ event }: EventInfoViewProps) {
     return [...event.classes].sort((a, b) => a.name.localeCompare(b.name));
   }, [event.classes]);
 
-  const externalProvider: ExternalEventSystemProvider =
-    event.externalSource === 'EVENTOR' ? 'EVENTOR' : 'ORIS';
-  const externalEventUrl = buildExternalEventUrl(
-    event.externalSource,
-    event.externalEventId
-  );
-  const externalProviderLabel = externalEventSystems[externalProvider].label;
+  // ORIS events link to ORIS from the header badge; only Eventor needs a link here.
+  const eventorEventUrl =
+    event.externalSource === 'EVENTOR'
+      ? buildExternalEventUrl('EVENTOR', event.externalEventId)
+      : null;
 
   const getPrimaryStatusText = (status: typeof event.statusSummary.primary) => {
     switch (status) {
@@ -262,26 +258,19 @@ export function EventInfoView({ event }: EventInfoViewProps) {
               );
             })}
           </ul>
-          {(externalEventUrl || event.statusSummary.officialResultsUrl) && (
+          {(eventorEventUrl || event.statusSummary.officialResultsUrl) && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              {externalEventUrl && (
+              {eventorEventUrl && (
                 <Button asChild variant="outline" className="h-9 px-3">
                   <a
-                    href={externalEventUrl}
+                    href={eventorEventUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t('Pages.Event.Detail.OpenInExternalSystem', {
-                      provider: externalProviderLabel,
+                      provider: externalEventSystems.EVENTOR.label,
                     })}
                   >
-                    {externalProvider === 'EVENTOR' ? (
-                      <EventorIcon
-                        aria-hidden="true"
-                        className="!h-4 !w-auto"
-                      />
-                    ) : (
-                      <OrisLogo className="h-4" />
-                    )}
+                    <EventorIcon aria-hidden="true" className="!h-4 !w-auto" />
                     <ArrowUpRight aria-hidden="true" />
                   </a>
                 </Button>

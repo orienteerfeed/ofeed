@@ -3,19 +3,22 @@ import { useNavigate } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
 import { Tabs } from '../../components/molecules';
 import { EventInfoView } from './EventInfoView';
-import { EventResultsView } from './EventResultsView';
+import { EventResultsView, type ResultsViewMode } from './EventResultsView';
 import { EventSplitsView } from './EventSplitsView';
 
 interface EventDetailTabsProps {
   t: TFunction;
   event: Event;
   defaultTab?: string | undefined;
+  /** Initial results mode, e.g. `favorites` from a deep link. */
+  resultsViewMode?: ResultsViewMode | undefined;
 }
 
 export function EventDetailTabs({
   t,
   event,
   defaultTab = 'info',
+  resultsViewMode,
 }: EventDetailTabsProps) {
   const navigate = useNavigate();
 
@@ -40,7 +43,12 @@ export function EventDetailTabs({
   // Tabs content
   const tabContents = [
     <EventInfoView key="info" event={event} />,
-    <EventResultsView key="results" t={t} event={event} />,
+    <EventResultsView
+      key="results"
+      t={t}
+      event={event}
+      {...(resultsViewMode ? { initialViewMode: resultsViewMode } : {})}
+    />,
     <EventSplitsView key="splits" t={t} event={event} />,
   ];
 

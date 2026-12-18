@@ -19720,47 +19720,46 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "Vqy0D",
+                      "id": "NkEoW",
                       "name": "Symbol",
                       "reusable": true,
                       "width": 48,
                       "height": 48,
-                      "layout": "vertical",
+                      "layout": "none",
                       "children": [
                         {
                           "type": "path",
-                          "id": "RgFa2",
-                          "name": "Lap Ring",
-                          "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                          "id": "hsJVp",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Outer Band",
+                          "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
-                          "width": "fill_container",
-                          "height": "fill_container",
-                          "stroke": "$s-ink",
-                          "strokeWidth": 6.72
+                          "fill": "$s-symbol-accent",
+                          "width": 48,
+                          "height": 48
                         },
                         {
                           "type": "path",
-                          "id": "GSSGp",
-                          "layoutPosition": "absolute",
+                          "id": "LovUY",
                           "x": 0,
                           "y": 0,
-                          "name": "Split Segment",
-                          "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                          "name": "Body",
+                          "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
+                          "fill": "$s-ink",
                           "width": 48,
-                          "height": 48,
-                          "stroke": "$s-symbol-accent",
-                          "strokeWidth": 6.72
+                          "height": 48
                         }
                       ]
                     },
@@ -19775,18 +19774,18 @@
                         {
                           "id": "LS1kZ",
                           "type": "ref",
-                          "ref": "Vqy0D",
+                          "ref": "NkEoW",
                           "name": "Logo Symbol",
                           "width": 24,
                           "height": 24,
                           "descendants": {
-                            "RgFa2": {
-                              "strokeWidth": 3.36
-                            },
-                            "GSSGp": {
+                            "hsJVp": {
                               "width": 24,
-                              "height": 24,
-                              "strokeWidth": 3.36
+                              "height": 24
+                            },
+                            "LovUY": {
+                              "width": 24,
+                              "height": 24
                             }
                           }
                         },
@@ -21818,7 +21817,57 @@
                                 "enabled": true,
                                 "url": "assets/event-qr.png",
                                 "mode": "contain"
-                              }
+                              },
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "BxPKC",
+                                  "layoutPosition": "absolute",
+                                  "x": 78,
+                                  "y": 78,
+                                  "name": "QR Logo",
+                                  "width": 44,
+                                  "height": 44,
+                                  "fill": "#FFFFFF",
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "path",
+                                      "id": "iDNXV",
+                                      "x": 0,
+                                      "y": 0,
+                                      "name": "Outer Band",
+                                      "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
+                                      "viewBox": [
+                                        0,
+                                        0,
+                                        24,
+                                        24
+                                      ],
+                                      "fill": "#7F8F00",
+                                      "width": 44,
+                                      "height": 44
+                                    },
+                                    {
+                                      "type": "path",
+                                      "id": "pHxj6",
+                                      "x": 0,
+                                      "y": 0,
+                                      "name": "Body",
+                                      "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
+                                      "viewBox": [
+                                        0,
+                                        0,
+                                        24,
+                                        24
+                                      ],
+                                      "fill": "#0E0F12",
+                                      "width": 44,
+                                      "height": 44
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         },
@@ -23529,7 +23578,7 @@
                   "id": "vkNsH",
                   "name": "Brand Title",
                   "fill": "$s-ink",
-                  "content": "Kolo a mezičas.",
+                  "content": "Monogram OF.",
                   "fontFamily": "$s-font",
                   "fontSize": 44,
                   "fontWeight": "700",
@@ -23542,7 +23591,7 @@
                   "fill": "$s-muted",
                   "textGrowth": "fixed-width",
                   "width": 760,
-                  "content": "Otevřený kruh je jedno kolo, jeden úsek trati, jedna akce. Oddělený segment je mezičas: okamžik, kdy se výkon změří. Symbol funguje bez textu, v jedné barvě i v 16 px.",
+                  "content": "Dva osmiúhelníkové pásy tvoří O, tři zkracující se pruhy F. Jen ostré hrany na mřížce 24 jednotek. Vnější pás nese akcent: Signal na tmavém pozadí, tmavší olivová #7F8F00 na světlém. Symbol funguje bez textu, v jedné barvě i v 16 px.",
                   "lineHeight": 1.5,
                   "fontFamily": "$s-font",
                   "fontSize": 18,
@@ -23571,7 +23620,7 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "j6RBRZ",
+                      "id": "kBueo",
                       "name": "Symbol Art",
                       "width": 96,
                       "height": 96,
@@ -23579,39 +23628,37 @@
                       "children": [
                         {
                           "type": "path",
-                          "id": "ZwYFr",
+                          "id": "l5FYa2",
                           "x": 0,
                           "y": 0,
-                          "name": "Lap Ring",
-                          "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                          "name": "Outer Band",
+                          "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
+                          "fill": "#7F8F00",
                           "width": 96,
-                          "height": 96,
-                          "stroke": "#0E0F12",
-                          "strokeWidth": 13.44
+                          "height": 96
                         },
                         {
                           "type": "path",
-                          "id": "v0tTl",
+                          "id": "wTsx7",
                           "x": 0,
                           "y": 0,
-                          "name": "Split Segment",
-                          "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                          "name": "Body",
+                          "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
+                          "fill": "#0E0F12",
                           "width": 96,
-                          "height": 96,
-                          "stroke": "#0E0F12",
-                          "strokeWidth": 13.44
+                          "height": 96
                         }
                       ]
                     },
@@ -23643,7 +23690,7 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "YFzy7",
+                      "id": "w2Tta",
                       "name": "Symbol Art",
                       "width": 96,
                       "height": 96,
@@ -23651,39 +23698,37 @@
                       "children": [
                         {
                           "type": "path",
-                          "id": "o79qZ",
+                          "id": "acL18",
                           "x": 0,
                           "y": 0,
-                          "name": "Lap Ring",
-                          "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                          "name": "Outer Band",
+                          "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
+                          "fill": "#E5F645",
                           "width": 96,
-                          "height": 96,
-                          "stroke": "#F5F5F5",
-                          "strokeWidth": 13.44
+                          "height": 96
                         },
                         {
                           "type": "path",
-                          "id": "LgWBf",
+                          "id": "X4yZn",
                           "x": 0,
                           "y": 0,
-                          "name": "Split Segment",
-                          "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                          "name": "Body",
+                          "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
+                          "fill": "#F5F5F5",
                           "width": 96,
-                          "height": 96,
-                          "stroke": "#E5F645",
-                          "strokeWidth": 13.44
+                          "height": 96
                         }
                       ]
                     },
@@ -23715,7 +23760,7 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "Qiwl2",
+                      "id": "zJ0AN",
                       "name": "Symbol Art",
                       "width": 96,
                       "height": 96,
@@ -23723,39 +23768,37 @@
                       "children": [
                         {
                           "type": "path",
-                          "id": "kDEzr",
+                          "id": "elHYp",
                           "x": 0,
                           "y": 0,
-                          "name": "Lap Ring",
-                          "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                          "name": "Outer Band",
+                          "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
+                          "fill": "#0E0F12",
                           "width": 96,
-                          "height": 96,
-                          "stroke": "#0E0F12",
-                          "strokeWidth": 13.44
+                          "height": 96
                         },
                         {
                           "type": "path",
-                          "id": "R7rzu",
+                          "id": "njvWe",
                           "x": 0,
                           "y": 0,
-                          "name": "Split Segment",
-                          "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                          "name": "Body",
+                          "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                           "viewBox": [
-                            0,
-                            0,
-                            100,
-                            100
+                            2.4,
+                            2.4,
+                            19.2,
+                            19.2
                           ],
+                          "fill": "#0E0F12",
                           "width": 96,
-                          "height": 96,
-                          "stroke": "#0E0F12",
-                          "strokeWidth": 13.44
+                          "height": 96
                         }
                       ]
                     },
@@ -23792,7 +23835,7 @@
                       "id": "Es6Ox",
                       "name": "CS Title",
                       "fill": "$s-muted",
-                      "content": "OCHRANNÁ ZÓNA = TLOUŠŤKA KRUHU × 2",
+                      "content": "OCHRANNÁ ZÓNA = TLOUŠŤKA PRUHU",
                       "fontFamily": "$s-font",
                       "fontSize": 12,
                       "fontWeight": "600",
@@ -23834,7 +23877,7 @@
                           "children": [
                             {
                               "type": "frame",
-                              "id": "sR3rN",
+                              "id": "HkTvT",
                               "x": 0,
                               "y": 0,
                               "name": "Symbol Art",
@@ -23844,39 +23887,37 @@
                               "children": [
                                 {
                                   "type": "path",
-                                  "id": "y9kTc",
+                                  "id": "i9xed",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Lap Ring",
-                                  "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                  "name": "Outer Band",
+                                  "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#7F8F00",
                                   "width": 160,
-                                  "height": 160,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 22.4
+                                  "height": 160
                                 },
                                 {
                                   "type": "path",
-                                  "id": "ylQNq",
+                                  "id": "QgIv1",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Split Segment",
-                                  "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                  "name": "Body",
+                                  "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#0E0F12",
                                   "width": 160,
-                                  "height": 160,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 22.4
+                                  "height": 160
                                 }
                               ]
                             }
@@ -23921,7 +23962,7 @@
                           "children": [
                             {
                               "type": "frame",
-                              "id": "TUPPz",
+                              "id": "KHZAX",
                               "name": "Symbol Art",
                               "width": 64,
                               "height": 64,
@@ -23929,39 +23970,37 @@
                               "children": [
                                 {
                                   "type": "path",
-                                  "id": "WSwXh",
+                                  "id": "gIY9F",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Lap Ring",
-                                  "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                  "name": "Outer Band",
+                                  "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#7F8F00",
                                   "width": 64,
-                                  "height": 64,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 8.96
+                                  "height": 64
                                 },
                                 {
                                   "type": "path",
-                                  "id": "J7Py5V",
+                                  "id": "NItEZ",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Split Segment",
-                                  "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                  "name": "Body",
+                                  "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#0E0F12",
                                   "width": 64,
-                                  "height": 64,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 8.96
+                                  "height": 64
                                 }
                               ]
                             },
@@ -23987,7 +24026,7 @@
                           "children": [
                             {
                               "type": "frame",
-                              "id": "qnDE0",
+                              "id": "c0Kru9",
                               "name": "Symbol Art",
                               "width": 32,
                               "height": 32,
@@ -23995,39 +24034,37 @@
                               "children": [
                                 {
                                   "type": "path",
-                                  "id": "S44Cc",
+                                  "id": "DtTud",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Lap Ring",
-                                  "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                  "name": "Outer Band",
+                                  "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#7F8F00",
                                   "width": 32,
-                                  "height": 32,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 4.48
+                                  "height": 32
                                 },
                                 {
                                   "type": "path",
-                                  "id": "L7mRZ",
+                                  "id": "XlvLV",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Split Segment",
-                                  "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                  "name": "Body",
+                                  "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#0E0F12",
                                   "width": 32,
-                                  "height": 32,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 4.48
+                                  "height": 32
                                 }
                               ]
                             },
@@ -24053,7 +24090,7 @@
                           "children": [
                             {
                               "type": "frame",
-                              "id": "uuKL3",
+                              "id": "ShKkt",
                               "name": "Symbol Art",
                               "width": 24,
                               "height": 24,
@@ -24061,39 +24098,37 @@
                               "children": [
                                 {
                                   "type": "path",
-                                  "id": "W8F0xd",
+                                  "id": "gtDpS",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Lap Ring",
-                                  "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                  "name": "Outer Band",
+                                  "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#7F8F00",
                                   "width": 24,
-                                  "height": 24,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 3.36
+                                  "height": 24
                                 },
                                 {
                                   "type": "path",
-                                  "id": "Ty5zl",
+                                  "id": "PU1aX",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Split Segment",
-                                  "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                  "name": "Body",
+                                  "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#0E0F12",
                                   "width": 24,
-                                  "height": 24,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 3.36
+                                  "height": 24
                                 }
                               ]
                             },
@@ -24119,7 +24154,7 @@
                           "children": [
                             {
                               "type": "frame",
-                              "id": "I5bOu0",
+                              "id": "uKw3D",
                               "name": "Symbol Art",
                               "width": 16,
                               "height": 16,
@@ -24127,39 +24162,37 @@
                               "children": [
                                 {
                                   "type": "path",
-                                  "id": "F55aX8",
+                                  "id": "SD1mY",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Lap Ring",
-                                  "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                  "name": "Outer Band",
+                                  "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#7F8F00",
                                   "width": 16,
-                                  "height": 16,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 2.24
+                                  "height": 16
                                 },
                                 {
                                   "type": "path",
-                                  "id": "y4ZQTg",
+                                  "id": "kOGVe",
                                   "x": 0,
                                   "y": 0,
-                                  "name": "Split Segment",
-                                  "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                  "name": "Body",
+                                  "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                   "viewBox": [
-                                    0,
-                                    0,
-                                    100,
-                                    100
+                                    2.4,
+                                    2.4,
+                                    19.2,
+                                    19.2
                                   ],
+                                  "fill": "#0E0F12",
                                   "width": 16,
-                                  "height": 16,
-                                  "stroke": "#0E0F12",
-                                  "strokeWidth": 2.24
+                                  "height": 16
                                 }
                               ]
                             },
@@ -24186,7 +24219,7 @@
                       "children": [
                         {
                           "type": "frame",
-                          "id": "tIb1z",
+                          "id": "X1pbx0",
                           "name": "Symbol Art",
                           "width": 16,
                           "height": 16,
@@ -24194,39 +24227,37 @@
                           "children": [
                             {
                               "type": "path",
-                              "id": "C8upvX",
+                              "id": "DLGPj",
                               "x": 0,
                               "y": 0,
-                              "name": "Lap Ring",
-                              "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                              "name": "Outer Band",
+                              "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                               "viewBox": [
-                                0,
-                                0,
-                                100,
-                                100
+                                2.4,
+                                2.4,
+                                19.2,
+                                19.2
                               ],
+                              "fill": "#7F8F00",
                               "width": 16,
-                              "height": 16,
-                              "stroke": "#0E0F12",
-                              "strokeWidth": 2.24
+                              "height": 16
                             },
                             {
                               "type": "path",
-                              "id": "U88Xg2",
+                              "id": "Vyamn",
                               "x": 0,
                               "y": 0,
-                              "name": "Split Segment",
-                              "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                              "name": "Body",
+                              "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                               "viewBox": [
-                                0,
-                                0,
-                                100,
-                                100
+                                2.4,
+                                2.4,
+                                19.2,
+                                19.2
                               ],
+                              "fill": "#0E0F12",
                               "width": 16,
-                              "height": 16,
-                              "stroke": "#0E0F12",
-                              "strokeWidth": 2.24
+                              "height": 16
                             }
                           ]
                         },
@@ -24301,7 +24332,7 @@
                               "children": [
                                 {
                                   "type": "frame",
-                                  "id": "q3cJu",
+                                  "id": "q4HN9o",
                                   "name": "Symbol Art",
                                   "width": 92,
                                   "height": 92,
@@ -24309,39 +24340,37 @@
                                   "children": [
                                     {
                                       "type": "path",
-                                      "id": "SL09c",
+                                      "id": "cBHID",
                                       "x": 0,
                                       "y": 0,
-                                      "name": "Lap Ring",
-                                      "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                      "name": "Outer Band",
+                                      "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                       "viewBox": [
-                                        0,
-                                        0,
-                                        100,
-                                        100
+                                        2.4,
+                                        2.4,
+                                        19.2,
+                                        19.2
                                       ],
+                                      "fill": "#E5F645",
                                       "width": 92,
-                                      "height": 92,
-                                      "stroke": "#F5F5F5",
-                                      "strokeWidth": 12.88
+                                      "height": 92
                                     },
                                     {
                                       "type": "path",
-                                      "id": "l4haf",
+                                      "id": "mbQ57",
                                       "x": 0,
                                       "y": 0,
-                                      "name": "Split Segment",
-                                      "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                      "name": "Body",
+                                      "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                       "viewBox": [
-                                        0,
-                                        0,
-                                        100,
-                                        100
+                                        2.4,
+                                        2.4,
+                                        19.2,
+                                        19.2
                                       ],
+                                      "fill": "#F5F5F5",
                                       "width": 92,
-                                      "height": 92,
-                                      "stroke": "#E5F645",
-                                      "strokeWidth": 12.88
+                                      "height": 92
                                     }
                                   ]
                                 }
@@ -24388,7 +24417,7 @@
                                   "children": [
                                     {
                                       "type": "frame",
-                                      "id": "TEuqX",
+                                      "id": "dvHny",
                                       "x": 0,
                                       "y": 0,
                                       "name": "Symbol Art",
@@ -24398,39 +24427,37 @@
                                       "children": [
                                         {
                                           "type": "path",
-                                          "id": "KvTNe",
+                                          "id": "H4YPN",
                                           "x": 0,
                                           "y": 0,
-                                          "name": "Lap Ring",
-                                          "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                          "name": "Outer Band",
+                                          "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                           "viewBox": [
-                                            0,
-                                            0,
-                                            100,
-                                            100
+                                            2.4,
+                                            2.4,
+                                            19.2,
+                                            19.2
                                           ],
+                                          "fill": "#E5F645",
                                           "width": 72,
-                                          "height": 72,
-                                          "stroke": "#F5F5F5",
-                                          "strokeWidth": 10.08
+                                          "height": 72
                                         },
                                         {
                                           "type": "path",
-                                          "id": "rtGHQ",
+                                          "id": "H1y0Ni",
                                           "x": 0,
                                           "y": 0,
-                                          "name": "Split Segment",
-                                          "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                          "name": "Body",
+                                          "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                           "viewBox": [
-                                            0,
-                                            0,
-                                            100,
-                                            100
+                                            2.4,
+                                            2.4,
+                                            19.2,
+                                            19.2
                                           ],
+                                          "fill": "#F5F5F5",
                                           "width": 72,
-                                          "height": 72,
-                                          "stroke": "#E5F645",
-                                          "strokeWidth": 10.08
+                                          "height": 72
                                         }
                                       ]
                                     }
@@ -24479,14 +24506,14 @@
                               "name": "Icon Apple Art",
                               "width": 90,
                               "height": 90,
-                              "fill": "#E5F645",
+                              "fill": "#0C0D0F",
                               "cornerRadius": 20,
                               "justifyContent": "center",
                               "alignItems": "center",
                               "children": [
                                 {
                                   "type": "frame",
-                                  "id": "QYlLF",
+                                  "id": "hRWmH",
                                   "name": "Symbol Art",
                                   "width": 54,
                                   "height": 54,
@@ -24494,39 +24521,37 @@
                                   "children": [
                                     {
                                       "type": "path",
-                                      "id": "HYmpf",
+                                      "id": "PQLsl",
                                       "x": 0,
                                       "y": 0,
-                                      "name": "Lap Ring",
-                                      "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                      "name": "Outer Band",
+                                      "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                       "viewBox": [
-                                        0,
-                                        0,
-                                        100,
-                                        100
+                                        2.4,
+                                        2.4,
+                                        19.2,
+                                        19.2
                                       ],
+                                      "fill": "#E5F645",
                                       "width": 54,
-                                      "height": 54,
-                                      "stroke": "#0E0F12",
-                                      "strokeWidth": 7.56
+                                      "height": 54
                                     },
                                     {
                                       "type": "path",
-                                      "id": "inTs0",
+                                      "id": "mbqEI",
                                       "x": 0,
                                       "y": 0,
-                                      "name": "Split Segment",
-                                      "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                      "name": "Body",
+                                      "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                       "viewBox": [
-                                        0,
-                                        0,
-                                        100,
-                                        100
+                                        2.4,
+                                        2.4,
+                                        19.2,
+                                        19.2
                                       ],
+                                      "fill": "#F5F5F5",
                                       "width": 54,
-                                      "height": 54,
-                                      "stroke": "#0E0F12",
-                                      "strokeWidth": 7.56
+                                      "height": 54
                                     }
                                   ]
                                 }
@@ -24572,7 +24597,7 @@
                                   "children": [
                                     {
                                       "type": "frame",
-                                      "id": "AqXWg",
+                                      "id": "zMnf6",
                                       "name": "Symbol Art",
                                       "width": 22,
                                       "height": 22,
@@ -24580,39 +24605,37 @@
                                       "children": [
                                         {
                                           "type": "path",
-                                          "id": "v7QDxA",
+                                          "id": "J180x",
                                           "x": 0,
                                           "y": 0,
-                                          "name": "Lap Ring",
-                                          "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                          "name": "Outer Band",
+                                          "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                           "viewBox": [
-                                            0,
-                                            0,
-                                            100,
-                                            100
+                                            2.4,
+                                            2.4,
+                                            19.2,
+                                            19.2
                                           ],
+                                          "fill": "#7F8F00",
                                           "width": 22,
-                                          "height": 22,
-                                          "stroke": "#0E0F12",
-                                          "strokeWidth": 3.08
+                                          "height": 22
                                         },
                                         {
                                           "type": "path",
-                                          "id": "stKsh",
+                                          "id": "oP2tv",
                                           "x": 0,
                                           "y": 0,
-                                          "name": "Split Segment",
-                                          "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                          "name": "Body",
+                                          "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                           "viewBox": [
-                                            0,
-                                            0,
-                                            100,
-                                            100
+                                            2.4,
+                                            2.4,
+                                            19.2,
+                                            19.2
                                           ],
+                                          "fill": "#0E0F12",
                                           "width": 22,
-                                          "height": 22,
-                                          "stroke": "#0E0F12",
-                                          "strokeWidth": 3.08
+                                          "height": 22
                                         }
                                       ]
                                     }
@@ -24632,7 +24655,7 @@
                                   "children": [
                                     {
                                       "type": "frame",
-                                      "id": "B79lW",
+                                      "id": "Nnj7M",
                                       "name": "Symbol Art",
                                       "width": 22,
                                       "height": 22,
@@ -24640,39 +24663,37 @@
                                       "children": [
                                         {
                                           "type": "path",
-                                          "id": "q64ycq",
+                                          "id": "c8fQ3M",
                                           "x": 0,
                                           "y": 0,
-                                          "name": "Lap Ring",
-                                          "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                          "name": "Outer Band",
+                                          "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                           "viewBox": [
-                                            0,
-                                            0,
-                                            100,
-                                            100
+                                            2.4,
+                                            2.4,
+                                            19.2,
+                                            19.2
                                           ],
+                                          "fill": "#E5F645",
                                           "width": 22,
-                                          "height": 22,
-                                          "stroke": "#F5F5F5",
-                                          "strokeWidth": 3.08
+                                          "height": 22
                                         },
                                         {
                                           "type": "path",
-                                          "id": "Vs40d",
+                                          "id": "cnPta",
                                           "x": 0,
                                           "y": 0,
-                                          "name": "Split Segment",
-                                          "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                          "name": "Body",
+                                          "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                           "viewBox": [
-                                            0,
-                                            0,
-                                            100,
-                                            100
+                                            2.4,
+                                            2.4,
+                                            19.2,
+                                            19.2
                                           ],
+                                          "fill": "#F5F5F5",
                                           "width": 22,
-                                          "height": 22,
-                                          "stroke": "#E5F645",
-                                          "strokeWidth": 3.08
+                                          "height": 22
                                         }
                                       ]
                                     }
@@ -24825,7 +24846,7 @@
                               "children": [
                                 {
                                   "type": "frame",
-                                  "id": "dX5LT",
+                                  "id": "PfTFe",
                                   "x": 0,
                                   "y": 0,
                                   "name": "Symbol Art",
@@ -24835,39 +24856,37 @@
                                   "children": [
                                     {
                                       "type": "path",
-                                      "id": "cd3hX",
+                                      "id": "Bjzae",
                                       "x": 0,
                                       "y": 0,
-                                      "name": "Lap Ring",
-                                      "geometry": "M87.6 36.3a40 40 0 1 1-23.9-23.9",
+                                      "name": "Outer Band",
+                                      "geometry": "M12 2.4h-3.976l-5.624 5.624v3.976h2.4v-2.982l4.218-4.218h2.982z",
                                       "viewBox": [
-                                        0,
-                                        0,
-                                        100,
-                                        100
+                                        2.4,
+                                        2.4,
+                                        19.2,
+                                        19.2
                                       ],
+                                      "fill": "#7F8F00",
                                       "width": 70,
-                                      "height": 70,
-                                      "stroke": "#0E0F12",
-                                      "strokeWidth": 9.8
+                                      "height": 70
                                     },
                                     {
                                       "type": "path",
-                                      "id": "SbPOv",
+                                      "id": "Es3iR",
                                       "x": 0,
                                       "y": 0,
-                                      "name": "Split Segment",
-                                      "geometry": "M76.7 10.6a40 40 0 0 1 17.7 17.7",
+                                      "name": "Body",
+                                      "geometry": "M12 6.6h-2.237l-3.163 3.163v2.237h2.4v-1.243l1.757-1.757h1.243z m0 4.2h9.6v2.4h-9.6z m0 4.2h6.6v2.4h-6.6z m0 4.2h3.6v2.4h-3.6z",
                                       "viewBox": [
-                                        0,
-                                        0,
-                                        100,
-                                        100
+                                        2.4,
+                                        2.4,
+                                        19.2,
+                                        19.2
                                       ],
+                                      "fill": "#0E0F12",
                                       "width": 70,
-                                      "height": 70,
-                                      "stroke": "#0E0F12",
-                                      "strokeWidth": 9.8
+                                      "height": 70
                                     }
                                   ]
                                 }
@@ -75013,7 +75032,7 @@
       "type": "color",
       "value": [
         {
-          "value": "#0E0F12",
+          "value": "#7F8F00",
           "theme": {
             "mode": "light"
           }

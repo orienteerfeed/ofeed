@@ -27,6 +27,7 @@ import {
   Printer,
   Radio,
   RefreshCw,
+  Star,
   Users,
   WifiOff,
 } from 'lucide-react';
@@ -43,6 +44,8 @@ import { Alert } from '../../components/organisms';
 import { getMobileCompetitorName } from './CompetitorName';
 import { ResultCompetitorName } from './ResultCompetitorName';
 import { ClassSidebar } from './ClassSelect';
+import { useEventFavorites } from './EventFavoritesProvider';
+import { EventFavoritesView } from './EventFavoritesView';
 import { EventCategorySwitcher } from './EventCategorySwitcher';
 import { formatLiveFeedAgo } from './live-feed.utils';
 import { LiveResultsView } from './LiveResultsView';
@@ -269,12 +272,15 @@ interface ClassRadioControlCodesResponse {
   classRadioControlCodes: string[];
 }
 
+export type ResultsViewMode = 'category' | 'club' | 'live' | 'favorites';
+type ViewMode = ResultsViewMode;
+
 interface EventResultsViewProps {
   t: TFunction;
   event: Event;
+  /** Mode to open with, e.g. `favorites` from a notification link. */
+  initialViewMode?: ResultsViewMode;
 }
-
-type ViewMode = 'category' | 'club' | 'live';
 type CzechRankingType = 'FOREST' | 'SPRINT' | null;
 
 interface Competitor {
@@ -361,7 +367,11 @@ interface ClubRelaySection {
 /** Space kept above the results when jumping to them (navbar + gap). */
 const RESULTS_SCROLL_OFFSET_PX = 88;
 
-export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
+export const EventResultsView = ({
+  t,
+  event,
+  initialViewMode = 'category',
+}: EventResultsViewProps) => {
   const isRelay = event.relay;
   const navigate = useNavigate();
   const czechRankingType: CzechRankingType =
@@ -382,7 +392,27 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
   const initialClass = classFromUrl || event.classes?.[0]?.name || '';
 
   const [selectedClass, setSelectedClass] = useState(initialClass);
-  const [viewMode, setViewMode] = useState<ViewMode>('category');
+  const [viewMode, setViewModeState] = useState<ViewMode>(initialViewMode);
+  const favorites = useEventFavorites();
+  // Favorites is offered only with a selection; it stays while open so that
+  // removing the last favorite shows the empty state instead of jumping away.
+  const showFavoritesMode = !!favorites?.ids.size || viewMode === 'favorites';
+  // Keep `view=favorites` in the URL in step with the mode (deep links, reload).
+  const setViewMode = useCallback(
+    (mode: ViewMode) => {
+      setViewModeState(mode);
+      const params = new URLSearchParams(window.location.search);
+      if (mode === 'favorites') params.set('view', 'favorites');
+      else params.delete('view');
+      void navigate({
+        to: window.location.pathname,
+        search: Object.fromEntries(params),
+        replace: true,
+        resetScroll: false,
+      });
+    },
+    [navigate]
+  );
   const { t: tLocal } = useTranslation();
   const [selectedClubId, setSelectedClubId] = useState<number | null>(null);
   const [isClubSheetOpen, setIsClubSheetOpen] = useState(false);
@@ -538,6 +568,15 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
         />
       ),
     },
+    ...(showFavoritesMode
+      ? [
+          {
+            mode: 'favorites' as const,
+            label: t('Favorites.Title'),
+            icon: <Star aria-hidden="true" className="size-3.5 shrink-0" />,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -830,6 +869,8 @@ export const EventResultsView = ({ t, event }: EventResultsViewProps) => {
           </div>
         </div>
       )}
+
+      {viewMode === 'favorites' && <EventFavoritesView />}
 
       {viewMode === 'live' && (
         <LiveResultsView

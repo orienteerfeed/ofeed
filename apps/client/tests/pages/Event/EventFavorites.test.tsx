@@ -1,10 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  EventFavoritesAction,
-  EventFavoritesDialog,
-} from '@/pages/Event/EventFavoritesDialog';
 import { EventFavoritesView } from '@/pages/Event/EventFavoritesView';
 import { FavoriteCompetitorButton } from '@/pages/Event/FavoriteCompetitorButton';
 
@@ -101,34 +97,49 @@ describe('FavoriteCompetitorButton', () => {
   });
 });
 
-describe('EventFavoritesAction', () => {
-  it('renders nothing without favorites', () => {
-    setFavorites({ ids: new Set() });
-    const { container } = render(<EventFavoritesAction onOpen={vi.fn()} />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it('opens the dialog from the header button', () => {
+describe('EventFavoritesView', () => {
+  it('lists favorite competitors in a table with start, time and splits', () => {
     setFavorites();
-    const onOpen = vi.fn();
-    render(<EventFavoritesAction onOpen={onOpen} className="h-9" />);
-    const button = screen.getByRole('button', { name: 'Favorites.Title' });
-    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
-    fireEvent.click(button);
-    expect(onOpen).toHaveBeenCalled();
-  });
-});
-
-describe('EventFavoritesDialog and view', () => {
-  it('lists favorite competitors with start, time and splits', () => {
-    setFavorites();
-    render(<EventFavoritesDialog open onOpenChange={vi.fn()} />);
+    render(<EventFavoritesView />);
     expect(
-      screen.getByRole('dialog', { name: 'Favorites.Title' })
+      screen.getByRole('region', { name: 'Favorites.Title' })
     ).toBeInTheDocument();
     expect(screen.getByText('Favorites.GuestHint')).toBeInTheDocument();
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    const table = screen.getByRole('table');
+    expect(table).toHaveAttribute('data-results-table', 'favorites');
+    // Header row + one row per favorite.
+    expect(screen.getAllByRole('row')).toHaveLength(3);
+    expect(
+      screen.getAllByRole('columnheader').map(cell => cell.textContent)
+    ).toEqual([
+      'Favorites.Title',
+      'Pages.Event.Results.Relay.Name',
+      'Pages.Event.Live.Columns.Class',
+      'Pages.Event.Tabs.Club',
+      'Favorites.Start',
+      'Favorites.Time',
+      'Pages.Event.Live.Columns.Status',
+      'Favorites.Radio',
+    ]);
     expect(screen.getAllByText('31: 1:52 · 57: —')).toHaveLength(2);
+  });
+
+  it('hides times and splits for classes without result times', () => {
+    setFavorites({ ids: new Set([1]) });
+    useQuery.mockReturnValue({
+      loading: false,
+      data: {
+        eventFavoriteCompetitors: [
+          row(1, {
+            class: { id: 1, name: 'HDR', resultListMode: 'UnorderedNoTimes' },
+          }),
+        ],
+      },
+      refetch,
+    });
+    render(<EventFavoritesView />);
+    expect(screen.queryByText('14:05')).not.toBeInTheDocument();
+    expect(screen.queryByText(/31: 1:52/)).not.toBeInTheDocument();
   });
 
   it('removes unavailable guest favorites', async () => {

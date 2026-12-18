@@ -22,28 +22,28 @@ for (const viewport of [
         .click();
       if (mobile) await page.keyboard.press('Escape');
     };
+    // Favorites is a results view mode next to the others on every width.
     const favoritesAction = (page: Page) =>
-      page.getByRole(mobile ? 'menuitem' : 'button', {
-        name: 'Favorites',
-        exact: true,
-      });
+      page
+        .getByRole('group', { name: 'Results view' })
+        .getByRole('button', { name: 'Favorites', exact: true });
 
     const openFavorites = async (page: Page) => {
-      if (mobile) {
-        await expect(
-          page.getByRole('button', { name: 'Favorites', exact: true })
-        ).toHaveCount(0);
-        await page.getByRole('button', { name: 'Event actions' }).tap();
-      }
       await favoritesAction(page).click();
+      await expect(favoritesAction(page)).toHaveAttribute(
+        'aria-pressed',
+        'true'
+      );
     };
 
     const expectNoFavoritesAction = async (page: Page) => {
-      if (mobile)
-        await page.getByRole('button', { name: 'Event actions' }).tap();
       await expect(favoritesAction(page)).toHaveCount(0);
-      if (mobile) await page.keyboard.press('Escape');
     };
+
+    const favoriteRow = (page: Page, runner: number) =>
+      page.getByRole('table').getByRole('row', {
+        name: new RegExp(`Runner ${runner}`),
+      });
 
     test('manages persistent following from profile, including pause, resume and cancellation', async ({
       page,
@@ -97,22 +97,20 @@ for (const viewport of [
       await addFavorite(page, 1);
       await page.reload();
       await openFavorites(page);
-      await expect(
-        page.getByRole('dialog', { name: 'Favorites' })
-      ).toBeVisible();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(
         page.getByRole('button', { name: 'Remove from favorites' })
       ).toHaveAttribute('aria-pressed', 'true');
-      await expect(
-        page.getByRole('heading', { name: /Runner 1/ })
-      ).toBeVisible();
-      await expect(page.getByRole('heading', { name: /Runner 2/ })).toHaveCount(
-        0
-      );
+      await expect(favoriteRow(page, 1)).toBeVisible();
+      await expect(favoriteRow(page, 2)).toHaveCount(0);
       await expect(page.getByText(/only in this browser/)).toBeVisible();
       await page.getByRole('button', { name: 'Remove from favorites' }).click();
       await expect(page.getByText(/No favorites yet/)).toBeVisible();
-      await page.keyboard.press('Escape');
+      // The mode stays while open; leaving it hides it without a selection.
+      await page
+        .getByRole('group', { name: 'Results view' })
+        .getByRole('button', { name: 'Categories' })
+        .click();
       await expectNoFavoritesAction(page);
     });
     test('keeps guest and account selection separate and opens a competitor notification', async ({
@@ -125,11 +123,8 @@ for (const viewport of [
       await expectNoFavoritesAction(page);
       await addFavorite(page, 2);
       await openFavorites(page);
-      await expect(
-        page.getByRole('heading', { name: /Runner 2/ })
-      ).toBeVisible();
+      await expect(favoriteRow(page, 2)).toBeVisible();
       await expect(page.getByText(/followed across events/)).toBeVisible();
-      await page.keyboard.press('Escape');
       await page.evaluate(() => window.favoritesFixture.update(2));
       await page
         .getByRole('button', { name: 'Notifications: 1 unread' })
@@ -138,19 +133,15 @@ for (const viewport of [
         .getByRole('dialog')
         .getByRole('button', { name: /Result changed/ })
         .click();
-      await expect(page).toHaveURL(/\/events\/race\?view=favorites$/);
-      await expect(
-        page.getByRole('heading', { name: /Runner 2/ })
-      ).toBeVisible();
+      await expect(page).toHaveURL(
+        /\/events\/race\?tab=results&view=favorites$/
+      );
+      await expect(favoriteRow(page, 2)).toBeVisible();
       await page.evaluate(() => window.favoritesFixture.account(8));
       await expect(page.getByText(/No favorites yet/)).toBeVisible();
       await page.evaluate(() => window.favoritesFixture.account(null));
-      await expect(
-        page.getByRole('heading', { name: /Runner 1/ })
-      ).toBeVisible();
-      await expect(page.getByRole('heading', { name: /Runner 2/ })).toHaveCount(
-        0
-      );
+      await expect(favoriteRow(page, 1)).toBeVisible();
+      await expect(favoriteRow(page, 2)).toHaveCount(0);
     });
   });
 }

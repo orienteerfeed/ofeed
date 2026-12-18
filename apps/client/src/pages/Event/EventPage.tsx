@@ -1,5 +1,5 @@
 import { Link, notFound, useNavigate } from '@tanstack/react-router';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import {
   ArrowLeft,
   ChartNoAxesCombined,
@@ -11,7 +11,7 @@ import {
   Settings,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button, CountryFlag, StatusBadge } from '../../components/atoms';
+import { Button, CountryFlag } from '../../components/atoms';
 import { EventShareQr } from '../../components/molecules/EventShareQr';
 import { OrisBadge } from '../../components/molecules/OrisBadge';
 import {
@@ -33,14 +33,7 @@ import { buildBoardEventUrl } from '../../lib/paths/externalLinks';
 import PATHNAMES from '../../lib/paths/pathnames';
 import { MainPageLayout } from '../../templates/MainPageLayout';
 import { EventDetailTabs } from './EventDetailTabs';
-import {
-  EventFavoritesAction,
-  EventFavoritesDialog,
-} from './EventFavoritesDialog';
-import {
-  EventFavoritesProvider,
-  useEventFavorites,
-} from './EventFavoritesProvider';
+import { EventFavoritesProvider } from './EventFavoritesProvider';
 import type { Event } from '@/types/event';
 import { NotificationControlPanel } from './NotificationControlPanel';
 
@@ -144,11 +137,10 @@ function EventPageContent({
 }: Omit<EventPageProps, 'eventId'> & { event: Event }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const favorites = useEventFavorites();
-  const hasFavorites = !!favorites?.ids.size;
-  const returnFocus = useRef<HTMLButtonElement>(null);
-  const eventMenu = useRef<HTMLButtonElement>(null);
-  const favoritesButton = useRef<HTMLButtonElement>(null);
+  // Favorites live in the results tab; `view=favorites` and the legacy
+  // `tab=favorites` open it there.
+  const openFavorites = !!showFavorites || tab === 'favorites';
+  const activeTab = openFavorites ? 'results' : tab;
 
   const { user, isAuthenticated, isAdmin } = useAuth();
   const hasEventOwnerAccess =
@@ -175,22 +167,6 @@ function EventPageContent({
     window.open(boardEventUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const handleFavoritesChange = (open: boolean) => {
-    void navigate({
-      to: window.location.pathname.startsWith('/e/')
-        ? '/e/$eventId'
-        : '/events/$eventId',
-      params: { eventId: event.id },
-      search: previous => ({
-        ...previous,
-        tab: tab === 'favorites' ? 'info' : (tab ?? 'info'),
-        view: open ? 'favorites' : undefined,
-      }),
-      replace: true,
-      resetScroll: false,
-    });
-  };
-
   const localeKey = getLocaleKey(i18n.language);
   const startTime = getStartTime(event);
   const disciplineLabel = event.discipline
@@ -208,20 +184,9 @@ function EventPageContent({
       ? t('Pages.Event.Detail.OrganizedByName', { organizer: event.organizer })
       : '',
   ].filter(Boolean);
-  const primaryStatus = event.statusSummary?.primary ?? 'DRAFT';
 
   return (
     <MainPageLayout t={t} pageName={event.name}>
-      <EventFavoritesDialog
-        open={!!showFavorites || tab === 'favorites'}
-        onOpenChange={handleFavoritesChange}
-        onCloseAutoFocus={event => {
-          const target = returnFocus.current;
-          if (!target?.isConnected) return;
-          event.preventDefault();
-          target.focus();
-        }}
-      />
       <section
         aria-labelledby="event-title"
         data-event-header
@@ -237,10 +202,6 @@ function EventPageContent({
           </Link>
           <div className="flex min-w-0 flex-1 flex-col gap-1 sm:gap-2">
             <div className="order-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:order-1">
-              <StatusBadge
-                status={primaryStatus}
-                label={t(`Pages.Event.Detail.Status.Primary.${primaryStatus}`)}
-              />
               <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted tabular-nums sm:text-sm">
                 <CountryFlag
                   countryCode={event.country.countryCode}
@@ -284,14 +245,6 @@ function EventPageContent({
             className="hidden max-w-[62%] flex-wrap items-center justify-end gap-2 sm:flex"
           >
             <NotificationControlPanel />
-            <EventFavoritesAction
-              buttonRef={favoritesButton}
-              className={actionButtonClass}
-              onOpen={() => {
-                returnFocus.current = favoritesButton.current;
-                handleFavoritesChange(true);
-              }}
-            />
             {boardEventUrl && (
               <Button
                 variant="outline"
@@ -350,7 +303,6 @@ function EventPageContent({
                 <Button
                   variant="ghost"
                   size="icon"
-                  ref={eventMenu}
                   className="-mr-2"
                   aria-label={t('OpenMenu', {
                     ns: 'common',
@@ -364,16 +316,9 @@ function EventPageContent({
                 <div className="flex px-2 py-1.5">
                   <NotificationControlPanel />
                 </div>
-                {(hasFavorites || boardEventUrl || hasEventOwnerAccess) && (
+                {(boardEventUrl || hasEventOwnerAccess) && (
                   <DropdownMenuSeparator />
                 )}
-                <EventFavoritesAction
-                  inMenu
-                  onOpen={() => {
-                    returnFocus.current = eventMenu.current;
-                    handleFavoritesChange(true);
-                  }}
-                />
                 {boardEventUrl && (
                   <DropdownMenuItem onSelect={handleBoardClick}>
                     <MonitorUp aria-hidden="true" className="h-4 w-4" />
@@ -410,7 +355,12 @@ function EventPageContent({
       </section>
 
       <section className="container mx-auto px-4 pb-8">
-        <EventDetailTabs t={t} event={event} defaultTab={tab} />
+        <EventDetailTabs
+          t={t}
+          event={event}
+          defaultTab={activeTab}
+          resultsViewMode={openFavorites ? 'favorites' : undefined}
+        />
       </section>
     </MainPageLayout>
   );
