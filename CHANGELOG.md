@@ -19,6 +19,20 @@ and this project adheres to
 
 ### Changed
 
+- Show favorite competitors as an Oblíbení results mode next to Kategorie,
+  Klub and Živě, in a results-style table, instead of a dialog opened from the
+  event header. The mode appears only with a selection; notification links
+  and `view=favorites` / `tab=favorites` URLs open it.
+- Show the start time on event cards and in list and map rows.
+- Remove the event status badge from the event detail header and the ORIS
+  button from the Info tab class section; the header ORIS badge stays.
+- Bring back the original OF monogram as the OFeed symbol, redrawn with
+  sharp edges (octagonal O, square cuts) on a 24-unit grid and an accent outer
+  arc (Signal in dark
+  contexts, darkened Signal `#7F8F00` in light ones). Regenerate every export:
+  client and board favicons (SVG, ICO), PWA, maskable and Apple touch icons,
+  the e-mail and QR code logo, brand assets and the settlement PDF header. The event share QR code shows
+  the symbol in its centre.
 - Restyle the split table like the results table (flat rows, plain
   right-aligned times, text-colour highlights, quieter sorting), fill the
   container width when a class has few controls, and add rank and the

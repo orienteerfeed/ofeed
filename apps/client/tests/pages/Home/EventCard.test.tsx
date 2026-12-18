@@ -121,6 +121,14 @@ describe('EventCard presentation', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the start time next to the month and weekday', async () => {
+    mountCard({
+      dateValue: '2026-12-07T00:00:00.000Z',
+      zeroTime: '10:15:00',
+    });
+    expect(await screen.findByText(/· 10:15/)).toBeInTheDocument();
+  });
+
   it('shows the preformatted date when the raw date is missing', async () => {
     mountCard({ date: '27. 10. 2026' });
     expect(await screen.findByText('27. 10. 2026')).toBeInTheDocument();

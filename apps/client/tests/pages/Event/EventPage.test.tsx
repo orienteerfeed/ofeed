@@ -40,8 +40,16 @@ vi.mock('@/templates/MainPageLayout', () => ({
   ),
 }));
 vi.mock('@/pages/Event/EventDetailTabs', () => ({
-  EventDetailTabs: ({ defaultTab }: { defaultTab?: string }) => (
-    <div data-testid="tabs">{defaultTab}</div>
+  EventDetailTabs: ({
+    defaultTab,
+    resultsViewMode,
+  }: {
+    defaultTab?: string;
+    resultsViewMode?: string;
+  }) => (
+    <div data-testid="tabs" data-results-view={resultsViewMode ?? ''}>
+      {defaultTab}
+    </div>
   ),
 }));
 vi.mock('@/pages/Event/EventFavoritesView', () => ({
@@ -122,7 +130,7 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('EventPage header', () => {
-  it('shows status, date with start, badges and subtitle', async () => {
+  it('shows date with start, badges and subtitle without a status badge', async () => {
     await renderPage();
     expect(
       screen.getByRole('heading', {
@@ -134,8 +142,8 @@ describe('EventPage header', () => {
       .getByRole('heading', { level: 1 })
       .closest('section') as HTMLElement;
     expect(
-      within(header).getByText('Pages.Event.Detail.Status.Primary.LIVE')
-    ).toBeInTheDocument();
+      within(header).queryByText('Pages.Event.Detail.Status.Primary.LIVE')
+    ).not.toBeInTheDocument();
     expect(
       within(header).getByText(/Pages\.Event\.Detail\.StartAt\(10:00\)/)
     ).toBeInTheDocument();
@@ -253,7 +261,6 @@ describe('EventPage header', () => {
       .getAllByRole('menuitem')
       .map(item => item.textContent);
     expect(items).toEqual([
-      'Favorites.Title',
       'Pages.Event.Detail.OpenBoard',
       'Pages.Event.Detail.Report',
       'Pages.Insights.Title',
@@ -273,29 +280,30 @@ describe('EventPage header', () => {
     );
   });
 
-  it('opens the favorites dialog through the URL', async () => {
+  it('has no favorites dialog or header button', async () => {
     mocks.favorites.value = { ids: new Set([1]) };
     await renderPage({ tab: 'results' });
-    fireEvent.click(
+    expect(
       within(
         screen.getByRole('group', { name: 'Pages.Event.Detail.Actions' })
-      ).getByRole('button', { name: 'Favorites.Title' })
-    );
-    const call = mocks.navigate.mock.calls.at(-1)?.[0] as {
-      to: string;
-      search: (previous: Record<string, unknown>) => Record<string, unknown>;
-    };
-    expect(call.to).toBe('/events/$eventId');
-    expect(call.search({})).toEqual({ tab: 'results', view: 'favorites' });
+      ).queryByRole('button', { name: 'Favorites.Title' })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('renders the favorites dialog when requested', async () => {
+  it('opens favorites in the results tab from view=favorites', async () => {
     mocks.favorites.value = { ids: new Set([1]) };
-    await renderPage({ showFavorites: true });
-    expect(
-      screen.getByRole('dialog', { name: 'Favorites.Title' })
-    ).toBeInTheDocument();
-    expect(screen.getByText('favorites list')).toBeInTheDocument();
+    await renderPage({ tab: 'info', showFavorites: true });
+    const tabs = screen.getByTestId('tabs');
+    expect(tabs).toHaveTextContent('results');
+    expect(tabs).toHaveAttribute('data-results-view', 'favorites');
+  });
+
+  it('maps the legacy tab=favorites link to the results tab', async () => {
+    await renderPage({ tab: 'favorites' });
+    const tabs = screen.getByTestId('tabs');
+    expect(tabs).toHaveTextContent('results');
+    expect(tabs).toHaveAttribute('data-results-view', 'favorites');
   });
 });
 

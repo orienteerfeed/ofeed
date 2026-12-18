@@ -1,3 +1,4 @@
+import { formatTimeToHms } from '@/lib/date';
 import type { EventFilter } from '@/types/event';
 import { convertGraphQLEventToHomeEvent, type EventsData } from './eventsGql';
 import type { HomeEventListItem } from './types';
@@ -83,6 +84,13 @@ export function getEventLocationLabel(event: HomeEventListItem): string {
     [event.location, event.country?.countryName].filter(Boolean).join(', ') ||
     '—'
   );
+}
+
+/** Local start time ("10:15"), or an empty string when the event has none. */
+export function getEventStartTime(event: HomeEventListItem): string {
+  return event.zeroTime
+    ? formatTimeToHms(event.zeroTime, { dropZeroSeconds: true })
+    : '';
 }
 
 export interface EventDateParts {

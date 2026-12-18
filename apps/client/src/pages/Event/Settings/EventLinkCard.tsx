@@ -104,7 +104,7 @@ export const EventLinkCard: React.FC<EventLinkCardProps> = ({
   const LOGO_PADDING = 20; // white frame on each side → total slot 130×130
   const LOGO_SLOT = LOGO_SIZE + LOGO_PADDING * 2;
   const [logoDataUrl, setLogoDataUrl] = useState(
-    '/images/logos/2025-04-24_orienteerfeed_logo_light_192x192.png'
+    '/images/logos/ofeed-symbol-light-192.png'
   );
 
   useEffect(() => {
@@ -119,7 +119,7 @@ export const EventLinkCard: React.FC<EventLinkCardProps> = ({
       ctx.drawImage(img, LOGO_PADDING, LOGO_PADDING, LOGO_SIZE, LOGO_SIZE);
       setLogoDataUrl(c.toDataURL('image/png'));
     };
-    img.src = '/images/logos/2025-04-24_orienteerfeed_logo_light_192x192.png';
+    img.src = '/images/logos/ofeed-symbol-light-192.png';
   }, []);
 
   useEffect(() => {

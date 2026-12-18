@@ -95,7 +95,7 @@ export function NotificationInbox({
         await navigate({
           to: '/events/$eventId',
           params: { eventId: notification.eventId },
-          search: { view: 'favorites' },
+          search: { tab: 'results', view: 'favorites' },
         });
       } else if (notification.entryId)
         await navigate({

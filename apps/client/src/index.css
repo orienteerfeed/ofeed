@@ -34,7 +34,8 @@
   --signal: oklch(0.931 0.19 115);
   --on-signal: oklch(0.169 0.006 271);
   --signal-soft: oklch(0.976 0.025 111.7);
-  --symbol-accent: oklch(0.169 0.006 271);
+  /* Darkened Signal (#7F8F00, >= 3:1 on --bg and --surface) for the symbol arc only. */
+  --symbol-accent: oklch(0.616 0.142 117);
 
   /* Status colours: always paired with an icon and a text label. */
   --live: oklch(0.535 0.2 27);
