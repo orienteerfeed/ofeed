@@ -3,7 +3,6 @@ import { isDeepStrictEqual } from 'node:util';
 import { Prisma } from '../../generated/prisma/client.js';
 import prisma from '../../db/prisma.js';
 import { publishClassesUpdated } from '../../lib/pubsub.js';
-import { RESULT_BEARING_STATUSES } from './course.service.js';
 import logger from '../../utils/logger.js';
 import type { CourseImport } from './course-definition.schema.js';
 import {
