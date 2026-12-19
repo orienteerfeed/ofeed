@@ -133,8 +133,8 @@ export function EventInfoView({ event }: EventInfoViewProps) {
     return [...event.classes].sort((a, b) => a.name.localeCompare(b.name));
   }, [event.classes]);
 
-  // The event header links ORIS events (OrisBadge).
-  const eventorUrl =
+  // ORIS events link to ORIS from the header badge; only Eventor needs a link here.
+  const eventorEventUrl =
     event.externalSource === 'EVENTOR'
       ? buildExternalEventUrl('EVENTOR', event.externalEventId)
       : null;
@@ -258,12 +258,12 @@ export function EventInfoView({ event }: EventInfoViewProps) {
               );
             })}
           </ul>
-          {(eventorUrl || event.statusSummary.officialResultsUrl) && (
+          {(eventorEventUrl || event.statusSummary.officialResultsUrl) && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              {eventorUrl && (
+              {eventorEventUrl && (
                 <Button asChild variant="outline" className="h-9 px-3">
                   <a
-                    href={eventorUrl}
+                    href={eventorEventUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t('Pages.Event.Detail.OpenInExternalSystem', {

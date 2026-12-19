@@ -15,6 +15,7 @@ type HookResult = {
 const mocks = vi.hoisted(() => ({
   results: {} as Record<string, HookResult>,
   navigate: vi.fn(),
+  favorites: { value: null as { ids: ReadonlySet<number> } | null },
   feed: {
     rows: new Map<number, unknown>(),
     highlighted: new Set<number>(),
@@ -55,6 +56,12 @@ vi.mock('../../../src/pages/Event/WinnerNotifications', () => ({
 }));
 vi.mock('../../../src/pages/Event/useLiveResultFeed', () => ({
   useLiveResultFeed: () => mocks.feed,
+}));
+vi.mock('../../../src/pages/Event/EventFavoritesProvider', () => ({
+  useEventFavorites: () => mocks.favorites.value,
+}));
+vi.mock('../../../src/pages/Event/EventFavoritesView', () => ({
+  EventFavoritesView: () => <div data-testid="favorites-table" />,
 }));
 
 const t = ((key: string, options?: Record<string, unknown>) =>
@@ -157,6 +164,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  mocks.favorites.value = null;
 });
 
 describe('EventResultsView category results', () => {
@@ -614,5 +622,57 @@ describe('EventResultsView relay results', () => {
       'data-results-table',
       'relay'
     );
+  });
+});
+
+describe('EventResultsView favorites mode', () => {
+  const favoritesButton = () =>
+    within(views()).queryByRole('button', { name: 'Favorites.Title' });
+
+  it('offers favorites only when a competitor is selected', () => {
+    const { rerender } = render(<EventResultsView t={t} event={event()} />);
+    expect(favoritesButton()).not.toBeInTheDocument();
+
+    mocks.favorites.value = { ids: new Set([1]) };
+    rerender(<EventResultsView t={t} event={event()} />);
+    expect(favoritesButton()).toBeInTheDocument();
+  });
+
+  it('shows the favorites table and records the mode in the URL', () => {
+    mocks.favorites.value = { ids: new Set([1]) };
+    render(<EventResultsView t={t} event={event()} />);
+    fireEvent.click(favoritesButton() as HTMLElement);
+    expect(favoritesButton()).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('favorites-table')).toBeInTheDocument();
+    expect(mocks.navigate).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        search: expect.objectContaining({ view: 'favorites' }),
+        replace: true,
+      })
+    );
+
+    fireEvent.click(
+      within(views()).getByRole('button', { name: 'Pages.Event.Tabs.Club' })
+    );
+    expect(screen.queryByTestId('favorites-table')).not.toBeInTheDocument();
+    const last = mocks.navigate.mock.calls.at(-1)?.[0] as {
+      search: Record<string, string>;
+    };
+    expect(last.search).not.toHaveProperty('view');
+  });
+
+  it('opens in favorites mode and keeps it after the last favorite is removed', () => {
+    mocks.favorites.value = { ids: new Set([1]) };
+    const { rerender } = render(
+      <EventResultsView t={t} event={event()} initialViewMode="favorites" />
+    );
+    expect(favoritesButton()).toHaveAttribute('aria-pressed', 'true');
+
+    mocks.favorites.value = { ids: new Set() };
+    rerender(
+      <EventResultsView t={t} event={event()} initialViewMode="favorites" />
+    );
+    expect(favoritesButton()).toBeInTheDocument();
+    expect(screen.getByTestId('favorites-table')).toBeInTheDocument();
   });
 });

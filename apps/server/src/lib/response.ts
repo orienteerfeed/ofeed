@@ -1,17 +1,17 @@
-import type { Context } from "hono";
-import type { ContentfulStatusCode } from "hono/utils/http-status";
+import type { Context } from 'hono';
+import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import type {
   ApiResponseEnvelope as SharedApiResponseEnvelope,
   ErrorEnvelope as SharedErrorEnvelope,
   ResponseMeta as SharedResponseMeta,
   SuccessEnvelope as SharedSuccessEnvelope,
-} from "@repo/shared";
+} from '@repo/shared';
 
-import type { ProblemDetails } from "./problem.js";
+import type { ProblemDetails } from './problem.js';
 
 export type ResponseMeta = SharedResponseMeta;
 export type SuccessEnvelope<T> = SharedSuccessEnvelope<T>;
-export type ErrorEnvelope = Omit<SharedErrorEnvelope, "error"> & { error: ProblemDetails };
+export type ErrorEnvelope = Omit<SharedErrorEnvelope, 'error'> & { error: ProblemDetails };
 export type ApiResponse<T> = SharedApiResponseEnvelope<T>;
 
 export type LegacySuccessEnvelope<T = unknown> = {
@@ -29,16 +29,18 @@ export type LegacyErrorEnvelope = {
 };
 
 export type LegacyValidationEnvelope = {
-  message: "Validation errors";
+  message: 'Validation errors';
   error: true;
   code: number;
   errors: unknown;
 };
 
-const LEGACY_STATUS_CODES = [200, 201, 400, 401, 403, 404, 409, 413, 422, 500] as const;
+const LEGACY_STATUS_CODES = [
+  200, 201, 400, 401, 403, 404, 409, 413, 415, 422, 429, 500, 502, 503,
+] as const;
 
 function normalizeLegacyStatusCode(statusCode: number, fallback: number) {
-  const matched = LEGACY_STATUS_CODES.find(code => code == statusCode);
+  const matched = LEGACY_STATUS_CODES.find((code) => code == statusCode);
   return matched ?? fallback;
 }
 
@@ -73,7 +75,7 @@ export function legacyValidation(
   statusCode: number = 422,
 ): LegacyValidationEnvelope {
   return {
-    message: "Validation errors",
+    message: 'Validation errors',
     error: true,
     code: normalizeLegacyStatusCode(statusCode, 422),
     errors,
@@ -82,7 +84,7 @@ export function legacyValidation(
 
 function buildMeta(c: Context): ResponseMeta {
   return {
-    requestId: c.get("requestId") || crypto.randomUUID(),
+    requestId: c.get('requestId') || crypto.randomUUID(),
     timestamp: new Date().toISOString(),
   };
 }
@@ -101,7 +103,7 @@ export function ok<T, S extends ContentfulStatusCode>(c: Context, data: T, statu
     meta: buildMeta(c),
   };
 
-  if (typeof status === "number") {
+  if (typeof status === 'number') {
     return c.json(body, status);
   }
 

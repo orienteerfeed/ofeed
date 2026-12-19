@@ -1,4 +1,8 @@
-import { registerExternalDevice, requireEventPassword } from './live-status.external.js';
+import {
+  instanceDisplayName,
+  registerExternalDevice,
+  requireEventPassword,
+} from './live-status.external.js';
 import { bodyLimit } from 'hono/body-limit';
 import { heartbeats } from './live-status.metrics.js';
 import { createRoute, z } from '@hono/zod-openapi';
@@ -60,11 +64,16 @@ router.openapi(
       if (!parsed.success) return c.json(validation(parsed.error.flatten()), 422);
       const auth = c.get('authContext');
       let device;
+      let instanceName: string | undefined;
       if (auth?.isAuthenticated && auth.type === 'eventBasic') {
         requireEventPassword(auth, c.req.param('eventId'));
         const identity = externalLiveDeviceSchema.safeParse(payload);
         if (!identity.success) return c.json(validation(identity.error.flatten()), 422);
-        device = await registerExternalDevice(db, auth, c.req.param('eventId'), identity.data);
+        // The rename is applied by ingestHeartbeat, only when the heartbeat is accepted as fresh.
+        device = await registerExternalDevice(db, auth, c.req.param('eventId'), identity.data, {
+          applyName: false,
+        });
+        instanceName = instanceDisplayName(identity.data.name, identity.data.sourceId);
       } else {
         const raw = c.req.header('Authorization')?.match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1];
         if (!raw) return c.json(error('Device token or event password required', 401), 401);
@@ -72,7 +81,14 @@ router.openapi(
         if (!device || device.eventId !== c.req.param('eventId') || device.revokedAt)
           return c.json(error('Invalid device token', 401), 401);
       }
-      const data = await ingestHeartbeat(db, device.id, parsed.data);
+      const data = await ingestHeartbeat(
+        db,
+        device.id,
+        parsed.data,
+        undefined,
+        undefined,
+        instanceName,
+      );
       return c.json(success('Heartbeat recorded', { data }), 200);
     } catch (cause) {
       heartbeats.inc({ outcome: 'error' });

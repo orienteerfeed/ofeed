@@ -1,14 +1,14 @@
-vi.mock('../../live-status/live-status.meos.js', () => ({
-  noteMeosUpload: vi.fn().mockResolvedValue(undefined),
-}));
-import { noteMeosUpload } from '../../live-status/live-status.meos.js';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import zlib from 'node:zlib';
 import { ImportSourceType } from '../../../generated/prisma/enums.js';
 
 // ---------------------------------------------------------------------------
-// Mocks — must be hoisted before any app imports
+// Mocks — Vitest hoists these before app imports
 // ---------------------------------------------------------------------------
+
+vi.mock('../../live-status/live-status.meos.js', () => ({
+  noteMeosUpload: vi.fn().mockResolvedValue(undefined),
+}));
 
 const mockPrisma = vi.hoisted(() => {
   const tx = {
@@ -39,6 +39,7 @@ vi.mock('../meos.service.js', async () => ({
 }));
 
 import { Hono } from 'hono';
+import { noteMeosUpload } from '../../live-status/live-status.meos.js';
 import { registerMeosHandler } from '../meos.handlers.js';
 import { processMopDocument } from '../meos.service.js';
 

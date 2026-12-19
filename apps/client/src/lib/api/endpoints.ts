@@ -37,6 +37,9 @@ export const ENDPOINTS = {
     document: 'start-list' | 'result-list' | 'course-data' | 'entry-list'
   ) =>
     `${apiPrefix}/events/${encodeURIComponent(eventId)}/exports/iof/${document}.xml`,
+  // Public feedback and roadmap (anonymous, no auth header)
+  feedback: (): string => `${apiPrefix}/feedback`,
+  roadmap: (): string => `${apiPrefix}/roadmap`,
 
   // Auth endpoints
   signIn: (): string => `${apiPrefix}/auth/signin`,

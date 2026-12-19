@@ -217,6 +217,10 @@ and this project adheres to
 
 - Import course definitions, controls, maps and category assignments in one
   request. Synchronization archives unused courses without changing their IDs.
+- Add a public roadmap built from GitHub milestones and an in-app report form
+  (bug, feature request, contact) with attachments, a screenshot editor and
+  opt-in technical data. Reports are protected by Cloudflare Turnstile and sent
+  to a Discord channel through a webhook; replies are sent by e-mail. Refs #713.
 
 ### Changed
 
@@ -246,6 +250,20 @@ and this project adheres to
   the public event detail still returns a derived `hundredthPrecision`
   (deprecated). The General tab no longer shows the old toggle; precision is set
   in the Timing tab.
+- Show favorite competitors as an Oblíbení results mode next to Kategorie,
+  Klub and Živě, in a results-style table, instead of a dialog opened from the
+  event header. The mode appears only with a selection; notification links
+  and `view=favorites` / `tab=favorites` URLs open it.
+- Show the start time on event cards and in list and map rows.
+- Remove the event status badge from the event detail header and the ORIS
+  button from the Info tab class section; the header ORIS badge stays.
+- Bring back the original OF monogram as the OFeed symbol, redrawn with
+  sharp edges (octagonal O, square cuts) on a 24-unit grid and an accent outer
+  arc (Signal in dark
+  contexts, darkened Signal `#7F8F00` in light ones). Regenerate every export:
+  client and board favicons (SVG, ICO), PWA, maskable and Apple touch icons,
+  the e-mail and QR code logo, brand assets and the settlement PDF header. The event share QR code shows
+  the symbol in its centre.
 - Restyle the split table like the results table (flat rows, plain right-aligned
   times, text-colour highlights, quieter sorting), fill the container width when
   a class has few controls, and add rank and the cumulative finish time to the
@@ -301,6 +319,11 @@ and this project adheres to
   `SLOT_TAKEN`) instead of a masked error.
 - GraphQL returns conflicts, validation and not-found errors from services with
   their message and a code instead of "Unexpected error.".
+- Stop logging the same organisation, short name and registration change on
+  every IOF XML upload. Clubs whose names differ only by diacritics or case
+  (for example Kotlarka and Kotlářka) are no longer merged into one
+  organisation, and a registration without a CZE id no longer flips with the
+  order of person ids between start and result lists.
 - Run the local development database on MariaDB 11.4 (LTS) in a named Docker
   volume instead of `mysql:latest` with a host bind mount, which failed
   migrations on current MySQL (`MD5()` missing) and on case-insensitive macOS
@@ -311,6 +334,9 @@ and this project adheres to
 - Log GraphQL and network errors again with Apollo Client 4, keep the shared
   notification defaults unchanged when settings are toggled, and make
   `useFormField` report use outside a form field. Fixes #710.
+
+- Apply a changed instance name sent by QuickEvent/OChecklist on registration
+  or heartbeat instead of keeping the name from the first registration.
 
 - Upgrade optional YAROC reception to 0.1.4 with a working main package loader,
   macOS ARM64 binaries and corrected MQTT timezone offsets. Keep DST-crossing

@@ -11,11 +11,18 @@ export function requireEventPassword(auth: AuthzAuthContext | undefined, eventId
   if (auth.eventId !== eventId)
     throw new AuthzError('Event password does not match this event', 403);
 }
+/** Display name of an application instance; the sourceId keeps it unique per event. */
+export function instanceDisplayName(name: string | undefined, sourceId: string) {
+  return name ? `${name} (${sourceId})` : undefined;
+}
 export async function registerExternalDevice(
   db: AppPrismaClient,
   auth: AuthzAuthContext | undefined,
   eventId: string,
   input: unknown,
+  // Heartbeats set applyName to false and rename inside the ingest transaction, so that
+  // duplicate, stale and rejected messages cannot change the name.
+  options: { applyName?: boolean } = {},
 ) {
   requireEventPassword(auth, eventId);
   const identity = externalLiveDeviceSchema.parse(input);
@@ -56,6 +63,18 @@ export async function registerExternalDevice(
       throw cause;
     });
   if (device.revokedAt) throw new AuthzError('Device revoked', 403);
+  // The application owns its instance name; apply a rename only when it differs.
+  const name = instanceDisplayName(identity.name, identity.sourceId);
+  if (options.applyName !== false && name && name !== device.name) {
+    await db.liveDevice
+      .update({ where: { id: device.id }, data: { name } })
+      .then(() => (device.name = name))
+      .catch((cause: unknown) => {
+        // A name taken by another device keeps the previous name rather than failing telemetry.
+        if (!(cause && typeof cause === 'object' && 'code' in cause && cause.code === 'P2002'))
+          throw cause;
+      });
+  }
   await notifyLiveStatus(eventId);
   return device;
 }

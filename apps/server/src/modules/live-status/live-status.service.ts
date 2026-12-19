@@ -174,12 +174,30 @@ export async function snapshot(db: AppPrismaClient, eventId: string) {
     ),
   };
 }
+type DeviceTx = Pick<AppPrismaClient, 'liveDevice'>;
+/** A name used by another device in the event is ignored so telemetry is never rejected. */
+async function renameInstance(tx: DeviceTx, eventId: string, deviceId: string, name: string) {
+  const taken = await tx.liveDevice.findFirst({
+    where: { eventId, name, id: { not: deviceId } },
+    select: { id: true },
+  });
+  if (taken) return;
+  try {
+    await tx.liveDevice.update({ where: { id: deviceId }, data: { name } });
+  } catch (cause) {
+    // Lost a race for the name; MariaDB keeps the transaction usable after a unique violation.
+    if (!(cause && typeof cause === 'object' && 'code' in cause && cause.code === 'P2002'))
+      throw cause;
+  }
+}
 export async function ingestHeartbeat(
   db: AppPrismaClient,
   deviceId: string,
   input: Heartbeat,
   activityAt?: Date,
   fence?: { eventId: string; owner: string; generation: number; scope?: RadioScope },
+  // Instance name reported by the application; applied only if this heartbeat is accepted as fresh.
+  instanceName?: string,
 ) {
   const message = heartbeatSchema.parse(input);
   const receivedAt = new Date();
@@ -233,6 +251,8 @@ export async function ingestHeartbeat(
           update: { endedAt: nextSeen },
         });
       }
+      if (instanceName && instanceName !== device.name)
+        await renameInstance(tx, device.eventId, deviceId, instanceName);
       await tx.liveDevice.update({
         where: { id: deviceId },
         data: {

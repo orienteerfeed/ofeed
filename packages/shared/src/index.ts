@@ -7,3 +7,4 @@ export * from './auth.js';
 export * from './notifications.js';
 export * from './favorites.js';
 export * from './models/system-radio.js';
+export * from './feedback.js';

@@ -10,6 +10,7 @@ import {
   SheetPortal,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { brandSymbolLightDataUrl } from '@/lib/brandSymbol';
 import { cn } from '@/lib/utils';
 import { toast } from '@/utils';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
@@ -33,6 +34,15 @@ function useIsSmallScreen(): boolean {
     () => window.matchMedia(MOBILE_QUERY).matches,
     () => false
   );
+}
+
+/** Symbol in the QR centre: ~22 % of the code, modules behind it cleared. */
+const QR_LOGO_SRC = brandSymbolLightDataUrl();
+const QR_LOGO_SHARE = 0.22;
+
+function qrLogo(size: number) {
+  const side = Math.round(size * QR_LOGO_SHARE);
+  return { src: QR_LOGO_SRC, width: side, height: side, excavate: true };
 }
 
 function displayUrl(url: string): string {
@@ -116,14 +126,21 @@ function SharePanel({
         <QRCodeSVG
           value={url}
           size={200}
-          level="M"
+          level="H"
+          imageSettings={qrLogo(200)}
           role="img"
           aria-label={t('Pages.Event.Share.QrAlt')}
           className="size-48 sm:size-50"
         />
       </div>
       <div ref={canvasHost} className="hidden" aria-hidden="true">
-        <QRCodeCanvas value={url} size={1024} level="M" marginSize={4} />
+        <QRCodeCanvas
+          value={url}
+          size={1024}
+          level="H"
+          marginSize={4}
+          imageSettings={qrLogo(1024)}
+        />
       </div>
       <p
         className="truncate text-center text-xs text-ink-muted"

@@ -9,3 +9,5 @@ export * from './NotAuthorized';
 export * from './NotFound';
 export * from './Organizer';
 export * from './Profile';
+export * from './Report';
+export * from './Roadmap';

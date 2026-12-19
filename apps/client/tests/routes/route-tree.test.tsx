@@ -77,7 +77,9 @@ vi.mock('@/pages', () => {
     'NotAuthorizedPage',
     'NotFoundPage',
     'ProfilePage',
+    'ReportPage',
     'ResetPasswordPage',
+    'RoadmapPage',
     'SignInPage',
     'SignUpPage',
     'SsoCallbackPage',
@@ -146,10 +148,34 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe('report route', () => {
+  it('passes only an allowlisted screen label and type to the page', async () => {
+    await visit('/report?from=events&type=feature');
+    expect((await renderedPage()).props).toEqual({
+      from: 'events',
+      type: 'feature',
+    });
+  });
+
+  it.each([
+    '/report?from=//evil.example&type=spam',
+    '/report?from=https://evil.example',
+    '/report?from=%2Fauth%2Freset-password%2Fsynthetic-value',
+    '/report?from=unrecognized-screen',
+  ])(
+    'drops raw paths, unknown screen labels and unsupported report types (%s)',
+    async path => {
+      await visit(path);
+      expect((await renderedPage()).props).toEqual({});
+    }
+  );
+});
+
 describe('route tree', () => {
   it.each([
     ['/', 'HomePage'],
     ['/about', 'AboutPage'],
+    ['/roadmap', 'RoadmapPage'],
     ['/checkout', 'CheckoutPage'],
     ['/auth/signin', 'SignInPage'],
     ['/auth/signup', 'SignUpPage'],

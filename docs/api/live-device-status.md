@@ -12,20 +12,29 @@ password = current event password. Password expiry and event scope are checked
 by the existing authentication layer. No user JWT or new per-device bearer token
 is required for these applications.
 
-Applications persist a UUID for each installation and send either:
+Applications generate a random UUID for each event and installation, persist it
+for that event (across restarts and reconnections) and never reuse it for
+another event. A cross-event installation identifier is neither required nor
+used: identity is always `eventId + sourceType + sourceId`, so a per-event UUID
+prevents correlating one installation across competitions. Prefer functional
+names (for example `Start 1 – tablet`) over personal names. Applications send
+either:
 
 - `POST /rest/v1/events/{eventId}/live-status/devices` with
-  `{ "sourceType": "quickevent", "sourceId": "<installation-uuid>", "name": "Timing laptop" }`;
+  `{ "sourceType": "quickevent", "sourceId": "<event-installation-uuid>", "name": "Timing laptop" }`;
 - their first heartbeat to the existing heartbeat endpoint, including
   `sourceType` (`quickevent`, `ochecklist`, `meos` or `uploader`) and `sourceId`
   alongside its original fields;
 - a successful existing IOF upload with optional headers `X-OFeed-Source-Type`
-  and `X-OFeed-Source-Id` (installation UUID). The IOF XML creator can identify
+  and `X-OFeed-Source-Id` (event-specific installation UUID). The IOF XML creator can identify
   the source type when the header is absent. An identical successful re-upload
   also supports registration using stored import metadata.
 
 Registration is idempotent by event, application and sourceId. It does not
-reactivate revoked devices. Registration responds with identity only, never a
+reactivate revoked devices. A different `name` (1–60 characters) in a later
+registration or heartbeat renames the instance, shown as `name (sourceId)`; an
+omitted name keeps the current one. A heartbeat renames only when it is accepted
+as fresh; duplicate, stale and rejected heartbeats leave the name unchanged. Registration responds with identity only, never a
 bearer token. An app continues using the event password for heartbeats.
 Recognized legacy uploads without a UUID are grouped as one application source
 per event; distinct installations require stable source IDs. Upload registration
@@ -78,7 +87,11 @@ RSRP/RSSI are in dBm, SNR in dB, battery in percent. The shared Zod schema is
 `packages/shared/src/models/live-status.ts`; `/doc` describes the REST boundary.
 
 History consists of minute aggregates and outage/unknown intervals, retained for
-30 days. It does not provide an audit record of every individual heartbeat.
+30 days; heartbeat receipts (`messageId`) and a device's last metrics are also
+cleared after 30 days. The device record itself (name, sourceType, sourceId)
+remains until the event is deleted. Telemetry is visible only to the event's
+owners/admins and is used solely for event-related operational monitoring. It
+does not provide an audit record of every individual heartbeat.
 GraphQL subscriptions are notifications; clients reconcile snapshots every 30s.
 
 ## YAROC

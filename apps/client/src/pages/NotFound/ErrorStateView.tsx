@@ -1,4 +1,5 @@
 import { GeneratedCover } from '@/components/atoms/EventCover';
+import { ReportTrigger } from '@/components/molecules/ReportTrigger';
 import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -95,6 +96,11 @@ export function ErrorStateView({
             <Link to="/">{t('Pages.ErrorPages.Home')}</Link>
           </Button>
         </div>
+        <p className="mt-5 text-sm text-ink-muted">
+          <ReportTrigger className="font-semibold text-ink underline underline-offset-4">
+            {t('Pages.ErrorPages.ReportProblem')}
+          </ReportTrigger>
+        </p>
       </section>
     </MainPageLayout>
   );

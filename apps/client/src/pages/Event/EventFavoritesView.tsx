@@ -4,6 +4,15 @@ import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatSecondsToTime, formatTimeToHms } from '@/lib/date';
 import { Button } from '@/components/ui/button';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 import { CompetitorName } from './CompetitorName';
 import { FavoriteCompetitorButton } from './FavoriteCompetitorButton';
 import { useEventFavorites } from './EventFavoritesProvider';
@@ -41,6 +50,9 @@ const RESULT_CHANGED = gql`
     }
   }
 `;
+const headCellClassName =
+  'h-9 px-2 text-xs font-medium text-ink-muted whitespace-nowrap';
+
 type FavoriteRow = {
   id: number | string;
   firstname: string;
@@ -55,6 +67,7 @@ type FavoriteRow = {
   radioSplits: Array<{ controlCode: number; time: number | null }>;
 };
 
+/** Selected competitors of the event as a results-style table. */
 export function EventFavoritesView() {
   const favorites = useEventFavorites();
   const { t } = useTranslation();
@@ -95,6 +108,11 @@ export function EventFavoritesView() {
     };
   }, [ids.length, refetch]);
   if (!favorites) return null;
+  const rows = ids.length
+    ? (query.data?.eventFavoriteCompetitors ?? []).filter(row =>
+        favorites.ids.has(Number(row.id))
+      )
+    : [];
   return (
     <section className="space-y-4" aria-label={t('Favorites.Title')}>
       <p className="text-sm text-ink-muted">
@@ -149,62 +167,103 @@ export function EventFavoritesView() {
             {t('Favorites.RemoveUnavailable')}
           </Button>
         )}
-      {!!ids.length && (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {query.data?.eventFavoriteCompetitors
-            .filter(row => favorites.ids.has(Number(row.id)))
-            .map(row => (
-              <li key={row.id} className="rounded-xl border border-line bg-raised p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-ink">
-                      <CompetitorName competitor={row} />
-                    </h3>
-                    <p className="text-sm text-ink-muted">
-                      {row.class.name} · {row.registration || row.organisation}
-                    </p>
-                  </div>
-                  <FavoriteCompetitorButton competitorId={row.id} />
-                </div>
-                <p className="mt-2 text-sm">
-                  {formatCompetitorStatus(row.status, t)}
-                </p>
-                <dl className="mt-2 grid grid-cols-2 gap-2 text-sm tabular-nums">
-                  <div>
-                    <dt className="text-ink-muted">
-                      {t('Favorites.Start')}
-                    </dt>
-                    <dd>
-                      {row.startTime ? formatTimeToHms(row.startTime) : '—'}
-                    </dd>
-                  </div>
-                  {shouldDisplayResultTimes(row.class.resultListMode) && (
-                    <div>
-                      <dt className="text-ink-muted">
-                        {t('Favorites.Time')}
-                      </dt>
-                      <dd>
-                        {row.time !== null
+      {!!rows.length && (
+        <div className="overflow-hidden rounded-lg border border-border">
+          <div className="overflow-x-auto [&_table]:text-sm [&_td]:px-1.5 sm:[&_td]:px-2 [&_td]:py-0.5 sm:[&_td]:py-1 [&_th]:px-1.5 sm:[&_th]:px-2">
+            <Table data-results-table="favorites">
+              <TableHeader>
+                <TableRow className="bg-surface hover:bg-surface">
+                  <TableHead className={cn(headCellClassName, 'w-8')}>
+                    <span className="sr-only">{t('Favorites.Title')}</span>
+                  </TableHead>
+                  <TableHead className={headCellClassName}>
+                    {t('Pages.Event.Results.Relay.Name')}
+                  </TableHead>
+                  <TableHead className={cn(headCellClassName, 'w-20')}>
+                    {t('Pages.Event.Live.Columns.Class')}
+                  </TableHead>
+                  <TableHead
+                    className={cn(headCellClassName, 'hidden md:table-cell')}
+                  >
+                    {t('Pages.Event.Tabs.Club')}
+                  </TableHead>
+                  <TableHead className={cn(headCellClassName, 'w-20')}>
+                    {t('Favorites.Start')}
+                  </TableHead>
+                  <TableHead
+                    className={cn(headCellClassName, 'w-24 text-right')}
+                  >
+                    {t('Favorites.Time')}
+                  </TableHead>
+                  <TableHead className={cn(headCellClassName, 'w-24')}>
+                    {t('Pages.Event.Live.Columns.Status')}
+                  </TableHead>
+                  <TableHead
+                    className={cn(headCellClassName, 'hidden lg:table-cell')}
+                  >
+                    {t('Favorites.Radio')}
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {rows.map(row => {
+                  const showTimes = shouldDisplayResultTimes(
+                    row.class.resultListMode
+                  );
+                  return (
+                    <TableRow
+                      key={row.id}
+                      data-status={row.status ?? undefined}
+                      className={cn(
+                        'h-10 border-b border-line bg-background hover:bg-surface',
+                        row.status && row.status !== 'OK' && 'text-ink-muted'
+                      )}
+                    >
+                      <TableCell>
+                        <FavoriteCompetitorButton competitorId={row.id} />
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        <CompetitorName competitor={row} />
+                        {row.organisation && (
+                          <span className="block text-xs font-normal text-ink-muted md:hidden">
+                            {row.organisation}
+                          </span>
+                        )}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        {row.class.name}
+                      </TableCell>
+                      <TableCell className="hidden text-ink-muted md:table-cell">
+                        {row.organisation || row.registration}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap tabular-nums">
+                        {row.startTime ? formatTimeToHms(row.startTime) : '—'}
+                      </TableCell>
+                      <TableCell className="text-right whitespace-nowrap tabular-nums font-semibold">
+                        {showTimes && row.time !== null
                           ? formatSecondsToTime(row.time)
                           : '—'}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-                {shouldDisplayResultTimes(row.class.resultListMode) &&
-                  !!row.radioSplits.length && (
-                    <p className="mt-2 text-sm text-ink-muted tabular-nums">
-                      {row.radioSplits
-                        .map(
-                          split =>
-                            `${split.controlCode}: ${split.time === null ? '—' : formatSecondsToTime(split.time)}`
-                        )
-                        .join(' · ')}
-                    </p>
-                  )}
-              </li>
-            ))}
-        </ul>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        {formatCompetitorStatus(row.status, t)}
+                      </TableCell>
+                      <TableCell className="hidden text-ink-muted tabular-nums lg:table-cell">
+                        {showTimes && row.radioSplits.length
+                          ? row.radioSplits
+                              .map(
+                                split =>
+                                  `${split.controlCode}: ${split.time === null ? '—' : formatSecondsToTime(split.time)}`
+                              )
+                              .join(' · ')
+                          : '—'}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+        </div>
       )}
     </section>
   );

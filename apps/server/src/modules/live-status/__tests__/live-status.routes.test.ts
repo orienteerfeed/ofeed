@@ -9,6 +9,7 @@ vi.mock('../live-status.service.js', () => ({
 }));
 import { ingestHeartbeat } from '../live-status.service.js';
 import router from '../live-status.routes.js';
+import { AuthzError } from '../../../utils/authz.js';
 const findUnique = vi.fn();
 const upsert = vi.fn();
 const db = { liveDevice: { findUnique, upsert } };
@@ -63,7 +64,14 @@ describe('external heartbeat REST boundary', () => {
       error: false,
       results: { data: { duplicate: false } },
     });
-    expect(ingestHeartbeat).toHaveBeenCalledWith(db, 'device', body);
+    expect(ingestHeartbeat).toHaveBeenCalledWith(
+      db,
+      'device',
+      body,
+      undefined,
+      undefined,
+      undefined,
+    );
   });
   it.each(['application/json', 'text/plain'])(
     'returns a non-retriable 400 for malformed JSON (%s)',
@@ -92,7 +100,35 @@ describe('external heartbeat REST boundary', () => {
     });
     expect(upsert).toHaveBeenCalledOnce();
     expect(findUnique).not.toHaveBeenCalled();
-    expect(ingestHeartbeat).toHaveBeenCalledWith(db, 'auto-device', body);
+    expect(ingestHeartbeat).toHaveBeenCalledWith(
+      db,
+      'auto-device',
+      body,
+      undefined,
+      undefined,
+      undefined,
+    );
+  });
+  it('leaves renaming to heartbeat ingest so rejected heartbeats keep the current name', async () => {
+    const identity = { sourceType: 'quickevent', sourceId: body.messageId, name: 'Start' };
+    const auth = { isAuthenticated: true, type: 'eventBasic' as const, eventId: 'race', userId: 1 };
+    vi.mocked(ingestHeartbeat).mockRejectedValueOnce(
+      new AuthzError('Monitoring is not active', 409),
+    );
+    const response = await app(auth).request(
+      '/race/live-status/heartbeat',
+      request('Basic credentials', { ...body, ...identity }),
+    );
+    expect(response.status).toBe(409);
+    // The mocked db has no liveDevice.update: a rename at registration would have thrown.
+    expect(ingestHeartbeat).toHaveBeenCalledWith(
+      db,
+      'auto-device',
+      body,
+      undefined,
+      undefined,
+      `Start (${body.messageId})`,
+    );
   });
   it('preserves bearer clients that send extra legacy metadata', async () => {
     const response = await app().request(
@@ -101,7 +137,14 @@ describe('external heartbeat REST boundary', () => {
     );
     expect(response.status).toBe(200);
     expect(upsert).not.toHaveBeenCalled();
-    expect(ingestHeartbeat).toHaveBeenCalledWith(db, 'device', body);
+    expect(ingestHeartbeat).toHaveBeenCalledWith(
+      db,
+      'device',
+      body,
+      undefined,
+      undefined,
+      undefined,
+    );
   });
   it('supports explicit idempotent registration and rejects wrong-event or expired credentials', async () => {
     const identity = { sourceType: 'quickevent', sourceId: body.messageId };

@@ -1,5 +1,5 @@
 import { Link, notFound, useNavigate } from '@tanstack/react-router';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import {
   ArrowLeft,
   Loader2,
@@ -30,14 +30,7 @@ import { buildBoardEventUrl } from '../../lib/paths/externalLinks';
 import PATHNAMES from '../../lib/paths/pathnames';
 import { MainPageLayout } from '../../templates/MainPageLayout';
 import { EventDetailTabs } from './EventDetailTabs';
-import {
-  EventFavoritesAction,
-  EventFavoritesDialog,
-} from './EventFavoritesDialog';
-import {
-  EventFavoritesProvider,
-  useEventFavorites,
-} from './EventFavoritesProvider';
+import { EventFavoritesProvider } from './EventFavoritesProvider';
 import type { Event } from '@/types/event';
 import { NotificationControlPanel } from './NotificationControlPanel';
 
@@ -140,12 +133,10 @@ function EventPageContent({
   showFavorites,
 }: Omit<EventPageProps, 'eventId'> & { event: Event }) {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const favorites = useEventFavorites();
-  const hasFavorites = !!favorites?.ids.size;
-  const returnFocus = useRef<HTMLButtonElement>(null);
-  const eventMenu = useRef<HTMLButtonElement>(null);
-  const favoritesButton = useRef<HTMLButtonElement>(null);
+  // Favorites live in the results tab; `view=favorites` and the legacy
+  // `tab=favorites` open it there.
+  const openFavorites = !!showFavorites || tab === 'favorites';
+  const activeTab = openFavorites ? 'results' : tab;
 
   const viewer = useEventManageViewer(event.id, event.authorId);
   const canManage = viewer.owner || viewer.can('event.read');
@@ -158,22 +149,6 @@ function EventPageContent({
     }
 
     window.open(boardEventUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleFavoritesChange = (open: boolean) => {
-    void navigate({
-      to: window.location.pathname.startsWith('/e/')
-        ? '/e/$eventId'
-        : '/events/$eventId',
-      params: { eventId: event.id },
-      search: previous => ({
-        ...previous,
-        tab: tab === 'favorites' ? 'info' : (tab ?? 'info'),
-        view: open ? 'favorites' : undefined,
-      }),
-      replace: true,
-      resetScroll: false,
-    });
   };
 
   const localeKey = getLocaleKey(i18n.language);
@@ -196,16 +171,6 @@ function EventPageContent({
 
   return (
     <MainPageLayout t={t} pageName={event.name}>
-      <EventFavoritesDialog
-        open={!!showFavorites || tab === 'favorites'}
-        onOpenChange={handleFavoritesChange}
-        onCloseAutoFocus={event => {
-          const target = returnFocus.current;
-          if (!target?.isConnected) return;
-          event.preventDefault();
-          target.focus();
-        }}
-      />
       <section
         aria-labelledby="event-title"
         data-event-header
@@ -264,14 +229,6 @@ function EventPageContent({
             className="hidden max-w-[62%] flex-wrap items-center justify-end gap-2 sm:flex"
           >
             <NotificationControlPanel />
-            <EventFavoritesAction
-              buttonRef={favoritesButton}
-              className={actionButtonClass}
-              onOpen={() => {
-                returnFocus.current = favoritesButton.current;
-                handleFavoritesChange(true);
-              }}
-            />
             {boardEventUrl && (
               <Button
                 variant="outline"
@@ -303,7 +260,6 @@ function EventPageContent({
                 <Button
                   variant="ghost"
                   size="icon"
-                  ref={eventMenu}
                   className="-mr-2"
                   aria-label={t('OpenMenu', {
                     ns: 'common',
@@ -317,16 +273,9 @@ function EventPageContent({
                 <div className="flex px-2 py-1.5">
                   <NotificationControlPanel />
                 </div>
-                {(hasFavorites || boardEventUrl || canManage) && (
+                {(boardEventUrl || canManage) && (
                   <DropdownMenuSeparator />
                 )}
-                <EventFavoritesAction
-                  inMenu
-                  onOpen={() => {
-                    returnFocus.current = eventMenu.current;
-                    handleFavoritesChange(true);
-                  }}
-                />
                 {boardEventUrl && (
                   <DropdownMenuItem onSelect={handleBoardClick}>
                     <MonitorUp aria-hidden="true" className="h-4 w-4" />
@@ -348,7 +297,12 @@ function EventPageContent({
       </section>
 
       <section className="container mx-auto px-4 pb-8">
-        <EventDetailTabs t={t} event={event} defaultTab={tab} />
+        <EventDetailTabs
+          t={t}
+          event={event}
+          defaultTab={activeTab}
+          resultsViewMode={openFavorites ? 'favorites' : undefined}
+        />
       </section>
     </MainPageLayout>
   );

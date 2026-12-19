@@ -27,12 +27,17 @@ redesigned results experience.
 Chosen from three explored directions (Split, Overprint, Broadcast); scoring
 and similarity risks are recorded on the `Brand Exploration` page.
 
-- Symbol: open ring (a lap) with a detached segment (the split). Works in
-  mono, at 16 px and as a maskable icon.
+- Symbol (revised 2026-12-18): the original OF monogram redrawn for Split.
+  Two octagonal quarter bands (45° breaks) form the O, three bars form the
+  F; sharp edges only, no curves or round caps, stroke 2.4 and gap 1.8 on a 24-unit grid, bars shortening by
+  a constant step (9.6, 6.6, 3.6), every cut on the x = 12 / y = 12 axes. The
+  outer arc is the accent. It replaces the earlier open ring with a detached
+  segment. Works in mono, at 16 px and as a maskable icon.
 - Palette (OKLCH): Ink `oklch(0.17 0.005 260)`, Paper `oklch(0.99 0 0)`,
   Stone `oklch(0.965 0.003 100)`, Graphite `oklch(0.48 0.01 260)`, Signal
-  `oklch(0.93 0.19 115)`. Signal is reserved for the symbol's split segment
-  in dark contexts and very small accents; it is never a large surface and
+  `oklch(0.93 0.19 115)`. Signal is reserved for the symbol's outer arc
+  in dark contexts (darkened Signal `#7F8F00` on light backgrounds) and very
+  small accents; it is never a large surface and
   never text on a light background. The interface stays neutral and quiet. Overprint magenta `oklch(0.50 0.20 340)` is kept
   as a data colour for course legs in split charts.
 - Status colours are separate from brand colours and always paired with an
@@ -124,22 +129,29 @@ changes, so they are out of scope for this change:
   in a loop, wander between controls but pass through each one, and pop a
   split bubble (loss/gain) at every control and the finish. The scene is
   static under `prefers-reduced-motion`. Empty event lists show a simple swaying control flag.
-- AC-04b: the event detail header shows a "QR" badge next to the date; it
-  opens a popover (desktop) or bottom sheet (mobile) with a QR code of the
-  public event URL, the URL, "copy link" and "download PNG" actions. When
+- AC-04b: the event detail header shows the date and start time, then a
+  "QR" badge; it carries no event status badge (the status is on the Info
+  tab). The badge opens a popover (desktop) or bottom sheet (mobile) with a QR
+  code of the public event URL with the light symbol in its centre (error
+  correction level H, modules behind the symbol cleared, also in the PNG
+  download), the URL, "copy link" and "download PNG" actions. When
   `externalSource === 'ORIS'` and `externalEventId` is set, an ORIS badge
   next to it links to `buildExternalEventUrl('ORIS', externalEventId)` in a
   new tab (`rel="noopener noreferrer"`). In dark mode the ORIS logo uses the white
-  negative variant (`oris-logo-negative.svg`), not the orange one.
-  It is the only ORIS event link on the page; the event information section
-  links only Eventor events.
+  negative variant (`oris-logo-negative.svg`), not the orange one. This badge
+  is the only ORIS link on the event page; the Info tab class section links
+  Eventor events and official results only.
+- AC-04f: event cards show the start time after the month and weekday
+  ("LISTOPAD · NE · 10:15"); list and map rows show it under the date block.
+  Events without a start time show no placeholder.
 - AC-04c: event detail actions and tabs match the current app; the redesign
   adds none. The live timeline is not a new tab: it extends the existing
-  `Výsledky` → `Kategorie | Klub | Živě` mode (`LiveResultsView`) and is
+  `Výsledky` → `Kategorie | Klub | Živě | Oblíbení` mode (`LiveResultsView`;
+  Oblíbení per [competitor favorites](competitor-favorites.md)) and is
   delivered in [#706](https://github.com/orienteerfeed/ofeed/issues/706)
   because it needs API changes; the rebrand only restyles the current mode
   switch and live results. Tabs: Info, Výsledky, Mezičasy. Actions: sound and notification
-  toggles, Oblíbení, Board (when a board URL exists) and, for the event owner,
+  toggles, Board (when a board URL exists) and, for the event owner,
   Report, Přehledy, Přihlášky, Nastavení. Mobile keeps the single overflow
   menu. Both reuse existing data and
   `qrcode.react`; no API change.

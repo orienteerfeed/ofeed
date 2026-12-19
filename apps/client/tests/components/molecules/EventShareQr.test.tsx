@@ -70,9 +70,9 @@ describe('EventShareQr (desktop popover)', () => {
     openTrigger();
     const dialog = await screen.findByRole('dialog');
     expect(dialog).toHaveAccessibleName('Pages.Event.Share.Title');
-    expect(
-      screen.getByRole('img', { name: 'Pages.Event.Share.QrAlt' })
-    ).toBeInTheDocument();
+    const qr = screen.getByRole('img', { name: 'Pages.Event.Share.QrAlt' });
+    const logo = qr.querySelector('image');
+    expect(logo?.getAttribute('href')).toMatch(/^data:image\/svg\+xml/);
     expect(screen.getByTestId('event-share-url')).toHaveTextContent(
       'ofeed.test/e/event-1'
     );

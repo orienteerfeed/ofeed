@@ -15,6 +15,8 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as MyEventsRouteImport } from './routes/my-events'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminDevicesRouteImport } from './routes/admin/devices'
 import { Route as AdminEventsRouteImport } from './routes/admin/events'
@@ -83,6 +85,16 @@ const NotificationsRoute = NotificationsRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -308,6 +320,8 @@ export interface FileRoutesByFullPath {
   '/my-events': typeof MyEventsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
+  '/report': typeof ReportRoute
+  '/roadmap': typeof RoadmapRoute
   '/admin/devices': typeof AdminDevicesRoute
   '/admin/events': typeof AdminEventsRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
@@ -355,6 +369,8 @@ export interface FileRoutesByTo {
   '/my-events': typeof MyEventsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
+  '/report': typeof ReportRoute
+  '/roadmap': typeof RoadmapRoute
   '/admin/devices': typeof AdminDevicesRoute
   '/admin/events': typeof AdminEventsRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
@@ -401,6 +417,8 @@ export interface FileRoutesById {
   '/my-events': typeof MyEventsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
+  '/report': typeof ReportRoute
+  '/roadmap': typeof RoadmapRoute
   '/admin/devices': typeof AdminDevicesRoute
   '/admin/events': typeof AdminEventsRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
@@ -450,6 +468,8 @@ export interface FileRouteTypes {
     | '/my-events'
     | '/notifications'
     | '/profile'
+    | '/report'
+    | '/roadmap'
     | '/admin/devices'
     | '/admin/events'
     | '/admin/registrations'
@@ -497,6 +517,8 @@ export interface FileRouteTypes {
     | '/my-events'
     | '/notifications'
     | '/profile'
+    | '/report'
+    | '/roadmap'
     | '/admin/devices'
     | '/admin/events'
     | '/admin/registrations'
@@ -542,6 +564,8 @@ export interface FileRouteTypes {
     | '/my-events'
     | '/notifications'
     | '/profile'
+    | '/report'
+    | '/roadmap'
     | '/admin/devices'
     | '/admin/events'
     | '/admin/registrations'
@@ -590,6 +614,8 @@ export interface RootRouteChildren {
   MyEventsRoute: typeof MyEventsRoute
   NotificationsRoute: typeof NotificationsRoute
   ProfileRoute: typeof ProfileRoute
+  ReportRoute: typeof ReportRoute
+  RoadmapRoute: typeof RoadmapRoute
   AdminDevicesRoute: typeof AdminDevicesRoute
   AdminEventsRoute: typeof AdminEventsRoute
   AdminRegistrationsRoute: typeof AdminRegistrationsRoute
@@ -659,6 +685,20 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -1000,6 +1040,8 @@ const rootRouteChildren: RootRouteChildren = {
   MyEventsRoute: MyEventsRoute,
   NotificationsRoute: NotificationsRoute,
   ProfileRoute: ProfileRoute,
+  ReportRoute: ReportRoute,
+  RoadmapRoute: RoadmapRoute,
   AdminDevicesRoute: AdminDevicesRoute,
   AdminEventsRoute: AdminEventsRoute,
   AdminRegistrationsRoute: AdminRegistrationsRoute,

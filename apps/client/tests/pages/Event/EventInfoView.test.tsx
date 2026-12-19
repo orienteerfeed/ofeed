@@ -94,7 +94,7 @@ describe('EventInfoView', () => {
     expect(screen.getByText('Entry form')).toBeInTheDocument();
   });
 
-  it('links official results and leaves the ORIS link to the header', async () => {
+  it('links official results but leaves the ORIS link to the header', async () => {
     await renderWithRouter(
       <EventInfoView
         event={buildEvent({

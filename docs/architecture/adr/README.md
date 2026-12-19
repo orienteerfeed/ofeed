@@ -60,3 +60,4 @@ inventing approvers. Link replacement records in both directions.
 - [0031](0031-alternative-control-codes.md): proposed alternative code of a control for a replaced timing unit, translated where punches enter the evaluation.
 - [0032](0032-reader-bt-and-receipt-printers.md): proposed SPORTident Reader BT over Web Bluetooth and receipts printed directly with ESC/POS over Web Serial, from one line layout shared with the browser print.
 - [0033](0033-network-receipt-printers.md): proposed receipts on Epson network printers with ePOS-Print directly from the page; no server relay, port 9100 left to `ofeed-desk`.
+- [0018](0018-feedback-via-discord-webhook.md): proposed anonymous feedback delivery through a Discord webhook with Turnstile, and a roadmap from GitHub milestones.

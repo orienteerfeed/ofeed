@@ -5,7 +5,11 @@ import { t } from 'i18next';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EventEntriesStatus, EventMeta } from './EventListParts';
-import { canEnterEvent, getEventDateParts } from './eventListUtils';
+import {
+  canEnterEvent,
+  getEventDateParts,
+  getEventStartTime,
+} from './eventListUtils';
 import type { HomeEventListItem } from './types';
 
 interface EventCardProps {
@@ -20,6 +24,7 @@ export const EventCard = ({ event }: EventCardProps) => {
     event,
     i18n.resolvedLanguage ?? i18n.language
   );
+  const startTime = getEventStartTime(event);
   const statusLabel = t(`Pages.Event.Detail.Status.Primary.${event.status}`);
 
   return (
@@ -49,8 +54,11 @@ export const EventCard = ({ event }: EventCardProps) => {
               <span className="tabular block text-[34px] leading-none font-bold tracking-tight">
                 {parts.day}
               </span>
-              <span className="mt-1.5 block text-[11px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
+              <span className="mt-1.5 block text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-ink-muted uppercase">
                 {parts.month} · {parts.weekday}
+                {startTime ? (
+                  <span className="tabular"> · {startTime}</span>
+                ) : null}
               </span>
             </time>
           ) : (

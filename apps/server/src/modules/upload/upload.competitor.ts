@@ -40,8 +40,9 @@ export type CompetitorKeys = { registration: string; system: string };
  *
  * - registration: prefers ATTR.type === "CZE", then first non-empty trimmed ID,
  *   otherwise fallbackToNameHash.
- * - system: prefers ATTR.type === "QuickEvent", then "ORIS", then the first ID
- *   value (even empty — preserves prior behaviour), otherwise fallbackToNameHash.
+ * - system: prefers QuickEvent, then ORIS. For multiple non-empty generic IDs,
+ *   select a stable value independent of XML order. Preserve the legacy fallback
+ *   for zero or one non-empty ID.
  */
 export function getCompetitorKeys(classId: number, person: IofPerson): CompetitorKeys {
   const ids = person?.Id;
@@ -55,6 +56,8 @@ export function getCompetitorKeys(classId: number, person: IofPerson): Competito
   let oris: string | undefined;
   let firstNonEmpty: string | undefined;
   let firstAny: string | undefined;
+  let stableFallback: string | undefined;
+  let nonEmptyCount = 0;
 
   for (const sourceId of ids) {
     const raw = sourceId?._;
@@ -64,6 +67,8 @@ export function getCompetitorKeys(classId: number, person: IofPerson): Competito
     const trimmed = typeof raw === 'string' ? raw.trim() : '';
     if (!trimmed) continue;
     if (firstNonEmpty === undefined) firstNonEmpty = trimmed;
+    nonEmptyCount += 1;
+    if (stableFallback === undefined || trimmed < stableFallback) stableFallback = trimmed;
 
     const type = sourceId?.ATTR?.type;
     if (type === 'CZE' && cze === undefined) cze = trimmed;
@@ -72,9 +77,27 @@ export function getCompetitorKeys(classId: number, person: IofPerson): Competito
   }
 
   const registration = cze ?? firstNonEmpty ?? fallbackToNameHash(classId, person);
-  const system = quickEvent ?? oris ?? firstAny ?? fallbackToNameHash(classId, person);
+  const externalFallback = nonEmptyCount > 1 ? stableFallback : firstAny;
+  const system = quickEvent ?? oris ?? externalFallback ?? fallbackToNameHash(classId, person);
 
   return { registration, system };
+}
+
+/**
+ * Without a CZE id, `registration` is just the first non-empty Person.Id, so it
+ * depends on the order of ids in the XML. Start and result lists may order them
+ * differently, which flipped the registration on every upload. Keep the stored
+ * value while the person still carries it.
+ */
+export function keepStoredRegistration(
+  person: IofPerson,
+  registration: string,
+  stored: string | null | undefined,
+): string {
+  if (!stored || stored === registration) return registration;
+  const ids = Array.isArray(person?.Id) ? person.Id : [];
+  if (ids.some((id) => id?.ATTR?.type === 'CZE' && id?._?.trim())) return registration;
+  return ids.some((id) => id?._?.trim() === stored) ? stored : registration;
 }
 
 export function fallbackToNameHash(classId: number, person: IofPerson): string {
@@ -180,6 +203,7 @@ async function findCompetitorForImport(
   externalId: string,
   cache: CompetitorCache | undefined,
   prisma: PunchTx,
+  person: IofPerson,
 ): Promise<DbCompetitor | null> {
   const cached = cache?.get(externalId);
   if (cached) return cached;
@@ -190,10 +214,33 @@ async function findCompetitorForImport(
   });
   if (sameClass) return sameClass;
 
-  return prisma.competitor.findFirst({
+  const sameEvent = await prisma.competitor.findFirst({
     where: { class: { eventId }, externalId },
     select: COMPETITOR_DIFF_SELECT,
   });
+  if (sameEvent) return sameEvent;
+
+  // Older imports may have persisted the first generic ID rather than the
+  // stable key. Only consider a legacy alternate with a corroborating full name,
+  // and do not cross-match IDs when a preferred system identifies the runner.
+  const firstname = person.Name?.[0]?.Given?.[0]?.trim();
+  const lastname = person.Name?.[0]?.Family?.[0]?.trim();
+  const ids = Array.isArray(person.Id) ? person.Id : [];
+  if (!firstname || !lastname || ids.length < 2) return null;
+  if (ids.some((id) => ['QuickEvent', 'ORIS'].includes(id?.ATTR?.type ?? '') && id?._?.trim()))
+    return null;
+  const alternatives = [
+    ...new Set(ids.flatMap((id) => (id?._?.trim() ? [id._, id._.trim()] : []))),
+  ].filter((value) => value !== externalId);
+  if (!alternatives.length) return null;
+
+  const matches = await prisma.competitor.findMany({
+    where: { class: { eventId }, externalId: { in: alternatives }, firstname, lastname },
+    select: COMPETITOR_DIFF_SELECT,
+    take: 2,
+  });
+  if (matches.length > 1) throw new Error('Ambiguous legacy competitor external IDs in IOF import');
+  return matches[0] ?? null;
 }
 
 type CompetitorSnapshot = {
@@ -301,7 +348,7 @@ function buildCompetitorSnapshot(input: SnapshotInputs): CompetitorSnapshot {
     firstname,
     lastname,
     nationality: person.Nationality?.[0].ATTR.code,
-    registration,
+    registration: keepStoredRegistration(person, registration, dbCompetitor?.registration),
     license: dbCompetitor?.license || null,
     organisation: sameOrgByExternalId ? (dbCompetitor?.organisation?.name ?? null) : effectiveName,
     shortName: sameOrgByExternalId
@@ -459,7 +506,14 @@ export async function upsertCompetitor(
   // The preload cache may be stale after another dongle or assignment write.
   void cache;
   const written = await eventPunchTransaction(prisma, eventId, async (tx) => {
-    const dbCompetitor = await findCompetitorForImport(eventId, classId, externalId, undefined, tx);
+    const dbCompetitor = await findCompetitorForImport(
+      eventId,
+      classId,
+      externalId,
+      undefined,
+      tx,
+      person,
+    );
     const snapshot = buildCompetitorSnapshot({
       classId,
       person,
@@ -470,7 +524,7 @@ export async function upsertCompetitor(
       teamId,
       leg,
       registration,
-      externalId,
+      externalId: dbCompetitor?.externalId ?? externalId,
       dbCompetitor,
     });
     const value = dbCompetitor
