@@ -32,13 +32,24 @@ let counts: {
 };
 let revision: Row | null;
 let upload: Row | null;
+let password: Row | null;
+let binding: Row | null;
+let received: Row[];
+let syncRun: Row | null;
 const db = {
+  eventPassword: { findUnique: vi.fn(async () => password) },
+  eventMeosBinding: { findUnique: vi.fn(async () => binding) },
+  externalSyncRun: { findFirst: vi.fn(async () => syncRun) },
+  class: { count: vi.fn(async () => 1) },
   event: { findUnique: vi.fn(async () => event) },
   competitor: {
     count: vi.fn(async ({ where }: Row) => (where.startTime ? counts.timed : counts.starters)),
   },
   startListRevision: { findFirst: vi.fn(async () => revision) },
-  eventImportState: { findFirst: vi.fn(async () => upload) },
+  eventImportState: {
+    findFirst: vi.fn(async () => upload),
+    findMany: vi.fn(async () => received),
+  },
   entry: {
     count: vi.fn(async ({ where }: Row) => {
       if (where.totalAmount) return where.paid ? counts.paid : counts.payable;
@@ -81,6 +92,10 @@ beforeEach(() => {
   counts = { starters: 10, timed: 4, orders: 5, open: 2, payable: 5, paid: 3 };
   revision = null;
   upload = null;
+  password = null;
+  binding = null;
+  received = [];
+  syncRun = null;
 });
 
 describe('getEventOverview', () => {
@@ -148,9 +163,11 @@ describe('getEventOverview', () => {
     expect((await overview()).tasks.map((item) => item.key)).toEqual([
       'DETAILS',
       'DATA_SOURCE',
+      'CONNECTION',
       'CLASSES',
       'PUBLISH',
       'TEAM',
+      'FIRST_TRANSFER',
       'DEVICES',
       'OFFICIAL_RESULTS',
     ]);
@@ -233,5 +250,81 @@ describe('getEventOverview', () => {
     expect((await task('PUBLISH'))?.done).toBe(false);
     expect(await task('DATA_SOURCE')).toMatchObject({ done: false, optional: true });
     expect(await task('TEAM')).toMatchObject({ done: false, optional: true });
+  });
+
+  describe('data source steps', () => {
+    const now = new Date('2026-12-10T09:00:00Z');
+    const at = async (key: EventTaskKey) =>
+      (await getEventOverview(db as unknown as AppPrismaClient, auth, 'e1', now)).tasks.find(
+        (item) => item.key === key,
+      );
+    const iof = (payloadType: string) => ({
+      sourceType: 'IOF_XML',
+      payloadType,
+      lastSuccessfulImportAt: new Date('2026-12-09T10:00:00Z'),
+      successCount: 1,
+    });
+
+    it('asks QuickEvent events for a valid event password', async () => {
+      event!.dataSource = 'QUICKEVENT';
+      expect(await at('CONNECTION')).toMatchObject({ done: false, optional: false });
+      password = { expiresAt: new Date('2026-12-09T00:00:00Z') };
+      expect((await at('CONNECTION'))?.done).toBe(false);
+      password = { expiresAt: new Date('2026-12-16T00:00:00Z') };
+      expect((await at('CONNECTION'))?.done).toBe(true);
+    });
+
+    it('needs the MeOS binding as well', async () => {
+      event!.dataSource = 'MEOS';
+      password = { expiresAt: new Date('2026-12-16T00:00:00Z') };
+      expect((await at('CONNECTION'))?.done).toBe(false);
+      binding = { id: 3 };
+      expect((await at('CONNECTION'))?.done).toBe(true);
+    });
+
+    it('keeps the connection optional for IOF XML software that may upload by hand', async () => {
+      event!.dataSource = 'IOF_XML';
+      expect(await at('CONNECTION')).toMatchObject({ optional: true });
+    });
+
+    it('waits for the first transfer without making it overdue', async () => {
+      event = { ...event, dataSource: 'QUICKEVENT', classes: [] };
+      expect(await at('FIRST_TRANSFER')).toMatchObject({
+        done: false,
+        awaitingExternal: true,
+        dueAt: null,
+      });
+      expect(await at('CLASSES')).toMatchObject({ done: false, awaitingExternal: true });
+      received = [iof('CourseData')];
+      expect((await at('FIRST_TRANSFER'))?.done).toBe(false);
+      received = [iof('StartList')];
+      expect(await at('FIRST_TRANSFER')).toMatchObject({ done: true, awaitingExternal: false });
+    });
+
+    it('counts any MeOS document as the first transfer', async () => {
+      event!.dataSource = 'MEOS';
+      received = [{ ...iof('MOPComplete'), sourceType: 'MEOS' }];
+      expect((await at('FIRST_TRANSFER'))?.done).toBe(true);
+    });
+
+    it('asks ORIS events for an applied synchronization', async () => {
+      event!.dataSource = 'ORIS';
+      const keys = (await overview()).tasks.map((item) => item.key);
+      expect(keys).toContain('ORIS_SYNC');
+      expect(keys).not.toContain('CONNECTION');
+      expect(keys).not.toContain('FIRST_TRANSFER');
+      expect((await at('ORIS_SYNC'))?.done).toBe(false);
+      syncRun = { startedAt: now, finishedAt: now };
+      expect((await at('ORIS_SYNC'))?.done).toBe(true);
+    });
+
+    it('adds no connection steps for OFeed events', async () => {
+      const keys = (await overview()).tasks.map((item) => item.key);
+      expect(keys).not.toContain('CONNECTION');
+      expect(keys).not.toContain('ORIS_SYNC');
+      expect(keys).not.toContain('FIRST_TRANSFER');
+      expect(db.eventPassword.findUnique).not.toHaveBeenCalled();
+      expect(await at('CLASSES')).toMatchObject({ awaitingExternal: false });
+    });
   });
 });

@@ -8,6 +8,11 @@ import {
   type EventOverview,
   type EventTask,
 } from './event-overview.service.js';
+import {
+  getEventSourceConnection,
+  type EventSourceConnection,
+  type ReceivedPayload,
+} from './event-source-connection.service.js';
 
 const TaskKeyRef = builder.enumType('EventTaskKey', { values: EVENT_TASKS });
 const TaskPhaseRef = builder.enumType('EventTaskPhase', { values: EVENT_TASK_PHASES });
@@ -29,6 +34,10 @@ const TaskRef = builder.objectRef<EventTask>('EventTask').implement({
     total: t.exposeInt('total', { nullable: true }),
     external: t.exposeBoolean('external', {
       description: 'Another application makes it, so it cannot be done in OFeed.',
+    }),
+    awaitingExternal: t.exposeBoolean('awaitingExternal', {
+      description:
+        'Waits for data from the event data source (timing software, ORIS); not a failure, never overdue.',
     }),
   }),
 });
@@ -57,5 +66,48 @@ builder.queryField('eventOverview', (t) =>
       'Needs event.read. Tasks about orders and payments need entries.read and payments.read.',
     args: { eventId: t.arg.string({ required: true }) },
     resolve: (_, args, ctx) => getEventOverview(ctx.prisma, ctx.auth, args.eventId),
+  }),
+);
+
+const ReceivedPayloadRef = builder.objectRef<ReceivedPayload>('EventReceivedPayload').implement({
+  description: 'A document type the event received through its data source channel.',
+  fields: (t) => ({
+    sourceType: t.exposeString('sourceType'),
+    payloadType: t.exposeString('payloadType'),
+    lastSuccessfulImportAt: t.expose('lastSuccessfulImportAt', {
+      type: 'DateTime',
+      nullable: true,
+    }),
+    successCount: t.exposeInt('successCount'),
+  }),
+});
+
+const ConnectionRef = builder.objectRef<EventSourceConnection>('EventSourceConnection').implement({
+  description:
+    'Evidence of how competition data reach the event: credentials, received documents and counts. ' +
+    'Never the event password and no personal data.',
+  fields: (t) => ({
+    eventId: t.exposeString('eventId'),
+    source: t.exposeString('source', { nullable: true }),
+    connection: t.exposeString('connection', { nullable: true }),
+    credentialsConfigured: t.exposeBoolean('credentialsConfigured'),
+    credentialsExpireAt: t.expose('credentialsExpireAt', { type: 'DateTime', nullable: true }),
+    meosBindingConfigured: t.exposeBoolean('meosBindingConfigured'),
+    received: t.expose('received', { type: [ReceivedPayloadRef] }),
+    lastReceivedAt: t.expose('lastReceivedAt', { type: 'DateTime', nullable: true }),
+    lastPayloadType: t.exposeString('lastPayloadType', { nullable: true }),
+    lastSyncAt: t.expose('lastSyncAt', { type: 'DateTime', nullable: true }),
+    classes: t.exposeInt('classes'),
+    competitors: t.exposeInt('competitors'),
+    competitorsWithResult: t.exposeInt('competitorsWithResult'),
+  }),
+});
+
+builder.queryField('eventSourceConnection', (t) =>
+  t.field({
+    type: ConnectionRef,
+    description: 'Needs event.read.',
+    args: { eventId: t.arg.string({ required: true }) },
+    resolve: (_, args, ctx) => getEventSourceConnection(ctx.prisma, ctx.auth, args.eventId),
   }),
 );

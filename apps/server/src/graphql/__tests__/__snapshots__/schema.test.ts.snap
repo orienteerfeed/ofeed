@@ -1012,6 +1012,14 @@ enum EventPrimaryStatus {
   UPCOMING
 }
 
+"""A document type the event received through its data source channel."""
+type EventReceivedPayload {
+  lastSuccessfulImportAt: DateTime
+  payloadType: String!
+  sourceType: String!
+  successCount: Int!
+}
+
 type EventRentalCard {
   active: Boolean!
   cardNumber: Int!
@@ -1161,6 +1169,25 @@ type EventSettlementSettings {
   organizer: OrganizerDetails
 }
 
+"""
+Evidence of how competition data reach the event: credentials, received documents and counts. Never the event password and no personal data.
+"""
+type EventSourceConnection {
+  classes: Int!
+  competitors: Int!
+  competitorsWithResult: Int!
+  connection: String
+  credentialsConfigured: Boolean!
+  credentialsExpireAt: DateTime
+  eventId: String!
+  lastPayloadType: String
+  lastReceivedAt: DateTime
+  lastSyncAt: DateTime
+  meosBindingConfigured: Boolean!
+  received: [EventReceivedPayload!]!
+  source: String
+}
+
 type EventStaffMember {
   createdAt: DateTime!
   email: String!
@@ -1198,6 +1225,10 @@ type EventStatusSummary {
 
 """One item of the preparation checklist, derived from the event data."""
 type EventTask {
+  """
+  Waits for data from the event data source (timing software, ORIS); not a failure, never overdue.
+  """
+  awaitingExternal: Boolean!
   completed: Int
   done: Boolean!
 
@@ -1216,13 +1247,16 @@ type EventTask {
 
 enum EventTaskKey {
   CLASSES
+  CONNECTION
   COURSES
   DATA_SOURCE
   DETAILS
   DEVICES
   ENTRY_ORDERS
   ENTRY_WINDOW
+  FIRST_TRANSFER
   OFFICIAL_RESULTS
+  ORIS_SYNC
   OUTSTANDING_PAYMENTS
   PAYMENT_METHODS
   PUBLISH
@@ -1925,6 +1959,9 @@ type Query {
   eventReport(eventId: String!, type: EventReportType!): EventReport!
   eventServiceSettings(eventId: String!): EventServiceSettings!
   eventSettlementSettings(eventId: String!): EventSettlementSettings!
+
+  """Needs event.read."""
+  eventSourceConnection(eventId: String!): EventSourceConnection!
   eventStaff(eventId: String!): [EventStaffMember!]!
   eventTimingSettings(eventId: String!): EventTimingSettings!
   events(input: EventsInput): EventConnection!

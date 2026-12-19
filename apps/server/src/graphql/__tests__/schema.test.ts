@@ -93,6 +93,7 @@ describe('Pothos GraphQL schema', () => {
         'splitPublicationStatus',
         'eventReport',
         'eventOverview',
+        'eventSourceConnection',
         'eventCashdeskSettings',
         'officeCompetitors',
         'officeOrders',

@@ -1,4 +1,4 @@
-import { startListBlock } from '@repo/event-core';
+import { sourceCapabilities, startListBlock } from '@repo/event-core';
 
 import type { AppPrismaClient } from '../../db/prisma-client.js';
 import { NotFoundError } from '../../exceptions/index.js';
@@ -11,12 +11,18 @@ import {
 import { deviceConnections } from '../live-status/live-status.service.js';
 import { requireEventPermission } from '../organizer/access.service.js';
 import { loadStartListOrigin, NOT_DRAWN_STATUSES } from '../start-list/start-list.model.js';
+import {
+  hasReceivedCompetitionData,
+  loadSourceConnection,
+} from './event-source-connection.service.js';
 
 /** Checklist and dates of the event management (docs/specs/event-overview.md). */
 
 export const EVENT_TASKS = [
   'DETAILS',
   'DATA_SOURCE',
+  'CONNECTION',
+  'ORIS_SYNC',
   'CLASSES',
   'ENTRY_WINDOW',
   'PAYMENT_METHODS',
@@ -26,6 +32,7 @@ export const EVENT_TASKS = [
   'ENTRY_ORDERS',
   'START_LIST',
   'OUTSTANDING_PAYMENTS',
+  'FIRST_TRANSFER',
   'DEVICES',
   'OFFICIAL_RESULTS',
 ] as const;
@@ -50,6 +57,11 @@ export interface EventTask {
   total: number | null;
   /** Another application makes it, so it cannot be done in OFeed. */
   external: boolean;
+  /**
+   * Waits for data from the event's data source (timing software, ORIS). Not
+   * a failure while nothing has arrived; never overdue.
+   */
+  awaitingExternal: boolean;
 }
 
 export interface EventMilestone {
@@ -166,8 +178,12 @@ export async function getEventOverview(
     ]);
 
   // External timing software brings its own courses; entries may come from it too.
-  const ownData = event.dataSource === null || event.dataSource === 'OFEED';
-  const evaluatesCourses = ownData || event.dataSource === 'ORIS';
+  const capabilities = sourceCapabilities(event.dataSource);
+  const ownData = capabilities.ownsEntries;
+  const evaluatesCourses = capabilities.ownsCourses;
+  const connection = capabilities.connection
+    ? await loadSourceConnection(db, { id: event.id, dataSource: event.dataSource }, now)
+    : null;
   const hasWindow = event.entriesOpenAt !== null || event.entriesCloseAt !== null;
   const setupDue = earlier(event.entriesOpenAt ?? daysFrom(event.date, -14), event.date);
   const withCourse = event.classes.filter(
@@ -180,7 +196,13 @@ export async function getEventOverview(
     phase: EventTaskPhase,
     done: boolean,
     dueAt: Date | null,
-    extra: { optional?: boolean; completed?: number; total?: number; external?: boolean } = {},
+    extra: {
+      optional?: boolean;
+      completed?: number;
+      total?: number;
+      external?: boolean;
+      awaitingExternal?: boolean;
+    } = {},
   ) =>
     tasks.push({
       key,
@@ -191,6 +213,7 @@ export async function getEventOverview(
       completed: extra.completed ?? null,
       total: extra.total ?? null,
       external: extra.external ?? false,
+      awaitingExternal: extra.awaitingExternal ?? false,
     });
 
   add(
@@ -200,7 +223,23 @@ export async function getEventOverview(
     setupDue,
   );
   add('DATA_SOURCE', 'SETUP', event.dataSource !== null, setupDue, { optional: true });
-  add('CLASSES', 'SETUP', event.classes.length > 0, setupDue);
+  if (connection && capabilities.externallyManaged) {
+    // Timing software signs in with the event password (MeOS also with its binding).
+    const configured =
+      connection.credentialsConfigured &&
+      (connection.connection !== 'MEOS' || connection.meosBindingConfigured);
+    // Other IOF XML software may upload by hand instead.
+    add('CONNECTION', 'SETUP', configured, setupDue, {
+      optional: capabilities.manualCompetitionUpload,
+    });
+  }
+  if (connection?.connection === 'ORIS') {
+    add('ORIS_SYNC', 'SETUP', connection.lastSyncAt !== null, setupDue);
+  }
+  const hasClasses = event.classes.length > 0;
+  add('CLASSES', 'SETUP', hasClasses, setupDue, {
+    awaitingExternal: !hasClasses && capabilities.connection !== null,
+  });
   if (ownData || hasWindow) {
     add(
       'ENTRY_WINDOW',
@@ -251,6 +290,11 @@ export async function getEventOverview(
       completed: paid,
       total: payable,
     });
+  }
+  if (connection && capabilities.externallyManaged) {
+    // Timing software often sends its first list only shortly before the event.
+    const received = hasReceivedCompetitionData(connection);
+    add('FIRST_TRANSFER', 'BEFORE_EVENT', received, null, { awaitingExternal: !received });
   }
   const checkFrom = new Date(event.date.getTime() - DEVICE_CHECK_FROM_MS);
   // Devices are switched off after the race: then it counts that they did report.
