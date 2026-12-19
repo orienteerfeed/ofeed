@@ -25,6 +25,14 @@ api:
     LOG_LEVEL: info
     OPENAPI_DOC_PATH: "/doc"
     OPENAPI_REFERENCE_PATH: "/reference"
+    MCP_ENABLED: "false"
+    MCP_RESOURCE_URL: "https://ofeed.example.com/mcp"
+    OAUTH_ISSUER: "https://ofeed.example.com"
+    MCP_FEATURE_REGISTRATION: "false"
+    MCP_FEATURE_ORGANIZER_WRITES: "false"
+    MCP_FEATURE_ANALYTICS: "false"
+    TRUSTED_PROXY_HOPS: "2"
+    TRUST_CLOUDFLARE_IP: "false"
   resources:
     requests:
       cpu: 100m
@@ -116,6 +124,7 @@ vault:
     - MAP_TILE_COOKIE_SECRET
     - TURNSTILE_SECRET_KEY
     - DISCORD_FEEDBACK_WEBHOOK_URL
+    # Add REDIS_URL here (and to Vault) before setting MCP_ENABLED=true; see docs/ops/mcp.md.
 
 migrations:
   enabled: true

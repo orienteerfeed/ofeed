@@ -240,6 +240,26 @@ const envSchema = z.object({
       }
     }),
   REDIS_URL: z.string().url().optional(),
+
+  // MCP connector (ADR 0034–0037). Off by default; requires REDIS_URL when enabled.
+  MCP_ENABLED: booleanEnv(false),
+  // Canonical protected resource URL; also the access token audience.
+  MCP_RESOURCE_URL: z.string().url().default('http://localhost:3000/mcp'),
+  // OAuth issuer for connector tokens (origin serving /oauth/* and the consent page).
+  OAUTH_ISSUER: z.string().url().default('http://localhost:3000'),
+  // Comma-separated browser origins allowed to call /mcp; requests without Origin are allowed.
+  MCP_ALLOWED_ORIGINS: z.string().default(''),
+  MCP_FEATURE_REGISTRATION: booleanEnv(false),
+  MCP_FEATURE_ORGANIZER_WRITES: booleanEnv(false),
+  MCP_FEATURE_ANALYTICS: booleanEnv(false),
+  MCP_FEATURE_DCR: booleanEnv(true),
+  MCP_FEATURE_CIMD: booleanEnv(true),
+  MCP_TOOL_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(20000),
+  MCP_MAX_RESPONSE_BYTES: z.coerce.number().int().min(4096).max(4194304).default(262144),
+  // Reverse proxies in front of the API whose X-Forwarded-For entries are trusted (0 = none).
+  TRUSTED_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
+  // Trust CF-Connecting-IP only when the origin accepts traffic exclusively from Cloudflare.
+  TRUST_CLOUDFLARE_IP: booleanEnv(false),
   SESSION_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
   MAP_TILE_RATE_LIMIT_WINDOW_MS: z.coerce.number().default(60000),
   MAP_TILE_RATE_LIMIT_MAX: z.coerce.number().default(2000),
@@ -307,6 +327,13 @@ if (env.NODE_ENV === 'production') {
     console.error('Invalid production environment variable: ENCRYPTION_SECRET_KEY must be set.');
     process.exit(1);
   }
+}
+
+// The MCP connector depends on Redis for distributed limits, quotas and revocation
+// propagation (ADR 0037). Without it the connector stays off; the rest of the API runs.
+if (env.MCP_ENABLED && !env.REDIS_URL) {
+  console.error('MCP_ENABLED=true requires REDIS_URL; the MCP connector is disabled.');
+  env.MCP_ENABLED = false;
 }
 
 export default env;

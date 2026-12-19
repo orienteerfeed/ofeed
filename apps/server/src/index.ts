@@ -24,8 +24,24 @@ import { startReactionsCleanup } from './modules/reactions/reactions-cleanup.js'
 import { startRegistrationRefresh } from './modules/registration/registration-refresh.js';
 
 import app from './app.js';
+import { startSharedRedis, stopSharedRedis } from './lib/redis.js';
+import { startMcpPolicySubscription } from './modules/mcp/mcp-policy.service.js';
+import { startMcpUsageWorkers } from './modules/mcp/mcp-usage.service.js';
 
 void startLiveBus(env.REDIS_URL);
+// Shared Redis for MCP limits, quotas and policy invalidation (ADR 0037).
+let stopMcpPolicySubscription: () => void = () => undefined;
+const stopMcpUsageWorkers = env.MCP_ENABLED
+  ? startMcpUsageWorkers(prisma, (error) => logger.error('MCP usage worker failed', { error }))
+  : async () => undefined;
+if (env.MCP_ENABLED && env.REDIS_URL) {
+  startSharedRedis(env.REDIS_URL);
+  void startMcpPolicySubscription()
+    .then((stop) => {
+      stopMcpPolicySubscription = stop;
+    })
+    .catch((error: unknown) => logger.error('Shared Redis start failed', { error }));
+}
 const stopNotificationWorker = startNotificationWorker(prisma, (error) =>
   logger.error('Notification worker failed', { error }),
 );
@@ -92,6 +108,9 @@ const gracefulShutdown = createGracefulShutdown({
     await stopReactionsCleanup();
     await stopRegistrationRefresh();
     await stopEventIntegrations();
+    await stopMcpUsageWorkers();
+    stopMcpPolicySubscription();
+    await stopSharedRedis();
     await disposeGraphQLWebSocket();
   },
   prisma,

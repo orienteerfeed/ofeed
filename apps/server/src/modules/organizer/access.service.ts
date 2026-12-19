@@ -10,7 +10,7 @@ import {
 } from '@repo/event-core';
 import type { AppPrismaClient } from '../../db/prisma-client.js';
 import type { Prisma } from '../../generated/prisma/client.js';
-import { AuthzError, type AuthzAuthContext } from '../../utils/authz.js';
+import { AuthzError, isDelegatedAuth, type AuthzAuthContext } from '../../utils/authz.js';
 
 type Db = AppPrismaClient | Prisma.TransactionClient;
 
@@ -42,12 +42,18 @@ export function requireUserId(auth: AuthzAuthContext | null | undefined): number
   return userId;
 }
 
-async function platformRole(db: Db, userId: number): Promise<'USER' | 'ADMIN'> {
+async function platformRole(
+  db: Db,
+  userId: number,
+  auth: AuthzAuthContext | null | undefined,
+): Promise<'USER' | 'ADMIN'> {
   const user = await db.user.findUnique({
     where: { id: userId },
     select: { role: true, deletedAt: true },
   });
   if (!user || user.deletedAt) throw new AuthzError('User unavailable', 401);
+  // A connected application never acts with platform administration (ADR 0035).
+  if (isDelegatedAuth(auth)) return 'USER';
   return user.role === 'ADMIN' ? 'ADMIN' : 'USER';
 }
 
@@ -95,7 +101,7 @@ export async function loadEventAccess(
 
   const subject: AuthorizationSubject = {
     userId,
-    platformRole: await platformRole(db, userId),
+    platformRole: await platformRole(db, userId, auth),
     organizationRoles,
     eventRoles: { [event.id]: [...eventRoles] },
   };
@@ -157,7 +163,7 @@ export async function loadOrganizationAccess(
   const roles = (organization.members[0]?.roles ?? []).map((role) => role.role as OrganizationRole);
   const subject: AuthorizationSubject = {
     userId,
-    platformRole: await platformRole(db, userId),
+    platformRole: await platformRole(db, userId, auth),
     organizationRoles: { [organization.id]: roles },
     eventRoles: {},
   };

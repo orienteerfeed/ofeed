@@ -8,13 +8,11 @@ type ViewerAuthContext = {
   isAuthenticated: boolean;
   type: 'jwt' | 'eventBasic' | null;
   userId?: number | string;
+  delegation?: unknown;
 };
 
 export type SplitPublicationReason =
-  | 'PUBLISHED'
-  | 'WAITING_FOR_LAST_START'
-  | 'WAITING_FOR_SCHEDULED'
-  | 'DISABLED';
+  'PUBLISHED' | 'WAITING_FOR_LAST_START' | 'WAITING_FOR_SCHEDULED' | 'DISABLED';
 
 export type SplitPublicationStatus = {
   eventId: string;
@@ -68,6 +66,11 @@ async function hasSplitPublicationBypass(
   });
   if (staff > 0) {
     return true;
+  }
+
+  // Connected applications (MCP) never inherit the platform admin bypass.
+  if (auth.delegation) {
+    return false;
   }
 
   const user = await prisma.user.findUnique({

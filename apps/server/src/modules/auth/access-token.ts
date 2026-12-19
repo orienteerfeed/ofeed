@@ -57,7 +57,39 @@ export function createAccessTokenCodec(rawBundle: unknown, issuer: string, audie
   ) {
     throw new Error('Active access signing key does not match its public key');
   }
+  const signPayload = (payload: Record<string, unknown>) => {
+    const input = `${encode({ alg: 'ES256', typ: 'at+jwt', kid: bundle.activeKid })}.${encode(payload)}`;
+    const signature = sign('sha256', Buffer.from(input), {
+      key: privateKey,
+      dsaEncoding: 'ieee-p1363',
+    });
+    return `${input}.${signature.toString('base64url')}`;
+  };
+  /** Verifies format, header and signature only; callers validate the claims. */
+  const verifySignature = (token: string): unknown => {
+    if (token.length > 8192 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))
+      throw new Error('Invalid access token');
+    const [headerPart, body, signature] = token.split('.');
+    const header = z
+      .object({ alg: z.literal('ES256'), typ: z.literal('at+jwt'), kid: z.string() })
+      .parse(JSON.parse(Buffer.from(headerPart!, 'base64url').toString()));
+    const key = publicKeys.get(header.kid);
+    if (
+      !key ||
+      Buffer.from(signature!, 'base64url').length !== 64 ||
+      !verify(
+        'sha256',
+        Buffer.from(`${headerPart}.${body}`),
+        { key, dsaEncoding: 'ieee-p1363' },
+        Buffer.from(signature!, 'base64url'),
+      )
+    )
+      throw new Error('Invalid access signature');
+    return JSON.parse(Buffer.from(body!, 'base64url').toString()) as unknown;
+  };
   return {
+    signPayload,
+    verifySignature,
     sign(userId: number, familyId: string, now = Date.now()) {
       const iat = Math.floor(now / 1000);
       const claims = claimsSchema.parse({
@@ -152,3 +184,12 @@ function getCodec() {
 export const signAccessToken = (userId: number, familyId: string) =>
   getCodec().sign(userId, familyId);
 export const verifyAccessToken = (token: string) => getCodec().verify(token);
+
+/**
+ * Delegated (connector) tokens share the Vault key bundle but carry a different
+ * audience and claim set; `verifyAccessToken` rejects them (no `sid`, other `aud`).
+ */
+export const signDelegatedPayload = (payload: Record<string, unknown>) =>
+  getCodec().signPayload(payload);
+export const verifyDelegatedSignature = (token: string): unknown =>
+  getCodec().verifySignature(token);
