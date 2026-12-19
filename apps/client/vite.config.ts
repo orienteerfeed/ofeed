@@ -8,6 +8,8 @@ import svgr from 'vite-plugin-svgr';
 
 const require = createRequire(import.meta.url);
 const rootPackage = require('../../package.json');
+/** API dev server (apps/server PORT default). Only used by the dev proxy. */
+const DEV_API_TARGET = 'http://localhost:3001';
 
 export default defineConfig({
   define: {
@@ -32,7 +34,11 @@ export default defineConfig({
         navigateFallback: null,
         runtimeCaching: [
           {
-            urlPattern: ({ request }) => request.mode === 'navigate',
+            // OAuth authorize/consent navigations must always reach the network.
+            urlPattern: ({ request, url }) =>
+              request.mode === 'navigate' &&
+              !url.pathname.startsWith('/oauth/') &&
+              !url.pathname.startsWith('/connect/'),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pages',
@@ -98,6 +104,14 @@ export default defineConfig({
     port: 3000,
     strictPort: true,
     open: true,
+    // Mirrors nginx.conf.template: the MCP connector and its OAuth server are
+    // served from the web origin (issuer http://localhost:3000 in development).
+    proxy: Object.fromEntries(
+      ['/mcp', '/oauth/', '/.well-known/oauth-'].map(path => [
+        path,
+        { target: DEV_API_TARGET, changeOrigin: false },
+      ])
+    ),
   },
   build: {
     outDir: 'dist',

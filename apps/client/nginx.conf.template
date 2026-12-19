@@ -43,6 +43,44 @@ server {
     proxy_set_header X-Forwarded-Proto $scheme;
   }
 
+  # MCP connector (Streamable HTTP, stateless JSON responses). Same origin as
+  # the web app so the canonical resource URL is https://<host>/mcp.
+  location = /mcp {
+    proxy_pass ${API_UPSTREAM}/mcp;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_read_timeout 120s;
+    client_max_body_size 1m;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  # OAuth 2.1 endpoints of the connector authorization server
+  # (authorize, token, register, revoke). Never cached.
+  location ^~ /oauth/ {
+    proxy_pass ${API_UPSTREAM}/oauth/;
+    proxy_http_version 1.1;
+    client_max_body_size 64k;
+    add_header Cache-Control "no-store" always;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  # RFC 8414 / RFC 9728 discovery documents. ^~ keeps the static-file regex
+  # location below from answering them out of the SPA bundle.
+  location ^~ /.well-known/oauth- {
+    proxy_pass ${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
   location = /index.html {
     try_files $uri =404;
     add_header Cache-Control "no-cache" always;

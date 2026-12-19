@@ -140,3 +140,18 @@ migrations:
   syncWave: -1
   backoffLimit: 3
   activeDeadlineSeconds: 600
+
+# Prometheus Operator integration. Off by default: enable only where the
+# monitoring.coreos.com CRDs exist. /metrics is served on the API service port.
+monitoring:
+  serviceMonitor:
+    enabled: false
+    interval: 30s
+    scrapeTimeout: 10s
+    labels: {}
+  prometheusRule:
+    enabled: false
+    labels: {}
+    # Thresholds for MCP alerts (see templates/mcp-prometheusrule.yaml).
+    deniedPerSecond: 1
+    rateLimitedPerSecond: 2
