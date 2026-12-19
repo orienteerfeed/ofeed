@@ -40,8 +40,9 @@
 | Metrics, ServiceMonitor, PrometheusRule, Grafana dashboard | done | Off by default |
 | nginx and Vite dev proxy | done | Routing checked with a stub upstream |
 | Docs (spec, ADRs 0034–0037, ops, catalog, security, data protection) | done | |
-| Migration `20261219120000_mcp_connectors` applied to shared DB | blocked | Needs owner approval |
-| End-to-end with a real MCP client, two replicas, Playwright | todo | Needs the migration and Redis |
+| Migration `20261219120000_mcp_connectors` applied to shared DB | done | Owner approved 2026-12-19; `migrate deploy` |
+| End-to-end with the MCP SDK client, two replicas | done | 46/46, test rows removed |
+| Playwright flows, hosted AI assistant session, e2e as integration test | todo | |
 | P1 tool groups (advanced analytics, history, live, fees, start lists, clone) | todo | |
 
 ## Checks (2026-12-19)
@@ -65,6 +66,6 @@
 
 ## Next action
 
-Owner approves applying the migration to the shared MySQL; then run an
-end-to-end session with MCP Inspector against `pnpm dev` and Redis
-(`compose.redis.yaml`), and two-replica limits with `compose.scaled.yaml`.
+Connect a hosted AI assistant through a public tunnel or staging, add Playwright
+flows for consent and approval, and turn the end-to-end run into an opt-in
+integration test on a disposable database. Then P1.

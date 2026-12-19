@@ -203,5 +203,10 @@ Server (Vitest, `apps/server`):
 Client (Vitest, `apps/client/tests`): consent page, approval page, connected
 applications, admin page, scope grouping and i18n coverage, safe redirect.
 
-Not yet automated: end-to-end OAuth with a real MCP client against MariaDB and
-Redis, two-replica limit checks with `compose.scaled.yaml`, Playwright flows.
+End to end (manual run, 2026-12-19, shared local MariaDB and Redis, official
+MCP SDK client, two API processes): 46/46 checks passed; see
+[operations](../ops/mcp.md#verification). The run seeded and removed its own
+tagged rows.
+
+Not yet automated: the end-to-end run as an opt-in integration test against a
+disposable database, Playwright flows, a session with a hosted AI assistant.
