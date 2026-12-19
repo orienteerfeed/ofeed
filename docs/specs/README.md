@@ -94,3 +94,4 @@ superseding an old design, link both records and explain the changed behavior.
 - [Entry price adjustment](entry-price-adjustment.md): owner/admin signed order price correction for on-site orders.
 
 - [Spectator reactions](spectator-reactions.md): eight reactions on result rows with live counts, organizer controls and a 7-day retention window (ADR 0035).
+- [MCP integration](mcp-integration.md): AI connector over MCP with delegated OAuth, publication-aware tools, approvals in OFeed, distributed limits and administration.

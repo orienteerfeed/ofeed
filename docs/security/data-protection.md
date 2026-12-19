@@ -176,3 +176,27 @@ Negative reactions can be hurtful, so organizers control a negative policy per
 event; the default hides them in youth classes. See
 [spectator reactions](../specs/spectator-reactions.md) and
 [ADR 0035](../architecture/adr/0035-spectator-reactions-aggregates-and-pseudonymous-viewers.md).
+
+## AI connector (MCP)
+
+Personal data processed when a user connects an AI assistant
+([spec](../specs/mcp-integration.md)):
+
+| Data | Purpose | Retention | Deleted with account |
+| ---- | ------- | --------- | -------------------- |
+| Grants (user, client, scopes, created, last used, revocation) | Authorization | Until revoked; revoked rows kept for audit | Revoked, refresh tokens and codes deleted |
+| Consent requests, authorization codes, refresh tokens (hashed) | OAuth flow | 10 min / 60 s / 30 days, then purged | Deleted |
+| Entry drafts (contact, competitors, cards) | Prepare an entry | 2 hours | Deleted |
+| Operation proposals (payload, price snapshot, status) | Approval and audit | Pending ones expire after 15 min; decided rows are kept (no purge yet, backlog) | Deleted |
+| Usage records (time, tool, outcome, durations, sizes, estimated tokens, units) | Limits, quotas, abuse detection, capacity | 30 days (configurable 1–365) | Deleted |
+| Daily / monthly aggregates per user | Quotas, admin statistics | 365 days / 24 months | Deleted |
+| Audit (`connector.*`, `mcp.*`) | Accountability | 365 days | Kept as existing audit policy |
+
+- Prompts, tool arguments and tool results are never stored or logged; only
+  sizes are measured. Token counts are estimates.
+- `get_my_profile` never returns email, phone or emergency contact.
+- Data returned to the assistant leaves OFeed and is processed by the
+  assistant's provider under the user's own agreement with that provider. The
+  consent page and the profile tab state what each permission exposes.
+- Legal basis and the privacy notice text for connected assistants must be
+  confirmed by the operator before rollout (open item).
