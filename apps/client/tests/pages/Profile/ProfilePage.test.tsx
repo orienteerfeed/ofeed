@@ -83,6 +83,9 @@ vi.mock('@/components/organisms/LinkedAccounts', () => ({
 vi.mock('@/pages/Profile/AthleteFollows', () => ({
   AthleteFollows: () => <p>athlete-follows</p>,
 }));
+vi.mock('@/pages/Profile/ConnectedApplications', () => ({
+  ConnectedApplications: () => <p>connected-applications</p>,
+}));
 vi.mock('@/pages/Profile/OAuth2CredentialsForm', () => ({
   OAuth2CredentialsCard: () => <p>oauth2</p>,
 }));
@@ -163,7 +166,13 @@ describe('ProfilePage layout', () => {
       within(nav)
         .getAllByRole('tab')
         .map(tab => tab.textContent)
-    ).toEqual(['Profile', 'Following', 'Integrations', 'Security']);
+    ).toEqual([
+      'Profile',
+      'Following',
+      'Integrations',
+      'AI assistants',
+      'Security',
+    ]);
     expect(screen.getByRole('link', { name: 'Notifications' })).toHaveAttribute(
       'href',
       '/notifications'
@@ -179,6 +188,22 @@ describe('ProfilePage layout', () => {
     expect(await screen.findByText('oauth2')).toBeInTheDocument();
     openTab('Following');
     expect(await screen.findByText('athlete-follows')).toBeInTheDocument();
+    openTab('AI assistants');
+    expect(
+      await screen.findByText('connected-applications')
+    ).toBeInTheDocument();
+  });
+
+  it('opens the section named in ?tab= (connector docs deep link)', async () => {
+    window.history.replaceState(null, '', '/profile?tab=assistants');
+    try {
+      await render();
+      expect(
+        await screen.findByText('connected-applications')
+      ).toBeInTheDocument();
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
   });
 });
 

@@ -4960,5 +4960,343 @@
       "ExpiresAt": "Giltig till {{date}}.",
       "Dismiss": "Jag har kopierat länken"
     }
+  },
+  "Connector": {
+    "Common": {
+      "Loading": "Laddar…",
+      "Retry": "Försök igen",
+      "Cancel": "Avbryt",
+      "Verified": "Verifierad",
+      "Unverified": "Ej verifierad",
+      "CanChange": "Kan göra ändringar",
+      "NeedsApproval": "Kräver ditt godkännande",
+      "UnknownClient": "en AI-assistent"
+    },
+    "Groups": {
+      "public": "Offentliga data",
+      "personal": "Ditt konto",
+      "registration": "Anmälningar och betalningar",
+      "organizer": "Tävlingsarrangemang"
+    },
+    "Consent": {
+      "PageTitle": "Anslut en AI-assistent",
+      "Title": "Tillåta {{client}} att komma åt ditt OFeed-konto?",
+      "RedirectHost": "Efter ditt beslut återvänder du till {{host}}.",
+      "UnverifiedWarning": "OFeed har inte verifierat den här appen. Fortsätt bara om du själv startade anslutningen och litar på appen.",
+      "WillBeAbleTo": "Den kommer att kunna:",
+      "New": "Ny",
+      "Guarantee": {
+        "Unpublished": "Den ser bara data som är publicerade eller som du får se i OFeed; dolda resultat och sträcktider förblir dolda.",
+        "Approval": "Anmälningar, avanmälningar och andra bindande steg sker först efter ditt godkännande i OFeed.",
+        "Revoke": "Du kan koppla från den när som helst i din profil under AI-assistenter."
+      },
+      "Allow": "Tillåt {{client}}",
+      "Deny": "Neka",
+      "ErrorTitle": "Anslutningen kan inte fortsätta",
+      "ErrorHint": "Gå tillbaka till din AI-assistent och starta anslutningen igen.",
+      "Errors": {
+        "invalid_request": "Anslutningsbegäran är ogiltig eller ofullständig.",
+        "invalid_client": "Appen är okänd, inaktiverad eller skickade en oregistrerad returadress.",
+        "invalid_scope": "Appen begärde behörigheter som OFeed inte erbjuder.",
+        "unauthorized_client": "Den här appen får inte ansluta.",
+        "access_denied": "Anslutningen nekades.",
+        "server_error": "Något gick fel. Försök igen senare.",
+        "temporarily_unavailable": "AI-anslutningar är tillfälligt otillgängliga.",
+        "CONSENT_NOT_FOUND": "Anslutningsbegäran har gått ut eller redan använts.",
+        "CONSENT_UNAVAILABLE": "AI-anslutningar är för närvarande avstängda.",
+        "CONSENT_SUSPENDED": "AI-anslutningar är spärrade för ditt konto."
+      }
+    },
+    "Approve": {
+      "PageTitle": "Godkänn en begäran",
+      "OrderTitle": "Godkänn anmälan",
+      "CancelTitle": "Godkänn avanmälan",
+      "RequestedBy": "Förberedd av {{client}} för din räkning. Inget händer förrän du godkänner.",
+      "Event": "Tävling",
+      "Contact": "Kontakt",
+      "PaymentMethod": "Betalning",
+      "Expires": "Giltig till",
+      "ItemsCaption": "Löpare i den här anmälan",
+      "Competitor": "Löpare",
+      "Class": "Klass",
+      "Card": "SI-pinne",
+      "NoCard": "Hyrpinne",
+      "Start": "Start",
+      "Fee": "Avgift",
+      "Discount": "Rabatt",
+      "Total": "Totalt",
+      "CancelPaid": "Anmälan är betald ({{amount}}). Återbetalning sker enligt arrangörens villkor.",
+      "CancelUnpaid": "Anmälan är inte betald än. Avanmälan frigör platserna.",
+      "OrderNotice": "Godkännandet skapar en bindande anmälan. OFeed kontrollerar pris och platser igen innan den sparas.",
+      "CancelNotice": "Godkännandet avanmäler hela anmälan.",
+      "ApproveOrder": "Godkänn anmälan ({{amount}})",
+      "ApproveCancel": "Avanmäl",
+      "Reject": "Avvisa",
+      "NotFoundTitle": "Begäran hittades inte",
+      "NotFound": "Begäran finns inte, tillhör ett annat konto eller har tagits bort.",
+      "Status": {
+        "PENDING": "Väntar på dig",
+        "APPROVED": "Godkänd",
+        "EXECUTED": "Klar",
+        "REJECTED": "Avvisad",
+        "EXPIRED": "Utgången",
+        "INVALIDATED": "Inte längre giltig",
+        "FAILED": "Misslyckades"
+      },
+      "Outcome": {
+        "APPROVED": "Godkänd, bearbetas.",
+        "EXECUTED": "Klart. Din AI-assistent kan nu bekräfta resultatet.",
+        "REJECTED": "Du avvisade den här begäran.",
+        "EXPIRED": "Begäran har gått ut. Be din assistent förbereda den igen.",
+        "INVALIDATED": "Begäran är inte längre giltig.",
+        "FAILED": "OFeed kunde inte slutföra begäran."
+      },
+      "Reasons": {
+        "PRICE_CHANGED": "Priset har ändrats sedan den förbereddes.",
+        "GRANT_REVOKED": "Assistenten kopplades från.",
+        "EXPIRED": "Den har gått ut.",
+        "CLASS_FULL": "Klassen är full.",
+        "ENTRY_CLOSED": "Anmälan är stängd.",
+        "INVALID": "Anmälan är inte längre giltig.",
+        "OTHER": "Be din assistent förbereda den igen."
+      },
+      "Errors": {
+        "CONFLICT": "Begäran har redan avgjorts.",
+        "NOT_FOUND": "Begäran finns inte längre.",
+        "UNAUTHENTICATED": "Logga in igen för att besluta.",
+        "OTHER": "Beslutet kunde inte sparas. Försök igen."
+      },
+      "PaymentMethods": {
+        "OFEED_PAYMENT": "Onlinebetalning",
+        "CUSTOM_PAYMENT_LINK": "Betalningslänk",
+        "QR_PAYMENT": "Banköverföring (QR)",
+        "CASH": "Kontant på plats"
+      }
+    },
+    "Profile": {
+      "Tab": "AI-assistenter",
+      "Title": "Anslutna AI-assistenter",
+      "Description": "Appar som du har tillåtit att använda OFeed för din räkning via MCP.",
+      "Empty": "Ingen AI-assistent är ansluten.",
+      "LoadError": "Anslutna assistenter kunde inte laddas.",
+      "ActionError": "Ändringen kunde inte sparas. Försök igen.",
+      "Suspended": "En administratör har spärrat AI-anslutningar för ditt konto.",
+      "DisabledByAdmin": "Inaktiverad av administratör",
+      "Connected": "Ansluten {{date}}",
+      "LastUsed": "senast använd {{date}}",
+      "Never": "aldrig",
+      "Permissions": "Behörigheter",
+      "Revoke": "Koppla från",
+      "RevokeLabel": "Koppla från {{name}}",
+      "RevokeAll": "Koppla från alla",
+      "ConfirmTitle": "Koppla från {{name}}?",
+      "ConfirmAllTitle": "Koppla från alla AI-assistenter?",
+      "ConfirmDescription": "Åtkomsten upphör direkt. Dess väntande begäranden kan inte längre godkännas.",
+      "UsageTitle": "Användning",
+      "UsageDescription": "Användningsenheter för alla dina assistenter. Gränserna nollställs vid midnatt UTC och den första dagen i månaden.",
+      "Today": "I dag",
+      "ThisMonth": "Den här månaden",
+      "SetupTitle": "Så ansluter du",
+      "SetupStep": "Lägg till en anpassad anslutning i din AI-assistent med den här adressen och logga in med OFeed när du blir ombedd:",
+      "Explain": {
+        "Reads": "Den kan läsa publicerade tävlingar och resultat och, om du tillåter det, din profil, dina anmälningar och favoriter.",
+        "Writes": "Den kan bara ändra det du har tillåtit, till exempel favoriter eller anmälningsutkast.",
+        "Approvals": "Bindande anmälningar och avanmälningar väntar alltid på ditt godkännande här i OFeed.",
+        "Unpublished": "Opublicerade tävlingar, dolda resultat och dolda sträcktider är aldrig tillgängliga för den.",
+        "Data": "OFeed sparar bara tekniska användningsposter (inga frågor eller svar) i 30 dagar."
+      },
+      "Docs": "Dokumentation för anslutningen"
+    },
+    "Admin": {
+      "Nav": "AI-anslutning",
+      "Title": "AI-anslutning (MCP)",
+      "Description": "Användning, anslutna appar, verktyg och gränser för MCP-anslutningen.",
+      "Tabs": {
+        "Overview": "Översikt",
+        "Users": "Användare",
+        "Clients": "Appar",
+        "Tools": "Verktyg",
+        "Settings": "Inställningar"
+      },
+      "Range": "Period",
+      "Days_one": "{{count}} dag",
+      "Days_other": "{{count}} dagar",
+      "KillSwitchOn": "Anslutning av",
+      "ReadOnlyOn": "Endast läsning",
+      "ActiveGrants": "Aktiva anslutningar",
+      "ActiveClients": "Aktiva appar",
+      "CallsInRange": "Anrop i perioden",
+      "UnitsHint": "{{units}} användningsenheter",
+      "Last24h": "Anrop senaste 24 h",
+      "FailedHint_one": "{{count}} misslyckat",
+      "FailedHint_other": "{{count}} misslyckade",
+      "DailyCalls": "Anrop per dag",
+      "EstTokensTotal": "Cirka {{tokens}} tokens.",
+      "EstimateNotice": "Tokenantalen är uppskattningar utifrån datastorlek; assistenternas verkliga tokenförbrukning syns inte för OFeed.",
+      "ShowTable": "Visa som tabell",
+      "Day": "Dag",
+      "Calls": "Anrop",
+      "Units": "Enheter",
+      "EstTokens": "Uppsk. tokens",
+      "NoUsage": "Ingen användning under perioden.",
+      "TopUsers": "Mest aktiva användare",
+      "TopClients": "Mest aktiva appar",
+      "Name": "Namn",
+      "LoadError": "Data kunde inte laddas.",
+      "ActionFailed": "Ändringen misslyckades",
+      "SearchUsers": "Sök på namn eller e-post",
+      "Search": "Sök",
+      "NoUsers": "Inga användare med AI-anslutningar.",
+      "Suspended": "Spärrad",
+      "Suspend": "Spärra",
+      "Restore": "Återställ",
+      "MonthUsage": "Den här månaden: {{calls}} anrop, {{units}} enheter",
+      "RevokeAll": "Återkalla alla",
+      "Revoke": "Återkalla",
+      "RevokeAllTitle": "Återkalla alla anslutningar för {{name}}?",
+      "RevokeOneTitle": "Återkalla {{name}}?",
+      "RevokeDescription": "Åtkomsten upphör direkt och väntande godkännanden blir ogiltiga. Åtgärden loggas.",
+      "Client": "App",
+      "Scopes": "Omfång",
+      "LastUsed": "Senast använd",
+      "Actions": "Åtgärder",
+      "NoClients": "Ingen app har registrerats än.",
+      "Registration": "Registrering",
+      "Calls30d": "Anrop (30 d)",
+      "ErrorRate": "Felfrekvens",
+      "Enabled": "Aktiverad",
+      "ToggleClient": "Aktivera {{name}}",
+      "Tool": "Verktyg",
+      "Risk": "Risk",
+      "AvgMs": "Medel ms",
+      "Weight": "Vikt",
+      "PerMinute": "Per minut",
+      "WeightFor": "Vikt för {{name}}",
+      "PerMinuteFor": "Minutgräns för {{name}}",
+      "ToggleTool": "Aktivera {{name}}",
+      "Switches": "Brytare",
+      "SwitchesHint": "Serverns konfiguration är den övre gränsen: en funktion som är avstängd där förblir avstängd.",
+      "Flags": {
+        "enabled": {
+          "Label": "Anslutning aktiverad",
+          "Hint": "Avstängd svarar varje MCP-begäran med 503 (nödbrytare)."
+        },
+        "readOnly": {
+          "Label": "Endast läsning",
+          "Hint": "Döljer och nekar alla verktyg som ändrar data."
+        },
+        "writesEnabled": {
+          "Label": "Personliga ändringar",
+          "Hint": "Favoriter och anmälningsutkast."
+        },
+        "registrationEnabled": {
+          "Label": "Anmälan",
+          "Hint": "Anmälningsutkast, förslag och avanmälningar."
+        },
+        "organizerWritesEnabled": {
+          "Label": "Arrangörsändringar",
+          "Hint": "Förhandsgranska och genomföra ändringar av tävlingsuppgifter."
+        },
+        "analyticsEnabled": {
+          "Label": "Analys",
+          "Hint": "Sträcktidsjämförelse och prestationsanalys."
+        }
+      },
+      "LimitsTitle": "Gränser och lagring",
+      "LimitsHint": "Lämna ett fält tomt för att behålla nuvarande värde (visas som platshållare).",
+      "Limits": {
+        "globalPerMinute": "Alla anrop / min",
+        "userPerMinute": "Per användare / min",
+        "grantPerMinute": "Per anslutning / min",
+        "clientPerMinute": "Per app / min",
+        "ipPerMinute": "Per IP / min",
+        "analyticsPerUserPerMinute": "Analys per användare / min",
+        "writesPerUserPerMinute": "Skrivningar per användare / min",
+        "concurrencyPerUser": "Samtidiga anrop per användare",
+        "dailyUnits": "Dagliga enheter per användare",
+        "monthlyUnits": "Månatliga enheter per användare",
+        "fallbackUserPerMinute": "Per användare / min utan Redis"
+      },
+      "RetentionTitle": "Lagring",
+      "Retention": {
+        "usageRecordDays": "Användningsposter (dagar)",
+        "dailyAggregateDays": "Dagliga aggregat (dagar)",
+        "monthlyAggregateMonths": "Månatliga aggregat (månader)",
+        "auditDays": "Granskningslogg (dagar)"
+      },
+      "InvalidLimits": "Vissa värden ligger utanför tillåtet intervall.",
+      "Save": "Spara",
+      "Saved": "Sparat"
+    },
+    "Scopes": {
+      "profile_read": {
+        "Title": "Din grundprofil",
+        "Description": "Namn, klubb, land och föredraget språk. Aldrig din e-post, telefon eller nödkontakt."
+      },
+      "events_read": {
+        "Title": "Publicerade tävlingar",
+        "Description": "Söka tävlingar och läsa deras information, klasser och publicerade startlistor."
+      },
+      "results_read": {
+        "Title": "Publicerade resultat",
+        "Description": "Läsa resultat och publicerade sträcktider enligt varje klass resultatläge."
+      },
+      "analytics_read": {
+        "Title": "Prestationsanalys",
+        "Description": "Jämföra löpare och analysera sträcktider där de är publicerade."
+      },
+      "personal_read": {
+        "Title": "Din aktivitet",
+        "Description": "Dina kommande tävlingar och favoritlöpare."
+      },
+      "personal_write": {
+        "Title": "Hantera favoriter",
+        "Description": "Lägga till eller ta bort favoritlöpare."
+      },
+      "entries_read": {
+        "Title": "Dina anmälningar",
+        "Description": "Läsa dina anmälningar, deras status och betalningsstatus."
+      },
+      "entries_write": {
+        "Title": "Förbereda anmälningar",
+        "Description": "Förbereda anmälningsutkast och föreslå dem. Du godkänner varje bindande anmälan i OFeed."
+      },
+      "entries_cancel": {
+        "Title": "Begära avanmälan",
+        "Description": "Föreslå avanmälan av dina anmälningar. Du godkänner varje avanmälan i OFeed."
+      },
+      "payments_read": {
+        "Title": "Betalningsinstruktioner",
+        "Description": "Läsa betalningsinstruktioner (belopp, konto, referens, QR) för dina anmälningar."
+      },
+      "organizer_read": {
+        "Title": "Tävlingar du arrangerar",
+        "Description": "Läsa inställningar, beredskap och publiceringsstatus för dina tävlingar enligt din roll."
+      },
+      "events_write": {
+        "Title": "Redigera tävlingsuppgifter",
+        "Description": "Förhandsgranska och genomföra ändringar av beskrivande uppgifter (namn, arrangör, plats) enligt din roll."
+      },
+      "classes_write": {
+        "Title": "Redigera klasser",
+        "Description": "Reserverat för en senare version."
+      },
+      "courses_write": {
+        "Title": "Redigera banor",
+        "Description": "Reserverat för en senare version."
+      },
+      "organizer_entries_read": {
+        "Title": "Anmälningslistor för arrangörer",
+        "Description": "Reserverat för en senare version."
+      },
+      "organizer_startlists_write": {
+        "Title": "Startlisteändringar",
+        "Description": "Reserverat för en senare version."
+      },
+      "organizer_operations_read": {
+        "Title": "Drift under tävlingsdagen",
+        "Description": "Reserverat för en senare version."
+      }
+    }
   }
 }
