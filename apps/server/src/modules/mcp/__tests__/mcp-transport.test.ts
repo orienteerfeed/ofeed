@@ -201,6 +201,15 @@ describe('/mcp transport security', () => {
     expect(usage.some((record) => record.outcome === 'rate_limited')).toBe(true);
   });
 
+  it('applies an administrator limit override for the application', async () => {
+    const { router, token, db } = setup();
+    db.rows('connectorClient')[0]!.limitOverrides = { clientPerMinute: 1 };
+    resetGrantCaches();
+    expect((await rpc(router, 'tools/list', {}, bearer(token))).status).toBe(200);
+    const limited = await rpc(router, 'tools/list', {}, bearer(token));
+    expect(limited.status).toBe(429);
+  });
+
   it('is stateless: GET and DELETE are 405', async () => {
     const { router } = setup();
     expect((await router.request('/mcp', { method: 'GET' })).status).toBe(405);
