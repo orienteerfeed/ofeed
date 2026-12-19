@@ -552,7 +552,7 @@ export async function processMopDocument(
 
   return eventPunchTransaction(prisma, eventId, async (tx) => {
     // Re-checked inside the transaction: the source may change meanwhile.
-    await requireDataChannel(tx, eventId, 'MEOS_MOP');
+    await requireDataChannel(tx, eventId, 'MEOS_MOP', 'INTEGRATION');
     const orgIdMap = await loadExistingOrgIdMap(tx, eventId);
     const classIdMap = await loadExistingClassIdMap(tx, eventId);
     const updatedClassIds = new Set<number>();

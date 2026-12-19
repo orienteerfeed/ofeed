@@ -2,6 +2,7 @@ import {
   DataSourceMismatchError,
   assertChannelAllowed,
   checkExternalIdWrite,
+  type ChannelOrigin,
   externalIdWriteMessage,
   normalizeExternalId,
   type DataChannel,
@@ -20,31 +21,44 @@ export const IOF_DATA_PAYLOADS = ['StartList', 'ResultList'] as const;
 
 /**
  * Refuses an import channel that is not the event's data source (ADR 0022)
- * with `409 DATA_SOURCE_MISMATCH`. Unknown events pass: the caller reports
- * them in its own way.
+ * with `409 DATA_SOURCE_MISMATCH`, and a manual upload to a source whose data
+ * arrive only from its software with `409 DATA_SOURCE_INTEGRATION_ONLY`.
+ * Unknown events pass: the caller reports them in its own way.
  */
 export async function requireDataChannel(
   db: Db,
   eventId: string,
   channel: DataChannel,
+  origin: ChannelOrigin,
 ): Promise<void> {
   const event = await db.event.findUnique({ where: { id: eventId }, select: { dataSource: true } });
-  assertDataChannel(event?.dataSource ?? null, channel);
+  assertDataChannel(event?.dataSource ?? null, channel, origin);
 }
 
 /** Synchronous variant for callers that already loaded `Event.dataSource`. */
 export function assertDataChannel(
   source: EventDataSource | null | undefined,
   channel: DataChannel,
+  origin: ChannelOrigin,
 ): void {
   try {
-    assertChannelAllowed(source ?? null, channel);
+    assertChannelAllowed(source ?? null, channel, origin);
   } catch (error) {
     if (error instanceof DataSourceMismatchError) {
       throw new ConflictError(error.message, error.code);
     }
     throw error;
   }
+}
+
+/**
+ * Who sends an upload, from how the request was authenticated (ADR 0022,
+ * amendment 2026-12-19). The event password is the credential of the timing
+ * software; a JWT belongs to a signed-in person. Headers, the IOF `creator`
+ * or the user agent are never trusted for this.
+ */
+export function channelOriginOf(auth: { type?: string | null } | null | undefined): ChannelOrigin {
+  return auth?.type === 'eventBasic' ? 'INTEGRATION' : 'USER';
 }
 
 /** What the event already holds from each import channel. */

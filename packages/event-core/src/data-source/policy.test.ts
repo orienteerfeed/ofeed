@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   assertChannelAllowed,
   canPublishLiveResults,
+  CHANNEL_ORIGINS,
+  channelRefusal,
   checkExternalIdWrite,
   DATA_CHANNELS,
   DataSourceMismatchError,
@@ -24,7 +26,7 @@ describe('isChannelAllowed', () => {
     const allowed = Object.fromEntries(
       EVENT_DATA_SOURCES.map(source => [
         source,
-        DATA_CHANNELS.filter(channel => isChannelAllowed(source, channel)),
+        DATA_CHANNELS.filter(channel => isChannelAllowed(source, channel, 'INTEGRATION')),
       ])
     );
     expect(allowed).toEqual({
@@ -36,31 +38,64 @@ describe('isChannelAllowed', () => {
     });
   });
 
+  it('accepts manual uploads only where the source allows a person to send its data', () => {
+    const allowed = Object.fromEntries(
+      [...EVENT_DATA_SOURCES, null].map(source => [
+        String(source),
+        DATA_CHANNELS.filter(channel => isChannelAllowed(source, channel, 'USER')),
+      ])
+    );
+    expect(allowed).toEqual({
+      OFEED: [],
+      ORIS: ['ORIS_SYNC'],
+      QUICKEVENT: [],
+      MEOS: [],
+      IOF_XML: ['IOF_XML_UPLOAD'],
+      null: ['IOF_XML_UPLOAD', 'MEOS_MOP'],
+    });
+  });
+
   it('keeps the pre-existing channels open for events without a configured source', () => {
-    expect(isChannelAllowed(null, 'IOF_XML_UPLOAD')).toBe(true);
-    expect(isChannelAllowed(null, 'MEOS_MOP')).toBe(true);
-    expect(() => assertChannelAllowed(null, 'MEOS_MOP')).not.toThrow();
+    for (const origin of CHANNEL_ORIGINS) {
+      expect(isChannelAllowed(null, 'IOF_XML_UPLOAD', origin)).toBe(true);
+      expect(isChannelAllowed(null, 'MEOS_MOP', origin)).toBe(true);
+    }
+    expect(() => assertChannelAllowed(null, 'MEOS_MOP', 'INTEGRATION')).not.toThrow();
   });
 
   it('opens the ORIS synchronization only for source ORIS', () => {
-    expect(isChannelAllowed(null, 'ORIS_SYNC')).toBe(false);
-    expect(() => assertChannelAllowed(null, 'ORIS_SYNC')).toThrow(
+    expect(isChannelAllowed(null, 'ORIS_SYNC', 'USER')).toBe(false);
+    expect(() => assertChannelAllowed(null, 'ORIS_SYNC', 'USER')).toThrow(
       /no data source; ORIS synchronization needs it chosen explicitly/
     );
   });
 
   it('explains the refusal to API clients', () => {
-    expect(() => assertChannelAllowed('QUICKEVENT', 'ORIS_SYNC')).toThrow(DataSourceMismatchError);
-    try {
-      assertChannelAllowed('ORIS', 'IOF_XML_UPLOAD');
-    } catch (error) {
-      expect(error).toMatchObject({
+    expect(() => assertChannelAllowed('QUICKEVENT', 'ORIS_SYNC', 'USER')).toThrow(
+      DataSourceMismatchError
+    );
+    expect(() => assertChannelAllowed('ORIS', 'IOF_XML_UPLOAD', 'USER')).toThrow(
+      expect.objectContaining({
         code: 'DATA_SOURCE_MISMATCH',
         source: 'ORIS',
         channel: 'IOF_XML_UPLOAD',
-      });
-      expect((error as Error).message).toMatch(/from ORIS; IOF XML start and result lists/);
-    }
+        message: expect.stringMatching(/from ORIS; IOF XML start and result lists/),
+      })
+    );
+  });
+
+  it('refuses a manual upload to a QuickEvent event with its own code', () => {
+    expect(channelRefusal('QUICKEVENT', 'IOF_XML_UPLOAD', 'USER')).toBe(
+      'DATA_SOURCE_INTEGRATION_ONLY'
+    );
+    expect(() => assertChannelAllowed('QUICKEVENT', 'IOF_XML_UPLOAD', 'USER')).toThrow(
+      expect.objectContaining({
+        code: 'DATA_SOURCE_INTEGRATION_ONLY',
+        message: expect.stringMatching(/managed in QuickEvent.*only through the QuickEvent connection/),
+      })
+    );
+    // A foreign channel stays a mismatch, whoever sends it.
+    expect(channelRefusal('QUICKEVENT', 'MEOS_MOP', 'USER')).toBe('DATA_SOURCE_MISMATCH');
   });
 });
 

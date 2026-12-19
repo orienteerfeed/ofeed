@@ -1,3 +1,4 @@
+import { sourceCapabilities } from '@repo/event-core';
 import { classCreateInputSchema, classUpdateInputSchema, isMoneyAmount } from '@repo/shared';
 import { z } from 'zod';
 
@@ -41,7 +42,7 @@ async function reserveClassName(
     where: { id: eventId },
     select: { dataSource: true, classes: { select: { id: true, name: true } } },
   });
-  if (event?.dataSource !== 'OFEED') {
+  if (!event || !sourceCapabilities(event.dataSource).manageClassesInOfeed) {
     throw new ConflictError(
       'Classes can be created and renamed only in events with the data source OFeed.',
       'DATA_SOURCE_MISMATCH',

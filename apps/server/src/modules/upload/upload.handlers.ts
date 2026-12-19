@@ -22,7 +22,11 @@ import { calculateCzechRankingPointsForEvent } from '../../utils/czech-ranking.j
 import { error, success, validation } from '../../utils/responseApi.js';
 import { publishUpdatedClasses } from '../competitor/competitor-change.service.js';
 import { detectCompetitorChanges } from '../competitor/competitor-change.helpers.js';
-import { assertDataChannel, IOF_DATA_PAYLOADS } from '../event/data-source.guard.js';
+import {
+  assertDataChannel,
+  channelOriginOf,
+  IOF_DATA_PAYLOADS,
+} from '../event/data-source.guard.js';
 import { upsertOrganisation } from '../event/organisation.helpers.js';
 import { getEventFilesStatus, importCourseDataXml } from '../course/index.js';
 import type { EventFilesStatus } from '../course/index.js';
@@ -1149,18 +1153,21 @@ async function noteSuccessfulApplicationUpload(
 
 /**
  * The refusal for payloads that write classes, competitors or results when
- * IOF XML is not the event's data source (ADR 0022), or null.
+ * IOF XML is not the event's data source (ADR 0022), or when a signed-in
+ * person uploads them to an event whose software sends them itself
+ * (QuickEvent: `DATA_SOURCE_INTEGRATION_ONLY`), or null.
  */
 function dataSourceRefusal(
   dataSource: Parameters<typeof assertDataChannel>[0],
   payloadTypes: readonly (string | null)[],
+  origin: Parameters<typeof assertDataChannel>[2],
 ): { message: string; errorCode: string } | null {
   const writesData = payloadTypes.some(
     (type) => type !== null && (IOF_DATA_PAYLOADS as readonly string[]).includes(type),
   );
   if (!writesData) return null;
   try {
-    assertDataChannel(dataSource, 'IOF_XML_UPLOAD');
+    assertDataChannel(dataSource, 'IOF_XML_UPLOAD', origin);
     return null;
   } catch (cause) {
     if (cause instanceof ConflictError) {
@@ -1285,7 +1292,14 @@ async function handleIofXmlUpload(
   const detectedPayloadType = detectXmlRootElement(xmlBuffer);
   // ADR 0022: start and result lists are accepted only when IOF XML is the
   // event's data source (or none is set). Course data have their own lock.
-  const refusal = dataSourceRefusal(dbResponseEvent.dataSource, [detectedPayloadType]);
+  // The origin comes from the authentication only: the event password is the
+  // timing software's credential, a JWT is a person uploading by hand.
+  const channelOrigin = channelOriginOf(c.get('authContext'));
+  const refusal = dataSourceRefusal(
+    dbResponseEvent.dataSource,
+    [detectedPayloadType],
+    channelOrigin,
+  );
   if (refusal) {
     logUploadEvent(c, 'warn', 'IOF upload refused by the event data source', {
       ...uploadDetails,
@@ -1349,6 +1363,7 @@ async function handleIofXmlUpload(
   const typeRefusal = dataSourceRefusal(
     dbResponseEvent.dataSource,
     iofXmlType.map((type) => type.jsonKey),
+    channelOrigin,
   );
   if (typeRefusal) {
     logUploadEvent(c, 'warn', 'IOF upload refused by the event data source', {
@@ -1412,6 +1427,29 @@ async function handleIofXmlUpload(
       });
       return c.json(validation(message, 422), 422);
     }
+  }
+
+  // The source may have changed while the document was parsed: read it again
+  // right before writing. The writes are not one transaction (large lists),
+  // so a change committed during them is not caught; see ADR 0022.
+  const latestSource = await prisma.event.findUnique({
+    where: { id: eventId },
+    select: { dataSource: true },
+  });
+  const lateRefusal = dataSourceRefusal(
+    latestSource?.dataSource ?? null,
+    iofXmlType.map((type) => type.jsonKey),
+    channelOrigin,
+  );
+  if (lateRefusal) {
+    logUploadEvent(c, 'warn', 'IOF upload refused by the event data source', {
+      ...uploadDetails,
+      success: false,
+      stage: 'data-source-recheck',
+      statusCode: 409,
+      dataSource: latestSource?.dataSource ?? null,
+    });
+    return c.json(error(lateRefusal.message, 409, lateRefusal.errorCode), 409);
   }
 
   let dbClassLists;

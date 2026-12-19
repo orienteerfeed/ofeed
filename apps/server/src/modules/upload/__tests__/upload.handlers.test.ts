@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Sex } from '../../../generated/prisma/enums.js';
 import { inferClassSex } from '../upload.iof.helpers.js';
 import { parseClassStartExtension, parseXmlForTesting } from '../upload.handlers.js';
+import { channelOriginOf } from '../../event/data-source.guard.js';
 
 const {
   checkXmlType,
@@ -56,24 +57,49 @@ describe('upload.handlers testing helpers', () => {
 describe('dataSourceRefusal (ADR 0022)', () => {
   const { dataSourceRefusal } = parseXmlForTesting;
 
-  it('accepts start and result lists from QuickEvent, IOF XML or an unconfigured event', () => {
+  it('accepts start and result lists from the integration of QuickEvent, IOF XML or an unconfigured event', () => {
     for (const source of ['QUICKEVENT', 'IOF_XML', null] as const) {
-      expect(dataSourceRefusal(source, ['StartList', 'ResultList'])).toBeNull();
+      expect(dataSourceRefusal(source, ['StartList', 'ResultList'], 'INTEGRATION')).toBeNull();
     }
+  });
+
+  it('accepts manual uploads only for other IOF XML software or an unconfigured event', () => {
+    for (const source of ['IOF_XML', null] as const) {
+      expect(dataSourceRefusal(source, ['StartList', 'ResultList'], 'USER')).toBeNull();
+    }
+  });
+
+  it('refuses a manual start or result list for a QuickEvent event', () => {
+    const refusal = dataSourceRefusal('QUICKEVENT', ['ResultList'], 'USER');
+    expect(refusal).toMatchObject({ errorCode: 'DATA_SOURCE_INTEGRATION_ONLY' });
+    expect(refusal?.message).toMatch(/only through the QuickEvent connection/);
+    expect(dataSourceRefusal('QUICKEVENT', ['StartList'], 'USER')).not.toBeNull();
   });
 
   it('refuses start and result lists when another system owns the event data', () => {
     for (const source of ['ORIS', 'MEOS', 'OFEED'] as const) {
-      expect(dataSourceRefusal(source, ['ResultList'])).toMatchObject({
-        errorCode: 'DATA_SOURCE_MISMATCH',
-      });
+      for (const origin of ['INTEGRATION', 'USER'] as const) {
+        expect(dataSourceRefusal(source, ['ResultList'], origin)).toMatchObject({
+          errorCode: 'DATA_SOURCE_MISMATCH',
+        });
+      }
     }
-    expect(dataSourceRefusal('ORIS', ['StartList'])?.message).toMatch(/from ORIS/);
+    expect(dataSourceRefusal('ORIS', ['StartList'], 'USER')?.message).toMatch(/from ORIS/);
   });
 
   it('leaves course data to the course source lock', () => {
-    expect(dataSourceRefusal('ORIS', ['CourseData'])).toBeNull();
-    expect(dataSourceRefusal('MEOS', [null])).toBeNull();
+    expect(dataSourceRefusal('ORIS', ['CourseData'], 'USER')).toBeNull();
+    expect(dataSourceRefusal('QUICKEVENT', ['CourseData'], 'USER')).toBeNull();
+    expect(dataSourceRefusal('MEOS', [null], 'USER')).toBeNull();
+  });
+});
+
+describe('channelOriginOf', () => {
+  it('trusts only the authentication type', () => {
+    expect(channelOriginOf({ type: 'eventBasic' })).toBe('INTEGRATION');
+    expect(channelOriginOf({ type: 'jwt' })).toBe('USER');
+    expect(channelOriginOf(null)).toBe('USER');
+    expect(channelOriginOf(undefined)).toBe('USER');
   });
 });
 

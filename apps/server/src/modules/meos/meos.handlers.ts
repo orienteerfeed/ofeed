@@ -256,7 +256,7 @@ export function registerMeosHandler(router: AppOpenAPI): void {
 
     // ADR 0022: MeOS data are accepted only when MeOS is the event's data
     // source (or none is set). MOP has no message field: refuse with ERROR.
-    if (!isChannelAllowed(dataSource ?? null, 'MEOS_MOP')) {
+    if (!isChannelAllowed(dataSource ?? null, 'MEOS_MOP', 'INTEGRATION')) {
       logger.warn('MeOS MOP upload: refused, MeOS is not the event data source', {
         eventId,
         meosCompetitionId,

@@ -157,7 +157,7 @@ async function loadOrisEvent(db: Tx, eventId: string) {
     throw new ValidationError('The event is not linked to an ORIS event.');
   }
   // ADR 0022: e.g. QuickEvent events take ORIS entries through QuickEvent.
-  assertDataChannel(event.dataSource, 'ORIS_SYNC');
+  assertDataChannel(event.dataSource, 'ORIS_SYNC', 'USER');
   return event.externalEventId.trim();
 }
 
@@ -1152,7 +1152,7 @@ export async function applyExternalSync(
     async (tx) => {
       // Serialize synchronizations of one event.
       await tx.$queryRaw`SELECT id FROM Event WHERE id = ${eventId} FOR UPDATE`;
-      await requireDataChannel(tx, eventId, 'ORIS_SYNC');
+      await requireDataChannel(tx, eventId, 'ORIS_SYNC', 'USER');
       const preview = await buildPreview(tx, eventId, snapshot, input.mode, input.resolutions);
       if (preview.planHash !== input.planHash) throw new SyncPlanChangedError(preview);
       const usedClassExternalIds = new Set(

@@ -4,6 +4,7 @@
  * concerns, so a replaced unit can be set while the event is running.
  */
 
+import { sourceCapabilities } from '@repo/event-core';
 import {
   CONTROL_CODE_PATTERN,
   controlCreateInputSchema,
@@ -149,7 +150,7 @@ async function edit(
       where: { id: eventId },
       select: { dataSource: true },
     });
-    if (event?.dataSource !== 'OFEED') {
+    if (!event || !sourceCapabilities(event.dataSource).manageCoursesInOfeed) {
       throw new ConflictError(
         'Courses and controls can be edited only in events with the data source OFeed.',
         'DATA_SOURCE_MISMATCH',

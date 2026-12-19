@@ -33,13 +33,53 @@ export const SOURCE_CHANNEL: Readonly<Record<EventDataSource, DataChannel | null
 export const OPT_IN_CHANNELS: ReadonlySet<DataChannel> = new Set<DataChannel>(['ORIS_SYNC']);
 
 /**
- * Whether the channel may write the event's data. An event without a
- * configured source (`null`) accepts the channels that existed before
- * ADR 0022 (IOF XML, MeOS), but not the opt-in ORIS synchronization.
+ * Who sends the data through a channel, taken from how the request was
+ * authenticated, never from what it claims: `INTEGRATION` is the event
+ * credential the timing software uses (event password, MeOS binding),
+ * `USER` is a signed-in person (web upload, ORIS synchronization).
  */
-export function isChannelAllowed(source: EventDataSource | null, channel: DataChannel): boolean {
-  if (source === null) return !OPT_IN_CHANNELS.has(channel);
-  return SOURCE_CHANNEL[source] === channel;
+export const CHANNEL_ORIGINS = ['INTEGRATION', 'USER'] as const;
+export type ChannelOrigin = (typeof CHANNEL_ORIGINS)[number];
+
+/**
+ * Sources whose data arrive only from their software. A person cannot upload
+ * the same documents by hand, although the format is the same: QuickEvent
+ * events would otherwise get start and result lists that QuickEvent does not
+ * know (ADR 0022, amendment 2026-12-19).
+ */
+export const INTEGRATION_ONLY_SOURCES: ReadonlySet<EventDataSource> = new Set<EventDataSource>([
+  'QUICKEVENT',
+  'MEOS',
+]);
+
+export type ChannelRefusal = 'DATA_SOURCE_MISMATCH' | 'DATA_SOURCE_INTEGRATION_ONLY';
+
+/**
+ * Why the channel may not write the event's data, or null when it may. An
+ * event without a configured source (`null`) accepts the channels that
+ * existed before ADR 0022 (IOF XML, MeOS) from any origin, but not the opt-in
+ * ORIS synchronization.
+ */
+export function channelRefusal(
+  source: EventDataSource | null,
+  channel: DataChannel,
+  origin: ChannelOrigin
+): ChannelRefusal | null {
+  if (source === null) return OPT_IN_CHANNELS.has(channel) ? 'DATA_SOURCE_MISMATCH' : null;
+  if (SOURCE_CHANNEL[source] !== channel) return 'DATA_SOURCE_MISMATCH';
+  if (origin === 'USER' && INTEGRATION_ONLY_SOURCES.has(source)) {
+    return 'DATA_SOURCE_INTEGRATION_ONLY';
+  }
+  return null;
+}
+
+/** Whether the channel may write the event's data (see `channelRefusal`). */
+export function isChannelAllowed(
+  source: EventDataSource | null,
+  channel: DataChannel,
+  origin: ChannelOrigin
+): boolean {
+  return channelRefusal(source, channel, origin) === null;
 }
 
 /**
@@ -105,12 +145,16 @@ export function startListBlock(evidence: StartListEvidence): StartListBlock | nu
 }
 
 export class DataSourceMismatchError extends Error {
-  readonly code = 'DATA_SOURCE_MISMATCH';
   constructor(
     readonly source: EventDataSource | null,
-    readonly channel: DataChannel
+    readonly channel: DataChannel,
+    readonly code: ChannelRefusal = 'DATA_SOURCE_MISMATCH'
   ) {
-    super(dataSourceMismatchMessage(source, channel));
+    super(
+      code === 'DATA_SOURCE_INTEGRATION_ONLY' && source !== null
+        ? integrationOnlyMessage(source)
+        : dataSourceMismatchMessage(source, channel)
+    );
     this.name = 'DataSourceMismatchError';
   }
 }
@@ -147,10 +191,24 @@ export function dataSourceMismatchMessage(
   );
 }
 
+/** English message for a manual upload to an integration-only source. */
+export function integrationOnlyMessage(source: EventDataSource): string {
+  return (
+    `The event is managed in ${SOURCE_LABEL[source]}; its start lists and results arrive ` +
+    `only through the ${SOURCE_LABEL[source]} connection. Make changes in ` +
+    `${SOURCE_LABEL[source]} and let it send them to OFeed.`
+  );
+}
+
 /** Throws DataSourceMismatchError when the channel may not write the event. */
-export function assertChannelAllowed(source: EventDataSource | null, channel: DataChannel): void {
-  if (!isChannelAllowed(source, channel)) {
-    throw new DataSourceMismatchError(source, channel);
+export function assertChannelAllowed(
+  source: EventDataSource | null,
+  channel: DataChannel,
+  origin: ChannelOrigin
+): void {
+  const refusal = channelRefusal(source, channel, origin);
+  if (refusal !== null) {
+    throw new DataSourceMismatchError(source, channel, refusal);
   }
 }
 
