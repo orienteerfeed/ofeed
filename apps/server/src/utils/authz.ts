@@ -1,11 +1,27 @@
 import type { Prisma } from '../generated/prisma/client.js';
 
+/**
+ * Present when a third-party application acts for the user (MCP connector).
+ * A delegated principal never inherits platform administration (ADR 0035).
+ */
+export type AuthDelegation = {
+  channel: 'mcp';
+  clientId: string;
+  grantId: string;
+  scopes: readonly string[];
+};
+
 export type AuthzAuthContext = {
   isAuthenticated: boolean;
   type?: 'jwt' | 'eventBasic' | null;
   userId?: number | string;
   eventId?: string;
+  delegation?: AuthDelegation;
 };
+
+export function isDelegatedAuth(auth: AuthzAuthContext | null | undefined): boolean {
+  return Boolean(auth && auth.isAuthenticated && auth.delegation);
+}
 
 type AuthzPrismaClient = {
   user: {
@@ -109,9 +125,11 @@ async function resolveAuthenticatedUserRole(
     select: { role: true },
   });
 
+  const role = user?.role ?? null;
   return {
     userId,
-    role: user?.role ?? null,
+    // Delegated principals act as ordinary users even when the account is an admin.
+    role: role !== null && isDelegatedAuth(auth) ? 'USER' : role,
   };
 }
 

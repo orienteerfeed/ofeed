@@ -229,6 +229,10 @@ model User {
   eventMemberships         EventMember[]             @relation("EventMemberUser")
   // Per-status bank payment push switches, e.g. {"UNMATCHED": false}; missing keys are on.
   bankPushStatuses         Json?
+  connectorGrants          ConnectorGrant[]
+  mcpPolicy                McpUserPolicy?
+  entryDrafts              EntryDraft[]
+  mcpProposals             McpOperationProposal[]
 }
 
 enum NotificationKind {
@@ -444,6 +448,7 @@ model Event {
   externalRecordLinks          ExternalRecordLink[]
   externalSyncRuns             ExternalSyncRun[]
   integrations                 EventIntegration[]
+  entryDrafts                  EntryDraft[]
 
   controls   Control[]
   courses    Course[]
@@ -2253,4 +2258,278 @@ model CashdeskSession {
 
   @@unique([eventId, clientId])
   @@index([eventId, deviceId])
+}
+
+// ---------------------------------------------------------------------------
+// Delegated connectors (MCP) — ADR 0035 / 0036 / 0037.
+// Separate from the legacy client_credentials OAuth* tables on purpose:
+// public clients, PKCE, resource-bound grants, hashed codes and tokens.
+// ---------------------------------------------------------------------------
+
+enum ConnectorClientRegistration {
+  CIMD
+  DCR
+  PRE
+}
+
+model ConnectorClient {
+  id                String                      @id @default(cuid())
+  // CIMD: the https metadata URL; DCR/PRE: a generated opaque id.
+  clientId          String                      @unique @db.VarChar(512)
+  registrationType  ConnectorClientRegistration
+  name              String                      @db.VarChar(191)
+  clientUri         String?                     @db.VarChar(512)
+  logoUri           String?                     @db.VarChar(512)
+  redirectUris      Json
+  softwareId        String?                     @db.VarChar(191)
+  metadataFetchedAt DateTime?                   @db.DateTime(3)
+  disabledAt        DateTime?                   @db.DateTime(3)
+  disabledReason    String?                     @db.VarChar(255)
+  // Optional per-client limit overrides, e.g. {"requestsPerMinute": 20}.
+  limitOverrides    Json?
+  createdAt         DateTime                    @default(now()) @db.DateTime(3)
+  updatedAt         DateTime                    @updatedAt @db.DateTime(3)
+  lastUsedAt        DateTime?                   @db.DateTime(3)
+  authRequests      ConnectorAuthRequest[]
+  grants            ConnectorGrant[]
+
+  @@index([registrationType, createdAt], map: "ConnectorClient_type_created_idx")
+}
+
+model ConnectorAuthRequest {
+  id            String          @id @db.Char(36)
+  clientRowId   String
+  client        ConnectorClient @relation(fields: [clientRowId], references: [id], onDelete: Cascade)
+  redirectUri   String          @db.VarChar(1024)
+  scopes        String          @db.VarChar(1024)
+  state         String?         @db.VarChar(512)
+  codeChallenge String          @db.VarChar(128)
+  resource      String          @db.VarChar(512)
+  createdAt     DateTime        @default(now()) @db.DateTime(3)
+  expiresAt     DateTime        @db.DateTime(3)
+  consumedAt    DateTime?       @db.DateTime(3)
+
+  @@index([expiresAt], map: "ConnectorAuthRequest_expires_idx")
+}
+
+model ConnectorGrant {
+  id               String                  @id @default(cuid())
+  userId           Int                     @db.UnsignedInt
+  user             User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientRowId      String
+  client           ConnectorClient         @relation(fields: [clientRowId], references: [id], onDelete: Cascade)
+  scopes           String                  @db.VarChar(1024)
+  resource         String                  @db.VarChar(512)
+  createdAt        DateTime                @default(now()) @db.DateTime(3)
+  updatedAt        DateTime                @updatedAt @db.DateTime(3)
+  lastUsedAt       DateTime?               @db.DateTime(3)
+  revokedAt        DateTime?               @db.DateTime(3)
+  // USER | ADMIN | SYSTEM — who revoked; reason is a short code, never free text from clients.
+  revokedBy        String?                 @db.VarChar(16)
+  revocationReason String?                 @db.VarChar(64)
+  authCodes        ConnectorAuthCode[]
+  refreshTokens    ConnectorRefreshToken[]
+
+  @@index([userId, revokedAt], map: "ConnectorGrant_user_active_idx")
+  @@index([clientRowId, revokedAt], map: "ConnectorGrant_client_active_idx")
+}
+
+model ConnectorAuthCode {
+  id            String         @id @default(cuid())
+  codeHash      String         @unique @db.Char(64)
+  grantId       String
+  grant         ConnectorGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+  redirectUri   String         @db.VarChar(1024)
+  codeChallenge String         @db.VarChar(128)
+  scopes        String         @db.VarChar(1024)
+  resource      String         @db.VarChar(512)
+  expiresAt     DateTime       @db.DateTime(3)
+  consumedAt    DateTime?      @db.DateTime(3)
+
+  @@index([expiresAt], map: "ConnectorAuthCode_expires_idx")
+}
+
+model ConnectorRefreshToken {
+  id            String         @id @default(cuid())
+  tokenHash     String         @unique @db.Char(64)
+  grantId       String
+  grant         ConnectorGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+  familyId      String         @db.Char(36)
+  generation    Int            @db.UnsignedInt
+  scopes        String         @db.VarChar(1024)
+  createdAt     DateTime       @default(now()) @db.DateTime(3)
+  expiresAt     DateTime       @db.DateTime(3)
+  consumedAt    DateTime?      @db.DateTime(3)
+  replacementId String?
+
+  @@index([grantId], map: "ConnectorRefreshToken_grant_idx")
+  @@index([expiresAt], map: "ConnectorRefreshToken_expires_idx")
+}
+
+// Singleton row (id = 1): runtime MCP switches and defaults, applied without redeploy.
+model McpSettings {
+  id                     Int      @id @db.UnsignedTinyInt
+  enabled                Boolean  @default(true)
+  readOnly               Boolean  @default(false)
+  writesEnabled          Boolean  @default(true)
+  registrationEnabled    Boolean  @default(true)
+  organizerWritesEnabled Boolean  @default(true)
+  analyticsEnabled       Boolean  @default(true)
+  // Rate limits, quotas, concurrency and retention overrides; validated by Zod on read.
+  limits                 Json?
+  retention              Json?
+  updatedAt              DateTime @updatedAt @db.DateTime(3)
+  updatedById            Int?     @db.UnsignedInt
+}
+
+model McpToolPolicy {
+  toolName       String   @id @db.VarChar(64)
+  enabled        Boolean  @default(true)
+  weight         Int?     @db.UnsignedSmallInt
+  perMinuteLimit Int?     @db.UnsignedSmallInt
+  updatedAt      DateTime @updatedAt @db.DateTime(3)
+  updatedById    Int?     @db.UnsignedInt
+}
+
+model McpUserPolicy {
+  userId         Int       @id @db.UnsignedInt
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  suspendedAt    DateTime? @db.DateTime(3)
+  suspendReason  String?   @db.VarChar(64)
+  // {"requestsPerMinute","dailyUnits","monthlyUnits","concurrency"} overrides.
+  limitOverrides Json?
+  updatedAt      DateTime  @updatedAt @db.DateTime(3)
+  updatedById    Int?      @db.UnsignedInt
+}
+
+// Non-binding registration draft built through a connector. Holds no capacity.
+model EntryDraft {
+  id        String   @id @db.Char(36)
+  userId    Int      @db.UnsignedInt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  grantId   String?
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  contact   Json
+  items     Json
+  version   Int      @default(1) @db.UnsignedInt
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+  expiresAt DateTime @db.DateTime(3)
+
+  @@index([userId, expiresAt], map: "EntryDraft_user_expires_idx")
+  @@index([expiresAt], map: "EntryDraft_expires_idx")
+}
+
+enum McpProposalKind {
+  ENTRY_ORDER_SUBMIT
+  ENTRY_ORDER_CANCEL
+  EVENT_UPDATE
+}
+
+enum McpProposalStatus {
+  PENDING
+  APPROVED
+  EXECUTED
+  REJECTED
+  EXPIRED
+  INVALIDATED
+  FAILED
+}
+
+// Immutable operation proposal; approval happens in the trusted OFeed UI (ADR 0036).
+model McpOperationProposal {
+  id              String            @id @db.Char(36)
+  kind            McpProposalKind
+  userId          Int               @db.UnsignedInt
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientRowId     String?
+  grantId         String?
+  eventId         String
+  targetType      String            @db.VarChar(32)
+  targetId        String            @db.VarChar(64)
+  payload         Json
+  payloadHash     String            @db.Char(64)
+  resourceVersion String?           @db.VarChar(64)
+  priceSnapshot   Json?
+  status          McpProposalStatus @default(PENDING)
+  idempotencyKey  String            @db.VarChar(128)
+  createdAt       DateTime          @default(now()) @db.DateTime(3)
+  expiresAt       DateTime          @db.DateTime(3)
+  decidedAt       DateTime?         @db.DateTime(3)
+  executedAt      DateTime?         @db.DateTime(3)
+  resultRef       String?           @db.VarChar(64)
+  errorCode       String?           @db.VarChar(64)
+
+  @@unique([userId, idempotencyKey], map: "McpOperationProposal_user_idem_uq")
+  @@index([status, expiresAt], map: "McpOperationProposal_status_expires_idx")
+}
+
+enum McpUsageKind {
+  PROTOCOL
+  TOOL
+}
+
+// One row per MCP request or tool call: metadata only, never arguments or responses.
+model McpUsageRecord {
+  id              BigInt       @id @default(autoincrement()) @db.UnsignedBigInt
+  occurredAt      DateTime     @default(now()) @db.DateTime(3)
+  userId          Int?         @db.UnsignedInt
+  clientRowId     String?
+  grantId         String?
+  kind            McpUsageKind
+  method          String       @db.VarChar(64)
+  toolName        String?      @db.VarChar(64)
+  outcome         String       @db.VarChar(32)
+  errorCategory   String?      @db.VarChar(32)
+  durationMs      Int          @db.UnsignedInt
+  requestBytes    Int          @db.UnsignedInt
+  responseBytes   Int          @db.UnsignedInt
+  estInputTokens  Int          @db.UnsignedInt
+  estOutputTokens Int          @db.UnsignedInt
+  units           Int          @db.UnsignedSmallInt
+  correlationId   String?      @db.VarChar(64)
+
+  @@index([occurredAt], map: "McpUsageRecord_occurred_idx")
+  @@index([userId, occurredAt], map: "McpUsageRecord_user_idx")
+  @@index([clientRowId, occurredAt], map: "McpUsageRecord_client_idx")
+  @@index([toolName, occurredAt], map: "McpUsageRecord_tool_idx")
+}
+
+// Rollups keyed by UTC day/month; dimension keys use '' for "none" so the unique key works.
+model McpUsageDaily {
+  id              BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  day             DateTime @db.Date
+  userId          Int      @db.UnsignedInt
+  clientRowId     String   @db.VarChar(30)
+  grantId         String   @db.VarChar(30)
+  toolName        String   @db.VarChar(64)
+  outcome         String   @db.VarChar(32)
+  calls           Int      @db.UnsignedInt
+  units           Int      @db.UnsignedInt
+  requestBytes    BigInt   @db.UnsignedBigInt
+  responseBytes   BigInt   @db.UnsignedBigInt
+  estInputTokens  BigInt   @db.UnsignedBigInt
+  estOutputTokens BigInt   @db.UnsignedBigInt
+  durationMsSum   BigInt   @db.UnsignedBigInt
+  durationMsMax   Int      @db.UnsignedInt
+
+  @@unique([day, userId, clientRowId, grantId, toolName, outcome], map: "McpUsageDaily_key_uq")
+  @@index([userId, day], map: "McpUsageDaily_user_idx")
+}
+
+model McpUsageMonthly {
+  id              BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  month           DateTime @db.Date
+  userId          Int      @db.UnsignedInt
+  clientRowId     String   @db.VarChar(30)
+  toolName        String   @db.VarChar(64)
+  outcome         String   @db.VarChar(32)
+  calls           Int      @db.UnsignedInt
+  units           Int      @db.UnsignedInt
+  estInputTokens  BigInt   @db.UnsignedBigInt
+  estOutputTokens BigInt   @db.UnsignedBigInt
+
+  @@unique([month, userId, clientRowId, toolName, outcome], map: "McpUsageMonthly_key_uq")
+  @@index([userId, month], map: "McpUsageMonthly_user_idx")
 }

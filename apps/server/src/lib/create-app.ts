@@ -232,28 +232,66 @@ export default function createApp() {
   }
 
   app.use('*', timing());
-  app.use(
-    '*',
-    cors({
-      origin: env.CORS_ORIGIN?.split(',') ?? ['*'],
-      allowMethods: normalizeConfiguredCorsMethods(env.CORS_METHODS),
-      allowHeaders: [
-        ...(env.CORS_HEADERS?.split(',') ?? ['Content-Type', 'Authorization']),
-        'Idempotency-Key',
-        'X-OFeed-Source-Type',
-        'X-OFeed-Source-Id',
-        'X-Ofeed-Session',
-      ],
-      credentials: true,
-      exposeHeaders: [
-        'Retry-After',
-        'RateLimit-Limit',
-        'RateLimit-Remaining',
-        'RateLimit-Reset',
-        'RateLimit-Policy',
-      ],
-    }),
-  );
+
+  // Connector endpoints (ADR 0035): discovery and OAuth endpoints are called by
+  // public clients without cookies, so any origin may read them; /mcp allows only
+  // configured browser origins and never credentials.
+  const connectorPublicCors = cors({
+    origin: '*',
+    allowMethods: ['GET', 'POST', 'OPTIONS'],
+    allowHeaders: ['Content-Type', 'Authorization', 'Mcp-Protocol-Version'],
+    exposeHeaders: ['WWW-Authenticate', 'Retry-After'],
+    credentials: false,
+  });
+  const mcpAllowedOrigins = env.MCP_ALLOWED_ORIGINS.split(',')
+    .map((origin) => origin.trim())
+    .filter((origin) => origin.length > 0);
+  const mcpCors = cors({
+    origin: (origin) => (mcpAllowedOrigins.includes(origin) ? origin : null),
+    allowMethods: ['POST', 'GET', 'DELETE', 'OPTIONS'],
+    allowHeaders: [
+      'Content-Type',
+      'Authorization',
+      'Mcp-Protocol-Version',
+      'Mcp-Session-Id',
+      'Last-Event-ID',
+    ],
+    exposeHeaders: [
+      'WWW-Authenticate',
+      'Mcp-Session-Id',
+      'Retry-After',
+      'RateLimit-Limit',
+      'RateLimit-Remaining',
+    ],
+    credentials: false,
+  });
+  const defaultCors = cors({
+    origin: env.CORS_ORIGIN?.split(',') ?? ['*'],
+    allowMethods: normalizeConfiguredCorsMethods(env.CORS_METHODS),
+    allowHeaders: [
+      ...(env.CORS_HEADERS?.split(',') ?? ['Content-Type', 'Authorization']),
+      'Idempotency-Key',
+      'X-OFeed-Source-Type',
+      'X-OFeed-Source-Id',
+      'X-Ofeed-Session',
+    ],
+    credentials: true,
+    exposeHeaders: [
+      'Retry-After',
+      'RateLimit-Limit',
+      'RateLimit-Remaining',
+      'RateLimit-Reset',
+      'RateLimit-Policy',
+    ],
+  });
+  app.use('*', (c, next) => {
+    const path = c.req.path;
+    if (path === '/mcp') return mcpCors(c, next);
+    if (path.startsWith('/oauth/') || path.startsWith('/.well-known/oauth-')) {
+      return connectorPublicCors(c, next);
+    }
+    return defaultCors(c, next);
+  });
 
   app.use('*', authMiddleware);
 
@@ -321,6 +359,13 @@ export default function createApp() {
     }
 
     if (isPublicPath(path)) {
+      await next();
+      return;
+    }
+
+    // The MCP endpoint and connector OAuth endpoints enforce distributed limits themselves
+    // (ADR 0037); the per-process limiter would key them by the proxy address.
+    if (path === '/mcp' || path.startsWith('/oauth/')) {
       await next();
       return;
     }

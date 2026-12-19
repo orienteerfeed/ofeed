@@ -37,6 +37,16 @@ api:
     LOG_LEVEL: info
     OPENAPI_DOC_PATH: "/doc"
     OPENAPI_REFERENCE_PATH: "/reference"
+    # MCP connector (docs/ops/mcp.md). Stays off until rolled out; needs REDIS_URL from Vault.
+    MCP_ENABLED: "false"
+    MCP_RESOURCE_URL: "http://localhost:3000/mcp"
+    OAUTH_ISSUER: "http://localhost:3000"
+    MCP_FEATURE_REGISTRATION: "false"
+    MCP_FEATURE_ORGANIZER_WRITES: "false"
+    MCP_FEATURE_ANALYTICS: "false"
+    # Traefik + web nginx forward to the API; raise only for proxies you operate.
+    TRUSTED_PROXY_HOPS: "2"
+    TRUST_CLOUDFLARE_IP: "false"
   envFrom: []
   podAnnotations: {}
   resources: {}

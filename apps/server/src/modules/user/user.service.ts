@@ -1,4 +1,5 @@
 import { lockSessionUser, revokeUserSessions } from '../auth/session.service.js';
+import { invalidateMcpPolicy } from '../mcp/mcp-policy.service.js';
 import argon2 from 'argon2';
 import { GraphQLError } from 'graphql';
 import { isRelayDiscipline } from '../../utils/relay.js';
@@ -603,6 +604,7 @@ export async function anonymizeCurrentUserAccount(
     });
   }
 
+  const revokedConnectorGrantIds: string[] = [];
   await prisma.$transaction(async (tx) => {
     await lockSessionUser(tx, userId);
     const current = await tx.user.findUnique({
@@ -634,6 +636,26 @@ export async function anonymizeCurrentUserAccount(
     await tx.competitorFavorite.deleteMany({ where: { userId } });
     await tx.athleteFollow.deleteMany({ where: { userId } });
 
+    // AI connector data (ADR 0035-0037): end every connection and erase personal usage data.
+    const connectorGrants = await tx.connectorGrant.findMany({
+      where: { userId },
+      select: { id: true },
+    });
+    revokedConnectorGrantIds.push(...connectorGrants.map((grant) => grant.id));
+    const connectorGrantIds = connectorGrants.map((grant) => grant.id);
+    await tx.connectorRefreshToken.deleteMany({ where: { grantId: { in: connectorGrantIds } } });
+    await tx.connectorAuthCode.deleteMany({ where: { grantId: { in: connectorGrantIds } } });
+    await tx.connectorGrant.updateMany({
+      where: { userId, revokedAt: null },
+      data: { revokedAt: new Date(), revokedBy: 'SYSTEM', revocationReason: 'account_deleted' },
+    });
+    await tx.entryDraft.deleteMany({ where: { userId } });
+    await tx.mcpOperationProposal.deleteMany({ where: { userId } });
+    await tx.mcpUsageRecord.deleteMany({ where: { userId } });
+    await tx.mcpUsageDaily.deleteMany({ where: { userId } });
+    await tx.mcpUsageMonthly.deleteMany({ where: { userId } });
+    await tx.mcpUserPolicy.deleteMany({ where: { userId } });
+
     await tx.userCard.deleteMany({ where: { userId } });
 
     if (input.deleteEvents) {
@@ -663,6 +685,11 @@ export async function anonymizeCurrentUserAccount(
       },
     });
   });
+
+  for (const grantId of revokedConnectorGrantIds) {
+    await invalidateMcpPolicy({ type: 'grant', grantId });
+  }
+  await invalidateMcpPolicy({ type: 'user', userId });
 
   return true;
 }
