@@ -71,6 +71,11 @@ Registered athlete selections also [persist across events](docs/specs/registrati
 by registration number and source. Manage them under Profile → Following, where
 following can be paused, resumed or cancelled. Resuming sends only future changes.
 
+An [AI connector](docs/specs/mcp-integration.md) (MCP, off by default) lets
+users connect an AI assistant at `/mcp` through OAuth. It reads only published
+data, and binding entries or cancellations wait for approval in OFeed. It needs
+Redis; see [MCP connector operations](docs/ops/mcp.md).
+
 Start with the [documentation index](docs/README.md) for product scope,
 architecture decisions, feature specs, API contracts, development and operations.
 Agents start at [AGENTS.md](AGENTS.md); Claude Code imports the same entry point

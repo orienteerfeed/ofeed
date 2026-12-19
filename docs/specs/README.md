@@ -91,3 +91,5 @@ superseding an old design, link both records and explain the changed behavior.
 - [Class deletion](class-deletion.md): delete one category and its dependent competition data.
 
 - [Entry price adjustment](entry-price-adjustment.md): owner/admin signed order price correction for on-site orders.
+
+- [MCP integration](mcp-integration.md): AI connector over MCP with delegated OAuth, publication-aware tools, approvals in OFeed, distributed limits and administration.

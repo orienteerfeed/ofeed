@@ -10,6 +10,22 @@ and this project adheres to
 
 ### Added
 
+- AI connector over the Model Context Protocol at `POST /mcp` (off by default,
+  needs Redis): OAuth 2.1 with PKCE, resource indicators, dynamic client
+  registration and client ID metadata documents; 31 tools for event discovery,
+  published results, split analytics, favourites, entry drafts, entries and
+  cancellations approved by the user in OFeed, and organizer configuration with
+  preview and apply. Publication rules, result list modes and split publication
+  apply to every tool.
+- Profile tab "AI assistants" to see and disconnect connected assistants and
+  their usage; consent page `/connect/consent` and approval page
+  `/connect/approve/{id}`.
+- Admin › AI connector: usage overview, users, applications, tools, limits,
+  retention and kill switch; REST under `/rest/v1/admin/mcp`.
+- Distributed rate limits and daily/monthly usage quotas for the connector,
+  Prometheus metrics, optional ServiceMonitor and PrometheusRule in Helm and a
+  Grafana dashboard.
+
 - Event creation in two steps: general information, then the data source
   (OFeed, ORIS, QuickEvent, MeOS or other IOF XML software) with an
   explanation of what it means. `POST /rest/v1/events` accepts `dataSource`
@@ -324,6 +340,7 @@ and this project adheres to
 
 ### Fixed
 
+- Sign-in returns to the page in `?redirect=` (same-origin paths only).
 - Class fees such as 19.99 are no longer refused as having more than two decimal
   places.
 - A class without a competitor limit is unlimited instead of full, in the public

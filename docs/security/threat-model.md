@@ -72,3 +72,47 @@ constant time. Provider tokens are verified server-side with the client secret
 in a POST body. Accounts are auto-linked by email only when both the provider
 and ofeed have verified that email; otherwise an attacker could register the
 victim's email at the provider. See ADR 0008.
+
+## AI connector (MCP)
+
+Design: [spec](../specs/mcp-integration.md), ADRs 0034–0037.
+
+| Threat | Control | Evidence |
+| ------ | ------- | -------- |
+| Token confusion between first-party and connector tokens | Separate audience and `token_use`; each side rejects the other | `connector-oauth-flow.test.ts`, `mcp-transport.test.ts` |
+| Authorization code interception or replay | PKCE S256 only, 60 s single-use codes, replay revokes the grant | `connector-oauth-flow.test.ts` |
+| Refresh token theft | Hashed, rotated; reuse revokes the whole grant | `connector-oauth-flow.test.ts` |
+| Open redirect through OAuth or sign-in | Exact registered redirect URIs; errors before validation render in OFeed; sign-in `?redirect=` same-origin paths only | `connector-oauth-flow.test.ts`, `safe-redirect.test.ts` |
+| SSRF through Client ID Metadata Documents | https only, DNS-resolved public addresses (incl. IPv4-mapped IPv6), no redirects, 5 KiB, 3 s | `connector-security.test.ts` |
+| DNS rebinding against `/mcp` | `Origin` allowlist | `mcp-transport.test.ts` |
+| Privilege escalation through delegation | Delegated principals never get platform admin; scope ∩ event permission per call | `authz.ts`, `access.service.ts`, `mcp-pipeline.test.ts` |
+| Hidden data leaked through the assistant | Central visibility policy before queries; result-mode redaction; same `NOT_FOUND` for hidden and missing | `event-visibility.policy.test.ts`, `results-presentation.test.ts` |
+| Prompt injection causing binding actions | R4 proposals approved by the user in OFeed; re-pricing; single execution | `operation-proposal.test.ts` |
+| Mass assignment in organizer changes | Strict whitelist schema, preview bound to grant and `updatedAt` | `organizer.tools.ts` |
+| Resource exhaustion / cost abuse | Distributed limits, quotas, concurrency, timeouts, size caps | `mcp-pipeline.test.ts`, `redis-rate-limit.test.ts` |
+| IP spoofing to evade limits | Trusted proxy hop count for `X-Forwarded-For` | `client-ip.test.ts` |
+| Sensitive data in logs or usage records | Metadata-only usage; no tokens, codes or arguments logged | `mcp-pipeline.test.ts` |
+
+Residual risks:
+
+- Grant, client and suspension changes reach other replicas through Redis
+  pub/sub; if a message is lost, the per-replica cache expires within 15 s.
+- DCR and CIMD clients are unverified; users see a warning, but a convincing
+  name can still mislead. Client verification is backlog.
+- Drafts hold no capacity; an approved order can fail because places were taken.
+
+### Existing gaps outside the connector (recorded, not changed)
+
+Found while building the central visibility policy; the connector enforces its
+own policy, but the first-party APIs are unchanged:
+
+- Result list mode: `Class.resultListMode` (`Unordered`, `UnorderedNoTimes`) is
+  exposed by GraphQL and applied by the web client and reports only. The
+  competitor GraphQL types return times and statuses regardless of the mode, so
+  an API client can still compute an order.
+- Split publication is bypassed for the event author and platform admins only,
+  not for other staff with `results.read`, so it does not match the event role
+  model used by the connector.
+
+Follow-up: move REST and GraphQL result resolvers onto
+`modules/visibility/event-visibility.policy.ts`.

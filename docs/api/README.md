@@ -72,3 +72,5 @@ counterpart of GraphQL `markChangelogProcessed`. Send
 `{"processedByType":"INTEGRATION","processedBySource":"quickevent"}` to acknowledge
 an entry. The state is returned in `results.data`; retries preserve the timestamp
 and attribution. See `/reference` and the [feature spec](../specs/changelog-processing-rest.md).
+
+- [MCP tool catalog](mcp-tools.md): tools of the AI connector at `POST /mcp`, checked against the registry by a test.
