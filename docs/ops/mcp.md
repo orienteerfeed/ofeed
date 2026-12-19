@@ -44,6 +44,14 @@ are off by default.
 | `TRUSTED_PROXY_HOPS` | `0` (Helm `2`) | Proxies whose `X-Forwarded-For` entries are trusted: Traefik + web nginx = 2 |
 | `TRUST_CLOUDFLARE_IP` | `false` | Use `CF-Connecting-IP` only if all traffic passes Cloudflare |
 
+Two existing variables matter for the connector:
+
+- `ACCESS_JWT_KEY_FILE` (Vault-rendered key bundle) must be the same on every
+  API replica. Without it, development processes sign with an ephemeral per-process
+  key, and a token issued by one replica is rejected by another.
+- `CLIENT_APP_URL` is the base of the approval links handed to assistants
+  (`/connect/approve/{id}`); production `https://ofeed.live`.
+
 Environment flags are the upper bound; administrators can only switch features
 off at runtime (Admin › AI connector › Settings).
 
@@ -143,6 +151,18 @@ All changes are written to the audit log as `mcp.admin.*`.
   proxy chain; every user then shares the proxy's address.
 - Approvals expire: proposals are valid for 15 minutes; the assistant must
   prepare a new one.
+
+## Verification
+
+An end-to-end run (2026-12-19) against MariaDB and Redis used the official MCP SDK
+client over HTTP and two API processes sharing Redis and one key bundle:
+discovery, DCR, consent, PKCE code exchange, audience separation, scope-filtered
+tool list, publication and result-mode redaction for a spectator connection,
+staff view for the organizer, entry draft → preview → proposal → approval in
+OFeed (executed once), organizer preview/apply, a per-connection limit shared by
+both processes (429 with `Retry-After`), refresh rotation, refresh and code
+replay revoking the grant, revocation reaching the other process within 300 ms,
+metadata-only usage records. 46/46 checks passed.
 
 ## Data protection
 
