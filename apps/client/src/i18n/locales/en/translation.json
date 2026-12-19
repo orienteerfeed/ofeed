@@ -1651,7 +1651,7 @@
           "Hint": {
             "OFEED": "Entries and results are created in OFeed (registration, event office, OFeed timing). Imports from ORIS, QuickEvent and MeOS are blocked.",
             "ORIS": "Entries, classes and event details are loaded by the ORIS synchronization; timing runs in OFeed. Uploads from QuickEvent and MeOS are blocked.",
-            "QUICKEVENT": "QuickEvent sends start lists and results as IOF XML 3 and takes entries from ORIS itself. ORIS synchronization and MeOS data are blocked.",
+            "QUICKEVENT": "QuickEvent sends start lists and results as IOF XML 3 through its OFeed connection and takes entries from ORIS itself. Manual uploads of start lists and results, ORIS synchronization and MeOS data are blocked.",
             "MEOS": "MeOS sends data through MOP. ORIS synchronization and IOF XML uploads are blocked.",
             "IOF_XML": "Other timing software sends start lists and results as IOF XML 3. ORIS synchronization and MeOS data are blocked."
           },
@@ -2418,6 +2418,148 @@
       "Notifications": {
         "Sound": "Sound",
         "Push": "Notifications"
+      },
+      "CreateWizard": {
+        "Steps": {
+          "Label": "Event creation steps",
+          "General": "General information",
+          "DataSource": "Data source",
+          "Position": "Step {{current}} of {{total}}:",
+          "Announce": "Step {{current}} of {{total}}: {{name}}"
+        },
+        "Continue": "Continue",
+        "Back": "Back",
+        "Create": "Create event",
+        "SourceQuestion": "Where will the competition data be managed?",
+        "SourceIntro": "Choose the system that owns classes, entries, start lists and results. OFeed accepts these data only from it. You can change the choice until the event holds data.",
+        "ChooseHint": "Choose a data source to see what it means for your event.",
+        "OrisNotLinked": "Needs a linked ORIS event: go back and import the event from ORIS.",
+        "LinkOris": "Back to link an ORIS event",
+        "Failed": "The event was not created",
+        "ImageFailed": {
+          "Title": "Event created without the image",
+          "Description": "The image could not be uploaded. Add it again in the event settings."
+        }
+      },
+      "DataSource": {
+        "Explain": {
+          "Title": "What does this mean for your event?",
+          "MoreDetails": "More details",
+          "AvailableTitle": "Available in OFeed",
+          "UnavailableTitle": "Managed elsewhere",
+          "OFEED": {
+            "Summary": "OFeed is the main system of the event.",
+            "ManagedIn": "Classes, courses, entries, start lists and results are managed in OFeed.",
+            "DataArrive": "Data arise in OFeed: registration, event office, readout and OFeed timing.",
+            "UseCase": "Use it when you organize the event fully in OFeed."
+          },
+          "ORIS": {
+            "Summary": "ORIS provides the event details, classes and entries.",
+            "ManagedIn": "Entries and classes are managed in ORIS; OFeed runs timing, start lists and results.",
+            "DataArrive": "Data arrive through the ORIS synchronization, which you run in the settings.",
+            "UseCase": "Use it for Czech events published in ORIS."
+          },
+          "QUICKEVENT": {
+            "Summary": "The event is managed in QuickEvent; OFeed presents its data.",
+            "ManagedIn": "Classes, entries, start lists and results are managed in QuickEvent.",
+            "DataArrive": "QuickEvent sends start lists and results through its OFeed connection; manual uploads are refused.",
+            "UseCase": "Use it when timing runs in QuickEvent."
+          },
+          "MEOS": {
+            "Summary": "The event is managed in MeOS; OFeed presents its data.",
+            "ManagedIn": "Classes, competitors, start lists and results are managed in MeOS.",
+            "DataArrive": "MeOS sends data through its online results service (MOP).",
+            "UseCase": "Use it when timing runs in MeOS."
+          },
+          "IOF_XML": {
+            "Summary": "Other timing software owns the competition data.",
+            "ManagedIn": "Classes, entries, start lists and results are managed in that software.",
+            "DataArrive": "Start lists and results arrive as IOF XML 3: sent by the software or uploaded manually in Files.",
+            "UseCase": "Use it for software that exports IOF XML 3 but has no dedicated connection."
+          }
+        },
+        "Capability": {
+          "ownsEntries": "Entries and registration",
+          "manageClassesInOfeed": "Editing classes",
+          "manageCoursesInOfeed": "Editing courses",
+          "ofeedTimingResults": "Results from OFeed readout and timing",
+          "orisSync": "ORIS synchronization",
+          "manualCompetitionUpload": "Manual upload of start lists and results",
+          "publishLiveResults": "Publishing results to other services (OResults)",
+          "presentation": "Public event page, live results, board and notifications"
+        },
+        "Option": {
+          "OFEED": "Organize everything in OFeed.",
+          "ORIS": "Entries from ORIS, timing in OFeed.",
+          "QUICKEVENT": "Timing in QuickEvent; it sends data to OFeed.",
+          "MEOS": "Timing in MeOS; it sends data to OFeed.",
+          "IOF_XML": "Other software that exports IOF XML 3."
+        },
+        "Managed": {
+          "Title": "This event is managed in {{system}}",
+          "classes": "Classes come from {{system}}. Make changes there; OFeed shows them after the next transfer.",
+          "uploads": "Start lists and results arrive only from {{system}}; manual uploads of them are refused. Course data can still be uploaded here."
+        },
+        "Connection": {
+          "Title": "How data reach OFeed",
+          "CopyValue": "Copy {{label}}",
+          "QUICKEVENT": {
+            "Step1": "In QuickEvent, open the OFeed service settings.",
+            "Step2": "Enter the API URL, event ID and event password below, or paste the copied connection link.",
+            "Step3": "Start the service; QuickEvent then sends start lists and results every 60 s."
+          },
+          "MEOS": {
+            "Step1": "Create the MeOS competition ID below (owner only).",
+            "Step2": "In MeOS, open the online results (MOP) service and enter the MOP URL, competition ID and event password.",
+            "Step3": "Start the service; MeOS sends the whole competition first and then changes."
+          },
+          "IOF_XML": {
+            "Body": "Your software can send IOF XML 3 start lists and results with the event ID and password (HTTP Basic). You can also upload the files manually in Files.",
+            "Action": "Upload files manually"
+          },
+          "OFEED": {
+            "Body": "No connection is needed: create classes and courses, open entries and run timing in OFeed.",
+            "Action": "Set up classes"
+          },
+          "ORIS": {
+            "Body": "Run the ORIS synchronization to load the event details, classes and entries. Run it again whenever entries change.",
+            "Action": "Open ORIS synchronization"
+          },
+          "PasswordOwnerOnly": {
+            "Title": "Event password",
+            "Body": "Only the event owner can see the event password. Ask the owner for it to configure the timing software."
+          },
+          "PasswordMissing": {
+            "Title": "Set the event password",
+            "Body": "The timing software signs in with the event ID and this password. Without a valid password it cannot send data."
+          },
+          "PasswordExpiring": {
+            "Title": "The event password expires soon",
+            "Body": "Extend it in General › Event password, otherwise the timing software stops sending data."
+          }
+        },
+        "Status": {
+          "Title": "Connection status",
+          "Instructions": "Instructions available",
+          "Credentials": "Credentials configured",
+          "CredentialsMissing": "No valid event password yet.",
+          "ExpiresAt": "The password is valid until {{date}}.",
+          "Received": "Data received",
+          "LastTransfer": "Last transfer {{date}} ({{type}}).",
+          "LastSync": "Last synchronization {{date}}.",
+          "Counts": "{{classes}} classes, {{competitors}} competitors, {{results}} with a result.",
+          "Waiting": {
+            "QUICKEVENT": "Waiting for the first transfer from QuickEvent. This is normal until the service starts.",
+            "MEOS": "Waiting for the first transfer from MeOS. This is normal until the service starts.",
+            "IOF_XML": "No start list or results received yet.",
+            "ORIS": "The ORIS synchronization has not run yet."
+          },
+          "State": {
+            "Done": "Done",
+            "Open": "To do",
+            "Waiting": "Waiting for data"
+          }
+        }
       }
     },
     "Home": {
@@ -3517,7 +3659,8 @@
         "State": {
           "Done": "Done",
           "Open": "To do",
-          "Overdue": "Overdue"
+          "Overdue": "Overdue",
+          "Waiting": "Waiting for data"
         },
         "Timeline": "What to do and when",
         "TimelineNote": "Dates of the event and recommended deadlines of open steps.",
@@ -3581,8 +3724,54 @@
           "OFFICIAL_RESULTS": {
             "Title": "Official results",
             "Hint": "Mark the results as official."
+          },
+          "CONNECTION": {
+            "Title": "Connect the timing software",
+            "Hint": "Set the event password and enter the connection details in the software."
+          },
+          "ORIS_SYNC": {
+            "Title": "Synchronize with ORIS",
+            "Hint": "Load the classes and entries from ORIS."
+          },
+          "FIRST_TRANSFER": {
+            "Title": "First data transfer",
+            "Hint": "Waits for the first start list or results from the data source. No data yet is normal before the event."
           }
+        },
+        "AwaitingExternal": "Waiting for the data source",
+        "ContinueSetup": "Continue guided setup",
+        "HideChecklist": "Hide",
+        "ShowChecklist": "Show checklist",
+        "ChecklistHidden": "The checklist is hidden.",
+        "NextAction": "Next step:",
+        "Created": {
+          "Title": "Your event has been created",
+          "Body": "Competition data are managed in {{system}}. The guided setup takes you through the next steps.",
+          "BodyNoSource": "The guided setup takes you through the next steps.",
+          "Guide": "Continue with guided setup",
+          "Administration": "Go to event administration"
         }
+      },
+      "Setup": {
+        "Title": "Guided setup",
+        "Description": "Step by step through what your data source needs. You can leave at any time and continue later.",
+        "Leave": "Leave the guide",
+        "Steps": "Setup steps",
+        "Position": "Step {{current}} of {{total}}",
+        "Intro": {
+          "Title": "How your event works"
+        },
+        "State": {
+          "Done": "This step is done.",
+          "Open": "This step is still to do.",
+          "Optional": "Optional: the event can run without it.",
+          "Waiting": "Waiting for data from the data source."
+        },
+        "Open": "Open",
+        "NoAccess": "Someone with the right permission completes this step.",
+        "Previous": "Previous",
+        "Next": "Next",
+        "Finish": "Finish"
       }
     },
     "Reports": {

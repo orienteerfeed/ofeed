@@ -1095,7 +1095,7 @@
           "Hint": {
             "OFEED": "Les inscriptions et les résultats sont créés dans OFeed (inscription, secrétariat, chronométrage OFeed). Les imports depuis ORIS, QuickEvent et MeOS sont bloqués.",
             "ORIS": "Les inscriptions, catégories et informations de l’événement viennent de la synchronisation ORIS ; le chronométrage se fait dans OFeed. Les envois de QuickEvent et MeOS sont bloqués.",
-            "QUICKEVENT": "QuickEvent envoie les listes de départ et les résultats en IOF XML 3 et récupère lui-même les inscriptions dans ORIS. La synchronisation ORIS et les données MeOS sont bloquées.",
+            "QUICKEVENT": "QuickEvent envoie départs et résultats en IOF XML 3 via sa connexion OFeed et récupère lui-même les inscriptions ORIS. Les envois manuels de départs et résultats, la synchronisation ORIS et les données MeOS sont bloqués.",
             "MEOS": "MeOS envoie les données via MOP. La synchronisation ORIS et les envois IOF XML sont bloqués.",
             "IOF_XML": "Un autre logiciel de chronométrage envoie les listes de départ et les résultats en IOF XML 3. La synchronisation ORIS et les données MeOS sont bloquées."
           },
@@ -1839,6 +1839,148 @@
         "RemoveFilter": "Supprimer le filtre {{filter}}",
         "Buttons": {
           "MoreActions": "Plus d’actions"
+        }
+      },
+      "CreateWizard": {
+        "Steps": {
+          "Label": "Étapes de création de l'événement",
+          "General": "Informations générales",
+          "DataSource": "Source des données",
+          "Position": "Étape {{current}} sur {{total}} :",
+          "Announce": "Étape {{current}} sur {{total}} : {{name}}"
+        },
+        "Continue": "Continuer",
+        "Back": "Retour",
+        "Create": "Créer l'événement",
+        "SourceQuestion": "Où les données de la compétition seront-elles gérées ?",
+        "SourceIntro": "Choisissez le système qui détient les catégories, inscriptions, listes de départ et résultats. OFeed n'accepte ces données que de lui. Le choix reste modifiable tant que l'événement ne contient pas de données.",
+        "ChooseHint": "Choisissez une source pour voir ce qu'elle implique pour votre événement.",
+        "OrisNotLinked": "Nécessite un événement ORIS lié : revenez en arrière et importez l'événement depuis ORIS.",
+        "LinkOris": "Revenir pour lier un événement ORIS",
+        "Failed": "L'événement n'a pas été créé",
+        "ImageFailed": {
+          "Title": "Événement créé sans image",
+          "Description": "L'image n'a pas pu être envoyée. Ajoutez-la de nouveau dans les paramètres."
+        }
+      },
+      "DataSource": {
+        "Explain": {
+          "Title": "Qu’est-ce que cela implique pour votre événement ?",
+          "MoreDetails": "Plus de détails",
+          "AvailableTitle": "Disponible dans OFeed",
+          "UnavailableTitle": "Géré ailleurs",
+          "OFEED": {
+            "Summary": "OFeed est le système principal de l’événement.",
+            "ManagedIn": "Catégories, circuits, inscriptions, listes de départ et résultats sont gérés dans OFeed.",
+            "DataArrive": "Les données naissent dans OFeed : inscriptions, secrétariat, lecture des puces et chronométrage OFeed.",
+            "UseCase": "Choisissez-le si vous organisez l’événement entièrement dans OFeed."
+          },
+          "ORIS": {
+            "Summary": "ORIS fournit les données de l’événement, les catégories et les inscriptions.",
+            "ManagedIn": "Inscriptions et catégories sont gérées dans ORIS ; OFeed assure le chronométrage, les départs et les résultats.",
+            "DataArrive": "Les données arrivent par la synchronisation ORIS, lancée depuis les paramètres.",
+            "UseCase": "Pour les événements tchèques publiés dans ORIS."
+          },
+          "QUICKEVENT": {
+            "Summary": "L’événement est géré dans QuickEvent ; OFeed présente ses données.",
+            "ManagedIn": "Catégories, inscriptions, départs et résultats sont gérés dans QuickEvent.",
+            "DataArrive": "QuickEvent envoie départs et résultats via sa connexion OFeed ; les envois manuels sont refusés.",
+            "UseCase": "Choisissez-le si le chronométrage tourne dans QuickEvent."
+          },
+          "MEOS": {
+            "Summary": "L’événement est géré dans MeOS ; OFeed présente ses données.",
+            "ManagedIn": "Catégories, concurrents, départs et résultats sont gérés dans MeOS.",
+            "DataArrive": "MeOS envoie les données via son service de résultats en ligne (MOP).",
+            "UseCase": "Choisissez-le si le chronométrage tourne dans MeOS."
+          },
+          "IOF_XML": {
+            "Summary": "Un autre logiciel de chronométrage détient les données.",
+            "ManagedIn": "Catégories, inscriptions, départs et résultats sont gérés dans ce logiciel.",
+            "DataArrive": "Départs et résultats arrivent en IOF XML 3 : envoyés par le logiciel ou téléversés à la main dans Fichiers.",
+            "UseCase": "Pour un logiciel qui exporte l’IOF XML 3 sans connexion dédiée."
+          }
+        },
+        "Capability": {
+          "ownsEntries": "Inscriptions",
+          "manageClassesInOfeed": "Modifier les catégories",
+          "manageCoursesInOfeed": "Modifier les circuits",
+          "ofeedTimingResults": "Résultats de la lecture et du chronométrage OFeed",
+          "orisSync": "Synchronisation ORIS",
+          "manualCompetitionUpload": "Envoi manuel des départs et résultats",
+          "publishLiveResults": "Publication vers d’autres services (OResults)",
+          "presentation": "Page publique, résultats en direct, tableau et notifications"
+        },
+        "Option": {
+          "OFEED": "Tout organiser dans OFeed.",
+          "ORIS": "Inscriptions depuis ORIS, chronométrage dans OFeed.",
+          "QUICKEVENT": "Chronométrage dans QuickEvent, qui envoie les données à OFeed.",
+          "MEOS": "Chronométrage dans MeOS, qui envoie les données à OFeed.",
+          "IOF_XML": "Autre logiciel exportant l’IOF XML 3."
+        },
+        "Managed": {
+          "Title": "Cet événement est géré dans {{system}}",
+          "classes": "Les catégories viennent de {{system}}. Modifiez-les là-bas ; OFeed les affiche après le prochain transfert.",
+          "uploads": "Départs et résultats arrivent uniquement de {{system}} ; leur envoi manuel est refusé. Les circuits peuvent toujours être téléversés ici."
+        },
+        "Connection": {
+          "Title": "Comment les données arrivent dans OFeed",
+          "CopyValue": "Copier {{label}}",
+          "QUICKEVENT": {
+            "Step1": "Dans QuickEvent, ouvrez les paramètres du service OFeed.",
+            "Step2": "Saisissez l’URL de l’API, l’identifiant et le mot de passe de l’événement, ou collez le lien copié.",
+            "Step3": "Démarrez le service ; QuickEvent envoie ensuite départs et résultats toutes les 60 s."
+          },
+          "MEOS": {
+            "Step1": "Créez ci-dessous l’identifiant de compétition MeOS (propriétaire uniquement).",
+            "Step2": "Dans MeOS, ouvrez le service de résultats en ligne (MOP) et saisissez l’URL MOP, l’identifiant et le mot de passe.",
+            "Step3": "Démarrez le service ; MeOS envoie d’abord toute la compétition, puis les modifications."
+          },
+          "IOF_XML": {
+            "Body": "Votre logiciel peut envoyer départs et résultats en IOF XML 3 avec l’identifiant et le mot de passe (HTTP Basic). Vous pouvez aussi téléverser les fichiers dans Fichiers.",
+            "Action": "Téléverser des fichiers"
+          },
+          "OFEED": {
+            "Body": "Aucune connexion n’est nécessaire : créez catégories et circuits, ouvrez les inscriptions et chronométrez dans OFeed.",
+            "Action": "Configurer les catégories"
+          },
+          "ORIS": {
+            "Body": "Lancez la synchronisation ORIS pour charger données, catégories et inscriptions. Relancez-la quand les inscriptions changent.",
+            "Action": "Ouvrir la synchronisation ORIS"
+          },
+          "PasswordOwnerOnly": {
+            "Title": "Mot de passe de l’événement",
+            "Body": "Seul le propriétaire voit le mot de passe. Demandez-le-lui pour configurer le logiciel."
+          },
+          "PasswordMissing": {
+            "Title": "Définissez le mot de passe de l’événement",
+            "Body": "Le logiciel se connecte avec l’identifiant et ce mot de passe. Sans mot de passe valide, il ne peut rien envoyer."
+          },
+          "PasswordExpiring": {
+            "Title": "Le mot de passe expire bientôt",
+            "Body": "Prolongez-le dans Général › Mot de passe, sinon le logiciel cessera d’envoyer des données."
+          }
+        },
+        "Status": {
+          "Title": "État de la connexion",
+          "Instructions": "Instructions disponibles",
+          "Credentials": "Identifiants configurés",
+          "CredentialsMissing": "Pas encore de mot de passe valide.",
+          "ExpiresAt": "Le mot de passe est valable jusqu’au {{date}}.",
+          "Received": "Données reçues",
+          "LastTransfer": "Dernier transfert le {{date}} ({{type}}).",
+          "LastSync": "Dernière synchronisation le {{date}}.",
+          "Counts": "{{classes}} catégories, {{competitors}} concurrents, {{results}} avec résultat.",
+          "Waiting": {
+            "QUICKEVENT": "En attente du premier transfert depuis QuickEvent. C’est normal tant que le service n’est pas lancé.",
+            "MEOS": "En attente du premier transfert depuis MeOS. C’est normal tant que le service n’est pas lancé.",
+            "IOF_XML": "Aucune liste de départ ni résultat reçu pour l’instant.",
+            "ORIS": "La synchronisation ORIS n’a pas encore eu lieu."
+          },
+          "State": {
+            "Done": "Terminé",
+            "Open": "À faire",
+            "Waiting": "En attente de données"
+          }
         }
       }
     },
@@ -2776,7 +2918,8 @@
         "State": {
           "Done": "Terminé",
           "Open": "À faire",
-          "Overdue": "En retard"
+          "Overdue": "En retard",
+          "Waiting": "En attente de données"
         },
         "Timeline": "Que faire et quand",
         "TimelineNote": "Dates de l’événement et échéances recommandées des étapes restantes.",
@@ -2840,8 +2983,54 @@
           "OFFICIAL_RESULTS": {
             "Title": "Résultats officiels",
             "Hint": "Marquez les résultats comme officiels."
+          },
+          "CONNECTION": {
+            "Title": "Connecter le logiciel de chronométrage",
+            "Hint": "Définissez le mot de passe et saisissez les données de connexion dans le logiciel."
+          },
+          "ORIS_SYNC": {
+            "Title": "Synchroniser avec ORIS",
+            "Hint": "Chargez les catégories et inscriptions depuis ORIS."
+          },
+          "FIRST_TRANSFER": {
+            "Title": "Premier transfert de données",
+            "Hint": "Attend la première liste de départ ou les premiers résultats. Avant l’événement, c’est normal."
           }
+        },
+        "AwaitingExternal": "En attente de la source de données",
+        "ContinueSetup": "Continuer la configuration guidée",
+        "HideChecklist": "Masquer",
+        "ShowChecklist": "Afficher la liste",
+        "ChecklistHidden": "La liste de contrôle est masquée.",
+        "NextAction": "Étape suivante :",
+        "Created": {
+          "Title": "Votre événement a été créé",
+          "Body": "Les données sont gérées dans {{system}}. La configuration guidée vous accompagne dans les étapes suivantes.",
+          "BodyNoSource": "La configuration guidée vous accompagne dans les étapes suivantes.",
+          "Guide": "Poursuivre avec la configuration guidée",
+          "Administration": "Aller à l’administration"
         }
+      },
+      "Setup": {
+        "Title": "Configuration guidée",
+        "Description": "Pas à pas à travers ce dont votre source a besoin. Vous pouvez quitter à tout moment et reprendre plus tard.",
+        "Leave": "Quitter le guide",
+        "Steps": "Étapes de configuration",
+        "Position": "Étape {{current}} sur {{total}}",
+        "Intro": {
+          "Title": "Fonctionnement de votre événement"
+        },
+        "State": {
+          "Done": "Cette étape est terminée.",
+          "Open": "Cette étape reste à faire.",
+          "Optional": "Facultatif : l’événement peut s’en passer.",
+          "Waiting": "En attente des données de la source."
+        },
+        "Open": "Ouvrir",
+        "NoAccess": "Une personne disposant du droit requis termine cette étape.",
+        "Previous": "Précédent",
+        "Next": "Suivant",
+        "Finish": "Terminer"
       }
     },
     "Reports": {

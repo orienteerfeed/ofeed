@@ -1651,7 +1651,7 @@
           "Hint": {
             "OFEED": "Anmälningar och resultat skapas i OFeed (anmälan, tävlingskansli, OFeed-tidtagning). Importer från ORIS, QuickEvent och MeOS är spärrade.",
             "ORIS": "Anmälningar, klasser och tävlingsuppgifter hämtas med ORIS-synkroniseringen; tidtagningen sker i OFeed. Uppladdningar från QuickEvent och MeOS är spärrade.",
-            "QUICKEVENT": "QuickEvent skickar startlistor och resultat som IOF XML 3 och hämtar själv anmälningar från ORIS. ORIS-synkronisering och MeOS-data är spärrade.",
+            "QUICKEVENT": "QuickEvent skickar startlistor och resultat som IOF XML 3 via sin OFeed-anslutning och hämtar anmälningar från ORIS själv. Manuell uppladdning av startlistor och resultat, ORIS-synkronisering och MeOS-data är spärrade.",
             "MEOS": "MeOS skickar data via MOP. ORIS-synkronisering och IOF XML-uppladdningar är spärrade.",
             "IOF_XML": "Annan tidtagningsprogramvara skickar startlistor och resultat som IOF XML 3. ORIS-synkronisering och MeOS-data är spärrade."
           },
@@ -2418,6 +2418,148 @@
       "Notifications": {
         "Sound": "Ljud",
         "Push": "Aviseringar"
+      },
+      "CreateWizard": {
+        "Steps": {
+          "Label": "Steg för att skapa evenemanget",
+          "General": "Allmän information",
+          "DataSource": "Datakälla",
+          "Position": "Steg {{current}} av {{total}}:",
+          "Announce": "Steg {{current}} av {{total}}: {{name}}"
+        },
+        "Continue": "Fortsätt",
+        "Back": "Tillbaka",
+        "Create": "Skapa evenemang",
+        "SourceQuestion": "Var hanteras tävlingsdata?",
+        "SourceIntro": "Välj systemet som äger klasser, anmälningar, startlistor och resultat. OFeed tar bara emot dessa data därifrån. Valet kan ändras så länge evenemanget saknar data.",
+        "ChooseHint": "Välj en datakälla för att se vad den innebär för evenemanget.",
+        "OrisNotLinked": "Kräver ett länkat ORIS-evenemang: gå tillbaka och importera det från ORIS.",
+        "LinkOris": "Tillbaka för att länka ett ORIS-evenemang",
+        "Failed": "Evenemanget skapades inte",
+        "ImageFailed": {
+          "Title": "Evenemanget skapades utan bild",
+          "Description": "Bilden kunde inte laddas upp. Lägg till den igen i inställningarna."
+        }
+      },
+      "DataSource": {
+        "Explain": {
+          "Title": "Vad innebär det för evenemanget?",
+          "MoreDetails": "Fler detaljer",
+          "AvailableTitle": "Tillgängligt i OFeed",
+          "UnavailableTitle": "Hanteras på annat ställe",
+          "OFEED": {
+            "Summary": "OFeed är evenemangets huvudsystem.",
+            "ManagedIn": "Klasser, banor, anmälningar, startlistor och resultat hanteras i OFeed.",
+            "DataArrive": "Data skapas i OFeed: anmälan, sekretariat, avläsning och OFeed-tidtagning.",
+            "UseCase": "Välj det när ni arrangerar evenemanget helt i OFeed."
+          },
+          "ORIS": {
+            "Summary": "ORIS levererar evenemangsuppgifter, klasser och anmälningar.",
+            "ManagedIn": "Anmälningar och klasser hanteras i ORIS; OFeed sköter tidtagning, startlistor och resultat.",
+            "DataArrive": "Data kommer via ORIS-synkroniseringen som ni startar i inställningarna.",
+            "UseCase": "För tjeckiska evenemang som publiceras i ORIS."
+          },
+          "QUICKEVENT": {
+            "Summary": "Evenemanget hanteras i QuickEvent; OFeed visar dess data.",
+            "ManagedIn": "Klasser, anmälningar, startlistor och resultat hanteras i QuickEvent.",
+            "DataArrive": "QuickEvent skickar startlistor och resultat via sin OFeed-anslutning; manuella uppladdningar avvisas.",
+            "UseCase": "Välj det när tidtagningen sker i QuickEvent."
+          },
+          "MEOS": {
+            "Summary": "Evenemanget hanteras i MeOS; OFeed visar dess data.",
+            "ManagedIn": "Klasser, deltagare, startlistor och resultat hanteras i MeOS.",
+            "DataArrive": "MeOS skickar data via sin onlineresultattjänst (MOP).",
+            "UseCase": "Välj det när tidtagningen sker i MeOS."
+          },
+          "IOF_XML": {
+            "Summary": "Annan tidtagningsprogramvara äger tävlingsdata.",
+            "ManagedIn": "Klasser, anmälningar, startlistor och resultat hanteras i den programvaran.",
+            "DataArrive": "Startlistor och resultat kommer som IOF XML 3: skickade av programvaran eller uppladdade manuellt under Filer.",
+            "UseCase": "För programvara som exporterar IOF XML 3 men saknar egen anslutning."
+          }
+        },
+        "Capability": {
+          "ownsEntries": "Anmälningar",
+          "manageClassesInOfeed": "Redigera klasser",
+          "manageCoursesInOfeed": "Redigera banor",
+          "ofeedTimingResults": "Resultat från OFeeds avläsning och tidtagning",
+          "orisSync": "ORIS-synkronisering",
+          "manualCompetitionUpload": "Manuell uppladdning av startlistor och resultat",
+          "publishLiveResults": "Publicering till andra tjänster (OResults)",
+          "presentation": "Publik sida, liveresultat, resultattavla och aviseringar"
+        },
+        "Option": {
+          "OFEED": "Arrangera allt i OFeed.",
+          "ORIS": "Anmälningar från ORIS, tidtagning i OFeed.",
+          "QUICKEVENT": "Tidtagning i QuickEvent som skickar data till OFeed.",
+          "MEOS": "Tidtagning i MeOS som skickar data till OFeed.",
+          "IOF_XML": "Annan programvara som exporterar IOF XML 3."
+        },
+        "Managed": {
+          "Title": "Evenemanget hanteras i {{system}}",
+          "classes": "Klasserna kommer från {{system}}. Ändra dem där; OFeed visar dem efter nästa överföring.",
+          "uploads": "Startlistor och resultat kommer bara från {{system}}; manuell uppladdning avvisas. Bandata kan fortfarande laddas upp här."
+        },
+        "Connection": {
+          "Title": "Hur data når OFeed",
+          "CopyValue": "Kopiera {{label}}",
+          "QUICKEVENT": {
+            "Step1": "Öppna inställningarna för OFeed-tjänsten i QuickEvent.",
+            "Step2": "Ange API-adressen, evenemangs-ID och lösenordet nedan, eller klistra in den kopierade länken.",
+            "Step3": "Starta tjänsten; QuickEvent skickar sedan startlistor och resultat var 60:e sekund."
+          },
+          "MEOS": {
+            "Step1": "Skapa MeOS-tävlings-ID nedan (endast ägaren).",
+            "Step2": "Öppna onlineresultattjänsten (MOP) i MeOS och ange MOP-adress, tävlings-ID och lösenord.",
+            "Step3": "Starta tjänsten; MeOS skickar först hela tävlingen och sedan ändringar."
+          },
+          "IOF_XML": {
+            "Body": "Programvaran kan skicka startlistor och resultat i IOF XML 3 med evenemangs-ID och lösenord (HTTP Basic). Filerna kan också laddas upp manuellt under Filer.",
+            "Action": "Ladda upp filer manuellt"
+          },
+          "OFEED": {
+            "Body": "Ingen anslutning behövs: skapa klasser och banor, öppna anmälan och kör tidtagning i OFeed.",
+            "Action": "Ställ in klasser"
+          },
+          "ORIS": {
+            "Body": "Kör ORIS-synkroniseringen för att hämta uppgifter, klasser och anmälningar. Kör den igen när anmälningarna ändras.",
+            "Action": "Öppna ORIS-synkronisering"
+          },
+          "PasswordOwnerOnly": {
+            "Title": "Evenemangslösenord",
+            "Body": "Bara ägaren ser lösenordet. Be ägaren om det för att ställa in tidtagningsprogrammet."
+          },
+          "PasswordMissing": {
+            "Title": "Ange evenemangslösenordet",
+            "Body": "Programvaran loggar in med evenemangs-ID och detta lösenord. Utan giltigt lösenord kan den inte skicka data."
+          },
+          "PasswordExpiring": {
+            "Title": "Lösenordet går snart ut",
+            "Body": "Förläng det under Allmänt › Evenemangslösenord, annars slutar programvaran skicka data."
+          }
+        },
+        "Status": {
+          "Title": "Anslutningsstatus",
+          "Instructions": "Instruktioner finns",
+          "Credentials": "Inloggningsuppgifter inställda",
+          "CredentialsMissing": "Inget giltigt lösenord ännu.",
+          "ExpiresAt": "Lösenordet gäller till {{date}}.",
+          "Received": "Data mottagna",
+          "LastTransfer": "Senaste överföring {{date}} ({{type}}).",
+          "LastSync": "Senaste synkronisering {{date}}.",
+          "Counts": "{{classes}} klasser, {{competitors}} deltagare, {{results}} med resultat.",
+          "Waiting": {
+            "QUICKEVENT": "Väntar på första överföringen från QuickEvent. Det är normalt tills tjänsten startar.",
+            "MEOS": "Väntar på första överföringen från MeOS. Det är normalt tills tjänsten startar.",
+            "IOF_XML": "Ingen startlista eller resultat mottagna ännu.",
+            "ORIS": "ORIS-synkroniseringen har inte körts ännu."
+          },
+          "State": {
+            "Done": "Klart",
+            "Open": "Att göra",
+            "Waiting": "Väntar på data"
+          }
+        }
       }
     },
     "Profile": {
@@ -3517,7 +3659,8 @@
         "State": {
           "Done": "Klart",
           "Open": "Återstår",
-          "Overdue": "Försenat"
+          "Overdue": "Försenat",
+          "Waiting": "Väntar på data"
         },
         "Timeline": "Vad och när",
         "TimelineNote": "Tävlingens datum och rekommenderade tidsgränser för återstående steg.",
@@ -3581,8 +3724,54 @@
           "OFFICIAL_RESULTS": {
             "Title": "Officiella resultat",
             "Hint": "Markera resultaten som officiella."
+          },
+          "CONNECTION": {
+            "Title": "Anslut tidtagningsprogrammet",
+            "Hint": "Ange lösenordet och anslutningsuppgifterna i programvaran."
+          },
+          "ORIS_SYNC": {
+            "Title": "Synkronisera med ORIS",
+            "Hint": "Hämta klasser och anmälningar från ORIS."
+          },
+          "FIRST_TRANSFER": {
+            "Title": "Första dataöverföringen",
+            "Hint": "Väntar på första startlistan eller resultaten. Före evenemanget är det normalt."
           }
+        },
+        "AwaitingExternal": "Väntar på datakällan",
+        "ContinueSetup": "Fortsätt guidad inställning",
+        "HideChecklist": "Dölj",
+        "ShowChecklist": "Visa checklistan",
+        "ChecklistHidden": "Checklistan är dold.",
+        "NextAction": "Nästa steg:",
+        "Created": {
+          "Title": "Evenemanget har skapats",
+          "Body": "Tävlingsdata hanteras i {{system}}. Den guidade inställningen tar dig genom nästa steg.",
+          "BodyNoSource": "Den guidade inställningen tar dig genom nästa steg.",
+          "Guide": "Fortsätt med guidad inställning",
+          "Administration": "Gå till administrationen"
         }
+      },
+      "Setup": {
+        "Title": "Guidad inställning",
+        "Description": "Steg för steg genom det datakällan behöver. Du kan lämna när som helst och fortsätta senare.",
+        "Leave": "Lämna guiden",
+        "Steps": "Inställningssteg",
+        "Position": "Steg {{current}} av {{total}}",
+        "Intro": {
+          "Title": "Så fungerar evenemanget"
+        },
+        "State": {
+          "Done": "Steget är klart.",
+          "Open": "Steget återstår.",
+          "Optional": "Valfritt: evenemanget klarar sig utan.",
+          "Waiting": "Väntar på data från datakällan."
+        },
+        "Open": "Öppna",
+        "NoAccess": "Någon med rätt behörighet slutför steget.",
+        "Previous": "Föregående",
+        "Next": "Nästa",
+        "Finish": "Klar"
       }
     },
     "Reports": {

@@ -276,12 +276,13 @@ describe('EventSettingsPage', () => {
     render(<EventSettingsPage />);
 
     const tabs = screen.getAllByRole('tab').map(tab => tab.textContent);
+    // The data source comes right after General, so staff land on it.
     expect(tabs).toEqual([
-      'Pages.Event.Settings.Tabs.Team',
-      'Pages.Event.Settings.Tabs.Timing',
       'Pages.Event.Settings.Tabs.DataSource',
+      'Pages.Event.Settings.Tabs.Timing',
+      'Pages.Event.Settings.Tabs.Team',
     ]);
-    expect(screen.getByText('team-tab')).toBeInTheDocument();
+    expect(screen.getByText('source-tab:false')).toBeInTheDocument();
     expect(screen.queryByText(/visibility:/)).not.toBeInTheDocument();
   });
 
@@ -307,6 +308,8 @@ describe('EventSettingsPage', () => {
     render(<EventSettingsPage />);
 
     expect(screen.getAllByRole('tab')).toHaveLength(2);
+    mocks.search = { tab: 'timing' };
+    render(<EventSettingsPage />);
     expect(screen.getByText('timing-tab:false')).toBeInTheDocument();
   });
 

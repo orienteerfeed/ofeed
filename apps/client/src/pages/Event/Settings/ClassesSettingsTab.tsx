@@ -56,6 +56,7 @@ import {
   LOAD_CLASS_DEFINITIONS_FROM_EXTERNAL_SYSTEM,
 } from './classes.gql';
 import { ClassStartTimesDialog } from './ClassStartTimesDialog';
+import { ExternallyManagedNotice } from './data-source/ExternallyManagedNotice';
 
 type EventClassesData = { eventClasses: ClassRow[] | null };
 type ClassPatch = Partial<Omit<ClassRow, 'id' | 'name'>>;
@@ -326,6 +327,11 @@ export const ClassesSettingsTab = ({
             <p className="mt-1 text-sm text-muted-foreground">
               {t('Pages.Event.Settings.Classes.SourceHint')}
             </p>
+          )}
+          {dataSource && (
+            <div className="mt-3">
+              <ExternallyManagedNotice source={dataSource} subject="classes" />
+            </div>
           )}
         </div>
         {canManage && (

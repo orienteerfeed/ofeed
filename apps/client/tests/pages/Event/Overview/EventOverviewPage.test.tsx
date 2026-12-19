@@ -73,6 +73,7 @@ const task = (overrides: Partial<EventTask>): EventTask => ({
   completed: null,
   total: null,
   external: false,
+  awaitingExternal: false,
   ...overrides,
 });
 const overview: EventOverview = {

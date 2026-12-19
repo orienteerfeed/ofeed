@@ -78,6 +78,11 @@ export const PATHNAMES = {
     params: { eventId } as const,
     url: `/events/${eventId}/manage`,
   }),
+  eventSetup: (eventId: string) => ({
+    to: '/events/$eventId/manage/setup',
+    params: { eventId } as const,
+    url: `/events/${eventId}/manage/setup`,
+  }),
   eventOffice: (eventId: string) => ({
     to: '/events/$eventId/manage/office',
     params: { eventId } as const,

@@ -6,7 +6,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
 import {
   EVENT_DATA_SOURCE_SETTINGS,
   SET_EVENT_DATA_SOURCE,
@@ -20,12 +19,14 @@ import {
 } from '@/pages/Organizer/OrganizerParts';
 import { toast } from '@/utils/toast';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { eventDataSourceSchema } from '@repo/shared';
 import { AlertTriangle, Info, Loader2, Lock } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const SOURCES: readonly EventDataSource[] = eventDataSourceSchema.options;
+import { EventDataSourceExplanation } from './data-source/EventDataSourceExplanation';
+import { EventDataSourceOptions } from './data-source/EventDataSourceOptions';
+import { EVENT_SOURCE_CONNECTION } from './data-source/event-source-connection.gql';
+import { EVENT_OVERVIEW } from '../Overview/event-overview';
 const K = 'Pages.Event.Settings.DataSource';
 
 export interface EventDataSourceCardProps {
@@ -55,6 +56,11 @@ export function EventDataSourceCard({
   const [save, { loading: saving }] = useMutation<SetEventDataSourceData>(
     SET_EVENT_DATA_SOURCE,
     {
+      // The checklist and connection status depend on the source.
+      refetchQueries: [
+        { query: EVENT_OVERVIEW, variables: { eventId } },
+        { query: EVENT_SOURCE_CONNECTION, variables: { eventId } },
+      ],
       // The settings object has no `id`, so write the result back explicitly.
       update: (cache, result) => {
         const updated = result.data?.setEventDataSource;
@@ -144,60 +150,32 @@ export function EventDataSourceCard({
               </p>
             ) : null}
 
-            <fieldset className="space-y-2" disabled={!canUpdate || saving}>
-              <legend className="mb-1 text-sm font-medium">
-                {t(`${K}.Legend`)}
-              </legend>
-              {SOURCES.map(source => {
-                const notLinked = source === 'ORIS' && !settings.orisLinked;
-                // Data from another system lock the source (ADR 0022).
-                const locked =
-                  !notLinked &&
-                  source !== settings.source &&
-                  !settings.allowed.includes(source);
-                const unavailable = notLinked || locked;
-                const id = `event-data-source-${source}`;
-                return (
-                  <div
-                    key={source}
-                    className={cn(
-                      'flex items-start gap-3 rounded-md border border-line p-3',
-                      unavailable && 'opacity-60'
-                    )}
-                  >
-                    <input
-                      id={id}
-                      type="radio"
-                      name="event-data-source"
-                      value={source}
-                      className="mt-1 h-4 w-4 accent-primary"
-                      checked={current === source}
-                      disabled={unavailable}
-                      aria-describedby={`${id}-hint`}
-                      onChange={() => setSelected(source)}
-                    />
-                    <label htmlFor={id} className="min-w-0 text-sm">
-                      <span className="flex items-center gap-1.5 font-medium">
-                        {label(source)}
-                        {locked ? (
-                          <Lock aria-hidden className="h-3.5 w-3.5" />
-                        ) : null}
-                      </span>
-                      <span
-                        id={`${id}-hint`}
-                        className="block text-xs text-ink-muted"
-                      >
-                        {notLinked
-                          ? t(`${K}.OrisNotLinked`)
-                          : locked
-                            ? t(`${K}.Locked`)
-                            : t(`${K}.Hint.${source}`)}
-                      </span>
-                    </label>
-                  </div>
-                );
-              })}
-            </fieldset>
+            <EventDataSourceOptions
+              name="event-data-source"
+              legend={t(`${K}.Legend`)}
+              value={current}
+              onChange={setSelected}
+              disabled={!canUpdate || saving}
+              label={label}
+              unavailable={source =>
+                source === 'ORIS' && !settings.orisLinked
+                  ? 'NOT_LINKED'
+                  : // Data from another system lock the source (ADR 0022).
+                    source !== settings.source &&
+                      !settings.allowed.includes(source)
+                    ? 'LOCKED'
+                    : null
+              }
+              hint={(source, reason) =>
+                reason === 'NOT_LINKED'
+                  ? t(`${K}.OrisNotLinked`)
+                  : reason === 'LOCKED'
+                    ? t(`${K}.Locked`)
+                    : t(`${K}.Hint.${source}`)
+              }
+            />
+
+            {current ? <EventDataSourceExplanation source={current} /> : null}
 
             <p className="flex items-start gap-2 text-xs text-ink-muted">
               <Lock aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />

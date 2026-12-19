@@ -1,6 +1,7 @@
 import { Country } from './country';
 import { User } from './user';
 import type {
+  EventDataSourceValue,
   EventDiscipline as SharedEventDiscipline,
   EventPassword as SharedEventPassword,
   Sport as SharedEventSport,
@@ -87,7 +88,8 @@ export interface Event {
   externalSource?: 'ORIS' | 'EVENTOR';
   externalEventId?: string;
   /** System of record (ADR 0022); null when not configured. */
-  dataSource?: 'OFEED' | 'ORIS' | 'QUICKEVENT' | 'MEOS' | 'IOF_XML' | null;
+  /** System of record (ADR 0022); shared with the server contract. */
+  dataSource?: EventDataSourceValue | null;
   entriesOpenAt?: string | null;
   entriesCloseAt?: string | null;
   splitPublicationMode?: SplitPublicationMode;

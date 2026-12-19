@@ -13,6 +13,8 @@ export type EventTaskPhase = (typeof EVENT_TASK_PHASES)[number];
 export type EventTaskKey =
   | 'DETAILS'
   | 'DATA_SOURCE'
+  | 'CONNECTION'
+  | 'ORIS_SYNC'
   | 'CLASSES'
   | 'ENTRY_WINDOW'
   | 'PAYMENT_METHODS'
@@ -22,6 +24,7 @@ export type EventTaskKey =
   | 'ENTRY_ORDERS'
   | 'START_LIST'
   | 'OUTSTANDING_PAYMENTS'
+  | 'FIRST_TRANSFER'
   | 'DEVICES'
   | 'OFFICIAL_RESULTS';
 
@@ -35,6 +38,8 @@ export interface EventTask {
   total: number | null;
   /** Another application makes it, so it cannot be done in OFeed. */
   external: boolean;
+  /** Waits for data from the data source; not a failure, never overdue. */
+  awaitingExternal: boolean;
 }
 
 export interface EventMilestone {
@@ -69,6 +74,7 @@ export const EVENT_OVERVIEW = gql`
         completed
         total
         external
+        awaitingExternal
       }
       milestones {
         key
@@ -106,8 +112,14 @@ export function taskTarget(
   });
   switch (key) {
     case 'DATA_SOURCE':
+    case 'CONNECTION':
+    case 'FIRST_TRANSFER':
       return owner || can('event.integrations.manage')
         ? settings('source')
+        : null;
+    case 'ORIS_SYNC':
+      return owner || can('event.integrations.manage')
+        ? settings('sync')
         : null;
     case 'TEAM':
       return owner || can('event.members.manage') ? settings('team') : null;
@@ -136,11 +148,12 @@ export function taskTarget(
   }
 }
 
-/** Optional tasks never become overdue. */
+/** Optional tasks and tasks waiting for the data source never become overdue. */
 export function isOverdue(task: EventTask, now: Date): boolean {
   return (
     !task.done &&
     !task.optional &&
+    !task.awaitingExternal &&
     task.dueAt !== null &&
     new Date(task.dueAt) < now
   );
@@ -184,4 +197,31 @@ export function daysUntil(at: Date, now: Date, timeZone: string): number {
       }).format(date)
     );
   return Math.round((day(at) - day(now)) / 86_400_000);
+}
+
+/**
+ * The recommended next step: the first open required task the organizer can
+ * do now (not one that waits for the data source or another application).
+ */
+export function nextTask(overview: EventOverview): EventTask | null {
+  return (
+    overview.tasks.find(
+      task =>
+        !task.done && !task.optional && !task.awaitingExternal && !task.external
+    ) ?? null
+  );
+}
+
+/** Setup tasks (phase SETUP) and the first transfer, for the guided setup. */
+export function setupProgress(overview: EventOverview): {
+  done: number;
+  total: number;
+} {
+  const required = overview.tasks.filter(
+    task => !task.optional && task.phase === 'SETUP'
+  );
+  return {
+    done: required.filter(task => task.done).length,
+    total: required.length,
+  };
 }

@@ -1651,7 +1651,7 @@
           "Hint": {
             "OFEED": "Las inscripciones y resultados se crean en OFeed (inscripción, secretaría, cronometraje OFeed). Las importaciones de ORIS, QuickEvent y MeOS están bloqueadas.",
             "ORIS": "Las inscripciones, categorías y datos del evento se cargan con la sincronización de ORIS; el cronometraje se hace en OFeed. Las subidas de QuickEvent y MeOS están bloqueadas.",
-            "QUICKEVENT": "QuickEvent envía listas de salida y resultados en IOF XML 3 y toma las inscripciones de ORIS por su cuenta. La sincronización de ORIS y los datos de MeOS están bloqueados.",
+            "QUICKEVENT": "QuickEvent envía salidas y resultados en IOF XML 3 por su conexión con OFeed y toma las inscripciones de ORIS por sí mismo. Las subidas manuales de salidas y resultados, la sincronización con ORIS y los datos de MeOS están bloqueados.",
             "MEOS": "MeOS envía los datos mediante MOP. La sincronización de ORIS y las subidas IOF XML están bloqueadas.",
             "IOF_XML": "Otro software de cronometraje envía listas de salida y resultados en IOF XML 3. La sincronización de ORIS y los datos de MeOS están bloqueados."
           },
@@ -2419,6 +2419,148 @@
       "Notifications": {
         "Sound": "Sonido",
         "Push": "Notificaciones"
+      },
+      "CreateWizard": {
+        "Steps": {
+          "Label": "Pasos para crear el evento",
+          "General": "Información general",
+          "DataSource": "Fuente de datos",
+          "Position": "Paso {{current}} de {{total}}:",
+          "Announce": "Paso {{current}} de {{total}}: {{name}}"
+        },
+        "Continue": "Continuar",
+        "Back": "Atrás",
+        "Create": "Crear evento",
+        "SourceQuestion": "¿Dónde se gestionarán los datos de la competición?",
+        "SourceIntro": "Elija el sistema propietario de categorías, inscripciones, listas de salida y resultados. OFeed solo acepta estos datos de él. Puede cambiar la elección mientras el evento no tenga datos.",
+        "ChooseHint": "Elija una fuente de datos para ver qué implica para su evento.",
+        "OrisNotLinked": "Requiere un evento de ORIS vinculado: vuelva atrás e importe el evento desde ORIS.",
+        "LinkOris": "Volver para vincular un evento de ORIS",
+        "Failed": "El evento no se ha creado",
+        "ImageFailed": {
+          "Title": "Evento creado sin imagen",
+          "Description": "No se pudo subir la imagen. Añádala de nuevo en la configuración del evento."
+        }
+      },
+      "DataSource": {
+        "Explain": {
+          "Title": "¿Qué significa esto para su evento?",
+          "MoreDetails": "Más detalles",
+          "AvailableTitle": "Disponible en OFeed",
+          "UnavailableTitle": "Se gestiona en otro lugar",
+          "OFEED": {
+            "Summary": "OFeed es el sistema principal del evento.",
+            "ManagedIn": "Categorías, recorridos, inscripciones, listas de salida y resultados se gestionan en OFeed.",
+            "DataArrive": "Los datos nacen en OFeed: inscripciones, secretaría, lectura y cronometraje OFeed.",
+            "UseCase": "Elíjalo si organiza el evento por completo en OFeed."
+          },
+          "ORIS": {
+            "Summary": "ORIS aporta los datos del evento, las categorías y las inscripciones.",
+            "ManagedIn": "Inscripciones y categorías se gestionan en ORIS; OFeed lleva el cronometraje, las salidas y los resultados.",
+            "DataArrive": "Los datos llegan mediante la sincronización con ORIS, que se lanza en la configuración.",
+            "UseCase": "Para eventos checos publicados en ORIS."
+          },
+          "QUICKEVENT": {
+            "Summary": "El evento se gestiona en QuickEvent; OFeed presenta sus datos.",
+            "ManagedIn": "Categorías, inscripciones, salidas y resultados se gestionan en QuickEvent.",
+            "DataArrive": "QuickEvent envía salidas y resultados por su conexión con OFeed; las subidas manuales se rechazan.",
+            "UseCase": "Elíjalo si el cronometraje funciona en QuickEvent."
+          },
+          "MEOS": {
+            "Summary": "El evento se gestiona en MeOS; OFeed presenta sus datos.",
+            "ManagedIn": "Categorías, participantes, salidas y resultados se gestionan en MeOS.",
+            "DataArrive": "MeOS envía los datos por su servicio de resultados en línea (MOP).",
+            "UseCase": "Elíjalo si el cronometraje funciona en MeOS."
+          },
+          "IOF_XML": {
+            "Summary": "Otro software de cronometraje es dueño de los datos.",
+            "ManagedIn": "Categorías, inscripciones, salidas y resultados se gestionan en ese software.",
+            "DataArrive": "Salidas y resultados llegan como IOF XML 3: los envía el software o se suben a mano en Archivos.",
+            "UseCase": "Para software que exporta IOF XML 3 pero no tiene conexión propia."
+          }
+        },
+        "Capability": {
+          "ownsEntries": "Inscripciones",
+          "manageClassesInOfeed": "Editar categorías",
+          "manageCoursesInOfeed": "Editar recorridos",
+          "ofeedTimingResults": "Resultados de la lectura y el cronometraje de OFeed",
+          "orisSync": "Sincronización con ORIS",
+          "manualCompetitionUpload": "Subida manual de salidas y resultados",
+          "publishLiveResults": "Publicación en otros servicios (OResults)",
+          "presentation": "Página pública, resultados en directo, pantalla y avisos"
+        },
+        "Option": {
+          "OFEED": "Organizarlo todo en OFeed.",
+          "ORIS": "Inscripciones de ORIS, cronometraje en OFeed.",
+          "QUICKEVENT": "Cronometraje en QuickEvent, que envía los datos a OFeed.",
+          "MEOS": "Cronometraje en MeOS, que envía los datos a OFeed.",
+          "IOF_XML": "Otro software que exporta IOF XML 3."
+        },
+        "Managed": {
+          "Title": "Este evento se gestiona en {{system}}",
+          "classes": "Las categorías vienen de {{system}}. Cámbielas allí; OFeed las mostrará tras la próxima transferencia.",
+          "uploads": "Salidas y resultados llegan solo desde {{system}}; su subida manual se rechaza. Los recorridos sí pueden subirse aquí."
+        },
+        "Connection": {
+          "Title": "Cómo llegan los datos a OFeed",
+          "CopyValue": "Copiar {{label}}",
+          "QUICKEVENT": {
+            "Step1": "En QuickEvent, abra la configuración del servicio OFeed.",
+            "Step2": "Introduzca la URL de la API, el ID y la contraseña del evento, o pegue el enlace copiado.",
+            "Step3": "Inicie el servicio; QuickEvent enviará salidas y resultados cada 60 s."
+          },
+          "MEOS": {
+            "Step1": "Cree abajo el ID de competición de MeOS (solo propietario).",
+            "Step2": "En MeOS, abra el servicio de resultados en línea (MOP) e introduzca la URL MOP, el ID y la contraseña.",
+            "Step3": "Inicie el servicio; MeOS envía primero toda la competición y luego los cambios."
+          },
+          "IOF_XML": {
+            "Body": "Su software puede enviar salidas y resultados en IOF XML 3 con el ID y la contraseña del evento (HTTP Basic). También puede subir los archivos en Archivos.",
+            "Action": "Subir archivos manualmente"
+          },
+          "OFEED": {
+            "Body": "No hace falta conexión: cree categorías y recorridos, abra inscripciones y cronometre en OFeed.",
+            "Action": "Configurar categorías"
+          },
+          "ORIS": {
+            "Body": "Lance la sincronización con ORIS para cargar datos, categorías e inscripciones. Repítala cuando cambien las inscripciones.",
+            "Action": "Abrir la sincronización con ORIS"
+          },
+          "PasswordOwnerOnly": {
+            "Title": "Contraseña del evento",
+            "Body": "Solo el propietario ve la contraseña. Pídasela para configurar el software de cronometraje."
+          },
+          "PasswordMissing": {
+            "Title": "Defina la contraseña del evento",
+            "Body": "El software se identifica con el ID y esta contraseña. Sin una contraseña válida no puede enviar datos."
+          },
+          "PasswordExpiring": {
+            "Title": "La contraseña caduca pronto",
+            "Body": "Amplíela en General › Contraseña del evento; si no, el software dejará de enviar datos."
+          }
+        },
+        "Status": {
+          "Title": "Estado de la conexión",
+          "Instructions": "Instrucciones disponibles",
+          "Credentials": "Credenciales configuradas",
+          "CredentialsMissing": "Aún no hay una contraseña válida.",
+          "ExpiresAt": "La contraseña es válida hasta el {{date}}.",
+          "Received": "Datos recibidos",
+          "LastTransfer": "Última transferencia {{date}} ({{type}}).",
+          "LastSync": "Última sincronización {{date}}.",
+          "Counts": "{{classes}} categorías, {{competitors}} participantes, {{results}} con resultado.",
+          "Waiting": {
+            "QUICKEVENT": "Esperando la primera transferencia de QuickEvent. Es normal hasta que se inicie el servicio.",
+            "MEOS": "Esperando la primera transferencia de MeOS. Es normal hasta que se inicie el servicio.",
+            "IOF_XML": "Aún no se ha recibido lista de salida ni resultados.",
+            "ORIS": "La sincronización con ORIS aún no se ha ejecutado."
+          },
+          "State": {
+            "Done": "Hecho",
+            "Open": "Pendiente",
+            "Waiting": "Esperando datos"
+          }
+        }
       }
     },
     "Home": {
@@ -3518,7 +3660,8 @@
         "State": {
           "Done": "Hecho",
           "Open": "Pendiente",
-          "Overdue": "Atrasado"
+          "Overdue": "Atrasado",
+          "Waiting": "Esperando datos"
         },
         "Timeline": "Qué hacer y cuándo",
         "TimelineNote": "Fechas del evento y plazos recomendados de los pasos pendientes.",
@@ -3582,8 +3725,54 @@
           "OFFICIAL_RESULTS": {
             "Title": "Resultados oficiales",
             "Hint": "Marca los resultados como oficiales."
+          },
+          "CONNECTION": {
+            "Title": "Conectar el software de cronometraje",
+            "Hint": "Defina la contraseña y configure los datos de conexión en el software."
+          },
+          "ORIS_SYNC": {
+            "Title": "Sincronizar con ORIS",
+            "Hint": "Cargue las categorías e inscripciones desde ORIS."
+          },
+          "FIRST_TRANSFER": {
+            "Title": "Primera transferencia de datos",
+            "Hint": "Espera la primera lista de salida o resultados. Antes del evento es normal no tener datos."
           }
+        },
+        "AwaitingExternal": "Esperando la fuente de datos",
+        "ContinueSetup": "Continuar la configuración guiada",
+        "HideChecklist": "Ocultar",
+        "ShowChecklist": "Mostrar la lista",
+        "ChecklistHidden": "La lista de control está oculta.",
+        "NextAction": "Siguiente paso:",
+        "Created": {
+          "Title": "Su evento se ha creado",
+          "Body": "Los datos se gestionan en {{system}}. La configuración guiada le acompaña en los siguientes pasos.",
+          "BodyNoSource": "La configuración guiada le acompaña en los siguientes pasos.",
+          "Guide": "Continuar con la configuración guiada",
+          "Administration": "Ir a la administración del evento"
         }
+      },
+      "Setup": {
+        "Title": "Configuración guiada",
+        "Description": "Paso a paso por lo que necesita su fuente de datos. Puede salir en cualquier momento y continuar más tarde.",
+        "Leave": "Salir de la guía",
+        "Steps": "Pasos de configuración",
+        "Position": "Paso {{current}} de {{total}}",
+        "Intro": {
+          "Title": "Cómo funciona su evento"
+        },
+        "State": {
+          "Done": "Este paso está hecho.",
+          "Open": "Este paso está pendiente.",
+          "Optional": "Opcional: el evento puede funcionar sin ello.",
+          "Waiting": "Esperando datos de la fuente."
+        },
+        "Open": "Abrir",
+        "NoAccess": "Este paso lo completa alguien con el permiso necesario.",
+        "Previous": "Anterior",
+        "Next": "Siguiente",
+        "Finish": "Finalizar"
       }
     },
     "Reports": {

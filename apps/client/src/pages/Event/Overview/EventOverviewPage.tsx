@@ -5,12 +5,15 @@ import {
   ChevronRight,
   CircleCheck,
   Circle,
+  Clock,
   TriangleAlert,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import PATHNAMES from '@/lib/paths/pathnames';
 import { useEvent } from '@/hooks/useEvent';
 import { useEventManageViewer } from '@/hooks/useEventManageViewer';
 import { visibleManageItems } from '@/lib/event-manage-nav';
@@ -21,12 +24,18 @@ import {
 } from '@/pages/Organizer/OrganizerParts';
 import { EventManageLayout } from '@/templates/EventManageLayout';
 
+import { EventCreatedPanel } from './EventCreatedPanel';
+import {
+  readChecklistHidden,
+  writeChecklistHidden,
+} from './checklist-visibility';
 import {
   buildTimeline,
   daysUntil,
   EVENT_OVERVIEW,
   EVENT_TASK_PHASES,
   isOverdue,
+  nextTask,
   taskTarget,
   type EventOverview,
   type EventOverviewData,
@@ -35,7 +44,14 @@ import {
 } from './event-overview';
 
 /** First page of the event management: navigation, checklist and dates. */
-export function EventOverviewPage({ eventId }: { eventId: string }) {
+export function EventOverviewPage({
+  eventId,
+  justCreated = false,
+}: {
+  eventId: string;
+  /** First visit right after the creation wizard. */
+  justCreated?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const { event } = useEvent(eventId);
   const viewer = useEventManageViewer(eventId, event?.authorId);
@@ -45,6 +61,13 @@ export function EventOverviewPage({ eventId }: { eventId: string }) {
   });
   const overview = data?.eventOverview;
   const start = overview?.milestones.find(item => item.key === 'EVENT_START');
+  const [checklistHidden, setChecklistHidden] = useState(() =>
+    readChecklistHidden(eventId)
+  );
+  const toggleChecklist = (hidden: boolean) => {
+    writeChecklistHidden(eventId, hidden);
+    setChecklistHidden(hidden);
+  };
   const sections = visibleManageItems(eventId, viewer).filter(
     item => item.section !== 'overview' && !item.nested
   );
@@ -78,6 +101,13 @@ export function EventOverviewPage({ eventId }: { eventId: string }) {
         )}
       </header>
 
+      {justCreated && (
+        <EventCreatedPanel
+          eventId={eventId}
+          source={event?.dataSource ?? null}
+        />
+      )}
+
       <section aria-labelledby="overview-sections">
         <h2 id="overview-sections" className="sr-only">
           {t('Pages.Manage.Overview.Sections')}
@@ -108,10 +138,30 @@ export function EventOverviewPage({ eventId }: { eventId: string }) {
       {error && <ApiErrorAlert error={error} />}
       {overview ? (
         <div className="grid items-start gap-6 xl:grid-cols-[3fr_2fr]">
-          <Checklist
-            overview={overview}
-            target={task => taskTarget(task.key, eventId, viewer)}
-          />
+          {checklistHidden ? (
+            <Card>
+              <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+                <p className="text-sm text-ink-muted">
+                  {t('Pages.Manage.Overview.ChecklistHidden')}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => toggleChecklist(false)}
+                >
+                  {t('Pages.Manage.Overview.ShowChecklist')}
+                </Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <Checklist
+              eventId={eventId}
+              overview={overview}
+              target={task => taskTarget(task.key, eventId, viewer)}
+              onHide={() => toggleChecklist(true)}
+            />
+          )}
           <Timeline overview={overview} />
         </div>
       ) : (
@@ -149,23 +199,65 @@ function useDue(timeZone: string) {
 }
 
 function Checklist({
+  eventId,
   overview,
   target,
+  onHide,
 }: {
+  eventId: string;
   overview: EventOverview;
   target: (task: EventTask) => TaskTarget | null;
+  onHide: () => void;
 }) {
   const { t } = useTranslation();
   const required = overview.tasks.filter(task => !task.optional);
   const done = required.filter(task => task.done).length;
   const now = new Date(overview.generatedAt);
+  const next = nextTask(overview);
+  const nextTarget = next ? target(next) : null;
+  const setupOpen = overview.tasks.some(
+    task => task.phase === 'SETUP' && !task.done && !task.optional
+  );
 
   return (
     <Card>
       <CardHeader className="space-y-3">
-        <CardTitle>
-          <h2>{t('Pages.Manage.Overview.Checklist')}</h2>
-        </CardTitle>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <CardTitle>
+            <h2>{t('Pages.Manage.Overview.Checklist')}</h2>
+          </CardTitle>
+          <div className="flex flex-wrap gap-2">
+            {setupOpen && (
+              <Button asChild size="sm">
+                <Link {...PATHNAMES.eventSetup(eventId)}>
+                  {t('Pages.Manage.Overview.ContinueSetup')}
+                </Link>
+              </Button>
+            )}
+            <Button type="button" variant="ghost" size="sm" onClick={onHide}>
+              {t('Pages.Manage.Overview.HideChecklist')}
+            </Button>
+          </div>
+        </div>
+        {next && (
+          <p className="text-sm">
+            <span className="font-medium">
+              {t('Pages.Manage.Overview.NextAction')}{' '}
+            </span>
+            {nextTarget ? (
+              <Link
+                to={nextTarget.to}
+                params={nextTarget.params}
+                {...(nextTarget.search ? { search: nextTarget.search } : {})}
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                {t(`Pages.Manage.Overview.Task.${next.key}.Title`)}
+              </Link>
+            ) : (
+              t(`Pages.Manage.Overview.Task.${next.key}.Title`)
+            )}
+          </p>
+        )}
         <div className="space-y-1.5">
           <p className="text-sm text-ink-muted">
             {t('Pages.Manage.Overview.Progress', {
@@ -232,13 +324,27 @@ function ChecklistItem({
 }) {
   const { t } = useTranslation();
   const due = useDue(timezone);
-  const Icon = task.done ? CircleCheck : overdue ? TriangleAlert : Circle;
-  const state = task.done ? 'Done' : overdue ? 'Overdue' : 'Open';
+  const waiting = !task.done && task.awaitingExternal;
+  const Icon = task.done
+    ? CircleCheck
+    : overdue
+      ? TriangleAlert
+      : waiting
+        ? Clock
+        : Circle;
+  const state = task.done
+    ? 'Done'
+    : overdue
+      ? 'Overdue'
+      : waiting
+        ? 'Waiting'
+        : 'Open';
   const notes = [
     task.total !== null && task.completed !== null && task.total > 0
       ? `${task.completed}/${task.total}`
       : null,
     !task.done && task.optional ? t('Pages.Manage.Overview.Optional') : null,
+    waiting ? t('Pages.Manage.Overview.AwaitingExternal') : null,
     !task.done && task.dueAt
       ? t('Pages.Manage.Overview.Due', {
           date: due(task.key, new Date(task.dueAt)),

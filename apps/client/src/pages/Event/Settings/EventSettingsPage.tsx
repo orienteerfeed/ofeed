@@ -3,7 +3,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { canPublishLiveResults } from '@repo/event-core';
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AlertCircle, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Tabs } from '../../../components/molecules';
@@ -15,9 +15,8 @@ import { Event, EventFormData, StartMode } from '../../../types';
 import { ClassesSettingsTab } from './ClassesSettingsTab';
 import { CoursesSettingsTab } from './CoursesSettingsTab';
 import { EventCashdeskCard } from './EventCashdeskCard';
-import { EventDataSourceCard } from './EventDataSourceCard';
+import { DataSourceSettingsTab } from './DataSourceSettingsTab';
 import { EventIntegrationsTab } from './EventIntegrationsTab';
-import { EventIofExportCard } from './EventIofExportCard';
 import { EventStaffSettingsTab } from './EventStaffSettingsTab';
 import { EventTimingPrecisionCard } from './EventTimingPrecisionCard';
 import { ExternalSyncTab } from './ExternalSyncTab';
@@ -25,6 +24,11 @@ import { EventVisibilityCard } from './EventVisibilityCard';
 import { FilesSettingsTab } from './FilesSettingsTab';
 import { GeneralSettingsTab } from './GeneralSettingsTab';
 import { ServicesSettingsTab } from './ServicesSettingsTab';
+import {
+  resolveSettingsTab,
+  visibleSettingsTabs,
+  type SettingsTabId,
+} from './settings-tabs';
 
 interface EventData {
   event: Event;
@@ -123,25 +127,16 @@ export const EventSettingsPage = () => {
     access.can('event.integrations.manage');
   // Other sources own their courses; OFeed lets the organizer edit them.
   const canEditCourses = data?.event?.dataSource === 'OFEED';
-  const ownerTabs = [
-    'general',
-    'files',
-    'classes',
-    ...(canEditCourses ? ['courses'] : []),
-    'devices',
-    'services',
-  ];
-  const availableTabs = [
-    ...(hasEventOwnerAccess ? ownerTabs : []),
-    ...(canSeeTeam ? ['team'] : []),
-    ...(canSeeTiming ? ['timing', 'source'] : []),
-    ...(canSeeSync ? ['sync'] : []),
-    ...(canSeeIntegrations ? ['integrations'] : []),
-  ];
-  const activeTab =
-    search.tab && availableTabs.includes(search.tab)
-      ? search.tab
-      : (availableTabs[0] ?? 'general');
+  const visibleTabs = visibleSettingsTabs({
+    owner: hasEventOwnerAccess,
+    canSeeTeam,
+    canSeeTiming,
+    canSeeSync,
+    canSeeIntegrations,
+    canEditCourses,
+  });
+  const availableTabs = visibleTabs.map(tab => tab.id);
+  const activeTab = resolveSettingsTab(search.tab, visibleTabs) ?? 'general';
 
   const handleTabChange = (tabValue: string) => {
     if (tabValue === activeTab) {
@@ -206,6 +201,112 @@ export const EventSettingsPage = () => {
           : {}),
       }
     : null;
+
+  const dataSource = data?.event?.dataSource ?? null;
+  const renderPanel = (id: SettingsTabId): ReactNode => {
+    const event = data?.event;
+    if (!event) return null;
+    switch (id) {
+      case 'general':
+        return (
+          <GeneralSettingsTab
+            key="general"
+            t={t}
+            eventId={eventId}
+            event={event}
+            initialData={initialData}
+            password={password}
+            expiresAt={expiresAt}
+            onPasswordUpdate={setPassword}
+            onEventDataDeleted={handleEventDataDeleted}
+            refetch={refetch}
+          />
+        );
+      case 'source':
+        return (
+          <DataSourceSettingsTab
+            key="source"
+            t={t}
+            eventId={eventId}
+            event={event}
+            access={access}
+            canSeePassword={hasEventOwnerAccess}
+            password={password}
+            expiresAt={expiresAt}
+            onPasswordUpdate={setPassword}
+            refetch={refetch}
+          />
+        );
+      case 'files':
+        return (
+          <FilesSettingsTab
+            key="files"
+            t={t}
+            eventId={eventId}
+            dataSource={dataSource}
+          />
+        );
+      case 'classes':
+        return (
+          <ClassesSettingsTab
+            key="classes"
+            t={t}
+            eventId={eventId}
+            isRelay={event.relay ?? false}
+            timezone={event.timezone || 'UTC'}
+            externalSource={event.externalSource ?? null}
+            externalEventId={event.externalEventId ?? null}
+            dataSource={dataSource}
+          />
+        );
+      case 'courses':
+        return <CoursesSettingsTab key="courses" eventId={eventId} />;
+      case 'timing':
+        return (
+          <EventTimingPrecisionCard
+            key="timing"
+            eventId={eventId}
+            canUpdate={access.can('event.update')}
+          />
+        );
+      case 'devices':
+        return <EventDeviceSettingsPanel key="devices" eventId={eventId} />;
+      case 'services':
+        return (
+          <ServicesSettingsTab
+            key="services"
+            t={t}
+            eventId={eventId}
+            event={event}
+            onUpdated={async () => {
+              await refetch();
+            }}
+          />
+        );
+      case 'sync':
+        return orisEventId ? (
+          <ExternalSyncTab
+            key="sync"
+            eventId={eventId}
+            externalEventId={orisEventId}
+          />
+        ) : null;
+      case 'integrations':
+        return <EventIntegrationsTab key="integrations" eventId={eventId} />;
+      case 'team':
+        return (
+          <div key="team" className="space-y-6">
+            <EventStaffSettingsTab eventId={eventId} access={access} />
+            {access.can('payments.read') && (
+              <EventCashdeskCard
+                eventId={eventId}
+                canUpdate={access.can('payments.refund')}
+              />
+            )}
+          </div>
+        );
+    }
+  };
 
   if ((loading && !data) || (access.loading && !hasEventOwnerAccess)) {
     return (
@@ -283,76 +384,10 @@ export const EventSettingsPage = () => {
           </div>
 
           <Tabs
-            tabs={[
-              ...(hasEventOwnerAccess
-                ? [
-                    {
-                      value: 'general',
-                      label: t('Pages.Event.Settings.Tabs.General'),
-                    },
-                    {
-                      value: 'files',
-                      label: t('Pages.Event.Settings.Tabs.Files'),
-                    },
-                    {
-                      value: 'classes',
-                      label: t('Pages.Event.Settings.Tabs.Classes'),
-                    },
-                    ...(canEditCourses
-                      ? [
-                          {
-                            value: 'courses',
-                            label: t('Pages.Event.Settings.Tabs.Courses'),
-                          },
-                        ]
-                      : []),
-                    {
-                      value: 'devices',
-                      label: t('Pages.Event.Settings.Tabs.Devices'),
-                    },
-                    {
-                      value: 'services',
-                      label: t('Pages.Event.Settings.Tabs.Services'),
-                    },
-                  ]
-                : []),
-              ...(canSeeTeam
-                ? [
-                    {
-                      value: 'team',
-                      label: t('Pages.Event.Settings.Tabs.Team'),
-                    },
-                  ]
-                : []),
-              ...(canSeeTiming
-                ? [
-                    {
-                      value: 'timing',
-                      label: t('Pages.Event.Settings.Tabs.Timing'),
-                    },
-                    {
-                      value: 'source',
-                      label: t('Pages.Event.Settings.Tabs.DataSource'),
-                    },
-                  ]
-                : []),
-              ...(canSeeSync
-                ? [
-                    {
-                      value: 'sync',
-                      label: t('Pages.Event.Settings.Tabs.Sync'),
-                    },
-                  ]
-                : []),
-              ...(canSeeIntegrations
-                ? [
-                    {
-                      value: 'integrations',
-                      label: t('Pages.Event.Settings.Tabs.Integrations'),
-                    },
-                  ]
-                : []),
-            ]}
+            tabs={visibleTabs.map(tab => ({
+              value: tab.id,
+              label: t(tab.labelKey),
+            }))}
             value={activeTab}
             onValueChange={handleTabChange}
             className="min-w-0 max-w-full space-y-6"
@@ -360,101 +395,7 @@ export const EventSettingsPage = () => {
             triggerClassName="shrink-0 px-2 text-xs sm:px-3 sm:text-sm"
             contentClassName="min-w-0 max-w-full"
           >
-            {[
-              ...(hasEventOwnerAccess
-                ? [
-                    <GeneralSettingsTab
-                      key="general"
-                      t={t}
-                      eventId={eventId}
-                      event={data.event}
-                      initialData={initialData}
-                      password={password}
-                      expiresAt={expiresAt}
-                      onPasswordUpdate={setPassword}
-                      onEventDataDeleted={handleEventDataDeleted}
-                      refetch={refetch}
-                    />,
-                    <FilesSettingsTab key="files" t={t} eventId={eventId} />,
-                    <ClassesSettingsTab
-                      key="classes"
-                      t={t}
-                      eventId={eventId}
-                      isRelay={data.event.relay ?? false}
-                      timezone={data.event.timezone || 'UTC'}
-                      externalSource={data.event.externalSource ?? null}
-                      externalEventId={data.event.externalEventId ?? null}
-                      dataSource={data.event.dataSource ?? null}
-                    />,
-                    ...(canEditCourses
-                      ? [<CoursesSettingsTab key="courses" eventId={eventId} />]
-                      : []),
-                    <EventDeviceSettingsPanel
-                      key="devices"
-                      eventId={eventId}
-                    />,
-                    <ServicesSettingsTab
-                      key="services"
-                      t={t}
-                      eventId={eventId}
-                      event={data.event}
-                      onUpdated={async () => {
-                        await refetch();
-                      }}
-                    />,
-                  ]
-                : []),
-              ...(canSeeTeam
-                ? [
-                    <div key="team" className="space-y-6">
-                      <EventStaffSettingsTab
-                        eventId={eventId}
-                        access={access}
-                      />
-                      {access.can('payments.read') && (
-                        <EventCashdeskCard
-                          eventId={eventId}
-                          canUpdate={access.can('payments.refund')}
-                        />
-                      )}
-                    </div>,
-                  ]
-                : []),
-              ...(canSeeTiming
-                ? [
-                    <EventTimingPrecisionCard
-                      key="timing"
-                      eventId={eventId}
-                      canUpdate={access.can('event.update')}
-                    />,
-                    <div key="source" className="space-y-6">
-                      <EventDataSourceCard
-                        eventId={eventId}
-                        canUpdate={access.can('event.integrations.manage')}
-                        onChanged={() => refetch()}
-                      />
-                      <EventIofExportCard eventId={eventId} can={access.can} />
-                    </div>,
-                  ]
-                : []),
-              ...(canSeeSync && orisEventId
-                ? [
-                    <ExternalSyncTab
-                      key="sync"
-                      eventId={eventId}
-                      externalEventId={orisEventId}
-                    />,
-                  ]
-                : []),
-              ...(canSeeIntegrations
-                ? [
-                    <EventIntegrationsTab
-                      key="integrations"
-                      eventId={eventId}
-                    />,
-                  ]
-                : []),
-            ]}
+            {visibleTabs.map(tab => renderPanel(tab.id))}
           </Tabs>
         </div>
       </div>

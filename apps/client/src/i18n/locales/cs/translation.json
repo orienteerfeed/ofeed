@@ -1655,7 +1655,7 @@
           "Hint": {
             "OFEED": "Přihlášky a výsledky vznikají v OFeedu (registrace, kancelář akce, časomíra OFeed). Importy z ORIS, QuickEventu i MeOS jsou zablokované.",
             "ORIS": "Přihlášky, kategorie a údaje akce se načítají synchronizací s ORIS, časomíra běží v OFeedu. Uploady z QuickEventu a MeOS jsou zablokované.",
-            "QUICKEVENT": "QuickEvent posílá startovky a výsledky přes IOF XML 3 a přihlášky si sám stahuje z ORIS. Synchronizace s ORIS a data z MeOS jsou zablokované.",
+            "QUICKEVENT": "QuickEvent posílá startovky a výsledky v IOF XML 3 přes propojení s OFeedem a přihlášky si bere z ORISu sám. Ruční nahrání startovek a výsledků, synchronizace s ORISem a data z MeOS jsou blokována.",
             "MEOS": "MeOS posílá data přes MOP. Synchronizace s ORIS a uploady IOF XML jsou zablokované.",
             "IOF_XML": "Jiný časomíracký software posílá startovky a výsledky přes IOF XML 3. Synchronizace s ORIS a data z MeOS jsou zablokované."
           },
@@ -2425,6 +2425,148 @@
       "Notifications": {
         "Sound": "Zvuk",
         "Push": "Upozornění"
+      },
+      "CreateWizard": {
+        "Steps": {
+          "Label": "Kroky vytvoření akce",
+          "General": "Základní informace",
+          "DataSource": "Zdroj dat",
+          "Position": "Krok {{current}} z {{total}}:",
+          "Announce": "Krok {{current}} z {{total}}: {{name}}"
+        },
+        "Continue": "Pokračovat",
+        "Back": "Zpět",
+        "Create": "Vytvořit akci",
+        "SourceQuestion": "Kde se budou spravovat data akce?",
+        "SourceIntro": "Vyberte systém, který vlastní kategorie, přihlášky, startovky a výsledky. OFeed tato data přijímá jen z něj. Volbu lze změnit, dokud akce nemá žádná data.",
+        "ChooseHint": "Vyberte zdroj dat a uvidíte, co to pro akci znamená.",
+        "OrisNotLinked": "Vyžaduje propojení s akcí v ORISu: vraťte se a načtěte akci z ORISu.",
+        "LinkOris": "Zpět k propojení s ORISem",
+        "Failed": "Akce nebyla vytvořena",
+        "ImageFailed": {
+          "Title": "Akce je vytvořená bez obrázku",
+          "Description": "Obrázek se nepodařilo nahrát. Přidejte ho znovu v nastavení akce."
+        }
+      },
+      "DataSource": {
+        "Explain": {
+          "Title": "Co to znamená pro vaši akci?",
+          "MoreDetails": "Podrobnosti",
+          "AvailableTitle": "Dostupné v OFeedu",
+          "UnavailableTitle": "Spravuje se jinde",
+          "OFEED": {
+            "Summary": "OFeed je hlavní systém akce.",
+            "ManagedIn": "Kategorie, tratě, přihlášky, startovky i výsledky spravujete v OFeedu.",
+            "DataArrive": "Data vznikají v OFeedu: přihlašování, kancelář akce, vyčítání a časomíra OFeed.",
+            "UseCase": "Zvolte, pokud akci pořádáte celou v OFeedu."
+          },
+          "ORIS": {
+            "Summary": "ORIS dodává údaje o akci, kategorie a přihlášky.",
+            "ManagedIn": "Přihlášky a kategorie se spravují v ORISu; OFeed zajišťuje časomíru, startovky a výsledky.",
+            "DataArrive": "Data přicházejí synchronizací s ORISem, kterou spouštíte v nastavení.",
+            "UseCase": "Zvolte u českých akcí vypsaných v ORISu."
+          },
+          "QUICKEVENT": {
+            "Summary": "Akce se spravuje v QuickEventu; OFeed zobrazuje jeho data.",
+            "ManagedIn": "Kategorie, přihlášky, startovky a výsledky se spravují v QuickEventu.",
+            "DataArrive": "QuickEvent posílá startovky a výsledky přes propojení s OFeedem; ruční nahrání se odmítá.",
+            "UseCase": "Zvolte, pokud časomíra běží v QuickEventu."
+          },
+          "MEOS": {
+            "Summary": "Akce se spravuje v MeOS; OFeed zobrazuje jeho data.",
+            "ManagedIn": "Kategorie, závodníci, startovky a výsledky se spravují v MeOS.",
+            "DataArrive": "MeOS posílá data přes svou službu online výsledků (MOP).",
+            "UseCase": "Zvolte, pokud časomíra běží v MeOS."
+          },
+          "IOF_XML": {
+            "Summary": "Data akce vlastní jiný software pro časomíru.",
+            "ManagedIn": "Kategorie, přihlášky, startovky a výsledky se spravují v tomto softwaru.",
+            "DataArrive": "Startovky a výsledky přicházejí jako IOF XML 3: pošle je software, nebo je ručně nahrajete v Souborech.",
+            "UseCase": "Zvolte pro software, který exportuje IOF XML 3, ale nemá vlastní propojení."
+          }
+        },
+        "Capability": {
+          "ownsEntries": "Přihlášky a registrace",
+          "manageClassesInOfeed": "Úpravy kategorií",
+          "manageCoursesInOfeed": "Úpravy tratí",
+          "ofeedTimingResults": "Výsledky z vyčítání a časomíry OFeedu",
+          "orisSync": "Synchronizace s ORISem",
+          "manualCompetitionUpload": "Ruční nahrání startovek a výsledků",
+          "publishLiveResults": "Publikace výsledků do dalších služeb (OResults)",
+          "presentation": "Veřejná stránka akce, online výsledky, tabule a upozornění"
+        },
+        "Option": {
+          "OFEED": "Vše organizujete v OFeedu.",
+          "ORIS": "Přihlášky z ORISu, časomíra v OFeedu.",
+          "QUICKEVENT": "Časomíra v QuickEventu; ten posílá data do OFeedu.",
+          "MEOS": "Časomíra v MeOS; ten posílá data do OFeedu.",
+          "IOF_XML": "Jiný software s exportem IOF XML 3."
+        },
+        "Managed": {
+          "Title": "Tato akce se spravuje v {{system}}",
+          "classes": "Kategorie přicházejí z {{system}}. Změny proveďte tam; OFeed je zobrazí po dalším přenosu.",
+          "uploads": "Startovky a výsledky přicházejí jen z {{system}}; jejich ruční nahrání se odmítne. Data tratí sem nahrát lze."
+        },
+        "Connection": {
+          "Title": "Jak se data dostanou do OFeedu",
+          "CopyValue": "Kopírovat {{label}}",
+          "QUICKEVENT": {
+            "Step1": "V QuickEventu otevřete nastavení služby OFeed.",
+            "Step2": "Zadejte níže uvedenou adresu API, ID akce a heslo akce, nebo vložte zkopírovaný odkaz.",
+            "Step3": "Spusťte službu; QuickEvent pak každých 60 s posílá startovky a výsledky."
+          },
+          "MEOS": {
+            "Step1": "Níže vytvořte ID soutěže pro MeOS (jen vlastník).",
+            "Step2": "V MeOS otevřete službu online výsledků (MOP) a zadejte adresu MOP, ID soutěže a heslo akce.",
+            "Step3": "Spusťte službu; MeOS nejdřív pošle celou soutěž a pak změny."
+          },
+          "IOF_XML": {
+            "Body": "Váš software může posílat startovky a výsledky v IOF XML 3 s ID a heslem akce (HTTP Basic). Soubory lze také ručně nahrát v Souborech.",
+            "Action": "Nahrát soubory ručně"
+          },
+          "OFEED": {
+            "Body": "Žádné propojení není potřeba: v OFeedu vytvořte kategorie a tratě, otevřete přihlášky a spusťte časomíru.",
+            "Action": "Nastavit kategorie"
+          },
+          "ORIS": {
+            "Body": "Spusťte synchronizaci s ORISem a načtěte údaje akce, kategorie a přihlášky. Při změně přihlášek ji spusťte znovu.",
+            "Action": "Otevřít synchronizaci s ORISem"
+          },
+          "PasswordOwnerOnly": {
+            "Title": "Heslo akce",
+            "Body": "Heslo akce vidí jen vlastník akce. Pro nastavení časomíry ho požádejte o heslo."
+          },
+          "PasswordMissing": {
+            "Title": "Nastavte heslo akce",
+            "Body": "Software pro časomíru se přihlašuje ID akce a tímto heslem. Bez platného hesla nemůže posílat data."
+          },
+          "PasswordExpiring": {
+            "Title": "Heslo akce brzy vyprší",
+            "Body": "Prodlužte ho v Obecné › Heslo akce, jinak software přestane posílat data."
+          }
+        },
+        "Status": {
+          "Title": "Stav propojení",
+          "Instructions": "Návod je k dispozici",
+          "Credentials": "Přístupové údaje nastaveny",
+          "CredentialsMissing": "Zatím chybí platné heslo akce.",
+          "ExpiresAt": "Heslo platí do {{date}}.",
+          "Received": "Data přijata",
+          "LastTransfer": "Poslední přenos {{date}} ({{type}}).",
+          "LastSync": "Poslední synchronizace {{date}}.",
+          "Counts": "{{classes}} kategorií, {{competitors}} závodníků, {{results}} s výsledkem.",
+          "Waiting": {
+            "QUICKEVENT": "Čeká se na první přenos z QuickEventu. Než se služba spustí, je to v pořádku.",
+            "MEOS": "Čeká se na první přenos z MeOS. Než se služba spustí, je to v pořádku.",
+            "IOF_XML": "Zatím nepřišla žádná startovka ani výsledky.",
+            "ORIS": "Synchronizace s ORISem ještě neproběhla."
+          },
+          "State": {
+            "Done": "Hotovo",
+            "Open": "K vyřízení",
+            "Waiting": "Čeká na data"
+          }
+        }
       }
     },
     "Home": {
@@ -3524,7 +3666,8 @@
         "State": {
           "Done": "Hotovo",
           "Open": "Zbývá",
-          "Overdue": "Po termínu"
+          "Overdue": "Po termínu",
+          "Waiting": "Čeká na data"
         },
         "Timeline": "Co a kdy udělat",
         "TimelineNote": "Termíny akce a doporučené termíny nedokončených kroků.",
@@ -3588,8 +3731,54 @@
           "OFFICIAL_RESULTS": {
             "Title": "Oficiální výsledky",
             "Hint": "Označte výsledky jako oficiální."
+          },
+          "CONNECTION": {
+            "Title": "Propojit software časomíry",
+            "Hint": "Nastavte heslo akce a zadejte údaje pro propojení do softwaru."
+          },
+          "ORIS_SYNC": {
+            "Title": "Synchronizovat s ORISem",
+            "Hint": "Načtěte kategorie a přihlášky z ORISu."
+          },
+          "FIRST_TRANSFER": {
+            "Title": "První přenos dat",
+            "Hint": "Čeká na první startovku nebo výsledky ze zdroje dat. Před akcí je v pořádku, že data ještě nejsou."
           }
+        },
+        "AwaitingExternal": "Čeká na zdroj dat",
+        "ContinueSetup": "Pokračovat v průvodci",
+        "HideChecklist": "Skrýt",
+        "ShowChecklist": "Zobrazit kontrolní seznam",
+        "ChecklistHidden": "Kontrolní seznam je skrytý.",
+        "NextAction": "Další krok:",
+        "Created": {
+          "Title": "Akce byla vytvořena",
+          "Body": "Data akce se spravují v {{system}}. Průvodce vás provede dalšími kroky.",
+          "BodyNoSource": "Průvodce vás provede dalšími kroky.",
+          "Guide": "Pokračovat průvodcem",
+          "Administration": "Přejít do správy akce"
         }
+      },
+      "Setup": {
+        "Title": "Průvodce nastavením",
+        "Description": "Krok za krokem tím, co váš zdroj dat potřebuje. Kdykoli můžete odejít a pokračovat později.",
+        "Leave": "Opustit průvodce",
+        "Steps": "Kroky nastavení",
+        "Position": "Krok {{current}} z {{total}}",
+        "Intro": {
+          "Title": "Jak vaše akce funguje"
+        },
+        "State": {
+          "Done": "Tento krok je hotový.",
+          "Open": "Tento krok zbývá udělat.",
+          "Optional": "Volitelné: akce se obejde i bez toho.",
+          "Waiting": "Čeká se na data ze zdroje dat."
+        },
+        "Open": "Otevřít",
+        "NoAccess": "Tento krok dokončí někdo s potřebným oprávněním.",
+        "Previous": "Předchozí",
+        "Next": "Další",
+        "Finish": "Dokončit"
       }
     },
     "Reports": {

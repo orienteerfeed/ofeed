@@ -2203,7 +2203,7 @@
           "Hint": {
             "OFEED": "Meldungen und Ergebnisse entstehen in OFeed (Anmeldung, Wettkampfbüro, OFeed-Zeitnahme). Importe aus ORIS, QuickEvent und MeOS sind gesperrt.",
             "ORIS": "Meldungen, Kategorien und Veranstaltungsdaten kommen aus der ORIS-Synchronisation; die Zeitnahme läuft in OFeed. Uploads aus QuickEvent und MeOS sind gesperrt.",
-            "QUICKEVENT": "QuickEvent sendet Startlisten und Ergebnisse als IOF XML 3 und übernimmt Meldungen selbst aus ORIS. ORIS-Synchronisation und MeOS-Daten sind gesperrt.",
+            "QUICKEVENT": "QuickEvent sendet Startlisten und Ergebnisse als IOF XML 3 über seine OFeed-Verbindung und holt Meldungen selbst aus ORIS. Manuelle Uploads von Startlisten und Ergebnissen, ORIS-Synchronisation und MeOS-Daten sind gesperrt.",
             "MEOS": "MeOS sendet Daten über MOP. ORIS-Synchronisation und IOF-XML-Uploads sind gesperrt.",
             "IOF_XML": "Andere Zeitnahmesoftware sendet Startlisten und Ergebnisse als IOF XML 3. ORIS-Synchronisation und MeOS-Daten sind gesperrt."
           },
@@ -2490,6 +2490,148 @@
       "Notifications": {
         "Sound": "Ton",
         "Push": "Benachrichtigungen"
+      },
+      "CreateWizard": {
+        "Steps": {
+          "Label": "Schritte zum Anlegen der Veranstaltung",
+          "General": "Allgemeine Angaben",
+          "DataSource": "Datenquelle",
+          "Position": "Schritt {{current}} von {{total}}:",
+          "Announce": "Schritt {{current}} von {{total}}: {{name}}"
+        },
+        "Continue": "Weiter",
+        "Back": "Zurück",
+        "Create": "Veranstaltung anlegen",
+        "SourceQuestion": "Wo werden die Wettkampfdaten verwaltet?",
+        "SourceIntro": "Wählen Sie das System, dem Kategorien, Meldungen, Startlisten und Ergebnisse gehören. OFeed übernimmt diese Daten nur von dort. Solange die Veranstaltung keine Daten hat, können Sie die Wahl ändern.",
+        "ChooseHint": "Wählen Sie eine Datenquelle, um zu sehen, was sie für Ihre Veranstaltung bedeutet.",
+        "OrisNotLinked": "Erfordert eine verknüpfte ORIS-Veranstaltung: Gehen Sie zurück und importieren Sie sie aus ORIS.",
+        "LinkOris": "Zurück, um eine ORIS-Veranstaltung zu verknüpfen",
+        "Failed": "Die Veranstaltung wurde nicht angelegt",
+        "ImageFailed": {
+          "Title": "Veranstaltung ohne Bild angelegt",
+          "Description": "Das Bild konnte nicht hochgeladen werden. Fügen Sie es in den Einstellungen erneut hinzu."
+        }
+      },
+      "DataSource": {
+        "Explain": {
+          "Title": "Was bedeutet das für Ihre Veranstaltung?",
+          "MoreDetails": "Weitere Details",
+          "AvailableTitle": "In OFeed verfügbar",
+          "UnavailableTitle": "Wird anderswo verwaltet",
+          "OFEED": {
+            "Summary": "OFeed ist das Hauptsystem der Veranstaltung.",
+            "ManagedIn": "Kategorien, Bahnen, Meldungen, Startlisten und Ergebnisse werden in OFeed verwaltet.",
+            "DataArrive": "Daten entstehen in OFeed: Anmeldung, Wettkampfbüro, Auslesen und OFeed-Zeitmessung.",
+            "UseCase": "Wählen Sie dies, wenn Sie die Veranstaltung vollständig in OFeed organisieren."
+          },
+          "ORIS": {
+            "Summary": "ORIS liefert Veranstaltungsdaten, Kategorien und Meldungen.",
+            "ManagedIn": "Meldungen und Kategorien werden in ORIS verwaltet; OFeed übernimmt Zeitmessung, Startlisten und Ergebnisse.",
+            "DataArrive": "Daten kommen über die ORIS-Synchronisation, die Sie in den Einstellungen starten.",
+            "UseCase": "Für tschechische Veranstaltungen, die in ORIS ausgeschrieben sind."
+          },
+          "QUICKEVENT": {
+            "Summary": "Die Veranstaltung wird in QuickEvent verwaltet; OFeed zeigt deren Daten.",
+            "ManagedIn": "Kategorien, Meldungen, Startlisten und Ergebnisse werden in QuickEvent verwaltet.",
+            "DataArrive": "QuickEvent sendet Startlisten und Ergebnisse über seine OFeed-Verbindung; manuelle Uploads werden abgelehnt.",
+            "UseCase": "Wählen Sie dies, wenn die Zeitmessung in QuickEvent läuft."
+          },
+          "MEOS": {
+            "Summary": "Die Veranstaltung wird in MeOS verwaltet; OFeed zeigt deren Daten.",
+            "ManagedIn": "Kategorien, Teilnehmer, Startlisten und Ergebnisse werden in MeOS verwaltet.",
+            "DataArrive": "MeOS sendet Daten über seinen Online-Ergebnisdienst (MOP).",
+            "UseCase": "Wählen Sie dies, wenn die Zeitmessung in MeOS läuft."
+          },
+          "IOF_XML": {
+            "Summary": "Eine andere Zeitmess-Software besitzt die Wettkampfdaten.",
+            "ManagedIn": "Kategorien, Meldungen, Startlisten und Ergebnisse werden in dieser Software verwaltet.",
+            "DataArrive": "Startlisten und Ergebnisse kommen als IOF XML 3: von der Software gesendet oder manuell unter Dateien hochgeladen.",
+            "UseCase": "Für Software, die IOF XML 3 exportiert, aber keine eigene Verbindung hat."
+          }
+        },
+        "Capability": {
+          "ownsEntries": "Meldungen und Anmeldung",
+          "manageClassesInOfeed": "Kategorien bearbeiten",
+          "manageCoursesInOfeed": "Bahnen bearbeiten",
+          "ofeedTimingResults": "Ergebnisse aus OFeed-Auslesung und Zeitmessung",
+          "orisSync": "ORIS-Synchronisation",
+          "manualCompetitionUpload": "Manueller Upload von Startlisten und Ergebnissen",
+          "publishLiveResults": "Veröffentlichung in anderen Diensten (OResults)",
+          "presentation": "Öffentliche Seite, Live-Ergebnisse, Anzeigetafel und Benachrichtigungen"
+        },
+        "Option": {
+          "OFEED": "Alles in OFeed organisieren.",
+          "ORIS": "Meldungen aus ORIS, Zeitmessung in OFeed.",
+          "QUICKEVENT": "Zeitmessung in QuickEvent; es sendet Daten an OFeed.",
+          "MEOS": "Zeitmessung in MeOS; es sendet Daten an OFeed.",
+          "IOF_XML": "Andere Software mit IOF-XML-3-Export."
+        },
+        "Managed": {
+          "Title": "Diese Veranstaltung wird in {{system}} verwaltet",
+          "classes": "Kategorien kommen aus {{system}}. Ändern Sie sie dort; OFeed zeigt sie nach der nächsten Übertragung.",
+          "uploads": "Startlisten und Ergebnisse kommen nur aus {{system}}; manuelle Uploads werden abgelehnt. Bahndaten können weiterhin hier hochgeladen werden."
+        },
+        "Connection": {
+          "Title": "Wie die Daten zu OFeed gelangen",
+          "CopyValue": "{{label}} kopieren",
+          "QUICKEVENT": {
+            "Step1": "Öffnen Sie in QuickEvent die Einstellungen des OFeed-Dienstes.",
+            "Step2": "Geben Sie API-URL, Veranstaltungs-ID und Passwort ein oder fügen Sie den kopierten Link ein.",
+            "Step3": "Starten Sie den Dienst; QuickEvent sendet dann alle 60 s Startlisten und Ergebnisse."
+          },
+          "MEOS": {
+            "Step1": "Erstellen Sie unten die MeOS-Wettkampf-ID (nur Eigentümer).",
+            "Step2": "Öffnen Sie in MeOS den Online-Ergebnisdienst (MOP) und geben Sie MOP-URL, Wettkampf-ID und Passwort ein.",
+            "Step3": "Starten Sie den Dienst; MeOS sendet zuerst den ganzen Wettkampf, dann Änderungen."
+          },
+          "IOF_XML": {
+            "Body": "Ihre Software kann Startlisten und Ergebnisse als IOF XML 3 mit Veranstaltungs-ID und Passwort senden (HTTP Basic). Sie können die Dateien auch manuell unter Dateien hochladen.",
+            "Action": "Dateien manuell hochladen"
+          },
+          "OFEED": {
+            "Body": "Keine Verbindung nötig: Legen Sie in OFeed Kategorien und Bahnen an, öffnen Sie Meldungen und starten Sie die Zeitmessung.",
+            "Action": "Kategorien einrichten"
+          },
+          "ORIS": {
+            "Body": "Starten Sie die ORIS-Synchronisation, um Daten, Kategorien und Meldungen zu laden. Wiederholen Sie sie bei Änderungen.",
+            "Action": "ORIS-Synchronisation öffnen"
+          },
+          "PasswordOwnerOnly": {
+            "Title": "Veranstaltungspasswort",
+            "Body": "Nur der Eigentümer sieht das Veranstaltungspasswort. Fragen Sie ihn danach, um die Zeitmess-Software einzurichten."
+          },
+          "PasswordMissing": {
+            "Title": "Veranstaltungspasswort festlegen",
+            "Body": "Die Zeitmess-Software meldet sich mit Veranstaltungs-ID und diesem Passwort an. Ohne gültiges Passwort kann sie keine Daten senden."
+          },
+          "PasswordExpiring": {
+            "Title": "Das Passwort läuft bald ab",
+            "Body": "Verlängern Sie es unter Allgemein › Veranstaltungspasswort, sonst sendet die Software keine Daten mehr."
+          }
+        },
+        "Status": {
+          "Title": "Verbindungsstatus",
+          "Instructions": "Anleitung verfügbar",
+          "Credentials": "Zugangsdaten eingerichtet",
+          "CredentialsMissing": "Noch kein gültiges Veranstaltungspasswort.",
+          "ExpiresAt": "Das Passwort gilt bis {{date}}.",
+          "Received": "Daten empfangen",
+          "LastTransfer": "Letzte Übertragung {{date}} ({{type}}).",
+          "LastSync": "Letzte Synchronisation {{date}}.",
+          "Counts": "{{classes}} Kategorien, {{competitors}} Teilnehmer, {{results}} mit Ergebnis.",
+          "Waiting": {
+            "QUICKEVENT": "Warten auf die erste Übertragung aus QuickEvent. Bis der Dienst läuft, ist das normal.",
+            "MEOS": "Warten auf die erste Übertragung aus MeOS. Bis der Dienst läuft, ist das normal.",
+            "IOF_XML": "Noch keine Startliste und keine Ergebnisse empfangen.",
+            "ORIS": "Die ORIS-Synchronisation lief noch nicht."
+          },
+          "State": {
+            "Done": "Erledigt",
+            "Open": "Offen",
+            "Waiting": "Wartet auf Daten"
+          }
+        }
       }
     },
     "Checkout": {
@@ -3367,7 +3509,8 @@
         "State": {
           "Done": "Erledigt",
           "Open": "Offen",
-          "Overdue": "Überfällig"
+          "Overdue": "Überfällig",
+          "Waiting": "Wartet auf Daten"
         },
         "Timeline": "Was wann zu tun ist",
         "TimelineNote": "Termine der Veranstaltung und empfohlene Fristen offener Schritte.",
@@ -3431,8 +3574,54 @@
           "OFFICIAL_RESULTS": {
             "Title": "Offizielle Ergebnisse",
             "Hint": "Ergebnisse als offiziell kennzeichnen."
+          },
+          "CONNECTION": {
+            "Title": "Zeitmess-Software verbinden",
+            "Hint": "Legen Sie das Passwort fest und tragen Sie die Verbindungsdaten in der Software ein."
+          },
+          "ORIS_SYNC": {
+            "Title": "Mit ORIS synchronisieren",
+            "Hint": "Laden Sie Kategorien und Meldungen aus ORIS."
+          },
+          "FIRST_TRANSFER": {
+            "Title": "Erste Datenübertragung",
+            "Hint": "Wartet auf die erste Startliste oder Ergebnisse aus der Datenquelle. Vor der Veranstaltung ist das normal."
           }
+        },
+        "AwaitingExternal": "Wartet auf die Datenquelle",
+        "ContinueSetup": "Geführte Einrichtung fortsetzen",
+        "HideChecklist": "Ausblenden",
+        "ShowChecklist": "Checkliste anzeigen",
+        "ChecklistHidden": "Die Checkliste ist ausgeblendet.",
+        "NextAction": "Nächster Schritt:",
+        "Created": {
+          "Title": "Ihre Veranstaltung wurde angelegt",
+          "Body": "Die Wettkampfdaten werden in {{system}} verwaltet. Die geführte Einrichtung führt Sie durch die nächsten Schritte.",
+          "BodyNoSource": "Die geführte Einrichtung führt Sie durch die nächsten Schritte.",
+          "Guide": "Mit geführter Einrichtung fortfahren",
+          "Administration": "Zur Veranstaltungsverwaltung"
         }
+      },
+      "Setup": {
+        "Title": "Geführte Einrichtung",
+        "Description": "Schritt für Schritt durch das, was Ihre Datenquelle braucht. Sie können jederzeit aufhören und später weitermachen.",
+        "Leave": "Einrichtung verlassen",
+        "Steps": "Einrichtungsschritte",
+        "Position": "Schritt {{current}} von {{total}}",
+        "Intro": {
+          "Title": "So funktioniert Ihre Veranstaltung"
+        },
+        "State": {
+          "Done": "Dieser Schritt ist erledigt.",
+          "Open": "Dieser Schritt ist noch offen.",
+          "Optional": "Optional: Die Veranstaltung läuft auch ohne.",
+          "Waiting": "Wartet auf Daten aus der Datenquelle."
+        },
+        "Open": "Öffnen",
+        "NoAccess": "Diesen Schritt erledigt jemand mit der passenden Berechtigung.",
+        "Previous": "Zurück",
+        "Next": "Weiter",
+        "Finish": "Fertig"
       }
     },
     "Reports": {

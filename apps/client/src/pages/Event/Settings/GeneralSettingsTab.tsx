@@ -87,8 +87,6 @@ export const GeneralSettingsTab = ({
             eventDate={formatDate(event.date)}
             apiEventsEndpoint={apiEventsEndpoint}
             apiBaseUrl={config.BASE_API_URL}
-            meosEventBindings={event.meosEventBindings ?? []}
-            onMeosBindingChanged={refetch}
           />
         </div>
         <div className="break-inside-avoid">

@@ -41,7 +41,7 @@ import { Button, StatusBadge } from '../../components/atoms';
 import { useApi } from '../../hooks';
 import { MainPageLayout } from '../../templates';
 import type { EventStatusPrimary } from '../../types/event';
-import { EventForm } from '../Event/Settings/EventForm';
+import { CreateEventWizard } from './CreateEventWizard';
 
 // Types based on your API response
 interface Event {
@@ -127,7 +127,10 @@ const EventActions = ({ t, event }: { t: TFunction; event: Event }) => (
         </Link>
       </DropdownMenuItem>
       <DropdownMenuItem asChild>
-        <Link to="/events/$eventId/manage/settings" params={{ eventId: event.id }}>
+        <Link
+          to="/events/$eventId/manage/settings"
+          params={{ eventId: event.id }}
+        >
           <Pencil aria-hidden className="mr-2 size-4" />
           {t('Pages.Event.Operations.EditEvent')}
         </Link>
@@ -381,34 +384,10 @@ const CreateEventDialog: React.FC<CreateEventDialogProps> = ({ t }) => {
             {t('Pages.Event.Operations.CreateDescription')}
           </DialogDescription>
         </DialogHeader>
-        <EventForm
+        <CreateEventWizard
           t={t}
-          renderSubmitButton={({ isSubmitting, canSubmit }) => (
-            <div className="flex justify-end gap-2 pt-4">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setOpen(false)}
-                disabled={isSubmitting}
-              >
-                {t('Operations.Cancel', { ns: 'common' })}
-              </Button>
-              <Button
-                type="submit"
-                disabled={!canSubmit || isSubmitting}
-                className="min-w-24"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 aria-hidden className="mr-2 animate-spin" />
-                    {t('Operations.Submitting', { ns: 'common' })}
-                  </>
-                ) : (
-                  t('Operations.Create', { ns: 'common' })
-                )}
-              </Button>
-            </div>
-          )}
+          onCancel={() => setOpen(false)}
+          onCreated={() => setOpen(false)}
         />
       </DialogContent>
     </Dialog>
