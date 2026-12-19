@@ -45,6 +45,8 @@ days before the race.
 | ---------------------- | -------------------------------------------- | ---------------------------------------------------- | ---------------------- |
 | Event details          | always                                       | organizer, place and country are filled              | setup                  |
 | Data source (optional) | always                                       | a data source is chosen                              | setup                  |
+| Connect the timing software | source QuickEvent, MeOS or IOF XML (optional for IOF XML) | a valid event password exists, for MeOS also the competition id | setup |
+| Synchronize with ORIS  | source ORIS                                  | an ORIS synchronization was applied                  | setup                  |
 | Classes                | always                                       | there is a class                                     | setup                  |
 | Entry period           | data source OFeed or none, or a date is set  | both dates are set; optional while neither is        | setup                  |
 | Payment methods        | entries in OFeed and a class with a fee      | buyers can choose a method                           | setup                  |
@@ -54,6 +56,7 @@ days before the race.
 | Entry orders           | there are orders, `entries.read`             | none waits for approval or processing                | 1 day after entries close |
 | Start list             | a class has the start mode "start list"      | a revision is published, or everybody has a start time | 2 days before        |
 | Outstanding payments   | there are orders to pay, `payments.read`     | all are paid                                         | start                  |
+| First data transfer    | source QuickEvent, MeOS or IOF XML           | a start list or results arrived (MeOS: any transfer) | none; waits for the source |
 | Device check | always; optional without devices | all devices in use communicate, checked at most 2 hours before the start | 30 minutes before the start |
 | Official results       | always                                       | results are official                                 | 1 day after the race   |
 
@@ -66,6 +69,13 @@ days before the race.
   deadline is shown with its time. Everybody with `event.read` sees the number of
   devices; only the owner and administrators can open the device page.
 - **Optional steps** never become overdue and do not count into the progress.
+- **Waiting for the data source** (`awaitingExternal`): the first transfer,
+  and classes of an external source before they arrive, are not overdue and
+  are shown as waiting. Classes of an external source cannot be created here.
+- **Next action and hiding.** The checklist names the first open required
+  step the organizer can do and can be hidden per event (browser preference).
+  The [guided setup](event-creation-wizard.md) orders the same steps per
+  source.
 - **Start list from another application.** The step says that the missing start
   times have to be imported and does not offer the draw (`external`). The rule
   is in [Start list revisions](start-list-revisions.md#who-owns-the-start-list).
@@ -76,7 +86,9 @@ days before the race.
 ## API and data
 
 GraphQL query `eventOverview(eventId)`, needs `event.read`. It returns counts and
-dates only, no personal data. No migration.
+dates only, no personal data. No migration. `eventSourceConnection(eventId)`
+(`event.read`) returns whether credentials are configured, when they expire,
+what arrived and when, and counts; never the password.
 
 ## Test plan
 

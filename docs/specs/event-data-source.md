@@ -63,6 +63,12 @@ start and result lists, the ORIS sync tab disappears and a MeOS push gets
       Clearing or keeping the value is allowed; imports are not affected.
 - [x] AC-12: with QuickEvent, MeOS or IOF XML the OFeed card readout is closed
       (spec readout-result).
+- [x] AC-13: a QuickEvent event accepts start and result lists only through
+      the QuickEvent integration (event Basic auth); a signed-in user gets
+      `409 DATA_SOURCE_INTEGRATION_ONLY`. IOF XML events accept both
+      (ADR 0022 amendment 2026-12-19).
+- [x] AC-14: the source can be chosen when the event is created, in the same
+      transaction ([event creation wizard](event-creation-wizard.md)).
 
 ## Edge cases
 

@@ -14346,6 +14346,305 @@
       ]
     },
     {
+      "name": "11k - Event creation with data source",
+      "description": "Event creation wizard (spec event-creation-wizard): the event and its data source are created in one transaction; Idempotency-Key replays a retried create, a reused key with another body is 409, ORIS without a linked ORIS event is 422. The QuickEvent upload refusal for signed-in users (409 DATA_SOURCE_INTEGRATION_ONLY) needs an XML file and is covered by upload.handlers.test.ts.",
+      "item": [
+        {
+          "name": "[POST] /rest/v1/events - Create event with data source QUICKEVENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{wizardIdempotencyKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{wizardEventPayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = JSON.parse(pm.collectionVariables.get('createEventPayload'));",
+                  "delete base.externalSource;",
+                  "delete base.externalEventId;",
+                  "base.name = `${base.name} - wizard`;",
+                  "base.published = false;",
+                  "base.dataSource = 'QUICKEVENT';",
+                  "pm.collectionVariables.set('wizardEventPayload', JSON.stringify(base, null, 2));",
+                  "pm.collectionVariables.set('wizardIdempotencyKey', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Event is created with its data source', function () {",
+                  "  pm.expect(body.results.data.id).to.be.a('string');",
+                  "  pm.expect(body.results.data.dataSource).to.eql('QUICKEVENT');",
+                  "});",
+                  "pm.collectionVariables.set('wizardEventId', body.results.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/events - Replay the create with the same Idempotency-Key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{wizardIdempotencyKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{wizardEventPayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('The stored response is replayed, no second event', function () {",
+                  "  pm.expect(body.results.data.id).to.eql(pm.collectionVariables.get('wizardEventId'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/events - Reject a reused key with another body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{wizardIdempotencyKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{wizardEventPayloadChanged}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const payload = JSON.parse(pm.collectionVariables.get('wizardEventPayload'));",
+                  "payload.name = `${payload.name} (changed)`;",
+                  "pm.collectionVariables.set('wizardEventPayloadChanged', JSON.stringify(payload, null, 2));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 409', function () { pm.response.to.have.status(409); });"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[POST] /rest/v1/events - Reject source ORIS without a linked ORIS event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{wizardOrisPayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const payload = JSON.parse(pm.collectionVariables.get('wizardEventPayload'));",
+                  "payload.dataSource = 'ORIS';",
+                  "pm.collectionVariables.set('wizardOrisPayload', JSON.stringify(payload, null, 2));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 422', function () { pm.response.to.have.status(422); });"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[DELETE] /rest/v1/events/{{wizardEventId}} - Delete the wizard event",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/events/{{wizardEventId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["rest", "v1", "events", "{{wizardEventId}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "12 - Cleanup",
       "description": "Revoke generated credentials and remove all scenario data from the local server.",
       "item": [

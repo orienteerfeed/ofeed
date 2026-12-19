@@ -27,6 +27,27 @@ channels are refused (`409 DATA_SOURCE_MISMATCH`, MeOS `ERROR`). Unconfigured
 events accept IOF XML and MeOS as before; the ORIS synchronization needs source
 `ORIS`. See [event data source](../specs/event-data-source.md).
 
+QuickEvent start and result lists are accepted only through the integration
+credential (event id + event password, HTTP Basic); a signed-in user gets
+`409 DATA_SOURCE_INTEGRATION_ONLY`. Other IOF XML software may also be
+uploaded manually in Files.
+
+### Connecting the timing software
+
+The steps are shown in Settings › Data source and in the guided setup.
+
+- QuickEvent: in its OFeed service setup enter the API base URL, the event id
+  and the event password, or paste the copied credentials link. It exports
+  every 60 s.
+- MeOS: create the competition id (owner) in OFeed, then enter the MOP URL
+  (`/rest/v1/meos/mop`), the competition id and the event password in its
+  online results (MOP) service. MIP polling uses `/rest/v1/meos/mip`.
+- Other software: send IOF XML 3 to `POST /rest/v1/upload/iof` with the event
+  id and password (HTTP Basic), or upload the files in Files.
+
+The event password expires after 7 days; the checklist task "Connect the
+timing software" reopens when it expires.
+
 Ids the source systems send (read from their source code in December 2026:
 QuickBox `3bbe864`, MeOS `11dbad7`; recheck after major releases):
 

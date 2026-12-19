@@ -10,6 +10,19 @@ and this project adheres to
 
 ### Added
 
+- Event creation in two steps: general information, then the data source
+  (OFeed, ORIS, QuickEvent, MeOS or other IOF XML software) with an
+  explanation of what it means. `POST /rest/v1/events` accepts `dataSource`
+  and an `Idempotency-Key` header; the event and its source are saved
+  together.
+- Guided setup per data source (`/events/{id}/manage/setup`) and a panel after
+  creating an event. The checklist names the next step, can be hidden per
+  event and gains the steps "Connect the timing software", "Synchronize with
+  ORIS" and "First data transfer", which wait for the source instead of
+  becoming overdue.
+- Settings › Data source shows how QuickEvent, MeOS or other software connect
+  and what OFeed has received (GraphQL `eventSourceConnection`).
+
 - Readout: SPORTident Reader BT can be connected over Bluetooth (Chrome and Edge)
   next to USB stations. A SIAC is read with its battery state.
 - Split receipt in the style of QuickEvent and MeOS: registration, course length,
@@ -224,6 +237,13 @@ and this project adheres to
 
 ### Changed
 
+- Settings: the Data source tab follows General; the QuickEvent and MeOS
+  connection details moved there from General › Integrations. Files and
+  Classes say when another system owns the data.
+- `POST /rest/v1/upload/iof`: start and result lists for a QuickEvent event are
+  accepted only from the QuickEvent connection (event id and password); a
+  signed-in user gets `409 DATA_SOURCE_INTEGRATION_ONLY`.
+- `POST /rest/v1/events` enforces its request validation (`422`).
 - Card readout is closed for events with QuickEvent, MeOS or IOF XML software as
   the data source; the server refuses their readouts.
 - Event management pages moved under `/events/{eventId}/manage/...` (settings,

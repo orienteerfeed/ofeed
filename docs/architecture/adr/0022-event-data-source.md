@@ -93,6 +93,28 @@ Option 2.
   stay and differences become conflicts. The matcher is pure code in
   `@repo/event-core` (`external-sync/matcher.ts`).
 
+## Amendment 2026-12-19: channel identity and creation
+
+- **Channel identity is the authentication type, never the payload.** An
+  IOF XML upload authenticated with the event id and event password (Basic,
+  `eventBasic`) is the `INTEGRATION` origin; a signed-in user (JWT) is the
+  `USER` origin. Headers, the `creator` attribute or the user agent grant
+  nothing. `QUICKEVENT` accepts `StartList`/`ResultList` only from the
+  integration (`409 DATA_SOURCE_INTEGRATION_ONLY` for a user); `IOF_XML` and
+  unconfigured events accept both; MeOS MOP is always the integration.
+- **Limitation.** Whoever holds the event password counts as the integration.
+  The password is owner-only in the UI and expires after 7 days.
+- **Re-check before writing.** IOF XML upload writes are not one transaction;
+  the handler re-reads the source immediately before writing. A source change
+  in that window can still let one upload through. ORIS synchronization and
+  MeOS MOP keep their in-transaction re-check.
+- **Source at creation.** `POST /rest/v1/events` may carry `dataSource`; the
+  event and the source are written in one transaction with the same rules as
+  `setEventDataSource` (ORIS link check, audit). Capabilities shown in the UI
+  come from `sourceCapabilities` in `@repo/event-core`, composed only from the
+  channel policy above.
+- See [event creation wizard](../../specs/event-creation-wizard.md).
+
 ## Consequences
 
 - Positive: data from a second system can no longer create duplicates or

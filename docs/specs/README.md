@@ -16,6 +16,7 @@ same change as the code. A spec defines intent and acceptance criteria; the
 - [Autonomous development](autonomous-development.md): agent permissions and worktrees.
 
 - [Event data source](event-data-source.md): one system of record per event (OFeed, ORIS, QuickEvent, MeOS, IOF XML) enforced per import channel (ADR 0022).
+- [Event creation wizard](event-creation-wizard.md): two-step creation with an explicit data source, guided setup per source and data source–driven settings.
 - [Start list revisions](start-list-revisions.md): seeded draw, drafts with rule findings, publication into start times and vacant slots, and the lock (ADR 0025).
 - [Race office desk](race-office-desk.md): point of sale of the race office: entries, changes, payments and refunds (ADR 0026, 0029).
 - [Event management dashboard](event-overview.md): private zone of an event with side navigation, quick links, preparation checklist and timeline.
