@@ -15,6 +15,7 @@ import { SsoButtons } from '../../../components/organisms/SsoButtons';
 import { AuthPageLayout } from '../../../templates';
 import { AuthHeading } from '../AuthHeading';
 import { toast } from '../../../utils';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 import {
   SIGNIN_MUTATION,
   WEB_SESSION_CONTEXT,
@@ -98,8 +99,12 @@ export const SignInPage = () => {
         // Save the token and user to the auth store
         acceptSignin(payload.accessToken, payload.user);
 
-        // Redirect po úspěšném přihlášení
-        router.navigate({ to: '/' });
+        // Continue where the user came from (e.g. an AI connector consent), same origin only.
+        const target = safeRedirectPath(
+          new URLSearchParams(window.location.search).get('redirect')
+        );
+        if (target) router.history.push(target);
+        else router.navigate({ to: '/' });
       } catch (error: unknown) {
         console.error('Login error:', error);
         toast({

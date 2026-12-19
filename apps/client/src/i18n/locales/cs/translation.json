@@ -4889,5 +4889,347 @@
       "ExpiresAt": "Platí do {{date}}.",
       "Dismiss": "Odkaz mám zkopírovaný"
     }
+  },
+  "Connector": {
+    "Common": {
+      "Loading": "Načítání…",
+      "Retry": "Zkusit znovu",
+      "Cancel": "Zrušit",
+      "Verified": "Ověřeno",
+      "Unverified": "Neověřeno",
+      "CanChange": "Může provádět změny",
+      "NeedsApproval": "Vyžaduje vaše schválení",
+      "UnknownClient": "AI asistent"
+    },
+    "Groups": {
+      "public": "Veřejná data",
+      "personal": "Váš účet",
+      "registration": "Přihlášky a platby",
+      "organizer": "Pořádání akcí"
+    },
+    "Consent": {
+      "PageTitle": "Připojení AI asistenta",
+      "Title": "Povolit aplikaci {{client}} přístup k vašemu účtu OFeed?",
+      "RedirectHost": "Po rozhodnutí se vrátíte na {{host}}.",
+      "UnverifiedWarning": "OFeed tuto aplikaci neověřil. Pokračujte, jen pokud jste připojení zahájili sami a aplikaci důvěřujete.",
+      "WillBeAbleTo": "Aplikace bude moci:",
+      "New": "Nové",
+      "Guarantee": {
+        "Unpublished": "Vidí jen data, která jsou zveřejněná nebo která smíte vidět v OFeed; skryté výsledky a mezičasy zůstávají skryté.",
+        "Approval": "Přihlášky, zrušení a další závazné kroky proběhnou až po vašem schválení v OFeed.",
+        "Revoke": "Kdykoli ji můžete odpojit v profilu v části AI asistenti."
+      },
+      "Allow": "Povolit {{client}}",
+      "Deny": "Zamítnout",
+      "ErrorTitle": "Toto připojení nelze dokončit",
+      "ErrorHint": "Vraťte se do AI asistenta a zahajte připojení znovu.",
+      "Errors": {
+        "invalid_request": "Žádost o připojení je neplatná nebo neúplná.",
+        "invalid_client": "Aplikace je neznámá, zakázaná nebo poslala neregistrovanou návratovou adresu.",
+        "invalid_scope": "Aplikace žádá oprávnění, která OFeed nenabízí.",
+        "unauthorized_client": "Tato aplikace se nesmí připojit.",
+        "access_denied": "Připojení bylo zamítnuto.",
+        "server_error": "Něco se pokazilo. Zkuste to prosím později.",
+        "temporarily_unavailable": "Připojení AI je dočasně nedostupné.",
+        "CONSENT_NOT_FOUND": "Platnost žádosti o připojení vypršela nebo už byla použita.",
+        "CONSENT_UNAVAILABLE": "Připojení AI je momentálně vypnuté.",
+        "CONSENT_SUSPENDED": "Připojení AI je pro váš účet pozastavené."
+      }
+    },
+    "Approve": {
+      "PageTitle": "Schválení požadavku",
+      "OrderTitle": "Schválit přihlášku",
+      "CancelTitle": "Schválit zrušení",
+      "RequestedBy": "Připravil(a) {{client}} vaším jménem. Bez vašeho schválení se nic nestane.",
+      "Event": "Akce",
+      "Contact": "Kontakt",
+      "PaymentMethod": "Platba",
+      "Expires": "Platí do",
+      "ItemsCaption": "Závodníci v této přihlášce",
+      "Competitor": "Závodník",
+      "Class": "Kategorie",
+      "Card": "SI čip",
+      "NoCard": "Zapůjčení",
+      "Start": "Start",
+      "Fee": "Vklad",
+      "Discount": "Sleva",
+      "Total": "Celkem",
+      "CancelPaid": "Přihláška je zaplacená ({{amount}}). Vrácení peněz se řídí podmínkami pořadatele.",
+      "CancelUnpaid": "Přihláška zatím není zaplacená. Zrušení uvolní místa.",
+      "OrderNotice": "Schválením vznikne závazná přihláška. OFeed před uložením znovu ověří cenu a kapacitu.",
+      "CancelNotice": "Schválením zrušíte celou přihlášku.",
+      "ApproveOrder": "Schválit přihlášku ({{amount}})",
+      "ApproveCancel": "Zrušit přihlášku",
+      "Reject": "Zamítnout",
+      "NotFoundTitle": "Požadavek nenalezen",
+      "NotFound": "Tento požadavek neexistuje, patří jinému účtu nebo byl odstraněn.",
+      "Status": {
+        "PENDING": "Čeká na vás",
+        "APPROVED": "Schváleno",
+        "EXECUTED": "Hotovo",
+        "REJECTED": "Zamítnuto",
+        "EXPIRED": "Vypršelo",
+        "INVALIDATED": "Už neplatí",
+        "FAILED": "Nezdařilo se"
+      },
+      "Outcome": {
+        "APPROVED": "Schváleno, zpracovává se.",
+        "EXECUTED": "Hotovo. AI asistent teď může výsledek potvrdit.",
+        "REJECTED": "Tento požadavek jste zamítli.",
+        "EXPIRED": "Platnost požadavku vypršela. Požádejte asistenta, ať ho připraví znovu.",
+        "INVALIDATED": "Tento požadavek už neplatí.",
+        "FAILED": "OFeed nemohl požadavek dokončit."
+      },
+      "Reasons": {
+        "PRICE_CHANGED": "Cena se od přípravy změnila.",
+        "GRANT_REVOKED": "Asistent byl odpojen.",
+        "EXPIRED": "Vypršela platnost.",
+        "CLASS_FULL": "Kategorie je plná.",
+        "ENTRY_CLOSED": "Přihlášky jsou uzavřené.",
+        "INVALID": "Přihláška už není platná.",
+        "OTHER": "Požádejte asistenta, ať ho připraví znovu."
+      },
+      "Errors": {
+        "CONFLICT": "O tomto požadavku už bylo rozhodnuto.",
+        "NOT_FOUND": "Tento požadavek už neexistuje.",
+        "UNAUTHENTICATED": "Pro rozhodnutí se znovu přihlaste.",
+        "OTHER": "Rozhodnutí se nepodařilo uložit. Zkuste to znovu."
+      },
+      "PaymentMethods": {
+        "OFEED_PAYMENT": "Online platba",
+        "CUSTOM_PAYMENT_LINK": "Platební odkaz",
+        "QR_PAYMENT": "Bankovní převod (QR)",
+        "CASH": "Hotově na místě"
+      }
+    },
+    "Profile": {
+      "Tab": "AI asistenti",
+      "Title": "Připojení AI asistenti",
+      "Description": "Aplikace, kterým jste povolili používat OFeed vaším jménem přes MCP.",
+      "Empty": "Není připojen žádný AI asistent.",
+      "LoadError": "Připojené asistenty se nepodařilo načíst.",
+      "ActionError": "Změnu se nepodařilo uložit. Zkuste to znovu.",
+      "Suspended": "Administrátor pozastavil připojení AI pro váš účet.",
+      "DisabledByAdmin": "Zakázáno administrátorem",
+      "Connected": "Připojeno {{date}}",
+      "LastUsed": "naposledy použito {{date}}",
+      "Never": "nikdy",
+      "Permissions": "Oprávnění",
+      "Revoke": "Odpojit",
+      "RevokeLabel": "Odpojit {{name}}",
+      "RevokeAll": "Odpojit vše",
+      "ConfirmTitle": "Odpojit {{name}}?",
+      "ConfirmAllTitle": "Odpojit všechny AI asistenty?",
+      "ConfirmDescription": "Přístup okamžitě skončí. Požadavky od něj čekající na schválení už nepůjde schválit.",
+      "UsageTitle": "Využití",
+      "UsageDescription": "Jednotky využití za všechny vaše asistenty. Limity se obnovují o půlnoci UTC a prvního dne v měsíci.",
+      "Today": "Dnes",
+      "ThisMonth": "Tento měsíc",
+      "SetupTitle": "Jak se připojit",
+      "SetupStep": "V AI asistentovi přidejte vlastní konektor s touto adresou a na výzvu se přihlaste přes OFeed:",
+      "Explain": {
+        "Reads": "Může číst zveřejněné akce a výsledky a, pokud to povolíte, váš profil, přihlášky a oblíbené.",
+        "Writes": "Může měnit jen to, co jste povolili, například oblíbené nebo koncepty přihlášek.",
+        "Approvals": "Závazné přihlášky a zrušení vždy čekají na vaše schválení zde v OFeed.",
+        "Unpublished": "Nezveřejněné akce, skryté výsledky a skryté mezičasy mu nejsou nikdy dostupné.",
+        "Data": "OFeed ukládá jen technické záznamy o využití (žádné dotazy ani odpovědi) po dobu 30 dní."
+      },
+      "Docs": "Dokumentace konektoru"
+    },
+    "Admin": {
+      "Nav": "AI konektor",
+      "Title": "AI konektor (MCP)",
+      "Description": "Využití, připojené aplikace, nástroje a limity konektoru MCP.",
+      "Tabs": {
+        "Overview": "Přehled",
+        "Users": "Uživatelé",
+        "Clients": "Aplikace",
+        "Tools": "Nástroje",
+        "Settings": "Nastavení"
+      },
+      "Range": "Období",
+      "Days_one": "{{count}} den",
+      "Days_few": "{{count}} dny",
+      "Days_many": "{{count}} dne",
+      "Days_other": "{{count}} dní",
+      "KillSwitchOn": "Konektor vypnut",
+      "ReadOnlyOn": "Jen pro čtení",
+      "ActiveGrants": "Aktivní připojení",
+      "ActiveClients": "Aktivní aplikace",
+      "CallsInRange": "Volání v období",
+      "UnitsHint": "{{units}} jednotek využití",
+      "Last24h": "Volání za 24 h",
+      "FailedHint_one": "{{count}} neúspěšné",
+      "FailedHint_few": "{{count}} neúspěšná",
+      "FailedHint_many": "{{count}} neúspěšného",
+      "FailedHint_other": "{{count}} neúspěšných",
+      "DailyCalls": "Volání za den",
+      "EstTokensTotal": "Přibližně {{tokens}} tokenů.",
+      "EstimateNotice": "Počty tokenů jsou odhad z velikosti dat; skutečnou spotřebu tokenů asistentů OFeed nevidí.",
+      "ShowTable": "Zobrazit jako tabulku",
+      "Day": "Den",
+      "Calls": "Volání",
+      "Units": "Jednotky",
+      "EstTokens": "Odhad tokenů",
+      "NoUsage": "V tomto období žádné využití.",
+      "TopUsers": "Nejaktivnější uživatelé",
+      "TopClients": "Nejaktivnější aplikace",
+      "Name": "Název",
+      "LoadError": "Data se nepodařilo načíst.",
+      "ActionFailed": "Změna se nezdařila",
+      "SearchUsers": "Hledat podle jména nebo e-mailu",
+      "Search": "Hledat",
+      "NoUsers": "Žádní uživatelé s připojením AI.",
+      "Suspended": "Pozastaveno",
+      "Suspend": "Pozastavit",
+      "Restore": "Obnovit",
+      "MonthUsage": "Tento měsíc: {{calls}} volání, {{units}} jednotek",
+      "RevokeAll": "Odvolat vše",
+      "Revoke": "Odvolat",
+      "RevokeAllTitle": "Odvolat všechna připojení uživatele {{name}}?",
+      "RevokeOneTitle": "Odvolat {{name}}?",
+      "RevokeDescription": "Přístup okamžitě skončí a čekající schválení přestanou platit. Akce se zapisuje do auditu.",
+      "Client": "Aplikace",
+      "Scopes": "Rozsahy",
+      "LastUsed": "Naposledy použito",
+      "Actions": "Akce",
+      "NoClients": "Zatím se neregistrovala žádná aplikace.",
+      "Registration": "Registrace",
+      "Calls30d": "Volání (30 d)",
+      "ErrorRate": "Chybovost",
+      "Enabled": "Povoleno",
+      "ToggleClient": "Povolit {{name}}",
+      "Tool": "Nástroj",
+      "Risk": "Riziko",
+      "AvgMs": "Prům. ms",
+      "Weight": "Váha",
+      "PerMinute": "Za minutu",
+      "WeightFor": "Váha {{name}}",
+      "PerMinuteFor": "Minutový limit {{name}}",
+      "ToggleTool": "Povolit {{name}}",
+      "Switches": "Přepínače",
+      "SwitchesHint": "Konfigurace serveru je horní mez: funkce vypnutá tam zůstane vypnutá.",
+      "Flags": {
+        "enabled": {
+          "Label": "Konektor zapnut",
+          "Hint": "Vypnutím odpoví každý požadavek MCP kódem 503 (nouzový vypínač)."
+        },
+        "readOnly": {
+          "Label": "Jen pro čtení",
+          "Hint": "Skryje a odmítne všechny nástroje, které mění data."
+        },
+        "writesEnabled": {
+          "Label": "Osobní změny",
+          "Hint": "Oblíbení a koncepty přihlášek."
+        },
+        "registrationEnabled": {
+          "Label": "Přihlášky",
+          "Hint": "Koncepty přihlášek, návrhy a zrušení."
+        },
+        "organizerWritesEnabled": {
+          "Label": "Změny pořadatele",
+          "Hint": "Náhled a provedení úprav údajů akce."
+        },
+        "analyticsEnabled": {
+          "Label": "Analýzy",
+          "Hint": "Porovnání mezičasů a analýza výkonu."
+        }
+      },
+      "LimitsTitle": "Limity a doba uchování",
+      "LimitsHint": "Prázdné pole ponechá aktuální hodnotu (zobrazenou jako nápověda).",
+      "Limits": {
+        "globalPerMinute": "Všechna volání / min",
+        "userPerMinute": "Na uživatele / min",
+        "grantPerMinute": "Na připojení / min",
+        "clientPerMinute": "Na aplikaci / min",
+        "ipPerMinute": "Na IP / min",
+        "analyticsPerUserPerMinute": "Analýzy na uživatele / min",
+        "writesPerUserPerMinute": "Zápisy na uživatele / min",
+        "concurrencyPerUser": "Souběžná volání na uživatele",
+        "dailyUnits": "Denní jednotky na uživatele",
+        "monthlyUnits": "Měsíční jednotky na uživatele",
+        "fallbackUserPerMinute": "Na uživatele / min bez Redisu"
+      },
+      "RetentionTitle": "Doba uchování",
+      "Retention": {
+        "usageRecordDays": "Záznamy využití (dny)",
+        "dailyAggregateDays": "Denní souhrny (dny)",
+        "monthlyAggregateMonths": "Měsíční souhrny (měsíce)",
+        "auditDays": "Audit (dny)"
+      },
+      "InvalidLimits": "Některé hodnoty jsou mimo povolený rozsah.",
+      "Save": "Uložit",
+      "Saved": "Uloženo"
+    },
+    "Scopes": {
+      "profile_read": {
+        "Title": "Váš základní profil",
+        "Description": "Jméno, klub, země a preferovaný jazyk. Nikdy e-mail, telefon ani nouzový kontakt."
+      },
+      "events_read": {
+        "Title": "Zveřejněné akce",
+        "Description": "Vyhledávání akcí a čtení jejich informací, kategorií a zveřejněných startovních listin."
+      },
+      "results_read": {
+        "Title": "Zveřejněné výsledky",
+        "Description": "Čtení výsledků a zveřejněných mezičasů podle režimu výsledků každé kategorie."
+      },
+      "analytics_read": {
+        "Title": "Analýza výkonu",
+        "Description": "Porovnání závodníků a analýza mezičasů tam, kde jsou mezičasy zveřejněné."
+      },
+      "personal_read": {
+        "Title": "Vaše aktivita",
+        "Description": "Vaše nadcházející akce a oblíbení závodníci."
+      },
+      "personal_write": {
+        "Title": "Správa oblíbených",
+        "Description": "Přidání a odebrání oblíbených závodníků."
+      },
+      "entries_read": {
+        "Title": "Vaše přihlášky",
+        "Description": "Čtení vašich přihlášek, jejich stavu a stavu platby."
+      },
+      "entries_write": {
+        "Title": "Příprava přihlášek",
+        "Description": "Příprava konceptů přihlášek a jejich navržení. Každou závaznou přihlášku schvalujete v OFeed."
+      },
+      "entries_cancel": {
+        "Title": "Žádosti o zrušení",
+        "Description": "Navržení zrušení vašich přihlášek. Každé zrušení schvalujete v OFeed."
+      },
+      "payments_read": {
+        "Title": "Platební údaje",
+        "Description": "Čtení platebních údajů (částka, účet, variabilní symbol, QR) k vašim přihláškám."
+      },
+      "organizer_read": {
+        "Title": "Vámi pořádané akce",
+        "Description": "Čtení nastavení, připravenosti a stavu zveřejnění akcí, které pořádáte, podle vaší role v akci."
+      },
+      "events_write": {
+        "Title": "Úprava údajů akce",
+        "Description": "Náhled a provedení změn popisných údajů akce (název, pořadatel, místo) podle vaší role v akci."
+      },
+      "classes_write": {
+        "Title": "Úprava kategorií",
+        "Description": "Vyhrazeno pro pozdější verzi."
+      },
+      "courses_write": {
+        "Title": "Úprava tratí",
+        "Description": "Vyhrazeno pro pozdější verzi."
+      },
+      "organizer_entries_read": {
+        "Title": "Přihlášky pro pořadatele",
+        "Description": "Vyhrazeno pro pozdější verzi."
+      },
+      "organizer_startlists_write": {
+        "Title": "Změny startovek",
+        "Description": "Vyhrazeno pro pozdější verzi."
+      },
+      "organizer_operations_read": {
+        "Title": "Provoz v den akce",
+        "Description": "Vyhrazeno pro pozdější verzi."
+      }
+    }
   }
 }

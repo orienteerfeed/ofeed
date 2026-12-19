@@ -4657,5 +4657,343 @@
       "ExpiresAt": "Gültig bis {{date}}.",
       "Dismiss": "Ich habe den Link kopiert"
     }
+  },
+  "Connector": {
+    "Common": {
+      "Loading": "Wird geladen…",
+      "Retry": "Erneut versuchen",
+      "Cancel": "Abbrechen",
+      "Verified": "Verifiziert",
+      "Unverified": "Nicht verifiziert",
+      "CanChange": "Kann Änderungen vornehmen",
+      "NeedsApproval": "Braucht Ihre Bestätigung",
+      "UnknownClient": "ein KI-Assistent"
+    },
+    "Groups": {
+      "public": "Öffentliche Daten",
+      "personal": "Ihr Konto",
+      "registration": "Anmeldungen und Zahlungen",
+      "organizer": "Veranstaltungsorganisation"
+    },
+    "Consent": {
+      "PageTitle": "KI-Assistent verbinden",
+      "Title": "{{client}} Zugriff auf Ihr OFeed-Konto erlauben?",
+      "RedirectHost": "Nach Ihrer Entscheidung kehren Sie zu {{host}} zurück.",
+      "UnverifiedWarning": "OFeed hat diese Anwendung nicht verifiziert. Fahren Sie nur fort, wenn Sie die Verbindung selbst gestartet haben und der Anwendung vertrauen.",
+      "WillBeAbleTo": "Die Anwendung kann:",
+      "New": "Neu",
+      "Guarantee": {
+        "Unpublished": "Sie sieht nur Daten, die veröffentlicht sind oder die Sie in OFeed sehen dürfen; verborgene Ergebnisse und Zwischenzeiten bleiben verborgen.",
+        "Approval": "Anmeldungen, Stornierungen und andere verbindliche Schritte erfolgen erst nach Ihrer Bestätigung in OFeed.",
+        "Revoke": "Sie können sie jederzeit in Ihrem Profil unter KI-Assistenten trennen."
+      },
+      "Allow": "{{client}} erlauben",
+      "Deny": "Ablehnen",
+      "ErrorTitle": "Diese Verbindung kann nicht fortgesetzt werden",
+      "ErrorHint": "Kehren Sie zu Ihrem KI-Assistenten zurück und starten Sie die Verbindung erneut.",
+      "Errors": {
+        "invalid_request": "Die Verbindungsanfrage ist ungültig oder unvollständig.",
+        "invalid_client": "Die Anwendung ist unbekannt, deaktiviert oder hat eine nicht registrierte Rücksprungadresse gesendet.",
+        "invalid_scope": "Die Anwendung fordert Berechtigungen an, die OFeed nicht anbietet.",
+        "unauthorized_client": "Diese Anwendung darf sich nicht verbinden.",
+        "access_denied": "Die Verbindung wurde abgelehnt.",
+        "server_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.",
+        "temporarily_unavailable": "KI-Verbindungen sind vorübergehend nicht verfügbar.",
+        "CONSENT_NOT_FOUND": "Diese Verbindungsanfrage ist abgelaufen oder wurde bereits verwendet.",
+        "CONSENT_UNAVAILABLE": "KI-Verbindungen sind derzeit ausgeschaltet.",
+        "CONSENT_SUSPENDED": "KI-Verbindungen sind für Ihr Konto gesperrt."
+      }
+    },
+    "Approve": {
+      "PageTitle": "Anfrage bestätigen",
+      "OrderTitle": "Anmeldung bestätigen",
+      "CancelTitle": "Stornierung bestätigen",
+      "RequestedBy": "Von {{client}} in Ihrem Namen vorbereitet. Ohne Ihre Bestätigung passiert nichts.",
+      "Event": "Veranstaltung",
+      "Contact": "Kontakt",
+      "PaymentMethod": "Zahlung",
+      "Expires": "Gültig bis",
+      "ItemsCaption": "Teilnehmende dieser Anmeldung",
+      "Competitor": "Teilnehmer/in",
+      "Class": "Kategorie",
+      "Card": "SI-Karte",
+      "NoCard": "Leihkarte",
+      "Start": "Start",
+      "Fee": "Gebühr",
+      "Discount": "Rabatt",
+      "Total": "Gesamt",
+      "CancelPaid": "Diese Anmeldung ist bezahlt ({{amount}}). Erstattungen richten sich nach den Bedingungen des Veranstalters.",
+      "CancelUnpaid": "Diese Anmeldung ist noch nicht bezahlt. Die Stornierung gibt die Plätze frei.",
+      "OrderNotice": "Mit der Bestätigung entsteht eine verbindliche Anmeldung. OFeed prüft Preis und Kapazität vor dem Speichern erneut.",
+      "CancelNotice": "Mit der Bestätigung wird die gesamte Anmeldung storniert.",
+      "ApproveOrder": "Anmeldung bestätigen ({{amount}})",
+      "ApproveCancel": "Anmeldung stornieren",
+      "Reject": "Ablehnen",
+      "NotFoundTitle": "Anfrage nicht gefunden",
+      "NotFound": "Diese Anfrage existiert nicht, gehört zu einem anderen Konto oder wurde entfernt.",
+      "Status": {
+        "PENDING": "Wartet auf Sie",
+        "APPROVED": "Bestätigt",
+        "EXECUTED": "Erledigt",
+        "REJECTED": "Abgelehnt",
+        "EXPIRED": "Abgelaufen",
+        "INVALIDATED": "Nicht mehr gültig",
+        "FAILED": "Fehlgeschlagen"
+      },
+      "Outcome": {
+        "APPROVED": "Bestätigt, wird verarbeitet.",
+        "EXECUTED": "Erledigt. Ihr KI-Assistent kann das Ergebnis jetzt bestätigen.",
+        "REJECTED": "Sie haben diese Anfrage abgelehnt.",
+        "EXPIRED": "Diese Anfrage ist abgelaufen. Bitten Sie Ihren Assistenten, sie neu vorzubereiten.",
+        "INVALIDATED": "Diese Anfrage ist nicht mehr gültig.",
+        "FAILED": "OFeed konnte diese Anfrage nicht abschließen."
+      },
+      "Reasons": {
+        "PRICE_CHANGED": "Der Preis hat sich seit der Vorbereitung geändert.",
+        "GRANT_REVOKED": "Der Assistent wurde getrennt.",
+        "EXPIRED": "Sie ist abgelaufen.",
+        "CLASS_FULL": "Die Kategorie ist voll.",
+        "ENTRY_CLOSED": "Die Anmeldung ist geschlossen.",
+        "INVALID": "Die Anmeldung ist nicht mehr gültig.",
+        "OTHER": "Bitten Sie Ihren Assistenten, sie neu vorzubereiten."
+      },
+      "Errors": {
+        "CONFLICT": "Über diese Anfrage wurde bereits entschieden.",
+        "NOT_FOUND": "Diese Anfrage existiert nicht mehr.",
+        "UNAUTHENTICATED": "Melden Sie sich erneut an, um zu entscheiden.",
+        "OTHER": "Die Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
+      },
+      "PaymentMethods": {
+        "OFEED_PAYMENT": "Online-Zahlung",
+        "CUSTOM_PAYMENT_LINK": "Zahlungslink",
+        "QR_PAYMENT": "Banküberweisung (QR)",
+        "CASH": "Bar vor Ort"
+      }
+    },
+    "Profile": {
+      "Tab": "KI-Assistenten",
+      "Title": "Verbundene KI-Assistenten",
+      "Description": "Anwendungen, denen Sie erlaubt haben, OFeed über MCP in Ihrem Namen zu nutzen.",
+      "Empty": "Kein KI-Assistent ist verbunden.",
+      "LoadError": "Verbundene Assistenten konnten nicht geladen werden.",
+      "ActionError": "Die Änderung konnte nicht gespeichert werden. Bitte erneut versuchen.",
+      "Suspended": "Ein Administrator hat KI-Verbindungen für Ihr Konto gesperrt.",
+      "DisabledByAdmin": "Vom Administrator deaktiviert",
+      "Connected": "Verbunden {{date}}",
+      "LastUsed": "zuletzt verwendet {{date}}",
+      "Never": "nie",
+      "Permissions": "Berechtigungen",
+      "Revoke": "Trennen",
+      "RevokeLabel": "{{name}} trennen",
+      "RevokeAll": "Alle trennen",
+      "ConfirmTitle": "{{name}} trennen?",
+      "ConfirmAllTitle": "Alle KI-Assistenten trennen?",
+      "ConfirmDescription": "Der Zugriff endet sofort. Offene Anfragen dieses Assistenten können nicht mehr bestätigt werden.",
+      "UsageTitle": "Nutzung",
+      "UsageDescription": "Nutzungseinheiten aller Ihrer Assistenten. Limits werden um Mitternacht UTC und am Monatsersten zurückgesetzt.",
+      "Today": "Heute",
+      "ThisMonth": "Dieser Monat",
+      "SetupTitle": "So verbinden Sie",
+      "SetupStep": "Fügen Sie in Ihrem KI-Assistenten einen benutzerdefinierten Connector mit dieser Adresse hinzu und melden Sie sich bei Aufforderung mit OFeed an:",
+      "Explain": {
+        "Reads": "Er kann veröffentlichte Veranstaltungen und Ergebnisse lesen und, wenn Sie es erlauben, Ihr Profil, Ihre Anmeldungen und Favoriten.",
+        "Writes": "Er kann nur ändern, was Sie erlaubt haben, etwa Favoriten oder Anmeldeentwürfe.",
+        "Approvals": "Verbindliche Anmeldungen und Stornierungen warten immer auf Ihre Bestätigung hier in OFeed.",
+        "Unpublished": "Unveröffentlichte Veranstaltungen, verborgene Ergebnisse und Zwischenzeiten sind ihm nie zugänglich.",
+        "Data": "OFeed speichert nur technische Nutzungsdaten (keine Fragen oder Antworten) für 30 Tage."
+      },
+      "Docs": "Dokumentation des Connectors"
+    },
+    "Admin": {
+      "Nav": "KI-Connector",
+      "Title": "KI-Connector (MCP)",
+      "Description": "Nutzung, verbundene Anwendungen, Tools und Limits des MCP-Connectors.",
+      "Tabs": {
+        "Overview": "Übersicht",
+        "Users": "Benutzer",
+        "Clients": "Anwendungen",
+        "Tools": "Tools",
+        "Settings": "Einstellungen"
+      },
+      "Range": "Zeitraum",
+      "Days_one": "{{count}} Tag",
+      "Days_other": "{{count}} Tage",
+      "KillSwitchOn": "Connector aus",
+      "ReadOnlyOn": "Nur lesen",
+      "ActiveGrants": "Aktive Verbindungen",
+      "ActiveClients": "Aktive Anwendungen",
+      "CallsInRange": "Aufrufe im Zeitraum",
+      "UnitsHint": "{{units}} Nutzungseinheiten",
+      "Last24h": "Aufrufe in 24 h",
+      "FailedHint_one": "{{count}} nicht erfolgreich",
+      "FailedHint_other": "{{count}} nicht erfolgreich",
+      "DailyCalls": "Aufrufe pro Tag",
+      "EstTokensTotal": "Etwa {{tokens}} Tokens.",
+      "EstimateNotice": "Token-Zahlen sind Schätzungen aus der Datengröße; den tatsächlichen Token-Verbrauch der Assistenten sieht OFeed nicht.",
+      "ShowTable": "Als Tabelle anzeigen",
+      "Day": "Tag",
+      "Calls": "Aufrufe",
+      "Units": "Einheiten",
+      "EstTokens": "Geschätzte Tokens",
+      "NoUsage": "Keine Nutzung in diesem Zeitraum.",
+      "TopUsers": "Aktivste Benutzer",
+      "TopClients": "Aktivste Anwendungen",
+      "Name": "Name",
+      "LoadError": "Daten konnten nicht geladen werden.",
+      "ActionFailed": "Die Änderung ist fehlgeschlagen",
+      "SearchUsers": "Nach Name oder E-Mail suchen",
+      "Search": "Suchen",
+      "NoUsers": "Keine Benutzer mit KI-Verbindungen.",
+      "Suspended": "Gesperrt",
+      "Suspend": "Sperren",
+      "Restore": "Wiederherstellen",
+      "MonthUsage": "Dieser Monat: {{calls}} Aufrufe, {{units}} Einheiten",
+      "RevokeAll": "Alle widerrufen",
+      "Revoke": "Widerrufen",
+      "RevokeAllTitle": "Alle Verbindungen von {{name}} widerrufen?",
+      "RevokeOneTitle": "{{name}} widerrufen?",
+      "RevokeDescription": "Der Zugriff endet sofort und offene Bestätigungen werden ungültig. Die Aktion wird protokolliert.",
+      "Client": "Anwendung",
+      "Scopes": "Scopes",
+      "LastUsed": "Zuletzt verwendet",
+      "Actions": "Aktionen",
+      "NoClients": "Noch keine Anwendung registriert.",
+      "Registration": "Registrierung",
+      "Calls30d": "Aufrufe (30 T)",
+      "ErrorRate": "Fehlerquote",
+      "Enabled": "Aktiviert",
+      "ToggleClient": "{{name}} aktivieren",
+      "Tool": "Tool",
+      "Risk": "Risiko",
+      "AvgMs": "Ø ms",
+      "Weight": "Gewicht",
+      "PerMinute": "Pro Minute",
+      "WeightFor": "Gewicht von {{name}}",
+      "PerMinuteFor": "Minutenlimit von {{name}}",
+      "ToggleTool": "{{name}} aktivieren",
+      "Switches": "Schalter",
+      "SwitchesHint": "Die Serverkonfiguration ist die Obergrenze: eine dort deaktivierte Funktion bleibt aus.",
+      "Flags": {
+        "enabled": {
+          "Label": "Connector aktiviert",
+          "Hint": "Aus beantwortet jede MCP-Anfrage mit 503 (Notschalter)."
+        },
+        "readOnly": {
+          "Label": "Nur lesen",
+          "Hint": "Verbirgt und verweigert alle Tools, die Daten ändern."
+        },
+        "writesEnabled": {
+          "Label": "Persönliche Änderungen",
+          "Hint": "Favoriten und Anmeldeentwürfe."
+        },
+        "registrationEnabled": {
+          "Label": "Anmeldung",
+          "Hint": "Anmeldeentwürfe, Vorschläge und Stornierungen."
+        },
+        "organizerWritesEnabled": {
+          "Label": "Veranstalteränderungen",
+          "Hint": "Änderungen an Veranstaltungsdaten prüfen und übernehmen."
+        },
+        "analyticsEnabled": {
+          "Label": "Analysen",
+          "Hint": "Zwischenzeitvergleich und Leistungsanalyse."
+        }
+      },
+      "LimitsTitle": "Limits und Aufbewahrung",
+      "LimitsHint": "Ein leeres Feld behält den aktuellen Wert (als Platzhalter angezeigt).",
+      "Limits": {
+        "globalPerMinute": "Alle Aufrufe / Min.",
+        "userPerMinute": "Pro Benutzer / Min.",
+        "grantPerMinute": "Pro Verbindung / Min.",
+        "clientPerMinute": "Pro Anwendung / Min.",
+        "ipPerMinute": "Pro IP / Min.",
+        "analyticsPerUserPerMinute": "Analysen pro Benutzer / Min.",
+        "writesPerUserPerMinute": "Schreibvorgänge pro Benutzer / Min.",
+        "concurrencyPerUser": "Parallele Aufrufe pro Benutzer",
+        "dailyUnits": "Tageseinheiten pro Benutzer",
+        "monthlyUnits": "Monatseinheiten pro Benutzer",
+        "fallbackUserPerMinute": "Pro Benutzer / Min. ohne Redis"
+      },
+      "RetentionTitle": "Aufbewahrung",
+      "Retention": {
+        "usageRecordDays": "Nutzungsdatensätze (Tage)",
+        "dailyAggregateDays": "Tagesaggregate (Tage)",
+        "monthlyAggregateMonths": "Monatsaggregate (Monate)",
+        "auditDays": "Audit-Log (Tage)"
+      },
+      "InvalidLimits": "Einige Werte liegen außerhalb des zulässigen Bereichs.",
+      "Save": "Speichern",
+      "Saved": "Gespeichert"
+    },
+    "Scopes": {
+      "profile_read": {
+        "Title": "Ihr Basisprofil",
+        "Description": "Name, Verein, Land und bevorzugte Sprache. Nie Ihre E-Mail, Telefonnummer oder Ihren Notfallkontakt."
+      },
+      "events_read": {
+        "Title": "Veröffentlichte Veranstaltungen",
+        "Description": "Veranstaltungen suchen und ihre Informationen, Kategorien und veröffentlichten Startlisten lesen."
+      },
+      "results_read": {
+        "Title": "Veröffentlichte Ergebnisse",
+        "Description": "Ergebnisse und veröffentlichte Zwischenzeiten lesen, gemäß dem Ergebnismodus jeder Kategorie."
+      },
+      "analytics_read": {
+        "Title": "Leistungsanalyse",
+        "Description": "Teilnehmende vergleichen und Zwischenzeiten analysieren, wo diese veröffentlicht sind."
+      },
+      "personal_read": {
+        "Title": "Ihre Aktivität",
+        "Description": "Ihre kommenden Veranstaltungen und Favoriten."
+      },
+      "personal_write": {
+        "Title": "Favoriten verwalten",
+        "Description": "Favoriten hinzufügen oder entfernen."
+      },
+      "entries_read": {
+        "Title": "Ihre Anmeldungen",
+        "Description": "Ihre Anmeldungen, deren Status und Zahlungsstatus lesen."
+      },
+      "entries_write": {
+        "Title": "Anmeldungen vorbereiten",
+        "Description": "Anmeldeentwürfe vorbereiten und vorschlagen. Jede verbindliche Anmeldung bestätigen Sie in OFeed."
+      },
+      "entries_cancel": {
+        "Title": "Stornierungen anfragen",
+        "Description": "Stornierungen Ihrer Anmeldungen vorschlagen. Jede Stornierung bestätigen Sie in OFeed."
+      },
+      "payments_read": {
+        "Title": "Zahlungsangaben",
+        "Description": "Zahlungsangaben (Betrag, Konto, Verwendungszweck, QR) zu Ihren Anmeldungen lesen."
+      },
+      "organizer_read": {
+        "Title": "Von Ihnen organisierte Veranstaltungen",
+        "Description": "Konfiguration, Bereitschaft und Veröffentlichungsstatus Ihrer Veranstaltungen lesen, soweit Ihre Rolle es erlaubt."
+      },
+      "events_write": {
+        "Title": "Veranstaltungsdaten bearbeiten",
+        "Description": "Änderungen an beschreibenden Daten (Name, Veranstalter, Ort) prüfen und übernehmen, soweit Ihre Rolle es erlaubt."
+      },
+      "classes_write": {
+        "Title": "Kategorien bearbeiten",
+        "Description": "Für eine spätere Version reserviert."
+      },
+      "courses_write": {
+        "Title": "Bahnen bearbeiten",
+        "Description": "Für eine spätere Version reserviert."
+      },
+      "organizer_entries_read": {
+        "Title": "Anmeldelisten für Veranstalter",
+        "Description": "Für eine spätere Version reserviert."
+      },
+      "organizer_startlists_write": {
+        "Title": "Startlistenänderungen",
+        "Description": "Für eine spätere Version reserviert."
+      },
+      "organizer_operations_read": {
+        "Title": "Betrieb am Veranstaltungstag",
+        "Description": "Für eine spätere Version reserviert."
+      }
+    }
   }
 }

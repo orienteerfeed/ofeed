@@ -4883,5 +4883,343 @@
       "ExpiresAt": "Valid until {{date}}.",
       "Dismiss": "I have copied the link"
     }
+  },
+  "Connector": {
+    "Common": {
+      "Loading": "Loading…",
+      "Retry": "Try again",
+      "Cancel": "Cancel",
+      "Verified": "Verified",
+      "Unverified": "Unverified",
+      "CanChange": "Can make changes",
+      "NeedsApproval": "Needs your approval",
+      "UnknownClient": "an AI assistant"
+    },
+    "Groups": {
+      "public": "Public data",
+      "personal": "Your account",
+      "registration": "Entries and payments",
+      "organizer": "Event organisation"
+    },
+    "Consent": {
+      "PageTitle": "Connect an AI assistant",
+      "Title": "Allow {{client}} to access your OFeed account?",
+      "RedirectHost": "After your decision you return to {{host}}.",
+      "UnverifiedWarning": "OFeed has not verified this application. Only continue if you started this connection yourself and trust the application.",
+      "WillBeAbleTo": "It will be able to:",
+      "New": "New",
+      "Guarantee": {
+        "Unpublished": "It only sees data that is published or that you may see in OFeed; hidden results and splits stay hidden.",
+        "Approval": "Entries, cancellations and other binding steps happen only after you approve them in OFeed.",
+        "Revoke": "You can disconnect it at any time in your profile under AI assistants."
+      },
+      "Allow": "Allow {{client}}",
+      "Deny": "Deny",
+      "ErrorTitle": "This connection cannot continue",
+      "ErrorHint": "Go back to your AI assistant and start the connection again.",
+      "Errors": {
+        "invalid_request": "The connection request is invalid or incomplete.",
+        "invalid_client": "The application is unknown, disabled or sent an unregistered return address.",
+        "invalid_scope": "The application asked for permissions OFeed does not offer.",
+        "unauthorized_client": "This application is not allowed to connect.",
+        "access_denied": "The connection was denied.",
+        "server_error": "Something went wrong. Please try again later.",
+        "temporarily_unavailable": "AI connections are temporarily unavailable.",
+        "CONSENT_NOT_FOUND": "This connection request expired or was already used.",
+        "CONSENT_UNAVAILABLE": "AI connections are currently turned off.",
+        "CONSENT_SUSPENDED": "AI connections are suspended for your account."
+      }
+    },
+    "Approve": {
+      "PageTitle": "Approve a request",
+      "OrderTitle": "Approve entry",
+      "CancelTitle": "Approve cancellation",
+      "RequestedBy": "Prepared by {{client}} on your behalf. Nothing happens until you approve.",
+      "Event": "Event",
+      "Contact": "Contact",
+      "PaymentMethod": "Payment",
+      "Expires": "Valid until",
+      "ItemsCaption": "Competitors in this entry",
+      "Competitor": "Competitor",
+      "Class": "Class",
+      "Card": "SI card",
+      "NoCard": "Rental",
+      "Start": "Start",
+      "Fee": "Fee",
+      "Discount": "Discount",
+      "Total": "Total",
+      "CancelPaid": "This entry is paid ({{amount}}). Refunds follow the organiser's conditions.",
+      "CancelUnpaid": "This entry is not paid yet. Cancelling releases the places.",
+      "OrderNotice": "Approving creates a binding entry. OFeed checks the price and capacity again before saving it.",
+      "CancelNotice": "Approving cancels the whole entry order.",
+      "ApproveOrder": "Approve entry ({{amount}})",
+      "ApproveCancel": "Cancel entry",
+      "Reject": "Reject",
+      "NotFoundTitle": "Request not found",
+      "NotFound": "This request does not exist, belongs to another account or was removed.",
+      "Status": {
+        "PENDING": "Waiting for you",
+        "APPROVED": "Approved",
+        "EXECUTED": "Done",
+        "REJECTED": "Rejected",
+        "EXPIRED": "Expired",
+        "INVALIDATED": "No longer valid",
+        "FAILED": "Failed"
+      },
+      "Outcome": {
+        "APPROVED": "Approved, processing.",
+        "EXECUTED": "Done. Your AI assistant can now confirm the result.",
+        "REJECTED": "You rejected this request.",
+        "EXPIRED": "This request expired. Ask your assistant to prepare it again.",
+        "INVALIDATED": "This request is no longer valid.",
+        "FAILED": "OFeed could not complete this request."
+      },
+      "Reasons": {
+        "PRICE_CHANGED": "The price changed since it was prepared.",
+        "GRANT_REVOKED": "The assistant was disconnected.",
+        "EXPIRED": "It expired.",
+        "CLASS_FULL": "The class is full.",
+        "ENTRY_CLOSED": "Entries are closed.",
+        "INVALID": "The entry is no longer valid.",
+        "OTHER": "Ask your assistant to prepare it again."
+      },
+      "Errors": {
+        "CONFLICT": "This request was already decided.",
+        "NOT_FOUND": "This request no longer exists.",
+        "UNAUTHENTICATED": "Sign in again to decide.",
+        "OTHER": "The decision could not be saved. Please try again."
+      },
+      "PaymentMethods": {
+        "OFEED_PAYMENT": "Online payment",
+        "CUSTOM_PAYMENT_LINK": "Payment link",
+        "QR_PAYMENT": "Bank transfer (QR)",
+        "CASH": "Cash on site"
+      }
+    },
+    "Profile": {
+      "Tab": "AI assistants",
+      "Title": "Connected AI assistants",
+      "Description": "Applications you allowed to use OFeed on your behalf through MCP.",
+      "Empty": "No AI assistant is connected.",
+      "LoadError": "Connected assistants could not be loaded.",
+      "ActionError": "The change could not be saved. Please try again.",
+      "Suspended": "AI connections are suspended for your account by an administrator.",
+      "DisabledByAdmin": "Disabled by administrator",
+      "Connected": "Connected {{date}}",
+      "LastUsed": "last used {{date}}",
+      "Never": "never",
+      "Permissions": "Permissions",
+      "Revoke": "Disconnect",
+      "RevokeLabel": "Disconnect {{name}}",
+      "RevokeAll": "Disconnect all",
+      "ConfirmTitle": "Disconnect {{name}}?",
+      "ConfirmAllTitle": "Disconnect all AI assistants?",
+      "ConfirmDescription": "Access ends immediately. Requests waiting for your approval from it can no longer be approved.",
+      "UsageTitle": "Usage",
+      "UsageDescription": "Usage units across all your assistants. Limits reset at midnight UTC and on the first day of the month.",
+      "Today": "Today",
+      "ThisMonth": "This month",
+      "SetupTitle": "How to connect",
+      "SetupStep": "Add a custom connector in your AI assistant with this address and sign in with OFeed when asked:",
+      "Explain": {
+        "Reads": "It can read published events and results and, if you allow it, your own profile, entries and favourites.",
+        "Writes": "It can change only what you allowed, such as favourites or entry drafts.",
+        "Approvals": "Binding entries and cancellations always wait for your approval here in OFeed.",
+        "Unpublished": "Unpublished events, hidden results and hidden splits are never available to it.",
+        "Data": "OFeed stores only technical usage records (no questions or answers) for 30 days."
+      },
+      "Docs": "Read the connector documentation"
+    },
+    "Admin": {
+      "Nav": "AI connector",
+      "Title": "AI connector (MCP)",
+      "Description": "Usage, connected applications, tools and limits of the MCP connector.",
+      "Tabs": {
+        "Overview": "Overview",
+        "Users": "Users",
+        "Clients": "Applications",
+        "Tools": "Tools",
+        "Settings": "Settings"
+      },
+      "Range": "Time range",
+      "Days_one": "{{count}} day",
+      "Days_other": "{{count}} days",
+      "KillSwitchOn": "Connector off",
+      "ReadOnlyOn": "Read-only",
+      "ActiveGrants": "Active connections",
+      "ActiveClients": "Active applications",
+      "CallsInRange": "Calls in range",
+      "UnitsHint": "{{units}} usage units",
+      "Last24h": "Calls in last 24 h",
+      "FailedHint_one": "{{count}} not successful",
+      "FailedHint_other": "{{count}} not successful",
+      "DailyCalls": "Calls per day",
+      "EstTokensTotal": "About {{tokens}} tokens.",
+      "EstimateNotice": "Token figures are estimates from payload size; the assistants' real token usage is not visible to OFeed.",
+      "ShowTable": "Show as table",
+      "Day": "Day",
+      "Calls": "Calls",
+      "Units": "Units",
+      "EstTokens": "Est. tokens",
+      "NoUsage": "No usage in this range.",
+      "TopUsers": "Top users",
+      "TopClients": "Top applications",
+      "Name": "Name",
+      "LoadError": "Data could not be loaded.",
+      "ActionFailed": "The change failed",
+      "SearchUsers": "Search by name or email",
+      "Search": "Search",
+      "NoUsers": "No users with AI connections.",
+      "Suspended": "Suspended",
+      "Suspend": "Suspend",
+      "Restore": "Restore",
+      "MonthUsage": "This month: {{calls}} calls, {{units}} units",
+      "RevokeAll": "Revoke all",
+      "Revoke": "Revoke",
+      "RevokeAllTitle": "Revoke all connections of {{name}}?",
+      "RevokeOneTitle": "Revoke {{name}}?",
+      "RevokeDescription": "Access ends immediately and pending approvals become invalid. The action is audited.",
+      "Client": "Application",
+      "Scopes": "Scopes",
+      "LastUsed": "Last used",
+      "Actions": "Actions",
+      "NoClients": "No application has registered yet.",
+      "Registration": "Registration",
+      "Calls30d": "Calls (30 d)",
+      "ErrorRate": "Error rate",
+      "Enabled": "Enabled",
+      "ToggleClient": "Enable {{name}}",
+      "Tool": "Tool",
+      "Risk": "Risk",
+      "AvgMs": "Avg ms",
+      "Weight": "Weight",
+      "PerMinute": "Per minute",
+      "WeightFor": "Weight of {{name}}",
+      "PerMinuteFor": "Per-minute limit of {{name}}",
+      "ToggleTool": "Enable {{name}}",
+      "Switches": "Switches",
+      "SwitchesHint": "Server configuration is the upper bound: a feature disabled there stays off.",
+      "Flags": {
+        "enabled": {
+          "Label": "Connector enabled",
+          "Hint": "Off answers every MCP request with 503 (kill switch)."
+        },
+        "readOnly": {
+          "Label": "Read-only",
+          "Hint": "Hides and refuses every tool that changes data."
+        },
+        "writesEnabled": {
+          "Label": "Personal changes",
+          "Hint": "Favourites and entry drafts."
+        },
+        "registrationEnabled": {
+          "Label": "Registration",
+          "Hint": "Entry drafts, proposals and cancellations."
+        },
+        "organizerWritesEnabled": {
+          "Label": "Organiser changes",
+          "Hint": "Preview and apply event detail updates."
+        },
+        "analyticsEnabled": {
+          "Label": "Analytics",
+          "Hint": "Split comparison and performance analysis."
+        }
+      },
+      "LimitsTitle": "Limits and retention",
+      "LimitsHint": "Leave a field empty to keep its current value (shown as placeholder).",
+      "Limits": {
+        "globalPerMinute": "All calls / min",
+        "userPerMinute": "Per user / min",
+        "grantPerMinute": "Per connection / min",
+        "clientPerMinute": "Per application / min",
+        "ipPerMinute": "Per IP / min",
+        "analyticsPerUserPerMinute": "Analytics per user / min",
+        "writesPerUserPerMinute": "Writes per user / min",
+        "concurrencyPerUser": "Parallel calls per user",
+        "dailyUnits": "Daily units per user",
+        "monthlyUnits": "Monthly units per user",
+        "fallbackUserPerMinute": "Per user / min without Redis"
+      },
+      "RetentionTitle": "Retention",
+      "Retention": {
+        "usageRecordDays": "Usage records (days)",
+        "dailyAggregateDays": "Daily aggregates (days)",
+        "monthlyAggregateMonths": "Monthly aggregates (months)",
+        "auditDays": "Audit log (days)"
+      },
+      "InvalidLimits": "Some values are out of range.",
+      "Save": "Save",
+      "Saved": "Saved"
+    },
+    "Scopes": {
+      "profile_read": {
+        "Title": "Your basic profile",
+        "Description": "Name, club, country and preferred language. Never your email, phone or emergency contact."
+      },
+      "events_read": {
+        "Title": "Published events",
+        "Description": "Search events and read their information, classes and published start lists."
+      },
+      "results_read": {
+        "Title": "Published results",
+        "Description": "Read results and published split times, respecting each class's result mode."
+      },
+      "analytics_read": {
+        "Title": "Performance analysis",
+        "Description": "Compare competitors and analyse split times where splits are published."
+      },
+      "personal_read": {
+        "Title": "Your activity",
+        "Description": "Your upcoming events and favourite competitors."
+      },
+      "personal_write": {
+        "Title": "Manage favourites",
+        "Description": "Add or remove favourite competitors."
+      },
+      "entries_read": {
+        "Title": "Your entries",
+        "Description": "Read your entry orders, their status and payment status."
+      },
+      "entries_write": {
+        "Title": "Prepare entries",
+        "Description": "Prepare entry drafts and propose them. You approve each binding entry in OFeed."
+      },
+      "entries_cancel": {
+        "Title": "Request cancellations",
+        "Description": "Propose cancelling your entries. You approve each cancellation in OFeed."
+      },
+      "payments_read": {
+        "Title": "Payment instructions",
+        "Description": "Read payment instructions (amount, account, reference, QR) for your entries."
+      },
+      "organizer_read": {
+        "Title": "Your organised events",
+        "Description": "Read the configuration, readiness and publication status of events you organise, as your event role allows."
+      },
+      "events_write": {
+        "Title": "Edit event details",
+        "Description": "Preview and apply changes to descriptive event details (name, organiser, location), as your event role allows."
+      },
+      "classes_write": {
+        "Title": "Edit classes",
+        "Description": "Reserved for a later version."
+      },
+      "courses_write": {
+        "Title": "Edit courses",
+        "Description": "Reserved for a later version."
+      },
+      "organizer_entries_read": {
+        "Title": "Organiser entry lists",
+        "Description": "Reserved for a later version."
+      },
+      "organizer_startlists_write": {
+        "Title": "Start list changes",
+        "Description": "Reserved for a later version."
+      },
+      "organizer_operations_read": {
+        "Title": "Event-day operations",
+        "Description": "Reserved for a later version."
+      }
+    }
   }
 }

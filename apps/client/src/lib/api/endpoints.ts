@@ -71,6 +71,23 @@ export const ENDPOINTS = {
   adminEvents: (params?: PaginationParams): string =>
     `${apiPrefix}/admin/events${qs(params)}`,
   adminSystemMessages: (): string => `${apiPrefix}/admin/system-messages`,
+  adminMcpOverview: (days = 30): string =>
+    `${apiPrefix}/admin/mcp/overview?days=${days}`,
+  adminMcpUsers: (params?: QueryParams): string =>
+    `${apiPrefix}/admin/mcp/users${qs(params)}`,
+  adminMcpUser: (userId: number): string =>
+    `${apiPrefix}/admin/mcp/users/${userId}`,
+  adminMcpUserRevokeGrants: (userId: number): string =>
+    `${apiPrefix}/admin/mcp/users/${userId}/revoke-grants`,
+  adminMcpGrantRevoke: (grantId: string): string =>
+    `${apiPrefix}/admin/mcp/grants/${encodeURIComponent(grantId)}/revoke`,
+  adminMcpClients: (): string => `${apiPrefix}/admin/mcp/clients`,
+  adminMcpClient: (clientRowId: string): string =>
+    `${apiPrefix}/admin/mcp/clients/${encodeURIComponent(clientRowId)}`,
+  adminMcpTools: (): string => `${apiPrefix}/admin/mcp/tools`,
+  adminMcpTool: (toolName: string): string =>
+    `${apiPrefix}/admin/mcp/tools/${encodeURIComponent(toolName)}`,
+  adminMcpSettings: (): string => `${apiPrefix}/admin/mcp/settings`,
   adminSystemMessage: (messageId: string | number): string =>
     `${apiPrefix}/admin/system-messages/${messageId}`,
   adminCzechRankingOverview: (): string => `${apiPrefix}/admin/ranking/czech`,

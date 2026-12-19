@@ -40,6 +40,7 @@ import {
   BadgeCheck,
   Bell,
   Blocks,
+  Bot,
   Nfc,
   Pencil,
   Plus,
@@ -50,6 +51,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { AthleteFollows } from './AthleteFollows';
+import { ConnectedApplications } from './ConnectedApplications';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge, Button } from '../../components/atoms';
@@ -318,12 +320,21 @@ const PROFILE_TABS = [
     icon: Blocks,
     labelKey: 'Pages.Profile.Tabs.Integrations',
   },
+  { value: 'assistants', icon: Bot, labelKey: 'Connector.Profile.Tab' },
   { value: 'security', icon: Shield, labelKey: 'Pages.Profile.Tabs.Security' },
 ] as const satisfies ReadonlyArray<{
   value: string;
   icon: LucideIcon;
   labelKey: string;
 }>;
+
+/** Deep link to a section, e.g. `/profile?tab=assistants` from the connector docs. */
+function initialProfileTab(): string {
+  const requested = new URLSearchParams(window.location.search).get('tab');
+  return PROFILE_TABS.some(tab => tab.value === requested)
+    ? (requested as string)
+    : 'profile';
+}
 
 export const ProfilePage = () => {
   const { t } = useTranslation();
@@ -1143,7 +1154,7 @@ export const ProfilePage = () => {
     <MainPageLayout t={t} pageName={t('Pages.Profile.Tabs.Profile')}>
       <div className="mx-auto max-w-[1440px] px-4 py-5 md:px-8 md:py-8 lg:px-12">
         <Tabs
-          defaultValue="profile"
+          defaultValue={initialProfileTab()}
           className="grid gap-4 md:grid-cols-[240px_minmax(0,1fr)] md:gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10"
         >
           <aside className="min-w-0 space-y-4 md:space-y-6">
@@ -1204,6 +1215,9 @@ export const ProfilePage = () => {
           </aside>
 
           <div className="min-w-0 [&>[role=tabpanel]]:mt-0">
+            <TabsContent value="assistants" className="space-y-4">
+              <ConnectedApplications />
+            </TabsContent>
             <TabsContent value="following" className="space-y-4">
               <AthleteFollows />
             </TabsContent>

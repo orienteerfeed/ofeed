@@ -19,6 +19,12 @@ export const PATHNAMES = {
     to: '/admin/system-messages',
     params: {} as const,
   }),
+  adminMcp: () => ({ to: '/admin/mcp', params: {} as const }),
+  connectedApplications: () => ({
+    to: '/profile',
+    params: {} as const,
+    url: '/profile?tab=assistants',
+  }),
   adminCzechRanking: () => ({
     to: '/admin/ranking/czech',
     params: {} as const,
