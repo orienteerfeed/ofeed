@@ -11,21 +11,11 @@ import {
 import { DATA_SOURCE_I18N } from './EventDataSourceExplanation';
 import {
   EVENT_SOURCE_CONNECTION,
-  type EventSourceConnection,
+  hasReceivedData,
   type EventSourceConnectionData,
 } from './event-source-connection.gql';
 
 const K = `${DATA_SOURCE_I18N}.Status`;
-
-/** True when competition data arrived through the source's channel. */
-export function hasReceivedData(connection: EventSourceConnection): boolean {
-  if (connection.connection === 'MEOS') return connection.received.length > 0;
-  if (connection.connection === 'ORIS') return connection.lastSyncAt !== null;
-  return connection.received.some(
-    item =>
-      item.payloadType === 'StartList' || item.payloadType === 'ResultList'
-  );
-}
 
 function Row({
   done,
