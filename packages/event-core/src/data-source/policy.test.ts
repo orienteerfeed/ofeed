@@ -91,7 +91,9 @@ describe('isChannelAllowed', () => {
     expect(() => assertChannelAllowed('QUICKEVENT', 'IOF_XML_UPLOAD', 'USER')).toThrow(
       expect.objectContaining({
         code: 'DATA_SOURCE_INTEGRATION_ONLY',
-        message: expect.stringMatching(/managed in QuickEvent.*only through the QuickEvent connection/),
+        message: expect.stringMatching(
+          /managed in QuickEvent.*only through the QuickEvent connection/
+        ),
       })
     );
     // A foreign channel stays a mismatch, whoever sends it.

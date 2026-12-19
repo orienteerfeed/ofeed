@@ -22,16 +22,14 @@ const db = {
   },
   eventMeosBinding: { findUnique: vi.fn(async () => null) },
   eventImportState: {
-    findMany: vi.fn(
-      async (): Promise<Row[]> => [
-        {
-          sourceType: 'IOF_XML',
-          payloadType: 'ResultList',
-          lastSuccessfulImportAt: new Date('2026-12-09T10:00:00Z'),
-          successCount: 4,
-        },
-      ],
-    ),
+    findMany: vi.fn(async (): Promise<Row[]> => [
+      {
+        sourceType: 'IOF_XML',
+        payloadType: 'ResultList',
+        lastSuccessfulImportAt: new Date('2026-12-09T10:00:00Z'),
+        successCount: 4,
+      },
+    ]),
   },
   externalSyncRun: { findFirst: vi.fn(async () => null) },
   class: { count: vi.fn(async () => 12) },

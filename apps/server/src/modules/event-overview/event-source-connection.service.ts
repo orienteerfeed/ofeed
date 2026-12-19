@@ -109,7 +109,7 @@ export async function loadSourceConnection(
     received: received.map((row) => ({ ...row, sourceType: String(row.sourceType) })),
     lastReceivedAt: latest?.lastSuccessfulImportAt ?? null,
     lastPayloadType: latest?.payloadType ?? null,
-    lastSyncAt: syncRun ? syncRun.finishedAt ?? syncRun.startedAt : null,
+    lastSyncAt: syncRun ? (syncRun.finishedAt ?? syncRun.startedAt) : null,
     classes,
     competitors,
     competitorsWithResult,
