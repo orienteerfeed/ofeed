@@ -1,4 +1,4 @@
-import { isConnectorScope, type ConnectorScope } from '@repo/shared';
+import { clientLimitOverridesSchema, isConnectorScope, type ConnectorScope } from '@repo/shared';
 import type { AppPrismaClient } from '../../db/prisma-client.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { writeAudit } from '../organizer/audit.js';
@@ -29,6 +29,8 @@ export interface ConnectorPrincipal {
   grantId: string;
   /** Token scopes intersected with the grant's current scopes. */
   scopes: ReadonlySet<ConnectorScope>;
+  /** Administrator override of the per-application request limit, if any. */
+  clientPerMinute?: number;
 }
 
 interface GrantState {
@@ -39,6 +41,7 @@ interface GrantState {
   scopes: ConnectorScope[];
   revoked: boolean;
   clientDisabled: boolean;
+  clientPerMinute: number | undefined;
   userActive: boolean;
 }
 
@@ -67,7 +70,7 @@ async function loadGrantState(db: Db, grantId: string, now: number): Promise<Gra
       scopes: true,
       revokedAt: true,
       clientRowId: true,
-      client: { select: { clientId: true, name: true, disabledAt: true } },
+      client: { select: { clientId: true, name: true, disabledAt: true, limitOverrides: true } },
       user: { select: { active: true, deletedAt: true } },
     },
   });
@@ -80,6 +83,9 @@ async function loadGrantState(db: Db, grantId: string, now: number): Promise<Gra
     scopes: splitScopes(grant.scopes),
     revoked: grant.revokedAt !== null,
     clientDisabled: grant.client.disabledAt !== null,
+    // Invalid stored JSON falls back to the global default instead of failing requests.
+    clientPerMinute: clientLimitOverridesSchema.safeParse(grant.client.limitOverrides ?? {}).data
+      ?.clientPerMinute,
     userActive: grant.user.active && grant.user.deletedAt === null,
   };
   if (grantCache.size > 50_000) grantCache.clear();
@@ -116,6 +122,7 @@ export async function resolveConnectorPrincipal(
     clientName: state.clientName,
     grantId: claims.gid,
     scopes,
+    ...(state.clientPerMinute !== undefined ? { clientPerMinute: state.clientPerMinute } : {}),
   };
 }
 

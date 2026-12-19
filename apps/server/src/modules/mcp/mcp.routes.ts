@@ -192,6 +192,7 @@ export function createMcpRouter(deps: McpRouteDeps = { db: prisma }) {
         userId: principal.userId,
         grantId: principal.grantId,
         clientRowId: principal.clientRowId,
+        clientPerMinute: principal.clientPerMinute,
         userOverrides: userPolicy.overrides,
         ip: connectorClientIp(c),
       });
