@@ -1,4 +1,5 @@
 import { z } from '@hono/zod-openapi';
+import { eventDataSourceSchema } from '@repo/shared';
 
 export const eventWriteSchema = z
   .object({
@@ -54,6 +55,9 @@ export const eventWriteSchema = z
       .optional(),
     splitPublicationAt: z.string().datetime({ offset: true }).optional().nullable(),
     resultsOfficialManuallySetAt: z.string().datetime({ offset: true }).optional().nullable(),
+    // Create only (ADR 0022); updates ignore it, the source changes through
+    // the GraphQL mutation setEventDataSource.
+    dataSource: eventDataSourceSchema.optional(),
   })
   .refine((value) => Boolean(value.externalSource) === Boolean(value.externalEventId), {
     message: 'externalSource and externalEventId must be provided together.',

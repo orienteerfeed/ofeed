@@ -7,7 +7,11 @@ vi.mock('../access.service.js', () => ({
 import type { AppPrismaClient } from '../../../db/prisma-client.js';
 import { AuthzError } from '../../../utils/authz.js';
 import { requireEventPermission } from '../access.service.js';
-import { getEventDataSourceSettings, setEventDataSource } from '../event-data-source.service.js';
+import {
+  applyEventDataSource,
+  getEventDataSourceSettings,
+  setEventDataSource,
+} from '../event-data-source.service.js';
 
 const auth = { isAuthenticated: true as const, type: 'jwt' as const, userId: 1 };
 
@@ -166,5 +170,55 @@ describe('event data source', () => {
       setEventDataSource(asDb(db), auth, { eventId: 'e1', source: 'OFEED' }),
     ).rejects.toMatchObject({ statusCode: 403 });
     expect(db.event.update).not.toHaveBeenCalled();
+  });
+});
+
+describe('applyEventDataSource (event creation)', () => {
+  const tx = (db: ReturnType<typeof database>) =>
+    db as unknown as Parameters<typeof applyEventDataSource>[0];
+
+  it('sets the source of a new event in the caller transaction and audits it', async () => {
+    const db = database({
+      event: { id: 'e1', dataSource: null, externalSource: null, externalEventId: null },
+    });
+    const settings = await applyEventDataSource(
+      tx(db),
+      { userId: 7, organizationId: null },
+      'e1',
+      'MEOS',
+    );
+    expect(settings.source).toBe('MEOS');
+    expect(db.$transaction).not.toHaveBeenCalled();
+    expect(db.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        actorId: 7,
+        action: 'event.data_source',
+        details: { from: null, to: 'MEOS' },
+      }),
+    });
+    // MeOS publishes its own results, so no live results integration is kept.
+    expect(db.eventIntegration.deleteMany).toHaveBeenCalledWith({ where: { eventId: 'e1' } });
+  });
+
+  it('refuses ORIS for an event without an ORIS link', async () => {
+    const db = database({
+      event: { id: 'e1', dataSource: null, externalSource: 'EVENTOR', externalEventId: '9' },
+    });
+    await expect(
+      applyEventDataSource(tx(db), { userId: 7, organizationId: null }, 'e1', 'ORIS'),
+    ).rejects.toThrow(/Link the event to an ORIS event/);
+    expect(db.event.update).not.toHaveBeenCalled();
+  });
+
+  it('accepts ORIS for an ORIS-linked event', async () => {
+    const db = database();
+    const settings = await applyEventDataSource(
+      tx(db),
+      { userId: 7, organizationId: null },
+      'e1',
+      'ORIS',
+    );
+    expect(settings.source).toBe('ORIS');
+    expect(db.eventIntegration.deleteMany).not.toHaveBeenCalled();
   });
 });

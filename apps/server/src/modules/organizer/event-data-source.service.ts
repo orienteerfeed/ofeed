@@ -68,10 +68,64 @@ export async function getEventDataSourceSettings(
   return settingsOf(db, event);
 }
 
+/** Who changes the source, for the audit record. */
+export interface DataSourceActor {
+  userId: number;
+  organizationId: string | null;
+}
+
 /**
- * Sets the system of record (ADR 0022). Refused with `409
+ * Sets the source inside the caller's transaction, which must hold the event
+ * row lock (or have created the event). Refused with `409
  * DATA_SOURCE_LOCKED` when the event already holds data the new source could
- * not keep in sync; source ORIS needs an ORIS-linked event.
+ * not keep in sync; source ORIS needs an ORIS-linked event. Writes the audit
+ * record. Authorization is the caller's job.
+ */
+export async function applyEventDataSource(
+  tx: Prisma.TransactionClient,
+  actor: DataSourceActor,
+  eventId: string,
+  source: EventDataSource | null,
+): Promise<EventDataSourceSettings> {
+  const event = await tx.event.findUniqueOrThrow({ where: { id: eventId }, select });
+  if (event.dataSource === source) return settingsOf(tx, event);
+  if (source === 'ORIS' && !(event.externalSource === 'ORIS' && event.externalEventId)) {
+    throw new ValidationError(
+      'Link the event to an ORIS event before choosing ORIS as its data source.',
+    );
+  }
+  const change = planDataSourceChange(source, await loadDataSourceEvidence(tx, eventId));
+  if ('sources' in change) {
+    throw new ConflictError(
+      `The event already holds data from ${change.sources.join(', ')}, which the new data ` +
+        'source could not keep in sync without duplicates. Delete all event data to change it.',
+      'DATA_SOURCE_LOCKED',
+    );
+  }
+  const updated = await tx.event.update({
+    where: { id: eventId },
+    data: { dataSource: source },
+    select,
+  });
+  // The timing software publishes its own results; do not keep an unused API key.
+  if (!canPublishLiveResults(source)) {
+    await tx.eventIntegration.deleteMany({ where: { eventId } });
+  }
+  await writeAudit(tx, {
+    actorId: actor.userId,
+    eventId,
+    organizationId: actor.organizationId,
+    action: 'event.data_source',
+    targetType: 'event',
+    targetId: eventId,
+    details: { from: event.dataSource, to: source },
+  });
+  return settingsOf(tx, updated);
+}
+
+/**
+ * Sets the system of record (ADR 0022); needs `event.integrations.manage`.
+ * See `applyEventDataSource` for the rules.
  */
 export async function setEventDataSource(
   db: AppPrismaClient,
@@ -89,39 +143,11 @@ export async function setEventDataSource(
   return db.$transaction(async (tx) => {
     // Row lock: imports check the source inside their own transactions.
     await tx.$queryRaw`SELECT id FROM Event WHERE id = ${eventId} FOR UPDATE`;
-    const event = await tx.event.findUniqueOrThrow({ where: { id: eventId }, select });
-    if (event.dataSource === source) return settingsOf(tx, event);
-    if (source === 'ORIS' && !(event.externalSource === 'ORIS' && event.externalEventId)) {
-      throw new ValidationError(
-        'Link the event to an ORIS event before choosing ORIS as its data source.',
-      );
-    }
-    const change = planDataSourceChange(source, await loadDataSourceEvidence(tx, eventId));
-    if ('sources' in change) {
-      throw new ConflictError(
-        `The event already holds data from ${change.sources.join(', ')}, which the new data ` +
-          'source could not keep in sync without duplicates. Delete all event data to change it.',
-        'DATA_SOURCE_LOCKED',
-      );
-    }
-    const updated = await tx.event.update({
-      where: { id: eventId },
-      data: { dataSource: source },
-      select,
-    });
-    // The timing software publishes its own results; do not keep an unused API key.
-    if (!canPublishLiveResults(source)) {
-      await tx.eventIntegration.deleteMany({ where: { eventId } });
-    }
-    await writeAudit(tx, {
-      actorId: access.userId,
+    return applyEventDataSource(
+      tx,
+      { userId: access.userId, organizationId: access.organizationId },
       eventId,
-      organizationId: access.organizationId,
-      action: 'event.data_source',
-      targetType: 'event',
-      targetId: eventId,
-      details: { from: event.dataSource, to: source },
-    });
-    return settingsOf(tx, updated);
+      source,
+    );
   });
 }
