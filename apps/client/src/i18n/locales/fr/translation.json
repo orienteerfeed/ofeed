@@ -715,7 +715,10 @@
       "Security": {
         "CurrentPassword": "Mot de passe actuel",
         "Errors": {
-          "CurrentPasswordIncorrect": "Le mot de passe actuel est incorrect."
+          "CurrentPasswordIncorrect": "Le mot de passe actuel est incorrect.",
+          "CurrentPasswordRequired": "Le mot de passe actuel est obligatoire",
+          "NewPasswordRequired": "Le nouveau mot de passe est obligatoire",
+          "NewPasswordMustDiffer": "Le nouveau mot de passe doit être différent du mot de passe actuel."
         },
         "DeleteAccount": {
           "Title": "Supprimer le compte",
@@ -731,16 +734,96 @@
           "DeletingButton": "Suppression...",
           "DeletedDescription": "Votre compte a été supprimé.",
           "DeleteError": "Échec de la suppression du compte. Veuillez réessayer."
-        }
+        },
+        "PasswordDescription": "Vous pouvez modifier ici le mot de passe de votre compte. Nous vous recommandons d’utiliser un mot de passe robuste et unique.",
+        "NewPassword": "Nouveau mot de passe",
+        "ConfirmNewPassword": "Confirmer le nouveau mot de passe",
+        "UpdatePassword": "Mettre à jour le mot de passe",
+        "CurrentPasswordHelper": "Saisissez le mot de passe actuel de votre compte.",
+        "NewPasswordHelper": "Utilisez au moins 8 caractères.",
+        "ConfirmNewPasswordHelper": "Saisissez à nouveau le nouveau mot de passe pour le confirmer.",
+        "PasswordUpdated": "Mot de passe mis à jour avec succès"
       },
       "Nav": {
         "Label": "Sections du profil"
       },
       "Cards": {
-        "Add": "Ajouter une puce"
+        "Add": "Ajouter une puce",
+        "Title": "Puces",
+        "Description": "Gérez vos puces personnelles pour chaque sport",
+        "Sport": "Sport",
+        "Type": "Type",
+        "Number": "Numéro de puce",
+        "SetAsDefault": "Définir comme puce par défaut pour ce sport",
+        "Empty": "Aucune puce enregistrée. Ajoutez votre première puce.",
+        "DefaultBadge": "Par défaut pour ce sport",
+        "MakeDefault": "Définir par défaut",
+        "Delete": "Supprimer",
+        "DeleteTitle": "Supprimer la puce",
+        "DeleteConfirm": "Supprimer cette puce ?",
+        "EditTitle": "Modifier la puce",
+        "EditDescription": "Mettre à jour les paramètres de la puce pour le sport sélectionné",
+        "SportRequired": "Le sport est obligatoire",
+        "CardNumberRequired": "Le numéro de puce est obligatoire",
+        "SaveSuccess": "Puce enregistrée avec succès"
       },
       "MyEntries": {
-        "Title": "Si le paiement n’est pas reçu avant le {{date}}, cette inscription sera automatiquement annulée."
+        "Title": "Si le paiement n’est pas reçu avant le {{date}}, cette inscription sera automatiquement annulée.",
+        "Description": "Vous trouverez ici toutes vos inscriptions et les modifications apportées à vos inscriptions aux événements. Vous pouvez les consulter, les modifier ou suivre leur statut."
+      },
+      "PersonalInfo": {
+        "Title": "Informations personnelles",
+        "Description": "Vous pouvez consulter et mettre à jour ici vos informations personnelles, vos coordonnées et les autres paramètres de votre profil.",
+        "SiCardNumber": "Numéro de puce SportIdent",
+        "EmergencyContact": "Personne à contacter en cas d’urgence",
+        "Organization": "Organisation / Club",
+        "Updated": "Profil mis à jour avec succès"
+      },
+      "OAuth2": {
+        "Title": "Accès à l’API OAuth2",
+        "Description": "Générez des identifiants pour accéder à l’API à l’aide d’OAuth2. Vous aurez besoin d’un ID client et d’un secret client.",
+        "ClientId": "ID client",
+        "ClientSecret": "Secret client",
+        "Generate": "Générer un nouveau secret client",
+        "Regenerate": "Régénérer le secret client",
+        "SecretWarning": "Avertissement important",
+        "SecretWarningDescription": "Votre secret client est une information sensible. Ne le communiquez à personne et conservez-le en lieu sûr. Il ne sera plus affiché lorsque vous quitterez cette page ou que vous l’actualiserez.",
+        "Revoke": "Révoquer",
+        "Toast": {
+          "GenerateSuccessDescription": "Les identifiants OAuth2 ont été générés avec succès !",
+          "GenerateFailTitle": "Une erreur s’est produite. Veuillez réessayer.",
+          "RevokeSuccessDescription": "Les identifiants ont été révoqués avec succès !",
+          "RevokeFailTitle": "Impossible de révoquer les identifiants"
+        },
+        "HowToUse": {
+          "Title": "Utilisation d’OAuth2",
+          "Description": "Utilisez votre ID client et votre secret client dans une requête avec grant_type=client_credentials vers le point de terminaison /auth/oauth2/token. Vous trouverez ci-dessous un exemple de requête utilisant curl."
+        }
+      },
+      "OtherIntegrations": {
+        "Title": "Autres intégrations",
+        "Description": "Connectez votre compte à des services et outils supplémentaires. De nouvelles intégrations seront ajoutées ici au fil du temps."
+      },
+      "Tabs": {
+        "Profile": "Profil",
+        "Integrations": "Intégrations",
+        "Security": "Sécurité",
+        "Notifications": "Notifications",
+        "billing": "Facturation"
+      },
+      "Notifications": {
+        "Title": "Notifications",
+        "Description": "Gérez vos préférences de notification.",
+        "EventReminders": "Rappels d’événement",
+        "EventRemindersDescription": "Recevoir un rappel avant le départ de vos événements.",
+        "ResultsUpdates": "Mises à jour des résultats",
+        "ResultsUpdatesDescription": "Être averti lorsque les résultats sont publiés."
+      },
+      "Billing": {
+        "Title": "Facturation",
+        "Description": "Gérez vos paramètres de facturation et vos moyens de paiement.",
+        "NoPaymentMethods": "Aucun moyen de paiement n’a encore été ajouté.",
+        "AddPaymentMethod": "Ajouter un moyen de paiement"
       }
     },
     "Event": {
@@ -2086,8 +2169,8 @@
       },
       "Description": "Date et heure",
       "CompetitorsList": "Type",
-      "MyEvents": "ID du coureur",
-      "MyEventsDescription": "Nom",
+      "MyEvents": "Mes événements",
+      "MyEventsDescription": "Aperçu de tous les événements que vous avez créé",
       "NoCompetitorsFound": "Prénom",
       "Classes": "Valeur précédente",
       "OrganizedBy": "Nouvelle valeur",
@@ -2645,7 +2728,13 @@
   },
   "Templates": {
     "Routes": {
-      "Board": "Tableau"
+      "Board": "Tableau",
+      "Home": "Accueil",
+      "Events": "Événements",
+      "About": "À propos",
+      "Docs": "Documentation",
+      "Contact": "Contact",
+      "GitHub": "GitHub"
     },
     "Auth": {
       "BrandPanelLabel": "Synchronisation en direct"
@@ -2679,7 +2768,14 @@
       "MenuDescription": "Navigation principale et actions du compte.",
       "MainNavigation": "Navigation principale",
       "Home": "Accueil OFeed",
-      "ReportIssue": "Signaler un bug"
+      "ReportIssue": "Signaler un bug",
+      "Placeholder": "Saisir pour rechercher…",
+      "SignIn": "Se connecter",
+      "SignUp": "S’inscrire",
+      "LogOut": "Se déconnecter",
+      "MyProfile": "Mon profil",
+      "AdminZone": "Zone d’administration",
+      "Pages": "Pages"
     },
     "BottomNav": {
       "Label": "Sections de l’application",
@@ -2715,7 +2811,13 @@
     "Footer": {
       "Roadmap": "Feuille de route",
       "ReportIssue": "Signaler un bug",
-      "SupportNav": "Feuille de route et retours"
+      "SupportNav": "Feuille de route et retours",
+      "Collaborate": "Collaborer",
+      "Docs": "Documentation",
+      "Donate": "Faire un don",
+      "Blog": "Blog",
+      "MadeWith": "Réalisé avec",
+      "ForOrienteering": "pour la course d’orientation"
     }
   },
   "Sessions": {
@@ -2968,6 +3070,76 @@
     "UserAvatar": {
       "Label": "Avatar de {{name}}",
       "Image": "Photo de profil de {{name}}"
+    },
+    "DragDrop": {
+      "FileUpload": "Importer un fichier",
+      "ClickToUpload": "Cliquez pour importer",
+      "Delete": "Supprimer",
+      "OrdDragAndDrop": "ou glisser-déposer",
+      "SupportedFormats": "Format accepté :",
+      "Done": "Terminé",
+      "OrDragAndDrop": "ou glisser-déposer",
+      "Processing": "Traitement en cours…",
+      "Toast": {
+        "MaximumFiles": {
+          "Title": "Nombre maximal de fichiers",
+          "Description": "Vous ne pouvez importer que {{count}} fichiers"
+        },
+        "InvalidFileFormat": {
+          "Title": "Format de fichier non valide",
+          "Description": "Veuillez importer uniquement"
+        },
+        "Error": {
+          "DescriptionSingle": "Vous ne pouvez importer qu’un seul fichier à la fois",
+          "DescriptionPlural": "Vous ne pouvez importer que {{count}} fichiers à la fois"
+        },
+        "ProcessingError": "Erreur lors du traitement du fichier"
+      }
+    },
+    "LanguageSelector": {
+      "Title": "Langue",
+      "SelectLanguage": "Sélectionner une langue"
+    },
+    "EventSearchDialog": {
+      "Title": "Rechercher des événements",
+      "Placeholder": "Rechercher par nom, lieu, pays ou organisateur…",
+      "Hint": "Essayez de rechercher par nom d’événement, ville, pays ou organisateur",
+      "Searching": "Recherche d’événements…",
+      "Organizer": "Organisateur",
+      "Draft": "Brouillon",
+      "NoEventsFound": "Aucun événement trouvé pour « {{query}} »",
+      "NoEventsHint": "Essayez de rechercher par nom d’événement, lieu, pays ou organisateur",
+      "RecentEvents": "Événements récents :",
+      "StartTyping": "Commencez à saisir pour rechercher des événements",
+      "StartTypingHint": "Rechercher par nom d’événement, lieu, pays ou organisateur"
+    },
+    "SearchBox": {
+      "SearchResults": "Résultats de recherche"
     }
+  },
+  "Route": {
+    "Dashboard": "Tableau de bord",
+    "Events": "Événements",
+    "Finances": "Finances",
+    "Settings": "Paramètres",
+    "Transactions": "Transactions"
+  },
+  "Validations": {
+    "Required": "Champ obligatoire",
+    "Email": "Adresse e-mail invalide",
+    "PasswordsDontMatch": "Les mots de passe ne correspondent pas",
+    "EmailsContainNotEmail": "L’une des adresses e-mail saisies n’est pas valide",
+    "EmailsUnique": "Les adresses e-mail saisies doivent être uniques",
+    "EmailsMinMax": "Le nombre d’adresses e-mail doit être compris entre {{min}} et {{max}}",
+    "SelectRequired": "Sélectionnez une valeur",
+    "FileRequired": "Importer un fichier",
+    "NumberMin": "Saisissez un nombre supérieur à {{min}}",
+    "Date": "Date non valide",
+    "RegistrationNumber": "Le numéro de licence doit respecter le format CSOS valide (par ex. XXX0101)",
+    "Number": "La valeur saisie doit être un nombre",
+    "Time": "L’heure doit être saisie au format HH:MM:SS (par ex. 01:18:06)",
+    "TimeInZones": "La durée des zones ne doit pas dépasser la durée totale de l’activité",
+    "Latitude": "La latitude doit être comprise entre -90 et 90",
+    "Longitude": "La longitude doit être comprise entre -180 et 180"
   }
 }
