@@ -78,257 +78,626 @@
         "Closes": "Clôture",
         "Race": "Course",
         "Table": "Valeurs quotidiennes",
-        "Trend": "Tendance linéaire"
+        "Trend": "Analyse des anomalies"
       },
       "Anomalies": {
-        "Title": "Analyse des anomalies",
-        "Description": "Examiner les premiers temps intermédiaires et les départs suspects.",
-        "Explanation": "Les anomalies sont des pistes à examiner par le juge, pas des preuves de départ incorrect. Les résultats ne sont jamais modifiés automatiquement. Le départ initialement prévu n’est pas conservé séparément.",
-        "Method": "Fonctionnement de la détection",
-        "Rules": "Le premier temps intermédiaire nécessite un premier poste de parcours importé et au moins huit autres temps valides OK/Finished dans la même catégorie. Les temps signalés sont inférieurs à la moitié de la médiane, plus rapides d’au moins 30 secondes et inférieurs à la médiane moins trois écarts absolus médians. La grille de départ nécessite cinq horaires distincts, un écart le plus fréquent unique (au moins 10 secondes, trois occurrences) et au moins 80 % de concordance avec une phase unique, avec une tolérance d’une seconde. Seuls les départs StartList/WaveStart sont contrôlés. Parcours manquants, petits échantillons et grilles ambiguës sont ignorés. Les alertes de boîtier de départ nécessitent des observations actuelles attribuées ; leur absence n’exclut pas un poinçonnage de départ.",
-        "Affected": "Concurrents concernés",
-        "Type": "Type d’anomalie",
-        "Findings": "Anomalies",
-        "Coverage": "Couverture de l’analyse",
-        "CoverageExplanation": "La couverture suit les filtres de catégorie et de type ; la recherche ne filtre que les concurrents. Les nombres indiquent les concurrents évalués et le total de la catégorie. Le contrôle du boîtier de départ inclut seulement les concurrents avec des poinçonnages de départ enregistrés. Les contrôles ignorés ou partiels ne garantissent pas l’absence d’erreurs.",
-        "Status": "État",
-        "Evaluated": "Évalués",
-        "Total": "Total",
-        "NoIssues": "Aucune anomalie dans les données évaluées. Vérifiez aussi les contrôles ignorés.",
-        "NoData": "Aucun contrôle n’a pu être évalué avec les données disponibles. Consultez la couverture.",
-        "Control": "Poste",
-        "Split": "Premier temps intermédiaire",
-        "Median": "Médiane des autres",
-        "Difference": "Écart",
-        "References": "Concurrents de référence",
-        "Interval": "Intervalle",
-        "Phase": "Décalage de la grille",
-        "NearestStart": "Départ de grille le plus proche",
-        "ObservedStart": "Poinçonnages de départ observés",
-        "StartMode": "Mode de départ",
-        "StartTime": "Heure de départ",
-        "FAST_FIRST_SPLIT": "Premier temps inhabituellement rapide",
-        "OFF_START_GRID": "Départ hors de la grille de la catégorie",
-        "START_PUNCH": "Poinçonnage de départ observé",
-        "EVALUATED": "Évalué",
-        "UNSUPPORTED_MODE": "Non applicable à ce mode",
-        "NO_COURSE": "Parcours vérifié manquant",
-        "AMBIGUOUS_FIRST_CONTROL": "Premier poste ambigu",
-        "INSUFFICIENT_DATA": "Données insuffisantes",
-        "NO_RELIABLE_GRID": "Aucune grille de départ fiable",
-        "Loading": "Chargement du rapport d’anomalies…",
-        "Error": "Impossible de charger le rapport d’anomalies."
+        "Title": "Examiner les premiers temps intermédiaires et les départs suspects.",
+        "Description": "Les anomalies sont des pistes à examiner par le juge, pas des preuves de départ incorrect. Les résultats ne sont jamais modifiés automatiquement. Le départ initialement prévu n’est pas conservé séparément.",
+        "Explanation": "Fonctionnement de la détection",
+        "Method": "Le premier temps intermédiaire nécessite un premier poste de parcours importé et au moins huit autres temps valides OK/Terminé dans la même catégorie. Les temps signalés sont inférieurs à la moitié de la médiane, plus rapides d’au moins 30 secondes et inférieurs à la médiane moins trois écarts absolus médians. La grille de départ nécessite cinq horaires distincts, un écart le plus fréquent unique (au moins 10 secondes, trois occurrences) et au moins 80 % de concordance avec une phase unique, avec une tolérance d’une seconde. Seuls les départs Liste de départ / Départ en masse sont contrôlés. Les parcours manquants, petits échantillons et grilles ambiguës sont ignorés. Les alertes de boîtier de départ nécessitent des observations actuelles attribuées ; leur absence n’exclut pas un poinçonnage de départ.",
+        "Rules": "Concurrents concernés",
+        "Affected": "Type d’anomalie",
+        "Type": "Anomalies",
+        "Findings": "Couverture de l’analyse",
+        "Coverage": "La couverture suit les filtres de catégorie et de type ; la recherche ne filtre que les concurrents. Les valeurs indiquent les concurrents évalués sur le total de la catégorie. Le contrôle du boîtier de départ inclut seulement les concurrents avec des poinçonnages de départ enregistrés. Les contrôles ignorés ou partiels ne garantissent pas l’absence d’erreurs.",
+        "CoverageExplanation": "État",
+        "Status": "Évalués",
+        "Evaluated": "Total",
+        "Total": "Aucune anomalie dans les données évaluées. Vérifiez aussi les contrôles ignorés.",
+        "NoIssues": "Aucun contrôle n’a pu être évalué avec les données disponibles. Consultez la couverture.",
+        "NoData": "Poste",
+        "Control": "Premier temps intermédiaire",
+        "Split": "Médiane des autres",
+        "Median": "Écart",
+        "Difference": "Concurrents de référence",
+        "References": "Intervalle",
+        "Interval": "Décalage de la grille",
+        "Phase": "Départ de grille le plus proche",
+        "NearestStart": "Poinçonnages de départ observés",
+        "ObservedStart": "Mode de départ",
+        "StartMode": "Heure de départ",
+        "StartTime": "Premier temps inhabituellement rapide",
+        "FAST_FIRST_SPLIT": "Départ hors de la grille de la catégorie",
+        "OFF_START_GRID": "Poinçonnage de départ observé",
+        "START_PUNCH": "Évalué",
+        "EVALUATED": "Non applicable à ce mode",
+        "UNSUPPORTED_MODE": "Parcours vérifié manquant",
+        "NO_COURSE": "Premier poste ambigu",
+        "AMBIGUOUS_FIRST_CONTROL": "Données insuffisantes",
+        "INSUFFICIENT_DATA": "Aucune grille de départ fiable",
+        "NO_RELIABLE_GRID": "Chargement du rapport d’anomalies…",
+        "Loading": "Impossible de charger le rapport d’anomalies.",
+        "Error": "Zone d’administration"
       },
       "Devices": {
-        "Title": "Device status",
-        "Description": "Availability, battery, signal and outage history",
-        "Manage": "Manage devices",
-        "Refresh": "Refresh",
-        "MonitoringUntil": "Monitoring until",
-        "Loading": "Loading…",
-        "Stale": "Live connection unavailable or data stale; snapshots refresh every 30 seconds.",
-        "Error": "Unable to load device history",
-        "Name": "Name",
-        "Source": "Source",
-        "Interval": "Heartbeat interval (seconds)",
-        "Register": "Register device",
-        "TokenOnce": "Save this device token now. It is shown only once.",
-        "Dismiss": "Dismiss token",
-        "Hours": "Monitoring duration (hours, maximum 72)",
-        "Monitor": "Start monitoring",
-        "Check": "Code de l’unité de contrôle",
-        "Start": "Code de l’unité de départ",
-        "Finish": "Code de l’unité d’arrivée",
-        "Channel": "Meshtastic channel",
-        "PublicBroker": "The default public MQTT broker does not authenticate the sender of device messages.",
-        "StartReception": "Start YAROC reception",
-        "StopReception": "Stop reception",
-        "Empty": "No devices registered",
-        "Status": "Status",
-        "LastSeen": "Last heartbeat",
-        "Battery": "Battery",
-        "Gsm": "GSM RSRP / SNR",
-        "Lora": "LoRa RSSI / SNR",
-        "online": "Online",
-        "delayed": "Delayed",
-        "offline": "Offline",
-        "waiting": "Waiting for heartbeat",
-        "stopped": "Monitoring stopped",
-        "Rotate": "Rotate token",
-        "Revoke": "Revoke device",
-        "Position": "Last position",
-        "Range": "History range",
-        "Hour": "Last hour",
-        "Run": "Monitoring run",
-        "Custom": "Custom range",
-        "From": "From (browser timezone)",
-        "To": "To (browser timezone)",
-        "NoHistory": "No measurements in this interval",
-        "Heartbeats": "Heartbeats per minute",
-        "Outages": "Outage intervals",
-        "Unknown": "Monitoring unavailable",
-        "LastPunch": "Last punch",
-        "Broker": "MQTT broker profile",
-        "GsmRsrp": "GSM RSRP",
-        "GsmSnr": "GSM SNR",
-        "LoraRssi": "LoRa RSSI",
-        "LoraSnr": "LoRa SNR",
-        "RadioControls": "Radio control settings",
-        "SaveSettings": "Save YAROC configuration",
-        "SettingsTitle": "Devices and radio controls",
-        "RadioDevices": "Radio devices",
-        "Monitoring": "Monitoring",
-        "Upload": "Latest import",
-        "Upload_processing": "Processing import",
-        "Upload_completed": "Completed",
-        "Upload_skipped": "Unchanged",
-        "Upload_failed": "Import failed",
-        "OtherApp": "Other application",
-        "Session_starting": "Starting",
-        "Session_running": "Listening",
-        "Session_stopped": "Stopped",
-        "Session_error": "Reception error",
-        "NoOutages": "No outages recorded in the selected period.",
-        "Action_StateUnavailable": "Load the current reception state first.",
-        "Action_InvalidSettings": "Check the 1–72 hour duration, distinct unit codes from 1 to 65535 and the Meshtastic channel format.",
-        "Action_InvalidBroker": "Select an available MQTT broker profile.",
-        "Action_AlreadyRunning": "Reception is running or starting. Stop it before changing the configuration.",
-        "Action_NativeUnavailable": "YAROC is unavailable on the server. Reception cannot be started.",
-        "Action_NoRadioDevices": "Register at least one active YAROC or Meshtastic unit first.",
-        "Action_InvalidRadioDevice": "Check the registered radio unit configuration.",
-        "Action_InvalidTimezone": "The event needs a valid timezone.",
-        "Action_TimezoneTransition": "The reception window cannot span a daylight-saving offset change.",
-        "ConfigurationUnchanged": "There are no unsaved configuration changes.",
-        "InvalidDevice": "Check the unit name, type, MAC address and heartbeat interval.",
-        "InvalidInterval": "The interval must be a whole number from 5 to 3600 seconds.",
-        "CustomValue": "Valeur personnalisée",
-        "Recommended": "Recommandé",
-        "OptionalName": "Nom (facultatif)",
-        "AutomaticName": "Nom généré à partir de l’identifiant",
-        "RegistrationHelp": "Choisissez le type d’unité et collez son identifiant. Si le nom est vide, OFeed le générera à partir de l’identifiant.",
-        "YarocMacHelp": "12 caractères hexadécimaux. Les deux-points, tirets et espaces sont acceptés.",
-        "MeshtasticMacHelp": "8 caractères hexadécimaux. Vous pouvez coller l’identifiant du nœud avec son préfixe !.",
-        "InvalidYarocMac": "Saisissez une adresse YAROC de exactement 12 caractères hexadécimaux.",
-        "InvalidMeshtasticMac": "Saisissez un identifiant de nœud Meshtastic de exactement 8 caractères hexadécimaux.",
-        "AdvancedDevice": "Avancé : détection de disponibilité",
-        "IntervalHelp": "Délai attendu entre les messages d’état. Il détermine la détection de disponibilité, sans modifier la fréquence d’envoi de l’unité. Utilisez l’intervalle configuré sur l’unité.",
-        "RadioTokenHelp": "La réception radio utilise l’adresse MAC de l’appareil et ne nécessite pas de jeton.",
-        "OptionalToken": "Jeton facultatif pour les messages d’état externes",
-        "MonitoringHelp": "Surveillez la disponibilité et l’historique sans recevoir de pointages radio. La réception YAROC active aussi la surveillance pour la même durée.",
-        "ReceptionHelp": "Recevez les pointages radio des unités enregistrées. Les heures utilisent le fuseau de l’événement indiqué ci-dessus. La réception s’arrête automatiquement après la durée choisie.",
-        "ReceptionHours": "Durée de réception (heures, maximum 72)",
-        "CodesHelp": "Saisissez les codes programmés dans les stations de contrôle, de départ et d’arrivée. Les valeurs initiales sont des suggestions ; vérifiez-les sur les stations. Chaque code doit être différent.",
-        "ChannelHelp": "Pour la batterie et l’état, saisissez le nom du canal principal des unités Meshtastic. Laissez vide pour recevoir uniquement les pointages.",
-        "AdvancedReception": "Avancé : connexion MQTT",
-        "DefaultBroker": "Par défaut — broker.emqx.io",
-        "UnitType": "Type d’appareil",
-        "SystemDevice": "Appareil système",
-        "PreviouslyAssigned": "Anciennement affecté",
-        "SystemDevices": "Appareils système",
-        "SystemDevicesHelp": "Affectés automatiquement par un administrateur. Configuration et collecte sont gérées dans la zone d’administration.",
-        "SystemCollection": "Collecte système",
-        "OwnReception": "Réception de vos radios"
+        "Title": "Navigation",
+        "Description": "Tableau de bord",
+        "Manage": "Utilisateurs",
+        "Refresh": "Événements",
+        "MonitoringUntil": "Messages système",
+        "Loading": "Classement tchèque",
+        "Stale": "Retour au site",
+        "Error": "Inscriptions",
+        "Name": "Vue d’ensemble de l’administration",
+        "Source": "Un espace centralisé permettant aux administrateurs de consulter rapidement les utilisateurs, les événements et les activités de publication.",
+        "Interval": "Impossible de charger les données d’administration",
+        "Register": "Activité mensuelle",
+        "TokenOnce": "Nouveaux utilisateurs et événements créés au cours des six derniers mois.",
+        "Dismiss": "Utilisateurs créés",
+        "Hours": "Événements créés",
+        "Monitor": "Derniers utilisateurs",
+        "Check": "Comptes récemment créés dans l’application.",
+        "Start": "Derniers événements",
+        "Finish": "Événements les plus récemment enregistrés dans OFeed.",
+        "Channel": "Nombre total d’utilisateurs",
+        "PublicBroker": "{{count}} comptes sont actifs",
+        "StartReception": "Nombre total d’événements",
+        "StopReception": "{{count}} événements sont publiés",
+        "Empty": "Événements de classement",
+        "Status": "{{count}} événements à venir sont programmés",
+        "LastSeen": "Administrateurs",
+        "Battery": "Utilisateurs ayant accès à la zone d’administration",
+        "Gsm": "Utilisateurs",
+        "Lora": "Les {{count}} derniers utilisateurs inscrits, avec leur rôle dans l’application et leur statut d’activation.",
+        "online": "Activer",
+        "delayed": "Désactiver",
+        "offline": "Supprimer",
+        "waiting": "Actions",
+        "stopped": "Renvoyer l’e-mail de vérification",
+        "Rotate": "Activer le compte utilisateur",
+        "Revoke": "Cette action rétablit l’accès de {{name}} à son compte.",
+        "Position": "Désactiver le compte utilisateur",
+        "Range": "Cette action bloque l’accès de {{name}} à son compte.",
+        "Hour": "Supprimer le compte utilisateur",
+        "Run": "Cette action supprime définitivement le compte de {{name}}, y compris les identifiants d’accès associés. Cette opération est irréversible.",
+        "Custom": "Compte activé",
+        "From": "Compte désactivé",
+        "To": "Compte supprimé",
+        "NoHistory": "Le statut du compte de {{name}} a été mis à jour.",
+        "Heartbeats": "Le compte de {{name}} a été supprimé.",
+        "Outages": "Échec de l’activation du compte",
+        "Unknown": "Échec de la désactivation du compte",
+        "LastPunch": "Échec de la suppression du compte",
+        "Broker": "Une erreur inattendue s’est produite.",
+        "GsmRsrp": "E-mail de vérification envoyé",
+        "GsmSnr": "Un e-mail de vérification a été envoyé à {{name}}.",
+        "LoraRssi": "Échec de l’envoi de l’e-mail de vérification",
+        "LoraSnr": "Événements de {{name}}",
+        "RadioControls": "Événements créés par cet utilisateur.",
+        "SaveSettings": "Cet utilisateur n'a encore créé aucun événement.",
+        "SettingsTitle": "Événements",
+        "RadioDevices": "Les {{count}} derniers événements avec leur organisateur, leur discipline et leur statut de publication.",
+        "Monitoring": "Messages système",
+        "Upload": "Gérez les annonces de la page d’accueil, les avis de maintenance et les autres communications destinées à l’ensemble de la plateforme. {{count}} messages sont actuellement enregistrés.",
+        "Upload_processing": "Ajouter un message",
+        "Upload_completed": "Créer un message",
+        "Upload_skipped": "Enregistrer les modifications",
+        "Upload_failed": "Modifier",
+        "OtherApp": "Publier",
+        "Session_starting": "Dépublier",
+        "Session_running": "Supprimer",
+        "Session_stopped": "Annuler",
+        "Session_error": "Titre",
+        "NoOutages": "Message",
+        "Action_StateUnavailable": "Niveau de gravité",
+        "Action_InvalidSettings": "Date d’expiration",
+        "Action_InvalidBroker": "Laissez ce champ vide si le message doit rester actif jusqu’à sa dépublication ou sa suppression manuelle.",
+        "Action_AlreadyRunning": "Publié",
+        "Action_NativeUnavailable": "Si cette option est désactivée, le message est enregistré comme brouillon et n’apparaît pas sur la page d’accueil.",
+        "Action_NoRadioDevices": "Ajouter un message système",
+        "Action_InvalidRadioDevice": "Créer un nouveau message pour la page d’accueil publique. Vous pouvez l’enregistrer comme brouillon ou le publier immédiatement.",
+        "Action_InvalidTimezone": "Modifier le message système",
+        "Action_TimezoneTransition": "Mettre à jour le contenu, la période d’affichage et la visibilité du message.",
+        "ConfigurationUnchanged": "Message sans titre",
+        "InvalidDevice": "Brouillon",
+        "InvalidInterval": "Publié",
+        "CustomValue": "Expiré",
+        "Recommended": "Information",
+        "OptionalName": "Avertissement",
+        "AutomaticName": "Erreur",
+        "RegistrationHelp": "Succès",
+        "YarocMacHelp": "Titre et message",
+        "MeshtasticMacHelp": "Publié le",
+        "InvalidYarocMac": "Supprimer le message système",
+        "InvalidMeshtasticMac": "Cette action supprime définitivement {{name}}. Cette opération est irréversible.",
+        "AdvancedDevice": "Message système créé",
+        "IntervalHelp": "Le message a bien été enregistré.",
+        "RadioTokenHelp": "Message système mis à jour",
+        "OptionalToken": "Les modifications du message ont bien été enregistrées.",
+        "MonitoringHelp": "Message système supprimé",
+        "ReceptionHelp": "{{name}} a été supprimé.",
+        "ReceptionHours": "Message système publié",
+        "CodesHelp": "Message système dépublié",
+        "ChannelHelp": "La visibilité de {{name}} a été mise à jour.",
+        "AdvancedReception": "Échec de l’opération sur le message système",
+        "DefaultBroker": "Message incomplet",
+        "UnitType": "Saisissez le contenu du message avant de l’enregistrer.",
+        "SystemDevice": "Une erreur inattendue s’est produite.",
+        "PreviouslyAssigned": "Données de classement tchèque",
+        "SystemDevices": "Outils d’administration pour les instantanés mensuels du classement tchèque, les résultats des événements de classement synchronisés depuis ORIS et les opérations de synchronisation forcée.",
+        "SystemDevicesHelp": "Impossible de charger les données du classement tchèque",
+        "SystemCollection": "Jeux de données des instantanés",
+        "OwnReception": "Fichiers CSV mensuels importés, regroupés par type et par catégorie."
       }
     },
     "Auth": {
       "VerifyEmailPage": {
-        "Verifying": "Vérification de votre e-mail",
-        "VerifyingDescription": "Veuillez patienter pendant la vérification de votre adresse e-mail.",
-        "Verified": "E-mail vérifié",
-        "VerifiedDescription": "Votre adresse e-mail a été vérifiée.",
-        "ContinueDescription": "Connectez-vous pour continuer sur OFeed.",
-        "ContinueToApp": "Continuer vers OFeed",
-        "AlreadyVerified": "Déjà vérifié",
-        "AlreadyVerifiedDescription": "Votre adresse e-mail est déjà vérifiée.",
-        "TokenExpired": "Lien expiré",
-        "TokenExpiredDescription": "Le lien de vérification a expiré. Veuillez en demander un nouveau depuis votre profil.",
-        "Failed": "Échec de la vérification",
-        "FailedDescription": "Le lien de vérification est invalide. Veuillez en demander un nouveau depuis votre profil.",
-        "BackToSignIn": "Retour à la connexion"
+        "Verifying": "Changement de catégorie",
+        "VerifyingDescription": "Coureur créé",
+        "Verified": "Modification du prénom",
+        "VerifiedDescription": "Modification du nom",
+        "ContinueDescription": "Modification du numéro de dossard",
+        "ContinueToApp": "Modification de la nationalité",
+        "AlreadyVerified": "Modification du numéro de licence",
+        "AlreadyVerifiedDescription": "Modification de la licence",
+        "TokenExpired": "Modification du classement",
+        "TokenExpiredDescription": "Modification de la moyenne des points de classement",
+        "Failed": "Modification des points de classement",
+        "FailedDescription": "Modification de la valeur de référence du classement",
+        "BackToSignIn": "Modification de l’organisation"
       },
       "Eyebrow": {
-        "SignIn": "Connexion",
-        "SignUp": "Inscription",
-        "PasswordReset": "Réinitialisation du mot de passe",
-        "VerifyEmail": "Vérification de l’e-mail",
-        "Sso": "Connexion externe"
+        "SignIn": "{{count}}",
+        "SignUp": "Page {{page}} sur {{total}}",
+        "PasswordReset": "Page précédente",
+        "VerifyEmail": "Page suivante",
+        "Sso": "ID"
       },
       "SignUpPage": {
-        "AccountCreated": "Compte créé",
-        "SignInToContinue": "Connectez-vous pour continuer."
+        "AccountCreated": "{{count}} sélectionné(s)",
+        "SignInToContinue": "Effacer la sélection",
+        "AlreadyHaveAnAccount": "Filtrer par valeur précédente",
+        "CreateAccount": "Filtrer par nouvelle valeur",
+        "CreatingAccount": "Sélectionner l’origine"
+      },
+      "User": {
+        "Firstname": "Filtres actifs :",
+        "Lastname": "Filtres prédéfinis",
+        "Club": "Charger les données",
+        "Email": "Exporter au format CSV",
+        "Password": "Exporter au format PDF",
+        "Placeholder": {
+          "Firstname": "Effacer les filtres",
+          "Lastname": "Afficher les éléments traités",
+          "Club": "Masquer les éléments traités",
+          "Email": "Modifications de puce",
+          "Password": "Modifications de note",
+          "NewPassword": "Départs tardifs",
+          "PasswordConfirmation": "Non-partant"
+        }
+      },
+      "SignInUpPage": {
+        "Login": "Tous les enregistrements",
+        "DontHaveAnAccount": "ID du filtre",
+        "CreateAnAccount": "Sélectionner une plage",
+        "EnterYourInformation": "De",
+        "EnterYourEmailToSignIn": "À",
+        "ClickConsent": "Heure de départ",
+        "TermsOfService": "Heure d’arrivée",
+        "PrivacyPolicy": "Sélectionner un type",
+        "SignUp": "Filtrer par ID du coureur",
+        "SignInWithEmail": "Filtrer par nom",
+        "WelcomeBack": "Filtrer par prénom"
+      },
+      "RequestPasswordResetPage": {
+        "ForgottenPassword": "Modification du nom abrégé",
+        "EnterYourEmail": "Modification de la puce SI",
+        "ResetPassword": "Modification de l’heure de départ",
+        "SendResetLink": "Modification de l’heure d’arrivée",
+        "Sending": "Modification du temps",
+        "BackToSignIn": "Modification de l’équipe",
+        "CheckYourEmail": "Modification du relais",
+        "PasswordResetLinkSent": "Modification du statut"
+      },
+      "PasswordResetEmailSentPage": {
+        "CheckYourEmail": "Modification du départ tardif",
+        "PasswordResetInstructions1": "Modification de la note",
+        "PasswordResetInstructions2": "Modification de l’identifiant externe",
+        "PasswordResetInstructions3": "Poinçonnage enregistré"
+      },
+      "PasswordResetPage": {
+        "EnterYourNewPassword": "Départ",
+        "ResetYourPassword": "Secrétariat",
+        "NewPassword": "Arrivée",
+        "ResettingPassword": "Informatique",
+        "ResetPassword": "Lignes par page"
       }
     },
     "Admin": {
       "Users": {
         "EventsDialog": {
-          "Title": "Événements de {{name}}",
-          "Description": "Événements créés par cet utilisateur.",
-          "Empty": "Cet utilisateur n'a encore créé aucun événement."
+          "Title": "Place",
+          "Description": "Numéro de licence",
+          "Empty": "Points"
+        },
+        "Title": "Synchronisé le",
+        "Description": "Actions",
+        "Actions": {
+          "Activate": "Importer un instantané du classement tchèque",
+          "Deactivate": "Importez un instantané mensuel ORIS pour le type de classement et la catégorie sélectionnés. Pour calculer le classement d’un événement, le système recherche toujours l’instantané du mois précédant la date de l’événement. S’il est absent, il utilise le dernier instantané disponible antérieur.",
+          "Delete": "Type de classement",
+          "Menu": "Catégorie",
+          "RequestVerification": "Valable pour le mois de"
+        },
+        "Confirm": {
+          "ActivateTitle": "Fichier CSV ou TXT",
+          "ActivateDescription": "Indiquez si vous importez un instantané du classement tchèque en forêt ou en sprint.",
+          "DeactivateTitle": "M = hommes (H20/H21), F = femmes (D20/D21). Importez chaque variante séparément.",
+          "DeactivateDescription": "Indiquez le mois de validité de l’instantané, et non le mois de son importation. Par exemple, un événement en avril 2026 utilise normalement l’instantané 2026-03. Si celui-ci est absent, le système utilise le dernier instantané antérieur disponible à la date de l’événement.",
+          "DeleteTitle": "Importez un export ORIS au format CSV ou TXT, à condition que son contenu soit constitué de données CSV séparées par des points-virgules.",
+          "DeleteDescription": "Importation de l’instantané incomplète"
+        },
+        "Toast": {
+          "ActivateSuccessTitle": "Sélectionnez un fichier CSV ou TXT avant de lancer l’importation.",
+          "DeactivateSuccessTitle": "Forcer la synchronisation ORIS",
+          "DeleteSuccessTitle": "Récupérer auprès d’ORIS les jeux de données officiels des résultats du classement tchèque pour le périmètre sélectionné.",
+          "StatusSuccessDescription": "Périmètre",
+          "DeleteSuccessDescription": "Forêt et sprint",
+          "ActivateErrorTitle": "Forêt uniquement",
+          "DeactivateErrorTitle": "Sprint uniquement",
+          "DeleteErrorTitle": "Détail de l’instantané",
+          "UnknownError": "{{rankingType}} / {{rankingCategory}} pour {{month}}. Affichage de {{count}} lignes enregistrées.",
+          "RequestVerificationSuccessTitle": "Détail des résultats d’événement synchronisés",
+          "RequestVerificationSuccessDescription": "{{event}} · {{rankingType}} / {{rankingCategory}}. Affichage de {{count}} lignes enregistrées.",
+          "RequestVerificationErrorTitle": "Chargement du détail du jeu de données…"
         }
       },
       "Table": {
         "Filters": {
-          "NamePlaceholder": "Filtrer par nom",
-          "EmailPlaceholder": "Filtrer par e-mail",
-          "OrganizerPlaceholder": "Filtrer par organisateur",
-          "OwnerPlaceholder": "Filtrer par propriétaire",
-          "OrganizationPlaceholder": "Filtrer par organisation",
-          "DisciplinePlaceholder": "Sélectionner une discipline",
-          "PublishedPlaceholder": "Sélectionner le statut de publication",
-          "RankingPlaceholder": "Sélectionner le classement",
-          "RolePlaceholder": "Sélectionner un rôle",
-          "StatusPlaceholder": "Sélectionner un statut",
-          "EmailVerifiedPlaceholder": "Sélectionner le statut de vérification"
-        }
+          "NamePlaceholder": "Modifier l’événement",
+          "EmailPlaceholder": "Modifier les informations d’un événement existant",
+          "OrganizerPlaceholder": "Créer un événement",
+          "OwnerPlaceholder": "Remplissez le formulaire pour créer un événement",
+          "OrganizationPlaceholder": "Supprimer l’événement",
+          "DisciplinePlaceholder": "Sélectionner une catégorie",
+          "PublishedPlaceholder": "Nom",
+          "RankingPlaceholder": "Organisateur",
+          "RolePlaceholder": "Date",
+          "StatusPlaceholder": "Heure de départ",
+          "EmailVerifiedPlaceholder": "Lieu"
+        },
+        "Empty": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation de votre mot de passe",
+        "Event": "Réinitialiser le mot de passe",
+        "Date": "Envoyer le lien de réinitialisation",
+        "Organizer": "Envoi en cours…",
+        "Owner": "Retour à la connexion",
+        "Published": "Consultez votre messagerie",
+        "Ranking": "Lien de réinitialisation du mot de passe envoyé",
+        "Name": "Consultez votre messagerie",
+        "Email": "Si cette adresse e-mail est associée à un compte, vous recevrez prochainement un lien de réinitialisation du mot de passe. Consultez votre boîte de réception et suivez les instructions.",
+        "EmailVerified": "Si vous ne voyez pas cet e-mail, vérifiez votre dossier de courriers indésirables.",
+        "Role": "Si vous n’avez pas demandé la réinitialisation de votre mot de passe, vous pouvez ignorer cet e-mail.",
+        "Status": "Saisissez un nouveau mot de passe",
+        "Organization": "Réinitialiser votre mot de passe",
+        "CreatedAt": "Nouveau mot de passe",
+        "UpdatedAt": "Réinitialisation du mot de passe…",
+        "ExpiresAt": "Réinitialiser le mot de passe",
+        "Severity": "Vue d’ensemble des événements",
+        "Active": "Liste des coureurs",
+        "Inactive": "Mes événements",
+        "Actions": "Vue d’ensemble de tous les événements que vous avez créés",
+        "Yes": "Aucun coureur trouvé pour la catégorie sélectionnée.",
+        "No": "Catégories",
+        "Discipline": "Organisé par"
       },
       "SystemDevices": {
-        "Title": "Appareils système",
-        "Description": "Unités radio partagées, gérées par les administrateurs de l’application.",
-        "Workflow": "Choisissez un événement, affectez les unités puis démarrez la collecte commune. Arrêtez la collecte avant de modifier les affectations ou les appareils.",
-        "EventCollection": "Collecte de l’événement",
-        "SearchEvents": "Rechercher un événement par nom ou identifiant",
-        "Event": "Événement",
-        "SelectEvent": "Choisir un événement",
-        "AssignedCount": "Appareils affectés",
-        "StartCollection": "Démarrer la collecte système",
-        "StopCollection": "Arrêter la collecte système",
-        "AddDevice": "Ajouter un appareil système",
-        "SearchDevices": "Rechercher un appareil ou événement",
-        "Filter": "Afficher les appareils",
-        "all": "Tous",
-        "assigned": "Affectés",
-        "unassigned": "Non affectés",
-        "archived": "Archivés",
-        "Empty": "Aucun appareil correspondant.",
-        "Edit": "Modifier l’appareil",
-        "Assign": "Affecter à l’événement choisi",
-        "Unassign": "Désaffecter",
-        "Restore": "Restaurer",
-        "Archive": "Archiver",
-        "SaveDevice": "Enregistrer l’appareil",
-        "DeviceHelp": "Configurez la connexion de l’unité. Son identifiant est réservé sur toute la plateforme.",
-        "Error": "Impossible de terminer l’opération."
+        "Title": "Afficher {{next}} de plus ({{shown}} sur {{total}})",
+        "Description": "relais {{leg}}",
+        "Workflow": "Classement général de l’équipe après le relais {{leg}}",
+        "EventCollection": "Heure d’arrivée inconnue – affichage de l’heure de réception du résultat dans OFeed",
+        "SearchEvents": "Arrivée",
+        "Event": "Nom",
+        "SelectEvent": "Catégorie",
+        "AssignedCount": "#",
+        "StartCollection": "Club",
+        "StopCollection": "Temps",
+        "AddDevice": "Statut",
+        "SearchDevices": "Cette application est une version de démonstration",
+        "Filter": "L’application OFeed est une version de démonstration. Si vous rencontrez un problème, veuillez le signaler dans les issues GitHub. Merci.",
+        "all": "Données de l’événement indisponibles",
+        "assigned": "Aucune donnée n’est actuellement disponible pour la vue {{view}}. Veuillez réessayer ultérieurement ou contacter l’organisateur de l’événement pour plus d’informations.",
+        "unassigned": "résultats",
+        "archived": "temps intermédiaires",
+        "Empty": "clubs",
+        "Edit": "Rapport des modifications",
+        "Assign": "Vue d’ensemble des changements de statut et de puce",
+        "Unassign": "Modifications pour {{name}} (ID {{id}})",
+        "Restore": "Toutes les modifications concernant le coureur sélectionné pour cet événement.",
+        "Archive": "Aucune modification trouvée pour ce coureur.",
+        "SaveDevice": "Actualisation automatique : {{seconds}} s",
+        "DeviceHelp": "Dernière mise à jour : {{time}}",
+        "Error": "-"
       },
       "Common": {
-        "ToggleSidebar": "Afficher ou masquer la barre latérale"
+        "ToggleSidebar": "Jeux de données des événements synchronisés",
+        "Zone": "Lignes des instantanés",
+        "Navigation": "Nombre total de lignes de classement actuellement enregistrées à partir des fichiers CSV importés."
+      },
+      "Navigation": {
+        "Dashboard": "Résultats des événements de classement synchronisés depuis ORIS, regroupés par événement, type de classement et catégorie.",
+        "Users": "Lignes des événements synchronisés",
+        "Events": "Nombre total de résultats individuels d’événements ORIS actuellement disponibles.",
+        "SystemMessages": "Forcer la synchronisation ORIS",
+        "CzechRanking": "Importer un instantané",
+        "BackToSite": "Effacer tous les instantanés",
+        "Registrations": "Effacer tous les résultats synchronisés"
+      },
+      "Dashboard": {
+        "Title": "Afficher les données",
+        "Description": "Effacer",
+        "ErrorTitle": "Annuler",
+        "ChartTitle": "Importation…",
+        "ChartDescription": "Synchronisation…",
+        "ChartUsersSeries": "Ouvrir l’événement",
+        "ChartEventsSeries": "Instantanés",
+        "RecentUsersTitle": "Résultats des événements synchronisés",
+        "RecentUsersDescription": "Valable pour le mois de",
+        "RecentEventsTitle": "Type de classement",
+        "RecentEventsDescription": "Catégorie",
+        "Cards": {
+          "TotalUsers": "Lignes",
+          "ActiveUsersDetail": "Leader",
+          "TotalEvents": "Mis à jour",
+          "PublishedEventsDetail": "Actions",
+          "RankingEvents": "Événement",
+          "UpcomingEventsDetail": "Type de classement",
+          "AdminUsers": "Catégorie",
+          "AdminUsersHint": "Lignes"
+        }
+      },
+      "Events": {
+        "Title": "Indice de classement",
+        "Description": "Catégorie"
+      },
+      "SystemMessages": {
+        "Title": "Temps",
+        "Description": "Valeur de référence",
+        "Actions": {
+          "Add": "Effacer les instantanés du classement tchèque",
+          "Create": "Tous les instantanés mensuels importés du classement tchèque seront supprimés de la base de données.",
+          "Save": "Le jeu de données sélectionné de l’instantané du classement tchèque sera supprimé de la base de données.",
+          "Edit": "Effacer les résultats synchronisés du classement tchèque",
+          "Publish": "Tous les résultats d’événements du classement tchèque synchronisés depuis ORIS seront supprimés de la base de données.",
+          "Unpublish": "Le jeu de données sélectionné des résultats d’événement synchronisés du classement tchèque sera supprimé de la base de données.",
+          "Delete": "Instantané importé",
+          "Cancel": "{{count}} lignes ont été importées avec succès."
+        },
+        "Fields": {
+          "Title": "Échec de l’importation de l’instantané",
+          "Message": "Synchronisation ORIS terminée",
+          "Severity": "{{count}} jeux de données d’événements ont été synchronisés.",
+          "ExpiresAt": "Échec de la synchronisation ORIS",
+          "ExpiresAtHelp": "Instantanés effacés",
+          "Published": "Échec de la suppression des instantanés",
+          "PublishedHelp": "Résultats synchronisés effacés"
+        },
+        "Dialog": {
+          "CreateTitle": "Échec de la suppression des résultats synchronisés",
+          "CreateDescription": "{{count}} lignes ont été supprimées.",
+          "EditTitle": "Une erreur inconnue s’est produite.",
+          "EditDescription": "Aucun enregistrement disponible.",
+          "Untitled": "Nom"
+        },
+        "Status": {
+          "Draft": "Date",
+          "Published": "Organisateur",
+          "Expired": "Propriétaire"
+        },
+        "Severity": {
+          "INFO": "Publié",
+          "WARNING": "Classement",
+          "ERROR": "Nom",
+          "SUCCESS": "E-mail"
+        },
+        "Table": {
+          "TitleMessage": "Vérifié",
+          "PublishedAt": "Rôle"
+        },
+        "Confirm": {
+          "DeleteTitle": "Statut",
+          "DeleteDescription": "Organisation"
+        },
+        "Toast": {
+          "CreateSuccessTitle": "Créé le",
+          "CreateSuccessDescription": "Mis à jour le",
+          "UpdateSuccessTitle": "Date d’expiration",
+          "UpdateSuccessDescription": "Niveau de gravité",
+          "DeleteSuccessTitle": "Actif",
+          "DeleteSuccessDescription": "Inactif",
+          "PublishSuccessTitle": "Actions",
+          "UnpublishSuccessTitle": "Oui",
+          "StatusSuccessDescription": "Non",
+          "ActionErrorTitle": "Discipline",
+          "ValidationErrorTitle": "Filtrer par nom",
+          "MessageRequired": "Filtrer par e-mail",
+          "UnknownError": "Filtrer par organisateur"
+        }
+      },
+      "CzechRanking": {
+        "Title": "Filtrer par propriétaire",
+        "Description": "Filtrer par organisation",
+        "ErrorTitle": "Sélectionner une discipline",
+        "Cards": {
+          "SnapshotDatasets": "Sélectionner le statut de publication",
+          "SnapshotDatasetsHint": "Sélectionner le classement",
+          "SnapshotEntries": "Sélectionner un rôle",
+          "SnapshotEntriesHint": "Sélectionner un statut",
+          "EventDatasets": "Sélectionner le statut de vérification",
+          "EventDatasetsHint": "Inscriptions et clubs",
+          "EventResults": "Vue d’ensemble des inscriptions des coureurs et des clubs importés depuis les systèmes fédéraux externes (ORIS).",
+          "EventResultsHint": "Inscriptions"
+        },
+        "Actions": {
+          "ForceSync": "Clubs",
+          "UploadSnapshot": "Dernière synchronisation réussie : {{date}}",
+          "ClearAllSnapshots": "Jamais synchronisé",
+          "ClearAllEventResults": "{{count}} enregistrements",
+          "ViewData": "Échec de la dernière synchronisation",
+          "Clear": "Rechercher par numéro de licence, prénom ou nom…",
+          "Cancel": "Rechercher par nom ou abréviation du club…",
+          "Uploading": "En attente",
+          "Syncing": "Succès",
+          "OpenEvent": "Erreur"
+        },
+        "Tabs": {
+          "Snapshots": "Inscriptions",
+          "EventResults": "Clubs"
+        },
+        "SnapshotTable": {
+          "ValidForMonth": "Numéro de licence",
+          "Type": "Nom",
+          "Category": "Club",
+          "Entries": "Année de naissance",
+          "Leader": "Source",
+          "UpdatedAt": "Synchronisé le",
+          "Actions": "Nom"
+        },
+        "EventResultsTable": {
+          "Event": "Abréviation",
+          "Type": "Forcer la synchronisation",
+          "Category": "Annuler",
+          "Results": "Synchronisation…",
+          "SyncedAt": "Forcer la synchronisation des inscriptions depuis ORIS",
+          "Actions": "Récupérer immédiatement le cache des inscriptions et des clubs depuis ORIS, indépendamment du calendrier habituel d’actualisation."
+        },
+        "UploadDialog": {
+          "Title": "Périmètre",
+          "Description": "Inscriptions et clubs",
+          "RankingType": "Inscriptions uniquement",
+          "RankingCategory": "Clubs uniquement",
+          "ValidForMonth": "Synchronisation terminée",
+          "File": "{{registrations}} inscriptions et {{clubs}} clubs synchronisés.",
+          "Help": {
+            "RankingType": "Échec de la synchronisation",
+            "RankingCategory": "Une erreur inconnue s’est produite.",
+            "ValidForMonth": "Prénom",
+            "File": "Nom"
+          },
+          "ValidationTitle": "Club",
+          "MissingFile": "E-mail"
+        },
+        "SyncDialog": {
+          "Title": "Mot de passe",
+          "Description": "Jean",
+          "Scope": "Dupont",
+          "ScopeAll": "Mon club",
+          "ScopeForest": "jean.dupont@example.com",
+          "ScopeSprint": "Votre mot de passe"
+        },
+        "Detail": {
+          "SnapshotTitle": "Votre nouveau mot de passe",
+          "SnapshotDescription": "Confirmation du mot de passe",
+          "EventResultsTitle": "Connexion",
+          "EventResultsDescription": "Vous n’avez pas de compte ?",
+          "Loading": "Créer un compte",
+          "Place": "Saisissez vos informations ci-dessous pour créer votre compte",
+          "Registration": "Saisissez votre adresse e-mail pour vous connecter à votre compte",
+          "Points": "En cliquant sur Continuer, vous acceptez nos",
+          "RankIndex": "Conditions d’utilisation",
+          "Class": "Politique de confidentialité",
+          "Time": "S’inscrire",
+          "ReferenceValue": "Se connecter avec une adresse e-mail"
+        },
+        "Confirm": {
+          "ClearSnapshotsTitle": "Heureux de vous revoir",
+          "ClearAllSnapshotsDescription": "Vous avez déjà un compte ?",
+          "ClearSnapshotDescription": "Créer un compte",
+          "ClearEventResultsTitle": "Création du compte…",
+          "ClearAllEventResultsDescription": "Vérification de votre e-mail",
+          "ClearEventResultsDescription": "Veuillez patienter pendant la vérification de votre adresse e-mail."
+        },
+        "Toast": {
+          "UploadSuccessTitle": "E-mail vérifié",
+          "UploadSuccessDescription": "Votre adresse e-mail a été vérifiée.",
+          "UploadErrorTitle": "Connectez-vous pour continuer sur OFeed.",
+          "SyncSuccessTitle": "Continuer vers OFeed",
+          "SyncSuccessDescription": "Déjà vérifié",
+          "SyncErrorTitle": "Votre adresse e-mail est déjà vérifiée.",
+          "ClearSnapshotsSuccessTitle": "Lien expiré",
+          "ClearSnapshotsErrorTitle": "Le lien de vérification a expiré. Veuillez en demander un nouveau depuis votre profil.",
+          "ClearEventResultsSuccessTitle": "Échec de la vérification",
+          "ClearEventResultsErrorTitle": "Le lien de vérification est invalide. Veuillez en demander un nouveau depuis votre profil.",
+          "ClearSuccessDescription": "Retour à la connexion",
+          "UnknownError": "Mot de passe oublié"
+        }
+      },
+      "Registrations": {
+        "Title": "Visibilité",
+        "Description": "Actions",
+        "RegistrationsCard": "Format",
+        "ClubsCard": "Statut",
+        "LastSuccess": "Sport",
+        "NeverSynced": "Pays",
+        "RecordCount": "Inscriptions",
+        "SyncErrorTitle": "Coureurs",
+        "SearchPlaceholder": "Tous",
+        "ClubSearchPlaceholder": "Vue d’ensemble",
+        "Status": {
+          "PENDING": "Aujourd’hui",
+          "SUCCESS": "En cours",
+          "ERROR": "Récent"
+        },
+        "Tabs": {
+          "Registrations": "Passés",
+          "Clubs": "À venir"
+        },
+        "Table": {
+          "Registration": "Résultats",
+          "Name": "Temps intermédiaires",
+          "Organisation": "Détail",
+          "BirthYear": "Informations",
+          "Source": "Puces",
+          "SyncedAt": "Liste",
+          "ClubName": "Carte",
+          "ClubAbbr": "Chat"
+        },
+        "Actions": {
+          "ForceSync": "Club",
+          "Cancel": "En direct",
+          "Syncing": "Inscriptions"
+        },
+        "SyncDialog": {
+          "Title": "Aucun événement aujourd’hui",
+          "Description": "Aucun événement à venir au cours des 14 prochains jours",
+          "Scope": "Aucun événement récent",
+          "ScopeAll": "Tout afficher",
+          "ScopeRegistrations": "Suivi en direct",
+          "ScopeClubs": "Les mises à jour en temps réel apparaîtront ici pendant la course"
+        },
+        "Toast": {
+          "SyncSuccessTitle": "Impossible de charger le suivi en direct",
+          "SyncSuccessDescription": "Rechercher par nom, club ou licence (ex. KAM9403)",
+          "SyncErrorTitle": "Aucun résultat",
+          "UnknownError": "Aucun concurrent ne correspond à « {{query}} »."
+        }
       }
     },
     "Profile": {
       "Registrations": {
-        "Title": "Enregistrements",
-        "Description": "Numéros d’enregistrement issus d’ORIS.",
-        "VerifiedIdentity": "Identité vérifiée",
-        "Empty": "Aucun enregistrement ORIS vérifié pour la saison en cours.",
-        "LinkOris": "Associez votre compte ORIS dans Sécurité pour voir vos enregistrements.",
-        "Loading": "Chargement des enregistrements…",
-        "Error": "Impossible de charger les enregistrements.",
-        "Season": "Saison {{year}}",
-        "CheckedAt": "Vérifié le {{date}}",
+        "Title": "Ce compte externe est déjà associé à un autre compte OFeed.",
+        "Description": "Ce compte n'est pas actif.",
+        "VerifiedIdentity": "Définissez d’abord un mot de passe (via la réinitialisation) pour pouvoir vous connecter après la dissociation.",
+        "Empty": "Comptes associés",
+        "LinkOris": "Connectez-vous avec un compte externe au lieu de votre mot de passe.",
+        "Loading": "Associer",
+        "Error": "Dissocier",
+        "Season": "Associé depuis le {{date}}",
+        "CheckedAt": "Non associé",
         "Sports": {
-          "OB": "Course d’orientation à pied (OB)",
-          "LOB": "Ski-orientation (LOB)",
-          "MTBO": "Course d’orientation à VTT (MTBO)",
-          "TRAIL": "Orientation de précision (Trail-O)"
+          "OB": "Compte dissocié",
+          "LOB": "Échec de la dissociation",
+          "MTBO": "Délai de paiement (heures)",
+          "TRAIL": "Vide = aucune annulation automatique. 1–8760 heures après réception d’une nouvelle inscription. Espèces exclues. Les inscriptions existantes restent inchangées."
         }
       },
       "EmailVerification": {
@@ -357,7 +726,7 @@
           "DialogDescription": "Cette action est permanente et ne peut pas être annulée. Entrez votre mot de passe actuel pour confirmer.",
           "PasswordPlaceholder": "Entrez votre mot de passe pour confirmer",
           "DeleteEventsLabel": "Supprimer également tous mes événements",
-          "DeleteEventsHelper": "Tous les événements que vous avez créés, y compris les catégories, les concurrents et les résultats, seront définitivement supprimés.",
+          "DeleteEventsHelper": "Tous les événements que vous avez créés, y compris les catégories, les coureurs et les résultats, seront définitivement supprimés.",
           "ConfirmDeleteButton": "Supprimer définitivement le compte",
           "DeletingButton": "Suppression...",
           "DeletedDescription": "Votre compte a été supprimé.",
@@ -369,1108 +738,1381 @@
       },
       "Cards": {
         "Add": "Ajouter une puce"
+      },
+      "MyEntries": {
+        "Title": "Si le paiement n’est pas reçu avant le {{date}}, cette inscription sera automatiquement annulée."
       }
     },
     "Event": {
       "Tables": {
-        "ZeroTime": "Heure de départ"
+        "ZeroTime": "Traité",
+        "Name": "Traité par {{name}}",
+        "Organizer": "Traité par {{source}}",
+        "Date": "Traité automatiquement par le système : {{source}}",
+        "Location": "Inscriptions",
+        "Visibility": "Consultez les inscriptions envoyées, leur statut de paiement et traitez les inscriptions approuvées pour les convertir en coureurs.",
+        "Actions": "Exporter",
+        "Format": "Format unifié ČSOS",
+        "Status": "Éléments traités (CSV)",
+        "Sport": "Imprimer toutes les inscriptions",
+        "Country": "Vue d'ensemble de toutes les inscriptions actuelles ({{count}})",
+        "Entries": "Généré par OFeed",
+        "Competitors": "Page"
       },
       "PublishingStatus": {
         "Card": {
-          "ActionTitle": "Statut de publication",
-          "Published": "Publié",
-          "Publish": "Publier",
-          "Draft": "Brouillon",
-          "Unpublished": "Non publié"
+          "ActionTitle": "Code QR de paiement",
+          "Published": "Partager le QR de paiement",
+          "Publish": "Télécharger le QR",
+          "Draft": "Partagez l’image QR avec une application bancaire compatible, ou téléchargez-la et importez-la dans votre application bancaire.",
+          "Unpublished": "Le partage d’images n’est pas pris en charge. Le code QR sera téléchargé ; importez-le dans votre application bancaire.",
+          "Title": "Payer par code QR",
+          "Description": "Scannez ce code dans votre application bancaire pour préremplir le paiement."
         },
         "Toast": {
-          "UpdateSuccess": "Le statut de publication est maintenant {{status}}.",
-          "UpdateFail": "Impossible de mettre à jour le statut de publication de l'événement."
+          "UpdateSuccess": "Impossible de partager le code QR. Essayez de le télécharger.",
+          "UpdateFail": "Impossible de télécharger le code QR. Veuillez réessayer."
         }
       },
       "DangerZone": {
-        "Title": "Zone de danger",
-        "Description": "Actions irréversibles qui supprimeront définitivement les données. Procédez avec une extrême prudence.",
-        "Footer": "Ces actions sont irréversibles. Assurez-vous de disposer des sauvegardes appropriées.",
+        "Title": "Payer en espèces",
+        "Description": "Veuillez vous présenter au secrétariat de course pour régler les droits d’inscription en espèces.",
+        "Footer": "Présentez ce code QR avec le détail de votre commande au bureau de course.",
         "DeleteCompetitors": {
-          "Title": "Supprimer les concurrents",
-          "Description": "Si vous avez importé la liste de départ ou les résultats pour le mauvais événement, vous pouvez supprimer tous les concurrents et recommencer. Ce bouton supprime tous les coureurs (liste de départ et résultats).",
-          "Button": "Supprimer",
-          "ConfirmTitle": "Supprimer tous les concurrents",
-          "ConfirmDescription": "Êtes-vous sûr de vouloir supprimer tous les concurrents ? Cette action est irréversible !",
-          "ConfirmButton": "Supprimer les concurrents"
+          "Title": "Code QR avec le lien vers le détail de la commande",
+          "Description": "Paiement en ligne",
+          "Button": "Continuez vers la passerelle de paiement pour finaliser votre règlement.",
+          "ConfirmTitle": "Accéder au paiement",
+          "ConfirmDescription": "Mode de paiement",
+          "ConfirmButton": "Sélectionnez un mode de paiement"
         },
         "DeleteAllEventData": {
-          "Title": "Supprimer toutes les données de l'événement",
-          "Description": "Si vous devez supprimer complètement toutes les données de l'événement, y compris les coureurs, les catégories, les relais et les résultats, utilisez ce bouton. Soyez prudent, car cette action est irréversible !",
-          "Button": "Supprimer",
-          "ConfirmTitle": "Supprimer toutes les données de l'événement",
-          "ConfirmDescription": "Êtes-vous sûr de vouloir supprimer toutes les données de l'événement ? Cela supprimera tous les résultats et est irréversible !",
-          "ConfirmButton": "Supprimer toutes les données"
+          "Title": "Chargement des modes de paiement…",
+          "Description": "Les modes de paiement n'ont pas pu être chargés.",
+          "Button": "Aucun mode de paiement n'est disponible pour cet événement.",
+          "ConfirmTitle": "Paiement OFeed",
+          "ConfirmDescription": "Paiement en ligne",
+          "ConfirmButton": "Paiement QR"
         },
         "DeleteEvent": {
-          "Title": "Supprimer l'événement",
-          "Description": "L'événement sera supprimé. Vous devez d'abord supprimer toutes les données de l'événement. Cette action est irréversible !",
-          "Button": "Supprimer",
-          "ConfirmTitle": "Supprimer l'événement",
-          "ConfirmDescription": "Êtes-vous sûr de vouloir supprimer entièrement cet événement ? Cette action est irréversible !",
-          "ConfirmButton": "Supprimer l'événement"
+          "Title": "Espèces",
+          "Description": "E-mail",
+          "Button": "Prénom",
+          "ConfirmTitle": "Nom",
+          "ConfirmDescription": "L’e-mail est obligatoire",
+          "ConfirmButton": "Adresse e-mail non valide"
         },
         "Toast": {
-          "DeleteFailTitle": "Erreur lors de la suppression des données",
-          "DeleteSuccessDescription": "Données supprimées avec succès"
+          "DeleteFailTitle": "Le prénom est obligatoire",
+          "DeleteSuccessDescription": "Le nom est obligatoire"
         }
       },
       "TroublesShooting": {
-        "Title": "Besoin d'aide ou une question ?",
-        "Description": "Si vous rencontrez une erreur ou avez besoin d'assistance, n'hésitez pas à nous contacter.",
-        "FeedbackDescription": "Consultez la documentation pour démarrer, rejoignez notre communauté Discord pour une aide rapide, ou ouvrez un ticket GitHub pour signaler un bug, donner votre avis ou suggérer une nouvelle fonctionnalité.",
-        "Discord": "Rejoindre Discord",
-        "GitHubIssues": "Ouvrir un ticket GitHub",
-        "Docs": "Guide de démarrage"
+        "Title": "Téléverser un fichier IOF XML",
+        "Description": "Téléversez des fichiers IOF XML contenant les listes de départ et les résultats.",
+        "FeedbackDescription": "Fichiers téléversés avec succès !",
+        "Discord": "Une erreur s'est produite lors du téléversement du fichier. Veuillez réessayer.",
+        "GitHubIssues": "Téléversement du fichier en cours",
+        "Docs": "Format non pris en charge"
       },
       "ClassSelect": {
-        "Title": "Sélectionner une catégorie",
-        "Description": "Choisissez une catégorie pour voir les résultats de l'événement.",
-        "AllCategories": "Toutes les catégories",
-        "ResizePanel": "Redimensionner le panneau",
-        "Categories": "Catégories",
-        "Filter": "Filtrer",
-        "NoMatches": "Aucune catégorie correspondante"
+        "Title": "Les formats autorisés sont : {{formats}}",
+        "Description": "Le fichier est trop volumineux",
+        "AllCategories": "La taille maximale est de {{size}} Mo",
+        "ResizePanel": "Erreur de traitement du fichier",
+        "Categories": "Veuillez réessayer",
+        "Filter": "Saisir pour rechercher…",
+        "NoMatches": "Se connecter"
       },
       "ClubSelect": {
-        "Title": "Sélectionner un club",
-        "Description": "Choisissez un club pour voir les résultats",
-        "NoClubs": "Aucun club trouvé",
-        "Cancel": "Annuler"
+        "Title": "S’inscrire",
+        "Description": "Se déconnecter",
+        "NoClubs": "Mon profil",
+        "Cancel": "Zone d’administration"
       },
       "Results": {
         "Relay": {
-          "Overall": "Général",
-          "Leg": "Relais {{number}}",
-          "Start": "Départ",
-          "Time": "Temps",
-          "Diff": "Écart",
-          "AutoFollow": "Auto",
-          "Name": "Nom",
-          "Club": "Club",
-          "LegHeader": "Relais",
-          "LegLoss": "+Relais",
-          "Cumul": "Cumul.",
-          "ErrorLoading": "Erreur lors du chargement des résultats"
+          "Overall": "Les résultats sont officiels",
+          "Leg": "Utilisez ce commutateur pour les événements locaux une fois les résultats définitifs.",
+          "Start": "La confirmation des résultats officiels est gérée par le système externe lié.",
+          "Time": "Publication des temps intermédiaires",
+          "Diff": "Le propriétaire de l'événement peut toujours consulter les temps intermédiaires sans restriction.",
+          "AutoFollow": "Heure de publication des temps intermédiaires",
+          "Name": "Publier sans restriction",
+          "Club": "Publier au départ du dernier partant de la catégorie",
+          "LegHeader": "Publier à un autre moment",
+          "LegLoss": "Désactiver la publication des temps intermédiaires",
+          "Cumul": "Les paramètres des inscriptions et résultats ont été mis à jour.",
+          "ErrorLoading": "Impossible de mettre à jour les paramètres des inscriptions et résultats."
         },
         "View": {
-          "Label": "Vue des résultats",
-          "Category": "Catégorie"
+          "Label": "Saisissez le mot de passe de l'événement qui protège les détails demandés via l'API.",
+          "Category": "Mot de passe de l'événement"
         },
-        "RunnersCount_one": "{{count}} concurrent",
-        "RunnersCount_few": "{{count}} concurrents",
-        "RunnersCount_other": "{{count}} concurrents",
-        "ControlsCount_one": "{{count}} poste",
-        "ControlsCount_few": "{{count}} postes",
-        "ControlsCount_other": "{{count}} postes",
-        "ErrorLoading": "Impossible de charger les résultats",
+        "RunnersCount_one": "Mot de passe de l'événement",
+        "RunnersCount_few": "Le mot de passe a été mis à jour avec succès !",
+        "RunnersCount_other": "Une erreur s'est produite, veuillez réessayer.",
+        "ControlsCount_one": "Le mot de passe a été révoqué avec succès !",
+        "ControlsCount_few": "Une erreur s'est produite, veuillez réessayer.",
+        "ControlsCount_other": "Mot de passe copié ! Conservez-le en lieu sûr.",
+        "ErrorLoading": "Lien de l'événement",
         "Columns": {
-          "Bib": "Dossard",
-          "Card": "Puce",
-          "Points": "Points"
+          "Bib": "Partagez rapidement le lien de l'événement avec vos spectateurs - vous pouvez copier, partager ou imprimer le code QR pour un accès facile aux résultats en direct.",
+          "Card": "Slug du lien",
+          "Points": "woc-moyenne-{{year}}"
         },
-        "LateStart": "Départ tardif",
-        "FastestAtControl": "le plus rapide à ce poste",
-        "Running": "en course",
-        "Reconnecting": "Reconnexion, les données peuvent être obsolètes",
-        "LiveUpdated": "En direct · mis à jour {{ago}}",
-        "Updated": "Mis à jour {{ago}}",
-        "FinishedOf": "{{finished}} arrivés sur {{total}}",
-        "Print": "Imprimer",
+        "LateStart": "Facultatif. Laissez vide pour conserver le lien basé sur l'ID de l'événement.",
+        "FastestAtControl": "Vérification de la disponibilité du slug...",
+        "Running": "Enregistrement du slug du lien...",
+        "Reconnecting": "Le slug est disponible et a été enregistré.",
+        "LiveUpdated": "Le slug doit comporter entre 6 et 64 caractères, ne peut contenir que des lettres minuscules, des chiffres et des tirets, et ne doit pas ressembler à un ID d'événement.",
+        "Updated": "Ce slug est déjà pris. Essayez-en un autre.",
+        "FinishedOf": "Impossible de vérifier ou enregistrer le slug.",
+        "Print": "OFeed",
         "PrintReport": {
-          "Title": "Résultats",
-          "PrintedAt": "Imprimé le {{date}}",
-          "Source": "Résultats en ligne : {{url}}"
+          "Title": "Événement",
+          "PrintedAt": "Lieu",
+          "Source": "Date"
+        },
+        "Loading": "Informations sur l'événement",
+        "LoadingClubs": "Veuillez remplir le formulaire ci-dessous pour mettre à jour les détails de l'événement.",
+        "LoadingClubResults": "Publication",
+        "ErrorLoadingClubResults": "Gérez le moment de publication des données et le statut des résultats.",
+        "Ranking": {
+          "Counts": "Générer le mot de passe",
+          "DoesNotCount": "Régénérer le mot de passe",
+          "ForestType": "Expiration du mot de passe",
+          "SprintType": "Aucune expiration définie",
+          "GenericType": "Copier",
+          "TooltipCounts": "Révoquer",
+          "TooltipDoesNotCount": "Mot de passe de l'événement"
         }
       },
       "Splits": {
-        "AllCompetitors": "Tous",
-        "LegendFastestLegTime": "Meilleur temps du tronçon",
-        "LegendBestCumulativeTime": "Meilleur temps cumulé",
+        "AllCompetitors": "Voir les détails de l'événement",
+        "LegendFastestLegTime": "Copiez et collez ces identifiants dans la configuration du service OFeed.",
+        "LegendBestCumulativeTime": "Voici le code QR de l'événement OFeed pour associer votre application mobile O Checklist !",
         "Duel": {
-          "LegTime": "Temps du tronçon",
-          "CumulativeTime": "Temps cumulé",
-          "SelectCompetitors": "Sélectionner les coureurs",
-          "NeedsCompetitors": "Un duel nécessite au moins deux coureurs dans la catégorie.",
-          "ClearSelection": "Effacer la sélection",
-          "Title": "Duel",
-          "Search": "Rechercher par coureur ou club",
-          "NoMatches": "Aucun coureur correspondant",
-          "SelectAnother": "Sélectionnez un autre coureur à comparer.",
-          "Leg": "Tronçon",
-          "LargestLoss": "Plus grand écart en pourcentage"
+          "LegTime": "Scannez le code QR pour accéder instantanément aux résultats en direct !",
+          "CumulativeTime": "Code QR - Résultats en direct OFeed",
+          "SelectCompetitors": "OFeed",
+          "NeedsCompetitors": "Code QR de l'événement",
+          "ClearSelection": "Scannez ce code QR pour consulter les résultats en direct en ligne.",
+          "Title": "Boom ! Le lien est maintenant dans votre presse-papiers, partagez-le !",
+          "Search": "Configuration des applications",
+          "NoMatches": "Comment configurer les applications pour se connecter à OFeed.",
+          "SelectAnother": "Générez d'abord le mot de passe de l'événement",
+          "Leg": "Générez le mot de passe dans la carte Mot de passe de l'événement avant de configurer les applications.",
+          "LargestLoss": "Copier les identifiants"
         },
-        "ShowClubs": "Afficher les clubs",
-        "Competitor": "Concurrent",
-        "TooltipCriticalDeviation": "Écart critique : +{{time}} ({{deviation}}σ)",
-        "TooltipCumulativeTimeAt": "Temps cumulé au poste {{controlCode}}",
-        "TooltipFastestLeg": "Meilleur temps de relais !",
-        "TooltipAheadOfNext": "{{time}} d'avance sur le suivant",
-        "TooltipFavorites": "Favoris (+ retard, − avance)",
-        "TooltipFinalLegFrom": "Arrivée depuis le poste {{controlCode}}",
-        "TooltipLossToLeader": "Retard sur le leader : +{{time}}",
-        "TooltipLeadingAtPoint": "En tête à ce point !",
-        "TooltipLegTimeTo": "Temps de relais jusqu'au poste {{controlCode}}",
-        "TooltipLossToBest": "Écart par rapport au meilleur : +{{time}}",
-        "TooltipMajorDeviation": "Écart important : +{{time}} ({{deviation}}σ)",
-        "TooltipSignificantDeviation": "Écart significativement supérieur à la moyenne : +{{time}} ({{deviation}}σ)",
-        "Finish": "Arrivée",
-        "Loss": "Écart",
-        "FinalLeg": "Dernier tronçon",
-        "ErrorLoadingTimes": "Impossible de charger les temps intermédiaires",
-        "NoClasses": "Aucune catégorie n'est disponible pour cet événement.",
-        "RelayComingSoon": "Les temps intermédiaires des relais arrivent bientôt.",
-        "Chart": "Graphique"
+        "ShowClubs": "MOP URL",
+        "Competitor": "Date",
+        "TooltipCriticalDeviation": "Publier",
+        "TooltipCumulativeTimeAt": "Brouillon",
+        "TooltipFastestLeg": "Non publié",
+        "TooltipAheadOfNext": "Le statut de publication est maintenant {{status}}.",
+        "TooltipFavorites": "Impossible de mettre à jour le statut de publication de l'événement.",
+        "TooltipFinalLegFrom": "Zone de danger",
+        "TooltipLossToLeader": "Actions irréversibles qui supprimeront définitivement les données. Procédez avec une extrême prudence.",
+        "TooltipLeadingAtPoint": "Ces actions sont irréversibles. Assurez-vous de disposer des sauvegardes appropriées.",
+        "TooltipLegTimeTo": "Supprimer les concurrents",
+        "TooltipLossToBest": "Si vous avez importé la liste de départ ou les résultats pour le mauvais événement, vous pouvez supprimer tous les concurrents et recommencer. Ce bouton supprime tous les coureurs (liste de départ et résultats).",
+        "TooltipMajorDeviation": "Supprimer",
+        "TooltipSignificantDeviation": "Supprimer tous les concurrents",
+        "Finish": "Imprimer le QR",
+        "Loss": "L'événement sera supprimé. Vous devez d'abord supprimer toutes les données de l'événement. Cette action est irréversible !",
+        "FinalLeg": "Supprimer",
+        "ErrorLoadingTimes": "Supprimer l'événement",
+        "NoClasses": "Êtes-vous sûr de vouloir supprimer entièrement cet événement ? Cette action est irréversible !",
+        "RelayComingSoon": "Supprimer l'événement",
+        "Chart": "Erreur lors de la suppression des données",
+        "ChartTitle": "Ouvrir {{appName}}",
+        "ChartTitleFastest": "Url",
+        "CompareTo": "ID de l'événement",
+        "CompareToFastest": "Mot de passe de l'événement",
+        "CompareToLeader": "Nom",
+        "ErrorLoadingChart": "Partager le QR",
+        "LegLabel": "Code QR OFeed",
+        "LegendCriticalDeviation": "Scannez le code QR pour définir l'URL, l'ID de l'événement et le mot de passe dans les paramètres de connexion OFeed. Cliquez sur l'icône du code QR dans les paramètres de l'application pour lancer la caméra. Vous pouvez utiliser le bouton avec l'icône de l'application pour obtenir un lien permettant de partager les identifiants sur un seul appareil.",
+        "LegendMajorDeviation": "Intervalle d'export",
+        "LegendSignificantDeviation": "Copier les identifiants",
+        "LoadingChart": "Scannez le code QR pour définir l'URL, l'ID de l'événement et le mot de passe dans les paramètres de connexion OFeed. Cliquez sur l'icône du code QR dans les paramètres de l'application pour lancer la caméra. Vous pouvez utiliser le bouton avec l'icône de l'application pour obtenir un lien permettant de partager les identifiants sur un seul appareil.",
+        "LoadingTimes": "Connectez cet événement à MeOS. Cliquez sur le bouton pour générer une association — OFeed attribue automatiquement un ID de compétition. Configurez MeOS pour envoyer les résultats à OFeed à l'aide de l'URL et de l'ID ci-dessous.",
+        "ResetSort": "MIP URL",
+        "Runners": "Associations actives",
+        "RunnersCount_one": "Aucune association MeOS configurée pour le moment.",
+        "RunnersCount_other": "ID de la compétition",
+        "SelectAll": "Générer une association",
+        "SelectNone": "Supprimer l'association",
+        "SortDirectionAsc": "Association MeOS créée avec succès.",
+        "SortDirectionDesc": "Association MeOS supprimée.",
+        "SortFieldFinishTime": "Voir le projet",
+        "SortFieldFinalLegTime": "OFeed",
+        "SortFieldLeg": "Scannez ce code QR pour associer votre application mobile {{appName}} à l'événement.",
+        "SortFieldLossToLeader": "Veuillez garder ces informations en sécurité. En cas de problème, contactez le support.",
+        "SortFieldPosition": "Hop ! L'URL de base est maintenant dans votre presse-papiers, partagez-la !",
+        "SortFieldSplit": "Hop ! L'ID de l'événement est maintenant dans votre presse-papiers, partagez-le !",
+        "SortedBy": "Publication",
+        "SortSummary": "Détermine si l’événement est publié ou reste à l’état de brouillon.",
+        "Start": "Statut de publication",
+        "SelectClass": "Publié",
+        "Publication": {
+          "ErrorTitle": "Êtes-vous sûr de vouloir supprimer tous les concurrents ? Cette action est irréversible !",
+          "DisabledTitle": "Supprimer les concurrents",
+          "ScheduledTitle": "Supprimer toutes les données de l'événement",
+          "DisabledDescription": "Si vous devez supprimer complètement toutes les données de l'événement, y compris les coureurs, les catégories, les relais et les résultats, utilisez ce bouton. Soyez prudent, car cette action est irréversible !",
+          "LastStartWithTime": "Supprimer",
+          "LastStartPending": "Supprimer toutes les données de l'événement",
+          "ScheduledPending": "Êtes-vous sûr de vouloir supprimer toutes les données de l'événement ? Cela supprimera tous les résultats et est irréversible !",
+          "ScheduledDescription": "Supprimer toutes les données",
+          "CountdownLabel": "Supprimer l'événement"
+        }
       },
       "Settings": {
-        "Loading": "Loading event settings",
+        "Loading": "Places attribuées",
         "Tabs": {
-          "General": "General",
-          "Files": "Fichiers",
-          "Classes": "Classes",
-          "Services": "Services",
-          "Devices": "Devices & radios"
+          "General": "Actions",
+          "Files": "Par défaut",
+          "Classes": "Sans classement",
+          "Services": "Sans classement (sans temps)",
+          "Devices": "Paramètre par défaut de l’événement"
         },
         "Services": {
           "RegistrationDiscounts": {
-            "Title": "Réductions selon l’immatriculation",
-            "Description": "ABC* correspond aux immatriculations commençant par ABC ; ? remplace un caractère. La réduction la plus élevée s’applique aux frais avec majorations et à la location de puce. Avec 100 %, les deux sont gratuits. Les commandes enregistrées ne sont pas recalculées automatiquement.",
-            "Pattern": "Motif d’immatriculation",
-            "Percent": "Réduction (%)",
-            "Free": "Gratuit",
-            "Remove": "Supprimer la règle",
-            "Add": "Ajouter une règle",
-            "Save": "Enregistrer les réductions",
-            "Empty": "Aucune règle de réduction configurée.",
-            "Validation": "Saisissez un motif de 1 à 100 caractères : lettres, chiffres, espace, _, -, * ou ?. Réduction de 0 à 100 % avec deux décimales au maximum ; 30 règles maximum."
+            "Title": "Liste de départ",
+            "Description": "Départ groupé",
+            "Pattern": "Départ en poursuite",
+            "Percent": "Départ en vagues",
+            "Free": "Départ libre",
+            "Remove": "Aucune catégorie trouvée pour cet événement.",
+            "Add": "Impossible d’enregistrer la modification.",
+            "Save": "Heures de départ libres",
+            "Empty": "Heures de départ libres — {{name}}",
+            "Validation": "Heure de départ"
           },
-          "Title": "Services",
-          "Description": "Configure services offered by this event, their prices, and late-entry fee increase.",
+          "Title": "Dossard",
+          "Description": "Aucune heure de départ libre pour cette catégorie.",
           "PaymentMethods": {
             "PaymentReferencePrefix": {
-              "Label": "Préfixe de référence de paiement",
-              "Help": "Facultatif : 1 à 2 chiffres avant 8 chiffres aléatoires (10 au maximum). Laissez vide pour utiliser les deux chiffres de l’année. S’applique aux nouvelles commandes pour tous les modes de paiement ; les références existantes restent inchangées.",
-              "Invalid": "Saisissez au plus 2 chiffres (0–9) ou laissez vide."
+              "Label": "Fermer",
+              "Help": "Impossible de charger les heures de départ.",
+              "Invalid": "Créneau de départ ajouté."
             },
-            "Title": "Payment methods",
-            "Description": "Choose which payment methods customers can use for this event and set their display order.",
-            "Loading": "Loading payment methods…",
-            "LoadError": "Payment methods could not be loaded.",
-            "Save": "Save payment methods",
-            "Saving": "Saving…",
+            "Title": "Créneau de départ mis à jour.",
+            "Description": "Créneau de départ supprimé.",
+            "Loading": "Impossible d’enregistrer le créneau de départ.",
+            "LoadError": "Impossible de supprimer le créneau de départ.",
+            "Save": "Date",
+            "Saving": "Heure",
             "Status": {
-              "DISABLED": "Disabled",
-              "CONFIGURATION_REQUIRED": "Configuration required",
-              "READY": "Ready",
-              "UNAVAILABLE": "Unavailable"
+              "DISABLED": "Ajouter un créneau",
+              "CONFIGURATION_REQUIRED": "Mettre à jour le créneau",
+              "READY": "Modifier le créneau",
+              "UNAVAILABLE": "Supprimer le créneau"
             },
             "Methods": {
               "OFeedPayment": {
-                "Title": "OFeed Payment",
-                "Description": "Accept online payments directly through OFeed. Payment processing and payment confirmation are handled automatically.",
-                "Unavailable": "OFeed Payment is not available for this organization.",
+                "Title": "Utiliser l’intervalle suivant",
+                "Description": "Annuler la modification",
+                "Unavailable": "Saisissez la date et l’heure.",
                 "Availability": {
-                  "Label": "Availability",
-                  "Available": "Available",
-                  "NotAvailable": "Not available"
+                  "Label": "Saisissez une heure de départ valide.",
+                  "Available": "Saisissez un numéro de dossard valide.",
+                  "NotAvailable": "Un intervalle de {{minutes}} minutes a été détecté à partir des créneaux existants."
                 }
               },
               "CustomPaymentLink": {
-                "Title": "Custom Payment Link",
-                "Description": "Redirect customers to an external payment page configured by the event organizer."
+                "Title": "Aucun intervalle fiable n’a pu être détecté. Saisissez l’heure de départ manuellement.",
+                "Description": "Charger les définitions depuis {{provider}}"
               },
               "QRPayment": {
-                "Title": "QR Payment",
-                "Description": "Allow customers to pay by scanning a bank payment QR code.",
-                "BankAccount": "Bank account used for QR payments",
-                "BankAccountName": "Account name",
-                "BankAccountNamePlaceholder": "Organizer bank account",
-                "BankAccountIban": "IBAN / bank account",
-                "BankAccountIbanPlaceholder": "2201340123/2010, CZ8020100000002201340123",
-                "BankAccountHelp": "Saisissez un IBAN ou un compte tchèque, par exemple 2201340123/2010 ou 19-2000145399/0800. Les comptes tchèques sont automatiquement convertis en IBAN.",
-                "BankAccountMissing": "Configure the organizer’s bank account before enabling QR payments."
+                "Title": "Écraser les paramètres des catégories ?",
+                "Description": "Les frais, limites d'âge, sexe et paramètres de frais d'inscription tardive des catégories correspondantes seront écrasés par les données de l'IS externe.",
+                "BankAccount": "Charger et écraser",
+                "BankAccountName": "Les définitions des catégories ont été chargées depuis l'IS externe.",
+                "BankAccountNamePlaceholder": "Impossible de charger les définitions des catégories.",
+                "BankAccountIban": "Saisissez un entier positif ou nul.",
+                "BankAccountIbanPlaceholder": "La valeur ne peut pas être inférieure au nombre actuel de coureurs inscrits ({{count}}).",
+                "BankAccountHelp": "Le nombre de coureurs inscrits ({{count}}) dépasse la limite définie. Augmentez cette limite ou retirez des coureurs.",
+                "BankAccountMissing": "Ne pas majorer les droits d’inscription pour les inscriptions tardives."
               },
               "Cash": {
-                "Title": "Cash",
-                "Description": "Allow cash payments at the event office."
+                "Title": "Ne pas majorer les droits d’inscription pour les inscriptions tardives dans la catégorie {{name}}.",
+                "Description": "Entrez une année valide (min. 4 chiffres)."
               }
             },
             "Actions": {
-              "MoveUp": "Move up",
-              "MoveDown": "Move down",
-              "Toggle": "Toggle {{name}}"
+              "MoveUp": "L'année de début doit être inférieure ou égale à l'année de fin.",
+              "MoveDown": "Liste de départ",
+              "Toggle": "Parcours"
             },
             "CustomPaymentLink": {
-              "DefaultDisplayName": "Online payment",
+              "DefaultDisplayName": "Les définitions de parcours ne sont pas nécessaires au fonctionnement de base. Elles servent à associer correctement les temps intermédiaires ; les positions des postes individuels ne sont pas traitées.",
               "Fields": {
-                "DisplayName": "Payment method name",
-                "DisplayNamePlaceholder": "Online payment",
-                "DisplayNameHelper": "This name is shown to the user when choosing a payment method.",
-                "PaymentLink": "Payment link"
+                "DisplayName": "Résultats",
+                "DisplayNamePlaceholder": "Disponible",
+                "DisplayNameHelper": "Non disponible",
+                "PaymentLink": "Import non disponible pour l'instant"
               },
               "Variables": {
-                "Help": "Enter the full payment URL, including https://.\\n\\nThe following variables can be used in the URL. They will be replaced with values from OFeed before the payment link is opened:",
-                "amount": "payment amount in the main currency unit",
-                "currency": "ISO 4217 currency code, for example CZK or EUR",
-                "paymentreference": "unique payment reference or variable symbol",
-                "email": "user’s e-mail address",
-                "language": "user’s language code, for example cs or en",
-                "Example": "Example:"
+                "Help": "Importez d’abord une liste de départ ou des résultats pour pouvoir importer les données de parcours.",
+                "amount": "Sélectionnez les postes à afficher comme temps intermédiaires en ligne",
+                "currency": "Les concurrents et les spectateurs verront les temps intermédiaires aux postes sélectionnés.",
+                "paymentreference": "Importez d'abord les données de circuits pour configurer les postes en ligne.",
+                "email": "Aucun poste disponible.",
+                "language": "Impossible de mettre à jour le poste radio.",
+                "Example": "Postes radio sélectionnés : {{count}}"
               },
-              "Warning": "The organizer is responsible for configuring and testing the payment link correctly. OFeed does not verify whether the external payment provider received the correct amount, currency, payment reference, or customer information. OFeed is not responsible for incorrectly submitted, failed, duplicated, or unmatched payments."
+              "Warning": "Créateur"
             },
             "Validation": {
-              "AtLeastOne": "Enable at least one payment method.",
-              "OFeedUnavailable": "Unavailable OFeed Payment cannot be enabled.",
-              "BankAccountRequired": "Bank account required",
-              "InvalidBankAccount": "Saisissez un IBAN valide ou un compte tchèque au format préfixe-numéro/code bancaire. Vérifiez les chiffres.",
-              "DisplayNameRequired": "Payment method name is required.",
-              "PaymentLinkRequired": "Payment link is required.",
-              "InvalidPaymentLink": "Enter an absolute HTTPS URL with a valid hostname and no spaces.",
-              "UnknownVariables": "Unsupported payment link variable: {{variables}}."
+              "AtLeastOne": "Statut",
+              "OFeedUnavailable": "Source",
+              "BankAccountRequired": "Dernière importation",
+              "InvalidBankAccount": "Réussis",
+              "DisplayNameRequired": "Ignorés",
+              "PaymentLinkRequired": "Copier le hash",
+              "InvalidPaymentLink": "Hash copié !",
+              "UnknownVariables": "Informations sur l’événement"
             },
             "Toast": {
-              "Saved": "Payment methods have been saved.",
-              "SaveError": "Payment methods could not be saved."
+              "Saved": "Date",
+              "SaveError": "Heure zéro"
             },
             "Unsaved": {
-              "Title": "Leave without saving payment methods?",
-              "Description": "Your payment method changes have not been saved.",
-              "Confirm": "Leave without saving",
-              "Cancel": "Keep editing"
+              "Title": "Lieu",
+              "Description": "Organisateur",
+              "Confirm": "Ouvrir dans {{provider}}",
+              "Cancel": "Catégories"
             }
           },
           "LateEntry": {
-            "Title": "Late entries",
-            "Percent": "Entry fee increase percentage",
-            "Helper": "Set the percentage increase against the base entry fee. Leave empty for no increase. Individual classes can opt out in the Classes tab.",
-            "Invalid": "Enter a non-negative percentage value."
+            "Title": "Afficher toutes les catégories",
+            "Percent": "Afficher moins de catégories",
+            "Helper": "Format",
+            "Invalid": "Course relais"
           },
-          "SystemTitle": "System services",
-          "CustomTitle": "Custom services",
+          "SystemTitle": "Classement",
+          "CustomTitle": "Coefficient",
           "Columns": {
-            "Active": "Active",
-            "Name": "Name",
-            "Description": "Description",
-            "Price": "Price",
-            "MaxQuantity": "Max quantity",
-            "Actions": "Actions"
+            "Active": "Statut de l’événement",
+            "Name": "Informations complémentaires",
+            "Description": "Sport",
+            "Price": "ID de l’événement",
+            "MaxQuantity": "Auteur",
+            "Actions": "Rapport"
           },
           "System": {
             "CARD_CHANGE": {
-              "Name": "Card change",
-              "Description": "Change of competitor SI card number."
+              "Name": "Inscriptions",
+              "Description": "Tableau"
             },
             "NAME_CHANGE": {
-              "Name": "Name change",
-              "Description": "Change of competitor name."
+              "Name": "TERMINÉ",
+              "Description": "EN DIRECT"
             },
             "CLASS_CHANGE": {
-              "Name": "Class change",
-              "Description": "Change of competitor class."
+              "Name": "À VENIR",
+              "Description": "BROUILLON"
             },
             "START_TIME_CHANGE": {
-              "Name": "Changement d'heure de départ",
-              "Description": "Changement de l'heure de départ du concurrent."
+              "Name": "Aucun résultat",
+              "Description": "Résultats en direct"
             },
             "ENTRY_CANCEL": {
-              "Name": "Entry cancellation",
-              "Description": "Cancellation of event registration."
+              "Name": "Résultats non officiels",
+              "Description": "Résultats officiels"
             },
             "CARD_RENTAL": {
-              "Name": "Card rental",
-              "Description": "Rental of an SI card."
+              "Name": "Inscriptions ouvertes",
+              "Description": "Inscriptions closes"
             }
           },
           "Placeholders": {
-            "Name": "Service name",
-            "Description": "Description",
-            "Price": "Price",
-            "MaxQuantity": "Max quantity"
+            "Name": "L’événement est terminé.",
+            "Description": "L’événement est en cours.",
+            "Price": "L’événement n’a pas encore commencé.",
+            "MaxQuantity": "L’événement est encore en préparation."
           },
-          "New": "New service",
-          "Add": "Add",
-          "Update": "Save",
-          "Edit": "Edit",
-          "Unlimited": "Unlimited",
-          "EmptyCustom": "No custom services have been added yet.",
-          "SaveError": "Could not save the service.",
-          "DeleteError": "Could not delete the service.",
-          "ActiveAria": "Activate service {{name}}",
-          "PriceAria": "Price for service {{name}}",
+          "New": "Résultats non officiels",
+          "Add": "Résultats officiels",
+          "Update": "Dernière vérification externe : {{value}}",
+          "Edit": "L’événement n’est pas encore publié",
+          "Unlimited": "Cet événement est actuellement à l’état de brouillon et n’est pas visible du public.",
+          "EmptyCustom": "Erreur lors du chargement de l’événement",
+          "SaveError": "Échec du chargement des données de l’événement",
+          "DeleteError": "Chargement de l’événement",
+          "ActiveAria": "Chargement des résultats",
+          "PriceAria": "Chargement des clubs",
           "RentalCards": {
-            "Title": "Rental SI chips",
-            "Description": "Manage the pool of physical SI chips available to lend to competitors without their own.",
-            "Add": "Add chip",
-            "Import": "Import CSV",
-            "DeleteAll": "Delete all",
-            "Search": "Search chip",
-            "SearchPlaceholder": "Search card number",
-            "Empty": "No rental chips have been added yet.",
-            "NoResults": "No rental chips match the search.",
-            "LentBadge": "Lent",
-            "AvailableBadge": "Available",
-            "DeleteBlockedByLent": "This chip is currently assigned to a competitor or a pending entry and cannot be deleted.",
-            "SaveError": "Could not save the rental chip.",
-            "DeleteError": "Could not delete the rental chip.",
-            "DeleteAllError": "Could not delete rental chips.",
+            "Title": "Chargement des résultats des clubs",
+            "Description": "Erreur lors du chargement des résultats des clubs : {{message}}",
+            "Add": "Général",
+            "Import": "Relais {{number}}",
+            "DeleteAll": "Départ",
+            "Search": "Temps",
+            "SearchPlaceholder": "Écart",
+            "Empty": "Auto",
+            "NoResults": "Nom",
+            "LentBadge": "Club",
+            "AvailableBadge": "Relais",
+            "DeleteBlockedByLent": "+Relais",
+            "SaveError": "Temps cumulé",
+            "DeleteError": "Erreur lors du chargement des résultats",
+            "DeleteAllError": "Pris en compte dans le classement",
             "DeleteAllConfirm": {
-              "Title": "Delete all rental chips?",
-              "Description": "This action deletes all rental chips for this event regardless of the current filter. It cannot be undone.",
-              "Confirm": "Delete all"
+              "Title": "Non pris en compte dans le classement",
+              "Description": "classement forêt",
+              "Confirm": "classement sprint"
             },
             "Columns": {
-              "CardNumber": "Card number",
-              "Active": "Active",
-              "Lent": "Status",
-              "Returned": "Returned",
-              "Actions": "Actions"
+              "CardNumber": "classement",
+              "Active": "Ce résultat est pris en compte dans le {{rankingType}} de l’athlète.",
+              "Lent": "Ce résultat n’est pas pris en compte dans le {{rankingType}} de l’athlète.",
+              "Returned": "Évolution de la course (perte de temps sur le leader)",
+              "Actions": "Évolution de la course (perte de temps sur le meilleur temps)"
             },
             "Dialog": {
-              "Title": "Add rental chip",
-              "CardNumber": "Card number",
-              "CardNumberInvalid": "Enter a positive card number.",
-              "SaveError": "Could not add the rental chip."
+              "Title": "Comparer à",
+              "CardNumber": "Meilleur temps",
+              "CardNumberInvalid": "Leader",
+              "SaveError": "Concurrent"
             },
             "ImportDialog": {
-              "Title": "Import rental chips",
-              "Description": "Upload a CSV file with a \"cardNumber\" column and an optional \"active\" column.",
-              "MissingFile": "Select a CSV file to import.",
-              "Import": "Import",
-              "Importing": "Importing…",
-              "Success": "{{count}} rental chip(s) imported."
+              "Title": "Erreur lors du chargement du graphique des temps intermédiaires",
+              "Description": "Arrivée",
+              "MissingFile": "Relais {{legIndex}} ({{controlCode}})",
+              "Import": "Meilleur temps cumulé",
+              "Importing": "Écart critique (>4,0σ)",
+              "Success": "Meilleur temps sur le tronçon"
             }
           }
         },
         "Classes": {
-          "Title": "Classes",
-          "Description": "Edit per-class configuration. Changes are saved automatically.",
+          "Title": "Écart important (>2,5σ)",
+          "Description": "Écart significatif (>1,5σ)",
           "Columns": {
-            "Name": "Name",
-            "CompetitorsCount": "Nombre de concurrents",
-            "MaxCompetitors": "Max competitors",
-            "BirthYearFrom": "Birth year from",
-            "BirthYearTo": "Birth year to",
-            "MinTeamMembers": "Min team members",
-            "MaxTeamMembers": "Max team members",
-            "Sex": "Sex",
-            "ResultListMode": "Result mode",
-            "Fee": "Fee",
-            "LateEntryFeeDisabled": "Do not increase",
-            "StartMode": "Start mode",
-            "AwardedPlaces": "Awarded places",
-            "Actions": "Actions"
+            "Name": "Chargement du graphique des temps intermédiaires",
+            "CompetitorsCount": "Chargement des temps intermédiaires",
+            "MaxCompetitors": "Réinitialiser le tri",
+            "BirthYearFrom": "Coureurs",
+            "BirthYearTo": "{{count}} coureur",
+            "MinTeamMembers": "{{count}} coureurs",
+            "MaxTeamMembers": "Tous",
+            "Sex": "Aucun",
+            "ResultListMode": "Croissant",
+            "Fee": "Décroissant",
+            "LateEntryFeeDisabled": "Temps à l’arrivée",
+            "StartMode": "Temps du dernier tronçon",
+            "AwardedPlaces": "Tronçon {{number}}",
+            "Actions": "Perte de temps sur le leader"
           },
           "ResultListMode": {
-            "Default": "Default",
-            "Unordered": "Unordered",
-            "UnorderedNoTimes": "Unordered (no times)"
+            "Default": "Position",
+            "Unordered": "Temps intermédiaire {{number}}",
+            "UnorderedNoTimes": "Trié par :"
           },
           "StartMode": {
-            "Inherit": "Event default",
-            "StartList": "Start list",
-            "MassStart": "Mass start",
-            "PursuitStart": "Pursuit start",
-            "WaveStart": "Wave start",
-            "FreeStart": "Free start"
+            "Inherit": "{{field}} ({{direction}})",
+            "StartList": "Départ",
+            "MassStart": "Veuillez sélectionner une catégorie pour afficher les temps intermédiaires.",
+            "PursuitStart": "Écart critique : +{{time}} ({{deviation}}σ)",
+            "WaveStart": "Temps cumulé au poste {{controlCode}}",
+            "FreeStart": "Meilleur temps sur le tronçon !"
           },
-          "Empty": "No classes found for this event.",
-          "SaveError": "Could not save the change.",
+          "Empty": "En tête à ce point !",
+          "SaveError": "Temps sur le tronçon jusqu’au poste {{controlCode}}",
           "StartTimes": {
-            "Open": "Free start times",
-            "Title": "Free start times — {{name}}",
-            "Time": "Start time",
-            "Bib": "Bib",
-            "Empty": "No free start times for this class.",
-            "Close": "Close",
-            "LoadError": "Could not load start times.",
-            "Created": "Start time slot was added.",
-            "Updated": "Start time slot was updated.",
-            "Deleted": "Start time slot was deleted.",
-            "SaveError": "Could not save the start time slot.",
-            "DeleteError": "Could not delete the start time slot.",
+            "Open": "Écart par rapport au meilleur : +{{time}}",
+            "Title": "Écart important : +{{time}} ({{deviation}}σ)",
+            "Time": "Écart significativement supérieur à la moyenne : +{{time}} ({{deviation}}σ)",
+            "Bib": "Perte de temps : +{{time}}",
+            "Empty": "Perte de temps : +{{time}} ({{deviation}}σ)",
+            "Close": "Impossible de charger les paramètres de publication des temps intermédiaires",
+            "LoadError": "La publication des temps intermédiaires est désactivée",
+            "Created": "Les temps intermédiaires ne sont pas encore publiés",
+            "Updated": "Les temps intermédiaires ne sont pas publiés pour cet événement.",
+            "Deleted": "Les temps intermédiaires seront publiés au départ du dernier concurrent de cette catégorie : {{datetime}}.",
+            "SaveError": "Les temps intermédiaires seront publiés au départ du dernier concurrent de cette catégorie.",
+            "DeleteError": "Les temps intermédiaires seront publiés à l’heure définie.",
             "Form": {
-              "Date": "Date",
-              "Time": "Time",
-              "Add": "Add slot",
-              "Update": "Update slot",
-              "Edit": "Edit slot",
-              "Delete": "Delete slot",
-              "UseNext": "Use next interval",
-              "CancelEdit": "Cancel editing",
-              "Required": "Enter both date and time.",
-              "InvalidTime": "Enter a valid start time.",
-              "InvalidBib": "Enter a valid bib number.",
-              "IntervalHint": "A {{minutes}} minute interval was detected from existing slots.",
-              "ManualHint": "No reliable interval could be detected. Enter the start time manually."
+              "Date": "Les temps intermédiaires seront publiés à {{datetime}}.",
+              "Time": "Compte à rebours avant la publication",
+              "Add": "Nom de l'événement",
+              "Update": "Sport",
+              "Edit": "Date",
+              "Delete": "Fuseau horaire",
+              "UseNext": "Organisateur",
+              "CancelEdit": "Lieu",
+              "Required": "Latitude GPS",
+              "InvalidTime": "Longitude GPS",
+              "InvalidBib": "Pays",
+              "IntervalHint": "Heure zéro",
+              "ManualHint": "Discipline"
             }
           },
           "LoadDefinitions": {
-            "Action": "Charger les définitions depuis {{provider}}",
-            "ConfirmTitle": "Écraser les paramètres des catégories ?",
-            "ConfirmDescription": "Les frais, limites d'âge, sexe et paramètres de frais d'inscription tardive des catégories correspondantes seront écrasés par les données de l'IS externe.",
-            "ConfirmButton": "Charger et écraser",
-            "Success": "Les définitions des catégories ont été chargées depuis l'IS externe.",
-            "Error": "Impossible de charger les définitions des catégories."
+            "Action": "Mode de départ par défaut",
+            "ConfirmTitle": "Devise",
+            "ConfirmDescription": "Image principale",
+            "ConfirmButton": "JPEG, PNG ou WEBP, 2 Mo max.",
+            "Success": "Ajouter une image",
+            "Error": "Supprimer"
           },
-          "MaxCompetitorsErrorPositive": "Enter a non-negative integer.",
-          "MaxCompetitorsErrorBelowCount": "Cannot be lower than the current number of registered competitors ({{count}}).",
-          "MaxCompetitorsOverCapacityTooltip": "The number of registered competitors ({{count}}) exceeds the configured limit. Adjust the limit or remove competitors.",
-          "LateEntryFeeDisabledTooltip": "Do not increase the fee for late entries.",
-          "LateEntryFeeDisabledAria": "Do not increase the fee for late entries in class {{name}}",
-          "ActionsMenu": "Actions pour la catégorie {{name}}",
-          "BirthYearInvalid": "Entrez une année valide (min. 4 chiffres).",
-          "BirthYearRangeError": "L'année de début doit être inférieure ou égale à l'année de fin.",
+          "MaxCompetitorsErrorPositive": "Remplacer l’image",
+          "MaxCompetitorsErrorBelowCount": "Supprimer l’image",
+          "MaxCompetitorsOverCapacityTooltip": "L’image sera supprimée lors de l’enregistrement.",
+          "LateEntryFeeDisabledTooltip": "Annuler",
+          "LateEntryFeeDisabledAria": "Classement",
+          "ActionsMenu": "Coefficient de classement",
+          "BirthYearInvalid": "Relais",
+          "BirthYearRangeError": "Précision au centième",
           "Delete": {
-            "Action": "Supprimer",
-            "Aria": "Supprimer la catégorie {{name}}",
-            "Title": "Supprimer la catégorie « {{name}} » ?",
-            "Description": "Cette catégorie, ses concurrents, équipes, résultats, temps intermédiaires, pointages, protocoles, créneaux de départ et éléments d’inscription seront définitivement supprimés. Les commandes, leurs montants initiaux et paiements, les parcours et organisations partagés seront conservés. Aucun paiement ne sera remboursé. Cette action est irréversible.",
-            "Confirm": "Supprimer avec les données liées",
-            "Success": "La catégorie et ses données liées ont été supprimées.",
-            "Error": "Impossible de supprimer la catégorie."
+            "Action": "Publié",
+            "Aria": "Inscriptions ouvertes à partir de",
+            "Title": "Laissez vide pour garder les inscriptions fermées jusqu'à ce que vous en décidiez autrement.",
+            "Description": "Inscriptions ouvertes jusqu'à",
+            "Confirm": "Laissez vide pour garder la fenêtre d'inscription ouverte sans date limite fixe.",
+            "Success": "Résultats finaux confirmés le",
+            "Error": "N'utilisez ceci que pour les événements locaux sans intégration ORIS ou Eventor."
           }
         },
         "Files": {
-          "StartList": "Liste de départ",
-          "Courses": "Circuits",
-          "CoursesHelper": "Les définitions de circuits ne sont pas nécessaires au fonctionnement de base. Elles servent à associer correctement les temps intermédiaires ; les positions des postes individuels ne sont pas traitées.",
-          "Results": "Résultats",
-          "Available": "Disponible",
-          "Missing": "Non disponible",
-          "Locked": "Import non disponible pour l'instant",
-          "CoursesDisabledHint": "Importez d'abord une liste de départ ou des résultats pour pouvoir importer les données de circuits.",
-          "CoursesSource": "Seule la source {{source}} peut importer les circuits. Les imports d’autres sources sont refusés.",
-          "CoursesSourceUnset": "Aucune source de circuits n’est encore définie. Le premier import de circuits fixe la seule source autorisée.",
+          "StartList": "La confirmation des résultats officiels est gérée par le système externe lié.",
+          "Courses": "Sprint",
+          "CoursesHelper": "Moyenne distance",
+          "Results": "Longue distance",
+          "Available": "Ultra longue distance",
+          "Missing": "Nocturne",
+          "Locked": "Sprint à élimination",
+          "CoursesDisabledHint": "Relais",
+          "CoursesSource": "Relais sprint",
+          "CoursesSourceUnset": "Équipes",
           "RadioControls": {
-            "Title": "Sélectionnez les postes à afficher comme temps intermédiaires en ligne",
-            "Helper": "Les concurrents et les spectateurs verront les temps intermédiaires aux postes sélectionnés.",
-            "NoCourseData": "Importez d'abord les données de circuits pour configurer les postes en ligne.",
-            "NoControls": "Aucun poste disponible.",
-            "SaveError": "Impossible de mettre à jour le poste radio.",
-            "Selected": "Postes radio sélectionnés : {{count}}"
+            "Title": "Autre",
+            "Helper": "Liste de départ",
+            "NoCourseData": "Départ groupé",
+            "NoControls": "Départ poursuite",
+            "SaveError": "Départ en vagues",
+            "Selected": "Départ libre"
           },
           "ImportState": {
-            "Creator": "Créateur",
-            "ExternalStatus": "Statut",
-            "Source": "Source",
-            "LastSuccessfulImport": "Dernière importation",
-            "SuccessCount": "Réussis",
-            "SkippedCount": "Ignorés",
-            "CopyHash": "Copier le hash",
-            "HashCopied": "Hash copié !"
+            "Creator": "Mon premier événement",
+            "ExternalStatus": "Sélectionner un sport",
+            "Source": "Sélectionner le fuseau horaire",
+            "LastSuccessfulImport": "Nom de l'organisateur",
+            "SuccessCount": "Lieu de l'événement",
+            "SkippedCount": "Saisir la latitude (ex. 50.0755)",
+            "CopyHash": "Saisir la longitude (ex. 14.4378)",
+            "HashCopied": "Sélectionner le pays"
           }
         },
-        "Title": "Paramètres de l'événement",
-        "ErrorLoading": "Impossible de charger les paramètres de l'événement : {{message}}",
-        "ShareUnsupported": "Le partage n'est pas pris en charge par ce navigateur."
+        "Title": "Sélectionner une devise",
+        "ErrorLoading": "1.02",
+        "ShareUnsupported": "Importer depuis un système externe"
       },
       "Integration": {
         "Card": {
-          "MissingPasswordTitle": "Générez d'abord le mot de passe de l'événement",
-          "MissingPasswordDescription": "Générez le mot de passe dans la carte Mot de passe de l'événement avant de configurer les applications.",
-          "CopyCredentials": "Copier les identifiants",
-          "OpenApp": "Ouvrir {{appName}}",
+          "MissingPasswordTitle": "Aucune puce enregistrée. Ajoutez votre première puce.",
+          "MissingPasswordDescription": "Par défaut pour ce sport",
+          "CopyCredentials": "Définir par défaut",
+          "OpenApp": "Supprimer",
           "Tabs": {
             "MeOS": {
-              "Description": "Connectez cet événement à MeOS. Cliquez sur le bouton pour générer une association — OFeed attribue automatiquement un ID de compétition. Configurez MeOS pour envoyer les résultats à OFeed à l'aide de l'URL et de l'ID ci-dessous.",
-              "MopUrl": "MOP URL",
-              "MipUrl": "MIP URL",
-              "ActiveBindings": "Associations actives",
-              "NoBinding": "Aucune association MeOS configurée pour le moment.",
-              "CompetitionId": "ID de la compétition",
-              "CreateBindingButton": "Générer une association",
-              "DeleteBinding": "Supprimer l'association",
-              "CreateSuccess": "Association MeOS créée avec succès.",
-              "DeleteSuccess": "Association MeOS supprimée."
+              "Description": "Gérez vos paramètres de facturation et vos moyens de paiement.",
+              "MopUrl": "Aucun moyen de paiement n’a encore été ajouté.",
+              "MipUrl": "Ajouter un moyen de paiement",
+              "ActiveBindings": "Panier d’inscriptions",
+              "NoBinding": "Panier d’inscriptions ({{count}})",
+              "CompetitionId": "Votre panier d’inscriptions est vide.",
+              "CreateBindingButton": "Retour aux compétitions",
+              "DeleteBinding": "location de puce",
+              "CreateSuccess": "Retirer l’inscription",
+              "DeleteSuccess": "Total"
             },
             "OChecklist": {
-              "Description": "Scannez le code QR pour définir l'URL, l'ID de l'événement et le mot de passe dans les paramètres de connexion OFeed. Cliquez sur l'icône du code QR dans les paramètres de l'application pour lancer la caméra. Vous pouvez utiliser le bouton avec l'icône de l'application pour obtenir un lien permettant de partager les identifiants sur un seul appareil."
+              "Description": "Rappels d’événement"
             },
             "QuickEvent": {
-              "Description": "Copiez et collez ces identifiants dans la configuration du service OFeed.",
-              "ExportInterval": "Intervalle d'export",
-              "CopyLink": "Copier les identifiants"
+              "Description": "Recevoir un rappel avant le départ de vos événements.",
+              "ExportInterval": "Mises à jour des résultats",
+              "CopyLink": "Être averti lorsque les résultats sont publiés."
             },
             "SIDroidConenctor": {
-              "Description": "Scannez le code QR pour définir l'URL, l'ID de l'événement et le mot de passe dans les paramètres de connexion OFeed. Cliquez sur l'icône du code QR dans les paramètres de l'application pour lancer la caméra. Vous pouvez utiliser le bouton avec l'icône de l'application pour obtenir un lien permettant de partager les identifiants sur un seul appareil."
+              "Description": "Facturation"
             }
           },
-          "Title": "Configuration des applications",
-          "Description": "Comment configurer les applications pour se connecter à OFeed.",
-          "ApiBaseUrl": "Url",
-          "EventId": "ID de l'événement",
-          "EventPassword": "Mot de passe de l'événement",
-          "EventName": "Nom",
-          "EventDate": "Date",
-          "ShareQrCode": "Partager le QR",
-          "PrintQrCode": "Imprimer le QR",
+          "Title": "Numéro de puce",
+          "Description": "Définir comme puce par défaut pour ce sport",
+          "ApiBaseUrl": "Supprimer la puce",
+          "EventId": "Supprimer cette puce ?",
+          "EventPassword": "Modifier la puce",
+          "EventName": "Mettre à jour les paramètres de la puce pour le sport sélectionné",
+          "EventDate": "Le sport est obligatoire",
+          "ShareQrCode": "Le numéro de puce est obligatoire",
+          "PrintQrCode": "Puce enregistrée avec succès",
           "Navigator": {
-            "Title": "Code QR OFeed",
-            "Text": "Voici le code QR de l'événement OFeed pour associer votre application mobile O Checklist !"
+            "Title": "Notifications",
+            "Text": "Gérez vos préférences de notification."
           },
-          "ViewProject": "Voir le projet",
-          "CopyApiBaseUrl": "Copier l'URL de base de l'API",
-          "CopyEventId": "Copier l'identifiant de l'événement",
-          "ShowPassword": "Afficher le mot de passe",
-          "HidePassword": "Masquer le mot de passe"
+          "ViewProject": "Coordonnées",
+          "CopyApiBaseUrl": "Finaliser la commande",
+          "CopyEventId": "Commande d’inscriptions envoyée.",
+          "ShowPassword": "Échec de l’envoi de la commande.",
+          "HidePassword": "Commande reçue"
         },
         "PrintWindow": {
-          "Header": "OFeed",
-          "Subheader": "Scannez ce code QR pour associer votre application mobile {{appName}} à l'événement.",
-          "Footer": "Veuillez garder ces informations en sécurité. En cas de problème, contactez le support."
+          "Header": "Utilisez la référence de paiement (symbole variable) ci-dessous pour régler les droits d’inscription.",
+          "Subheader": "Une partie de la commande a été envoyée",
+          "Footer": "Les commandes ci-dessous ont été envoyées avec succès. Veuillez terminer l’envoi des éléments restants du panier."
         },
         "Toast": {
-          "CopyBaseUrl": "Hop ! L'URL de base est maintenant dans votre presse-papiers, partagez-la !",
-          "CopyEventId": "Hop ! L'ID de l'événement est maintenant dans votre presse-papiers, partagez-le !"
+          "CopyBaseUrl": "Référence de paiement (VS)",
+          "CopyEventId": "Inscriptions"
         }
       },
       "Form": {
-        "DefaultStartMode": "Mode de départ par défaut",
-        "Currency": "Devise",
-        "FeaturedImage": "Image principale",
-        "FeaturedImageHint": "JPEG, PNG ou WEBP, 2 Mo max.",
-        "FeaturedImageButton": "Ajouter une image",
-        "FeaturedImageRemove": "Supprimer",
-        "FeaturedImageReplace": "Remplacer l’image",
-        "FeaturedImageRemoveExisting": "Supprimer l’image",
-        "FeaturedImagePendingRemoval": "L’image sera supprimée lors de l’enregistrement.",
-        "FeaturedImageUndoRemoval": "Annuler",
+        "DefaultStartMode": "Aucun club trouvé",
+        "Currency": "Annuler",
+        "FeaturedImage": "S’inscrire",
+        "FeaturedImageHint": "Inscription gratuite",
+        "FeaturedImageButton": "{{count}} sur {{capacity}} occupées",
+        "FeaturedImageRemove": "{{count}} place",
+        "FeaturedImageReplace": "{{count}} places",
+        "FeaturedImageRemoveExisting": "Années de naissance {{from}}–{{to}}",
+        "FeaturedImagePendingRemoval": "Impossible de charger la disponibilité des inscriptions.",
+        "FeaturedImageUndoRemoval": "Les inscriptions ouvrent dans",
         "StartModeOptions": {
-          "StartList": "Liste de départ",
-          "MassStart": "Départ groupé",
-          "PursuitStart": "Départ poursuite",
-          "WaveStart": "Départ en vagues",
-          "FreeStart": "Départ libre"
+          "StartList": "Louer une puce ({{price}})",
+          "MassStart": "Louer une puce (gratuit)",
+          "PursuitStart": "Effacer le formulaire",
+          "WaveStart": "Ajouter au panier",
+          "FreeStart": "{{name}} ajouté au panier ({{className}})."
         },
         "Placeholders": {
-          "Currency": "Sélectionner une devise",
-          "EventName": "Mon premier événement",
-          "Sport": "Sélectionner un sport",
-          "Timezone": "Sélectionner le fuseau horaire",
-          "Organizer": "Nom de l'organisateur",
-          "Location": "Lieu de l'événement",
-          "Latitude": "Saisir la latitude (ex. 50.0755)",
-          "Longitude": "Saisir la longitude (ex. 14.4378)",
-          "Country": "Sélectionner le pays",
-          "CoefRanking": "1.02"
+          "Currency": "Ce numéro de licence est déjà enregistré pour {{competitors}} dans cet événement. Vous pouvez continuer, mais vérifiez le numéro de licence avant de valider.",
+          "EventName": "Inscription dans le panier",
+          "Sport": "{{name}} a été ajouté au panier en {{className}}.",
+          "Timezone": "Continuer les inscriptions",
+          "Organizer": "Aller au panier",
+          "Location": "Inscription — {{className}}",
+          "Latitude": "Droit d’inscription : {{fee}}",
+          "Longitude": "Cette catégorie n’a pas de droit d’inscription.",
+          "Country": "Cette puce SI est déjà attribuée à {{competitors}} pour cet événement.",
+          "CoefRanking": "Le prénom est obligatoire"
         },
         "Toast": {
-          "FeaturedImageUploadSuccess": "L’image principale a été téléversée avec succès.",
-          "FeaturedImageUploadError": "Impossible de téléverser l’image principale.",
-          "FeaturedImageRemoveSuccess": "L’image principale a été supprimée avec succès.",
-          "FeaturedImageRemoveError": "Impossible de supprimer l’image principale.",
-          "CreateSuccess": "L'événement a été créé avec succès !",
-          "EditSuccess": "L'événement a été mis à jour avec succès !",
-          "InvalidZeroTime": "Impossible d'analyser l'heure de départ. Utilisez le format HH:mm ou HH:mm:ss."
+          "FeaturedImageUploadSuccess": "Générer un nouveau secret client",
+          "FeaturedImageUploadError": "Régénérer le secret client",
+          "FeaturedImageRemoveSuccess": "Avertissement important",
+          "FeaturedImageRemoveError": "Votre secret client est une information sensible. Ne le communiquez à personne et conservez-le en lieu sûr. Il ne sera plus affiché lorsque vous quitterez cette page ou que vous l’actualiserez.",
+          "CreateSuccess": "ID client",
+          "EditSuccess": "Secret client",
+          "InvalidZeroTime": "Révoquer"
         },
-        "EventName": "Nom de l'événement",
-        "Sport": "Sport",
-        "Date": "Date",
-        "Timezone": "Fuseau horaire",
-        "Organizer": "Organisateur",
-        "Location": "Lieu",
-        "Latitude": "Latitude GPS",
-        "Longitude": "Longitude GPS",
-        "Country": "Pays",
-        "ZeroTime": "Heure zéro",
-        "Discipline": "Discipline",
-        "Ranking": "Classement",
-        "CoefRanking": "Coefficient de classement",
-        "Relay": "Relais",
-        "HundredthPrecision": "Précision au centième",
-        "Published": "Publié",
-        "EntriesOpenAt": "Inscriptions ouvertes à partir de",
-        "EntriesOpenAtHelper": "Laissez vide pour garder les inscriptions fermées jusqu'à ce que vous en décidiez autrement.",
-        "EntriesCloseAt": "Inscriptions ouvertes jusqu'à",
-        "EntriesCloseAtHelper": "Laissez vide pour garder la fenêtre d'inscription ouverte sans date limite fixe.",
-        "ResultsOfficialManuallySetAt": "Résultats finaux confirmés le",
-        "ResultsOfficialManuallySetAtHelper": "N'utilisez ceci que pour les événements locaux sans intégration ORIS ou Eventor.",
-        "ResultsOfficialManagedExternally": "La confirmation des résultats officiels est gérée par le système externe lié.",
+        "EventName": "Données supprimées avec succès",
+        "Sport": "Besoin d'aide ou une question ?",
+        "Date": "Si vous rencontrez une erreur ou avez besoin d'assistance, n'hésitez pas à nous contacter.",
+        "Timezone": "Consultez la documentation pour démarrer, rejoignez notre communauté Discord pour une aide rapide, ou ouvrez un ticket GitHub pour signaler un bug, donner votre avis ou suggérer une nouvelle fonctionnalité.",
+        "Organizer": "Rejoindre Discord",
+        "Location": "Ouvrir un ticket GitHub",
+        "Latitude": "Guide de démarrage",
+        "Longitude": "Sélectionner une catégorie",
+        "Country": "Choisissez une catégorie pour voir les résultats de l'événement.",
+        "ZeroTime": "Sélectionner un club",
+        "Discipline": "Choisissez un club pour voir les résultats",
+        "Ranking": "Les inscriptions sont closes.",
+        "CoefRanking": "Inscriptions et modifications envoyées",
+        "Relay": "Modifications effectuées via OFeed",
+        "HundredthPrecision": "Les inscriptions ferment le {{date}}",
+        "Published": "Toutes les catégories sont complètes.",
+        "EntriesOpenAt": "Prénom",
+        "EntriesOpenAtHelper": "Nom",
+        "EntriesCloseAt": "Numéro de licence",
+        "EntriesCloseAtHelper": "p. ex. XXX9901",
+        "ResultsOfficialManuallySetAt": "Commencez par le numéro d'inscription.",
+        "ResultsOfficialManuallySetAtHelper": "Si nous trouvons le coureur, ses données seront renseignées automatiquement.",
+        "ResultsOfficialManagedExternally": "Coureur trouvé. Le formulaire a été renseigné automatiquement ; vous pouvez encore modifier les données avant l'envoi.",
         "DisciplineOptions": {
-          "SPRINT": "Sprint",
-          "MIDDLE": "Moyenne distance",
-          "LONG": "Longue distance",
-          "ULTRALONG": "Ultra longue distance",
-          "NIGHT": "Nocturne",
-          "KNOCKOUT_SPRINT": "Sprint à élimination",
-          "RELAY": "Relais",
-          "SPRINT_RELAY": "Relais sprint",
-          "TEAMS": "Équipes",
-          "OTHER": "Autre"
+          "SPRINT": "Saisissez un numéro d'inscription valide. Si nous ne trouvons pas le coureur, renseignez manuellement les données ci-dessous.",
+          "MIDDLE": "Informations personnelles — à compléter uniquement si elles n'ont pas été renseignées automatiquement.",
+          "LONG": "Année de naissance",
+          "ULTRALONG": "Club",
+          "NIGHT": "Licence",
+          "KNOCKOUT_SPRINT": "Remarque",
+          "RELAY": "Remarque facultative pour l’organisateur",
+          "SPRINT_RELAY": "Numéro de puce SI",
+          "TEAMS": "Heure de départ",
+          "OTHER": "Sélectionnez une heure de départ"
         },
         "Import": {
-          "Title": "Importer depuis un système externe",
-          "Description": "Recherchez un événement par nom ou chargez-le via l'ID d'événement externe pour pré-remplir ce formulaire.",
-          "CurrentLink": "Lien actuel",
-          "NoLink": "Cet événement n'est lié à aucun système externe.",
-          "Unlink": "Supprimer le lien",
-          "Provider": "Fournisseur",
-          "ExternalEventId": "ID de l'événement externe",
-          "ApiKey": "Clé API Eventor",
-          "ApiKeyHelper": "Une clé API est requise pour l'import et la recherche via Eventor.",
-          "SearchByName": "Rechercher des événements externes par nom",
-          "MinCharacters": "Saisissez au moins 2 caractères pour lancer la recherche.",
-          "Searching": "Recherche en cours...",
-          "NoResults": "Aucun événement correspondant trouvé.",
-          "Open": "Importer depuis un système externe",
-          "Hide": "Masquer l'import",
-          "SaveLink": "Enregistrer le lien",
-          "SyncOfficialResults": "Synchroniser les résultats officiels",
-          "SyncOfficialResultsRequiresSavedLink": "Enregistrez les modifications du lien externe avant de synchroniser les résultats officiels.",
-          "LoadPreview": "Charger et pré-remplir le formulaire",
+          "Title": "Le nom est obligatoire",
+          "Description": "Renseignez le numéro de licence ou l’année de naissance",
+          "CurrentLink": "Format de licence non valide",
+          "NoLink": "Année de naissance non valide",
+          "Unlink": "Le coureur ne peut pas prendre le départ dans cette catégorie (année de naissance hors de la plage autorisée).",
+          "Provider": "Renseignez le numéro de puce SI ou cochez la location de puce",
+          "ExternalEventId": "Numéro de puce SI non valide",
+          "ApiKey": "Sélectionnez une heure de départ",
+          "ApiKeyHelper": "Recherche…",
+          "SearchByName": "Aucun résultat trouvé",
+          "MinCharacters": "Vue en direct des événements sportifs. Suivi des coureurs, actualisations continues et flux d’informations en temps réel.",
+          "Searching": "Synchronisation des événements en direct",
+          "NoResults": "Modifications de dernière minute",
+          "Open": "Analyse approfondie des temps intermédiaires",
+          "Hide": "Chargement des événements…",
+          "SaveLink": "Chargement d’autres événements…",
+          "SyncOfficialResults": "Chargement…",
+          "SyncOfficialResultsRequiresSavedLink": "Faites défiler vers le bas pour afficher d’autres événements",
+          "LoadPreview": "Tous les événements ont été chargés",
           "Placeholders": {
-            "ExternalEventId": "ex. 8300",
-            "ApiKey": "Saisir la clé API Eventor",
-            "SearchByName": "Saisissez au moins 2 caractères..."
+            "ExternalEventId": "{{count}} événements",
+            "ApiKey": "{{count}} événement",
+            "SearchByName": "{{count}} événements trouvés"
           },
           "Providers": {
-            "ORIS": "ORIS",
-            "EVENTOR": "Eventor"
+            "ORIS": "{{count}} événement trouvé",
+            "EVENTOR": "Erreur lors du chargement des événements : {{message}}"
           },
           "Toast": {
-            "ExternalIdRequired": "L'ID de l'événement externe est requis.",
-            "EventorApiKeyRequired": "Une clé API est requise pour le fournisseur Eventor.",
-            "InvalidResponse": "Impossible de traiter les données de l'événement importé.",
-            "PrefillSuccess": "Le formulaire de l'événement a été pré-rempli depuis le système externe.",
-            "PrefillFailedTitle": "Échec de l'import",
-            "PrefillFailedDescription": "Impossible de charger les données de l'événement depuis le fournisseur externe.",
-            "LinkSaved": "Le lien externe de l'événement a été enregistré avec succès.",
-            "LinkRemoved": "Le lien externe de l'événement a été supprimé avec succès.",
-            "LinkRemovedPendingSave": "Le lien externe de l'événement sera supprimé après l'enregistrement de l'événement.",
-            "OfficialResultsFound": "Les résultats officiels ont été trouvés et synchronisés.",
-            "OfficialResultsNotFound": "Les résultats officiels ne sont pas encore disponibles.",
-            "OfficialResultsSyncFailedTitle": "Échec de la synchronisation des résultats officiels",
-            "OfficialResultsSyncFailedDescription": "Impossible de synchroniser les résultats officiels depuis le système externe.",
-            "SearchFailedTitle": "Échec de la recherche",
-            "SearchFailedDescription": "Impossible de rechercher les événements chez le fournisseur externe."
+            "ExternalIdRequired": "Aucun événement trouvé",
+            "EventorApiKeyRequired": "Essayez de modifier le filtre ou revenez plus tard.",
+            "InvalidResponse": "Aucun événement disposant de coordonnées valides n’est disponible pour l’affichage sur la carte.",
+            "PrefillSuccess": "Le fond de carte est temporairement indisponible. Veuillez recharger la page et réessayer.",
+            "PrefillFailedTitle": "Zoom avant",
+            "PrefillFailedDescription": "Zoom arrière",
+            "LinkSaved": "et autres",
+            "LinkRemoved": "Mes inscriptions",
+            "LinkRemovedPendingSave": "Vous trouverez ici toutes vos inscriptions et les modifications apportées à vos inscriptions aux événements. Vous pouvez les consulter, les modifier ou suivre leur statut.",
+            "OfficialResultsFound": "Informations personnelles",
+            "OfficialResultsNotFound": "Vous pouvez consulter et mettre à jour ici vos informations personnelles, vos coordonnées et les autres paramètres de votre profil.",
+            "OfficialResultsSyncFailedTitle": "Numéro de puce SportIdent",
+            "OfficialResultsSyncFailedDescription": "Personne à contacter en cas d’urgence",
+            "SearchFailedTitle": "Organisation / Club",
+            "SearchFailedDescription": "Profil mis à jour avec succès"
           }
         },
         "Validation": {
-          "EntriesCloseAtAfterOpen": "La fermeture des inscriptions doit être postérieure à leur ouverture.",
-          "SplitPublicationAtRequired": "Une heure de publication est requise pour la publication programmée des temps intermédiaires."
+          "EntriesCloseAtAfterOpen": "Accès à l’API OAuth2",
+          "SplitPublicationAtRequired": "Générez des identifiants pour accéder à l’API à l’aide d’OAuth2. Vous aurez besoin d’un ID client et d’un secret client."
         }
       },
       "Tabs": {
-        "Entries": "Inscriptions"
+        "Entries": "{{count}} éléments",
+        "All": "sur",
+        "Overview": "Aucune inscription pour le moment.",
+        "Today": "Rechercher",
+        "Ongoing": "Rechercher par référence de paiement, contact ou concurrent…",
+        "Recent": "Afficher les statuts",
+        "Past": "Afficher : {{status}}",
+        "Upcoming": "Trier par : {{column}}",
+        "Results": "Réf. paiement",
+        "Splits": "Contact",
+        "Detail": "Éléments",
+        "Info": "Total",
+        "Cards": "Payé",
+        "List": "Mode de paiement",
+        "Map": "Créé",
+        "Cat": "Statut",
+        "Club": "Actions",
+        "Live": "{{count}} élément"
       },
       "Live": {
-        "Title": "Suivi en direct",
-        "Description": "Les mises à jour en temps réel apparaîtront ici pendant la course",
-        "ErrorTitle": "Impossible de charger le suivi en direct",
-        "SearchPlaceholder": "Rechercher par nom, club ou licence (ex. KAM9403)",
-        "NoMatchesTitle": "Aucun résultat",
-        "NoMatches": "Aucun concurrent ne correspond à « {{query}} ».",
-        "ShowMore": "Afficher {{next}} de plus ({{shown}} sur {{total}})",
-        "Leg": "relais {{leg}}",
-        "RelayRankHint": "Classement général de l’équipe après le relais {{leg}}",
-        "ReadoutTimeHint": "Heure d’arrivée inconnue – affichage de l’heure de réception du résultat dans OFeed",
+        "Title": "Annulé",
+        "Description": "Oui",
+        "ErrorTitle": "Non",
+        "SearchPlaceholder": "Paiements reçus",
+        "NoMatchesTitle": "Enregistrer le paiement",
+        "NoMatches": "Paiement enregistré.",
+        "ShowMore": "Reçu",
+        "Leg": "Restant",
+        "RelayRankHint": "État",
+        "ReadoutTimeHint": "Aucun paiement n’a été enregistré.",
         "Columns": {
-          "Finish": "Arrivée",
-          "Name": "Nom",
-          "Class": "Catégorie",
-          "Rank": "#",
-          "Club": "Club",
-          "Time": "Temps",
-          "Status": "Statut"
+          "Finish": "Non payé",
+          "Name": "Partiellement payé",
+          "Class": "Payé",
+          "Rank": "Trop-perçu",
+          "Club": "Espèces",
+          "Time": "Paiement QR",
+          "Status": "Enregistrer un paiement reçu"
         },
-        "Synced": "Synchronisé",
-        "SyncedAgo": "Synchronisé · {{ago}}",
-        "Place": "{{rank}}e place",
+        "Synced": "Méthode",
+        "SyncedAgo": "Montant",
+        "Place": "Reçu le",
         "Kind": {
-          "Result": "Résultat",
-          "DidNotStart": "Non partant",
-          "StatusChange": "Changement de statut"
+          "Result": "Caisse / appareil",
+          "DidNotStart": "Enregistrer le paiement",
+          "StatusChange": "Actions"
         }
       },
       "Entries": {
-        "Enter": "S’inscrire",
-        "FreeEntry": "Inscription gratuite",
-        "Occupancy": "{{count}} sur {{capacity}} occupées",
-        "PlacesRemaining_one": "{{count}} place",
+        "Enter": "Pages",
+        "FreeEntry": "Collaborer",
+        "Occupancy": "Documentation",
+        "PlacesRemaining_one": "Faire un don",
         "PlacesRemaining_many": "{{count}} places",
-        "PlacesRemaining_other": "{{count}} places",
-        "BirthYearRange": "Années de naissance {{from}}–{{to}}",
-        "LoadError": "Impossible de charger la disponibilité des inscriptions.",
-        "OpensIn": "Les inscriptions ouvrent dans",
-        "ClosedDescription": "Les inscriptions sont closes.",
-        "EntriesCount": "Inscriptions et modifications envoyées",
-        "ChangesCount": "Modifications effectuées via OFeed",
-        "ClosesAt": "Les inscriptions ferment le {{date}}",
-        "AllClassesFull": "Toutes les catégories sont complètes.",
+        "PlacesRemaining_other": "Blog",
+        "BirthYearRange": "Réalisé avec",
+        "LoadError": "pour la course d’orientation",
+        "OpensIn": "Aucune donnée disponible.",
+        "ClosedDescription": "Chargement des données...",
+        "EntriesCount": "Échec du chargement des données.",
+        "ChangesCount": "Cliquez pour importer",
+        "ClosesAt": "Supprimer",
+        "AllClassesFull": "ou glisser-déposer",
         "Form": {
-          "Firstname": "Prénom",
-          "Lastname": "Nom",
-          "Registration": "Numéro de licence",
-          "RegistrationHelper": "p. ex. XXX9901",
+          "Firstname": "Format accepté :",
+          "Lastname": "Terminé",
+          "Registration": "ou glisser-déposer",
+          "RegistrationHelper": "Traitement en cours…",
           "RegistrationStep": {
-            "Title": "Commencez par le numéro d'inscription.",
-            "Description": "Si nous trouvons le coureur, ses données seront renseignées automatiquement.",
-            "Found": "Coureur trouvé. Le formulaire a été renseigné automatiquement ; vous pouvez encore modifier les données avant l'envoi.",
-            "Manual": "Saisissez un numéro d'inscription valide. Si nous ne trouvons pas le coureur, renseignez manuellement les données ci-dessous.",
-            "ManualFields": "Informations personnelles — à compléter uniquement si elles n'ont pas été renseignées automatiquement."
+            "Title": "Nombre maximal de fichiers",
+            "Description": "Vous ne pouvez importer que {{count}} fichiers",
+            "Found": "Format de fichier non valide",
+            "Manual": "Veuillez importer uniquement",
+            "ManualFields": "Vous ne pouvez importer qu’un seul fichier à la fois"
           },
-          "BirthYear": "Année de naissance",
-          "Organisation": "Club",
-          "License": "Licence",
-          "Note": "Remarque",
-          "NotePlaceholder": "Remarque facultative pour l’organisateur",
-          "Card": "Numéro de puce SI",
-          "StartTime": "Heure de départ",
-          "StartTimePlaceholder": "Sélectionnez une heure de départ",
-          "CardRentalWithPrice": "Louer une puce ({{price}})",
-          "CardRentalFree": "Louer une puce (gratuit)",
-          "ClearForm": "Effacer le formulaire",
-          "AddToCart": "Ajouter au panier",
-          "AddedToCart": "{{name}} ajouté au panier ({{className}}).",
-          "AddedTitle": "Inscription dans le panier",
-          "AddedDescription": "{{name}} a été ajouté au panier en {{className}}.",
-          "ContinueEntries": "Continuer les inscriptions",
-          "GoToCheckout": "Aller au panier",
-          "Title": "Inscription — {{className}}",
-          "Description": "Droit d’inscription : {{fee}}",
-          "DescriptionFree": "Cette catégorie n’a pas de droit d’inscription.",
+          "BirthYear": "Vous ne pouvez importer que {{count}} fichiers à la fois",
+          "Organisation": "Erreur lors du traitement du fichier",
+          "License": "Langue",
+          "Note": "Sélectionner une langue",
+          "NotePlaceholder": "Rechercher des événements",
+          "Card": "Rechercher par nom, lieu, pays ou organisateur…",
+          "StartTime": "Essayez de rechercher par nom d’événement, ville, pays ou organisateur",
+          "StartTimePlaceholder": "Recherche d’événements…",
+          "CardRentalWithPrice": "Organisateur",
+          "CardRentalFree": "Brouillon",
+          "ClearForm": "Aucun événement trouvé pour « {{query}} »",
+          "AddToCart": "Essayez de rechercher par nom d’événement, lieu, pays ou organisateur",
+          "AddedToCart": "Événements récents :",
+          "AddedTitle": "Commencez à saisir pour rechercher des événements",
+          "AddedDescription": "Rechercher par nom d’événement, lieu, pays ou organisateur",
+          "ContinueEntries": "Résultats de recherche",
+          "GoToCheckout": "Tableau de bord",
+          "Title": "Événements",
+          "Description": "Finances",
+          "DescriptionFree": "Paramètres",
           "Warnings": {
-            "CardAlreadyUsed": "This SI card is already assigned to {{competitors}} in this event.",
-            "RegistrationAlreadyUsed": "This registration number is already entered as {{competitors}} in this event. You can continue, but check the registration before submitting."
+            "CardAlreadyUsed": "Transactions",
+            "RegistrationAlreadyUsed": "Accueil"
           },
           "Errors": {
-            "FirstnameRequired": "Le prénom est obligatoire",
-            "LastnameRequired": "Le nom est obligatoire",
-            "RegistrationOrBirthYearRequired": "Renseignez le numéro de licence ou l’année de naissance",
-            "RegistrationInvalid": "Format de licence non valide",
-            "BirthYearInvalid": "Année de naissance non valide",
-            "BirthYearNotEligible": "Le coureur ne peut pas partir dans cette catégorie (année de naissance hors plage autorisée)",
-            "CardOrRentalRequired": "Renseignez le numéro de puce SI ou cochez la location de puce",
-            "CardInvalid": "Numéro de puce SI non valide",
-            "StartTimeRequired": "Sélectionnez une heure de départ"
+            "FirstnameRequired": "Événements",
+            "LastnameRequired": "À propos",
+            "RegistrationOrBirthYearRequired": "Documentation",
+            "RegistrationInvalid": "Contact",
+            "BirthYearInvalid": "Tableau",
+            "BirthYearNotEligible": "GitHub",
+            "CardOrRentalRequired": "Champ obligatoire",
+            "CardInvalid": "Adresse e-mail non valide",
+            "StartTimeRequired": "Les mots de passe ne correspondent pas"
           },
           "Autocomplete": {
-            "Loading": "Recherche…",
-            "NoMatch": "Aucun résultat trouvé"
+            "Loading": "L’une des adresses e-mail saisies n’est pas valide",
+            "NoMatch": "Les adresses e-mail saisies doivent être uniques"
           }
         }
       },
       "EntriesManage": {
-        "Title": "Inscriptions",
-        "Description": "Consultez les inscriptions envoyées, leur statut de paiement, et traitez les inscriptions approuvées en coureurs.",
+        "Title": "Prêt",
+        "Description": "Indisponible",
         "Export": {
-          "Button": "Exporter",
-          "CsosUnifiedFormat": "Format unifié ČSOS",
-          "ProcessedItemsCsv": "Éléments traités (CSV)",
-          "PrintAll": "Imprimer toutes les inscriptions"
+          "Button": "OFeed Payment",
+          "CsosUnifiedFormat": "Acceptez les paiements en ligne directement via OFeed. Le traitement du paiement et sa confirmation sont automatisés.",
+          "ProcessedItemsCsv": "OFeed Payment n’est pas disponible pour cette organisation.",
+          "PrintAll": "Disponibilité"
         },
         "Print": {
-          "Description": "Vue d'ensemble de toutes les inscriptions actuelles ({{count}})",
-          "Footer": "Généré par OFeed",
-          "Page": "Page",
-          "Of": "sur"
+          "Description": "Disponible",
+          "Footer": "Indisponible",
+          "Page": "Lien de paiement personnalisé",
+          "Of": "Redirigez les participants vers une page de paiement externe configurée par l’organisateur de l’événement."
         },
-        "Empty": "Aucune inscription pour le moment.",
+        "Empty": "Paiement par QR code",
         "Filters": {
-          "SearchLabel": "Rechercher",
-          "SearchPlaceholder": "Rechercher par référence de paiement, contact ou concurrent…",
-          "StatusVisibility": "Afficher les statuts",
-          "ShowStatus": "Afficher : {{status}}"
+          "SearchLabel": "Autoriser les participants à payer en scannant un QR code de paiement bancaire.",
+          "SearchPlaceholder": "Compte bancaire utilisé pour les paiements par QR code",
+          "StatusVisibility": "Titulaire du compte",
+          "ShowStatus": "Compte bancaire de l’organisateur"
         },
         "Sort": {
-          "By": "Trier par : {{column}}"
+          "By": "IBAN / compte bancaire"
         },
         "Columns": {
-          "PaymentReference": "Réf. paiement",
-          "Contact": "Contact",
-          "Items": "Éléments",
-          "Total": "Total",
-          "Paid": "Payé",
-          "PaymentMethod": "Mode de paiement",
-          "Created": "Créé",
-          "Status": "Statut",
-          "Actions": "Actions"
+          "PaymentReference": "2201340123/2010, CZ8020100000002201340123",
+          "Contact": "Saisissez un IBAN ou un compte tchèque, par exemple 2201340123/2010 ou 19-2000145399/0800. Les comptes tchèques sont automatiquement convertis en IBAN.",
+          "Items": "Configurez le compte bancaire de l’organisateur avant d’activer les paiements par QR code.",
+          "Total": "Espèces",
+          "Paid": "Autoriser les paiements en espèces au secrétariat de course.",
+          "PaymentMethod": "Monter",
+          "Created": "Descendre",
+          "Status": "Activer/désactiver {{name}}",
+          "Actions": "Paiement en ligne"
         },
-        "ItemsCount_one": "{{count}} élément",
-        "ItemsCount_other": "{{count}} éléments",
+        "ItemsCount_one": "Nom du moyen de paiement",
+        "ItemsCount_other": "Paiement en ligne",
         "Status": {
-          "RECEIVED": "Reçue",
-          "APPROVED": "Approuvée",
-          "PROCESSED": "Traitée",
-          "REJECTED": "Rejected",
-          "CANCELLED": "Cancelled"
+          "RECEIVED": "Ce nom est affiché à l’utilisateur lorsqu’il choisit un moyen de paiement.",
+          "APPROVED": "Lien de paiement",
+          "PROCESSED": "Saisissez l’URL complète de paiement, y compris https://.",
+          "REJECTED": "Aucun",
+          "CANCELLED": "Saisissez l’URL complète de paiement, y compris https://.\n\nLes variables suivantes peuvent être utilisées dans l’URL. Elles seront remplacées par les valeurs correspondantes d’OFeed avant l’ouverture du lien de paiement :"
         },
         "Paid": {
-          "Yes": "Oui",
-          "No": "Non"
+          "Yes": "montant du paiement dans l’unité principale de la devise",
+          "No": "code de devise ISO 4217, par exemple CZK ou EUR"
         },
         "PaymentLedger": {
-          "Title": "Paiements reçus",
-          "Record": "Enregistrer le paiement",
-          "Recorded": "Paiement enregistré.",
-          "Received": "Reçu",
-          "Balance": "Restant",
-          "State": "État",
-          "Empty": "Aucun paiement n’a été enregistré.",
-          "Unpaid": "Non payé",
-          "Partial": "Partiellement payé",
-          "Paid": "Payé",
-          "Overpaid": "Trop-perçu",
+          "Title": "référence de paiement unique ou symbole variable",
+          "Record": "adresse e-mail de l’utilisateur",
+          "Recorded": "code de langue de l’utilisateur, par exemple cs ou en",
+          "Received": "Exemple :",
+          "Balance": "L’organisateur est responsable de la configuration et du test du lien de paiement. OFeed ne vérifie pas si le prestataire de paiement externe a reçu le montant, la devise, la référence de paiement ou les informations du client corrects. OFeed ne peut être tenu responsable des paiements soumis de manière incorrecte, échoués, effectués en double ou non rapprochés.",
+          "State": "Activez au moins un moyen de paiement.",
+          "Empty": "Le moyen de paiement OFeed Payment, indisponible, ne peut pas être activé.",
+          "Unpaid": "Compte bancaire obligatoire",
+          "Partial": "Saisissez un IBAN valide ou un compte tchèque au format préfixe-numéro/code bancaire. Vérifiez les chiffres.",
+          "Paid": "Le nom du moyen de paiement est obligatoire.",
+          "Overpaid": "Le lien de paiement est obligatoire.",
           "Methods": {
-            "CASH": "Espèces",
-            "QR": "Paiement QR"
+            "CASH": "Saisissez une URL HTTPS absolue avec un nom d’hôte valide et sans espace.",
+            "QR": "Variable de lien de paiement non prise en charge : {{variables}}."
           },
-          "DialogTitle": "Enregistrer un paiement reçu",
-          "Method": "Méthode",
-          "Amount": "Montant",
-          "PaidAt": "Reçu le",
-          "Device": "Caisse / appareil",
-          "Confirm": "Enregistrer le paiement"
+          "DialogTitle": "Les moyens de paiement ont été enregistrés.",
+          "Method": "Impossible d’enregistrer les moyens de paiement.",
+          "Amount": "Quitter sans enregistrer les moyens de paiement ?",
+          "PaidAt": "Les modifications apportées aux moyens de paiement n’ont pas été enregistrées.",
+          "Device": "Quitter sans enregistrer",
+          "Confirm": "Continuer la modification"
         },
         "Actions": {
-          "Menu": "Actions",
-          "MarkPaid": "Marquer comme payée",
-          "UnmarkPaid": "Annuler le paiement",
-          "Approve": "Approuver",
-          "ApproveBlockedByMissingCard": "Assign a card to every competitor first.",
-          "Process": "Traiter",
-          "Reject": "Reject",
-          "Cancel": "Cancel",
-          "Edit": "Modifier",
-          "EditUnavailable": "La modification des inscriptions n’est pas encore disponible.",
-          "ExpandItems": "Afficher les éléments",
-          "CollapseItems": "Masquer les éléments",
-          "MarkCashPaid": "Recevoir le paiement en espèces",
-          "RecordConfirmedCash": "Enregistrer le paiement en espèces confirmé"
+          "Menu": "Inscriptions tardives",
+          "MarkPaid": "Pourcentage de majoration des droits d’inscription",
+          "UnmarkPaid": "Définissez le pourcentage de majoration par rapport aux droits d’inscription de base. Laissez vide pour n’appliquer aucune majoration. Il est possible de désactiver cette majoration pour certaines catégories dans l’onglet Catégories.",
+          "Approve": "Saisissez un pourcentage positif ou nul.",
+          "ApproveBlockedByMissingCard": "Services du système",
+          "Process": "Services personnalisés",
+          "Reject": "Actif",
+          "Cancel": "Nom",
+          "Edit": "Description",
+          "EditUnavailable": "Prix",
+          "ExpandItems": "Quantité maximale",
+          "CollapseItems": "Actions",
+          "MarkCashPaid": "Changement de puce",
+          "RecordConfirmedCash": "Modification du numéro de puce SI du coureur."
         },
         "RejectDialog": {
-          "ConfirmTitle": "Reject this entry order?",
-          "ConfirmDescription": "This cannot be undone. Once rejected, no further changes can be made to this entry order.",
-          "ConfirmButton": "Reject"
+          "ConfirmTitle": "Changement de nom",
+          "ConfirmDescription": "Modification du nom du coureur.",
+          "ConfirmButton": "Changement de catégorie"
         },
         "CancelDialog": {
-          "ConfirmTitle": "Cancel this entry order?",
-          "ConfirmDescription": "This cannot be undone. Once cancelled, no further changes can be made to this entry order.",
-          "ConfirmButton": "Cancel entry"
+          "ConfirmTitle": "Modification de la catégorie du coureur.",
+          "ConfirmDescription": "Changement d'heure de départ",
+          "ConfirmButton": "Changement de l'heure de départ du concurrent."
         },
         "ItemsTable": {
           "Columns": {
-            "Type": "Type",
-            "Name": "Nom",
-            "Class": "Catégorie",
-            "Registration": "Licence",
-            "BirthYear": "Birth year",
-            "CardRental": "Rent chip",
-            "Card": "Puce",
-            "Start": "Départ",
-            "Fee": "Droit d’inscription"
+            "Type": "Annulation de l’inscription",
+            "Name": "Annulation de l’inscription à l’événement.",
+            "Class": "Location de puce",
+            "Registration": "Location d’une puce SI.",
+            "BirthYear": "Nom du service",
+            "CardRental": "Description",
+            "Card": "Prix",
+            "Start": "Quantité maximale",
+            "Fee": "Nouveau service"
           },
-          "CardRentalYes": "Yes",
-          "CardRentalNo": "No",
+          "CardRentalYes": "Ajouter",
+          "CardRentalNo": "Enregistrer",
           "ActionLabels": {
-            "NEW_ENTRY": "Nouvelle inscription",
-            "CARD_CHANGE": "Changement de puce",
-            "NAME_CHANGE": "Changement de nom",
-            "CLASS_CHANGE": "Changement de catégorie",
-            "START_TIME_CHANGE": "Changement d’heure de départ"
+            "NEW_ENTRY": "Modifier",
+            "CARD_CHANGE": "Illimité",
+            "NAME_CHANGE": "Aucun service personnalisé n’a encore été ajouté.",
+            "CLASS_CHANGE": "Impossible d’enregistrer le service.",
+            "START_TIME_CHANGE": "Impossible de supprimer le service."
           },
           "RentalCard": {
-            "Placeholder": "Assign chip",
-            "NoneAvailable": "No free rental chips available.",
-            "AssignError": "Could not assign the rental chip."
+            "Placeholder": "Activer le service {{name}}",
+            "NoneAvailable": "Prix du service {{name}}",
+            "AssignError": "Puces SI de location"
           }
         },
         "Detail": {
-          "RegistrationTitle": "Inscription à l’événement",
+          "RegistrationTitle": "Gérez le parc de puces SI physiques disponibles à la location pour les coureurs qui n’en possèdent pas.",
           "Contact": {
-            "Title": "Coordonnées",
-            "Email": "E-mail"
+            "Title": "Ajouter une puce",
+            "Email": "Importer un fichier CSV"
           },
           "PaymentMethod": {
-            "Label": "Mode de paiement",
-            "NotSpecified": "Non indiqué"
+            "Label": "Tout supprimer",
+            "NotSpecified": "Rechercher une puce"
           },
           "Payment": {
-            "Title": "Paiement",
-            "Method": "Mode de paiement",
-            "Account": "Numéro de compte",
-            "Iban": "IBAN",
-            "VariableSymbol": "Symbole variable",
-            "ConstantSymbol": "Symbole constant",
-            "RecipientMessage": "Message au destinataire",
-            "Amount": "Montant",
-            "Print": "Imprimer les données de paiement",
-            "Share": "Partager les données de paiement",
-            "Copied": "Les données de paiement ont été copiées dans le presse-papiers.",
-            "ShareError": "Les données de paiement n’ont pas pu être partagées.",
-            "QrCodeAriaLabel": "Code QR de paiement",
-            "QrDetailsUnavailable": "Les données du QR de paiement ne sont pas disponibles pour cette commande.",
-            "ReferenceOnly": "Suivez les instructions de paiement du prestataire sélectionné."
+            "Title": "Rechercher un numéro de puce",
+            "Method": "Aucune puce de location n’a encore été ajoutée.",
+            "Account": "Aucune puce de location ne correspond à la recherche.",
+            "Iban": "Louée",
+            "VariableSymbol": "Disponible",
+            "ConstantSymbol": "Cette puce est actuellement attribuée à un coureur ou à une inscription en attente et ne peut pas être supprimée.",
+            "RecipientMessage": "Impossible d’enregistrer la puce de location.",
+            "Amount": "Impossible de supprimer la puce de location.",
+            "Print": "Impossible de supprimer les puces de location.",
+            "Share": "Supprimer toutes les puces de location ?",
+            "Copied": "Cette action supprime toutes les puces de location de cet événement, quels que soient les filtres actifs. Elle est irréversible.",
+            "ShareError": "Tout supprimer",
+            "QrCodeAriaLabel": "Numéro de puce",
+            "QrDetailsUnavailable": "Actif",
+            "ReferenceOnly": "Statut"
           },
           "QrCode": {
-            "AriaLabel": "Code QR avec le lien vers le détail de l’inscription"
+            "AriaLabel": "Restituée"
           },
           "Items": {
-            "Title": "Éléments de la commande"
+            "Title": "Actions"
           },
           "AddOns": {
-            "Title": "Services complémentaires",
-            "Empty": "Aucun service complémentaire.",
+            "Title": "Ajouter une puce de location",
+            "Empty": "Numéro de puce",
             "Columns": {
-              "Service": "Service",
-              "Quantity": "Qté",
-              "UnitPrice": "Prix unitaire",
-              "Total": "Total"
+              "Service": "Saisissez un numéro de puce positif.",
+              "Quantity": "Impossible d’ajouter la puce de location.",
+              "UnitPrice": "Importer des puces de location",
+              "Total": "Importez un fichier CSV contenant une colonne « cardNumber » et, éventuellement, une colonne « active »."
             }
           },
           "Totals": {
-            "Title": "Récapitulatif",
-            "ItemsSubtotal": "Inscriptions",
-            "AddOnsSubtotal": "Services complémentaires",
-            "GrandTotal": "Total à payer",
-            "VatPayer": "Assujetti à la TVA, taux {{rate}}%",
-            "VatNotPayer": "Non assujetti à la TVA"
+            "Title": "Sélectionnez un fichier CSV à importer.",
+            "ItemsSubtotal": "Importer",
+            "AddOnsSubtotal": "Importation…",
+            "GrandTotal": "{{count}} puce(s) de location importée(s).",
+            "VatPayer": "Catégories",
+            "VatNotPayer": "Modifiez la configuration de chaque catégorie. Les modifications sont enregistrées automatiquement."
           },
           "StatusHistory": {
-            "Title": "Historique des paiements et statuts",
-            "Empty": "Aucun historique pour le moment.",
-            "ChangedBy": "Modifié par {{name}}",
-            "PaymentMarked": "Marqué comme payé",
-            "PaymentUnmarked": "Paiement marqué comme impayé"
+            "Title": "Nom",
+            "Empty": "Nombre de concurrents",
+            "ChangedBy": "Nombre maximal de coureurs",
+            "PaymentMarked": "Année de naissance à partir de",
+            "PaymentUnmarked": "Année de naissance jusqu’à"
           },
-          "NotFound": "Cette commande est introuvable ou vous n’y avez pas accès."
+          "NotFound": "Nombre minimal de membres de l’équipe"
         },
         "Toast": {
-          "StatusUpdated": "Le statut de l’inscription a été mis à jour.",
-          "StatusUpdateError": "Impossible de mettre à jour le statut de l’inscription.",
-          "PaidUpdated": "Indicateur de paiement de l’inscription mis à jour.",
-          "PaidUpdateError": "Impossible de mettre à jour l’indicateur de paiement de l’inscription.",
-          "Processed": "L’inscription a été traitée.",
-          "ProcessError": "Impossible de traiter l’inscription."
+          "StatusUpdated": "Nombre maximal de membres de l’équipe",
+          "StatusUpdateError": "Sexe",
+          "PaidUpdated": "Mode de classement",
+          "PaidUpdateError": "Droits d’inscription",
+          "Processed": "Ne pas appliquer de majoration",
+          "ProcessError": "Mode de départ"
         }
       },
       "Card": {
-        "Title": "Informations sur l'événement",
-        "Description": "Veuillez remplir le formulaire ci-dessous pour mettre à jour les détails de l'événement."
+        "Title": "Les identifiants OAuth2 ont été générés avec succès !",
+        "Description": "Une erreur s’est produite. Veuillez réessayer."
       },
       "Password": {
-        "GeneratePassword": "Générer le mot de passe",
-        "RegeneratePassword": "Régénérer le mot de passe",
-        "PassportExpiration": "Expiration du mot de passe",
-        "NoExpirationSet": "Aucune expiration définie",
-        "Copy": "Copier",
-        "Revoke": "Révoquer",
+        "GeneratePassword": "E-mail de vérification envoyé. Vérifiez votre boîte de réception.",
+        "RegeneratePassword": "Impossible d'envoyer l'e-mail de vérification.",
+        "PassportExpiration": "Vous pouvez modifier ici le mot de passe de votre compte. Nous vous recommandons d’utiliser un mot de passe robuste et unique.",
+        "NoExpirationSet": "Mot de passe actuel",
+        "Copy": "Nouveau mot de passe",
+        "Revoke": "Confirmer le nouveau mot de passe",
         "Card": {
-          "Title": "Mot de passe de l'événement",
-          "Description": "Saisissez le mot de passe de l'événement qui protège les détails demandés via l'API."
+          "Title": "Mettre à jour le mot de passe",
+          "Description": "Saisissez le mot de passe actuel de votre compte."
         },
         "Field": {
-          "Name": "Mot de passe de l'événement",
+          "Name": "Utilisez au moins 8 caractères.",
           "Placeholders": {
-            "Name": "Mot de passe de l'événement"
+            "Name": "Saisissez à nouveau le nouveau mot de passe pour le confirmer."
           }
         },
         "Toast": {
-          "UpdateSuccessDescription": "Le mot de passe a été mis à jour avec succès !",
-          "UpdateFailTitle": "Une erreur s'est produite, veuillez réessayer.",
-          "RevokeSuccessDescription": "Le mot de passe a été révoqué avec succès !",
-          "RevokeFailTitle": "Une erreur s'est produite, veuillez réessayer.",
-          "CopySuccessDescription": "Mot de passe copié ! Conservez-le en lieu sûr."
+          "UpdateSuccessDescription": "Mot de passe mis à jour avec succès",
+          "UpdateFailTitle": "Le mot de passe actuel est obligatoire",
+          "RevokeSuccessDescription": "Le nouveau mot de passe est obligatoire",
+          "RevokeFailTitle": "Le mot de passe actuel est incorrect.",
+          "CopySuccessDescription": "Le nouveau mot de passe doit être différent du mot de passe actuel."
         }
       },
       "Link": {
         "Card": {
-          "Title": "Lien de l'événement",
-          "Description": "Partagez rapidement le lien de l'événement avec vos spectateurs - vous pouvez copier, partager ou imprimer le code QR pour un accès facile aux résultats en direct.",
+          "Title": "Supprimer le compte",
+          "Description": "Supprimez définitivement votre compte et vos données personnelles.",
           "Slug": {
-            "Label": "Slug du lien",
-            "Placeholder": "woc-moyenne-{{year}}",
-            "Help": "Facultatif. Laissez vide pour conserver le lien basé sur l'ID de l'événement.",
-            "Checking": "Vérification de la disponibilité du slug...",
-            "Saving": "Enregistrement du slug du lien...",
-            "Available": "Le slug est disponible et a été enregistré.",
-            "Invalid": "Le slug doit comporter entre 6 et 64 caractères, ne peut contenir que des lettres minuscules, des chiffres et des tirets, et ne doit pas ressembler à un ID d'événement.",
-            "Unavailable": "Ce slug est déjà pris. Essayez-en un autre.",
-            "Error": "Impossible de vérifier ou enregistrer le slug."
+            "Label": "La suppression de votre compte effacera définitivement vos données personnelles. Vos événements seront conservés mais ne seront plus associés à votre identité.",
+            "Placeholder": "Supprimer mon compte",
+            "Help": "Supprimer votre compte ?",
+            "Checking": "Cette action est permanente et ne peut pas être annulée. Entrez votre mot de passe actuel pour confirmer.",
+            "Saving": "Entrez votre mot de passe pour confirmer",
+            "Available": "Supprimer également tous mes événements",
+            "Invalid": "Tous les événements que vous avez créés, y compris les catégories, les concurrents et les résultats, seront définitivement supprimés.",
+            "Unavailable": "Supprimer définitivement le compte",
+            "Error": "Suppression..."
           },
           "Navigator": {
-            "Title": "OFeed",
-            "Event": "Événement",
-            "Location": "Lieu",
-            "Date": "Date",
-            "EventUri": "Voir les détails de l'événement",
-            "UrlDescription": "Scannez le code QR pour accéder instantanément aux résultats en direct !"
+            "Title": "Votre compte a été supprimé.",
+            "Event": "Échec de la suppression du compte. Veuillez réessayer.",
+            "Location": "Profil",
+            "Date": "Intégrations",
+            "EventUri": "Sécurité",
+            "UrlDescription": "Notifications"
           }
         },
         "PrintWindow": {
-          "Title": "Code QR - Résultats en direct OFeed",
-          "Header": "OFeed",
-          "EventQR": "Code QR de l'événement",
-          "Info": "Scannez ce code QR pour consulter les résultats en direct en ligne."
+          "Title": "Facturation",
+          "Header": "Puces",
+          "EventQR": "Gérez vos puces personnelles pour chaque sport",
+          "Info": "Sport"
         },
         "Toast": {
-          "CopySuccessDescription": "Boom ! Le lien est maintenant dans votre presse-papiers, partagez-le !"
+          "CopySuccessDescription": "Type"
         }
       },
       "EntriesResults": {
         "Card": {
-          "Title": "Publication",
-          "Description": "Gérez le moment de publication des données et le statut des résultats."
+          "Title": "Les identifiants ont été révoqués avec succès !",
+          "Description": "Impossible de révoquer les identifiants"
         },
-        "ResultsOfficial": "Les résultats sont officiels",
-        "ResultsOfficialHelper": "Utilisez ce commutateur pour les événements locaux une fois les résultats définitifs.",
-        "ResultsOfficialManagedExternally": "La confirmation des résultats officiels est gérée par le système externe lié.",
+        "ResultsOfficial": "Utilisation d’OAuth2",
+        "ResultsOfficialHelper": "Utilisez votre ID client et votre secret client dans une requête avec grant_type=client_credentials vers le point de terminaison /auth/oauth2/token. Vous trouverez ci-dessous un exemple de requête utilisant curl.",
+        "ResultsOfficialManagedExternally": "Autres intégrations",
         "SplitPublication": {
-          "Label": "Publication des temps intermédiaires",
-          "Helper": "Le propriétaire de l'événement peut toujours consulter les temps intermédiaires sans restriction.",
-          "At": "Heure de publication des temps intermédiaires",
+          "Label": "Connectez votre compte à des services et outils supplémentaires. De nouvelles intégrations seront ajoutées ici au fil du temps.",
+          "Helper": "Vérification de l'e-mail",
+          "At": "Confirmez la propriété de votre adresse e-mail.",
           "Options": {
-            "UNRESTRICTED": "Publier sans restriction",
-            "LAST_START": "Publier au départ du dernier partant de la catégorie",
-            "SCHEDULED": "Publier à un autre moment",
-            "DISABLED": "Désactiver la publication des temps intermédiaires"
+            "UNRESTRICTED": "Votre adresse e-mail est vérifiée.",
+            "LAST_START": "Vérifié",
+            "SCHEDULED": "Votre adresse e-mail n'est pas encore vérifiée.",
+            "DISABLED": "Renvoyer l'e-mail de vérification"
           }
         },
         "Toast": {
-          "UpdateSuccess": "Les paramètres des inscriptions et résultats ont été mis à jour.",
-          "UpdateFail": "Impossible de mettre à jour les paramètres des inscriptions et résultats."
+          "UpdateSuccess": "Renvoyer dans {{seconds}} s",
+          "UpdateFail": "Envoi en cours..."
         }
       },
       "Detail": {
-        "StartAt": "départ {{time}}",
-        "OrganizedByName": "organisé par {{organizer}}",
-        "Actions": "Actions de l'événement",
+        "StartAt": "L’image principale a été supprimée avec succès.",
+        "OrganizedByName": "Impossible de supprimer l’image principale.",
+        "Actions": "Impossible d'analyser l'heure de départ. Utilisez le format HH:mm ou HH:mm:ss.",
         "Status": {
           "Entries": {
-            "CLOSING_SOON": "Clôture des inscriptions imminente"
+            "CLOSING_SOON": "Le lien externe de l'événement sera supprimé après l'enregistrement de l'événement.",
+            "OPEN": "Le lien externe de l'événement a été enregistré avec succès.",
+            "CLOSED": "Le lien externe de l'événement a été supprimé avec succès."
+          },
+          "Primary": {
+            "DONE": "ORIS",
+            "LIVE": "Eventor",
+            "UPCOMING": "L'ID de l'événement externe est requis.",
+            "DRAFT": "Une clé API est requise pour le fournisseur Eventor."
+          },
+          "Results": {
+            "NONE": "Impossible de traiter les données de l'événement importé.",
+            "LIVE": "Le formulaire de l'événement a été pré-rempli depuis le système externe.",
+            "UNOFFICIAL": "Échec de l'import",
+            "OFFICIAL": "Impossible de charger les données de l'événement depuis le fournisseur externe."
           }
-        }
+        },
+        "EventInformation": "Recherchez un événement par nom ou chargez-le via l'ID d'événement externe pour pré-remplir ce formulaire.",
+        "Date": "Lien actuel",
+        "ZeroTime": "Cet événement n'est lié à aucun système externe.",
+        "Location": "Supprimer le lien",
+        "Organizer": "Fournisseur",
+        "OpenInExternalSystem": "ID de l'événement externe",
+        "Classes": "Clé API Eventor",
+        "ShowAllClasses": "Une clé API est requise pour l'import et la recherche via Eventor.",
+        "ShowLessClasses": "Rechercher des événements externes par nom",
+        "Format": "Saisissez au moins 2 caractères pour lancer la recherche.",
+        "RelayRace": "Recherche en cours...",
+        "Ranking": "Aucun événement correspondant trouvé.",
+        "Coefficient": "Importer depuis un système externe",
+        "EventStatus": "Masquer l'import",
+        "AdditionalDetails": "Enregistrer le lien",
+        "Sport": "Synchroniser les résultats officiels",
+        "EventId": "Enregistrez les modifications du lien externe avant de synchroniser les résultats officiels.",
+        "Author": "Charger et pré-remplir le formulaire",
+        "Report": "ex. 8300",
+        "EntriesManage": "Saisir la clé API Eventor",
+        "OpenBoard": "Saisissez au moins 2 caractères...",
+        "StatusText": {
+          "Primary": {
+            "DONE": "Les résultats officiels ont été trouvés et synchronisés.",
+            "LIVE": "Les résultats officiels ne sont pas encore disponibles.",
+            "UPCOMING": "Échec de la synchronisation des résultats officiels",
+            "DRAFT": "Impossible de synchroniser les résultats officiels depuis le système externe."
+          },
+          "Results": {
+            "UNOFFICIAL": "Échec de la recherche"
+          }
+        },
+        "OfficialResultsLink": "Impossible de rechercher les événements chez le fournisseur externe.",
+        "ResultsCheckedAt": "La fermeture des inscriptions doit être postérieure à leur ouverture.",
+        "Alert": {
+          "UnpublishedTitle": "Une heure de publication est requise pour la publication programmée des temps intermédiaires.",
+          "UnpublishedDescription": "L'événement a été créé avec succès !"
+        },
+        "ErrorTitle": "L'événement a été mis à jour avec succès !",
+        "ErrorDescription": "L’image principale a été téléversée avec succès.",
+        "Loading": "Impossible de téléverser l’image principale."
       },
       "Share": {
-        "Title": "Partager l'événement",
-        "Trigger": "QR code de l'événement",
-        "QrAlt": "QR code menant à l'événement",
-        "DownloadPng": "Télécharger le PNG",
-        "CopyError": "Impossible de copier le lien.",
-        "DownloadError": "Impossible de télécharger le QR code."
+        "Title": "Le nombre d’adresses e-mail doit être compris entre {{min}} et {{max}}",
+        "Trigger": "Sélectionnez une valeur",
+        "QrAlt": "Importer un fichier",
+        "DownloadPng": "Saisissez un nombre supérieur à {{min}}",
+        "CopyError": "Date non valide",
+        "DownloadError": "Le numéro de licence doit respecter le format CSOS valide (par ex. XXX0101)"
       },
       "Notifications": {
-        "Sound": "Son",
-        "Push": "Notifications"
+        "Sound": "La valeur saisie doit être un nombre",
+        "Push": "L’heure doit être saisie au format HH:MM:SS (par ex. 01:18:06)"
       },
       "Report": {
         "Table": {
-          "Processed": "Traité"
+          "Processed": "Préfixe de référence de paiement",
+          "Id": "L’inscription a été traitée.",
+          "DateTime": "Impossible de traiter l’inscription.",
+          "Type": "Chargement des paramètres de l’événement",
+          "CompetitorId": "Général",
+          "Lastname": "Fichiers",
+          "Firstname": "Catégories",
+          "PreviousValue": "Services",
+          "NewValue": "Services",
+          "Origin": "Configurez les services proposés pour cet événement, leurs tarifs et la majoration des droits d’inscription pour les inscriptions tardives."
         },
         "Pagination": {
-          "Label": "Pagination"
+          "Label": "Impossible de mettre à jour l’indicateur de paiement de l’inscription.",
+          "RowsPerPage": "Paiement marqué comme impayé",
+          "RowsOption": "Cette commande est introuvable ou vous n’y avez pas accès.",
+          "PageOf": "Le statut de l’inscription a été mis à jour.",
+          "Previous": "Impossible de mettre à jour le statut de l’inscription.",
+          "Next": "Indicateur de paiement de l’inscription mis à jour."
         },
-        "RemoveFilter": "Supprimer le filtre {{filter}}",
+        "RemoveFilter": "Configuration requise",
         "Buttons": {
-          "MoreActions": "Plus d’actions"
+          "MoreActions": "Puce",
+          "RefreshData": "Type",
+          "ExportCsv": "Nom",
+          "ExportPdf": "Catégorie",
+          "ClearFilters": "Licence",
+          "ShowProcessed": "Année de naissance",
+          "HideProcessed": "Louer une puce"
+        },
+        "Title": "Modifier",
+        "Description": "La modification des inscriptions n’est pas encore disponible.",
+        "CompetitorChangesTitle": "Afficher les éléments",
+        "CompetitorChangesDescription": "Masquer les éléments",
+        "CompetitorChangesEmpty": "Rejeter cette inscription ?",
+        "AutoRefresh": "Cette opération est irréversible. Une fois cette inscription rejetée, aucune autre modification ne pourra y être apportée.",
+        "LastUpdated": "Rejeter",
+        "NoTimestamp": "Annuler cette inscription ?",
+        "ActiveFilters": "Cette opération est irréversible. Une fois cette inscription annulée, aucune autre modification ne pourra y être apportée.",
+        "PresetsTitle": "Annuler l’inscription",
+        "Presets": {
+          "CardChanges": "Départ",
+          "NoteChanges": "Droit d’inscription",
+          "LateStarts": "Oui",
+          "DidNotStart": "Non",
+          "All": "Nouvelle inscription"
+        },
+        "Filters": {
+          "IdPlaceholder": "Changement de puce",
+          "DateRange": "Changement de nom",
+          "DateFrom": "Changement de catégorie",
+          "DateTo": "Changement d’heure de départ",
+          "TimeFrom": "Attribuer une puce",
+          "TimeTo": "Aucune puce de location disponible.",
+          "TypePlaceholder": "Impossible d’attribuer la puce de location.",
+          "CompetitorIdPlaceholder": "Inscription à l’événement",
+          "LastnamePlaceholder": "Coordonnées",
+          "FirstnamePlaceholder": "E-mail",
+          "PreviousValuePlaceholder": "Mode de paiement",
+          "NewValuePlaceholder": "Non indiqué",
+          "OriginPlaceholder": "Paiement",
+          "SelectedCount": "Mode de paiement",
+          "ClearSelection": "Numéro de compte"
+        },
+        "TypeLabels": {
+          "class_change": "Symbole variable",
+          "competitor_create": "Symbole constant",
+          "firstname_change": "Message au destinataire",
+          "lastname_change": "Montant",
+          "bibNumber_change": "Imprimer les données de paiement",
+          "nationality_change": "Partager les données de paiement",
+          "registration_change": "Les données de paiement ont été copiées dans le presse-papiers.",
+          "license_change": "Les données de paiement n’ont pas pu être partagées.",
+          "ranking_change": "Code QR de paiement",
+          "rank_points_avg_change": "Les données du QR de paiement ne sont pas disponibles pour cette commande.",
+          "ranking_points_change": "Suivez les instructions de paiement du prestataire sélectionné.",
+          "ranking_reference_value_change": "Code QR avec le lien vers le détail de l’inscription",
+          "organisation_change": "Éléments de la commande",
+          "short_name_change": "Services complémentaires",
+          "si_card_change": "Aucun service complémentaire.",
+          "start_time_change": "Service",
+          "finish_time_change": "Qté",
+          "time_change": "Prix unitaire",
+          "team_change": "Total",
+          "leg_change": "Récapitulatif",
+          "status_change": "Inscriptions",
+          "late_start_change": "Services complémentaires",
+          "note_change": "Total à payer",
+          "external_id_change": "Assujetti à la TVA, taux {{rate}}%",
+          "punch_store": "Non assujetti à la TVA"
+        },
+        "OriginLabels": {
+          "START": "Historique des paiements et statuts",
+          "OFFICE": "Aucun historique pour le moment.",
+          "FINISH": "Modifié par {{name}}",
+          "IT": "Marqué comme payé"
+        },
+        "ProcessedToast": {
+          "Title": "Facultatif : 1 à 2 chiffres avant 8 chiffres aléatoires (10 au maximum). Laissez vide pour utiliser les deux chiffres de l’année. S’applique aux nouvelles commandes pour tous les modes de paiement ; les références existantes restent inchangées.",
+          "Undo": "Saisissez au plus 2 chiffres (0–9) ou laissez vide.",
+          "Error": "Moyens de paiement",
+          "UndoError": "Choisissez les moyens de paiement que les participants peuvent utiliser pour cet événement et définissez leur ordre d’affichage."
+        },
+        "ProcessedBy": {
+          "Unprocessed": "Chargement des moyens de paiement…",
+          "User": "Impossible de charger les moyens de paiement.",
+          "Integration": "Enregistrer les moyens de paiement",
+          "System": "Enregistrement…",
+          "Unknown": "Désactivé"
         }
+      },
+      "Description": "Date et heure",
+      "CompetitorsList": "Type",
+      "MyEvents": "ID du coureur",
+      "MyEventsDescription": "Nom",
+      "NoCompetitorsFound": "Prénom",
+      "Classes": "Valeur précédente",
+      "OrganizedBy": "Nouvelle valeur",
+      "Operations": {
+        "EditEvent": "Origine",
+        "EditDescription": "Marqué comme traité",
+        "CreateEvent": "Annuler",
+        "CreateDescription": "Échec de l’enregistrement de l’état de traitement",
+        "DeleteEvent": "Échec de l’annulation du traitement",
+        "SelectClass": "Non traité"
+      },
+      "Overview": {
+        "NoEventsToday": "Reçue",
+        "NoUpcoming": "Approuvée",
+        "NoRecent": "Traitée",
+        "SeeAll": "Rejeté"
+      },
+      "Alert": {
+        "DemoTitle": "Marquer comme payée",
+        "DemoDescription": "Annuler le paiement",
+        "EventDataNotAvailableTitle": "Approuver",
+        "EventDataNotAvailableMessage": "Attribuez d’abord une puce à chaque coureur.",
+        "ViewResults": "Traiter",
+        "ViewSplits": "Rejeter",
+        "ViewClub": "Annuler"
       }
     },
     "Checkout": {
@@ -1541,61 +2183,80 @@
     },
     "Home": {
       "Hero": {
-        "Claim": "Chaque poinçon. Chaque changement. En direct.",
-        "Headline": "Événements sportifs en direct",
-        "LiveNow": "En direct",
-        "NoLiveNow": "Aucun événement en direct pour le moment",
-        "NextEvent": "Prochain événement",
-        "WatchLive": "Suivre en direct",
-        "EventDetail": "Détail de l’événement",
-        "OtherLive": "Autres événements en direct",
-        "QuickLinks": "Liens rapides",
-        "Calendar": "Calendrier",
-        "ResultsArchive": "Archives des résultats",
-        "ForOrganizers": "Pour les organisateurs",
-        "NoLiveNowHint": "Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct.",
-        "NoLiveNowTitle": "La forêt est calme pour le moment."
+        "Claim": "Une erreur s'est produite",
+        "Headline": "Échec de la réinitialisation du mot de passe",
+        "LiveNow": "Échec de la connexion",
+        "NoLiveNow": "Échec de l'inscription",
+        "NextEvent": "Impossible de mettre à jour le mot de passe",
+        "WatchLive": "Impossible de mettre à jour le profil",
+        "EventDetail": "E-mail vérifié",
+        "OtherLive": "Adresse e-mail vérifiée",
+        "QuickLinks": "L'e-mail est obligatoire",
+        "Calendar": "Adresse e-mail invalide",
+        "ResultsArchive": "Le prénom est obligatoire",
+        "ForOrganizers": "Le prénom doit contenir au moins 2 caractères",
+        "NoLiveNowHint": "Le nom est obligatoire",
+        "NoLiveNowTitle": "Le nom doit contenir au moins 2 caractères",
+        "Subtitle": "La durée des zones ne doit pas dépasser la durée totale de l’activité",
+        "LiveEventSynchronization": "La latitude doit être comprise entre -90 et 90",
+        "LastMinuteChanges": "La longitude doit être comprise entre -180 et 180",
+        "DetailedSplitAnalysis": "Échec de la demande de réinitialisation du mot de passe"
       },
       "Sections": {
-        "Upcoming": "Prochains événements",
-        "Recent": "Résultats récents",
-        "Calendar": "Calendrier",
-        "Archive": "Archives",
-        "Events": "Événements"
+        "Upcoming": "Cet appareil",
+        "Recent": "Créée",
+        "Calendar": "Dernier renouvellement",
+        "Archive": "Expiration",
+        "Events": "Révoquer l’appareil"
       },
       "Organizers": {
-        "Eyebrow": "Pour les organisateurs",
-        "Title": "De l’inscription à la ligne d’arrivée.",
-        "Cta": "Créer un événement",
+        "Eyebrow": "Révoquer toutes les sessions de cet appareil ? Une nouvelle connexion sera nécessaire.",
+        "Title": "Annuler",
+        "Cta": "Chargement des sessions…",
         "Entries": {
-          "Title": "Inscriptions et paiements",
-          "Text": "Inscriptions en ligne, paiements par virement avec QR code et codes promo."
+          "Title": "Impossible de mettre à jour les sessions.",
+          "Text": "Déconnexion locale effectuée. La révocation sur le serveur n’a pas été confirmée ; reconnectez-vous pour terminer."
         },
         "Management": {
-          "Title": "Gestion de l’événement",
-          "Text": "Catégories, listes de départ, inscriptions tardives et changements de puce au même endroit, visibles immédiatement par les concurrents."
+          "Title": "Les appareils révoqués peuvent utiliser un jeton d’accès existant pendant 15 minutes au maximum.",
+          "Text": "Continuer avec {{provider}}"
         },
         "Sync": {
-          "Title": "Synchronisation en direct",
-          "Text": "Résultats, temps intermédiaires et poinçons en ligne directement depuis le chronométrage, sans import manuel."
+          "Title": "Impossible de démarrer la connexion",
+          "Text": "Finalisation de la connexion…"
         },
         "Board": {
-          "Title": "OFeed Board",
-          "Text": "Un écran de résultats autonome pour l’aréna."
+          "Title": "Échec de la connexion",
+          "Text": "Compte associé"
         }
       },
-      "ViewMode": "Affichage",
+      "ViewMode": "Retour à la connexion",
       "Map": {
-        "SearchArea": "Rechercher dans cette zone",
-        "ShowAll": "Afficher tous les événements",
-        "Locate": "Afficher ma position",
-        "LocateError": "Votre position n’est pas disponible.",
-        "ListLabel": "Événements sur la carte"
+        "SearchArea": "Retour au profil",
+        "ShowAll": "Le lien de connexion a expiré ou a été ouvert dans un autre navigateur. Veuillez réessayer.",
+        "Locate": "Le fournisseur de connexion n'est pas disponible pour le moment. Réessayez plus tard.",
+        "LocateError": "Un compte avec cet e-mail existe déjà. Connectez-vous avec votre mot de passe et associez le fournisseur dans votre profil.",
+        "ListLabel": "Le fournisseur n'a pas partagé d'adresse e-mail, le compte ne peut donc pas être créé."
       },
       "Infinite": {
-        "NoEvents": "Le parcours est vide pour l'instant",
-        "NoEventsHint": "Les balises sont posées, il ne manque que les coureurs. Essayez un autre onglet ou revenez plus tard.",
-        "MapAreaEmpty": "Pas une seule balise par ici. Déplacez la carte ou dézoomez."
+        "NoEvents": "Le fuseau horaire est obligatoire",
+        "NoEventsHint": "L'organisateur est obligatoire",
+        "MapAreaEmpty": "Sessions des appareils",
+        "LoadingInitial": "Le club est obligatoire",
+        "LoadingMore": "Le mot de passe est obligatoire",
+        "LoadingMoreInline": "Le mot de passe doit contenir au moins 8 caractères",
+        "ScrollMore": "Veuillez confirmer votre nouveau mot de passe",
+        "AllLoaded": "Les mots de passe ne correspondent pas",
+        "EventsCount": "Le nom de l'événement est obligatoire",
+        "EventsCount_one": "Le nom de l'événement doit contenir au moins 2 caractères",
+        "FoundCount": "Le sport est obligatoire",
+        "FoundCount_one": "Le pays est obligatoire",
+        "LoadError": "La date est obligatoire",
+        "MapNoCoordinates": "Le lieu est obligatoire",
+        "MapTileUnavailable": "La latitude doit être comprise entre -90 et 90",
+        "MapZoomIn": "La longitude doit être comprise entre -180 et 180",
+        "MapZoomOut": "L'heure zéro est obligatoire",
+        "MapAttributionOthers": "L'heure doit être au format HH:mm ou HH:mm:ss"
       }
     },
     "About": {
@@ -1605,7 +2266,7 @@
       "Facts": {
         "License": {
           "Label": "Licence",
-          "Value": "Open source · GPL v3"
+          "Value": "Logiciel libre · GPL v3"
         },
         "Languages": {
           "Label": "Langues",
@@ -1616,7 +2277,7 @@
           "Value": "Import depuis ORIS et Eventor"
         },
         "Board": {
-          "Label": "Board",
+          "Label": "Tableau",
           "Value": "Écran de résultats pour l’aréna"
         }
       },
@@ -1663,7 +2324,7 @@
         "AllContributors": "Tous les contributeurs sur GitHub"
       },
       "OpenSource": {
-        "Title": "Open source",
+        "Title": "Code source ouvert",
         "Description": "OFeed est un logiciel libre sous licence GPL v3. Le code source, les rapports de bugs et les demandes de fonctionnalités sont sur GitHub. Vous pouvez contribuer par du code, des traductions ou vos retours d’événement."
       },
       "Help": {
@@ -1984,7 +2645,7 @@
   },
   "Templates": {
     "Routes": {
-      "Board": "Board"
+      "Board": "Tableau"
     },
     "Auth": {
       "BrandPanelLabel": "Synchronisation en direct"
