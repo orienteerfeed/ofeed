@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-18
+
 ### Added
 
 - Import course definitions, controls, maps and category assignments in one
