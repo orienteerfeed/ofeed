@@ -76,14 +76,37 @@ export function recordUsage(input: UsageRecordInput) {
   });
 }
 
+/**
+ * Drops records of accounts erased since they were buffered (GDPR erasure):
+ * account deletion removes stored records, but calls still buffered on any
+ * replica, or still in flight, would otherwise be written afterwards.
+ */
+async function withoutErasedUsers(
+  db: AppPrismaClient,
+  batch: Prisma.McpUsageRecordCreateManyInput[],
+): Promise<Prisma.McpUsageRecordCreateManyInput[]> {
+  const userIds = [
+    ...new Set(batch.flatMap((record) => (record.userId == null ? [] : [record.userId]))),
+  ];
+  if (userIds.length === 0) return batch;
+  const erased = await db.user.findMany({
+    where: { id: { in: userIds }, deletedAt: { not: null } },
+    select: { id: true },
+  });
+  if (erased.length === 0) return batch;
+  const erasedIds = new Set(erased.map((user) => user.id));
+  return batch.filter((record) => record.userId == null || !erasedIds.has(record.userId));
+}
+
 export async function flushUsage(db: AppPrismaClient): Promise<void> {
   if (flushing) return flushing;
   if (buffer.length === 0) return;
   const batch = buffer;
   buffer = [];
-  flushing = db.mcpUsageRecord
-    .createMany({ data: batch })
-    .then(() => undefined)
+  flushing = withoutErasedUsers(db, batch)
+    .then(async (kept) => {
+      if (kept.length > 0) await db.mcpUsageRecord.createMany({ data: kept });
+    })
     .catch((error: unknown) => {
       logger.error('MCP usage flush failed', {
         error: { message: error instanceof Error ? error.message : 'unknown' },
@@ -242,7 +265,14 @@ export async function runUsageMaintenance(db: AppPrismaClient, now = Date.now())
   await flushUsage(db);
   await withLeaderLock(async () => {
     const today = utcDayPeriod(now).startMs;
-    await rollupDays(db, [today - 86_400_000, today]);
+    const { retention } = await getMcpSettings(db);
+    // Rebuilding a day replaces its aggregates; never rebuild one whose raw
+    // records retention has already started deleting.
+    const rawCutoff = now - retention.usageRecordDays * 86_400_000;
+    await rollupDays(
+      db,
+      [today - 86_400_000, today].filter((day) => day >= rawCutoff),
+    );
     const month = utcMonthPeriod(now).startMs;
     const previousMonth = utcMonthPeriod(month - 1).startMs;
     await rollupMonth(db, previousMonth);

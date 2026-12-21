@@ -233,7 +233,11 @@ export type McpLimits = z.infer<typeof mcpLimitsSchema>;
 
 /** Retention of MCP data (GDPR data minimisation). */
 export const mcpRetentionSchema = z.object({
-  usageRecordDays: z.number().int().min(1).max(365).default(30),
+  /**
+   * At least 2 days: the daily rollup rebuilds yesterday from raw records, so
+   * they must outlive the day they belong to.
+   */
+  usageRecordDays: z.number().int().min(2).max(365).default(30),
   dailyAggregateDays: z.number().int().min(30).max(3650).default(365),
   monthlyAggregateMonths: z.number().int().min(1).max(120).default(24),
   auditDays: z.number().int().min(30).max(3650).default(365),

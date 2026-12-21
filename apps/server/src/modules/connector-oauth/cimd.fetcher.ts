@@ -117,20 +117,45 @@ export async function fetchClientMetadataDocument(
   const url = assertCimdUrl(rawUrl);
   const lookupImpl = options.lookup ?? dnsLookup;
   const timeoutMs = options.timeoutMs ?? CIMD_TIMEOUT_MS;
+  // One deadline for the whole fetch (DNS, connect, headers, body). The socket
+  // `timeout` alone is an idle timeout that a slow-drip server keeps resetting.
+  const deadline = Date.now() + timeoutMs;
 
   // Resolve once, require every address to be public, then pin the socket to it.
-  const addresses = await new Promise<LookupAddress[]>((resolve, reject) => {
-    lookupImpl(url.hostname, { all: true }, (error, result) => {
-      if (error) reject(new CimdFetchError('dns_failed'));
-      else resolve(result as LookupAddress[]);
-    });
-  });
+  let dnsTimer: NodeJS.Timeout | undefined;
+  const addresses = await Promise.race([
+    new Promise<LookupAddress[]>((resolve, reject) => {
+      lookupImpl(url.hostname, { all: true }, (error, result) => {
+        if (error) reject(new CimdFetchError('dns_failed'));
+        else resolve(result as LookupAddress[]);
+      });
+    }),
+    new Promise<never>((_, reject) => {
+      dnsTimer = setTimeout(() => reject(new CimdFetchError('timeout')), timeoutMs);
+    }),
+  ]).finally(() => clearTimeout(dnsTimer));
   if (addresses.length === 0 || !addresses.every((entry) => isPublicAddress(entry.address))) {
     throw new CimdFetchError('address_not_allowed');
   }
   const pinned = addresses[0]!;
 
-  return new Promise<unknown>((resolve, reject) => {
+  return new Promise<unknown>((resolveOuter, rejectOuter) => {
+    let settled = false;
+    let totalTimer: NodeJS.Timeout | undefined;
+    const finish = () => {
+      settled = true;
+      clearTimeout(totalTimer);
+    };
+    const resolve = (value: unknown) => {
+      if (settled) return;
+      finish();
+      resolveOuter(value);
+    };
+    const reject = (error: CimdFetchError) => {
+      if (settled) return;
+      finish();
+      rejectOuter(error);
+    };
     const req = request(
       {
         protocol: 'https:',
@@ -190,9 +215,16 @@ export async function fetchClientMetadataDocument(
         res.on('error', () => reject(new CimdFetchError('read_failed')));
       },
     );
+    totalTimer = setTimeout(
+      () => {
+        reject(new CimdFetchError('timeout'));
+        req.destroy();
+      },
+      Math.max(0, deadline - Date.now()),
+    );
     req.on('timeout', () => {
-      req.destroy();
       reject(new CimdFetchError('timeout'));
+      req.destroy();
     });
     req.on('error', () => reject(new CimdFetchError('connect_failed')));
     req.end();

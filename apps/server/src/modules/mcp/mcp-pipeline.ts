@@ -136,6 +136,11 @@ export function classifyError(error: unknown): Classified {
   };
 }
 
+/** Returns units reserved by `enforceToolLimits` when a later step refused the call. */
+async function refundReservation(userId: number, reserved: number): Promise<void> {
+  if (reserved > 0) await adjustQuota(userId, -reserved);
+}
+
 function abortPromise(signal: AbortSignal): Promise<never> {
   return new Promise((_, reject) => {
     const fail = () =>
@@ -266,6 +271,9 @@ export async function executeTool(
     return finish({ content: [{ type: 'text', text }], structuredContent: parsed });
   } catch (error) {
     if (error instanceof LimitExceededError) {
+      // A refusal after the quota reservation (concurrency) must give the
+      // reserved units back; a refusal by the reservation itself charged none.
+      await refundReservation(ctx.principal.userId, units);
       units = 0;
       const quota = error.kind === 'quota';
       outcome = quota ? 'quota_exceeded' : 'rate_limited';
@@ -283,6 +291,7 @@ export async function executeTool(
       );
     }
     if (error instanceof EnforcementUnavailableError) {
+      await refundReservation(ctx.principal.userId, units);
       units = 0;
       outcome = 'unavailable';
       errorCategory = 'enforcement_unavailable';
