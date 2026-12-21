@@ -7,7 +7,12 @@ import {
 } from '@repo/shared';
 import type { AppPrismaClient } from '../../db/prisma-client.js';
 import { writeAudit } from '../organizer/audit.js';
-import { effectiveFeatures, getMcpSettings, getUserPolicy } from '../mcp/mcp-policy.service.js';
+import {
+  effectiveFeatures,
+  getMcpSettings,
+  getUserPolicy,
+  invalidateMcpPolicy,
+} from '../mcp/mcp-policy.service.js';
 import {
   CONNECTOR_AUTH_REQUEST_TTL_MS,
   CONNECTOR_CODE_TTL_MS,
@@ -273,7 +278,7 @@ export async function approveAuthorization(
     };
   }
   const code = newOpaqueSecret();
-  await db.$transaction(async (tx) => {
+  const updatedGrantId = await db.$transaction(async (tx) => {
     const existing = await tx.connectorGrant.findFirst({
       where: { userId, clientRowId: request.clientRowId, revokedAt: null },
       select: { id: true },
@@ -310,7 +315,11 @@ export async function approveAuthorization(
       targetId: grant.id,
       details: { clientRowId: request.clientRowId, scopes: splitScopes(request.scopes) },
     });
+    return existing?.id ?? null;
   });
+  // Re-consent may narrow the scopes; cached grant state on every replica must
+  // pick that up now, not when its cache entry expires.
+  if (updatedGrantId) await invalidateMcpPolicy({ type: 'grant', grantId: updatedGrantId });
   const url = new URL(request.redirectUri);
   url.searchParams.set('code', code);
   if (request.state) url.searchParams.set('state', request.state);

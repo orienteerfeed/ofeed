@@ -186,6 +186,41 @@ describe('connector OAuth authorization code + PKCE flow', () => {
     expect(db.rows('connectorGrant')[0]!.revokedAt).toBeInstanceOf(Date);
   });
 
+  it('narrowing scopes by re-consent takes effect at once despite the grant cache', async () => {
+    const { db, clientId } = await setup();
+    const { verifier, code } = await authorize(db, clientId, 'events:read results:read');
+    const tokens = await exchangeAuthorizationCode(db as never, {
+      code,
+      redirect_uri: REDIRECT,
+      client_id: clientId,
+      code_verifier: verifier,
+    });
+    const claims = verifyConnectorAccessToken(tokens.access_token);
+    // Warm the grant cache with the wider scopes.
+    expect([...(await resolveConnectorPrincipal(db as never, claims)).scopes]).toEqual([
+      'events:read',
+      'results:read',
+    ]);
+    await authorize(db, clientId, 'events:read');
+    // The old token still claims results:read; the narrowed grant must win.
+    expect([...(await resolveConnectorPrincipal(db as never, claims)).scopes]).toEqual([
+      'events:read',
+    ]);
+  });
+
+  it('requires the exact redirect URI at the token endpoint, including the loopback port', async () => {
+    const { db, clientId } = await setup();
+    const { verifier, code } = await authorize(db, clientId);
+    await expect(
+      exchangeAuthorizationCode(db as never, {
+        code,
+        redirect_uri: 'http://127.0.0.1:40000/callback',
+        client_id: clientId,
+        code_verifier: verifier,
+      }),
+    ).rejects.toMatchObject({ error: 'invalid_grant' });
+  });
+
   it('never widens scopes on refresh', async () => {
     const { db, clientId } = await setup();
     const { verifier, code } = await authorize(db, clientId, 'events:read');

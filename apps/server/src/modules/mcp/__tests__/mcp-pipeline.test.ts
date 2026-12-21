@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { mcpRetentionSchema } from '@repo/shared';
 import { z } from 'zod';
 
 vi.mock('../../../lib/logging.js', () => ({
@@ -7,11 +8,16 @@ vi.mock('../../../lib/logging.js', () => ({
 
 import env from '../../../config/env.js';
 import { MemoryMultiLimiter } from '../../../lib/redis-rate-limit.js';
-import { setLimiterForTests } from '../mcp-limits.service.js';
+import { readQuotaUsage, setLimiterForTests } from '../mcp-limits.service.js';
 import { executeTool, unitsFor } from '../mcp-pipeline.js';
-import { defaultMcpSettings } from '../mcp-policy.service.js';
+import { defaultMcpSettings, resetMcpPolicyCaches } from '../mcp-policy.service.js';
 import { McpToolError, defineTool, type AnyMcpTool } from '../mcp-tool.js';
-import { drainUsageBufferForTests } from '../mcp-usage.service.js';
+import {
+  drainUsageBufferForTests,
+  flushUsage,
+  recordUsage,
+  runUsageMaintenance,
+} from '../mcp-usage.service.js';
 
 const originalTimeout = env.MCP_TOOL_TIMEOUT_MS;
 const originalMax = env.MCP_MAX_RESPONSE_BYTES;
@@ -148,6 +154,34 @@ describe('executeTool', () => {
     ]);
   });
 
+  it('refunds the quota reservation when the concurrency limit refuses the call', async () => {
+    const env_ = environment({
+      limits: { ...defaultMcpSettings().limits, concurrencyPerUser: 1 },
+    });
+    let releaseSlow: () => void = () => undefined;
+    const slow = {
+      ...echo,
+      handler: async (_ctx: unknown, input: { text: string }) => {
+        await new Promise<void>((resolve) => {
+          releaseSlow = resolve;
+        });
+        return { text: input.text };
+      },
+    } as AnyMcpTool;
+    const first = run(slow, { text: 'a' }, undefined, env_);
+    await vi.waitFor(() => expect(readQuotaUsage(7)).resolves.toMatchObject({ day: 3 }));
+    const refused = await run(echo, { text: 'b' }, undefined, env_);
+    expect(payload(refused).error).toMatchObject({ code: 'RATE_LIMITED' });
+    // Only the running call holds units; the refused one was given back.
+    expect(await readQuotaUsage(7)).toMatchObject({ day: 3, month: 3 });
+    releaseSlow();
+    expect((await first).isError).toBeUndefined();
+    expect(drainUsageBufferForTests().map((record) => [record.outcome, record.units])).toEqual([
+      ['rate_limited', 0],
+      ['success', 3],
+    ]);
+  });
+
   it('charges 1 unit for not-found and validation failures', async () => {
     const missing = {
       ...echo,
@@ -199,5 +233,86 @@ describe('executeTool', () => {
     const costly = { ...echo, complexity: () => 1000 };
     expect(unitsFor(costly, undefined, {})).toBe(9);
     expect(unitsFor(costly, { enabled: true, weight: 1, perMinuteLimit: null }, {})).toBe(3);
+  });
+});
+
+describe('flushUsage', () => {
+  it('drops buffered records of accounts erased after the call', async () => {
+    const usage = (userId: number) => ({
+      userId,
+      clientRowId: 'c1',
+      grantId: 'g1',
+      kind: 'TOOL' as const,
+      method: 'tools/call',
+      toolName: 'echo_tool',
+      outcome: 'success' as const,
+      errorCategory: null,
+      correlationId: null,
+      durationMs: 1,
+      requestBytes: 10,
+      responseBytes: 10,
+      units: 1,
+    });
+    recordUsage(usage(7));
+    recordUsage(usage(42));
+    const written: Array<{ userId?: number | null }> = [];
+    const db = {
+      user: {
+        findMany: vi.fn(async () => [{ id: 42 }]),
+      },
+      mcpUsageRecord: {
+        createMany: vi.fn(async ({ data }: { data: Array<{ userId?: number | null }> }) => {
+          written.push(...data);
+          return { count: data.length };
+        }),
+      },
+    };
+    await flushUsage(db as never);
+    expect(db.user.findMany).toHaveBeenCalledWith({
+      where: { id: { in: [7, 42] }, deletedAt: { not: null } },
+      select: { id: true },
+    });
+    expect(written.map((record) => record.userId)).toEqual([7]);
+  });
+});
+
+describe('usage maintenance and retention', () => {
+  it('requires usage records to outlive the day they belong to', () => {
+    expect(mcpRetentionSchema.shape.usageRecordDays.safeParse(1).success).toBe(false);
+    expect(mcpRetentionSchema.shape.usageRecordDays.safeParse(2).success).toBe(true);
+  });
+
+  it('rebuilds yesterday only while its raw records are complete', async () => {
+    resetMcpPolicyCaches();
+    const rolledUp: string[] = [];
+    const deletedBefore: Date[] = [];
+    const model = new Proxy(
+      {},
+      {
+        get: (_target, method: string) =>
+          vi.fn(async (args?: { where?: Record<string, unknown> }) => {
+            if (method === 'groupBy') {
+              const occurredAt = args?.where?.occurredAt as { gte?: Date } | undefined;
+              if (occurredAt?.gte) rolledUp.push(occurredAt.gte.toISOString().slice(0, 10));
+              return [];
+            }
+            if (method === 'deleteMany') {
+              const occurredAt = args?.where?.occurredAt as { lt?: Date } | undefined;
+              if (occurredAt?.lt) deletedBefore.push(occurredAt.lt);
+            }
+            if (method === 'findUnique') return null;
+            if (method === 'count') return 0;
+            return { count: 0 };
+          }),
+      },
+    );
+    const db = new Proxy({} as Record<string, unknown>, {
+      get: (_target, prop: string) =>
+        prop === '$transaction' ? async (fn: (tx: unknown) => Promise<unknown>) => fn(db) : model,
+    });
+    // Five minutes past midnight UTC with the default 30-day record retention.
+    await runUsageMaintenance(db as never, Date.UTC(2026, 11, 20, 0, 5));
+    expect(rolledUp).toEqual(['2026-12-19', '2026-12-20']);
+    expect(deletedBefore[0]!.toISOString()).toBe('2026-11-20T00:05:00.000Z');
   });
 });

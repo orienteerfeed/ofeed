@@ -356,11 +356,15 @@ const OAUTH_LIMITS: Record<OAuthEndpoint, { perIpPerMinute: number; failClosed: 
   revoke: { perIpPerMinute: 30, failClosed: false },
 };
 
-/** Abuse prevention for OAuth endpoints, separate from MCP usage quotas. */
+/**
+ * Abuse prevention for OAuth endpoints, separate from MCP usage quotas.
+ * Keyed by client IP only: these endpoints run before the caller is
+ * authenticated, so a bucket keyed by the claimed `client_id` would let
+ * anyone exhaust the budget of a popular client for all of its users.
+ */
 export async function enforceOAuthEndpointLimit(
   endpoint: OAuthEndpoint,
   ip: string | null,
-  clientId: string | null,
   now = Date.now(),
 ) {
   const config = OAUTH_LIMITS[endpoint];
@@ -374,16 +378,6 @@ export async function enforceOAuthEndpointLimit(
       cost: 1,
     },
   ];
-  if (clientId) {
-    rules.push({
-      kind: 'sliding',
-      id: `oauth_${endpoint}_client`,
-      key: `${PREFIX}oa:${endpoint}:c:${hashKeyPart(clientId)}`,
-      limit: config.perIpPerMinute * 4,
-      windowMs: MINUTE,
-      cost: 1,
-    });
-  }
   const decision = await consumeOrFallback(rules, config.failClosed, now);
   if (!decision.allowed)
     throw new LimitExceededError('rate', decision.ruleId ?? 'unknown', decision.retryAfterMs);

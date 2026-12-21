@@ -91,8 +91,8 @@ function limitResponse(c: Context, error: unknown) {
   return null;
 }
 
-async function guard(c: Context, endpoint: OAuthEndpoint, clientId: string | null) {
-  await enforceOAuthEndpointLimit(endpoint, connectorClientIp(c), clientId);
+async function guard(c: Context, endpoint: OAuthEndpoint) {
+  await enforceOAuthEndpointLimit(endpoint, connectorClientIp(c));
 }
 
 function displayErrorRedirect(code: string) {
@@ -120,7 +120,7 @@ router.get(protectedResourceMetadataPath(env.MCP_RESOURCE_URL), resourceMetadata
 router.get('/oauth/authorize', async (c) => {
   const query = c.req.query() as AuthorizeQuery;
   try {
-    await guard(c, 'authorize', query.client_id ?? null);
+    await guard(c, 'authorize');
     const outcome = await startAuthorization(prisma, query);
     return c.redirect(outcome.location, 302);
   } catch (error) {
@@ -139,7 +139,7 @@ router.get('/oauth/authorize', async (c) => {
 router.post('/oauth/token', async (c) => {
   try {
     const body = await formBody(c);
-    await guard(c, 'token', body.client_id ?? null);
+    await guard(c, 'token');
     if (body.grant_type === 'authorization_code') {
       return c.json(await exchangeAuthorizationCode(prisma, body), 200, NO_STORE);
     }
@@ -166,7 +166,7 @@ router.post('/oauth/token', async (c) => {
 
 router.post('/oauth/register', async (c) => {
   try {
-    await guard(c, 'register', null);
+    await guard(c, 'register');
     let body: unknown;
     try {
       body = await c.req.json();
@@ -192,7 +192,7 @@ router.post('/oauth/register', async (c) => {
 router.post('/oauth/revoke', async (c) => {
   try {
     const body = await formBody(c);
-    await guard(c, 'revoke', body.client_id ?? null);
+    await guard(c, 'revoke');
     await revokeConnectorToken(prisma, body);
     return c.body(null, 200, NO_STORE);
   } catch (error) {

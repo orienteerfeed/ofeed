@@ -188,7 +188,7 @@ Personal data processed when a user connects an AI assistant
 | Consent requests, authorization codes, refresh tokens (hashed) | OAuth flow | 10 min / 60 s / 30 days, then purged | Deleted |
 | Entry drafts (contact, competitors, cards) | Prepare an entry | 2 hours | Deleted |
 | Operation proposals (payload, price snapshot, status) | Approval and audit | Pending ones expire after 15 min; decided rows are kept (no purge yet, backlog) | Deleted |
-| Usage records (time, tool, outcome, durations, sizes, estimated tokens, units) | Limits, quotas, abuse detection, capacity | 30 days (configurable 1–365) | Deleted |
+| Usage records (time, tool, outcome, durations, sizes, estimated tokens, units) | Limits, quotas, abuse detection, capacity | 30 days (configurable 2–365; the daily rollup needs the previous full day) | Deleted; records still buffered or in flight are dropped when written |
 | Daily / monthly aggregates per user | Quotas, admin statistics | 365 days / 24 months | Deleted |
 | Audit (`connector.*`, `mcp.*`) | Accountability | 365 days | Kept as existing audit policy |
 

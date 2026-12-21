@@ -9,7 +9,6 @@ import {
   isConfiguredResource,
 } from './connector.config.js';
 import { hashSecret, newOpaqueSecret, verifyPkceS256 } from './connector.crypto.js';
-import { matchRedirectUri } from './connector-client.service.js';
 import { revokeConnectorGrant, splitScopes } from './connector-grant.service.js';
 import { signConnectorAccessToken, verifyConnectorAccessToken } from './connector.token.js';
 
@@ -140,7 +139,9 @@ export async function exchangeAuthorizationCode(
   if (codeRow.grant.client.clientId !== input.client_id) {
     throw new TokenEndpointError('invalid_grant', 'Code was issued to another client');
   }
-  if (!matchRedirectUri([codeRow.redirectUri], input.redirect_uri)) {
+  // RFC 6749 §4.1.3: identical to the authorization request. The loopback
+  // port flexibility of RFC 8252 applies only when matching registrations.
+  if (input.redirect_uri !== codeRow.redirectUri) {
     throw new TokenEndpointError('invalid_grant', 'redirect_uri mismatch');
   }
   if (!verifyPkceS256(input.code_verifier, codeRow.codeChallenge)) {
