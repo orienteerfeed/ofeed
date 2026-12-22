@@ -8,7 +8,8 @@
 
 Accept independent SRR and SI readout punches without replace-all split races.
 Retain unmatched observations for assignment later. Existing REST, IOF and MeOS
-split snapshots remain authoritative. No frontend or punch browsing API is added.
+split snapshots remain authoritative. Browsing radio punches and forwarding them to MeOS are
+specified in [radio punch field-test fixes](radio-punch-field-fixes.md).
 
 ## Contract and acceptance criteria
 

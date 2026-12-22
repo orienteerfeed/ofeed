@@ -228,6 +228,30 @@
         "SystemDevicesHelp": "Automatically assigned by an application administrator. Configuration and collection are managed in the Admin zone.",
         "SystemCollection": "System collection",
         "OwnReception": "Your radio reception"
+      },
+      "RadioPunches": {
+        "Title": "Radio punches",
+        "Description": "Every punch received from radio controls",
+        "ControlFilter": "Control code",
+        "Card": "Card number",
+        "UnmatchedOnly": "Unmatched only",
+        "ClearDevice": "Device: {{name}} (show all)",
+        "Help": "Control codes: 0 start, -1 finish, -2 check. Click a device to show only its punches. Greyed rows were replaced by a later import.",
+        "Error": "Unable to load punches",
+        "Loading": "Loading…",
+        "Empty": "No radio punches yet",
+        "PunchTime": "Punch time",
+        "ReceivedAt": "Received",
+        "Device": "Device",
+        "Control": "Control",
+        "Competitor": "Competitor",
+        "Class": "Class",
+        "Unmatched": "Unmatched card",
+        "Start": "Start",
+        "Finish": "Finish",
+        "Check": "Check",
+        "Newest": "Newest",
+        "Older": "Older"
       }
     },
     "Admin": {
@@ -887,7 +911,16 @@
           "System": "Processed by system: {{source}}",
           "Unknown": "Processed"
         },
-        "RemoveFilter": "Remove filter {{filter}}"
+        "RemoveFilter": "Remove filter {{filter}}",
+        "Punch": {
+          "Start": "Start",
+          "Finish": "Finish",
+          "Check": "Check",
+          "Control": "Control {{code}}",
+          "Card": "card {{card}}",
+          "Radio": "radio",
+          "Readout": "readout"
+        }
       },
       "EntriesManage": {
         "Title": "Entry orders",

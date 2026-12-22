@@ -5,7 +5,12 @@ const mockPrisma = vi.hoisted(() => ({
   eventPassword: { findFirst: vi.fn() },
   protocol: { findMany: vi.fn() },
   competitor: { findMany: vi.fn() },
+  event: { findUniqueOrThrow: vi.fn() },
+  punch: { findMany: vi.fn() },
 }));
+const mockNoteMeosPoll = vi.hoisted(() => vi.fn());
+
+vi.mock('../../live-status/live-status.meos.js', () => ({ noteMeosPoll: mockNoteMeosPoll }));
 
 vi.mock('../../../utils/context.js', () => ({ default: mockPrisma }));
 
@@ -105,11 +110,11 @@ describe('GET /rest/v1/meos/mip', () => {
 
   it('returns current entry snapshots for supported protocol rows newer than lastid', async () => {
     mockPrisma.protocol.findMany.mockResolvedValue([
-      { id: 5, competitorId: 101 },
-      { id: 6, competitorId: 101 },
-      { id: 7, competitorId: 102 },
-      { id: 8, competitorId: 103 },
-      { id: 9, competitorId: 104 },
+      { id: 5, competitorId: 101, type: 'status_change', newValue: 'DidNotStart' },
+      { id: 6, competitorId: 101, type: 'si_card_change', newValue: '12345' },
+      { id: 7, competitorId: 102, type: 'status_change', newValue: 'OK' },
+      { id: 8, competitorId: 103, type: 'status_change', newValue: 'Active' },
+      { id: 9, competitorId: 104, type: 'status_change', newValue: 'Active' },
     ]);
     mockPrisma.competitor.findMany.mockResolvedValue([
       {
@@ -214,26 +219,68 @@ describe('GET /rest/v1/meos/mip', () => {
       where: {
         eventId: 'event-1',
         id: { gt: 4 },
-        origin: { not: 'IT' },
-        type: {
-          in: [
-            'competitor_create',
-            'class_change',
-            'firstname_change',
-            'lastname_change',
-            'bibNumber_change',
-            'nationality_change',
-            'organisation_change',
-            'short_name_change',
-            'si_card_change',
-            'status_change',
-          ],
-        },
+        OR: [
+          {
+            origin: { not: 'IT' },
+            type: {
+              in: [
+                'competitor_create',
+                'class_change',
+                'firstname_change',
+                'lastname_change',
+                'bibNumber_change',
+                'nationality_change',
+                'organisation_change',
+                'short_name_change',
+                'si_card_change',
+                'status_change',
+              ],
+            },
+          },
+          { origin: 'IT', type: 'punch_store' },
+        ],
       },
       orderBy: { id: 'asc' },
       take: 500,
-      select: { id: true, competitorId: true },
+      select: { id: true, competitorId: true, type: true, newValue: true },
     });
+  });
+
+  it('forwards radio punches as <p> in event local time without a competitor snapshot', async () => {
+    const punchValue = (punchId: number, controlCode: number) =>
+      JSON.stringify({
+        punchId,
+        card: 2055123,
+        controlCode,
+        punchTime: '2026-06-14T08:00:00.500Z',
+        source: 'SRR',
+      });
+    mockPrisma.protocol.findMany.mockResolvedValue([
+      { id: 5, competitorId: 101, type: 'punch_store', newValue: punchValue(1, 31) },
+      { id: 6, competitorId: 101, type: 'punch_store', newValue: punchValue(2, -1) },
+      { id: 7, competitorId: 101, type: 'punch_store', newValue: 'not json' },
+    ]);
+    mockPrisma.event.findUniqueOrThrow.mockResolvedValue({ timezone: 'Europe/Prague' });
+    mockPrisma.punch.findMany.mockResolvedValue([
+      { id: 2, card: 2055123, controlCode: -1, punchTime: new Date('2026-06-14T08:00:00.500Z') },
+      { id: 1, card: 2055123, controlCode: 31, punchTime: new Date('2026-06-14T08:00:00.000Z') },
+    ]);
+
+    const text = await (await poll({ competition: '42', lastid: '4', pwd: 'secret' })).text();
+
+    expect(text).toContain('lastid="7"');
+    expect(text).toContain(
+      '<p code="31" card="2055123" time="360000"/><p code="0" card="2055123" time="360005" type="finish"/>',
+    );
+    expect(text).not.toContain('<entry');
+  });
+
+  it('records the poll as device activity only after authentication', async () => {
+    await poll({ competition: '42', lastid: '0', pwd: 'wrong' });
+    expect(mockNoteMeosPoll).not.toHaveBeenCalled();
+
+    await poll({ competition: '42', lastid: '0', pwd: 'secret' });
+    expect(mockNoteMeosPoll).toHaveBeenCalledWith(mockPrisma, 'event-1', 42);
   });
 
   it('keeps incoming lastid when there are no changes', async () => {

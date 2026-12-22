@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- List radio punches, including unmatched cards, under event Insights.
+- Forward matched radio punches to MeOS through the MIP poll (`<p>` elements).
 - Import course definitions, controls, maps and category assignments in one
   request. Synchronization archives unused courses without changing their IDs.
 - Add a public roadmap built from GitHub milestones and an in-app report form
@@ -73,6 +75,8 @@ and this project adheres to
 
 ### Fixed
 
+- Keep the MeOS device online while MeOS only polls MIP.
+- Show a readable punch in the changes report instead of raw JSON.
 - Stop logging the same organisation, short name and registration change on
   every IOF XML upload. Clubs whose names differ only by diacritics or case
   (for example Kotlarka and Kotlářka) are no longer merged into one

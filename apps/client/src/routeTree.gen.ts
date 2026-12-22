@@ -43,6 +43,7 @@ import { Route as EventsEventIdInsightsCardsRouteImport } from './routes/events/
 import { Route as EventsEventIdInsightsDevicesRouteImport } from './routes/events/$eventId/insights.devices'
 import { Route as EventsEventIdInsightsEntriesRouteImport } from './routes/events/$eventId/insights.entries'
 import { Route as EventsEventIdInsightsPaymentsRouteImport } from './routes/events/$eventId/insights.payments'
+import { Route as EventsEventIdInsightsPunchesRouteImport } from './routes/events/$eventId/insights.punches'
 import { Route as EventsEventIdEntriesEntryIdEditRouteImport } from './routes/events/$eventId/entries_.$entryId_.edit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -222,6 +223,12 @@ const EventsEventIdInsightsPaymentsRoute =
     path: '/payments',
     getParentRoute: () => EventsEventIdInsightsRoute,
   } as any)
+const EventsEventIdInsightsPunchesRoute =
+  EventsEventIdInsightsPunchesRouteImport.update({
+    id: '/punches',
+    path: '/punches',
+    getParentRoute: () => EventsEventIdInsightsRoute,
+  } as any)
 const EventsEventIdEntriesEntryIdEditRoute =
   EventsEventIdEntriesEntryIdEditRouteImport.update({
     id: '/events/$eventId/entries_/$entryId_/edit',
@@ -263,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/events/$eventId/insights/devices': typeof EventsEventIdInsightsDevicesRoute
   '/events/$eventId/insights/entries': typeof EventsEventIdInsightsEntriesRoute
   '/events/$eventId/insights/payments': typeof EventsEventIdInsightsPaymentsRoute
+  '/events/$eventId/insights/punches': typeof EventsEventIdInsightsPunchesRoute
   '/events/$eventId/insights/': typeof EventsEventIdInsightsIndexRoute
   '/events/$eventId/entries/$entryId/edit': typeof EventsEventIdEntriesEntryIdEditRoute
 }
@@ -299,6 +307,7 @@ export interface FileRoutesByTo {
   '/events/$eventId/insights/devices': typeof EventsEventIdInsightsDevicesRoute
   '/events/$eventId/insights/entries': typeof EventsEventIdInsightsEntriesRoute
   '/events/$eventId/insights/payments': typeof EventsEventIdInsightsPaymentsRoute
+  '/events/$eventId/insights/punches': typeof EventsEventIdInsightsPunchesRoute
   '/events/$eventId/insights': typeof EventsEventIdInsightsIndexRoute
   '/events/$eventId/entries/$entryId/edit': typeof EventsEventIdEntriesEntryIdEditRoute
 }
@@ -337,6 +346,7 @@ export interface FileRoutesById {
   '/events/$eventId/insights/devices': typeof EventsEventIdInsightsDevicesRoute
   '/events/$eventId/insights/entries': typeof EventsEventIdInsightsEntriesRoute
   '/events/$eventId/insights/payments': typeof EventsEventIdInsightsPaymentsRoute
+  '/events/$eventId/insights/punches': typeof EventsEventIdInsightsPunchesRoute
   '/events/$eventId/insights/': typeof EventsEventIdInsightsIndexRoute
   '/events/$eventId/entries_/$entryId_/edit': typeof EventsEventIdEntriesEntryIdEditRoute
 }
@@ -376,6 +386,7 @@ export interface FileRouteTypes {
     | '/events/$eventId/insights/devices'
     | '/events/$eventId/insights/entries'
     | '/events/$eventId/insights/payments'
+    | '/events/$eventId/insights/punches'
     | '/events/$eventId/insights/'
     | '/events/$eventId/entries/$entryId/edit'
   fileRoutesByTo: FileRoutesByTo
@@ -412,6 +423,7 @@ export interface FileRouteTypes {
     | '/events/$eventId/insights/devices'
     | '/events/$eventId/insights/entries'
     | '/events/$eventId/insights/payments'
+    | '/events/$eventId/insights/punches'
     | '/events/$eventId/insights'
     | '/events/$eventId/entries/$entryId/edit'
   id:
@@ -449,6 +461,7 @@ export interface FileRouteTypes {
     | '/events/$eventId/insights/devices'
     | '/events/$eventId/insights/entries'
     | '/events/$eventId/insights/payments'
+    | '/events/$eventId/insights/punches'
     | '/events/$eventId/insights/'
     | '/events/$eventId/entries_/$entryId_/edit'
   fileRoutesById: FileRoutesById
@@ -725,6 +738,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsEventIdInsightsPaymentsRouteImport
       parentRoute: typeof EventsEventIdInsightsRoute
     }
+    '/events/$eventId/insights/punches': {
+      id: '/events/$eventId/insights/punches'
+      path: '/punches'
+      fullPath: '/events/$eventId/insights/punches'
+      preLoaderRoute: typeof EventsEventIdInsightsPunchesRouteImport
+      parentRoute: typeof EventsEventIdInsightsRoute
+    }
     '/events/$eventId/entries_/$entryId_/edit': {
       id: '/events/$eventId/entries_/$entryId_/edit'
       path: '/events/$eventId/entries/$entryId/edit'
@@ -741,6 +761,7 @@ interface EventsEventIdInsightsRouteChildren {
   EventsEventIdInsightsDevicesRoute: typeof EventsEventIdInsightsDevicesRoute
   EventsEventIdInsightsEntriesRoute: typeof EventsEventIdInsightsEntriesRoute
   EventsEventIdInsightsPaymentsRoute: typeof EventsEventIdInsightsPaymentsRoute
+  EventsEventIdInsightsPunchesRoute: typeof EventsEventIdInsightsPunchesRoute
   EventsEventIdInsightsIndexRoute: typeof EventsEventIdInsightsIndexRoute
 }
 
@@ -750,6 +771,7 @@ const EventsEventIdInsightsRouteChildren: EventsEventIdInsightsRouteChildren = {
   EventsEventIdInsightsDevicesRoute: EventsEventIdInsightsDevicesRoute,
   EventsEventIdInsightsEntriesRoute: EventsEventIdInsightsEntriesRoute,
   EventsEventIdInsightsPaymentsRoute: EventsEventIdInsightsPaymentsRoute,
+  EventsEventIdInsightsPunchesRoute: EventsEventIdInsightsPunchesRoute,
   EventsEventIdInsightsIndexRoute: EventsEventIdInsightsIndexRoute,
 }
 

@@ -23,12 +23,15 @@ export type MipPunch = {
   time: number;
   card?: number;
   startNumber?: number;
+  /** MeOS overrides `code` with the special punch when `type` is present. */
+  type?: 'start' | 'finish' | 'check';
 };
 
 export type MipDocument = {
   firstId?: number;
   lastId: number;
   entries: MipEntry[];
+  punches?: MipPunch[];
 };
 
 function escapeXml(value: string): string {
@@ -117,7 +120,7 @@ function renderPunch(punch: MipPunch): string {
   const identity =
     punch.card !== undefined ? attr('card', punch.card) : attr('sno', punch.startNumber);
 
-  return `<p${attr('code', punch.code)}${identity}${attr('time', punch.time)}/>`;
+  return `<p${attr('code', punch.code)}${identity}${attr('time', punch.time)}${attr('type', punch.type)}/>`;
 }
 
 export function renderMipDocument(document: MipDocument): string {
@@ -128,11 +131,13 @@ export function renderMipDocument(document: MipDocument): string {
       return punch ? [renderEntry(entry), renderPunch(punch)] : [renderEntry(entry)];
     })
     .join('');
+  const punches = (document.punches ?? []).map(renderPunch).join('');
 
   return (
     '<?xml version="1.0" encoding="UTF-8"?>' +
     `<MIPData xmlns="${MEOS_MIP_NAMESPACE}"${firstIdAttribute}${attr('lastid', document.lastId)}>` +
     entries +
+    punches +
     '</MIPData>'
   );
 }

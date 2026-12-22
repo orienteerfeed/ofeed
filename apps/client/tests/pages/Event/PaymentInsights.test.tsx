@@ -111,6 +111,7 @@ describe('event insights UI', () => {
         .map(link => link.getAttribute('href'))
     ).toEqual([
       '/events/race/insights/devices',
+      '/events/race/insights/punches',
       '/events/race/insights/anomalies',
       '/events/race/insights/cards',
       '/events/race/insights/entries',
