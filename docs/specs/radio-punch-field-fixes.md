@@ -26,6 +26,13 @@ subscription for punches, and a retention policy for the punch ledger.
       `<p code card time [type]>`. `time` is tenths of a second since midnight in the event time
       zone; `type` is `start`, `finish` or `check` for codes 0, -1 and -2.
 - [x] AC-02: a punch row does not emit a competitor `<entry>`; MOP-origin changes stay suppressed.
+- [x] AC-07: changes logged with origin `IT` (MeOS and file uploads) are never returned by MIP,
+      except radio punches.
+- [x] AC-08: a competitor MeOS already knows (numeric MeOS ID) gets name, class and only the fields
+      changed in OFeed; others get a full entry. Start time and note changes are forwarded.
+- [x] AC-09: status uses MeOS codes (`NS`, `MP`, `DQ`, `NF`, `MX`, `NC`, `CC`, `OK`, `UN`). A
+      check-in (`Active`) is sent as a `type="check"` punch and clears an earlier DNS.
+- [x] AC-10: a MOP upload with unknown status does not undo `Active` in OFeed.
 - [x] AC-03: a punch superseded before the next poll is still forwarded.
 - [x] AC-04: a successful authenticated MIP poll refreshes the MeOS device without changing upload
       metrics. Telemetry failure never changes the XML response.
@@ -43,6 +50,11 @@ subscription for punches, and a retention policy for the punch ledger.
   settings (defaults: check 3, start 1, finish 2). Otherwise it is an ordinary control.
 - A MOP upload can still overwrite status and splits, and supersedes ledger punches, if MeOS sends
   a competitor before it has polled the punch.
+- MeOS accepts a changed name only if at least two name parts still match. Otherwise it creates a
+  second competitor when "Allow entry" is on, or rejects the entry when it is off. Keep it off.
+- A removed SI card, bib, club or start time cannot be expressed and stays in MeOS.
+- A reset from `Active` to unknown in MeOS does not reach OFeed.
+- A changelog row committed after a poll has already passed its ID is never delivered.
 - With `lastid=0` MeOS receives every stored radio punch of the event, including test punches that
   matched a competitor.
 
@@ -67,8 +79,7 @@ subscription for punches, and a retention policy for the punch ledger.
 
 ## Open questions
 
-- MeOS time handling was read from
-  [onlineinput.cpp](https://github.com/melinsoftware/meos/blob/master/code/onlineinput.cpp);
-  `getRelativeTime` and duplicate handling in `addFreePunch` were not verified.
-- The existing `Active` status marker is sent as `<p code="0" time="0"/>`. The same source appears
-  to ignore punches with code 0. Verify and, if so, change it separately.
+- MeOS behaviour above was read from its source
+  ([onlineinput.cpp](https://github.com/melinsoftware/meos/blob/master/code/onlineinput.cpp),
+  `oRunner.cpp`, `meos_util.cpp`), not observed. `starttime` and `status` are read by MeOS but are
+  not part of the published MIP 3.0 schema.
