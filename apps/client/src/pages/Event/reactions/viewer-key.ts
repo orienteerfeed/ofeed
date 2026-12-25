@@ -7,17 +7,30 @@ import { REACTION_VIEWER_HEADER, reactionViewerKeySchema } from '@repo/shared';
  */
 export const REACTION_VIEWER_STORAGE_KEY = 'ofeed-reaction-viewer';
 
+// Used only while persistent storage is unavailable (private mode, blocked storage), so one page
+// load keeps a single identity instead of minting a new key per request.
+let memoryKey: string | undefined;
+
 export function getReactionViewerKey(
   storage: Storage | undefined = safeStorage()
 ): string {
-  const existing = storage?.getItem(REACTION_VIEWER_STORAGE_KEY);
+  let existing: string | null | undefined;
+  try {
+    existing = storage?.getItem(REACTION_VIEWER_STORAGE_KEY);
+  } catch {
+    existing = undefined; // Reads can throw as well; fall back to the in-memory key.
+  }
   if (existing && reactionViewerKeySchema.safeParse(existing).success)
     return existing;
-  const created = crypto.randomUUID();
+
+  const created = memoryKey ?? crypto.randomUUID();
   try {
-    storage?.setItem(REACTION_VIEWER_STORAGE_KEY, created);
+    if (!storage) throw new Error('storage unavailable');
+    storage.setItem(REACTION_VIEWER_STORAGE_KEY, created);
+    memoryKey = undefined;
   } catch {
-    // Storage may be unavailable (private mode); the key then lives for this page load only.
+    // Storage unavailable: keep the key in memory for this page load.
+    memoryKey = created;
   }
   return created;
 }
@@ -25,10 +38,11 @@ export function getReactionViewerKey(
 export function resetReactionViewerKey(
   storage: Storage | undefined = safeStorage()
 ): void {
+  memoryKey = undefined;
   try {
     storage?.removeItem(REACTION_VIEWER_STORAGE_KEY);
   } catch {
-    // Nothing to reset when storage is unavailable.
+    // Nothing persisted to reset when storage is unavailable.
   }
 }
 

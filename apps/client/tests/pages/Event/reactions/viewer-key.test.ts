@@ -37,4 +37,34 @@ describe('reaction viewer key', () => {
     resetReactionViewerKey(storage);
     expect(getReactionViewerKey(storage)).not.toBe(first);
   });
+
+  describe('when storage is unavailable', () => {
+    const throwingStorage = (): Storage => ({
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('quota');
+      },
+      removeItem: () => {
+        throw new Error('blocked');
+      },
+      clear: () => undefined,
+      key: () => null,
+      length: 0,
+    });
+
+    it('keeps one key per page load instead of a new one per call', () => {
+      resetReactionViewerKey(throwingStorage());
+      const first = getReactionViewerKey(throwingStorage());
+      expect(getReactionViewerKey(throwingStorage())).toBe(first);
+      expect(getReactionViewerKey(throwingStorage())).toBe(first);
+    });
+
+    it('clears the in-memory key on reset', () => {
+      const first = getReactionViewerKey(throwingStorage());
+      resetReactionViewerKey(throwingStorage());
+      expect(getReactionViewerKey(throwingStorage())).not.toBe(first);
+    });
+  });
 });
