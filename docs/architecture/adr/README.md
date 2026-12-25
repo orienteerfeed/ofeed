@@ -61,3 +61,4 @@ inventing approvers. Link replacement records in both directions.
 - [0032](0032-reader-bt-and-receipt-printers.md): proposed SPORTident Reader BT over Web Bluetooth and receipts printed directly with ESC/POS over Web Serial, from one line layout shared with the browser print.
 - [0033](0033-network-receipt-printers.md): proposed receipts on Epson network printers with ePOS-Print directly from the page; no server relay, port 9100 left to `ofeed-desk`.
 - [0018](0018-feedback-via-discord-webhook.md): proposed anonymous feedback delivery through a Discord webhook with Turnstile, and a roadmap from GitHub milestones.
+- [0034](0034-single-event-ownership-and-offline-fencing.md): accepted; the `OWNER` membership is the only ownership source (`authorId` becomes `createdById`), offline commands run under the event lock and are fenced by authority and data epochs.

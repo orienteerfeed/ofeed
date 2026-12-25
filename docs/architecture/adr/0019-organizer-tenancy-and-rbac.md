@@ -33,9 +33,9 @@ Option 3.
   organization's events.
 - Event staff roles (11, incl. `OWNER`) live in `EventMember`/`EventMemberRole`.
   Permissions are derived in code (`EVENT_ROLE_PERMISSIONS`), default deny.
-- An explicit `OWNER` membership is authoritative. `Event.authorId` remains the
-  historical author and is the owner only while no `OWNER` membership exists
-  (legacy events); the migration backfills `OWNER` memberships for authors.
+- An explicit `OWNER` membership is the only ownership source. `Event.authorId`
+  (now `createdById`) is the historical creator and authorizes nothing; the
+  legacy fallback was removed by [0034](0034-single-event-ownership-and-offline-fencing.md).
 - `OWNER` is never assignable through role edits; ownership changes only via an
   audited transfer. Organizations keep at least one owner (row lock).
 - Non-members get 404, members without a permission 403.

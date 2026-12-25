@@ -38,7 +38,7 @@ share is given.
 2. Members, invitations, organization roles (Owner, Administrator, Event Manager, Finance Manager, Member); last owner cannot leave.
 3. ARES lookup with preview and explicit confirmation (reuses ADR 0016 adapter).
 4. Bank accounts (IBAN/BIC validated, manual entry).
-5. Event ownership (`EventMember` owner backfilled from `authorId`), staff roles, ownership transfer, audited.
+5. Event ownership (the `OWNER` member is the only source, backfilled from the historical creator `createdById`, see ADR 0034), staff roles, ownership transfer, audited.
 6. Central permission registry and evaluator, default deny, used by GraphQL/REST adapters for new operations and by `authz.ts` for existing owner checks.
 7. Cross-tenant isolation tests.
 

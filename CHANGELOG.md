@@ -10,6 +10,22 @@ and this project adheres to
 
 ### Added
 
+- Single event ownership (ADR 0034): the `OWNER` membership is the only owner;
+  the database refuses a second owner. Ownerless events (missing or deleted
+  creator, deleted owner) are queued in `EventOwnershipReview` instead of being
+  assigned to a guessed account.
+- Offline commands run under the event-wide write lock and carry optional
+  `authorityEpoch` and `dataEpoch`; stale commands are journaled as
+  `AUTHORITY_EPOCH_STALE` or `DATA_EPOCH_STALE` and never applied. The change
+  feed returns `resetRequired` after a data reset. `OperationCommand` stores
+  both epochs.
+- The organizer workspace shows the roles of the user and the organization
+  next to each event and also lists events granted by organization roles
+  (GraphQL `OrganizerEventSummary.myRoles`, `myOrganizationRoles`,
+  `organizationName`).
+- Real-database CI: ownership, offline concurrency, payments, race office,
+  punches, start lists and a populated-database upgrade test run on MariaDB.
+
 - Event creation in two steps: general information, then the data source
   (OFeed, ORIS, QuickEvent, MeOS or other IOF XML software) with an
   explanation of what it means. `POST /rest/v1/events` accepts `dataSource`
@@ -241,6 +257,22 @@ and this project adheres to
 
 ### Changed
 
+- `Event.authorId` is renamed `createdById` (historical creator, never used for
+  authorization). GraphQL `Event.authorId` stays as a deprecated alias.
+  Ownership transfer is atomic, bumps the authority epoch, revokes the event
+  Basic credentials and no longer keeps the former owner as director unless
+  `keepPreviousOwnerAsDirector` is set.
+- Account deletion deletes only events the account currently owns; events
+  transferred away survive, organization events are never deleted and a vacated
+  event is audited (`event.owner.vacated`).
+- Organizer e-mail, notifications, unpublished-event access, embargoed splits
+  and favorites follow current permissions; a former owner receives nothing new
+  and sees no protected history. Entrant confirmations are unchanged.
+- The event-management navigation derives access from `myEventAccess`, not from
+  the creator.
+- `hundredthPrecision` stays replaced by `timingPrecision`; the public REST
+  detail keeps a derived deprecated `hundredthPrecision`.
+
 - Settings: the Data source tab follows General; the QuickEvent and MeOS
   connection details moved there from General › Integrations. Files and
   Classes say when another system owns the data.
@@ -334,6 +366,10 @@ and this project adheres to
   results table. Refs #293.
 
 ### Fixed
+
+- Editing an entry order that moves a start slot now takes the event lock, so a
+  concurrent new order can no longer claim the same start time.
+- The race office reports a repeated registration before a taken card.
 
 - Class fees such as 19.99 are no longer refused as having more than two decimal
   places.

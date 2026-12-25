@@ -17,8 +17,8 @@
 
 Discovery facts:
 
-- Event authorization is owner-only: `apps/server/src/utils/authz.ts`
-  (`Event.authorId`), plus platform `ADMIN`; 53 call sites import it.
+- Event authorization was owner-only via `Event.authorId`; since 2026-12-25 the
+  `OWNER` membership is the only source (ADR 0034), plus platform `ADMIN`.
 - `Organisation` = event-scoped competitor club snapshot. Organizer tenants
   must use a new name (`OrganizerOrganization`, see ADR 0018).
 - Punch ledger (ADR 0003), entry payment ledger (ADR 0004), create idempotency

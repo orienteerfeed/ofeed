@@ -45,6 +45,12 @@ The steps are shown in Settings › Data source and in the guided setup.
 - Other software: send IOF XML 3 to `POST /rest/v1/upload/iof` with the event
   id and password (HTTP Basic), or upload the files in Files.
 
+The event Basic credential is event-scoped: it authorizes by event id and the
+user id it resolves to is only the audit actor (the historical creator, else
+the current owner). An ownership transfer deletes the password, so the previous
+credential stays invalid and the new owner issues a new one (ADR 0034).
+QuickEvent and MeOS protocol rows keep the same audit identity as before.
+
 The event password expires after 7 days; the checklist task "Connect the
 timing software" reopens when it expires.
 

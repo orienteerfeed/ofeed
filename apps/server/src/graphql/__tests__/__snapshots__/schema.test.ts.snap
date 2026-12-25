@@ -1761,8 +1761,17 @@ type OrganizerEventSummary {
   id: ID!
   location: String
   managementMode: EventManagementMode!
+
+  """Organization roles of the signed-in user that apply to this event."""
+  myOrganizationRoles: [String!]!
+
+  """Direct event roles of the signed-in user."""
+  myRoles: [String!]!
   name: String!
   organizationId: String
+
+  """Organizing organization, for context next to the event."""
+  organizationName: String
   published: Boolean!
   timezone: String!
 }
