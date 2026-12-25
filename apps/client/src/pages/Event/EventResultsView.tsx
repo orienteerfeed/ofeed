@@ -726,7 +726,7 @@ export const EventResultsView = ({
           <div
             role="group"
             aria-label={t('Pages.Event.Results.View.Label')}
-            className="grid w-full grid-cols-3 gap-0.5 rounded-md bg-surface p-0.5 sm:inline-grid sm:w-auto"
+            className="grid w-full auto-cols-fr grid-flow-col gap-0.5 rounded-md bg-surface p-0.5 sm:inline-grid sm:w-auto"
           >
             {viewOptions.map(option => (
               <button
@@ -735,7 +735,7 @@ export const EventResultsView = ({
                 aria-pressed={viewMode === option.mode}
                 onClick={() => setViewMode(option.mode)}
                 className={cn(
-                  'inline-flex h-8 items-center justify-center gap-1.5 rounded-[3px] px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'inline-flex h-8 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[3px] px-2 text-sm sm:px-3 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   viewMode === option.mode
                     ? 'bg-raised font-semibold text-ink shadow-sm'
                     : 'text-ink-muted hover:text-ink'
