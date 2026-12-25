@@ -46,6 +46,7 @@ import {
   type EntryOrderStatusUpdateResponse,
   type EntryOrderStatusUpdateVariables,
 } from '../Entries/entryOrders.gql';
+import { PendingOfficeConflictError } from '@/lib/office/pending-transaction';
 import { usePendingOfficeTransaction } from './usePendingOfficeTransaction';
 import { CardChangeDialog } from './CardChangeDialog';
 import { CashdeskPanel } from './CashdeskPanel';
@@ -308,15 +309,25 @@ export function EventOfficePage() {
   };
 
   const submit = async (contact: OfficeContact, feeWaived: boolean) => {
-    const outcome = await send(
-      toTransactionInput(cart, {
-        eventId,
-        cashdeskSessionClientId: cashdesk.session?.sessionClientId ?? null,
-        contact,
-        feeWaived,
-      })
-    );
-    finish(outcome, cart);
+    try {
+      const outcome = await send(
+        toTransactionInput(cart, {
+          eventId,
+          cashdeskSessionClientId: cashdesk.session?.sessionClientId ?? null,
+          contact,
+          feeWaived,
+        })
+      );
+      finish(outcome, cart);
+    } catch (cause) {
+      // A changed cart never replaces an unconfirmed transaction: the earlier
+      // one may be saved already, and a second one would be a duplicate.
+      if (cause instanceof PendingOfficeConflictError) {
+        setNotice(t('Pages.Office.Pending.Blocked'));
+        return;
+      }
+      throw cause;
+    }
   };
 
   const [retrying, setRetrying] = useState(false);

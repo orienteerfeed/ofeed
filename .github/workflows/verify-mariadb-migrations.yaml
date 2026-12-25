@@ -43,6 +43,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Fetch integration branch for the upgrade test
+        run: git fetch --no-tags origin develop:refs/remotes/origin/develop
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -85,6 +89,8 @@ jobs:
 
       - name: Upgrade test from the develop schema with populated data (ADR 0034)
         if: ${{ !inputs.advisory }}
+        env:
+          UPGRADE_BASE_REF: origin/develop
         run: scripts/ci/test-migration-upgrade.sh
 
       - name: Run real-database integration suites (ownership, offline operations, payments, race office, punches, start lists)

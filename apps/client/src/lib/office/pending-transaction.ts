@@ -36,6 +36,14 @@ const PREFIX = 'office-pending:';
 const keyOf = (eventId: string, userId: number) =>
   `${PREFIX}${eventId}:${userId}`;
 
+/** An earlier transaction of this desk has no known outcome yet. */
+export class PendingOfficeConflictError extends Error {
+  constructor(readonly requestId: string) {
+    super('An unconfirmed office transaction must be resolved first.');
+    this.name = 'PendingOfficeConflictError';
+  }
+}
+
 export class PendingOfficeStore {
   private constructor(private readonly db: IDBDatabase) {}
 
@@ -84,7 +92,9 @@ export class PendingOfficeStore {
 
   /**
    * Stores the transaction durably (resolves after commit) and returns the one
-   * to send. The same body keeps its request id; a changed body replaces it.
+   * to send. The same body keeps its request id. A different body is refused
+   * with `PendingOfficeConflictError` while an unresolved one exists; it is only
+   * replaced after the outcome is known (`clear`) or the record has expired.
    */
   async begin(
     eventId: string,
@@ -110,6 +120,12 @@ export class PendingOfficeStore {
           body: current.body,
           createdAtMs: current.createdAtMs,
         };
+      }
+      if (current && nowMs - current.createdAtMs <= PENDING_TTL_MS) {
+        // The earlier transaction may have been committed by the server: a
+        // different body must not take its place before the outcome is known,
+        // otherwise a second, duplicate registration could be created.
+        throw new PendingOfficeConflictError(current.requestId);
       }
       const created: StoredPending = {
         key,

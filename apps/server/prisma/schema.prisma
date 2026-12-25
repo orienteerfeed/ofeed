@@ -407,7 +407,7 @@ model Event {
   // Historical creator only (ADR 0034). Never used for authorization: the
   // current owner is the EventMember holding the OWNER role.
   createdBy                    User?                          @relation("EventCreatedBy", fields: [createdById], references: [id])
-  createdById                  Int?                           @db.UnsignedInt
+  createdById                  Int?                           @map("authorId") @db.UnsignedInt
   // Bumped when the event data is reset or deleted; commands captured before
   // the reset never apply to data imported afterwards (ADR 0034).
   dataEpoch                    Int                            @default(1) @db.UnsignedInt

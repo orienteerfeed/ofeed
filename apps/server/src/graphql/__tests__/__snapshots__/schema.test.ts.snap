@@ -1491,6 +1491,9 @@ type Mutation {
   resendEmailVerification: ResetResponse!
   resetPassword(newPassword: String!, token: String!): ResetResponse!
 
+  """Assigns an owner to an ownerless event. Platform administrators only."""
+  resolveOwnershipReview(eventId: String!, newOwnerUserId: Int!): Boolean!
+
   """Validates an unpublished revision against the current entries."""
   revalidateStartListRevision(eventId: String!, revision: Int!): StartListRevision!
   revokeDevice(deviceId: String!): Boolean!
@@ -1843,6 +1846,18 @@ enum OrganizerRole {
   OWNER
 }
 
+"""
+An event without an owner, waiting for a platform administrator (ADR 0034).
+"""
+type OwnershipReview {
+  createdAt: DateTime!
+  eventDate: DateTime!
+  eventId: String!
+  eventName: String!
+  previousUserId: Int
+  reason: String!
+}
+
 type PageInfo {
   endCursor: String
   hasNextPage: Boolean!
@@ -2004,6 +2019,9 @@ type Query {
   organizerMembers(organizationId: ID!): [OrganizerMember!]!
   organizerOrganization(id: ID!): OrganizerOrganization!
   organizerRegistryPreview(companyId: String!, organizationId: ID!): BusinessRegistryRecord
+
+  """Ownerless events to resolve. Platform administrators only."""
+  ownershipReviews: [OwnershipReview!]!
   resultFeedByEvent(eventId: String!): [Competitor!]!
   searchEvents(query: String!): [Event]!
   searchOrganisationNames(eventId: String!, q: String!): [OrganisationName!]!

@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => {
     event: { create: vi.fn() },
     eventMember: { upsert: vi.fn(async () => ({ id: 'member-1' })) },
     eventMemberRole: { findFirst: vi.fn(async () => null), create: vi.fn() },
+    eventOwnershipReview: { updateMany: vi.fn(async () => ({ count: 0 })) },
     idempotencyResponse: {
       create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
         if (stored.has(data.id as string)) {

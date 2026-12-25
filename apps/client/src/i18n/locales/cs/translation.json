@@ -3277,7 +3277,8 @@
       "Pending": {
         "Message": "Transakce byla odeslána, ale výsledek nedorazil. Zopakováním získáte původní výsledek, nic se nevytvoří dvakrát.",
         "Retry": "Zopakovat",
-        "Discard": "Zahodit"
+        "Discard": "Zahodit",
+        "Blocked": "Nejprve vyřešte nepotvrzenou transakci výše: zopakujte ji a získáte původní výsledek, nebo ji zahoďte, jen když jste ověřili, že nebyla uložena."
       }
     },
     "Readout": {

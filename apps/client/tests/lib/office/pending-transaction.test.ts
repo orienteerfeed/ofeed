@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   PENDING_TTL_MS,
+  PendingOfficeConflictError,
   PendingOfficeStore,
 } from '@/lib/office/pending-transaction';
 
@@ -23,11 +24,30 @@ describe('PendingOfficeStore', () => {
     );
   });
 
-  it('issues a new id when the body changes', async () => {
+  it('refuses a different body while the earlier outcome is unknown', async () => {
     const store = await PendingOfficeStore.open(new IDBFactory());
     const a = await store.begin('e1', 7, '{"a":1}', nextId, 1_000);
+    await expect(
+      store.begin('e1', 7, '{"a":2}', nextId, 2_000)
+    ).rejects.toBeInstanceOf(PendingOfficeConflictError);
+    // The unresolved transaction is untouched and still retryable.
+    expect(await store.load('e1', 7, 3_000)).toEqual(a);
+  });
+
+  it('accepts a different body after the outcome is known or the record expired', async () => {
+    const store = await PendingOfficeStore.open(new IDBFactory());
+    const a = await store.begin('e1', 7, '{"a":1}', nextId, 1_000);
+    await store.clear('e1', 7);
     const b = await store.begin('e1', 7, '{"a":2}', nextId, 2_000);
     expect(b.requestId).not.toBe(a.requestId);
+    const c = await store.begin(
+      'e1',
+      7,
+      '{"a":3}',
+      nextId,
+      2_000 + PENDING_TTL_MS + 1
+    );
+    expect(c.requestId).not.toBe(b.requestId);
   });
 
   it('forgets a transaction once its outcome is known', async () => {

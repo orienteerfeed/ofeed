@@ -257,8 +257,10 @@ and this project adheres to
 
 ### Changed
 
-- `Event.authorId` is renamed `createdById` (historical creator, never used for
-  authorization). GraphQL `Event.authorId` stays as a deprecated alias.
+- `Event.authorId` becomes the Prisma field `createdById` (historical creator,
+  never used for authorization) on the unchanged database column `authorId`, so
+  the migration needs no column rename during rollout. GraphQL `Event.authorId`
+  stays as a deprecated alias.
   Ownership transfer is atomic, bumps the authority epoch, revokes the event
   Basic credentials and no longer keeps the former owner as director unless
   `keepPreviousOwnerAsDirector` is set.
@@ -366,6 +368,15 @@ and this project adheres to
   results table. Refs #293.
 
 ### Fixed
+
+- Ownership transfer, organization move, role change and member removal verify
+  permission again under the event lock; account deletion re-reads ownership
+  with locking reads; organization role changes, removals and event moves revoke
+  offline grants; grant issue and revoke take the event lock.
+- Race office: a changed cart no longer replaces an unconfirmed transaction and
+  the recovery banner appears without a reload.
+- Ownerless events are listed for administrators (`ownershipReviews`) and
+  resolved with `resolveOwnershipReview`; granting an owner closes the review.
 
 - Editing an entry order that moves a start slot now takes the event lock, so a
   concurrent new order can no longer claim the same start time.

@@ -668,6 +668,41 @@ describe('transaction', () => {
     expect(lastInput().requestId).not.toBe(first);
   });
 
+  it('does not replace an unconfirmed transaction by a changed cart and shows it without a reload', async () => {
+    office.createTransaction.mockRejectedValue(new Error('Failed to fetch'));
+    render(<EventOfficePage />);
+    await addRunner();
+    click(page.Cart.Pay);
+    expect(
+      await screen.findByText(page.TransactionErrors.UNKNOWN)
+    ).toBeInTheDocument();
+    // The recovery banner is there at once, not only after a reload.
+    expect(await screen.findByText(page.Pending.Message)).toBeInTheDocument();
+    const calls = office.createTransaction.mock.calls.length;
+    const key = lastInput().requestId;
+
+    // Changing the cart (here: waiving the fee) must not send a new transaction.
+    fireEvent.click(screen.getByLabelText(page.Cart.Waive));
+    click(page.Cart.SaveFree);
+    expect(await screen.findByText(page.Pending.Blocked)).toBeInTheDocument();
+    expect(office.createTransaction).toHaveBeenCalledTimes(calls);
+
+    // The original transaction stays retryable with its key.
+    office.createTransaction.mockResolvedValue({
+      entryId: 'en9',
+      competitorIds: [90],
+      paymentReference: '9001',
+      currency: 'CZK',
+      totalMinor: 35_000,
+      qrPayment: qrPayment(350),
+    });
+    click(page.Pending.Retry);
+    await waitFor(() =>
+      expect(office.createTransaction).toHaveBeenCalledTimes(calls + 1)
+    );
+    expect(lastInput().requestId).toBe(key);
+  });
+
   it('survives a lost response and a reload: the retry reuses the key and shows the original result', async () => {
     office.createTransaction.mockRejectedValue(new Error('Failed to fetch'));
     const first = render(<EventOfficePage />);

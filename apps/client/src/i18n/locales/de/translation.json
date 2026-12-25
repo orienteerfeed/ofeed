@@ -3120,7 +3120,8 @@
       "Pending": {
         "Message": "Eine Transaktion wurde gesendet, das Ergebnis kam aber nie an. Wiederholen liefert das ursprüngliche Ergebnis; nichts wird doppelt angelegt.",
         "Retry": "Wiederholen",
-        "Discard": "Verwerfen"
+        "Discard": "Verwerfen",
+        "Blocked": "Klären Sie zuerst die unbestätigte Transaktion oben: Wiederholen Sie sie, um das ursprüngliche Ergebnis zu erhalten, oder verwerfen Sie sie nur, wenn Sie geprüft haben, dass sie nicht gespeichert wurde."
       }
     },
     "Readout": {

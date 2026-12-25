@@ -21,7 +21,10 @@ commands captured earlier.
 Ownership
 
 - The owner is the `EventMember` with the `OWNER` role, nothing else.
-  `Event.authorId` is renamed `createdById` (historical creator, audit only).
+  The Prisma field `Event.createdById` (historical creator, audit only) is
+  mapped to the unchanged database column `authorId` (`@map`): no physical
+  rename, so pods of the previous release keep working while the migration job
+  runs (expand/contract; a physical rename can follow in a later release).
   GraphQL keeps `Event.authorId` as a deprecated alias of `createdById`; the
   protocol `authorId` of QuickEvent/MeOS rows stays the integration audit actor.
 - `EventMemberRole.ownerEventId` is unique and set only for `OWNER`: the
@@ -71,6 +74,38 @@ Offline operations
   or removal revokes only that user's `OfflineGrant` rows.
 - The change feed serves only commands of the current data epoch; a client with
   an older epoch receives `resetRequired` and cursor 0.
+
+Concurrency of staff changes
+
+- Ownership transfer, organization move, role change and member removal check
+  the caller's permission again after taking the event row lock, in a
+  READ COMMITTED transaction (MariaDB's default REPEATABLE READ would reuse the
+  snapshot taken before the lock). Of two concurrent transfers from the same
+  owner exactly one succeeds.
+- Account deletion locks events in ascending id order and then re-reads
+  ownership and memberships with locking reads (`SELECT ... FOR UPDATE`), which
+  see committed transfers; ownership that appears meanwhile is locked and the
+  read repeats until stable.
+- Offline grants are issued and revoked under the same event lock that command
+  ingestion takes. Organization role changes, organization member removal and
+  moving an event between organizations revoke the affected grants (the move
+  bumps `authorityEpoch`). A grant is also refused when its holder has no
+  permission at all on the event at ingestion time.
+
+Ownerless events
+
+- `EventOwnershipReview` rows are listed to platform administrators
+  (`ownershipReviews`) and resolved by `resolveOwnershipReview`, which assigns
+  an active user as owner, bumps the authority epoch and audits it. Every
+  other way of granting ownership closes the open review as well.
+
+Rollout (expand phase)
+
+- The migration is additive for old code. During the rollout window old pods
+  create events with `authorId` only; run
+  `apps/server/prisma/ops/reconcile-event-ownership.sql` (idempotent) after the
+  last old pod is gone. Rolling back the image is then possible because no
+  column was renamed; rolling back the data requires the pre-migration backup.
 
 ## Consequences
 

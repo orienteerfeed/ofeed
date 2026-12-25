@@ -3270,7 +3270,8 @@
       "Pending": {
         "Message": "En transaktion skickades men svaret kom aldrig fram. Försök igen för att få det ursprungliga resultatet; inget skapas två gånger.",
         "Retry": "Försök igen",
-        "Discard": "Förkasta"
+        "Discard": "Förkasta",
+        "Blocked": "Åtgärda först den obekräftade transaktionen ovan: försök igen för att få det ursprungliga resultatet, eller förkasta den bara om du har kontrollerat att den inte sparades."
       }
     },
     "Readout": {

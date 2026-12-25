@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
+  PendingOfficeConflictError,
   PendingOfficeStore,
   type PendingOfficeTransaction,
 } from '@/lib/office/pending-transaction';
@@ -49,10 +50,18 @@ export function usePendingOfficeTransaction(
       const opened = userId === null ? null : await store();
       if (opened && userId !== null) {
         const started = await opened.begin(eventId, userId, body);
+        // The banner appears at once, not only after a reload.
+        setPending(started);
         return started.requestId;
       }
-      if (memory.current?.body !== body)
-        memory.current = { body, id: crypto.randomUUID() };
+      if (memory.current && memory.current.body !== body)
+        throw new PendingOfficeConflictError(memory.current.id);
+      memory.current ??= { body, id: crypto.randomUUID() };
+      setPending({
+        requestId: memory.current.id,
+        body,
+        createdAtMs: Date.now(),
+      });
       return memory.current.id;
     },
     [eventId, userId, store]

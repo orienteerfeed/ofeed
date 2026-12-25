@@ -2529,7 +2529,8 @@
       "Pending": {
         "Message": "Une transaction a été envoyée mais son résultat n'est jamais arrivé. Réessayer renvoie le résultat d'origine ; rien n'est créé deux fois.",
         "Retry": "Réessayer",
-        "Discard": "Ignorer"
+        "Discard": "Ignorer",
+        "Blocked": "Résolvez d'abord la transaction non confirmée ci-dessus : relancez-la pour obtenir son résultat d'origine, ou abandonnez-la seulement après avoir vérifié qu'elle n'a pas été enregistrée."
       }
     },
     "Readout": {

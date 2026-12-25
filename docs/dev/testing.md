@@ -121,8 +121,13 @@ TEST_DB_CONTAINER=ofeed-test-db TEST_DB_PORT=13380 scripts/ci/test-migration-upg
 
 Without `TEST_DB_CONTAINER` the script uses a local `mariadb` or `mysql`
 client. `scripts/ci/test-migration-upgrade.sh` applies the migrations of
-`develop`, loads a populated legacy fixture
-(`scripts/ci/fixtures/pre-ownership-seed.sql`), applies the new migrations and
+exactly the ref given in `UPGRADE_BASE_REF` (default `origin/develop`, fetched
+in CI; it fails if an applied migration differs from that ref), loads a
+populated fixture of the develop schema
+(`scripts/ci/fixtures/pre-ownership-seed.sql`), applies the branch's earlier
+migrations, adds membership variants
+(`scripts/ci/fixtures/pre-ownership-members.sql`), applies the ownership
+migrations, runs the idempotent reconcile script twice and
 checks preservation, the owner backfill, review rows, duplicate-owner demotion,
 unchanged checksums of applied migrations and schema drift. Both scripts run in
 `.github/workflows/verify-mariadb-migrations.yaml` on MariaDB 11.4 and latest.

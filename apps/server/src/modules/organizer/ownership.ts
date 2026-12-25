@@ -64,6 +64,11 @@ export async function grantEventOwnership(
     if (isUniqueViolation(error)) throw new ConflictError('The event already has an owner.');
     throw error;
   }
+  // Any way of assigning an owner closes the open review of an ownerless event.
+  await tx.eventOwnershipReview.updateMany({
+    where: { eventId: params.eventId, resolvedAt: null },
+    data: { resolvedAt: new Date() },
+  });
 }
 
 function isUniqueViolation(error: unknown): boolean {

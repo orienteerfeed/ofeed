@@ -3270,7 +3270,8 @@
       "Pending": {
         "Message": "A transaction was sent but its result never arrived. Retry to receive the original result; nothing is created twice.",
         "Retry": "Retry",
-        "Discard": "Discard"
+        "Discard": "Discard",
+        "Blocked": "Resolve the unconfirmed transaction above first: retry it to receive its original result, or discard it only if you have checked that it was not saved."
       }
     },
     "Readout": {

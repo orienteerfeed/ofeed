@@ -3271,7 +3271,8 @@
       "Pending": {
         "Message": "Se envió una transacción pero nunca llegó su resultado. Reintentar devuelve el resultado original; nada se crea dos veces.",
         "Retry": "Reintentar",
-        "Discard": "Descartar"
+        "Discard": "Descartar",
+        "Blocked": "Resuelva primero la transacción sin confirmar de arriba: reinténtela para recibir el resultado original o descártela solo si ha comprobado que no se guardó."
       }
     },
     "Readout": {

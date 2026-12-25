@@ -1,12 +1,11 @@
 -- ADR 0034: one ownership model. The current owner is the EventMember holding
 -- the OWNER role; Event.authorId becomes the historical creator (createdById).
 
--- 1. Rename the historical author column (drop and re-add the FK so the
---    constraint and index names match the Prisma schema).
-ALTER TABLE `Event` DROP FOREIGN KEY `Event_authorId_fkey`;
-ALTER TABLE `Event` DROP INDEX `Event_authorId_fkey`;
-ALTER TABLE `Event` RENAME COLUMN `authorId` TO `createdById`;
-ALTER TABLE `Event` ADD CONSTRAINT `Event_createdById_fkey` FOREIGN KEY (`createdById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+-- 1. Event.authorId is NOT renamed in the database. The Prisma field is
+--    `createdById` (@map("authorId")), so the column, its index and its foreign
+--    key keep their names. Pods of the previous release keep reading and writing
+--    `authorId` while the migration job runs (expand/contract: a physical rename
+--    can follow in a later release once no old pod remains).
 
 -- 2. Data-generation epoch for offline reconciliation (authorityEpoch exists).
 ALTER TABLE `Event` ADD COLUMN `dataEpoch` INTEGER UNSIGNED NOT NULL DEFAULT 1;
@@ -46,36 +45,36 @@ WHERE u.`deletedAt` IS NOT NULL
 --    missing or deleted: those events are queued for review, never assigned to
 --    a guessed account. Inactive (not yet verified) creators keep ownership.
 INSERT IGNORE INTO `EventOwnershipReview` (`eventId`, `createdById`, `reason`)
-SELECT e.`id`, e.`createdById`,
+SELECT e.`id`, e.`authorId`,
   CASE
-    WHEN e.`createdById` IS NULL THEN 'NO_CREATOR'
+    WHEN e.`authorId` IS NULL THEN 'NO_CREATOR'
     ELSE 'CREATOR_DELETED'
   END
 FROM `Event` e
-LEFT JOIN `User` u ON u.`id` = e.`createdById`
+LEFT JOIN `User` u ON u.`id` = e.`authorId`
 WHERE NOT EXISTS (
     SELECT 1 FROM `EventMemberRole` r JOIN `EventMember` m ON m.`id` = r.`memberId`
     WHERE m.`eventId` = e.`id` AND r.`role` = 'OWNER'
   )
-  AND (e.`createdById` IS NULL OR u.`id` IS NULL OR u.`deletedAt` IS NOT NULL);
+  AND (e.`authorId` IS NULL OR u.`id` IS NULL OR u.`deletedAt` IS NOT NULL);
 
 INSERT INTO `EventMember` (`id`, `eventId`, `userId`, `invitedById`, `createdAt`, `updatedAt`)
-SELECT CONCAT('em_', e.`id`), e.`id`, e.`createdById`, NULL, NOW(3), NOW(3)
+SELECT CONCAT('em_', e.`id`), e.`id`, e.`authorId`, NULL, NOW(3), NOW(3)
 FROM `Event` e
-JOIN `User` u ON u.`id` = e.`createdById` AND u.`deletedAt` IS NULL
+JOIN `User` u ON u.`id` = e.`authorId` AND u.`deletedAt` IS NULL
 WHERE NOT EXISTS (
     SELECT 1 FROM `EventMemberRole` r JOIN `EventMember` m ON m.`id` = r.`memberId`
     WHERE m.`eventId` = e.`id` AND r.`role` = 'OWNER'
   )
   AND NOT EXISTS (
-    SELECT 1 FROM `EventMember` m WHERE m.`eventId` = e.`id` AND m.`userId` = e.`createdById`
+    SELECT 1 FROM `EventMember` m WHERE m.`eventId` = e.`id` AND m.`userId` = e.`authorId`
   );
 
 INSERT INTO `EventMemberRole` (`id`, `memberId`, `role`)
 SELECT CONCAT('emr_', m.`id`), m.`id`, 'OWNER'
 FROM `Event` e
-JOIN `User` u ON u.`id` = e.`createdById` AND u.`deletedAt` IS NULL
-JOIN `EventMember` m ON m.`eventId` = e.`id` AND m.`userId` = e.`createdById`
+JOIN `User` u ON u.`id` = e.`authorId` AND u.`deletedAt` IS NULL
+JOIN `EventMember` m ON m.`eventId` = e.`id` AND m.`userId` = e.`authorId`
 WHERE NOT EXISTS (
   SELECT 1 FROM `EventMemberRole` r JOIN `EventMember` m2 ON m2.`id` = r.`memberId`
   WHERE m2.`eventId` = e.`id` AND r.`role` = 'OWNER'

@@ -27,6 +27,7 @@ import {
   setEventTimingPrecision,
   type EventTimingSettings,
 } from './event-timing.service.js';
+import { listOwnershipReviews, resolveOwnershipReview } from './ownership-review.service.js';
 import {
   acceptOrganizerInvitation,
   addOrganizerBankAccount,
@@ -386,7 +387,26 @@ const EventDataSourceSettingsRef = builder
     }),
   });
 
+const OwnershipReviewRef = builder
+  .objectRef<Awaited<ReturnType<typeof listOwnershipReviews>>[number]>('OwnershipReview')
+  .implement({
+    description: 'An event without an owner, waiting for a platform administrator (ADR 0034).',
+    fields: (t) => ({
+      eventId: t.exposeString('eventId'),
+      eventName: t.exposeString('eventName'),
+      eventDate: t.field({ type: 'DateTime', resolve: (review) => review.eventDate }),
+      reason: t.exposeString('reason'),
+      previousUserId: t.exposeInt('previousUserId', { nullable: true }),
+      createdAt: t.field({ type: 'DateTime', resolve: (review) => review.createdAt }),
+    }),
+  });
+
 builder.queryFields((t) => ({
+  ownershipReviews: t.field({
+    type: [OwnershipReviewRef],
+    description: 'Ownerless events to resolve. Platform administrators only.',
+    resolve: (_, __, ctx) => listOwnershipReviews(ctx.prisma, ctx.auth),
+  }),
   eventDataSourceSettings: t.field({
     type: EventDataSourceSettingsRef,
     args: { eventId: t.arg.string({ required: true }) },
@@ -456,6 +476,17 @@ builder.queryFields((t) => ({
 }));
 
 builder.mutationFields((t) => ({
+  resolveOwnershipReview: t.boolean({
+    description: 'Assigns an owner to an ownerless event. Platform administrators only.',
+    args: {
+      eventId: t.arg.string({ required: true }),
+      newOwnerUserId: t.arg.int({ required: true }),
+    },
+    resolve: async (_, args, ctx) => {
+      await resolveOwnershipReview(ctx.prisma, ctx.auth, args);
+      return true;
+    },
+  }),
   setEventDataSource: t.field({
     type: EventDataSourceSettingsRef,
     description:

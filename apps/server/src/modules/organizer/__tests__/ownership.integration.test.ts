@@ -33,6 +33,8 @@ import {
   listOrganizerEvents,
   transferEventOwnership,
 } from '../event-staff.service.js';
+import { settleAccountEvents } from '../../user/account-event-ownership.js';
+import { listOwnershipReviews, resolveOwnershipReview } from '../ownership-review.service.js';
 import { removeOrganizerMember, setOrganizerMemberRoles } from '../organizer.service.js';
 import {
   grantEventOwnership,
@@ -336,6 +338,65 @@ describe.skipIf(!settings.url)('single event ownership on disposable MariaDB (AD
     expect((await client.event.findUniqueOrThrow({ where: { id: event.id } })).authorityEpoch).toBe(
       before + 1,
     );
+  });
+
+  it('queues an ownerless event, lists it for administrators only and closes the review on assignment', async () => {
+    const creator = await makeUser();
+    const admin = await makeUser();
+    await client.user.update({ where: { id: admin.id }, data: { role: 'ADMIN' } });
+    const next = await makeUser();
+    const event = await makeEvent(creator.id);
+    // Account deletion vacates a personal event and queues it.
+    await client.$transaction((tx) =>
+      settleAccountEvents(tx, { userId: creator.id, actorId: admin.id, deleteEvents: false }),
+    );
+    expect(await owners(event.id)).toEqual([]);
+    expect(
+      (await client.eventOwnershipReview.findUniqueOrThrow({ where: { eventId: event.id } }))
+        .resolvedAt,
+    ).toBeNull();
+
+    await expect(listOwnershipReviews(client, jwt(next.id))).rejects.toMatchObject({
+      statusCode: 403,
+    });
+    const queue = await listOwnershipReviews(client, jwt(admin.id));
+    expect(queue.map((item) => item.eventId)).toContain(event.id);
+
+    await expect(
+      resolveOwnershipReview(client, jwt(next.id), { eventId: event.id, newOwnerUserId: next.id }),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    await resolveOwnershipReview(client, jwt(admin.id), {
+      eventId: event.id,
+      newOwnerUserId: next.id,
+    });
+    expect(await owners(event.id)).toEqual([next.id]);
+    expect(
+      (await client.eventOwnershipReview.findUniqueOrThrow({ where: { eventId: event.id } }))
+        .resolvedAt,
+    ).not.toBeNull();
+    expect(
+      (await listOwnershipReviews(client, jwt(admin.id))).map((item) => item.eventId),
+    ).not.toContain(event.id);
+    // A second resolution is refused: the review is closed.
+    await expect(
+      resolveOwnershipReview(client, jwt(admin.id), { eventId: event.id, newOwnerUserId: next.id }),
+    ).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it('closes the review of an event when ownership is granted by any other path', async () => {
+    const creator = await makeUser();
+    const next = await makeUser();
+    const event = await makeEvent(creator.id);
+    await client.$transaction((tx) =>
+      settleAccountEvents(tx, { userId: creator.id, actorId: null, deleteEvents: false }),
+    );
+    await client.$transaction((tx) =>
+      grantEventOwnership(tx, { eventId: event.id, userId: next.id }),
+    );
+    expect(
+      (await client.eventOwnershipReview.findUniqueOrThrow({ where: { eventId: event.id } }))
+        .resolvedAt,
+    ).not.toBeNull();
   });
 
   it('keeps events transferred away when the former owner deletes the account', async () => {

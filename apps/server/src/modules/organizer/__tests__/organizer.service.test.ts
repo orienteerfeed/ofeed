@@ -86,6 +86,7 @@ function database() {
       findUnique: vi.fn(),
       delete: vi.fn(),
     },
+    eventOwnershipReview: { updateMany: vi.fn(async () => ({ count: 0 })) },
     eventMemberRole: {
       count: vi.fn().mockResolvedValue(1),
       deleteMany: vi.fn(),
