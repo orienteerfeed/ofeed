@@ -329,13 +329,28 @@ export const entryAvailabilityClassSchema = z.object({
   maxNumberOfCompetitors: z.number().int(),
   competitorCount: z.number().int(),
   startMode: z.string(),
+  /**
+   * Whether an entry must choose one of `slots`. False for a `StartList` class
+   * that OFeed has not drawn yet. Missing in answers of older servers.
+   */
+  startTimeRequired: z.boolean().optional(),
   fee: entryAvailabilityFeeSchema.nullable(),
   availableCount: z.number().int(),
+  /**
+   * The class has no limit; `availableCount` is then only a large number.
+   * Missing in answers of older servers.
+   */
+  unlimited: z.boolean().optional(),
   isFull: z.boolean(),
   slots: z.array(entryAvailabilitySlotSchema),
 });
 
 export type EntryAvailabilityClass = z.infer<typeof entryAvailabilityClassSchema>;
+
+/** Whether an entry into the class must choose a free start time. */
+export const requiresStartTime = (
+  entryClass: Pick<EntryAvailabilityClass, 'startMode' | 'startTimeRequired'>
+): boolean => entryClass.startTimeRequired ?? entryClass.startMode === 'StartList';
 
 export const entryActionKeySchema = z.enum([
   'CARD_CHANGE',

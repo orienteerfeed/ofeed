@@ -110,7 +110,7 @@ describe('entry report details', () => {
       </>
     );
     expect(
-      screen.getByText(en.EntryReport.NoRaceDayEntries)
+      screen.getByText(en.EntryReport.NoEventDayEntries)
     ).toBeInTheDocument();
     expect(
       screen.getAllByText(en.EntryReport.LegacyPaid).length

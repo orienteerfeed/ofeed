@@ -77,6 +77,16 @@ event snapshots, federation caches or backups disappear. Prefer a reviewed
 operational procedure over manual broad SQL deletion. Record the action without
 re-copying sensitive values into logs.
 
+## Live results services
+
+An organizer can let OFeed send the start list and results of an event to
+OResults ([spec](../specs/oresults-live-upload.md)). Names, registrations, clubs,
+card numbers and times, including those of minors, are then published by another
+controller, even when the event is hidden in OFeed. Deleting data in OFeed does
+not delete them there; erasure requests must be passed on. The organizer's API key
+is stored encrypted and deleted with the integration. `EventIntegration` otherwise
+holds upload times, content hashes and the last error.
+
 ## Required follow-up decisions
 
 - Operator/contact responsible for privacy and data requests.
@@ -89,6 +99,7 @@ re-copying sensitive values into logs.
   ([bank payment import](../specs/bank-payment-import.md)).
 - Processing agreement with Expo before enabling push notifications
   ([G25](../specs/bank-payment-notifications.md)).
+- Roles and agreement for events published through OResults.
 
 Track these in owner-approved issues/specs. See [threat model](threat-model.md).
 

@@ -32,7 +32,7 @@ export function buildMockEvent(overrides: Record<string, unknown> = {}) {
     defaultStartMode: 'StartList',
     relay: false,
     published: true,
-    authorId: 1,
+    createdById: 1,
     classes: [
       {
         __typename: 'Class',

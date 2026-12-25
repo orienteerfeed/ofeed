@@ -89,7 +89,7 @@ export function entryReportExportSections(
       ...report.categories.map(c => [c.name, c.entries, c.orders]),
     ],
     [
-      [label('RaceDay')],
+      [label('EventDay')],
       [label('ReceivedAt'), label('Competitors')],
       ...report.raceDay.map(p => [
         time(new Date(p.time).toISOString()),

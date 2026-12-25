@@ -66,7 +66,8 @@ export const RentalCardImportDialog = ({
         method: 'POST',
         body: formData,
         onSuccess: async data => {
-          const imported = (data as { imported?: number } | null)?.imported ?? 0;
+          const imported =
+            (data as { imported?: number } | null)?.imported ?? 0;
           toast({
             title: t('Operations.Success', { ns: 'common' }),
             description: t(

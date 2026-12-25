@@ -1,0 +1,350 @@
+/* The report preview is the printed document. Raw CSS because print layout
+   (pt units, @page, repeated table heads, page breaks) is outside the Tailwind
+   screen utilities. The sheet is paper: white in both themes. */
+
+.report-sheet {
+  --sheet-ink: #111;
+  --sheet-muted: #555;
+  --sheet-line: #ccc;
+  background: #fff;
+  color: var(--sheet-ink);
+  color-scheme: light;
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+.report-sheet__header {
+  border-bottom: 1.5pt solid var(--sheet-ink);
+  margin-bottom: 10pt;
+  padding-bottom: 8pt;
+}
+
+.report-sheet__brand {
+  align-items: center;
+  color: var(--sheet-muted);
+  display: flex;
+  font-size: 8pt;
+  gap: 12pt;
+  justify-content: space-between;
+  margin-bottom: 8pt;
+}
+
+.report-sheet__brand svg,
+.report-sheet__brand [class*='text-'] {
+  color: var(--sheet-ink);
+}
+
+.report-sheet__title {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 3pt;
+}
+
+.report-sheet__meta,
+.report-sheet__note {
+  color: var(--sheet-muted);
+  margin: 0;
+}
+
+.report-sheet__internal {
+  border: 1pt solid var(--sheet-ink);
+  display: inline-block;
+  font-size: 8pt;
+  font-weight: 700;
+  margin: 6pt 0 0;
+  padding: 2pt 5pt;
+  text-transform: uppercase;
+}
+
+.report-sheet__flow {
+  column-gap: 8mm;
+  column-rule: 0.5pt solid var(--sheet-line);
+  /* The preview has no page height, so it balances the columns; the print
+     fills each column down to the page bottom (see @media print). */
+  column-fill: balance;
+}
+
+.report-sheet__group {
+  contain-intrinsic-size: auto 400px;
+  content-visibility: auto;
+  margin-bottom: 14pt;
+}
+
+.report-sheet__table {
+  border-collapse: collapse;
+  margin-bottom: 6pt;
+  width: 100%;
+}
+
+.report-sheet__table thead {
+  display: table-header-group;
+}
+
+.report-sheet__table th {
+  border-bottom: 1pt solid var(--sheet-ink);
+  color: var(--sheet-muted);
+  font-size: 7.5pt;
+  font-weight: 600;
+  padding: 2.5pt 4pt;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.report-sheet__table td {
+  border-bottom: 0.5pt solid var(--sheet-line);
+  padding: 2.5pt 4pt;
+  vertical-align: top;
+}
+
+.report-sheet .report-sheet__table .report-sheet__heading {
+  border: 0;
+  padding: 0 0 3pt;
+}
+
+.report-sheet__heading h3 {
+  display: inline;
+  font-size: 13pt;
+  font-weight: 700;
+}
+
+.report-sheet__heading p {
+  color: var(--sheet-muted);
+  display: inline;
+  font-size: 9.5pt;
+  margin-left: 10pt;
+}
+
+.report-sheet__table tr {
+  break-inside: avoid;
+}
+
+/* A start interval stays in one piece under its own line, so the starter never
+   turns the page in the middle of it. */
+.report-sheet__section {
+  break-inside: avoid;
+}
+
+.report-sheet__section > tr:first-child {
+  break-after: avoid;
+}
+
+.report-sheet .report-sheet__table .report-sheet__section th {
+  background: #eee;
+  border-bottom: 0.5pt solid var(--sheet-ink);
+  border-top: 1.5pt solid var(--sheet-ink);
+  color: var(--sheet-ink);
+  font-size: 1em;
+  font-weight: 400;
+  padding: 3pt 4pt;
+  print-color-adjust: exact;
+}
+
+.report-sheet__section th strong {
+  font-size: 1.25em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  margin-right: 8pt;
+}
+
+.report-sheet__table tr[data-muted] td {
+  color: var(--sheet-muted);
+}
+
+.report-sheet__table [data-numeric] {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.report-sheet__table td[data-strong] {
+  font-weight: 700;
+}
+
+.report-sheet__sub {
+  color: var(--sheet-muted);
+  display: block;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.report-sheet__sub[data-best] {
+  color: var(--sheet-ink);
+  font-weight: 700;
+}
+
+.report-sheet--landscape .report-sheet__table {
+  font-size: 7.5pt;
+}
+
+/* A group that is longer than the column continues in the next one without
+   its head: a head means a new group, so a column that starts with rows is
+   plainly a continuation. A head must not be left alone at the bottom. */
+.report-sheet--columns .report-sheet__table thead {
+  break-after: avoid;
+  display: table-row-group;
+}
+
+.report-sheet--columns .report-sheet__table tr:has(.report-sheet__heading) {
+  break-after: avoid;
+}
+
+/* Narrow columns need smaller type and wrapping text. */
+.report-sheet--columns .report-sheet__group {
+  content-visibility: visible;
+}
+
+.report-sheet--columns .report-sheet__table {
+  font-size: 8pt;
+}
+
+.report-sheet--columns .report-sheet__table th,
+.report-sheet--columns .report-sheet__table td {
+  padding: 2pt 3pt;
+}
+
+/* Names and clubs give way first; numbers and codes stay whole. */
+.report-sheet--columns
+  .report-sheet__table
+  td:not([data-numeric], [data-nowrap]) {
+  overflow-wrap: anywhere;
+}
+
+.report-sheet__table [data-nowrap] {
+  white-space: nowrap;
+}
+
+.report-sheet--columns .report-sheet__heading h3 {
+  font-size: 11.5pt;
+}
+
+.report-sheet--columns .report-sheet__heading p {
+  display: block;
+  font-size: 8pt;
+  margin-left: 0;
+}
+
+/* The list of the starter: as little paper as possible. */
+.report-sheet--dense .report-sheet__header {
+  margin-bottom: 6pt;
+  padding-bottom: 4pt;
+}
+
+.report-sheet--dense .report-sheet__brand {
+  margin-bottom: 3pt;
+}
+
+.report-sheet--dense .report-sheet__title {
+  font-size: 15pt;
+  margin-bottom: 1pt;
+}
+
+.report-sheet--dense .report-sheet__group {
+  margin-bottom: 8pt;
+}
+
+.report-sheet--dense .report-sheet__table {
+  font-size: 8pt;
+  line-height: 1.15;
+}
+
+.report-sheet--dense .report-sheet__table th,
+.report-sheet--dense .report-sheet__table td {
+  padding: 1pt 3pt;
+}
+
+.report-sheet--dense .report-sheet__table .report-sheet__section th {
+  border-top-width: 1pt;
+  padding: 1pt 3pt;
+}
+
+.report-sheet--dense .report-sheet__section th strong {
+  font-size: 1.1em;
+}
+
+.report-sheet--dense .report-sheet__heading h3 {
+  font-size: 11pt;
+}
+
+.report-sheet--dense.report-sheet--columns .report-sheet__table {
+  font-size: 7.5pt;
+}
+
+/* Automatic break: the script marks the groups that fit a column whole and
+   would otherwise be cut by its end. */
+.report-sheet__group[data-whole] {
+  break-inside: avoid;
+}
+
+.report-sheet--break-column .report-sheet__group + .report-sheet__group {
+  break-before: column;
+}
+
+.report-sheet--landscape .report-sheet__table th,
+.report-sheet--landscape .report-sheet__table td {
+  padding: 2pt 3pt;
+}
+
+.report-sheet__signature {
+  display: flex;
+  gap: 20mm;
+  margin-top: 16mm;
+}
+
+.report-sheet__signature span {
+  border-top: 0.5pt solid var(--sheet-ink);
+  flex: 1;
+  padding-top: 2pt;
+}
+
+@media screen {
+  .report-sheet {
+    border: 1px solid var(--sheet-line);
+    border-radius: 4px;
+    margin-inline: auto;
+    max-width: 210mm;
+    min-width: 180mm;
+    padding: 12mm;
+  }
+
+  .report-sheet--landscape {
+    max-width: 297mm;
+    min-width: 270mm;
+  }
+}
+
+@media print {
+  /* Only the sheet prints: hide everything that neither is, contains nor
+     belongs to it, and take the layout of its ancestors out of the way. */
+  body:has(.report-sheet)
+    *:not(:has(.report-sheet)):not(.report-sheet):not(.report-sheet *) {
+    display: none !important;
+  }
+
+  body:has(.report-sheet),
+  body *:has(.report-sheet) {
+    background: #fff !important;
+    border: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .report-sheet__group {
+    content-visibility: visible;
+  }
+
+  /* The whole height of the page: the first column is filled to the bottom
+     before the second one starts. */
+  .report-sheet__flow {
+    column-fill: auto;
+  }
+
+  .report-sheet--break-page .report-sheet__flow + .report-sheet__flow {
+    break-before: page;
+  }
+}

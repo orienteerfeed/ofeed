@@ -38,7 +38,7 @@ const cashMethod = {
 function eventRecord(overrides: Record<string, unknown> = {}) {
   return {
     id: 'event-1',
-    authorId: OWNER,
+    members: [{ userId: OWNER }],
     date: new Date('2026-07-10T00:00:00.000Z'),
     discipline: 'MIDDLE',
     entriesOpenAt: new Date('2026-06-01T00:00:00.000Z'),
@@ -94,7 +94,10 @@ function makeDatabase(role = 'USER') {
   const stub = {
     $queryRaw: vi.fn().mockResolvedValue([{ id: 'entry-1' }]),
     $transaction: vi.fn(),
-    user: { findUnique: vi.fn().mockResolvedValue({ role }) },
+    user: {
+      findUnique: vi.fn().mockResolvedValue({ role }),
+      findMany: vi.fn().mockResolvedValue([]),
+    },
     registration: { findMany: vi.fn().mockResolvedValue([]) },
     event: {
       findUnique: vi.fn().mockResolvedValue(eventRecord()),

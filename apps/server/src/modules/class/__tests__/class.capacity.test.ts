@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computeClassCapacity } from '../class.capacity.js';
+import { computeClassCapacity, UNLIMITED_PLACES } from '../class.capacity.js';
 
 describe('computeClassCapacity — FreeStart mode', () => {
   it('returns max minus live count when max is set', () => {
@@ -11,10 +11,10 @@ describe('computeClassCapacity — FreeStart mode', () => {
         competitorCount: 17,
         vacancyCount: 0,
       }),
-    ).toEqual({ availableCount: 33, capacityMode: 'FreeStart', isFull: false });
+    ).toEqual({ availableCount: 33, unlimited: false, capacityMode: 'FreeStart', isFull: false });
   });
 
-  it('returns 0 when max is null (no cap configured)', () => {
+  it('has no limit when max is null', () => {
     expect(
       computeClassCapacity({
         effectiveStartMode: 'FreeStart',
@@ -22,7 +22,12 @@ describe('computeClassCapacity — FreeStart mode', () => {
         competitorCount: 5,
         vacancyCount: 0,
       }),
-    ).toEqual({ availableCount: 0, capacityMode: 'FreeStart', isFull: true });
+    ).toEqual({
+      availableCount: UNLIMITED_PLACES,
+      unlimited: true,
+      capacityMode: 'FreeStart',
+      isFull: false,
+    });
   });
 
   it('clamps to 0 when competitors exceed max', () => {
@@ -33,7 +38,7 @@ describe('computeClassCapacity — FreeStart mode', () => {
         competitorCount: 12,
         vacancyCount: 0,
       }),
-    ).toEqual({ availableCount: 0, capacityMode: 'FreeStart', isFull: true });
+    ).toEqual({ availableCount: 0, unlimited: false, capacityMode: 'FreeStart', isFull: true });
   });
 
   it('is full when max equals competitor count', () => {
@@ -56,12 +61,12 @@ describe('computeClassCapacity — FreeStart mode', () => {
         pendingEntryCount: 3,
         vacancyCount: 0,
       }),
-    ).toEqual({ availableCount: 5, capacityMode: 'FreeStart', isFull: false });
+    ).toEqual({ availableCount: 5, unlimited: false, capacityMode: 'FreeStart', isFull: false });
   });
 });
 
 describe('computeClassCapacity — StartSlot mode', () => {
-  it('returns 0 when max is null, even if slots exist', () => {
+  it('is bound by the slots when max is null', () => {
     expect(
       computeClassCapacity({
         effectiveStartMode: 'StartList',
@@ -69,7 +74,7 @@ describe('computeClassCapacity — StartSlot mode', () => {
         competitorCount: 10,
         vacancyCount: 7,
       }),
-    ).toEqual({ availableCount: 0, capacityMode: 'StartSlot', isFull: true });
+    ).toEqual({ availableCount: 7, unlimited: false, capacityMode: 'StartSlot', isFull: false });
   });
 
   it('is full when vacancyCount is 0 (max set)', () => {
@@ -80,7 +85,7 @@ describe('computeClassCapacity — StartSlot mode', () => {
         competitorCount: 30,
         vacancyCount: 0,
       }),
-    ).toEqual({ availableCount: 0, capacityMode: 'StartSlot', isFull: true });
+    ).toEqual({ availableCount: 0, unlimited: false, capacityMode: 'StartSlot', isFull: true });
   });
 
   it('caps availableCount at headroom when max is the tighter constraint', () => {
@@ -92,7 +97,7 @@ describe('computeClassCapacity — StartSlot mode', () => {
         competitorCount: 105,
         vacancyCount: 25,
       }),
-    ).toEqual({ availableCount: 15, capacityMode: 'StartSlot', isFull: false });
+    ).toEqual({ availableCount: 15, unlimited: false, capacityMode: 'StartSlot', isFull: false });
   });
 
   it('caps availableCount at vacancyCount when slots are the tighter constraint', () => {
@@ -104,7 +109,7 @@ describe('computeClassCapacity — StartSlot mode', () => {
         competitorCount: 10,
         vacancyCount: 7,
       }),
-    ).toEqual({ availableCount: 7, capacityMode: 'StartSlot', isFull: false });
+    ).toEqual({ availableCount: 7, unlimited: false, capacityMode: 'StartSlot', isFull: false });
   });
 
   it('is full when competitors have reached max, even with slots remaining', () => {
@@ -115,7 +120,24 @@ describe('computeClassCapacity — StartSlot mode', () => {
         competitorCount: 50,
         vacancyCount: 3,
       }),
-    ).toEqual({ availableCount: 0, capacityMode: 'StartSlot', isFull: true });
+    ).toEqual({ availableCount: 0, unlimited: false, capacityMode: 'StartSlot', isFull: true });
+  });
+});
+
+describe('computeClassCapacity — before the draw', () => {
+  it.each([
+    [null, { availableCount: UNLIMITED_PLACES, unlimited: true, isFull: false }],
+    [16, { availableCount: 0, unlimited: false, isFull: true }],
+  ])('a StartList class with the limit %s', (maxNumberOfCompetitors, expected) => {
+    expect(
+      computeClassCapacity({
+        effectiveStartMode: 'StartList',
+        maxNumberOfCompetitors,
+        competitorCount: 16,
+        vacancyCount: 0,
+        startListPending: true,
+      }),
+    ).toEqual({ ...expected, capacityMode: 'FreeStart' });
   });
 });
 
@@ -131,7 +153,7 @@ describe('shared start modes', () => {
           pendingEntryCount: 2,
           vacancyCount: 0,
         }),
-      ).toEqual({ availableCount: 13, capacityMode: 'FreeStart', isFull: false });
+      ).toEqual({ availableCount: 13, unlimited: false, capacityMode: 'FreeStart', isFull: false });
     },
   );
 });

@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/table';
 import { useEvent } from '@/hooks/useEvent';
 import PATHNAMES from '@/lib/paths/pathnames';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 
 export const RADIO_PUNCHES = gql`
   query EventRadioPunches(
@@ -81,7 +81,9 @@ function integerFilter(value: string, min: number): number | undefined {
 }
 
 export function EventRadioPunchesPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/insights/punches' });
+  const { eventId } = useParams({
+    from: '/events/$eventId/manage/insights/punches',
+  });
   const { t, i18n } = useTranslation();
   const label = (key: string, options?: Record<string, unknown>): string =>
     String(
@@ -129,7 +131,7 @@ export function EventRadioPunchesPage() {
           : String(code);
 
   return (
-    <MainPageLayout t={t}>
+    <EventManageLayout eventId={eventId} active="insights">
       <section className="container mx-auto min-w-0 space-y-6 px-4 py-6">
         <BackLink to={PATHNAMES.eventInsights(eventId).url}>
           {t('Pages.Insights.Title')}
@@ -282,6 +284,6 @@ export function EventRadioPunchesPage() {
           )}
         </div>
       </section>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

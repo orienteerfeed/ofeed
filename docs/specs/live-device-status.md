@@ -90,7 +90,7 @@ entry point, a localhost-only MQTT fixture, fake source deadbeef1234 and offsets
 
 ## Implementation and validation notes
 
-The dashboard is at `/events/{eventId}/insights/devices`. MariaDB owns latest
+The dashboard is at `/events/{eventId}/manage/insights/devices`. MariaDB owns latest
 state and minute history; Redis caches versioned device metrics and distributes
 both telemetry and existing result notifications. Cache operations have bounded
 waits and SQL fallback. Optional `YAROC_BROKER_PROFILES` holds server-managed

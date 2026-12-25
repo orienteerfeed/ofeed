@@ -19,7 +19,7 @@ const source = `query AnomalyInsight($eventId: String!) {
 }`;
 const db = () => ({
   event: {
-    findUnique: vi.fn().mockResolvedValue({ authorId: 7 }),
+    findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }] }),
     findUniqueOrThrow: vi.fn().mockResolvedValue(event),
   },
   user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },

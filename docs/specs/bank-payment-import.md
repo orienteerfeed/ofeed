@@ -62,7 +62,7 @@ outstanding amount, writes a receipt and the order becomes paid.
 
 ## Matching rules
 
-Candidates: entry orders of events whose `authorId` is the connection owner,
+Candidates: entry orders of events whose current `OWNER` member is the connection owner,
 with `paymentReference == VS` (string compare) and status not `CANCELLED` or
 `REJECTED`. TEST connections and SIMULATED items add `event.demo = true`. No
 admin override. At most two candidates are read.

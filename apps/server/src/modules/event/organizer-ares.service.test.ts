@@ -23,7 +23,7 @@ const subject = {
 const fetchMock = vi.fn();
 const prisma = {
   user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
-  event: { findUnique: vi.fn().mockResolvedValue({ authorId: 7 }) },
+  event: { findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }] }) },
 } as unknown as Parameters<typeof searchAresOrganizers>[0];
 const auth = { isAuthenticated: true, type: 'jwt' as const, userId: 7 };
 beforeEach(() => {

@@ -135,7 +135,7 @@ describe('entry settlement', () => {
     const entry = fixture();
     const prisma = {
       entry: { findFirst: vi.fn().mockResolvedValue(entry) },
-      event: { findUnique: vi.fn().mockResolvedValue({ authorId: 7 }) },
+      event: { findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }] }) },
       user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
     };
     const client = prisma as unknown as Parameters<typeof downloadEntrySettlement>[0];

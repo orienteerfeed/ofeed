@@ -356,17 +356,9 @@ export const EventExternalLinkCard: React.FC<EventExternalLinkCardProps> = ({
       ranking,
       coefRanking,
       published,
-      hundredthPrecision,
     } = initialData;
 
-    if (
-      !name ||
-      !sportId ||
-      !date ||
-      !timezone ||
-      !organizer ||
-      !location
-    ) {
+    if (!name || !sportId || !date || !timezone || !organizer || !location) {
       toast({
         title: t('Operations.Error', { ns: 'common' }),
         description: t(
@@ -411,7 +403,6 @@ export const EventExternalLinkCard: React.FC<EventExternalLinkCardProps> = ({
           ranking: ranking ?? false,
           coefRanking,
           published: published ?? false,
-          hundredthPrecision: hundredthPrecision ?? false,
           externalSource: isUnlinkRequested ? null : currentExternalSource,
           externalEventId: isUnlinkRequested ? null : currentExternalEventId,
         }),

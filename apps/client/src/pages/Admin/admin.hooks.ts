@@ -100,15 +100,15 @@ export function useAdminDashboardQuery() {
   });
 }
 
-export function useAdminUsersQuery(params: Record<string, string | number | boolean | undefined | null> = {}) {
+export function useAdminUsersQuery(
+  params: Record<string, string | number | boolean | undefined | null> = {}
+) {
   const api = useApi();
 
   return useQuery({
     queryKey: ['admin', 'users', params],
     queryFn: async () =>
-      adminUserListSchema.parse(
-        await api.get(ENDPOINTS.adminUsers(params))
-      ),
+      adminUserListSchema.parse(await api.get(ENDPOINTS.adminUsers(params))),
   });
 }
 
@@ -156,15 +156,18 @@ export function useAdminUserRequestVerificationMutation() {
   });
 }
 
-export function useAdminEventsQuery({ enabled = true, ...params }: Record<string, string | number | boolean | undefined | null> & { enabled?: boolean } = {}) {
+export function useAdminEventsQuery({
+  enabled = true,
+  ...params
+}: Record<string, string | number | boolean | undefined | null> & {
+  enabled?: boolean;
+} = {}) {
   const api = useApi();
 
   return useQuery({
     queryKey: ['admin', 'events', params],
     queryFn: async () =>
-      adminEventListSchema.parse(
-        await api.get(ENDPOINTS.adminEvents(params))
-      ),
+      adminEventListSchema.parse(await api.get(ENDPOINTS.adminEvents(params))),
     enabled,
   });
 }

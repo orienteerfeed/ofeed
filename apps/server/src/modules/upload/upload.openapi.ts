@@ -34,6 +34,13 @@ export const UPLOAD_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
         200: okJson('IOF XML imported'),
         401: okJson('Unauthorized'),
         403: okJson('Forbidden'),
+        409: okJson(
+          'DATA_SOURCE_MISMATCH: start and result lists are accepted only when the event data ' +
+            'source is QuickEvent or IOF XML, or not set (ADR 0022). ' +
+            'DATA_SOURCE_INTEGRATION_ONLY: a QuickEvent event takes them only from QuickEvent, ' +
+            'authenticated with the event id and event password (HTTP Basic); a signed-in user ' +
+            '(Bearer) cannot upload them by hand',
+        ),
         422: okJson('Validation error'),
       },
     },

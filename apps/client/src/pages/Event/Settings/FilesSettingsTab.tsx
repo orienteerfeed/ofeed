@@ -16,6 +16,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { DragDropFile } from '@/components/organisms';
+import type { EventDataSourceValue } from '@repo/shared';
+import { ExternallyManagedNotice } from './data-source/ExternallyManagedNotice';
 import { formatDateTimeSeconds, getLocaleKey } from '@/lib/date';
 import { toast } from '@/utils';
 
@@ -138,6 +140,7 @@ export const UPDATE_CONTROL_RADIO_FLAG = gql`
 interface FilesSettingsTabProps {
   t: TFunction;
   eventId: string;
+  dataSource?: EventDataSourceValue | null;
 }
 
 const ImportStateMeta = ({
@@ -377,7 +380,11 @@ const RadioControlsSection = ({
   );
 };
 
-export const FilesSettingsTab = ({ t, eventId }: FilesSettingsTabProps) => {
+export const FilesSettingsTab = ({
+  t,
+  eventId,
+  dataSource = null,
+}: FilesSettingsTabProps) => {
   const { data, loading, error, refetch } = useQuery<EventFilesStatusData>(
     GET_EVENT_FILES_STATUS,
     { variables: { eventId } }
@@ -450,6 +457,9 @@ export const FilesSettingsTab = ({ t, eventId }: FilesSettingsTabProps) => {
 
   return (
     <div className="space-y-6">
+      {/* Course data stay manual for every source (MeOS needs them); start
+          lists and results only where the source accepts manual uploads. */}
+      <ExternallyManagedNotice source={dataSource} subject="uploads" />
       <DragDropFile
         eventId={eventId}
         hideHeader

@@ -398,7 +398,11 @@ export const SplitChart: React.FC<SplitChartProps> = ({
   // Empty state
   if (chartData.length < 2) {
     return (
-      <Alert severity="info" variant="outlined">
+      <Alert
+        severity="info"
+        variant="outlined"
+        title={t('Pages.Event.Alert.EventDataNotAvailableTitle')}
+      >
         {t('Pages.Event.Alert.EventDataNotAvailableMessage', {
           view: t('Pages.Event.Alert.ViewSplits'),
         })}

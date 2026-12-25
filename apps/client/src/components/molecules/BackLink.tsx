@@ -27,8 +27,7 @@ export const BackLink: FC<BackLinkProps> = ({
   const { t } = useTranslation('common');
   const label = children ?? t(labelKey);
   const aria =
-    ariaLabel ??
-    (typeof label === 'string' ? label : String(t(labelKey)));
+    ariaLabel ?? (typeof label === 'string' ? label : String(t(labelKey)));
 
   return (
     <Link

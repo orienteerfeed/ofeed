@@ -38,7 +38,7 @@ function buildEvent(overrides: Partial<Event> = {}): Event {
     ranking: false,
     published: true,
     status: 'ongoing',
-    authorId: 1,
+    createdById: 1,
     user: null,
     createdAt: '2026-01-01',
     updatedAt: '2026-01-01',
@@ -162,7 +162,7 @@ describe('EventInfoView', () => {
       'https://eventor.orienteering.sport/Events/Show/77'
     );
     expect(
-      screen.getByText('Pages.Event.Detail.RelayRace')
+      screen.getByText('Pages.Event.Detail.RelayEvent')
     ).toBeInTheDocument();
     expect(screen.getByText(/1\.08/)).toBeInTheDocument();
     expect(

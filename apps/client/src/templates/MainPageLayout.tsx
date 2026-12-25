@@ -27,7 +27,7 @@ export const MainPageLayout: React.FC<EventPageLayoutProps> = ({
   const currentLanguage = i18n.resolvedLanguage ?? i18n.language;
   const docsLink = React.useMemo(
     () => buildLocalizedDocsUrl(currentLanguage),
-    [currentLanguage],
+    [currentLanguage]
   );
 
   const navLinks: NavLink[] = React.useMemo(

@@ -59,6 +59,15 @@ vi.mock('@/templates/MainPageLayout', () => ({
     <main>{children}</main>
   ),
 }));
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: React.ReactNode;
+  }) => <main data-section={active}>{children}</main>,
+}));
 vi.mock('@/pages/Event/Entries/entries.hooks', () => ({
   useRefreshEntryPaymentQueries: () => state.refetchPayments,
   useEntryPayments: () => ({

@@ -18,6 +18,7 @@ import {
   followSource,
   saveAthleteFollow,
 } from './athlete-follows.service.js';
+import { eventPermissionWhere } from '../organizer/recipients.js';
 
 export const MAX_EVENT_FAVORITES = 100;
 
@@ -27,7 +28,7 @@ async function requireFavoriteEvent(
   userId: number,
 ) {
   const event = await db.event.findFirst({
-    where: { id: eventId, OR: [{ published: true }, { authorId: userId }] },
+    where: { id: eventId, OR: [{ published: true }, eventPermissionWhere(userId, 'event.read')] },
     select: { id: true },
   });
   if (!event) throw new AuthzError('Event unavailable', 404);
@@ -119,12 +120,13 @@ export async function selectedEventCompetitors(
   const { eventId, competitorIds } = parsed.data;
   const event = await db.event.findUnique({
     where: { id: eventId },
-    select: { published: true, authorId: true },
+    select: { published: true },
   });
   if (!event) throw new AuthzError('Event unavailable', 404);
   if (!event.published) {
+    // Only authorized current staff may read an unpublished event (ADR 0034).
     const userId = await requireInboxUser(db, auth);
-    if (event.authorId !== userId) throw new AuthzError('Event unavailable', 404);
+    await requireFavoriteEvent(db, eventId, userId);
   }
   return db.competitor.findMany({
     ...query,

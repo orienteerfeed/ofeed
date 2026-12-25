@@ -55,8 +55,14 @@ export const EventSplitsView: React.FC<EventSplitsViewProps> = ({
 
   if (!event.classes || event.classes.length === 0) {
     return (
-      <Alert severity="warning" variant="outlined">
-        {t('Pages.Event.Splits.NoClasses')}
+      <Alert
+        severity="warning"
+        variant="outlined"
+        title={t('Pages.Event.Alert.EventDataNotAvailableTitle')}
+      >
+        {t('Pages.Event.Alert.EventDataNotAvailableMessage', {
+          view: t('Pages.Event.Alert.ViewSplits'),
+        })}
       </Alert>
     );
   }

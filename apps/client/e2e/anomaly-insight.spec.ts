@@ -16,9 +16,11 @@ for (const viewport of [
         page.getByRole('heading', { name: 'Insights', exact: true })
       ).toBeVisible();
       await page
-        .locator('a[href="/events/fixture/insights/anomalies"]')
+        .locator('section a[href="/events/fixture/manage/insights/anomalies"]')
         .click();
-      await expect(page).toHaveURL(/\/events\/fixture\/insights\/anomalies$/);
+      await expect(page).toHaveURL(
+        /\/events\/fixture\/manage\/insights\/anomalies$/
+      );
       const table = page.getByRole('table', { name: 'Findings', exact: true });
       await expect(table.getByRole('row')).toHaveCount(26);
       await expect(page.getByText('Timezone: Europe/Prague')).toBeVisible();
@@ -64,7 +66,10 @@ for (const viewport of [
       await expect(
         page.getByText('No issues match the selected filters.')
       ).toBeVisible();
-      await page.getByRole('link', { name: 'Insights', exact: true }).click();
+      await page
+        .getByRole('navigation', { name: 'Organizer sections' })
+        .getByRole('link', { name: 'Insights', exact: true })
+        .click();
       await expect(
         page.getByRole('heading', { name: 'Insights', exact: true })
       ).toBeVisible();

@@ -43,8 +43,10 @@ describe('PATHNAMES', () => {
       params: { eventId: 'e1' },
       url: '/e/e1',
     });
-    expect(PATHNAMES.eventReport('e1').url).toBe('/events/e1/report');
-    expect(PATHNAMES.eventInsights('e1').url).toBe('/events/e1/insights');
+    expect(PATHNAMES.eventReport('e1').url).toBe('/events/e1/manage/report');
+    expect(PATHNAMES.eventInsights('e1').url).toBe(
+      '/events/e1/manage/insights'
+    );
     expect(PATHNAMES.eventEntries('e1').url).toBe('/events/e1/entries');
     expect(PATHNAMES.eventEntryDetail('e1', 'n1')).toEqual({
       to: '/events/$eventId/entries/$entryId',
@@ -60,27 +62,27 @@ describe('PATHNAMES', () => {
     const routes: Array<[RouteRef, string, object]> = [
       [
         PATHNAMES.eventAnomalyInsight('e1'),
-        '/events/$eventId/insights/anomalies',
+        '/events/$eventId/manage/insights/anomalies',
         { eventId: 'e1' },
       ],
       [
         PATHNAMES.eventCardInsight('e1'),
-        '/events/$eventId/insights/cards',
+        '/events/$eventId/manage/insights/cards',
         { eventId: 'e1' },
       ],
       [
         PATHNAMES.eventEntryInsight('e1'),
-        '/events/$eventId/insights/entries',
+        '/events/$eventId/manage/insights/entries',
         { eventId: 'e1' },
       ],
       [
         PATHNAMES.eventPaymentInsight('e1'),
-        '/events/$eventId/insights/payments',
+        '/events/$eventId/manage/insights/payments',
         { eventId: 'e1' },
       ],
       [
         PATHNAMES.eventSettings('e1'),
-        '/events/$eventId/settings',
+        '/events/$eventId/manage/settings',
         { eventId: 'e1' },
       ],
       [

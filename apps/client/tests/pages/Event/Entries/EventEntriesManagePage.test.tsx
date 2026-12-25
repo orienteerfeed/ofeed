@@ -52,13 +52,16 @@ vi.mock('@/hooks', () => ({
     event: { name: 'Sprint <Cup>', date: '2026-12-04', location: 'Brno' },
   }),
 }));
-vi.mock('@/templates/MainPageLayout', () => ({
-  MainPageLayout: ({ children }: { children: ReactNode }) => (
-    <main>{children}</main>
-  ),
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: ReactNode;
+  }) => <main data-section={active}>{children}</main>,
 }));
 vi.mock('@/components/molecules', () => ({
-  BackLink: () => null,
   ConfirmDialog: ({
     open,
     title,

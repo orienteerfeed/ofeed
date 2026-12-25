@@ -1,0 +1,11 @@
+{
+  "//": "Consumers (apps/server) type-check this package from source with strictNullChecks off; keep the code valid there too.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": false,
+    "strictNullChecks": false,
+    "noEmit": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

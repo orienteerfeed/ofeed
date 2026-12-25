@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
+const access = vi.hoisted(() => ({ requireEventPermission: vi.fn() }));
+vi.mock('../../organizer/access.service.js', () => access);
+
+import { AuthzError } from '../../../utils/authz.js';
 import {
   entryOrderPaidUpdateForGraphQL,
   entryOrderStatusUpdateForGraphQL,
@@ -36,7 +40,7 @@ function createPrismaMock() {
       findUnique: vi.fn().mockResolvedValue({ role: 'USER' }),
     },
     event: {
-      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', authorId: 7 }),
+      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', members: [{ userId: 7 }] }),
     },
     entry: {
       findUnique: vi.fn(),
@@ -46,6 +50,33 @@ function createPrismaMock() {
   };
   return { ...prisma, $transaction: vi.fn(async (callback) => callback(prisma)) };
 }
+
+describe('order processing by the race office', () => {
+  it.each([
+    ['allows', ['entries.update']],
+    ['refuses without', ['entries.read']],
+  ])('%s entries.update', async (_, permissions) => {
+    access.requireEventPermission.mockImplementation(async (_db, _auth, _event, permission) => {
+      if (!permissions.includes(permission)) throw new AuthzError('Forbidden', 403);
+      return { userId: 42 };
+    });
+    const prisma = createPrismaMock();
+    prisma.entry.findUnique.mockResolvedValue(makeEntryRow({ userId: 1 }));
+    prisma.entry.findFirst.mockResolvedValue(makeEntryRow({ userId: 1 }));
+    const result = entryOrderStatusUpdateForGraphQL(
+      prisma as never,
+      { isAuthenticated: true, type: 'jwt', userId: 42 } as never,
+      { entryId: 'entry-1', status: 'APPROVED' },
+    );
+    if (permissions.includes('entries.update')) {
+      await result.catch(() => undefined);
+      expect(prisma.entry.update).toHaveBeenCalled();
+    } else {
+      await expect(result).rejects.toMatchObject({ statusCode: 403 });
+      expect(prisma.entry.update).not.toHaveBeenCalled();
+    }
+  });
+});
 
 describe('entryOrderStatusUpdateForGraphQL', () => {
   it('rejects unauthenticated payment updates before reading any entry', async () => {
@@ -91,7 +122,7 @@ describe('entryOrderStatusUpdateForGraphQL', () => {
   it('rejects a cancel request from someone who is neither the creator nor event owner/admin', async () => {
     const prisma = createPrismaMock();
     prisma.entry.findUnique.mockResolvedValueOnce({ eventId: 'event-1', userId: 42 });
-    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     const auth = { isAuthenticated: true, type: 'jwt', userId: 99 } as const;
 
@@ -108,7 +139,7 @@ describe('entryOrderStatusUpdateForGraphQL', () => {
   it('lets the event owner/admin reject an entry order', async () => {
     const prisma = createPrismaMock();
     prisma.entry.findUnique.mockResolvedValueOnce({ eventId: 'event-1', userId: 42 });
-    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
     prisma.entry.findFirst.mockResolvedValueOnce(makeEntryRow());
     prisma.entry.update.mockResolvedValueOnce(makeEntryRow({ status: 'REJECTED' }));
 
@@ -129,7 +160,7 @@ describe('entryOrderStatusUpdateForGraphQL', () => {
   it("requires event owner/admin even when the caller is the entry's creator but the target status isn't CANCELLED", async () => {
     const prisma = createPrismaMock();
     prisma.entry.findUnique.mockResolvedValueOnce({ eventId: 'event-1', userId: 42 });
-    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     const auth = { isAuthenticated: true, type: 'jwt', userId: 42 } as const;
 
@@ -161,7 +192,7 @@ describe('entryOrderStatusUpdateForGraphQL', () => {
   it('lets the event owner/admin update the paid flag', async () => {
     const prisma = createPrismaMock();
     prisma.entry.findUnique.mockResolvedValueOnce({ eventId: 'event-1' });
-    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
     prisma.entry.findFirst.mockResolvedValueOnce({ id: 'entry-1' });
     prisma.entry.update.mockResolvedValueOnce(makeEntryRow({ paid: true }));
 

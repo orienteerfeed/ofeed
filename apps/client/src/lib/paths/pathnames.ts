@@ -6,6 +6,11 @@ export const PATHNAMES = {
   contact: () => ({ to: '/contact', params: {} as const }),
   event: () => ({ to: '/event', params: {} as const }),
   myEvents: () => ({ to: '/my-events', params: {} as const }),
+  organizer: () => ({ to: '/organizer', params: {} as const }),
+  organizerOrganization: (organizationId: string) => ({
+    to: '/organizer/organizations/$organizationId',
+    params: { organizationId } as const,
+  }),
   adminDevices: () => ({ to: '/admin/devices', params: {} as const }),
   adminDashboard: () => ({ to: '/admin', params: {} as const }),
   adminUsers: () => ({ to: '/admin/users', params: {} as const }),
@@ -28,33 +33,33 @@ export const PATHNAMES = {
     url: `/e/${eventId}`,
   }),
   eventReport: (eventId: string) => ({
-    to: '/events/$eventId/report',
+    to: '/events/$eventId/manage/report',
     params: { eventId } as const,
-    url: `/events/${eventId}/report`,
+    url: `/events/${eventId}/manage/report`,
   }),
   eventInsights: (eventId: string) => ({
-    to: '/events/$eventId/insights',
+    to: '/events/$eventId/manage/insights',
     params: { eventId } as const,
-    url: `/events/${eventId}/insights`,
+    url: `/events/${eventId}/manage/insights`,
   }),
   eventAnomalyInsight: (eventId: string) => ({
-    to: '/events/$eventId/insights/anomalies',
+    to: '/events/$eventId/manage/insights/anomalies',
     params: { eventId } as const,
   }),
   eventRadioPunches: (eventId: string) => ({
-    to: '/events/$eventId/insights/punches',
+    to: '/events/$eventId/manage/insights/punches',
     params: { eventId } as const,
   }),
   eventCardInsight: (eventId: string) => ({
-    to: '/events/$eventId/insights/cards',
+    to: '/events/$eventId/manage/insights/cards',
     params: { eventId } as const,
   }),
   eventEntryInsight: (eventId: string) => ({
-    to: '/events/$eventId/insights/entries',
+    to: '/events/$eventId/manage/insights/entries',
     params: { eventId } as const,
   }),
   eventPaymentInsight: (eventId: string) => ({
-    to: '/events/$eventId/insights/payments',
+    to: '/events/$eventId/manage/insights/payments',
     params: { eventId } as const,
   }),
   eventEntries: (eventId: string) => ({
@@ -72,8 +77,42 @@ export const PATHNAMES = {
     params: { eventId, entryId } as const,
     url: `/events/${eventId}/entries/${entryId}/edit`,
   }),
+  eventManage: (eventId: string) => ({
+    to: '/events/$eventId/manage',
+    params: { eventId } as const,
+    url: `/events/${eventId}/manage`,
+  }),
+  eventSetup: (eventId: string) => ({
+    to: '/events/$eventId/manage/setup',
+    params: { eventId } as const,
+    url: `/events/${eventId}/manage/setup`,
+  }),
+  eventOffice: (eventId: string) => ({
+    to: '/events/$eventId/manage/office',
+    params: { eventId } as const,
+    url: `/events/${eventId}/manage/office`,
+  }),
+  eventReadout: (eventId: string) => ({
+    to: '/events/$eventId/manage/readout',
+    params: { eventId } as const,
+    url: `/events/${eventId}/manage/readout`,
+  }),
+  eventReports: (eventId: string) => ({
+    to: '/events/$eventId/manage/reports',
+    params: { eventId } as const,
+    url: `/events/${eventId}/manage/reports`,
+  }),
+  eventStartList: (eventId: string) => ({
+    to: '/events/$eventId/manage/start-list',
+    params: { eventId } as const,
+    url: `/events/${eventId}/manage/start-list`,
+  }),
+  eventDeviceInsight: (eventId: string) => ({
+    to: '/events/$eventId/manage/insights/devices',
+    params: { eventId } as const,
+  }),
   eventSettings: (eventId: string) => ({
-    to: '/events/$eventId/settings',
+    to: '/events/$eventId/manage/settings',
     params: { eventId } as const,
   }),
   classDetail: (eventId: string, classId: string) => ({

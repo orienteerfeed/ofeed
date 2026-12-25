@@ -29,7 +29,9 @@ const MATCH = {
 };
 
 function Harness({ onMatch }: { onMatch: (item: typeof MATCH) => void }) {
-  const form = useForm({ defaultValues: EMPTY_ENTRY_FORM_VALUES as EntryFormValues });
+  const form = useForm({
+    defaultValues: EMPTY_ENTRY_FORM_VALUES as EntryFormValues,
+  });
   return (
     <RegistrationAutocomplete
       form={form}
@@ -85,6 +87,8 @@ describe('RegistrationAutocomplete', () => {
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'ABM6707' } });
 
-    expect(await screen.findByText('Pages.Event.Entries.Form.Autocomplete.NoMatch')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Pages.Event.Entries.Form.Autocomplete.NoMatch')
+    ).toBeInTheDocument();
   });
 });

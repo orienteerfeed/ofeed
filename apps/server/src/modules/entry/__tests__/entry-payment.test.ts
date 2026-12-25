@@ -27,11 +27,14 @@ const receipt = () => ({
 function mockDb() {
   const tx = {
     $queryRaw: vi.fn().mockResolvedValue([{ id: 'entry-1' }]),
-    user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
-    event: {
-      findUnique: vi
+    user: {
+      findUnique: vi.fn().mockResolvedValue({ role: 'USER' }),
+      findMany: vi
         .fn()
-        .mockResolvedValue({ authorId: 7, name: 'Race', author: { deletedAt: null } }),
+        .mockResolvedValue([{ id: 7, email: 'owner@example.test', firstname: 'Owner' }]),
+    },
+    event: {
+      findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }], name: 'Race' }),
     },
     userNotification: { createMany: vi.fn().mockResolvedValue({ count: 1 }) },
     entry: {

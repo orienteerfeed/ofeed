@@ -2,7 +2,7 @@
   "Pages": {
     "Insights": {
       "Title": "Přehledy",
-      "Description": "Přehledy plateb a kontroly dat závodu.",
+      "Description": "Přehledy plateb a kontroly dat akce.",
       "Payments": "Přijaté platby",
       "PaymentsDescription": "Přehled přijatých plateb, součty a podklady k uzávěrce.",
       "Open": "Otevřít přehled",
@@ -60,7 +60,7 @@
       },
       "Entries": {
         "Title": "Příjem přihlášek v čase",
-        "Description": "Jak přibývaly přihlášky od otevření přes uzávěrku až do závodu, po dnech a kategoriích.",
+        "Description": "Jak přibývaly přihlášky od otevření přes uzávěrku až do akce, po dnech a kategoriích.",
         "Class": "Kategorie",
         "Loading": "Načítám přihlášky…",
         "Stale": "Obnovení se nezdařilo. Zobrazená data jsou zastaralá; export a tisk jsou vypnuté.",
@@ -76,7 +76,7 @@
         "Date": "Datum",
         "Opens": "Otevření",
         "Closes": "Uzávěrka",
-        "Race": "Závod",
+        "Event": "Akce",
         "Table": "Hodnoty po dnech",
         "Trend": "Lineární trend"
       },
@@ -196,7 +196,7 @@
         "Action_NativeUnavailable": "YAROC není na serveru dostupný. Příjem nelze spustit.",
         "Action_NoRadioDevices": "Nejprve zaregistrujte alespoň jednu aktivní jednotku YAROC nebo Meshtastic.",
         "Action_InvalidRadioDevice": "Zkontrolujte konfiguraci registrovaných rádiových jednotek.",
-        "Action_InvalidTimezone": "Pro závod musí být nastavené platné časové pásmo.",
+        "Action_InvalidTimezone": "Pro akci musí být nastavené platné časové pásmo.",
         "Action_TimezoneTransition": "Doba příjmu nesmí překročit změnu letního a zimního času.",
         "ConfigurationUnchanged": "Konfigurace nemá neuložené změny.",
         "InvalidDevice": "Zkontrolujte název, typ, MAC adresu a interval jednotky.",
@@ -215,7 +215,7 @@
         "RadioTokenHelp": "Rádiový příjem používá MAC adresu zařízení a nevyžaduje token.",
         "OptionalToken": "Volitelný token pro externí hlášení stavu",
         "MonitoringHelp": "Sledování dostupnosti a historie zařízení bez příjmu rádiových průchodů. Spuštění příjmu YAROC zároveň automaticky zapne monitoring na dobu příjmu.",
-        "ReceptionHelp": "Příjem rádiových průchodů z registrovaných jednotek. Časy používají časové pásmo závodu uvedené výše. Příjem se po zvolené době automaticky zastaví.",
+        "ReceptionHelp": "Příjem rádiových průchodů z registrovaných jednotek. Časy používají časové pásmo akce uvedené výše. Příjem se po zvolené době automaticky zastaví.",
         "ReceptionHours": "Délka příjmu (hodiny, nejvýše 72)",
         "CodesHelp": "Zadejte skutečné kódy naprogramované v jednotkách Check, Start a Cíl. Počáteční hodnoty jsou návrh; ověřte je podle stanic. Každý kód musí být jiný.",
         "ChannelHelp": "Pro stav a baterii zadejte název hlavního kanálu z nastavení jednotek Meshtastic. Pokud potřebujete jen průchody, nechte prázdné.",
@@ -271,7 +271,7 @@
       },
       "Dashboard": {
         "Title": "Přehled administrace",
-        "Description": "Centrální pracovní prostor pro administrátory s rychlým přehledem o uživatelích, závodech a publikační aktivitě.",
+        "Description": "Centrální pracovní prostor pro administrátory s rychlým přehledem o uživatelích, akcích a publikační aktivitě.",
         "ErrorTitle": "Nepodařilo se načíst admin data",
         "ChartTitle": "Měsíční aktivita",
         "ChartDescription": "Noví uživatelé a nově vytvořené akce za posledních šest měsíců.",
@@ -408,7 +408,7 @@
           "SnapshotEntries": "Řádky snapshotů",
           "SnapshotEntriesHint": "Celkový počet rankingových řádků aktuálně uložených z CSV uploadů.",
           "EventDatasets": "Synchronizované sady akcí",
-          "EventDatasetsHint": "ORIS rankingové výsledky seskupené podle závodu, typu rankingu a kategorie.",
+          "EventDatasetsHint": "ORIS rankingové výsledky seskupené podle akce, typu rankingu a kategorie.",
           "EventResults": "Synchronizované řádky výsledků",
           "EventResultsHint": "Celkový počet individuálních rankingových výsledků synchronizovaných z ORIS."
         },
@@ -422,7 +422,7 @@
           "Cancel": "Zrušit",
           "Uploading": "Nahrávání…",
           "Syncing": "Synchronizace…",
-          "OpenEvent": "Otevřít závod"
+          "OpenEvent": "Otevřít akci"
         },
         "Tabs": {
           "Snapshots": "Snapshoty",
@@ -438,7 +438,7 @@
           "Actions": "Akce"
         },
         "EventResultsTable": {
-          "Event": "Závod",
+          "Event": "Akce",
           "Type": "Typ rankingu",
           "Category": "Kategorie",
           "Results": "Řádky",
@@ -447,7 +447,7 @@
         },
         "UploadDialog": {
           "Title": "Nahrát snapshot českého rankingu",
-          "Description": "Nahraj měsíční snapshot z ORIS pro vybraný typ rankingu a kategorii. Výpočet závodu vždy hledá snapshot z předchozího měsíce k datu závodu, a když chybí, použije poslední starší dostupný snapshot.",
+          "Description": "Nahraj měsíční snapshot z ORIS pro vybraný typ rankingu a kategorii. Výpočet akce vždy hledá snapshot z předchozího měsíce k datu akce, a když chybí, použije poslední starší dostupný snapshot.",
           "RankingType": "Typ rankingu",
           "RankingCategory": "Kategorie",
           "ValidForMonth": "Platí pro měsíc",
@@ -455,7 +455,7 @@
           "Help": {
             "RankingType": "Vyber, jestli nahráváš snapshot lesního nebo sprintového českého rankingu.",
             "RankingCategory": "M = muži (H20/H21), F = ženy (D20/D21). Nahraj vždy správnou variantu zvlášť.",
-            "ValidForMonth": "Zadej měsíc, pro který snapshot platí, ne měsíc nahrání. Například pro závod v dubnu 2026 se standardně použije snapshot s hodnotou 2026-03. Pokud tento měsíc chybí, systém vezme poslední starší snapshot dostupný k datu závodu.",
+            "ValidForMonth": "Zadej měsíc, pro který snapshot platí, ne měsíc nahrání. Například pro akci v dubnu 2026 se standardně použije snapshot s hodnotou 2026-03. Pokud tento měsíc chybí, systém vezme poslední starší snapshot dostupný k datu akce.",
             "File": "Nahraj ORIS export ve formátu CSV nebo TXT, pokud soubor uvnitř obsahuje CSV data oddělená středníkem."
           },
           "ValidationTitle": "Upload snapshotu není kompletní",
@@ -710,7 +710,7 @@
       "Description": "Přehled všech akcí",
       "CompetitorsList": "Seznam závodníků",
       "MyEvents": "Moje akce",
-      "MyEventsDescription": "Přehled všech tvých akcí",
+      "MyEventsDescription": "Akce, které aktuálně vlastníš. Akce, na kterých pracuješ jako člen týmu, najdeš v pořadatelském prostoru.",
       "NoCompetitorsFound": "Kategorie neobsahuje žádné závodníky.",
       "Classes": "Kategorie",
       "OrganizedBy": "Organizuje",
@@ -765,7 +765,7 @@
       },
       "Live": {
         "Title": "Živé přenosy",
-        "Description": "Aktuální aktualizace se zde zobrazí během závodu",
+        "Description": "Aktuální aktualizace se zde zobrazí během akce",
         "ErrorTitle": "Živý přenos se nepodařilo načíst",
         "SearchPlaceholder": "Hledat podle jména, klubu nebo registrace (např. KAM9403)",
         "NoMatchesTitle": "Nic nenalezeno",
@@ -805,7 +805,7 @@
         "Title": "Report změn",
         "Description": "Přehled změn stavů a čipů závodníků",
         "CompetitorChangesTitle": "Změny pro {{name}} (ID {{id}})",
-        "CompetitorChangesDescription": "Všechny změny pro vybraného závodníka v rámci tohoto závodu.",
+        "CompetitorChangesDescription": "Všechny změny pro vybraného závodníka v rámci této akce.",
         "CompetitorChangesEmpty": "Pro tohoto závodníka nebyly nalezeny žádné změny.",
         "AutoRefresh": "Automatická obnova: {{seconds}} s",
         "LastUpdated": "Poslední aktualizace: {{time}}",
@@ -1124,8 +1124,14 @@
           "General": "Obecné",
           "Files": "Soubory",
           "Classes": "Kategorie",
+          "Courses": "Tratě a kontroly",
           "Services": "Služby",
-          "Devices": "Zařízení a rádia"
+          "Devices": "Zařízení a rádia",
+          "Team": "Tým",
+          "Timing": "Časomíra",
+          "Sync": "Synchronizace ORIS",
+          "DataSource": "Zdroj dat",
+          "Integrations": "Integrace"
         },
         "Services": {
           "RegistrationDiscounts": {
@@ -1188,7 +1194,7 @@
               },
               "Cash": {
                 "Title": "Hotovost",
-                "Description": "Umožněte platby v hotovosti v kanceláři závodu."
+                "Description": "Umožněte platby v hotovosti v kanceláři akce."
               }
             },
             "Actions": {
@@ -1354,6 +1360,7 @@
             "Fee": "Startovné",
             "LateEntryFeeDisabled": "Nezvyšovat",
             "StartMode": "Režim startu",
+            "StartName": "Start",
             "AwardedPlaces": "Vyhlašovaná místa",
             "Actions": "Akce"
           },
@@ -1363,14 +1370,14 @@
             "UnorderedNoTimes": "Neseřazené (bez časů)"
           },
           "StartMode": {
-            "Inherit": "Výchozí dle závodu",
+            "Inherit": "Výchozí dle akce",
             "StartList": "Startovní listina",
             "MassStart": "Hromadný start",
             "PursuitStart": "Stíhací start",
             "WaveStart": "Vlnový start",
             "FreeStart": "Volný start"
           },
-          "Empty": "Pro tento závod nebyly nalezeny žádné kategorie.",
+          "Empty": "Pro tuto akci nebyly nalezeny žádné kategorie.",
           "SaveError": "Změnu se nepodařilo uložit.",
           "StartTimes": {
             "Open": "Volné startovní časy",
@@ -1425,6 +1432,33 @@
             "Confirm": "Smazat včetně závislých dat",
             "Success": "Kategorie a její závislá data byly smazány.",
             "Error": "Kategorii se nepodařilo smazat."
+          },
+          "StartNameTooltip": "Název startu, ze kterého kategorie startuje. Prázdné pole znamená jediný start akce. Kategorie se stejným názvem startují společně.",
+          "StartNameAria": "Start kategorie {{name}}",
+          "SourceHint": "Kategorie můžete zakládat ručně, když u akce nastavíte zdroj dat OFeed.",
+          "Dialog": {
+            "Add": "Přidat kategorii",
+            "Edit": "Upravit",
+            "CreateTitle": "Nová kategorie",
+            "EditTitle": "Upravit kategorii {{name}}",
+            "CreateText": "Povinný je jen název. Vše ostatní můžete změnit později.",
+            "EditText": "Závodníci, přihlášky a startovní časy kategorie zůstanou beze změny.",
+            "NameHint": "Trať kategorii přiřadíte v záložce Tratě a kontroly.",
+            "StartNameHint": "Když má akce jediný start, nechte prázdné.",
+            "Created": "Kategorie {{name}} založena",
+            "Updated": "Kategorie {{name}} uložena",
+            "Errors": {
+              "NameRequired": "Zadejte název kategorie.",
+              "NameTooLong": "Název může mít nejvýše 191 znaků.",
+              "NameTaken": "Akce už kategorii s tímto názvem má.",
+              "WholeNumber": "Zadejte celé číslo.",
+              "PositiveNumber": "Zadejte celé číslo, nejméně 1.",
+              "BelowCount": "V kategorii už je přihlášeno závodníků: {{count}}.",
+              "BirthYear": "Zadejte čtyřmístný rok, který není v budoucnosti.",
+              "BirthYearRange": "Nesmí být dřívější než ročník od.",
+              "TeamRange": "Nesmí být nižší než minimum.",
+              "Fee": "Zadejte částku nejvýše na 2 desetinná místa."
+            }
           }
         },
         "Files": {
@@ -1459,7 +1493,344 @@
         },
         "Title": "Nastavení akce",
         "ErrorLoading": "Nastavení akce se nepodařilo načíst: {{message}}",
-        "ShareUnsupported": "Tento prohlížeč sdílení nepodporuje."
+        "ShareUnsupported": "Tento prohlížeč sdílení nepodporuje.",
+        "Staff": {
+          "Title": "Tým akce",
+          "Description": "Lidé, kteří na akci pracují, a jejich role. Každá role dává jen oprávnění, která potřebuje.",
+          "NoAccess": "Tým akce nemáte oprávnění zobrazit.",
+          "Empty": "Tým zatím nemá žádné členy.",
+          "OwnerLocked": "Mění se převodem vlastnictví",
+          "RolesRequired": "Vyberte alespoň jednu roli.",
+          "RolesSaved": "Role uloženy",
+          "Removed": "Člen týmu odebrán",
+          "RemoveTitle": "Odebrat z týmu?",
+          "RemoveDescription": "{{name}} ztratí přístup k této akci.",
+          "Transfer": {
+            "Title": "Převod vlastnictví",
+            "Description": "Vlastník má nad akcí plnou kontrolu. Vlastnictví lze převést na existujícího člena týmu.",
+            "NoCandidates": "Nejdříve pozvěte nového vlastníka do týmu.",
+            "NewOwner": "Nový vlastník",
+            "Choose": "Vyberte člena týmu",
+            "KeepAsDirector": "Ponechat mě v týmu jako ředitele akce",
+            "Submit": "Převést vlastnictví",
+            "ConfirmTitle": "Převést vlastnictví akce?",
+            "ConfirmKeep": "{{name}} se stane vlastníkem. Vy zůstanete v týmu jako ředitel akce. Bez nového vlastníka to nelze vrátit.",
+            "ConfirmLeave": "{{name}} se stane vlastníkem a vy z týmu akce odejdete. Bez nového vlastníka to nelze vrátit.",
+            "Done": "Vlastnictví převedeno"
+          },
+          "Workspace": {
+            "Title": "Pořadatelský prostor",
+            "Description": "Přiřaďte akci organizaci, aby ji mohli spravovat i její správci, nebo ji ponechte v osobním prostoru.",
+            "Label": "Prostor",
+            "Saved": "Prostor změněn"
+          }
+        },
+        "Timing": {
+          "Title": "Přesnost časomíry",
+          "Description": "Rozlišení oficiálních výsledkových časů. Vyčtená data si ponechávají plnou přesnost, změna proto přepočítá výsledky bez ztráty dat.",
+          "Legend": "Oficiální časy v",
+          "NotAllowed": "Pravidla akce tuto přesnost nepovolují",
+          "Restricted": "Některé přesnosti pravidla akce nepovolují.",
+          "SecondsOnly": "Pravidla akce ({{ruleset}}) vyžadují výsledky v celých sekundách.",
+          "ReadOnly": "Přesnost časomíry nemůžete měnit.",
+          "Saved": "Přesnost časomíry uložena",
+          "Hint": {
+            "SECONDS": "např. 45:07",
+            "TENTHS": "např. 45:07,3",
+            "HUNDREDTHS": "např. 45:07,31"
+          }
+        },
+        "Sync": {
+          "Title": "Synchronizace s ORIS",
+          "Description": "Načte údaje o akci, kategorie a závodníky z akce ORIS {{externalEventId}}. ORIS je zdrojem dat; nejdřív si zobrazte náhled, nic se nezmění, dokud změny nepotvrdíte.",
+          "ModeLegend": "Co synchronizovat",
+          "Mode": {
+            "CREATE_ONLY": "Jen nové přihlášky",
+            "CREATE_AND_UPDATE": "Nové a změněné přihlášky",
+            "CREATE_AND_ARCHIVE": "Nové a odhlášené přihlášky",
+            "FULL": "Úplná synchronizace"
+          },
+          "ModeHint": {
+            "CREATE_ONLY": "Doplní chybějící kategorie, závodníky a prázdné údaje akce; vyplněné hodnoty nemění.",
+            "CREATE_AND_UPDATE": "Doplní chybějící záznamy a převezme změny z ORIS.",
+            "CREATE_AND_ARCHIVE": "Doplní chybějící záznamy a zruší přihlášky odhlášené v ORIS.",
+            "FULL": "Převezme vše z ORIS: přidává, upravuje a ruší přihlášky."
+          },
+          "Preview": "Zobrazit náhled",
+          "Refresh": "Obnovit náhled",
+          "Apply": "Provést synchronizaci",
+          "ApplyFailed": "Synchronizace nebyla provedena. Náhled byl obnoven; zkontrolujte ho a potvrďte znovu.",
+          "ConfirmTitle": "Provést synchronizaci?",
+          "ConfirmDescription": "Údaje akce: {{eventChanges}} změn. Kategorie: {{classCreate}} nových, {{classUpdate}} upravených. Závodníci: {{create}} nových, {{update}} upravených, {{archive}} zrušených. Zrušení závodníci dostanou stav Nezúčastnil se; nic se nemaže.",
+          "ConfirmConflicts_one": "{{count}} záznam s konfliktem zůstane beze změny, dokud nerozhodnete.",
+          "ConfirmConflicts_few": "{{count}} záznamy s konfliktem zůstanou beze změny, dokud nerozhodnete.",
+          "ConfirmConflicts_other": "{{count}} záznamů s konfliktem zůstane beze změny, dokud nerozhodnete.",
+          "Cancel": "Zrušit",
+          "Confirm": "Provést",
+          "Applied": "Synchronizace provedena",
+          "AppliedDescription": "Kategorie: vytvořeno {{classCreate}}, upraveno {{classUpdate}}. Závodníci: vytvořeno {{create}}, upraveno {{update}}, zrušeno {{archive}}.",
+          "LocalClass": "kategorie nepropojená s ORIS",
+          "More_one": "a {{count}} další",
+          "More_few": "a {{count}} další",
+          "More_other": "a {{count}} dalších",
+          "Summary": {
+            "eventChanges": "Změny akce",
+            "classCreate": "Nové kategorie",
+            "classUpdate": "Upravené kategorie",
+            "create": "Noví závodníci",
+            "matched": "Propojeno s existujícími",
+            "update": "Upravení závodníci",
+            "unchanged": "Beze změny",
+            "conflict": "Konflikty",
+            "archive": "Ke zrušení",
+            "blockedArchive": "Ponecháno (chráněno)",
+            "skipped": "Vynecháno režimem",
+            "blocked": "Nenačteno"
+          },
+          "Conflicts": {
+            "Title": "Konflikty",
+            "Description": "Hodnota se změnila v OFeedu i v ORIS. Vyberte, kterou ponechat.",
+            "KeepLocal": "ponechat hodnotu z OFeedu",
+            "TakeIncoming": "převzít hodnotu z ORIS",
+            "KeepLocalValue": "OFeed: {{value}}",
+            "TakeIncomingValue": "ORIS: {{value}}",
+            "TakeAll": "Převzít vše z ORIS"
+          },
+          "Decisions": {
+            "Title": "Vaše rozhodnutí",
+            "Undo": "Vrátit"
+          },
+          "Changes": {
+            "Event": "Údaje akce",
+            "ClassCreate": "Nové kategorie",
+            "ClassUpdate": "Změny kategorií",
+            "Create": "Noví závodníci",
+            "Matched": "Propojeno s existujícími závodníky",
+            "MatchedHint": "Tito závodníci už v OFeedu byli. Synchronizace je propojí s ORIS a nezaloží znovu; rozdílné údaje se zobrazí jako konflikty.",
+            "Update": "Změny závodníků",
+            "Restore": "přihláška v ORIS obnovena",
+            "Archive": "Zrušené přihlášky",
+            "ArchiveHint": "Odhlášeni v ORIS. Dostanou stav Nezúčastnil se a v OFeedu zůstanou.",
+            "BlockedArchive": "Odhlášeni v ORIS, ale ponecháni",
+            "Blocked": "Nenačteno"
+          },
+          "BlockReason": {
+            "PROTECTED": "chráněno",
+            "EMPTY_RESPONSE": "ORIS nevrátil žádné přihlášky",
+            "INCOMPLETE_RESPONSE": "neúplná odpověď ORIS",
+            "CLASS_NOT_FOUND": "kategorie {{className}} v ORIS chybí",
+            "AMBIGUOUS_MATCH": "odpovídá {{candidates}} závodníkům v OFeedu; upravte je, aby šli rozlišit"
+          },
+          "Protection": {
+            "PAYMENTS": "platby",
+            "START_TIME": "startovní čas",
+            "READOUTS": "vyčtení čipu",
+            "PUNCHES": "ražení",
+            "RESULT_DECISIONS": "rozhodnutí o výsledku",
+            "RESULT": "výsledek"
+          },
+          "Field": {
+            "firstname": "Jméno",
+            "lastname": "Příjmení",
+            "registration": "Registrace",
+            "card": "SI čip",
+            "classExternalId": "Kategorie",
+            "license": "Licence",
+            "name": "Název",
+            "organizer": "Pořadatel",
+            "location": "Místo",
+            "latitude": "Zeměpisná šířka",
+            "longitude": "Zeměpisná délka",
+            "ranking": "Ranking",
+            "coefRanking": "Koeficient rankingu",
+            "startsAt": "Začátek",
+            "length": "Délka",
+            "climb": "Převýšení",
+            "controlsCount": "Počet kontrol",
+            "fee": "Startovné",
+            "minAge": "Minimální věk",
+            "maxAge": "Maximální věk",
+            "sex": "Pohlaví",
+            "nationality": "Národnost",
+            "club": "Klub"
+          },
+          "History": {
+            "Title": "Historie importů",
+            "Loading": "Načítám historii",
+            "Empty": "Zatím nebyla provedena žádná synchronizace.",
+            "Result": "Kategorie +{{classCreate}}/~{{classUpdate}} · závodníci: vytvořeno {{create}}, upraveno {{update}}, zrušeno {{archive}}, konflikty {{conflict}}"
+          },
+          "EventRecord": "Akce",
+          "ClassRecord": "Kategorie {{name}}",
+          "Yes": "ano",
+          "No": "ne",
+          "Sex": {
+            "M": "muži",
+            "F": "ženy",
+            "B": "bez omezení"
+          },
+          "MatchedBy": {
+            "REGISTRATION": "podle registračního čísla",
+            "NAME": "podle jména v kategorii"
+          }
+        },
+        "DataSource": {
+          "Title": "Zdroj dat akce",
+          "Description": "Systém, který je pro tuto akci zdrojem pravdy. Kategorie, závodníky a výsledky smí zapisovat jen on; data z ostatních systémů OFeed odmítne, aby nevznikly duplicity ani poškozená data.",
+          "Legend": "Zdroj pravdy",
+          "Source": {
+            "OFEED": "OFeed",
+            "ORIS": "ORIS",
+            "QUICKEVENT": "QuickEvent",
+            "MEOS": "MeOS",
+            "IOF_XML": "Jiný software (IOF XML 3)"
+          },
+          "Hint": {
+            "OFEED": "Přihlášky a výsledky vznikají v OFeedu (registrace, kancelář akce, časomíra OFeed). Importy z ORIS, QuickEventu i MeOS jsou zablokované.",
+            "ORIS": "Přihlášky, kategorie a údaje akce se načítají synchronizací s ORIS, časomíra běží v OFeedu. Uploady z QuickEventu a MeOS jsou zablokované.",
+            "QUICKEVENT": "QuickEvent posílá startovky a výsledky v IOF XML 3 přes propojení s OFeedem a přihlášky si bere z ORISu sám. Ruční nahrání startovek a výsledků, synchronizace s ORISem a data z MeOS jsou blokována.",
+            "MEOS": "MeOS posílá data přes MOP. Synchronizace s ORIS a uploady IOF XML jsou zablokované.",
+            "IOF_XML": "Jiný časomíracký software posílá startovky a výsledky přes IOF XML 3. Synchronizace s ORIS a data z MeOS jsou zablokované."
+          },
+          "NotSet": {
+            "Title": "Zdroj dat není nastavený",
+            "Description": "Akce zatím přijímá data ze všech systémů, takže hrozí duplicity. Nastavte, který systém je zdrojem pravdy."
+          },
+          "UseSuggestion": "Nastavit {{source}}",
+          "Detected": "Akce už obsahuje data z: {{sources}}.",
+          "OrisNotLinked": "Nejdřív akci propojte s akcí v ORIS.",
+          "Locked": "Zamčeno: akce obsahuje data z jiného systému. Odemkne se po smazání všech dat akce.",
+          "LockHint": "Jakmile akce obsahuje data z některého systému, nelze zdroj přepnout na systém, který by je nedokázal synchronizovat bez duplicit. Volbu odemkne jedině smazání všech dat akce (Obecné › Nebezpečná zóna).",
+          "SaveFailed": "Zdroj dat nebyl změněn.",
+          "Saved": "Zdroj dat uložen",
+          "ReadOnly": "Zdroj dat může měnit jen správce integrací akce."
+        },
+        "IofExport": {
+          "Title": "Export IOF XML 3.0",
+          "Description": "Soubory odpovídají schématu IOF XML 3.0. Startovku nebo výsledky můžete nahrát do ORISu, který závodníky pozná podle registračních čísel, případně do jiného systému.",
+          "Documents": {
+            "start-list": "Startovní listina",
+            "result-list": "Výsledky",
+            "course-data": "Tratě a kontroly",
+            "entry-list": "Přihlášky"
+          },
+          "PrivacyHint": "Soubory obsahují osobní údaje závodníků (jména, registrační čísla, čipy, oddíly). Sdílejte je jen pro potřeby akce.",
+          "Failed": "Export se nepodařil"
+        },
+        "Cashdesk": {
+          "Title": "Vratky na pokladně",
+          "Description": "Kolik smí člověk s rolí Pokladna vrátit za jednu přihlášku. Vlastník a ředitel akce limit nemají.",
+          "Limit": "Limit na přihlášku ({{currency}})",
+          "Hint": "Počítají se všechny vratky přihlášky. Prázdné pole znamená, že pokladna vracet nesmí.",
+          "ReadOnly": "Limit může změnit jen vlastník nebo ředitel akce.",
+          "Saved": "Limit vratek uložen"
+        },
+        "Integrations": {
+          "OResults": {
+            "Description": "Posílá startovní listinu a výsledky do OResults hned, jak se změní. Diváci tak mohou akci sledovat i tam.",
+            "Status": {
+              "NotConnected": "Nepřipojeno",
+              "Off": "Vypnuto",
+              "On": "Zapnuto",
+              "Failing": "Neodesílá se"
+            },
+            "ApiKey": "API klíč akce",
+            "KeyHint": "Zkopírujte ho z nastavení své akce v OResults. Každá akce má vlastní klíč.",
+            "KeyStored": "Klíč je uložený šifrovaně a nejde zobrazit. Když pole necháte prázdné, zůstane beze změny.",
+            "Docs": "Dokumentace OResults",
+            "KeyRequired": "Zadejte API klíč.",
+            "KeyInvalid": "Klíč nesmí obsahovat mezery ani speciální znaky.",
+            "Enabled": "Odesílat automaticky",
+            "PrivacyHint": "Odesílají se jména, registrační čísla, oddíly, čísla čipů a časy, a to i u akce, která je v OFeedu skrytá. Mezičasy, které v OFeedu ještě nejsou zveřejněné, se neposílají.",
+            "StartListSent": "Startovka naposledy odeslána",
+            "ResultsSent": "Výsledky naposledy odeslány",
+            "NotSent": "Zatím ne",
+            "SendNow": "Odeslat znovu",
+            "Requested": "Odesílání začne během několika sekund",
+            "Saved": "Integrace uložena",
+            "Failed": "Změnu se nepodařilo uložit",
+            "Remove": "Odebrat",
+            "Removed": "Integrace odebrána",
+            "RemoveTitle": "Odebrat OResults?",
+            "RemoveText": "OFeed smaže API klíč a přestane odesílat. Už odeslaná data v OResults zůstanou, smažte je tam.",
+            "Error": {
+              "KEY_UNREADABLE": "Uložený klíč nejde přečíst. Zadejte ho znovu.",
+              "REJECTED": "OResults data odmítl. Zkontrolujte API klíč.",
+              "UNAVAILABLE": "OResults neodpovídá. OFeed to zkouší dál.",
+              "INTERNAL": "Data se nepodařilo připravit. OFeed to zkouší dál."
+            }
+          }
+        },
+        "CourseEditor": {
+          "Loading": "Načítají se tratě…",
+          "LoadError": "Tratě se nepodařilo načíst.",
+          "SaveError": "Změnu se nepodařilo uložit.",
+          "Delete": "Smazat",
+          "Deleted": "Smazáno",
+          "DeleteError": "Smazání se nezdařilo.",
+          "DeleteText": "Smazání nelze vrátit zpět.",
+          "Reevaluated": "Přepočítané výsledky závodníků: {{count}}",
+          "ClassesWithoutCourse": "Kategorie bez tratě: {{classes}}. Při vyčtení čipu se u nich nekontroluje, zda závodník orazil všechny kontroly.",
+          "Courses": {
+            "Title": "Tratě",
+            "Text": "Změna tratě hned přepočítá výsledky už vyčtených čipů. Nové nahrání souboru s tratěmi ruční úpravy přepíše.",
+            "Add": "Přidat trať",
+            "Empty": "Akce zatím nemá žádné tratě. Přidejte je ručně, nebo nahrajte soubor v záložce Soubory.",
+            "Name": "Název",
+            "Classes": "Kategorie",
+            "Length": "Délka (m)",
+            "Climb": "Převýšení (m)",
+            "LengthColumn": "Délka",
+            "ClimbColumn": "Převýšení",
+            "Controls": "Kontroly",
+            "ControlsHint": "Kódy v pořadí na trati, oddělené čárkou, mezerou nebo pomlčkou. Start a cíl nezadávejte.",
+            "ControlsCount": "Počet kontrol: {{count}}",
+            "NewControls": "Při uložení se založí nové kontroly: {{codes}}",
+            "ClassesHint": "Kategorie může mít jen jednu trať. V závorce je trať, ze které se výběrem přesune.",
+            "NoClasses": "Akce zatím nemá žádné kategorie.",
+            "CreateTitle": "Nová trať",
+            "EditTitle": "Upravit trať {{name}}",
+            "DialogText": "Uložením se přepočítají výsledky už vyčtených čipů, kterých se změna týká.",
+            "Saved": "Trať uložena",
+            "DeleteTitle": "Smazat trať „{{name}}“?",
+            "DeleteBlocked": "Trať půjde smazat, až nebude přiřazená žádné kategorii."
+          },
+          "Controls": {
+            "Title": "Kontroly",
+            "Text": "Alternativní kód použijte, když jednotku na kontrole nahradí jiná. Platí ražení na obou.",
+            "Add": "Přidat kontrolu",
+            "Empty": "Akce zatím nemá žádné kontroly. Založí se i samy při uložení tratě.",
+            "Code": "Kód",
+            "CodeHint": "Změna platí ve všech tratích. Pro náhradní jednotku použijte alternativní kód.",
+            "AlternativeCode": "Alternativní kód",
+            "AlternativeCodeHint": "Ražení na jednotce s tímto kódem platí jako ražení na této kontrole.",
+            "Name": "Název",
+            "Radio": "Radiokontrola",
+            "RadioHint": "Časy z této kontroly se zobrazí jako online mezičasy.",
+            "RadioAria": "Radiokontrola {{code}}",
+            "CreateTitle": "Nová kontrola",
+            "EditTitle": "Upravit kontrolu {{code}}",
+            "DialogText": "Uložením se přepočítají výsledky už vyčtených čipů, kterých se změna týká.",
+            "Saved": "Kontrola uložena",
+            "DeleteTitle": "Smazat kontrolu {{code}}?",
+            "DeleteBlocked": "Kontrola je použitá v tratích: {{courses}}. Nejdřív ji z nich odeberte."
+          },
+          "Errors": {
+            "CodeRequired": "Zadejte kód kontroly.",
+            "CodeInvalid": "Zadejte kladné celé číslo.",
+            "CodeTaken": "Tento kód už patří jiné kontrole.",
+            "SameCode": "Musí se lišit od kódu kontroly.",
+            "NameRequired": "Zadejte název tratě.",
+            "NameTooLong": "Název může mít nejvýše 128 znaků.",
+            "NameTaken": "Akce už trať s tímto názvem má.",
+            "LengthInvalid": "Zadejte délku v celých metrech, nebo pole nechte prázdné.",
+            "ClimbInvalid": "Zadejte převýšení v celých metrech, nebo pole nechte prázdné.",
+            "CodesInvalid": "Neplatné kódy kontrol: {{codes}}. Kód je kladné celé číslo.",
+            "CodesAlternative": "Tyto kódy jsou alternativní: {{codes}}. Zadejte původní kód kontroly.",
+            "CodesRepeated": "Stejná kontrola je zadaná dvakrát po sobě: {{codes}}.",
+            "TooManyControls": "Trať má příliš mnoho kontrol."
+          }
+        }
       },
       "Detail": {
         "EventInformation": "Informace o akci",
@@ -1472,7 +1843,7 @@
         "ShowAllClasses": "Zobrazit všechny kategorie",
         "ShowLessClasses": "Zobrazit méně",
         "Format": "Formát",
-        "RelayRace": "Štafeta",
+        "RelayEvent": "Štafeta",
         "Ranking": "Ranking",
         "Coefficient": "Koeficient",
         "EventStatus": "Stav akce",
@@ -1480,8 +1851,6 @@
         "Sport": "Sport",
         "EventId": "ID akce",
         "Author": "Autor",
-        "Report": "Report",
-        "EntriesManage": "Přihlášky",
         "OpenBoard": "Board",
         "Status": {
           "Primary": {
@@ -1599,8 +1968,8 @@
           "Leg": "Úsek",
           "LargestLoss": "Největší procentuální ztráta"
         },
-        "ChartTitle": "Průběh závodu (časová ztráta na vedoucího)",
-        "ChartTitleFastest": "Průběh závodu (časová ztráta na nejrychlejší čas)",
+        "ChartTitle": "Průběh akce (časová ztráta na vedoucího)",
+        "ChartTitleFastest": "Průběh akce (časová ztráta na nejrychlejší čas)",
         "CompareTo": "Porovnat vůči",
         "CompareToFastest": "Nejrychlejší čas",
         "CompareToLeader": "Vedoucí",
@@ -1661,7 +2030,6 @@
         "Loss": "Ztráta",
         "FinalLeg": "Doběh",
         "ErrorLoadingTimes": "Mezičasy se nepodařilo načíst",
-        "NoClasses": "Tato akce nemá žádné kategorie.",
         "RelayComingSoon": "Mezičasy štafet připravujeme.",
         "Chart": "Graf"
       },
@@ -1690,7 +2058,6 @@
         "Ranking": "Ranking",
         "CoefRanking": "Rankingový koeficient",
         "Relay": "Štafety",
-        "HundredthPrecision": "Setinová přesnost",
         "Published": "Zveřejněno",
         "EntriesOpenAt": "Přihlášky otevřeny od",
         "EntriesOpenAtHelper": "Nech prázdné, pokud mají přihlášky zůstat zatím zavřené.",
@@ -1967,10 +2334,10 @@
         },
         "DeleteAllEventData": {
           "Title": "Smazat všechna data akce",
-          "Description": "Pokud potřebuješ odstranit všechna data akce (závodníky, kategorie, štafety a výsledky), tak použij toto tlačítko. Pozor, operace je nevratná!",
+          "Description": "Pokud potřebuješ odstranit všechna data akce (závodníky, kategorie, štafety, vyčtení čipů a výsledky), tak použij toto tlačítko. Pozor, operace je nevratná!",
           "Button": "Smazat",
           "ConfirmTitle": "Smazat všechna data akce",
-          "ConfirmDescription": "Opravdu chceš smazat všechna data akce? Tím odstraníš všechny výsledky a operace je nevratná!",
+          "ConfirmDescription": "Opravdu chceš smazat všechna data akce? Tím odstraníš všechny přihlášky, vyčtení čipů i výsledky a operace je nevratná!",
           "ConfirmButton": "Smazat všechna data"
         },
         "DeleteEvent": {
@@ -1996,7 +2363,7 @@
       },
       "ClassSelect": {
         "Title": "Vybrat kategorii",
-        "Description": "Vyberte kategorii pro zobrazení výsledků závodu.",
+        "Description": "Vyberte kategorii pro zobrazení výsledků akce.",
         "AllCategories": "Všechny kategorie",
         "ResizePanel": "Změnit velikost panelu",
         "Categories": "Kategorie",
@@ -2076,7 +2443,9 @@
             "Loading": "Vyhledávání…",
             "NoMatch": "Nic nenalezeno"
           }
-        }
+        },
+        "Unlimited": "bez limitu",
+        "Entered": "Přihlášeno: {{total}}"
       },
       "Share": {
         "Title": "Sdílet akci",
@@ -2089,6 +2458,148 @@
       "Notifications": {
         "Sound": "Zvuk",
         "Push": "Upozornění"
+      },
+      "CreateWizard": {
+        "Steps": {
+          "Label": "Kroky vytvoření akce",
+          "General": "Základní informace",
+          "DataSource": "Zdroj dat",
+          "Position": "Krok {{current}} z {{total}}:",
+          "Announce": "Krok {{current}} z {{total}}: {{name}}"
+        },
+        "Continue": "Pokračovat",
+        "Back": "Zpět",
+        "Create": "Vytvořit akci",
+        "SourceQuestion": "Kde se budou spravovat data akce?",
+        "SourceIntro": "Vyberte systém, který vlastní kategorie, přihlášky, startovky a výsledky. OFeed tato data přijímá jen z něj. Volbu lze změnit, dokud akce nemá žádná data.",
+        "ChooseHint": "Vyberte zdroj dat a uvidíte, co to pro akci znamená.",
+        "OrisNotLinked": "Vyžaduje propojení s akcí v ORISu: vraťte se a načtěte akci z ORISu.",
+        "LinkOris": "Zpět k propojení s ORISem",
+        "Failed": "Akce nebyla vytvořena",
+        "ImageFailed": {
+          "Title": "Akce je vytvořená bez obrázku",
+          "Description": "Obrázek se nepodařilo nahrát. Přidejte ho znovu v nastavení akce."
+        }
+      },
+      "DataSource": {
+        "Explain": {
+          "Title": "Co to znamená pro vaši akci?",
+          "MoreDetails": "Podrobnosti",
+          "AvailableTitle": "Dostupné v OFeedu",
+          "UnavailableTitle": "Spravuje se jinde",
+          "OFEED": {
+            "Summary": "OFeed je hlavní systém akce.",
+            "ManagedIn": "Kategorie, tratě, přihlášky, startovky i výsledky spravujete v OFeedu.",
+            "DataArrive": "Data vznikají v OFeedu: přihlašování, kancelář akce, vyčítání a časomíra OFeed.",
+            "UseCase": "Zvolte, pokud akci pořádáte celou v OFeedu."
+          },
+          "ORIS": {
+            "Summary": "ORIS dodává údaje o akci, kategorie a přihlášky.",
+            "ManagedIn": "Přihlášky a kategorie se spravují v ORISu; OFeed zajišťuje časomíru, startovky a výsledky.",
+            "DataArrive": "Data přicházejí synchronizací s ORISem, kterou spouštíte v nastavení.",
+            "UseCase": "Zvolte u českých akcí vypsaných v ORISu."
+          },
+          "QUICKEVENT": {
+            "Summary": "Akce se spravuje v QuickEventu; OFeed zobrazuje jeho data.",
+            "ManagedIn": "Kategorie, přihlášky, startovky a výsledky se spravují v QuickEventu.",
+            "DataArrive": "QuickEvent posílá startovky a výsledky přes propojení s OFeedem; ruční nahrání se odmítá.",
+            "UseCase": "Zvolte, pokud časomíra běží v QuickEventu."
+          },
+          "MEOS": {
+            "Summary": "Akce se spravuje v MeOS; OFeed zobrazuje jeho data.",
+            "ManagedIn": "Kategorie, závodníci, startovky a výsledky se spravují v MeOS.",
+            "DataArrive": "MeOS posílá data přes svou službu online výsledků (MOP).",
+            "UseCase": "Zvolte, pokud časomíra běží v MeOS."
+          },
+          "IOF_XML": {
+            "Summary": "Data akce vlastní jiný software pro časomíru.",
+            "ManagedIn": "Kategorie, přihlášky, startovky a výsledky se spravují v tomto softwaru.",
+            "DataArrive": "Startovky a výsledky přicházejí jako IOF XML 3: pošle je software, nebo je ručně nahrajete v Souborech.",
+            "UseCase": "Zvolte pro software, který exportuje IOF XML 3, ale nemá vlastní propojení."
+          }
+        },
+        "Capability": {
+          "ownsEntries": "Přihlášky a registrace",
+          "manageClassesInOfeed": "Úpravy kategorií",
+          "manageCoursesInOfeed": "Úpravy tratí",
+          "ofeedTimingResults": "Výsledky z vyčítání a časomíry OFeedu",
+          "orisSync": "Synchronizace s ORISem",
+          "manualCompetitionUpload": "Ruční nahrání startovek a výsledků",
+          "publishLiveResults": "Publikace výsledků do dalších služeb (OResults)",
+          "presentation": "Veřejná stránka akce, online výsledky, tabule a upozornění"
+        },
+        "Option": {
+          "OFEED": "Vše organizujete v OFeedu.",
+          "ORIS": "Přihlášky z ORISu, časomíra v OFeedu.",
+          "QUICKEVENT": "Časomíra v QuickEventu; ten posílá data do OFeedu.",
+          "MEOS": "Časomíra v MeOS; ten posílá data do OFeedu.",
+          "IOF_XML": "Jiný software s exportem IOF XML 3."
+        },
+        "Managed": {
+          "Title": "Tato akce se spravuje v {{system}}",
+          "classes": "Kategorie přicházejí z {{system}}. Změny proveďte tam; OFeed je zobrazí po dalším přenosu.",
+          "uploads": "Startovky a výsledky přicházejí jen z {{system}}; jejich ruční nahrání se odmítne. Data tratí sem nahrát lze."
+        },
+        "Connection": {
+          "Title": "Jak se data dostanou do OFeedu",
+          "CopyValue": "Kopírovat {{label}}",
+          "QUICKEVENT": {
+            "Step1": "V QuickEventu otevřete nastavení služby OFeed.",
+            "Step2": "Zadejte níže uvedenou adresu API, ID akce a heslo akce, nebo vložte zkopírovaný odkaz.",
+            "Step3": "Spusťte službu; QuickEvent pak každých 60 s posílá startovky a výsledky."
+          },
+          "MEOS": {
+            "Step1": "Níže vytvořte ID soutěže pro MeOS (jen vlastník).",
+            "Step2": "V MeOS otevřete službu online výsledků (MOP) a zadejte adresu MOP, ID soutěže a heslo akce.",
+            "Step3": "Spusťte službu; MeOS nejdřív pošle celou soutěž a pak změny."
+          },
+          "IOF_XML": {
+            "Body": "Váš software může posílat startovky a výsledky v IOF XML 3 s ID a heslem akce (HTTP Basic). Soubory lze také ručně nahrát v Souborech.",
+            "Action": "Nahrát soubory ručně"
+          },
+          "OFEED": {
+            "Body": "Žádné propojení není potřeba: v OFeedu vytvořte kategorie a tratě, otevřete přihlášky a spusťte časomíru.",
+            "Action": "Nastavit kategorie"
+          },
+          "ORIS": {
+            "Body": "Spusťte synchronizaci s ORISem a načtěte údaje akce, kategorie a přihlášky. Při změně přihlášek ji spusťte znovu.",
+            "Action": "Otevřít synchronizaci s ORISem"
+          },
+          "PasswordOwnerOnly": {
+            "Title": "Heslo akce",
+            "Body": "Heslo akce vidí jen vlastník akce. Pro nastavení časomíry ho požádejte o heslo."
+          },
+          "PasswordMissing": {
+            "Title": "Nastavte heslo akce",
+            "Body": "Software pro časomíru se přihlašuje ID akce a tímto heslem. Bez platného hesla nemůže posílat data."
+          },
+          "PasswordExpiring": {
+            "Title": "Heslo akce brzy vyprší",
+            "Body": "Prodlužte ho v Obecné › Heslo akce, jinak software přestane posílat data."
+          }
+        },
+        "Status": {
+          "Title": "Stav propojení",
+          "Instructions": "Návod je k dispozici",
+          "Credentials": "Přístupové údaje nastaveny",
+          "CredentialsMissing": "Zatím chybí platné heslo akce.",
+          "ExpiresAt": "Heslo platí do {{date}}.",
+          "Received": "Data přijata",
+          "LastTransfer": "Poslední přenos {{date}} ({{type}}).",
+          "LastSync": "Poslední synchronizace {{date}}.",
+          "Counts": "{{classes}} kategorií, {{competitors}} závodníků, {{results}} s výsledkem.",
+          "Waiting": {
+            "QUICKEVENT": "Čeká se na první přenos z QuickEventu. Než se služba spustí, je to v pořádku.",
+            "MEOS": "Čeká se na první přenos z MeOS. Než se služba spustí, je to v pořádku.",
+            "IOF_XML": "Zatím nepřišla žádná startovka ani výsledky.",
+            "ORIS": "Synchronizace s ORISem ještě neproběhla."
+          },
+          "State": {
+            "Done": "Hotovo",
+            "Open": "K vyřízení",
+            "Waiting": "Čeká na data"
+          }
+        }
       }
     },
     "Home": {
@@ -2183,7 +2694,7 @@
         "Sports": {
           "OB": "Orientační běh (OB)",
           "LOB": "Lyžařský orientační běh (LOB)",
-          "MTBO": "Orientační závody na horských kolech (MTBO)",
+          "MTBO": "Orientační sport na horských kolech (MTBO)",
           "TRAIL": "Přesná orientace (Trail-O)"
         }
       },
@@ -2318,7 +2829,7 @@
       "Title": "Košík přihlášek",
       "CartAriaLabel": "Košík přihlášek ({{count}})",
       "EmptyCart": "Košík přihlášek je prázdný.",
-      "BackHome": "Zpět na závody",
+      "BackHome": "Zpět na akce",
       "CardRental": "půjčení čipu",
       "RemoveItem": "Odebrat přihlášku",
       "Total": "Celkem",
@@ -2359,7 +2870,7 @@
         "Placeholder": "Vyberte způsob platby",
         "Loading": "Načítání platebních metod…",
         "LoadError": "Platební metody se nepodařilo načíst.",
-        "NoneAvailable": "Pro tento závod není dostupný žádný způsob platby.",
+        "NoneAvailable": "Pro tuto akci není dostupný žádný způsob platby.",
         "Methods": {
           "OFEED_PAYMENT": "OFeed Platba",
           "CUSTOM_PAYMENT_LINK": "Online platba",
@@ -2431,7 +2942,7 @@
       "Authors": {
         "Eyebrow": "Autoři",
         "Title": "Kdo za OFeed stojí",
-        "Lead": "Jsme orientační běžci, které baví propojovat techniku s orientačním během. Jádro OFeed jsme roky používali soukromě, teď ho otevíráme celé komunitě, aby pořádání závodů bylo jednodušší a spolehlivější.",
+        "Lead": "Jsme orientační běžci, které baví propojovat techniku s orientačním během. Jádro OFeed jsme roky používali soukromě, teď ho otevíráme celé komunitě, aby pořádání akcí bylo jednodušší a spolehlivější.",
         "MartinKrivda": {
           "Role": "Autor projektu · K.O.B. Choceň",
           "Bio": "Vede vývoj a určuje, kam se OFeed ubírá."
@@ -2471,7 +2982,7 @@
         "Description": "Stránka neexistuje nebo byla přesunuta. Zkontroluj adresu, nebo se vrať na úvod."
       },
       "EventArea": {
-        "Title": "Prostor závodu",
+        "Title": "Prostor akce",
         "Description": "Do téhle části akce mají přístup jen její pořadatelé. Přihlas se účtem pořadatele, nebo se vrať zpět."
       },
       "OutOfBounds": {
@@ -2497,6 +3008,1200 @@
       "LoadError": "Akce se nepodařilo načíst: {{message}}",
       "Empty": "Zatím nemáš žádné akce.",
       "NoMatch": "Hledání neodpovídá žádná akce."
+    },
+    "Office": {
+      "Title": "Kancelář akce",
+      "Cancel": "Zrušit",
+      "InvalidAmount": "Zadejte částku, například 350 nebo 350,50.",
+      "Method": {
+        "CASH": "Hotově",
+        "QR": "Platba QR"
+      },
+      "Errors": {
+        "SESSION_ALREADY_OPEN": "V tomto zařízení už je otevřená pokladna.",
+        "NO_OPEN_SESSION": "Před přijetím hotovosti otevřete pokladnu.",
+        "CURRENCY_MISMATCH": "Pokladna používá jinou měnu než tato přihláška.",
+        "NOT_SIGNED_IN": "Pro záznam akcí kanceláře se znovu přihlaste."
+      },
+      "Cashdesk": {
+        "Title": "Pokladna",
+        "Closed": "V tomto zařízení není otevřená žádná pokladna.",
+        "NoCurrency": "Akce nemá nastavenou měnu. Nastavte ji v nastavení akce, než otevřete pokladnu.",
+        "Opening": "Počáteční hotovost ({{currency}})",
+        "Open": "Otevřít pokladnu",
+        "Opened": "Pokladna otevřena.",
+        "OpenedAt": "Otevřeno",
+        "OpeningBalance": "Počáteční hotovost",
+        "Receipts": "Příjmy",
+        "ExpectedCash": "Očekávaná hotovost",
+        "Counted": "Napočítaná hotovost ({{currency}})",
+        "Note": "Poznámka",
+        "Close": "Uzavřít pokladnu",
+        "CloseQueued": "Uzávěrka uložena. Konečný rozdíl OFeed spočítá, až server obdrží všechny příjmy.",
+        "LocalDifference": "Rozdíl proti příjmům tohoto zařízení: {{amount}}",
+        "Description": "Otevření, uzávěrka a pokladní relace akce.",
+        "CloseBlocked": "Nejdřív dokončete nebo vyprázdněte rozpracovanou transakci."
+      },
+      "Search": {
+        "Placeholder": "např. Novák, ABC1234, 8123456",
+        "NoMatch": "Nic nenalezeno."
+      },
+      "Entries": {
+        "Paid": "Zaplaceno"
+      },
+      "Columns": {
+        "Class": "Kategorie",
+        "Total": "Celkem",
+        "Outstanding": "Zbývá zaplatit",
+        "Received": "Přijato"
+      },
+      "Collect": {
+        "Title": "Přijmout platbu",
+        "Description": "Přihláška {{reference}}, částky v {{currency}}.",
+        "Amount": "Částka ({{currency}})",
+        "Method": "Způsob platby",
+        "CashNeedsSession": "Hotovost vyžaduje otevřenou pokladnu v měně přihlášky.",
+        "Confirm": "Zaznamenat platbu",
+        "Queued": "Platba {{amount}} za přihlášku {{reference}} zaznamenána."
+      },
+      "Card": {
+        "Title": "Změna čipu",
+        "Description": "{{name}}, současný čip {{card}}.",
+        "NewCard": "Nové číslo čipu SI",
+        "Invalid": "Zadejte číslo čipu o nejvýše 10 číslicích.",
+        "Unchanged": "Toto je současný čip.",
+        "Confirm": "Změnit čip",
+        "Queued": "Čip {{card}} zaznamenán pro {{name}}."
+      },
+      "Sessions": {
+        "Title": "Pokladní relace",
+        "Unavailable": "Pokladní relace teď nejsou dostupné.",
+        "Empty": "Zatím žádné pokladní relace.",
+        "Opened": "Otevřeno",
+        "Status": "Stav",
+        "Opening": "Počátek",
+        "Cash": "Příjmy v hotovosti",
+        "Receipts": "Příjmy",
+        "Difference": "Rozdíl",
+        "Closed": "Uzavřená",
+        "Open": "Otevřená"
+      },
+      "Refund": {
+        "Open": "Vrátit",
+        "Title": "Vrátit peníze",
+        "Description": "Přihláška {{reference}}, přijato {{amount}}.",
+        "Kind": "Typ",
+        "Kinds": {
+          "REFUND": {
+            "Label": "Vratka",
+            "Hint": "Cena přihlášky se sníží o vrácenou částku."
+          },
+          "CORRECTION": {
+            "Label": "Oprava příjmu",
+            "Hint": "Cena zůstane; částka bude znovu k úhradě."
+          }
+        },
+        "Amount": "Vrácená částka ({{currency}})",
+        "Limit": "Nejvýše {{amount}}.",
+        "Method": "Způsob vrácení",
+        "Transfer": "Bankovní převod",
+        "TransferHint": "OFeed vratku pouze zaznamená. Peníze odešlete ze své banky.",
+        "DrawerShort": "V pokladně má být jen {{amount}}.",
+        "Reason": "Důvod",
+        "ReasonHint": "Nepište zdravotní ani jiné citlivé údaje.",
+        "Confirm": "Zaznamenat vratku",
+        "Queued": "Vratka {{amount}} za přihlášku {{reference}} zaznamenána. Samotná přihláška zůstává platná.",
+        "LimitCashdesk": "Nejvýše {{amount}}: zbytek limitu pokladny pro tuto přihlášku.",
+        "Allowed": "Smíte vrátit nejvýše {{amount}} za přihlášku. Vyšší částku vrátí vlastník nebo ředitel akce.",
+        "NotAllowed": "V této akci smí peníze vracet jen vlastník nebo ředitel akce."
+      },
+      "Back": "Zpět",
+      "Loading": "Načítání…",
+      "NoAccess": "Nemáte oprávnění pracovat v kanceláři akce.",
+      "Gate": "Nejdřív otevřete pokladnu. Potom se zpřístupní přihlášky, změny a platby.",
+      "PlacesUnavailable": "Nepodařilo se načíst kategorie a volná místa. Zkontrolujte připojení.",
+      "Strip": {
+        "Open": "Pokladna otevřena od {{time}}, očekávaná hotovost {{amount}}",
+        "Without": "Bez otevřené pokladny: jen platba QR nebo bez poplatku."
+      },
+      "Window": {
+        "NOT_CONFIGURED": "Akce nemá nastavené termíny přihlášek, proto nelze přihlašovat.",
+        "NOT_OPEN": "Přihlášky ještě nejsou otevřené.",
+        "CLOSED": "Termín přihlášek skončil. Pro dohlášky ho prodlužte v nastavení akce.",
+        "Settings": "Nastavení akce"
+      },
+      "Panel": {
+        "Title": "Přihlášky a závodníci",
+        "Search": "Hledat",
+        "Waiting": "Čekají na schválení",
+        "WaitingEmpty": "Žádná přihláška z aplikace nečeká.",
+        "Found": "Další nalezené přihlášky",
+        "Entered": "Přihlášení",
+        "EnteredEmpty": "Zatím není nikdo přihlášen.",
+        "Unavailable": "Seznamy se nepodařilo obnovit. Zkontrolujte připojení; zaznamenané platby a čipy zůstávají v tomto zařízení."
+      },
+      "Home": {
+        "Quick": "Rychlá přihláška",
+        "NewEntry": "Nová přihláška",
+        "AllFull": "Žádná kategorie nemá volné místo. Se startovní listinou se přihlašuje jen do jejích volných časů; je-li zdrojem dat software časomíry, nejdřív startovní listinu nahrajte.",
+        "Free": "volno: {{free}}",
+        "Full": "plno",
+        "Unpaid": "Nezaplacené",
+        "UnpaidEmpty": "Vše je zaplaceno.",
+        "Recent": "Poslední transakce",
+        "RecentEmpty": "Zatím žádné transakce.",
+        "Places": "Volná místa",
+        "Unlimited": "bez limitu"
+      },
+      "Entry": {
+        "Title": "Nová přihláška",
+        "ChooseClass": "Vyberte kategorii",
+        "ClassFree": "{{name}} (volno: {{free}})",
+        "ClassFull": "{{name}} (plno)",
+        "ClassRequired": "Vyberte kategorii.",
+        "CardRequired": "Zadejte číslo čipu, i u půjčeného čipu.",
+        "Rental": "Čip půjčený od pořadatele",
+        "Price": "K úhradě: {{amount}}",
+        "BeforeDraw": "Startovní listina ještě není nalosovaná: startovní čas se nevybírá a čip lze doplnit později.",
+        "NoRentalCards": "Žádný půjčovní čip není volný."
+      },
+      "Change": {
+        "Title": "Změna přihlášky",
+        "Card": "čip {{card}}",
+        "Bib": "st. číslo {{bib}}",
+        "FreeCard": "Změnit čip",
+        "NotOffered": "Akce nenabízí žádné změny přihlášek. Nastavují se v nastavení akce.",
+        "Started": "Závodník už odstartoval, kategorii a startovní čas nelze změnit.",
+        "KeepStart": "Ponechat současný start",
+        "Keys": {
+          "CLASS_CHANGE": "Kategorie",
+          "START_TIME_CHANGE": "Start",
+          "CARD_CHANGE": "Čip",
+          "NAME_CHANGE": "Jméno"
+        }
+      },
+      "Order": {
+        "Title": "Přihláška {{reference}}",
+        "Contact": "Kontakt: {{name}}",
+        "Status": {
+          "RECEIVED": "Přijatá",
+          "APPROVED": "Schválená",
+          "PROCESSED": "Zpracovaná",
+          "REJECTED": "Zamítnutá",
+          "CANCELLED": "Zrušená"
+        },
+        "Process": "Schválit a přihlásit",
+        "Processed": "Přihláška {{reference}} schválena.",
+        "Reject": "Zamítnout",
+        "RejectTitle": "Zamítnout přihlášku?",
+        "RejectText": "Přihláška {{reference}} se nezpracuje. Krok nelze vrátit.",
+        "Rejected": "Přihláška {{reference}} zamítnuta.",
+        "NeedsCard": "Chce půjčit čip",
+        "NoRentalCard": "Chce půjčit čip, ale žádný není volný.",
+        "AssignCard": "Přidělit",
+        "NeedsStart": "Kategorie je už nalosovaná, přihláška potřebuje startovní čas.",
+        "Edit": "Upravit přihlášku",
+        "Unsynchronized": "Platba zaznamenaná v tomto zařízení čeká na synchronizaci."
+      },
+      "Cart": {
+        "Title": "Transakce",
+        "Empty": "Přidejte přihlášky nebo změny, zaplatí se najednou.",
+        "Clear": "Vyprázdnit",
+        "Add": "Přidat do transakce",
+        "Remove": "Odebrat: {{name}}",
+        "Entry": "Přihláška, {{className}}",
+        "Contact": "Kontakt (nepovinný)",
+        "ContactHint": "Na zadaný e-mail přijde potvrzení přihlášky. Vyplňte jen, když o to člověk stojí.",
+        "ContactLastname": "Příjmení kontaktu",
+        "ContactFirstname": "Jméno kontaktu",
+        "ContactEmail": "E-mail kontaktu",
+        "ContactInvalid": "E-mail kontaktu není platný.",
+        "Waive": "Bez poplatku",
+        "Total": "Celkem",
+        "NotPayable": "Není jak zaplatit: otevřete pokladnu, nebo nastavte platbu QR v nastavení akce.",
+        "Pay": "Uložit a zaplatit",
+        "SaveFree": "Uložit bez platby",
+        "Saved": "Uloženo, variabilní symbol {{reference}}.",
+        "DiscardTitle": "Zahodit transakci?",
+        "DiscardText": "Přihlášky a změny v ní nejsou uložené a ztratí se.",
+        "Discard": "Zahodit",
+        "Keep": "Ponechat"
+      },
+      "Payment": {
+        "Title": "Platba {{reference}}",
+        "QrLabel": "QR kód pro platbu {{amount}}",
+        "QrReceived": "Platba QR přijata",
+        "QrNotOffered": "Akce nenabízí platbu QR.",
+        "QrFailed": "QR kód se nepodařilo načíst. Zkontrolujte připojení.",
+        "QrStale": "QR kód bude k dispozici po synchronizaci zaznamenané platby.",
+        "Received": "Přijato hotově ({{currency}})",
+        "Change": "Vrátit {{amount}}",
+        "Missing": "Chybí {{amount}}",
+        "CashReceived": "Hotovost přijata",
+        "NoCash": "Hotovost vyžaduje otevřenou pokladnu a hotovost mezi způsoby platby akce.",
+        "Later": "Zaplatit později",
+        "OtherAmount": "Jiná částka"
+      },
+      "TransactionErrors": {
+        "CASHDESK_NOT_OPEN": "Server zatím nezná vaši otevřenou pokladnu. Zkontrolujte připojení a po synchronizaci to zkuste znovu.",
+        "PAYMENT_UNAVAILABLE": "Akce nenabízí způsob platby bez pokladny. Otevřete pokladnu, nebo uložte bez poplatku.",
+        "ENTRIES_NOT_CONFIGURED": "Akce nemá nastavené termíny přihlášek, proto nelze přihlašovat.",
+        "ENTRIES_NOT_OPEN": "Přihlášky ještě nejsou otevřené.",
+        "ENTRIES_CLOSED": "Termín přihlášek skončil. Pro dohlášky ho prodlužte v nastavení akce.",
+        "CLASS_FULL": "Kategorie je plná. Vyberte jinou.",
+        "SLOT_TAKEN": "Startovní čas byl právě obsazen. Vyberte jiný.",
+        "CARD_REQUIRED": "U některé přihlášky chybí číslo čipu.",
+        "CARD_TAKEN": "Tento čip už na akci používá jiný závodník.",
+        "RENTAL_CARD_UNAVAILABLE": "Tento čip není mezi dostupnými půjčovanými čipy akce.",
+        "COMPETITOR_ALREADY_ENTERED": "Závodník s touto registrací už je přihlášen.",
+        "COMPETITOR_NOT_FOUND": "Závodník už není přihlášen. Odeberte změnu.",
+        "CHANGE_NOT_OFFERED": "Akce tuto změnu už nenabízí.",
+        "COMPETITOR_STARTED": "Závodník už odstartoval, kategorii a startovní čas nelze změnit.",
+        "START_LIST_LOCKED": "Startovní listina je uzamčená, startovní časy nelze měnit.",
+        "BAD_USER_INPUT": "Server údaje odmítl. Zkontrolujte je.",
+        "FORBIDDEN": "K této akci nemáte oprávnění.",
+        "CONFLICT": "Data mezitím někdo změnil. Zkontrolujte je a zkuste to znovu.",
+        "UNKNOWN": "Server to nepotvrdil. Zkuste to znovu se stejnými údaji; duplicita nevznikne."
+      },
+      "Duplicate": {
+        "REGISTRATION": "Registrace {{value}} už je přihlášená: {{name}}, {{className}} ({{where}}).",
+        "CARD": "Čip {{value}} už používá {{name}}, {{className}} ({{where}}).",
+        "NAME": "Stejné jméno už tu je: {{name}}, {{className}} ({{where}}).",
+        "Where": {
+          "CART": "v této transakci",
+          "ENTERED": "přihlášeno na akci",
+          "WAITING": "čekající přihláška"
+        },
+        "Confirm": "Zkontrolováno, přesto přidat"
+      },
+      "Pending": {
+        "Message": "Transakce byla odeslána, ale výsledek nedorazil. Zopakováním získáte původní výsledek, nic se nevytvoří dvakrát.",
+        "Retry": "Zopakovat",
+        "Discard": "Zahodit",
+        "Blocked": "Nejprve vyřešte nepotvrzenou transakci výše: zopakujte ji a získáte původní výsledek, nebo ji zahoďte, jen když jste ověřili, že nebyla uložena."
+      }
+    },
+    "Readout": {
+      "Title": "Vyčítání",
+      "Description": "Vyčítání čipů SPORTident v cíli. Každé vyčtení se nejdřív uloží v tomto zařízení a synchronizuje se, jakmile je OFeed dostupný.",
+      "Station": {
+        "Title": "Stanice",
+        "Connect": "Připojit stanici",
+        "Simulator": "Simulátor",
+        "Disconnect": "Odpojit",
+        "BaudRate": "Přenosová rychlost",
+        "Unsupported": "Tento prohlížeč nemá přístup k sériovým zařízením. Použijte Chrome nebo Edge na počítači.",
+        "HardwareNote": "Protokol je ověřený proti záznamům ze skutečných stanic. Před akcí přesto vyzkoušejte vlastní stanici a čipy. Čipy se jen čtou, nikdy se nemažou.",
+        "Reading": "Čtu čip {{card}}…",
+        "SimulatedCard": "Číslo čipu",
+        "Simulate": "Vyčíst simulovaný čip",
+        "InvalidCard": "Zadejte platné číslo čipu.",
+        "StationCode": "stanice {{code}}",
+        "Phase": {
+          "disconnected": "Nepřipojeno",
+          "connecting": "Připojuji…",
+          "configuring": "Nastavuji stanici…",
+          "ready": "Připraveno",
+          "error": "Chyba"
+        },
+        "Source": {
+          "serial": "USB stanice",
+          "simulator": "simulátor",
+          "bluetooth": "Reader BT"
+        },
+        "Warnings": {
+          "EXTENDED_PROTOCOL_DISABLED": "Stanice používá základní protokol. Přepněte ji na rozšířený protokol.",
+          "AUTOSEND_ENABLED_UNSUPPORTED": "Stanice posílá ražení automaticky (autosend). Přepněte ji na vyčítání s potvrzením.",
+          "HANDSHAKE_DISABLED": "Na stanici je vypnuté potvrzování (handshake).",
+          "NOT_READOUT_MODE": "Stanice není v režimu vyčítání."
+        },
+        "NoPermission": "Pro tuto akci nemáte oprávnění k vyčítání.",
+        "ConnectBluetooth": "Připojit Reader BT",
+        "BluetoothUnsupported": "Tento prohlížeč nemá přístup k Bluetooth. Pro SPORTident Reader BT použijte Chrome nebo Edge.",
+        "BluetoothHint": "Reader BT zapněte kartou Service/OFF nebo přiložením čipu a do 20 sekund ho vyberte. V nastavení Bluetooth počítače ho nepárujte. Nečte SI-Card5 a SI-Card6."
+      },
+      "Local": {
+        "Title": "Vyčtení v tomto zařízení",
+        "Empty": "V tomto zařízení zatím nebyl vyčten žádný čip.",
+        "Status": {
+          "SAVING": "Ukládám",
+          "RECORDED": "Uloženo",
+          "FAILED": "Neuloženo",
+          "READ_ERROR": "Čtení selhalo"
+        },
+        "Duplicate": "Opakované vyčtení",
+        "Retry": "Zkusit znovu"
+      },
+      "Columns": {
+        "Time": "Čas",
+        "Card": "Čip",
+        "Punches": "Ražení",
+        "Start": "Start",
+        "Finish": "Cíl",
+        "Result": "Výsledek",
+        "Status": "Stav",
+        "Competitor": "Závodník"
+      },
+      "Server": {
+        "Title": "Vyčtení v OFeedu",
+        "Empty": "OFeed zatím nemá k této akci žádná vyčtení.",
+        "Unavailable": "OFeed není dostupný. Vyčtení zůstávají v tomto zařízení a odešlou se později.",
+        "Status": {
+          "ASSIGNED": "Přiřazeno",
+          "UNKNOWN_CARD": "Neznámý čip",
+          "AMBIGUOUS": "Nejednoznačný čip",
+          "DUPLICATE": "Duplicita",
+          "VOIDED": "Odstraněno"
+        },
+        "Assign": "Přiřadit"
+      },
+      "Assign": {
+        "Title": "Přiřadit vyčtení",
+        "Description": "Vyberte závodníka, který běžel s čipem {{card}}.",
+        "Class": "Kategorie",
+        "Competitor": "Závodník",
+        "Confirm": "Přiřadit",
+        "Cancel": "Zrušit"
+      },
+      "Receipt": {
+        "Title": "Mezičasy vyčtení",
+        "AutoPrint": "Tisknout mezičasy po vyčtení",
+        "PrintFailed": "Tisk se nezdařil: {{message}}",
+        "Empty": "Zatím není žádné vyčtení k zobrazení.",
+        "Waiting": "Čekám, až OFeed vyčtení vyhodnotí…",
+        "Show": "Mezičasy",
+        "Print": "Tisknout",
+        "CardOnly": "Čip {{card}}",
+        "Card": "čip {{card}}",
+        "Course": "trať {{name}}",
+        "EvaluatedAs": "Podle čipu by vyšel stav: {{status}}",
+        "NotAssigned": "Čip {{card}} není přiřazen žádnému závodníkovi. Přiřaďte ho v tabulce vyčtení.",
+        "Check": "Kontrola čipu",
+        "Start": "Start",
+        "Finish": "Cíl",
+        "Time": "Čas",
+        "ReadAt": "Vyčteno",
+        "Splits": "Mezičasy",
+        "Control": "Kontrola",
+        "Leg": "Úsek",
+        "Split": "Mezičas",
+        "State": "Stav",
+        "Punches": "Ražení na čipu: {{codes}}",
+        "ExtraPunches": "Ražení navíc: {{codes}}",
+        "SplitState": {
+          "OK": "OK",
+          "MISSING": "Chybí",
+          "ACCEPTED": "Uznáno",
+          "WRONG_ORDER": "Špatné pořadí"
+        },
+        "Status": {
+          "OK": "OK",
+          "MissingPunch": "Chybná ražba",
+          "DidNotFinish": "Nedokončil",
+          "DidNotStart": "Neodstartoval",
+          "Disqualified": "Diskvalifikován",
+          "OverTime": "Překročen limit",
+          "NotCompeting": "Mimo soutěž",
+          "SportingWithdrawal": "Odstoupil",
+          "DidNotEnter": "Nepřihlášen",
+          "Cancelled": "Zrušeno",
+          "Moved": "Přeřazen",
+          "MovedUp": "Přeřazen výše",
+          "Active": "Na trati",
+          "Inactive": "Čeká na start",
+          "Finished": "Čeká na vyčtení"
+        },
+        "Reasons": {
+          "MISSING_CONTROL": "Chybí kontrola {{control}} ({{position}}. na trati)",
+          "WRONG_ORDER": "Kontrola {{control}} ({{position}}. na trati) ražena ve špatném pořadí",
+          "MISSING_PUNCH_ACCEPTED": "Chybějící kontrola {{control}} uznána rozhodnutím",
+          "MISSING_FINISH": "Chybí ražení cíle",
+          "MISSING_START": "Chybí ražení startu a není známý čas startu",
+          "NO_SCHEDULED_START": "Závodník nemá přidělený startovní čas",
+          "LATE_START": "Pozdní start",
+          "EARLY_START": "Předčasný start",
+          "FINISH_BEFORE_START": "Čas cíle je před časem startu",
+          "PUNCH_WITHOUT_TIME": "Ražení bez času",
+          "NON_MONOTONIC_PUNCH_TIME": "Časy ražení na čipu nejdou po sobě",
+          "OVER_TIME": "Překročen časový limit",
+          "DECISION_NOT_APPLICABLE": "Rozhodnutí rozhodčího nelze použít",
+          "DID_NOT_START_WITH_EVIDENCE": "Závodník měl stav Neodstartoval, ale čip má ražení",
+          "EVIDENCE_PRECISION_TOO_COARSE": "Přesnost času z čipu nestačí pravidlům",
+          "EMPTY_CARD": "Čip je prázdný (žádný start, cíl ani ražení)",
+          "NO_COURSE": "Kategorie nemá trať, vyhodnocen jen čas",
+          "COURSE_INVALID": "Trať kategorie nejde vyhodnotit",
+          "STATUS_KEPT": "Stav nastavený pořadatelem zůstává, z čipu se převzaly jen časy",
+          "EXTERNAL_RESULTS": "Výsledky vede časomíra (QuickEvent, MeOS nebo IOF XML), OFeed je nemění"
+        },
+        "NotPrinted": "Mezičasy těchto čipů se automaticky nevytiskly: {{cards}}. Otevřete je v tabulce a vytiskněte ručně.",
+        "Dismiss": "Skrýt",
+        "PlaceOf": "{{position}}. místo z {{total}}",
+        "Length": "{{value}} km",
+        "Climb": "{{value}} m",
+        "RentalCard": "Půjčený čip",
+        "FinishShort": "Cíl",
+        "Standing": "Průběžné pořadí",
+        "StandingValue": "{{position}}. z {{total}}",
+        "Behind": "Ztráta na prvního",
+        "LossToBestSplits": "Ztráta na nejlepší úseky",
+        "Pace": "Tempo",
+        "PaceValue": "{{value}} min/km",
+        "Battery": "Baterie SIAC",
+        "BatteryOk": "OK",
+        "BatteryLow": "VYMĚNIT",
+        "Loss": "Ztráta",
+        "CardNotAssigned": "Čip není přiřazen žádnému závodníkovi."
+      },
+      "Void": {
+        "Action": "Odstranit",
+        "Title": "Odstranit vyčtení?",
+        "DescriptionAssigned": "Odstraníte vyčtení čipu {{card}} závodníka {{competitor}}. Výsledek závodníka se vrátí do stavu před tímto vyčtením: stav, start, cíl, čas a mezičasy.",
+        "DescriptionUnassigned": "Odstraníte vyčtení čipu {{card}}. Čip není přiřazen žádnému závodníkovi, výsledky se nezmění.",
+        "Kept": "Stav nastavený pořadatelem (například Mimo soutěž nebo Diskvalifikován) zůstane. Záznam vyčtení zůstane v historii akce a čip lze vyčíst znovu.",
+        "Reason": "Důvod (nepovinné)",
+        "Cancel": "Zrušit",
+        "Confirm": "Odstranit vyčtení",
+        "Failed": "Vyčtení se nepodařilo odstranit: {{message}}",
+        "Removed": "Odstraněno"
+      },
+      "Blocked": "Čipy vyčítá software časomíry a výsledky posílá do OFeedu. Pokud chcete vyčítat v OFeedu, změňte zdroj dat v nastavení akce.",
+      "BlockedTitle": "Zdrojem dat je {{source}}",
+      "Printer": {
+        "Title": "Tiskárna",
+        "Output": "Způsob tisku",
+        "OutputBrowser": "Přes prohlížeč",
+        "OutputEscPos": "Přímo na pokladní tiskárnu",
+        "OutputNetwork": "Na síťovou tiskárnu (Epson)",
+        "Address": "Adresa tiskárny",
+        "AddressInvalid": "Zadejte IP adresu nebo název tiskárny.",
+        "Paper": "Šířka papíru",
+        "Mode": "Režim",
+        "ModeGraphics": "Grafický (s diakritikou)",
+        "ModeText": "Textový (rychlý, bez diakritiky)",
+        "Cut": "Odříznout papír",
+        "Connect": "Připojit tiskárnu",
+        "Disconnect": "Odpojit tiskárnu",
+        "Connected": "Připojena",
+        "Disconnected": "Nepřipojena",
+        "NotConnected": "Tiskárna není připojena.",
+        "TestPrint": "Zkušební tisk",
+        "HintBrowser": "Tiskne tiskárna nainstalovaná v počítači. Pro tisk bez dialogu spusťte Chrome nebo Edge s volbou --kiosk-printing a účtenkovou tiskárnu nastavte jako výchozí.",
+        "HintEscPos": "Pro tiskárny s příkazy ESC/POS na sériovém portu: RS-232, USB s virtuálním portem COM nebo spárované přes Bluetooth. Tiskne se bez dialogu. Tiskárnu připojte po každém otevření stránky.",
+        "HintNetwork": "Pro účtenkové tiskárny Epson ve stejné síti s funkcí ePOS-Print, která se zapíná ve webovém nastavení tiskárny. Tiskne se bez dialogu. Nejdřív spusťte zkušební tisk: Chrome a Edge se zeptají na přístup k místní síti. Jinou síťovou tiskárnu nainstalujte do počítače a tiskněte přes prohlížeč.",
+        "NetworkErrors": {
+          "Unreachable": "Tiskárna neodpovídá. Zkontrolujte její adresu, zapnutou funkci ePOS-Print, povolený přístup prohlížeče k místní síti a to, že tiskárna nepřesměrovává na HTTPS.",
+          "Timeout": "Tiskárna tisk včas nepotvrdila. Než ho zopakujete, zkontrolujte, zda se účtenka nevytiskla.",
+          "NoPaper": "V tiskárně došel papír.",
+          "CoverOpen": "Tiskárna má otevřený kryt.",
+          "Failed": "Tiskárna tisk odmítla ({{code}})."
+        }
+      }
+    },
+    "Organizer": {
+      "Eyebrow": "Pořadatel",
+      "Loading": "Načítání…",
+      "Common": {
+        "Actions": "Akce",
+        "Save": "Uložit",
+        "Cancel": "Zrušit"
+      },
+      "Errors": {
+        "Generic": "Operace se nezdařila",
+        "Forbidden": "K této akci nemáte oprávnění.",
+        "NotFound": "Položka nebyla nalezena nebo nejste členem."
+      },
+      "Workspace": {
+        "Label": "Prostor",
+        "Personal": "Osobní prostor",
+        "Organizations": "Organizace",
+        "PersonalTitle": "Pořadatelský prostor",
+        "PersonalDescription": "Vaše akce a organizace, se kterými pořádáte.",
+        "NoOrganizations": "Zatím nejste členem žádné organizace. Založte ji pro svůj oddíl nebo počkejte na pozvánku.",
+        "PersonalEvents": "Moje akce a zapojení v týmech"
+      },
+      "Tabs": {
+        "Details": "Údaje",
+        "Members": "Členové",
+        "BankAccounts": "Bankovní účty",
+        "Events": "Akce"
+      },
+      "Organization": {
+        "Title": "Organizace",
+        "Create": "Založit organizaci",
+        "CreateTitle": "Nová organizace",
+        "CreateDescription": "Oddíl, svaz nebo firma, která pořádá akce. Stanete se jejím vlastníkem.",
+        "Created": "Organizace založena",
+        "DetailsTitle": "Údaje organizace",
+        "DetailsDescription": "Změna právních údajů zruší ověření z registru, dokud ho znovu nepotvrdíte.",
+        "ReadOnly": "Údaje mohou upravovat jen vlastníci a správci.",
+        "Save": "Uložit údaje",
+        "Saved": "Údaje uloženy",
+        "NoChanges": "Žádné změny k uložení"
+      },
+      "Form": {
+        "Basics": "Základní údaje",
+        "Legal": "Právní údaje",
+        "Defaults": "Výchozí nastavení",
+        "Slug": "Adresa (slug)",
+        "SlugHint": "3–64 malých písmen, číslic nebo pomlček; později ji nelze změnit.",
+        "DisplayName": "Zobrazovaný název",
+        "Kind": "Typ",
+        "Email": "Kontaktní e-mail",
+        "Phone": "Telefon",
+        "Website": "Web",
+        "WebsiteHint": "Celá adresa včetně https://",
+        "LegalName": "Obchodní název",
+        "LegalForm": "Právní forma",
+        "CompanyId": "IČO",
+        "TaxId": "DIČ",
+        "Street": "Ulice a číslo",
+        "City": "Obec",
+        "PostalCode": "PSČ",
+        "AddressCountry": "Stát sídla",
+        "Country": "Stát",
+        "CountryHint": "Dvoupísmenný kód, např. CZ",
+        "Currency": "Výchozí měna",
+        "CurrencyHint": "Třípísmenný kód, např. CZK",
+        "Language": "Výchozí jazyk",
+        "Languages": {
+          "cs": "Čeština",
+          "en": "Angličtina"
+        }
+      },
+      "Validation": {
+        "Slug": "Použijte 3–64 malých písmen, číslic nebo pomlček.",
+        "DisplayName": "Zadejte alespoň 2 znaky.",
+        "Email": "Zadejte platnou e-mailovou adresu.",
+        "Website": "Zadejte celou webovou adresu.",
+        "CountryCode": "Použijte dvoupísmenný kód státu.",
+        "Currency": "Použijte třípísmenný kód měny.",
+        "Address": "Vyplňte celou adresu.",
+        "Iban": "Zadejte platný IBAN nebo české číslo účtu.",
+        "Bic": "Zadejte platný BIC (8 nebo 11 znaků).",
+        "Required": "Toto pole je povinné.",
+        "Invalid": "Zkontrolujte tuto hodnotu."
+      },
+      "Registry": {
+        "Title": "Obchodní rejstřík (ARES)",
+        "Description": "Vyhledejte právní údaje podle IČO. Nic se neuloží, dokud náhled nepotvrdíte.",
+        "VerifiedAt": "Ověřeno z {{source}} dne {{date}}.",
+        "NotVerified": "Právní údaje nejsou ověřené z rejstříku.",
+        "CompanyId": "IČO",
+        "InvalidCompanyId": "Zadejte osmimístné IČO.",
+        "Lookup": "Vyhledat",
+        "NotFound": "K tomuto IČO nebyl nalezen žádný záznam.",
+        "PreviewTitle": "Náhled z rejstříku",
+        "Address": "Sídlo",
+        "ConfirmHint": "Potvrzením se obchodní název, identifikátory a sídlo přepíší údaji znovu načtenými z rejstříku.",
+        "Confirm": "Potvrdit a uložit",
+        "Confirmed": "Údaje z rejstříku uloženy"
+      },
+      "Members": {
+        "Title": "Členové",
+        "Description": "Role v organizaci platí jen pro akce této organizace. E-mailové adresy jsou osobní údaje; používejte je jen pro pořádání.",
+        "Name": "Jméno",
+        "Email": "E-mail",
+        "Roles": "Role",
+        "RolesOf": "Role: {{name}}",
+        "You": "vy",
+        "EditRoles": "Upravit role",
+        "EditRolesOf": "Upravit role: {{name}}",
+        "Remove": "Odebrat",
+        "RemoveMember": "Odebrat: {{name}}",
+        "RemoveTitle": "Odebrat člena?",
+        "RemoveDescription": "{{name}} ztratí přístup k organizaci a jejím akcím.",
+        "Removed": "Člen odebrán",
+        "RolesRequired": "Vyberte alespoň jednu roli.",
+        "RolesSaved": "Role uloženy",
+        "LastOwnerTitle": "Poslední vlastník nemůže odejít",
+        "LastOwner": "Organizace musí mít vždy alespoň jednoho vlastníka. Nejdříve předejte roli vlastníka jinému členovi."
+      },
+      "Invite": {
+        "Title": "Pozvat",
+        "OrganizationDescription": "Vytvořte jednorázový odkaz pro nového člena. Pozvaná osoba se musí přihlásit pod tímto e-mailem.",
+        "EventDescription": "Pozvěte do týmu akce člověka s konkrétními rolemi. Pozvaná osoba se musí přihlásit pod tímto e-mailem.",
+        "Email": "E-mail",
+        "Roles": "Role",
+        "Submit": "Vytvořit pozvánku"
+      },
+      "BankAccounts": {
+        "Title": "Bankovní účty",
+        "Description": "Účty pro platby startovného.",
+        "Empty": "Zatím žádné bankovní účty.",
+        "Label": "Označení",
+        "Iban": "IBAN",
+        "Bic": "BIC (nepovinné)",
+        "Account": "IBAN nebo číslo účtu",
+        "AccountHint": "Český formát 123456789/0100 se převede na IBAN.",
+        "AccountName": "Majitel účtu (nepovinné)",
+        "Currency": "Měna",
+        "Default": "Výchozí",
+        "MakeDefault": "Použít jako výchozí účet",
+        "AddTitle": "Přidat bankovní účet",
+        "AddDescription": "Zadejte účet ručně; před uložením se ověří.",
+        "Add": "Přidat účet",
+        "Added": "Bankovní účet přidán",
+        "Archive": "Archivovat",
+        "ArchiveAccount": "Archivovat: {{label}}",
+        "ArchiveTitle": "Archivovat bankovní účet?",
+        "ArchiveDescription": "{{label}} se už nebude nabízet pro nové platby. Dřívější platby si odkaz ponechají.",
+        "Archived": "Bankovní účet archivován"
+      },
+      "Events": {
+        "Title": "Akce",
+        "Description": "Akce pořádané v tomto prostoru.",
+        "Empty": "Zatím žádné akce.",
+        "Name": "Akce",
+        "Date": "Datum",
+        "Location": "Místo",
+        "Visibility": "Viditelnost",
+        "Published": "Zveřejněno",
+        "Draft": "Nezveřejněno",
+        "Role": "Vaše role",
+        "Organization": "Organizace"
+      },
+      "Accept": {
+        "OrganizationTitle": "Připojit se k organizaci",
+        "EventTitle": "Připojit se k týmu akce",
+        "OrganizationDescription": "Byli jste pozváni do organizace v OFeedu.",
+        "EventDescription": "Byli jste pozváni do týmu akce v OFeedu.",
+        "Hint": "Pozvánka platí jen pro účet s pozvanou e-mailovou adresou.",
+        "Submit": "Přijmout pozvánku",
+        "Later": "Teď ne",
+        "Joined": "Pozvánka přijata",
+        "Failed": "Pozvánku se nepodařilo přijmout",
+        "Expired": "Platnost pozvánky vypršela. Požádejte o novou.",
+        "Invalid": "Pozvánka je neplatná nebo už byla použita.",
+        "WrongAccount": "Pozvánka byla odeslána na jinou e-mailovou adresu. Přihlaste se pozvaným účtem."
+      }
+    },
+    "Manage": {
+      "Title": "Správa akce",
+      "Navigation": "Sekce pořadatele",
+      "Event": "Akce",
+      "Entries": "Přihlášky",
+      "StartLists": "Startovní listiny",
+      "Office": "Kancelář akce",
+      "Readout": "Vyčítání",
+      "Results": "Výsledky",
+      "Devices": "Zařízení",
+      "Payments": "Platby",
+      "Anomalies": "Anomálie",
+      "Reports": "Sestavy",
+      "Changes": "Záznam změn",
+      "Settings": "Nastavení akce",
+      "Overview": {
+        "Title": "Nástěnka",
+        "Start": "Start {{date}} ({{relative}})",
+        "Sections": "Rychlá navigace",
+        "Checklist": "Checklist",
+        "Progress": "Hotovo {{done}} z {{total}} povinných kroků",
+        "Phase": {
+          "SETUP": "Příprava",
+          "BEFORE_EVENT": "Před akcí",
+          "AFTER_EVENT": "Po akci"
+        },
+        "Optional": "Nepovinné",
+        "Due": "Doporučeno do {{date}}",
+        "OverdueSince": "Po termínu, doporučeno do {{date}}",
+        "State": {
+          "Done": "Hotovo",
+          "Open": "Zbývá",
+          "Overdue": "Po termínu",
+          "Waiting": "Čeká na data"
+        },
+        "Timeline": "Co a kdy udělat",
+        "TimelineNote": "Termíny akce a doporučené termíny nedokončených kroků.",
+        "Today": "Dnes",
+        "Milestone": {
+          "ENTRIES_OPEN": "Otevření přihlášek",
+          "ENTRIES_CLOSE": "Uzávěrka přihlášek",
+          "EVENT_START": "První start"
+        },
+        "Task": {
+          "DETAILS": {
+            "Title": "Údaje o akci",
+            "Hint": "Doplňte pořadatele, místo a zemi."
+          },
+          "DATA_SOURCE": {
+            "Title": "Zdroj dat",
+            "Hint": "Zvolte, který systém vede kategorie, přihlášky a výsledky."
+          },
+          "CLASSES": {
+            "Title": "Kategorie",
+            "Hint": "Založte nebo importujte kategorie."
+          },
+          "ENTRY_WINDOW": {
+            "Title": "Termíny přihlášek",
+            "Hint": "Nastavte otevření a uzávěrku přihlášek."
+          },
+          "PAYMENT_METHODS": {
+            "Title": "Platební metody",
+            "Hint": "Kategorie mají startovné: zapněte některou platební metodu."
+          },
+          "PUBLISH": {
+            "Title": "Zveřejnění akce",
+            "Hint": "Závodníci akci zatím nevidí."
+          },
+          "TEAM": {
+            "Title": "Tým akce",
+            "Hint": "Pozvěte lidi a přidělte jim role."
+          },
+          "COURSES": {
+            "Title": "Tratě",
+            "Hint": "Přiřaďte trať každé kategorii, aby šlo kontrolovat vyčtené čipy."
+          },
+          "ENTRY_ORDERS": {
+            "Title": "Objednávky přihlášek",
+            "Hint": "Schvalte a zpracujte přijaté objednávky."
+          },
+          "START_LIST": {
+            "Title": "Startovní listina",
+            "Hint": "Vylosujte a publikujte startovní listinu, nebo importujte startovní časy.",
+            "HintExternal": "Startovní listinu vytváří jiná aplikace. Chybějící startovní časy naimportujte z ní, v OFeed ji losovat nelze."
+          },
+          "OUTSTANDING_PAYMENTS": {
+            "Title": "Nezaplacené přihlášky",
+            "Hint": "Některé objednávky ještě nejsou zaplacené."
+          },
+          "DEVICES": {
+            "Title": "Kontrola zařízení",
+            "Hint": "Těsně před startem ověřte, že všechna zařízení komunikují. Sledování musí být spuštěné.",
+            "HintNone": "Akce zatím nemá žádné zařízení. Používáte-li online kontroly nebo časomíru, připojte je a ověřte spojení."
+          },
+          "OFFICIAL_RESULTS": {
+            "Title": "Oficiální výsledky",
+            "Hint": "Označte výsledky jako oficiální."
+          },
+          "CONNECTION": {
+            "Title": "Propojit software časomíry",
+            "Hint": "Nastavte heslo akce a zadejte údaje pro propojení do softwaru."
+          },
+          "ORIS_SYNC": {
+            "Title": "Synchronizovat s ORISem",
+            "Hint": "Načtěte kategorie a přihlášky z ORISu."
+          },
+          "FIRST_TRANSFER": {
+            "Title": "První přenos dat",
+            "Hint": "Čeká na první startovku nebo výsledky ze zdroje dat. Před akcí je v pořádku, že data ještě nejsou."
+          }
+        },
+        "AwaitingExternal": "Čeká na zdroj dat",
+        "ContinueSetup": "Pokračovat v průvodci",
+        "HideChecklist": "Skrýt",
+        "ShowChecklist": "Zobrazit kontrolní seznam",
+        "ChecklistHidden": "Kontrolní seznam je skrytý.",
+        "NextAction": "Další krok:",
+        "Created": {
+          "Title": "Akce byla vytvořena",
+          "Body": "Data akce se spravují v {{system}}. Průvodce vás provede dalšími kroky.",
+          "BodyNoSource": "Průvodce vás provede dalšími kroky.",
+          "Guide": "Pokračovat průvodcem",
+          "Administration": "Přejít do správy akce"
+        }
+      },
+      "Setup": {
+        "Title": "Průvodce nastavením",
+        "Description": "Krok za krokem tím, co váš zdroj dat potřebuje. Kdykoli můžete odejít a pokračovat později.",
+        "Leave": "Opustit průvodce",
+        "Steps": "Kroky nastavení",
+        "Position": "Krok {{current}} z {{total}}",
+        "Intro": {
+          "Title": "Jak vaše akce funguje"
+        },
+        "State": {
+          "Done": "Tento krok je hotový.",
+          "Open": "Tento krok zbývá udělat.",
+          "Optional": "Volitelné: akce se obejde i bez toho.",
+          "Waiting": "Čeká se na data ze zdroje dat."
+        },
+        "Open": "Otevřít",
+        "NoAccess": "Tento krok dokončí někdo s potřebným oprávněním.",
+        "Previous": "Předchozí",
+        "Next": "Další",
+        "Finish": "Dokončit"
+      }
+    },
+    "Reports": {
+      "Title": "Sestavy",
+      "Description": "Vyberte sestavu, prohlédněte si ji a vytiskněte. Náhled je přesně to, co se vytiskne.",
+      "Choose": "Sestava",
+      "Refresh": "Obnovit",
+      "Csv": "CSV",
+      "Print": "Tisknout",
+      "Layout": {
+        "Columns": "Sloupce",
+        "Break": "Zalomení",
+        "Breaks": {
+          "none": "Hned za předchozí kategorií",
+          "auto": "Automaticky (kategorii nedělit, když se vejde)",
+          "column": "V novém sloupci",
+          "page": "Na nové stránce"
+        },
+        "TimeFormat": "Formát startovního času",
+        "TimeFormats": {
+          "clock": "Denní čas (HH:MM:SS)",
+          "relative": "Relativní k času 00 (min:s)"
+        },
+        "Vacant": "Zobrazit volné startovní sloty",
+        "VacantRow": "volný slot",
+        "VacantCount": "Volné sloty: {{count}}"
+      },
+      "AllClasses": "Všechny kategorie",
+      "NoClub": "Bez klubu",
+      "AllStarts": "Start",
+      "Loading": "Připravuji sestavu…",
+      "Empty": "Pro tuto sestavu zatím nejsou žádná data.",
+      "Failed": "Sestavu se nepodařilo načíst: {{message}}",
+      "NoPermission": "K tisku sestav této akce nemáte oprávnění.",
+      "GeneratedAt": "Vytvořeno {{date}}",
+      "Internal": "Interní – nevyvěšovat",
+      "Kinds": {
+        "start-list": "Startovní listina",
+        "results": "Výsledky",
+        "splits": "Mezičasy",
+        "on-course": "Možná na trati",
+        "payments": "Nedoplatky",
+        "cashdesk": "Uzávěrka pokladny"
+      },
+      "By": {
+        "Label": "Seskupit podle",
+        "class": "Kategorie",
+        "club": "Klub",
+        "start": "Start (pro startéra)"
+      },
+      "Columns": {
+        "Group": "Skupina",
+        "Check": "✓",
+        "Start": "Start",
+        "SinceStart": "Od startu",
+        "Bib": "Č.",
+        "Name": "Jméno",
+        "Club": "Klub",
+        "Class": "Kategorie",
+        "Registration": "Reg.",
+        "Card": "Čip",
+        "StartPlace": "Místo startu",
+        "Place": "Poř.",
+        "Time": "Čas",
+        "Behind": "Ztráta",
+        "Finish": "Cíl",
+        "Leg": "úsek",
+        "LastControl": "Poslední kontrola",
+        "Reference": "VS",
+        "Contact": "Kontakt",
+        "Competitors": "Závodníci",
+        "Total": "Celkem",
+        "Received": "Přijato",
+        "Outstanding": "Zbývá",
+        "Item": "Položka",
+        "Value": "Hodnota"
+      },
+      "Notes": {
+        "WithoutStart": "Bez startovního času: {{count}}",
+        "Official": "Oficiální výsledky",
+        "Unofficial": "Neoficiální výsledky",
+        "Pending": "Zatím bez výsledku: {{count}}",
+        "Teams": "Sestava neobsahuje kategorie s týmy: {{classes}}",
+        "OnCourse": "Pracovní přehled podle dat, která dorazila do OFeed. Před ukončením akce ověřte každé jméno.",
+        "OpenSession": "Některá pokladna ještě není uzavřená; její částky jsou průběžné."
+      },
+      "OnCourse": {
+        "STARTED": "Odstartovali, nedoběhli",
+        "EXPECTED": "Startovní čas uplynul, start nepotvrzen",
+        "UNKNOWN_START": "Bez startovního času"
+      },
+      "Payments": {
+        "Title": "Nezaplacené přihlášky ({{currency}})",
+        "Orders": "Přihlášek: {{count}}",
+        "Total": "Zbývá doplatit: {{amount}}"
+      },
+      "Cashdesk": {
+        "Session": "Pokladna otevřená {{date}}",
+        "Opened": "Otevřeno",
+        "Closed": "Uzavřeno",
+        "Open": "dosud otevřená",
+        "Opening": "Počáteční hotovost",
+        "Cash": "Přijato hotově",
+        "Other": "Přijato jinak",
+        "Receipts": "Počet příjmů",
+        "Expected": "Očekávaná hotovost",
+        "Counted": "Napočítaná hotovost",
+        "Difference": "Rozdíl",
+        "Handed": "Předal/a",
+        "Accepted": "Převzal/a"
+      },
+      "Interval": {
+        "Zero": "Čas 00",
+        "NoStart": "Bez startovního času"
+      }
+    },
+    "StartList": {
+      "Title": "Startovní listiny",
+      "Description": "Rozlosujte start, zkontrolujte pravidla, upravte koncept a publikujte ho jako oficiální startovní časy.",
+      "PrintList": "Vytisknout startovku",
+      "NewDraw": "Nové losování",
+      "Empty": "Startovní listina ještě nebyla losována.",
+      "LoadFailed": "Startovní listinu se nepodařilo načíst: {{message}}",
+      "Revision": "Revize",
+      "Revalidate": "Znovu zkontrolovat",
+      "Publish": "Publikovat",
+      "Lock": "Zamknout",
+      "Cancel": "Zrušit",
+      "Corridor": "Koridor {{name}}",
+      "InputChanged": "Přihlášky, kategorie nebo tratě se od poslední kontroly změnily. Zkontrolujte revizi znovu.",
+      "Status": {
+        "DRAFT": "Koncept s chybami",
+        "VALIDATED": "Připraveno k publikaci",
+        "PUBLISHED": "Publikováno",
+        "LOCKED": "Zamčeno",
+        "SUPERSEDED": "Nahrazeno"
+      },
+      "Summary": {
+        "Status": "Stav",
+        "Starts": "Startující",
+        "Vacancies": "Volné sloty",
+        "Seed": "Seed"
+      },
+      "Columns": {
+        "Start": "Start",
+        "Bib": "Č.",
+        "Name": "Jméno",
+        "Club": "Klub",
+        "Class": "Kategorie",
+        "Corridor": "Koridor",
+        "Actions": "Akce",
+        "Findings": "Nálezy"
+      },
+      "Timeline": {
+        "Title": "Časová osa startu",
+        "Start": "Start závodníka",
+        "Vacant": "Volný slot",
+        "Problem": "Porušuje pravidlo",
+        "Empty": "V tomto koridoru nikdo nestartuje.",
+        "Lane": "{{name}}: startujících {{starts}}, volných slotů {{vacant}}, od {{from}} do {{to}}"
+      },
+      "Table": {
+        "Title": "Startující a volné sloty",
+        "AllClasses": "Všechny kategorie",
+        "Search": "Hledat jméno, klub nebo číslo",
+        "Vacant": "volný slot",
+        "NoStart": "bez startu",
+        "Unknown": "(odhlášený závodník)",
+        "Pinned": "Pevný čas",
+        "Edit": "Upravit",
+        "EditName": "Upravit start: {{name}}",
+        "NoMatch": "Nic neodpovídá filtru.",
+        "ShowAll": "Zobrazit všechny řádky ({{count}})",
+        "Legend": "Barvy pravidel",
+        "DragHint": "Přetažením řádku na jiného závodníka stejné kategorie prohodíte jejich startovní časy, přetažením na volný slot závodníka přesunete; původní čas se stane volným slotem."
+      },
+      "Edit": {
+        "Current": "Startuje v {{time}}.",
+        "NoStart": "Nemá přidělený start.",
+        "Choose": "Co změnit",
+        "Modes": {
+          "vacant": "Přesunout na volný slot",
+          "swap": "Prohodit s jiným závodníkem",
+          "time": "Zadat jiný čas",
+          "remove": "Odebrat start"
+        },
+        "Vacancy": "Volný slot",
+        "Other": "Závodník",
+        "Time": "Startovní čas (HH:MM:SS)",
+        "Save": "Uložit změnu"
+      },
+      "Draw": {
+        "Title": "Nastavení losování",
+        "Hint": "Losování vytvoří nový koncept. Startovní časy závodníků se změní až publikací.",
+        "ZeroTime": "Čas 00",
+        "Ruleset": "Pravidla",
+        "Level": "Úroveň soutěže",
+        "NoLevel": "Neurčeno",
+        "Levels": {
+          "CZ_REGIONAL": "Oblastní akce (CZ)",
+          "CZ_ZB": "Žebříček B (CZ)",
+          "CZ_ZA": "Žebříček A (CZ)",
+          "CZ_CP": "Český pohár",
+          "CZ_MCR": "Mistrovství ČR"
+        },
+        "FirstBib": "První startovní číslo",
+        "KeepBibs": "neměnit čísla",
+        "Corridors": "Startovní koridory",
+        "CorridorsHint": "V koridoru může v jednom startovním intervalu startovat víc závodníků. Kategorie v něm startují souběžně, po sobě nebo se prokládají. Pole „Max. v intervalu“ počet omezí, prázdné pole znamená bez omezení.",
+        "CorridorName": "Název koridoru {{number}}",
+        "AddCorridor": "Přidat koridor",
+        "RemoveCorridor": "Odebrat koridor {{name}}",
+        "Distribute": "Rozdělit kategorie do koridorů",
+        "Classes": "Kategorie",
+        "CopyFirst": "Použít interval, způsob a sloty prvního řádku pro všechny",
+        "NoClasses": "Žádná kategorie se závodníky nemá režim startu „startovní listina“. Nastavte ho v nastavení akce.",
+        "Interval": "Interval (min)",
+        "Method": "Způsob losování",
+        "Methods": {
+          "RANDOM": "Náhodně",
+          "RANDOM_CLUB_SEPARATION": "Náhodně, kluby od sebe",
+          "BALANCED_CLUB_DISTRIBUTION": "Rovnoměrně podle klubů"
+        },
+        "FirstStart": "První start",
+        "Auto": "automaticky",
+        "VacantBefore": "Volné před",
+        "VacantAfter": "Volné za",
+        "Window": "okno {{from}}–{{to}}",
+        "Seed": "Seed",
+        "SeedRandom": "náhodný",
+        "SeedHint": "Seed je startovní hodnota losování. Prázdné pole vytvoří náhodný seed, takže každé losování dopadne jinak. Stejný seed se stejnými přihláškami a nastavením dá stejné losování, což se hodí k jeho zopakování nebo doložení. Seed se uloží s revizí.",
+        "Advanced": "Pokročilé nastavení",
+        "Invalid": "Opravte zvýrazněná pole. Čas zadávejte jako 10:30 nebo 10:30:00, interval jako 2 nebo 1:30.",
+        "Submit": "Losovat",
+        "StartsHint": "Akce má víc startů podle nastavení kategorií. Každý start má vlastní koridory a volitelný začátek.",
+        "Start": "Start {{name}}",
+        "UnnamedStart": "Hlavní start",
+        "StartFirst": "Začátek startu",
+        "StartFirstPlaceholder": "čas 00",
+        "MaxPerStart": "Max. v intervalu",
+        "Unlimited": "bez omezení",
+        "DrawAll": "Losovat všechny kategorie",
+        "DrawClass": "Losovat",
+        "MethodAll": "Nastavit všem…",
+        "NotDrawn": "nelosuje se, časy zůstanou",
+        "NoneDrawn": "Žádná kategorie se nelosuje. Zaškrtněte alespoň jednu."
+      },
+      "Findings": {
+        "Title": "Nálezy kontroly ({{count}})",
+        "None": "Kontrola pravidel je bez nálezů.",
+        "Blocking": "Brání publikaci",
+        "Warning": "Upozornění",
+        "ShowAll": "Zobrazit všechny nálezy ({{count}})"
+      },
+      "Codes": {
+        "COMPLIANCE_NOT_CLAIMED": "Losování neuvádí soulad s pravidly soutěže",
+        "START_BEFORE_ZERO_TIME": "Start před časem 00",
+        "START_CLASS_GAP": "V rastru startovních intervalů kategorie je díra",
+        "START_CLASS_MISMATCH": "Závodník je mezitím v jiné kategorii",
+        "START_CLUB_ADJACENT": "Závodníci téhož klubu startují po sobě",
+        "START_CORRIDOR_COLLISION": "Více závodníků startuje v koridoru současně",
+        "START_CORRIDOR_OVERLOADED": "V koridoru startuje v intervalu víc závodníků, než je limit",
+        "START_DRAW_METHOD_NOT_ALLOWED": "Pravidla tento způsob losování nedovolují",
+        "START_DUPLICATE_ASSIGNMENT": "Závodník má více startů",
+        "START_FIXED_CHANGED": "Pevný startovní čas byl změněn",
+        "START_FIXED_UNKNOWN_COMPETITOR": "Pevný čas patří závodníkovi, který není přihlášen",
+        "START_INTERVAL_TOO_SHORT": "Interval je kratší, než dovolují pravidla",
+        "START_INVALID_CONFIG": "Kategorie nemá platné nastavení losování",
+        "START_IN_BLOCKED_SLOT": "Start v zablokovaném čase",
+        "START_LATE_ENTRY_NO_SLOT": "Pro pozdní přihlášku není volný slot",
+        "START_MISSING_START_TIME": "Závodník nemá start",
+        "START_OUTSIDE_WINDOW": "Start mimo startovní okno kategorie",
+        "START_PLACEMENT_FAILED": "Kategorii se nepodařilo umístit do koridoru",
+        "START_SAME_FIRST_CONTROL": "Kategorie startují ve stejný čas na stejnou první kontrolu",
+        "START_SAME_TIME_IN_CLASS": "Dva starty kategorie ve stejný čas",
+        "START_SHARED_COURSE_GAP": "Kategorie se stejnou tratí startují příliš blízko",
+        "START_UNEQUAL_INTERVAL": "Intervaly v kategorii nejsou stejné",
+        "START_UNKNOWN_COMPETITOR": "Start patří závodníkovi, který už není přihlášen"
+      },
+      "Notices": {
+        "Drawn": "Vylosováno. Zkontrolujte koncept a publikujte ho.",
+        "Saved": "Změna uložena.",
+        "Checked": "Revize zkontrolována proti aktuálním přihláškám.",
+        "Published": "Startovní listina je publikovaná.",
+        "Locked": "Startovní listina je zamčená."
+      },
+      "Confirm": {
+        "PublishTitle": "Publikovat startovní listinu?",
+        "Publish": "Závodníci dostanou nové startovní časy ({{starts}}) a volné sloty ({{vacant}}) nahradí dosavadní. Sledující dostanou oznámení.",
+        "ReplaceLocked": "Nahradíte tím zamčenou startovní listinu.",
+        "LockTitle": "Zamknout startovní listinu?",
+        "Lock": "Kancelář akce pak nezmění startovní čas závodníka, který zůstává ve své kategorii. Pozdní starty ze startu fungují dál."
+      },
+      "Errors": {
+        "DATA_SOURCE_MISMATCH": "OFeed losuje startovku jen u akcí se zdrojem dat OFeed nebo ORIS. Zdroj nastavíte v nastavení akce.",
+        "START_LIST_BLOCKED": "Publikaci brání nálezy kontroly. Opravte je nebo losujte znovu.",
+        "START_LIST_CHANGED": "Revizi mezitím někdo změnil. Zobrazuje se aktuální stav, zkuste to znovu.",
+        "START_LIST_EXTERNAL": "Startovní listina byla vytvořena jinou aplikací, proto ji v OFeed nelze losovat.",
+        "START_LIST_OUTDATED": "Novější revize už je publikovaná. Losujte novou.",
+        "START_LIST_LOCKED": "Startovní listina je zamčená. Nahradit ji může jen ten, kdo ji smí zamykat.",
+        "START_LIST_EVENT_STARTED": "Někteří závodníci, kterým by se čas změnil, už odstartovali. Ponechte jim v revizi původní čas.",
+        "START_LIST_RESERVATIONS": "Nezpracované přihlášky drží sloty v těchto kategoriích. Nejdřív je vyřiďte.",
+        "START_LIST_BIB_CONFLICT": "Některé startovní číslo už má závodník mimo tuto revizi.",
+        "START_LIST_IMMUTABLE": "Publikovanou nebo nahrazenou revizi nelze měnit. Losujte novou.",
+        "START_LIST_NOT_PUBLISHED": "Zamknout lze jen publikovanou revizi.",
+        "START_LIST_UNREADABLE": "Uloženou revizi nelze přečíst. Losujte novou."
+      },
+      "Overview": {
+        "Tabs": {
+          "Label": "Zobrazení startovní listiny",
+          "Edit": "Přehled a úpravy",
+          "Intervals": "Po intervalech",
+          "Classes": "Po kategoriích"
+        },
+        "OnlyWarnings": "Jen s upozorněním",
+        "Print": "Tisk",
+        "Summary": {
+          "Overloaded": "Přetížené intervaly: {{count}}",
+          "SameControl": "Stejná první kontrola: {{count}}",
+          "Gaps": "Díry v rastru: {{count}}",
+          "Clubmates": "Stejný oddíl po sobě: {{count}}",
+          "Clean": "Bez upozornění"
+        },
+        "Warning": {
+          "Overloaded": "Přetíženo: {{count}} v koridoru, limit {{limit}}",
+          "SameControl": "Stejná první kontrola {{control}}: {{classes}}",
+          "Gap": "Chybí intervalů: {{count}}",
+          "Club": "Stejný oddíl jako předchozí závodník",
+          "Label": "Upozornění"
+        },
+        "ControlCourse": "trať",
+        "Intervals": {
+          "Title": "Startovní listina po intervalech",
+          "Start": "Start {{name}}",
+          "Unnamed": "Hlavní start",
+          "Time": "Čas",
+          "Corridor": "Koridor",
+          "Count": "Počet",
+          "Competitors": "Závodníci",
+          "FirstControl": "První kontrola",
+          "Busiest": "Nejvytíženější interval koridoru {{corridor}}: {{count}} v {{time}}",
+          "Vacant": "volný slot",
+          "Empty": "Nikdo nestartuje.",
+          "NoMatch": "Žádný interval s upozorněním."
+        },
+        "Classes": {
+          "Title": "Startovní listina po kategoriích",
+          "Interval": "interval {{value}} min",
+          "Time": "Čas",
+          "Name": "Jméno",
+          "Club": "Klub",
+          "Corridor": "Koridor",
+          "Control": "První kontrola",
+          "Vacant": "volný slot",
+          "GapRow": "Díra v rastru: chybí intervalů {{count}}",
+          "Empty": "Nikdo nestartuje.",
+          "NoMatch": "Žádná kategorie s upozorněním.",
+          "Starts": "{{count}} startů",
+          "DragHint": "Přetažením řádku na jiného závodníka stejné kategorie prohodíte jejich startovní časy, přetažením na volný slot závodníka přesunete; původní čas se stane volným slotem."
+        },
+        "Sheet": {
+          "Intervals": "Startovní listina po intervalech",
+          "Classes": "Startovní listina po kategoriích",
+          "Revision": "Revize {{revision}}",
+          "Draft": "Koncept, nepublikováno"
+        }
+      },
+      "CodeHelp": {
+        "START_CLUB_ADJACENT": "Dva závodníci stejného klubu startují v kategorii těsně po sobě. Pořadatelé kolegy z klubu obvykle rozdělují, aby se při běhu nenásledovali.",
+        "START_CORRIDOR_OVERLOADED": "V koridoru startuje v jednom intervalu víc závodníků, než dovoluje jeho limit. Zvyšte limit nebo přesuňte starty na jiný čas či do jiného koridoru.",
+        "START_SAME_FIRST_CONTROL": "Závodníci různých kategorií startují ve stejný čas na stejnou první kontrolu na jednom startu. Pravidla ani praxe to nedoporučují, protože se mohou následovat. Kategorie rozdělte v čase.",
+        "START_CLASS_GAP": "Mezi dvěma starty kategorie chybí násobek intervalu, takže je porušený rastr. Označen je první start po mezeře. Mezeru zavřete posunem dalších startů nebo ji rezervujte jako volný slot.",
+        "START_SAME_TIME_IN_CLASS": "Dva závodníci jedné kategorie mají stejný startovní čas. Blokuje publikaci, jednoho z nich přesuňte.",
+        "START_SHARED_COURSE_GAP": "Kategorie na stejné trati startují blíž, než dovolují pravidla (ČSOS 10.2). Posuňte jejich starty od sebe.",
+        "START_UNEQUAL_INTERVAL": "Intervaly mezi starty v kategorii nejsou stejné.",
+        "START_INTERVAL_TOO_SHORT": "Interval je kratší, než dovolují pravidla pro danou úroveň soutěže.",
+        "START_OUTSIDE_WINDOW": "Start je mimo startovní okno nastavené pro kategorii.",
+        "START_IN_BLOCKED_SLOT": "Start spadá do blokovaného časového úseku.",
+        "START_BEFORE_ZERO_TIME": "Start je před časem 00 akce.",
+        "START_MISSING_START_TIME": "Závodník nemá startovní čas. Zařaďte ho do volného slotu nebo čas nastavte, do té doby nejde publikovat.",
+        "COMPLIANCE_NOT_CLAIMED": "Úroveň soutěže nebo sada pravidel nepodporuje prohlášení o souladu, proto se losování nevykazuje jako vyhovující. Publikaci to neblokuje."
+      }
     },
     "Roadmap": {
       "Eyebrow": "Roadmap",
@@ -2725,6 +4430,7 @@
       "MenuDescription": "Hlavní navigace a nastavení účtu.",
       "MainNavigation": "Hlavní navigace",
       "Home": "OFeed – úvod",
+      "Organizer": "Pořadatel",
       "ReportIssue": "Nahlásit chybu"
     },
     "Footer": {
@@ -3037,7 +4743,7 @@
     "Competitors": "Závodníci",
     "Categories": "Přihlášky podle kategorií",
     "Class": "Kategorie",
-    "RaceDay": "Detail dne konání",
+    "EventDay": "Detail dne konání",
     "ReceivedAt": "Přihlášeno",
     "Competitor": "Závodník",
     "Club": "Oddíl",
@@ -3053,20 +4759,20 @@
     "FinanceWholeOrders": "Finance zahrnují celé objednávky obsahující vybranou kategorii, včetně jejich dalších závodníků.",
     "ReceiptNote": "Přijaté platby vycházejí z platebních dokladů. Historické označení zaplaceno bez dokladu je uvedeno zvlášť. Zrušené a zamítnuté objednávky nejsou v součtech.",
     "StartTime": "Začátek akce",
-    "RaceDayNote": "Kumulativní počet závodníků přihlášených během dne konání; časy v časovém pásmu akce.",
-    "NoRaceDayEntries": "V den konání nejsou ve výběru žádné přihlášky.",
+    "EventDayNote": "Kumulativní počet závodníků přihlášených během dne konání; časy v časovém pásmu akce.",
+    "NoEventDayEntries": "V den konání nejsou ve výběru žádné přihlášky.",
     "EntryList": "Seznam přihlášek",
     "PriceNote": "Cena zahrnuje zapůjčení čipu a přidělený podíl promo slevy. Stav platby platí pro celou objednávku.",
     "Partial": "Částečně",
     "Previous": "Předchozí",
     "Next": "Další",
-    "HiddenAfterRace": "Přihlášky skryté za koncem období",
-    "UntilRace": "Do dne závodu nebo do dneška",
+    "HiddenAfterEvent": "Přihlášky skryté za koncem období",
+    "UntilEvent": "Do dne akce nebo do dneška",
     "Location": "Místo konání",
     "Filters": "Období a rozsah",
     "PaymentReference": "Variabilní symbol",
-    "RaceStart": "Start závodu",
-    "RaceStartNote": "Dohlášky napravo od milníku byly přijaty po startu závodu. Časy jsou v časovém pásmu akce."
+    "EventStart": "Start akce",
+    "EventStartNote": "Dohlášky napravo od milníku byly přijaty po startu akce. Časy jsou v časovém pásmu akce."
   },
   "Notifications": {
     "Title": "Notifikace",
@@ -3097,9 +4803,9 @@
     "Title": "Oblíbení",
     "Add": "Přidat do oblíbených",
     "Remove": "Odebrat z oblíbených",
-    "UpdateError": "Výběr se nepodařilo uložit. Zkuste to znovu; lze sledovat nejvýše 100 závodníků v jednom závodě.",
+    "UpdateError": "Výběr se nepodařilo uložit. Zkuste to znovu; lze sledovat nejvýše 100 závodníků v jedné akci.",
     "LoadError": "Oblíbené závodníky se nepodařilo načíst.",
-    "AccountHint": "Závodníky s registračním číslem sledujete napříč závody. Sledování můžete pozastavit nebo zrušit ve svém profilu.",
+    "AccountHint": "Závodníky s registračním číslem sledujete napříč akcemi. Sledování můžete pozastavit nebo zrušit ve svém profilu.",
     "GuestHint": "Výběr se ukládá pouze v tomto prohlížeči. Pro notifikace se přihlaste a vyberte závodníky ve svém účtu.",
     "Empty": "Zatím nikoho nesledujete. Přidejte závodníky hvězdičkou ve výsledcích.",
     "Unavailable": "Vybraní závodníci už nejsou dostupní.",
@@ -3134,7 +4840,7 @@
   "AthleteFollows": {
     "Tab": "Sledování",
     "Title": "Sledovaní závodníci",
-    "Description": "Trvale uložené sledování podle registračního čísla a zdroje registrace platí napříč závody.",
+    "Description": "Trvale uložené sledování podle registračního čísla a zdroje registrace platí napříč akcemi.",
     "Active": "Aktivní",
     "Paused": "Pozastaveno",
     "Pause": "Pozastavit",
@@ -3148,10 +4854,10 @@
     "LoadError": "Sledované závodníky se nepodařilo načíst.",
     "ActionError": "Změnu se nepodařilo uložit. Zkuste to znovu.",
     "PauseHint": "Pozastavení ponechá závodníka uloženého a zastaví nové notifikace. Po obnovení se posílají až další změny.",
-    "EventOnlyHint": "Závodníci bez registračního čísla zůstávají uloženými oblíbenými pouze v konkrétním závodě.",
+    "EventOnlyHint": "Závodníci bez registračního čísla zůstávají uloženými oblíbenými pouze v konkrétní akci.",
     "LocalSource": "Zdroj registrace neuveden",
     "ConfirmTitle": "Zrušit sledování závodníka?",
-    "ConfirmDescription": "Přestanete sledovat {{name}} ({{registration}}) ve všech závodech ze stejného zdroje registrace. Později ho můžete znovu přidat ve výsledcích."
+    "ConfirmDescription": "Přestanete sledovat {{name}} ({{registration}}) ve všech akcích ze stejného zdroje registrace. Později ho můžete znovu přidat ve výsledcích."
   },
   "Billing": {
     "Name": "Název / jméno",
@@ -3177,5 +4883,52 @@
     "AresHint": "Vyhledejte pořadatele podle názvu nebo zadejte osmimístné IČO.",
     "AresResults": "Subjekty z ARES",
     "CountriesFailed": "Číselník zemí se nepodařilo načíst. Zkuste stránku obnovit."
+  },
+  "Organizer": {
+    "Roles": {
+      "Organization": {
+        "OWNER": "Vlastník",
+        "ADMINISTRATOR": "Správce",
+        "EVENT_MANAGER": "Správce akcí",
+        "FINANCE_MANAGER": "Správce financí",
+        "MEMBER": "Člen"
+      },
+      "Event": {
+        "OWNER": "Vlastník akce",
+        "EVENT_DIRECTOR": "Ředitel akce",
+        "REFEREE": "Hlavní rozhodčí",
+        "TIMING": "Časomíra",
+        "STARTER": "Startér",
+        "FINISH_OPERATOR": "Cíl",
+        "EVENT_OFFICE": "Kancelář akce",
+        "CASHDESK_OPERATOR": "Pokladna",
+        "COURSE_SETTER": "Stavitel tratí",
+        "COMMENTATOR": "Komentátor",
+        "VIEWER": "Jen pro čtení"
+      }
+    },
+    "Kinds": {
+      "SPORTS_CLUB": "Sportovní klub",
+      "ORIENTEERING_CLUB": "Oddíl orientačního běhu",
+      "FEDERATION": "Svaz",
+      "TIMING_COMPANY": "Firma zajišťující časomíru",
+      "EVENT_ORGANIZER": "Pořadatel akcí",
+      "INFORMAL_GROUP": "Neformální skupina"
+    },
+    "Precision": {
+      "SECONDS": "Celé sekundy",
+      "TENTHS": "Desetiny sekundy",
+      "HUNDREDTHS": "Setiny sekundy"
+    },
+    "Invitation": {
+      "CreatedTitle": "Pozvánka vytvořena",
+      "ShownOnce": "Zkopírujte odkaz hned teď a pošlete ho pozvané osobě. Z bezpečnostních důvodů se zobrazí jen jednou a znovu ho zobrazit nelze.",
+      "LinkLabel": "Odkaz pozvánky",
+      "Copy": "Kopírovat odkaz",
+      "Copied": "Zkopírováno",
+      "CopyFailed": "Odkaz se nepodařilo zkopírovat",
+      "ExpiresAt": "Platí do {{date}}.",
+      "Dismiss": "Odkaz mám zkopírovaný"
+    }
   }
 }

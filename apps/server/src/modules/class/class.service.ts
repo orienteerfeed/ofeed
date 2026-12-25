@@ -1,13 +1,15 @@
-import { classUpdateInputSchema } from '@repo/shared';
+import { sourceCapabilities } from '@repo/event-core';
+import { classCreateInputSchema, classUpdateInputSchema, isMoneyAmount } from '@repo/shared';
 import { z } from 'zod';
 
 import type { AppPrismaClient } from '../../db/prisma-client.js';
-import { NotFoundError, ValidationError } from '../../exceptions/index.js';
+import { ConflictError, NotFoundError, ValidationError } from '../../exceptions/index.js';
 import { publishClassesUpdated } from '../../lib/pubsub.js';
 import type { GraphQLAuthContext } from '../../graphql/context.types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import type { Sex } from '../../generated/prisma/enums.js';
 import { requireEventOwnerOrAdmin } from '../../utils/authz.js';
+import { writeAudit } from '../organizer/audit.js';
 import { eventPunchTransaction } from '../punch/punch-write.js';
 import {
   ExternalImportError,
@@ -25,6 +27,66 @@ const classDeleteInputSchema = z.object({
   classId: z.number().int().positive(),
 });
 
+/**
+ * Names and the list of classes belong to the data source: another source would
+ * rename or recreate them. Locks the event, so two requests cannot take one name.
+ */
+async function reserveClassName(
+  tx: Prisma.TransactionClient,
+  eventId: string,
+  name: string,
+  classId?: number,
+): Promise<void> {
+  await tx.$queryRaw`SELECT id FROM Event WHERE id = ${eventId} FOR UPDATE`;
+  const event = await tx.event.findUnique({
+    where: { id: eventId },
+    select: { dataSource: true, classes: { select: { id: true, name: true } } },
+  });
+  if (!event || !sourceCapabilities(event.dataSource).manageClassesInOfeed) {
+    throw new ConflictError(
+      'Classes can be created and renamed only in events with the data source OFeed.',
+      'DATA_SOURCE_MISMATCH',
+    );
+  }
+  const wanted = normalizeClassName(name);
+  if (event.classes.some((row) => row.id !== classId && normalizeClassName(row.name) === wanted)) {
+    throw new ConflictError('The event already has a class with this name.', 'CLASS_NAME_TAKEN');
+  }
+}
+
+/** Creates a class of an event with data source OFeed and returns its id. */
+export async function createClassForGraphQL(
+  prisma: AppPrismaClient,
+  auth: GraphQLAuthContext,
+  input: unknown,
+): Promise<number> {
+  const parsed = classCreateInputSchema.safeParse(input);
+  if (!parsed.success) {
+    throw new ValidationError(parsed.error.issues[0]?.message ?? 'Invalid class input.');
+  }
+  const { eventId, name, ...settings } = parsed.data;
+  const access = await requireEventOwnerOrAdmin(prisma, auth, eventId);
+
+  const id = await prisma.$transaction(async (tx) => {
+    await reserveClassName(tx, eventId, name);
+    const created = await tx.class.create({
+      data: { ...settings, eventId, name },
+      select: { id: true },
+    });
+    await writeAudit(tx, {
+      actorId: access.userId,
+      eventId,
+      action: 'class.create',
+      targetType: 'Class',
+      targetId: String(created.id),
+      details: { name },
+    });
+    return created.id;
+  });
+  publishClassesUpdated(eventId);
+  return id;
+}
+
 /** Delete only class-owned data; parent orders and shared event entities remain. */
 export async function deleteClassForGraphQL(
   prisma: AppPrismaClient,
@@ -35,11 +97,11 @@ export async function deleteClassForGraphQL(
   if (!classDeleteInputSchema.safeParse({ eventId, classId }).success) {
     throw new ValidationError('A valid event and positive class ID are required.');
   }
-  await requireEventOwnerOrAdmin(prisma, auth, eventId);
+  const access = await requireEventOwnerOrAdmin(prisma, auth, eventId);
 
   await eventPunchTransaction(prisma, eventId, async (tx) => {
-    const classes = await tx.$queryRaw<Array<{ id: number }>>`
-      SELECT id FROM Class WHERE id = ${classId} AND eventId = ${eventId} FOR UPDATE
+    const classes = await tx.$queryRaw<Array<{ id: number; name: string }>>`
+      SELECT id, name FROM Class WHERE id = ${classId} AND eventId = ${eventId} FOR UPDATE
     `;
     if (!classes.length) throw new NotFoundError('Class not found for this event.');
 
@@ -64,6 +126,14 @@ export async function deleteClassForGraphQL(
     await tx.team.deleteMany({ where: classScope });
     await tx.startSlotVacancy.deleteMany({ where: classScope });
     await tx.class.delete({ where: { id: classId, eventId } });
+    await writeAudit(tx, {
+      actorId: access.userId,
+      eventId,
+      action: 'class.delete',
+      targetType: 'Class',
+      targetId: String(classId),
+      details: { name: classes[0]!.name },
+    });
   });
 
   publishClassesUpdated(eventId);
@@ -181,7 +251,7 @@ function validateClassFee(fee: number | null): void {
     throw new ValidationError('Class fee must be greater than or equal to 0.');
   }
 
-  if (!Number.isInteger(fee * 100)) {
+  if (!isMoneyAmount(fee)) {
     throw new ValidationError('Class fee can have at most 2 decimal places.');
   }
 }
@@ -599,6 +669,7 @@ export async function updateClassForGraphQL(
     select: {
       id: true,
       eventId: true,
+      name: true,
       minAge: true,
       maxAge: true,
       minTeamMembers: true,
@@ -610,7 +681,7 @@ export async function updateClassForGraphQL(
     throw new Error('Class not found');
   }
 
-  await requireEventOwnerOrAdmin(prisma, auth, eventClass.eventId);
+  const access = await requireEventOwnerOrAdmin(prisma, auth, eventClass.eventId);
 
   const merged = classUpdateInputSchema.safeParse({
     ...parsed.data,
@@ -632,10 +703,24 @@ export async function updateClassForGraphQL(
     }
   }
 
-  await prisma.class.update({
-    where: { id: eventClass.id },
-    data: data as Prisma.ClassUpdateInput,
-  });
+  const update = { where: { id: eventClass.id }, data: data as Prisma.ClassUpdateInput };
+  const { name } = fields;
+  if (name === undefined || name === eventClass.name) {
+    await prisma.class.update(update);
+  } else {
+    await prisma.$transaction(async (tx) => {
+      await reserveClassName(tx, eventClass.eventId, name, eventClass.id);
+      await tx.class.update(update);
+      await writeAudit(tx, {
+        actorId: access.userId,
+        eventId: eventClass.eventId,
+        action: 'class.rename',
+        targetType: 'Class',
+        targetId: String(eventClass.id),
+        details: { from: eventClass.name, to: name },
+      });
+    });
+  }
   publishClassesUpdated(eventClass.eventId);
 
   return { message: 'Class updated' };

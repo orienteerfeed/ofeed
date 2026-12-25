@@ -26,7 +26,7 @@ const client = prisma as unknown as Parameters<typeof updateEntryPayerDetails>[0
 beforeEach(() => {
   vi.resetAllMocks();
   prisma.entry.findUnique.mockResolvedValue({ eventId: 'race', status: 'PROCESSED' });
-  prisma.event.findUnique.mockResolvedValue({ authorId: 7 });
+  prisma.event.findUnique.mockResolvedValue({ members: [{ userId: 7 }] });
   prisma.user.findUnique.mockResolvedValue({ role: 'USER' });
 });
 describe('billing service authorization and persistence', () => {

@@ -161,7 +161,7 @@ describe('split chart utils', () => {
             { controlCode: '32', distance: 2100 },
             { controlCode: '31', distance: 3800 },
           ],
-        }),
+        })
       ).toEqual([0, 900, 2100, 3800, 4200]);
     });
 

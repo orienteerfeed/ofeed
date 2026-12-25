@@ -5,7 +5,7 @@ vi.mock('../../utils/context.js', () => ({
   default: {
     user: { findFirst: async ({ where }: { where: { id: number } }) => ({ id: where.id }) },
     event: {
-      findUnique: async ({ where }: { where: { id: string } }) => ({ id: where.id, authorId: 7 }),
+      findUnique: async ({ where }: { where: { id: string } }) => ({ id: where.id, members: [{ userId: 7 }] }),
     },
     eventPassword: { findUnique: vi.fn() },
   },

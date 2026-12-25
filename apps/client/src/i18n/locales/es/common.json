@@ -64,5 +64,29 @@
   },
   "Theme": {
     "Toggle": "Cambiar tema"
+  },
+  "Connectivity": {
+    "Label": "Estado de la conexión",
+    "Synced": "Sincronizado",
+    "Pending": "Pendiente de sincronizar",
+    "Synchronizing": "Sincronizando…",
+    "SyncFailed": "La sincronización falló, se reintentará",
+    "Offline": "Sin conexión: los cambios se guardan en este dispositivo",
+    "CloudUnavailable": "OFeed no disponible: los cambios se guardan en este dispositivo",
+    "Degraded": "OFeed responde con errores",
+    "EdgeConnected": "Conectado al servidor local de la prueba",
+    "Conflicts": "Hay conflictos que requieren una decisión",
+    "AuthExpired": "Inicia sesión de nuevo para sincronizar",
+    "StorageFailure": "No se puede guardar en este dispositivo",
+    "RetryNow": "Reintentar ahora",
+    "PendingCount_one": "{{count}} cambio pendiente",
+    "PendingCount_many": "{{count}} cambios pendientes",
+    "PendingCount_other": "{{count}} cambios pendientes",
+    "ConflictCount_one": "{{count}} conflicto",
+    "ConflictCount_many": "{{count}} conflictos",
+    "ConflictCount_other": "{{count}} conflictos",
+    "RejectedCount_one": "{{count}} rechazado",
+    "RejectedCount_many": "{{count}} rechazados",
+    "RejectedCount_other": "{{count}} rechazados"
   }
 }

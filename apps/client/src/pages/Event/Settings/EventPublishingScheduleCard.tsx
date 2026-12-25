@@ -138,7 +138,6 @@ export const EventPublishingScheduleCard: React.FC<
           ranking: eventData.ranking,
           coefRanking: eventData.coefRanking,
           published: eventData.published,
-          hundredthPrecision: eventData.hundredthPrecision ?? false,
           externalSource: eventData.externalSource ?? undefined,
           externalEventId: eventData.externalEventId ?? undefined,
           entriesOpenAt: eventData.entriesOpenAt ?? null,

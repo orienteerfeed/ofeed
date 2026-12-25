@@ -151,9 +151,7 @@ export function CategoryPrintReport({
               </td>
               <td className="print-report__name">{row.name}</td>
               <td>{row.club}</td>
-              {showTimes && (
-                <td className="print-report__num">{row.start}</td>
-              )}
+              {showTimes && <td className="print-report__num">{row.start}</td>}
               <td className="print-report__num print-report__result">
                 {row.result}
               </td>

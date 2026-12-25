@@ -23,7 +23,8 @@ export type EntryEmailEvent = {
   date: Date;
   timezone: string;
   location: string | null;
-  author: { email: string; firstname: string } | null;
+  /** Current staff holding `entries.read`; resolved at send time (ADR 0034). */
+  organizers?: ReadonlyArray<{ email: string; firstname: string }>;
 };
 
 export type EntryEmailOrder = {
@@ -277,19 +278,19 @@ export async function notifyEntryOrderReceived(
     entryDetailUrl: detailUrl,
   });
 
-  if (!event.author) return;
-
-  await sendEntryEmail({
-    emailTo: event.author.email,
-    recipientName: event.author.firstname,
-    subject: `OFeed – nová přihláška: ${event.name}`,
-    preheader: `Nová přihláška čeká na zpracování pro závod ${event.name}.`,
-    paragraphs: [
-      `Byla přijata nová přihláška od ${entrantName} (${order.contactEmail}).`,
-      'Přihlášku můžete zpracovat ve správě přihlášek závodu.',
-    ],
-    details,
-  });
+  for (const organizer of event.organizers ?? []) {
+    await sendEntryEmail({
+      emailTo: organizer.email,
+      recipientName: organizer.firstname,
+      subject: `OFeed – nová přihláška: ${event.name}`,
+      preheader: `Nová přihláška čeká na zpracování pro závod ${event.name}.`,
+      paragraphs: [
+        `Byla přijata nová přihláška od ${entrantName} (${order.contactEmail}).`,
+        'Přihlášku můžete zpracovat ve správě přihlášek závodu.',
+      ],
+      details,
+    });
+  }
 }
 
 /** Notify the entrant only after the order has been successfully processed. */

@@ -68,6 +68,21 @@ PUNCH_TEST_DATABASE_URL='mysql://test-user:test-password@127.0.0.1:3306/ofeed_pu
   pnpm --filter ./apps/server exec vitest run src/modules/punch/__tests__/punch.integration.test.ts
 ```
 
+Use the engine the project targets (`mariadb:11.4`, see `compose.mysql.yaml`).
+A throwaway container keeps the shared `mysql` service and its `ofeed` database
+out of the run (zsh/bash; PowerShell users replace `$(...)` with a variable):
+
+```bash
+docker run -d --rm --name ofeed-punch-test-db -p 127.0.0.1:13379:3306 \
+  -e MARIADB_ROOT_PASSWORD="$(openssl rand -hex 16)" -e MARIADB_DATABASE=ofeed_punch_test \
+  mariadb:11.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+# Apply migrations with the same URL as DATABASE_URL (`prisma migrate deploy`
+# in apps/server), run the suite, then `docker stop ofeed-punch-test-db`.
+```
+
+The migration `20261113130000_registration_follows` uses `MD5()` and fails on
+the `mysql:latest` image, so do not substitute it for MariaDB.
+
 The suite refuses non-local databases and other database names, creates
 synthetic fixtures and removes them after each test. It verifies
 cross-connection locking, retry and physical uniqueness, atomic rollback,
@@ -75,6 +90,59 @@ pending assignment, timing/status precedence, snapshots and deletion. Default
 server tests skip this suite when the variable is absent. Never point this suite
 at a production or shared development database. Prisma generation and applying
 migrations are separate prerequisites.
+
+## Start list integration tests
+
+Opt-in like the punch suite: a disposable local MariaDB named
+`ofeed_start_list_test` (or `ofeed_start_list_test_*`) with current migrations.
+It covers the JSON columns, publication, the lock, concurrent draws and
+publications, and rollback.
+
+```bash
+START_LIST_TEST_DATABASE_URL='mysql://test-user:test-password@127.0.0.1:13384/ofeed_start_list_test' \
+  pnpm --filter ./apps/server exec vitest run src/modules/start-list
+```
+
+## Ownership, offline concurrency and upgrade tests (ADR 0034)
+
+`scripts/ci/run-db-integration-suites.sh` creates one disposable MariaDB
+database per real-database suite (ownership, offline operations, race office,
+punches, start lists, slots, payments, bank, promo codes, favorites,
+idempotency, class delete, organisation collation, live status, system radio,
+sessions), migrates it, runs the suite and drops the database. It refuses any
+host except `127.0.0.1`/`localhost`. Pass suite names to run a subset. Target
+shell: bash or zsh (macOS, Linux); on Windows 11 use WSL or Git Bash.
+
+```bash
+docker run -d --name ofeed-test-db -p 13380:3306 -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 mariadb:11.4
+TEST_DB_CONTAINER=ofeed-test-db TEST_DB_PORT=13380 scripts/ci/run-db-integration-suites.sh
+TEST_DB_CONTAINER=ofeed-test-db TEST_DB_PORT=13380 scripts/ci/test-migration-upgrade.sh
+```
+
+Without `TEST_DB_CONTAINER` the script uses a local `mariadb` or `mysql`
+client. `scripts/ci/test-migration-upgrade.sh` applies the migrations of
+exactly the ref given in `UPGRADE_BASE_REF` (default `origin/develop`, fetched
+in CI; it fails if an applied migration differs from that ref), loads a
+populated fixture of the develop schema
+(`scripts/ci/fixtures/pre-ownership-seed.sql`), applies the branch's earlier
+migrations, adds membership variants
+(`scripts/ci/fixtures/pre-ownership-members.sql`), applies the ownership
+migrations, runs the idempotent reconcile script twice and
+checks preservation, the owner backfill, review rows, duplicate-owner demotion,
+unchanged checksums of applied migrations and schema drift. Both scripts run in
+`.github/workflows/verify-mariadb-migrations.yaml` on MariaDB 11.4 and latest.
+
+## Race office integration tests
+
+Opt-in like the punch suite: a disposable local MariaDB named
+`ofeed_race_office_test` (or `ofeed_race_office_test_*`) with current migrations.
+It covers desk transactions with start slots and repeated requests, two desks taking
+one slot, and refunds with the cash desk closing.
+
+```bash
+RACE_OFFICE_TEST_DATABASE_URL='mysql://test-user:test-password@127.0.0.1:13385/ofeed_race_office_test' \
+  pnpm --filter ./apps/server exec vitest run src/modules/operations
+```
 
 ## Payment concurrency integration tests
 

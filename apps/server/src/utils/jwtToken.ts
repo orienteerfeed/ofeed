@@ -187,7 +187,12 @@ export const verifyBasicAuth = async (eventId: string, password: string) => {
     where: { id: eventId },
     select: {
       id: true,
-      authorId: true,
+      createdById: true,
+      members: {
+        where: { roles: { some: { role: 'OWNER' } } },
+        select: { userId: true },
+        take: 1,
+      },
     },
   });
 
@@ -250,7 +255,10 @@ export const verifyBasicAuth = async (eventId: string, password: string) => {
     );
   }
 
-  return { userId: eventUser.authorId };
+  // Basic credentials are event-scoped, not a user session. `userId` is only the
+  // audit identity existing integrations (QuickEvent, MeOS) have always written
+  // to protocol records: the historical creator, else the current owner (ADR 0034).
+  return { userId: eventUser.createdById ?? eventUser.members[0]?.userId ?? null };
 };
 
 /**

@@ -1,4 +1,4 @@
-import { ValidationError } from '../../exceptions/index.js';
+import { ConflictError, ValidationError } from '../../exceptions/index.js';
 import { CourseDefinitionError } from '../course/course-definition.source.js';
 import { registerUploadSource } from '../live-status/live-status.external.js';
 import type { LiveMetrics } from '@repo/shared';
@@ -22,6 +22,11 @@ import { calculateCzechRankingPointsForEvent } from '../../utils/czech-ranking.j
 import { error, success, validation } from '../../utils/responseApi.js';
 import { publishUpdatedClasses } from '../competitor/competitor-change.service.js';
 import { detectCompetitorChanges } from '../competitor/competitor-change.helpers.js';
+import {
+  assertDataChannel,
+  channelOriginOf,
+  IOF_DATA_PAYLOADS,
+} from '../event/data-source.guard.js';
 import { upsertOrganisation } from '../event/organisation.helpers.js';
 import { getEventFilesStatus, importCourseDataXml } from '../course/index.js';
 import type { EventFilesStatus } from '../course/index.js';
@@ -257,8 +262,8 @@ const validateIofXml = async (
               typeof error === 'string'
                 ? error
                 : error && typeof error === 'object' && 'message' in error
-                  ? String(error.message)
-                  : 'Validation error',
+                ? String(error.message)
+                : 'Validation error',
             type: 'schema',
           }))
         : [
@@ -436,11 +441,11 @@ async function upsertClass(
   const classAttr = classDetails.ATTR ?? {};
   const hasMaxNumberOfCompetitorsAttr = hasOwnProperty(classAttr, 'maxNumberOfCompetitors');
   const incomingMaxNumberOfCompetitors = hasMaxNumberOfCompetitorsAttr
-    ? (getIofIntegerValue(classAttr.maxNumberOfCompetitors) ?? null)
+    ? getIofIntegerValue(classAttr.maxNumberOfCompetitors) ?? null
     : undefined;
   const maxNumberOfCompetitors = hasMaxNumberOfCompetitorsAttr
     ? incomingMaxNumberOfCompetitors
-    : (existingClass?.maxNumberOfCompetitors ?? options.derivedMaxNumberOfCompetitors ?? null);
+    : existingClass?.maxNumberOfCompetitors ?? options.derivedMaxNumberOfCompetitors ?? null;
 
   const hasResultListModeAttr = hasOwnProperty(classAttr, 'resultListMode');
   const incomingResultListMode = hasResultListModeAttr
@@ -448,7 +453,7 @@ async function upsertClass(
     : undefined;
   const resultListMode = hasResultListModeAttr
     ? incomingResultListMode
-    : (existingClass?.resultListMode ?? null);
+    : existingClass?.resultListMode ?? null;
 
   const extensionRecord = readClassStartFields(classDetails.Extensions);
   const startWindowRecord = extensionRecord.StartWindow;
@@ -458,13 +463,13 @@ async function upsertClass(
   const parsedClassStartExtension = parseStartFields(extensionRecord, eventTimeZone);
   const startMode = hasStartModeExtension
     ? parsedClassStartExtension.startMode
-    : (existingClass?.startMode ?? null);
+    : existingClass?.startMode ?? null;
   const startWindowFrom = hasStartWindowFrom
     ? parsedClassStartExtension.startWindowFrom
-    : (existingClass?.startWindowFrom ?? null);
+    : existingClass?.startWindowFrom ?? null;
   const startWindowTo = hasStartWindowTo
     ? parsedClassStartExtension.startWindowTo
-    : (existingClass?.startWindowTo ?? null);
+    : existingClass?.startWindowTo ?? null;
 
   if (!existingClass) {
     if (
@@ -1147,6 +1152,32 @@ async function noteSuccessfulApplicationUpload(
 }
 
 /**
+ * The refusal for payloads that write classes, competitors or results when
+ * IOF XML is not the event's data source (ADR 0022), or when a signed-in
+ * person uploads them to an event whose software sends them itself
+ * (QuickEvent: `DATA_SOURCE_INTEGRATION_ONLY`), or null.
+ */
+function dataSourceRefusal(
+  dataSource: Parameters<typeof assertDataChannel>[0],
+  payloadTypes: readonly (string | null)[],
+  origin: Parameters<typeof assertDataChannel>[2],
+): { message: string; errorCode: string } | null {
+  const writesData = payloadTypes.some(
+    (type) => type !== null && (IOF_DATA_PAYLOADS as readonly string[]).includes(type),
+  );
+  if (!writesData) return null;
+  try {
+    assertDataChannel(dataSource, 'IOF_XML_UPLOAD', origin);
+    return null;
+  } catch (cause) {
+    if (cause instanceof ConflictError) {
+      return { message: cause.message, errorCode: cause.errorCode ?? 'DATA_SOURCE_MISMATCH' };
+    }
+    throw cause;
+  }
+}
+
+/**
  * Handles the upload of IOF XML files.
  *
  * @param c - Hono context.
@@ -1225,7 +1256,7 @@ async function handleIofXmlUpload(
   let authorId: number;
   try {
     const ownership = await ensureEventOwnerOrAdmin(prisma, c.get('authContext'), eventId, {
-      select: { discipline: true, ranking: true, timezone: true },
+      select: { discipline: true, ranking: true, timezone: true, dataSource: true },
       eventNotFoundStatus: 404,
       eventNotFoundMessage: 'Event not found',
       forbiddenStatus: 403,
@@ -1259,6 +1290,26 @@ async function handleIofXmlUpload(
 
   // Early return: skip identical re-uploads before expensive XML parsing
   const detectedPayloadType = detectXmlRootElement(xmlBuffer);
+  // ADR 0022: start and result lists are accepted only when IOF XML is the
+  // event's data source (or none is set). Course data have their own lock.
+  // The origin comes from the authentication only: the event password is the
+  // timing software's credential, a JWT is a person uploading by hand.
+  const channelOrigin = channelOriginOf(c.get('authContext'));
+  const refusal = dataSourceRefusal(
+    dbResponseEvent.dataSource,
+    [detectedPayloadType],
+    channelOrigin,
+  );
+  if (refusal) {
+    logUploadEvent(c, 'warn', 'IOF upload refused by the event data source', {
+      ...uploadDetails,
+      success: false,
+      stage: 'data-source',
+      statusCode: 409,
+      dataSource: dbResponseEvent.dataSource,
+    });
+    return c.json(error(refusal.message, 409, refusal.errorCode), 409);
+  }
   // Files imported before coordinate support must be accepted once again,
   // even when identical bytes already have an import state.
   const hashInput =
@@ -1309,6 +1360,21 @@ async function handleIofXmlUpload(
   }
 
   const iofXmlType = checkXmlType(iofXml3);
+  const typeRefusal = dataSourceRefusal(
+    dbResponseEvent.dataSource,
+    iofXmlType.map((type) => type.jsonKey),
+    channelOrigin,
+  );
+  if (typeRefusal) {
+    logUploadEvent(c, 'warn', 'IOF upload refused by the event data source', {
+      ...uploadDetails,
+      success: false,
+      stage: 'data-source',
+      statusCode: 409,
+      dataSource: dbResponseEvent.dataSource,
+    });
+    return c.json(error(typeRefusal.message, 409, typeRefusal.errorCode), 409);
+  }
 
   const iofRootKey = Object.keys(iofXml3)[0] ?? '';
   const iofRootAttr = (iofXml3[iofRootKey]?.ATTR ?? {}) as Record<string, string | undefined>;
@@ -1361,6 +1427,29 @@ async function handleIofXmlUpload(
       });
       return c.json(validation(message, 422), 422);
     }
+  }
+
+  // The source may have changed while the document was parsed: read it again
+  // right before writing. The writes are not one transaction (large lists),
+  // so a change committed during them is not caught; see ADR 0022.
+  const latestSource = await prisma.event.findUnique({
+    where: { id: eventId },
+    select: { dataSource: true },
+  });
+  const lateRefusal = dataSourceRefusal(
+    latestSource?.dataSource ?? null,
+    iofXmlType.map((type) => type.jsonKey),
+    channelOrigin,
+  );
+  if (lateRefusal) {
+    logUploadEvent(c, 'warn', 'IOF upload refused by the event data source', {
+      ...uploadDetails,
+      success: false,
+      stage: 'data-source-recheck',
+      statusCode: 409,
+      dataSource: latestSource?.dataSource ?? null,
+    });
+    return c.json(error(lateRefusal.message, 409, lateRefusal.errorCode), 409);
   }
 
   let dbClassLists;
@@ -1484,7 +1573,7 @@ async function handleIofXmlUpload(
                   const legNumber = assignment?.Leg ? getIofIntegerValue(assignment.Leg) : null;
                   const className =
                     (legNumber != null && assignment
-                      ? (assignment.ClassName?.[0] ?? assignment.ClassShortName?.[0])
+                      ? assignment.ClassName?.[0] ?? assignment.ClassShortName?.[0]
                       : null) ?? course.Name[0];
                   const classId = await upsertClass(
                     eventId,
@@ -1834,8 +1923,8 @@ export function registerUploadRoutes(router: AppOpenAPI) {
           typeof processedRankingData === 'string'
             ? processedRankingData
             : Array.isArray(processedRankingData)
-              ? { processedItems: processedRankingData.length }
-              : processedRankingData,
+            ? { processedItems: processedRankingData.length }
+            : processedRankingData,
       });
       return c.json(
         success(
@@ -1861,6 +1950,7 @@ export function registerUploadRoutes(router: AppOpenAPI) {
 
 export const parseXmlForTesting = {
   parseXml,
+  dataSourceRefusal,
   checkXmlType,
   canUploadCourseData,
   upsertCompetitor,

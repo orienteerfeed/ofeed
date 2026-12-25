@@ -64,5 +64,29 @@
   },
   "Theme": {
     "Toggle": "Thème \"Toggle\""
+  },
+  "Connectivity": {
+    "Label": "État de la connexion",
+    "Synced": "Synchronisé",
+    "Pending": "En attente de synchronisation",
+    "Synchronizing": "Synchronisation…",
+    "SyncFailed": "Échec de la synchronisation, nouvel essai prévu",
+    "Offline": "Hors ligne – les modifications sont enregistrées sur cet appareil",
+    "CloudUnavailable": "OFeed injoignable – les modifications sont enregistrées sur cet appareil",
+    "Degraded": "OFeed répond avec des erreurs",
+    "EdgeConnected": "Connecté au serveur local de la course",
+    "Conflicts": "Des conflits nécessitent une décision",
+    "AuthExpired": "Reconnectez-vous pour synchroniser",
+    "StorageFailure": "Impossible d’enregistrer sur cet appareil",
+    "RetryNow": "Réessayer maintenant",
+    "PendingCount_one": "{{count}} modification en attente",
+    "PendingCount_many": "{{count}} modifications en attente",
+    "PendingCount_other": "{{count}} modifications en attente",
+    "ConflictCount_one": "{{count}} conflit",
+    "ConflictCount_many": "{{count}} conflits",
+    "ConflictCount_other": "{{count}} conflits",
+    "RejectedCount_one": "{{count}} rejetée",
+    "RejectedCount_many": "{{count}} rejetées",
+    "RejectedCount_other": "{{count}} rejetées"
   }
 }

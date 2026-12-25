@@ -8,6 +8,7 @@ import {
   sexSchema,
   startModeSchema,
 } from './common.js';
+import { timingPrecisionSchema } from './organizer-organization.js';
 
 export const eventSchema = z.object({
   id: z.string(),
@@ -30,13 +31,16 @@ export const eventSchema = z.object({
   defaultStartMode: startModeSchema,
   ranking: z.boolean(),
   coefRanking: z.number().nullable().optional(),
-  hundredthPrecision: z.boolean(),
+  timingPrecision: timingPrecisionSchema.optional(),
   published: z.boolean(),
   demo: z.boolean(),
   currency: z.string().optional(),
   vatPayer: z.boolean().optional(),
   vatRate: z.number().nullable().optional(),
   lateEntryFeePercent: z.number().nullable().optional(),
+  /** Historical creator; carries no access rights (ADR 0034). */
+  createdById: z.number().int().nullable().optional(),
+  /** @deprecated Alias of `createdById`, kept for existing consumers. */
   authorId: z.number().int().nullable().optional(),
   createdAt: dateLikeSchema,
   updatedAt: dateLikeSchema,

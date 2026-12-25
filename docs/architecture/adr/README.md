@@ -39,4 +39,26 @@ inventing approvers. Link replacement records in both directions.
 
 - [0017](0017-client-design-tokens-and-fonts.md): proposed semantic OKLCH design tokens with shadcn/ui mapping and self-hosted Archivo.
 
+- [0018](0018-event-core-and-versioned-rulesets.md): proposed runtime-independent `@repo/event-core` package and immutable versioned rulesets.
+
+- [0019](0019-organizer-tenancy-and-rbac.md): proposed organizer organizations as tenants with typed event staff RBAC and explicit ownership.
+
+- [0020](0020-offline-operation-journal.md): proposed offline command envelopes, idempotent server journal, offline grants and change feed.
+
+- [0021](0021-external-sync-identity-and-planner.md): proposed external identity links, three-way sync planner, archival guard and preview/apply with history.
+
+- [0022](0022-event-data-source.md): proposed one system of record per event (OFeed, ORIS, QuickEvent, MeOS, IOF XML) enforced per import channel.
+
+- [0023](0023-iof-xml-export.md): proposed IOF XML 3.0 export (start list, results, course data, entries) valid against IOF.xsd, OFeed data in `Extensions`.
+- [0024](0024-voiding-card-readouts.md): proposed voiding of card readouts (`readout.void`) that keeps the evidence and restores the competitor result from `resultBefore`.
+- [0025](0025-start-list-publication.md): proposed start list revisions published as a projection into competitor start times and vacant slots, with a lock against office edits.
+- [0026](0026-race-office-corrections.md): proposed refunds as negative entry receipts and online-only late entries at the race office.
+- [0027](0027-starts-and-corridor-limits.md): proposed starts as `Class.startName` and corridors with an optional per-interval limit, with shared start grid checks.
+- [0028](0028-event-management-url-prefix.md): proposed event management pages under `/events/{eventId}/manage` with one team guard and redirects from the former paths.
+- [0029](0029-race-office-transactions.md): proposed race office as a point of sale: cash desk first, one online transaction for entries and changes, no start time before the OFeed draw.
+- [0030](0030-live-results-integrations.md): proposed publishing of live results to other services (OResults) by a server worker, with the API key encrypted per event.
+- [0031](0031-alternative-control-codes.md): proposed alternative code of a control for a replaced timing unit, translated where punches enter the evaluation.
+- [0032](0032-reader-bt-and-receipt-printers.md): proposed SPORTident Reader BT over Web Bluetooth and receipts printed directly with ESC/POS over Web Serial, from one line layout shared with the browser print.
+- [0033](0033-network-receipt-printers.md): proposed receipts on Epson network printers with ePOS-Print directly from the page; no server relay, port 9100 left to `ofeed-desk`.
 - [0018](0018-feedback-via-discord-webhook.md): proposed anonymous feedback delivery through a Discord webhook with Turnstile, and a roadmap from GitHub milestones.
+- [0034](0034-single-event-ownership-and-offline-fencing.md): accepted; the `OWNER` membership is the only ownership source (`authorId` becomes `createdById`), offline commands run under the event lock and are fenced by authority and data epochs.

@@ -4,6 +4,7 @@ export * from './BackLink';
 export * from './ButtonWithSpinner';
 export * from './CartButton';
 export * from './ConfirmDialog';
+export * from './ConnectionIndicator';
 export * from './DragDropContainer';
 export * from './DatePicker';
 export * from './DateTimePicker';
@@ -22,3 +23,6 @@ export * from './UserAvatar';
 export * from './UserMenu';
 
 export type { ConfirmDialogProps } from './ConfirmDialog';
+export * from './InvitationLinkNotice';
+export * from './RoleCheckboxGroup';
+export * from './WorkspaceSwitcher';

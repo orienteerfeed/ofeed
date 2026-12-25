@@ -11,12 +11,10 @@ import {
 } from '@repo/shared';
 import { RefreshCw, Radio, Settings2, Save, Play, Square } from 'lucide-react';
 
-import PATHNAMES from '@/lib/paths/pathnames';
 import { Button } from '@/components/atoms';
 import { Input } from '@/components/ui/input';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { useEvent } from '@/hooks/useEvent';
-import { BackLink } from '@/components/molecules';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
@@ -47,7 +45,9 @@ import {
 export { LIVE_STATUS } from './event-device-api';
 
 export function EventDeviceInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/insights/devices' });
+  const { eventId } = useParams({
+    from: '/events/$eventId/manage/insights/devices',
+  });
   return <EventDevicePanel eventId={eventId} mode="monitor" />;
 }
 export function EventDeviceSettingsPanel({ eventId }: { eventId: string }) {
@@ -251,18 +251,7 @@ function EventDevicePanel({
   const chosen = status?.devices.find(d => d.id === selected);
   const samples = history.data?.eventDeviceHistory.samples ?? [];
   const content = (
-    <section
-      className={
-        mode === 'settings'
-          ? 'min-w-0 space-y-6'
-          : 'container mx-auto min-w-0 space-y-6 px-4 py-6'
-      }
-    >
-      {mode === 'monitor' && (
-        <BackLink to={PATHNAMES.eventInsights(eventId).url}>
-          {t('Pages.Insights.Title')}
-        </BackLink>
-      )}
+    <section className="min-w-0 space-y-6">
       <header className="space-y-2">
         {mode === 'settings' ? (
           <h2 className="text-xl font-semibold tracking-tight">
@@ -296,7 +285,7 @@ function EventDevicePanel({
         {mode === 'monitor' && (
           <Button variant="outline" className="gap-2" asChild>
             <Link
-              to="/events/$eventId/settings"
+              to="/events/$eventId/manage/settings"
               params={{ eventId }}
               search={{ tab: 'devices' }}
             >
@@ -307,7 +296,10 @@ function EventDevicePanel({
         )}
         {mode === 'monitor' && (
           <Button variant="outline" className="gap-2" asChild>
-            <Link to="/events/$eventId/insights/punches" params={{ eventId }}>
+            <Link
+              to="/events/$eventId/manage/insights/punches"
+              params={{ eventId }}
+            >
               <Radio className="h-4 w-4" aria-hidden />
               {t('Pages.Insights.RadioPunches.Title')}
             </Link>
@@ -316,7 +308,7 @@ function EventDevicePanel({
         {mode === 'settings' && (
           <Button variant="outline" className="gap-2" asChild>
             <Link
-              to="/events/$eventId/settings"
+              to="/events/$eventId/manage/settings"
               params={{ eventId }}
               search={{ tab: 'files' }}
             >
@@ -885,6 +877,8 @@ function EventDevicePanel({
   return mode === 'settings' ? (
     content
   ) : (
-    <MainPageLayout t={t}>{content}</MainPageLayout>
+    <EventManageLayout eventId={eventId} active="devices">
+      {content}
+    </EventManageLayout>
   );
 }

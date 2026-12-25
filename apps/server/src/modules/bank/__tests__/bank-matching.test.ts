@@ -1,3 +1,4 @@
+import { ownedEventWhere } from '../../organizer/ownership.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ConflictError, NotFoundError, ValidationError } from '../../../exceptions/index.js';
@@ -82,11 +83,14 @@ function mockDb({
       aggregate: vi.fn().mockResolvedValue({ _sum: { amount: received } }),
       create: vi.fn(async ({ data }) => ({ ...data, id: 'receipt-1' })),
     },
-    user: { findUnique: vi.fn().mockResolvedValue({ bankPushStatuses: null }) },
-    event: {
-      findUnique: vi
+    user: {
+      findUnique: vi.fn().mockResolvedValue({ bankPushStatuses: null }),
+      findMany: vi
         .fn()
-        .mockResolvedValue({ name: 'Race', authorId: 7, author: { deletedAt: null } }),
+        .mockResolvedValue([{ id: 7, email: 'owner@example.test', firstname: 'Owner' }]),
+    },
+    event: {
+      findUnique: vi.fn().mockResolvedValue({ name: 'Race' }),
     },
     userNotification: { createMany: vi.fn().mockResolvedValue({ count: 1 }) },
     bankPaymentNotification: { createMany: vi.fn().mockResolvedValue({ count: 1 }) },
@@ -176,11 +180,14 @@ describe('bank transaction ingestion', () => {
     expect(db.entry.findMany.mock.calls[0]![0].where).toEqual({
       paymentReference: '8200012345',
       status: { notIn: ['CANCELLED', 'REJECTED'] },
-      event: { authorId: 7 },
+      event: { AND: [ownedEventWhere(7)] },
     });
     db = mockDb();
     await ingest({ ...item, source: 'SIMULATED' }, { ...connection, mode: 'TEST' });
-    expect(db.entry.findMany.mock.calls[0]![0].where.event).toEqual({ authorId: 7, demo: true });
+    expect(db.entry.findMany.mock.calls[0]![0].where.event).toEqual({
+      AND: [ownedEventWhere(7)],
+      demo: true,
+    });
   });
 
   it('ignores items outside the prefix or before the effective day', async () => {
@@ -323,7 +330,7 @@ describe('rematching after order changes', () => {
   it('settles an unmatched transaction once the order is the only candidate', async () => {
     db.entry.findUnique.mockResolvedValue({
       paymentReference: '8200012345',
-      event: { authorId: 7, demo: false },
+      event: { members: [{ userId: 7 }], demo: false },
     });
     db.bankTransaction.findMany.mockResolvedValue([row]);
     await rematchEntryBankTransactions(db as never, 'entry-1');
@@ -344,7 +351,7 @@ describe('rematching after order changes', () => {
   it('does nothing for events without an owner', async () => {
     db.entry.findUnique.mockResolvedValue({
       paymentReference: '8200012345',
-      event: { authorId: null, demo: false },
+      event: { members: [], demo: false },
     });
     await rematchEntryBankTransactions(db as never, 'entry-1');
     expect(db.bankTransaction.findMany).not.toHaveBeenCalled();
@@ -402,7 +409,7 @@ describe('payment push outbox', () => {
   it('queues MATCHED when a rematch settles an earlier unmatched transaction', async () => {
     db.entry.findUnique.mockResolvedValue({
       paymentReference: '8200012345',
-      event: { authorId: 7, demo: false },
+      event: { members: [{ userId: 7 }], demo: false },
     });
     db.bankTransaction.findMany.mockResolvedValue([
       {

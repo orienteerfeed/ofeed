@@ -64,5 +64,26 @@
   },
   "Theme": {
     "Toggle": "Växla tema"
+  },
+  "Connectivity": {
+    "Label": "Anslutningsstatus",
+    "Synced": "Synkroniserad",
+    "Pending": "Väntar på synkronisering",
+    "Synchronizing": "Synkroniserar…",
+    "SyncFailed": "Synkroniseringen misslyckades, försöker igen",
+    "Offline": "Offline – ändringar sparas på den här enheten",
+    "CloudUnavailable": "OFeed går inte att nå – ändringar sparas på den här enheten",
+    "Degraded": "OFeed svarar med fel",
+    "EdgeConnected": "Ansluten till den lokala tävlingsservern",
+    "Conflicts": "Konflikter kräver ett beslut",
+    "AuthExpired": "Logga in igen för att synkronisera",
+    "StorageFailure": "Kan inte spara på den här enheten",
+    "RetryNow": "Försök nu",
+    "PendingCount_one": "{{count}} ändring väntar",
+    "PendingCount_other": "{{count}} ändringar väntar",
+    "ConflictCount_one": "{{count}} konflikt",
+    "ConflictCount_other": "{{count}} konflikter",
+    "RejectedCount_one": "{{count}} avvisad",
+    "RejectedCount_other": "{{count}} avvisade"
   }
 }

@@ -8,7 +8,7 @@ function createPrismaMock({
   events = {},
 }: {
   users?: Record<number, { role: 'USER' | 'ADMIN' } | null>;
-  events?: Record<string, { authorId: number | null } | null>;
+  events?: Record<string, { ownerId: number | null; createdById?: number | null } | null>;
 }) {
   return {
     user: {
@@ -27,15 +27,14 @@ function createPrismaMock({
             return event;
           }
 
-          return Object.keys(select).reduce<{ authorId: number | null } & Record<string, unknown>>(
-            (acc, key) => {
-              if (select[key as keyof Prisma.EventSelect]) {
-                acc[key] = event[key as keyof typeof event] ?? null;
-              }
-              return acc;
-            },
-            { authorId: event.authorId },
-          );
+          const base: Record<string, unknown> = {
+            members: event.ownerId === null ? [] : [{ userId: event.ownerId }],
+            createdById: event.createdById ?? null,
+          };
+          for (const key of Object.keys(select)) {
+            if (select[key as keyof Prisma.EventSelect] && !(key in base)) base[key] = null;
+          }
+          return base;
         },
       ),
     },
@@ -88,7 +87,7 @@ describe('authz helpers', () => {
         3: { role: 'USER' },
       },
       events: {
-        'evt-1': { authorId: 3 },
+        'evt-1': { ownerId: 3 },
       },
     });
 
@@ -115,7 +114,7 @@ describe('authz helpers', () => {
         4: { role: 'ADMIN' },
       },
       events: {
-        'evt-2': { authorId: 99 },
+        'evt-2': { ownerId: 99 },
       },
     });
 
@@ -136,13 +135,13 @@ describe('authz helpers', () => {
     });
   });
 
-  it('preserves original event authorId when admin accesses an event they do not own', async () => {
+  it('preserves the current owner when admin accesses an event they do not own', async () => {
     const prisma = createPrismaMock({
       users: {
         4: { role: 'ADMIN' },
       },
       events: {
-        'evt-2': { authorId: 99 },
+        'evt-2': { ownerId: 99 },
       },
     });
 
@@ -156,7 +155,7 @@ describe('authz helpers', () => {
       'evt-2',
     );
 
-    expect(result.event.authorId).toBe(99);
+    expect(result.event.members).toEqual([{ userId: 99 }]);
     expect(result.userId).toBe(4);
   });
 
@@ -166,7 +165,7 @@ describe('authz helpers', () => {
         5: { role: 'USER' },
       },
       events: {
-        'evt-3': { authorId: 12 },
+        'evt-3': { ownerId: 12 },
       },
     });
 
@@ -192,7 +191,7 @@ describe('authz helpers', () => {
         6: { role: 'ADMIN' },
       },
       events: {
-        'evt-4': { authorId: 16 },
+        'evt-4': { ownerId: 16 },
       },
     });
 
@@ -218,7 +217,7 @@ describe('authz helpers', () => {
         7: { role: 'USER' },
       },
       events: {
-        'evt-5': { authorId: 7 },
+        'evt-5': { ownerId: 7 },
       },
     });
 
@@ -238,5 +237,27 @@ describe('authz helpers', () => {
       isEventOwner: true,
       isAdmin: false,
     });
+  });
+});
+
+describe('historical creator grants no access (ADR 0034)', () => {
+  it('rejects the creator of an event owned by someone else', async () => {
+    const prisma = createPrismaMock({
+      users: { 5: { role: 'USER' } },
+      events: { 'evt-x': { ownerId: 8, createdById: 5 } },
+    });
+    await expect(
+      ensureEventOwnerOrAdmin(prisma, { isAuthenticated: true, type: 'jwt', userId: 5 }, 'evt-x'),
+    ).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  it('rejects the creator of an event without an owner', async () => {
+    const prisma = createPrismaMock({
+      users: { 5: { role: 'USER' } },
+      events: { 'evt-y': { ownerId: null, createdById: 5 } },
+    });
+    await expect(
+      ensureEventOwner(prisma, { isAuthenticated: true, type: 'jwt', userId: 5 }, 'evt-y'),
+    ).rejects.toMatchObject({ statusCode: 403 });
   });
 });

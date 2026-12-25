@@ -6,6 +6,7 @@ import {
   type EntryAvailabilityClass,
   type EventEntryAvailability,
   type RegistrationLookupItem,
+  requiresStartTime,
 } from '@repo/shared';
 import { useForm, useStore } from '@tanstack/react-form';
 import { useNavigate } from '@tanstack/react-router';
@@ -259,7 +260,7 @@ export function EntryFormDialog({
               )
             : null,
         },
-        { exclusiveStartSlot: entryClass.startMode === 'StartList' }
+        { exclusiveStartSlot: requiresStartTime(entryClass) }
       );
 
       if (!added) {
@@ -440,7 +441,8 @@ export function EntryFormDialog({
 
   useEffect(() => {
     if (
-      entryClass?.startMode === 'StartList' &&
+      entryClass &&
+      requiresStartTime(entryClass) &&
       selectedStartTime &&
       isStartSlotInCart(cartItems, {
         eventId,
@@ -459,7 +461,7 @@ export function EntryFormDialog({
   const slotOptions = entryClass.slots
     .filter(
       slot =>
-        entryClass.startMode !== 'StartList' ||
+        !requiresStartTime(entryClass) ||
         !isStartSlotInCart(cartItems, {
           eventId,
           classId: entryClass.id,
@@ -667,7 +669,7 @@ export function EntryFormDialog({
                     </Alert>
                   )}
                 </div>
-                {entryClass.startMode === 'StartList' && (
+                {requiresStartTime(entryClass) && (
                   <Field
                     form={form}
                     {...{

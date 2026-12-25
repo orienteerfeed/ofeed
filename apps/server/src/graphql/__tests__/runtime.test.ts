@@ -158,7 +158,7 @@ describe('GraphQL runtime execution', () => {
     };
     context.prisma = {
       entry: { findUnique: vi.fn().mockResolvedValue({ eventId: 'event-1' }) },
-      event: { findUnique: vi.fn().mockResolvedValue({ authorId: 7 }) },
+      event: { findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }] }) },
       user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
       $transaction: vi.fn(async (callback) => callback(tx)),
     } as unknown as GraphQLContext['prisma'];

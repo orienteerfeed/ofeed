@@ -66,7 +66,8 @@ describe.skipIf(!settings.url)('competitor favorites on disposable MariaDB', () 
         date: at(0),
         sportId,
         currencyId: initial.currencyId,
-        authorId: ownerId,
+        createdById: ownerId,
+        members: { create: { userId: ownerId, roles: { create: { role: 'OWNER' } } } },
         published: true,
         externalSource: source,
         defaultStartMode: 'FreeStart',
@@ -133,7 +134,8 @@ describe.skipIf(!settings.url)('competitor favorites on disposable MariaDB', () 
           date: at(0),
           timezone: 'UTC',
           published: true,
-          authorId: ownerId,
+          createdById: ownerId,
+          members: { create: { userId: ownerId, roles: { create: { role: 'OWNER' } } } },
           sportId,
           currencyId: currency.id,
           defaultStartMode: 'FreeStart',
@@ -452,7 +454,7 @@ describe.skipIf(!settings.url)('competitor favorites on disposable MariaDB', () 
         id: eventId,
         date: at(0),
         timezone: 'UTC',
-        authorId: ownerId,
+        auditUserId: ownerId,
       });
     await write();
     const first = await messages();

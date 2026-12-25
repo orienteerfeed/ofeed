@@ -2,6 +2,7 @@ import { parse } from 'csv-parse/sync';
 
 import type { AppPrismaClient } from '../../db/prisma-client.js';
 import { NotFoundError, ValidationError } from '../../exceptions/index.js';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { requireEventOwnerOrAdmin, type AuthzAuthContext } from '../../utils/authz.js';
 
 export type EventRentalCard = {
@@ -47,7 +48,7 @@ function validateCardNumber(value: number): number {
 }
 
 export async function loadLockedCardNumbers(
-  prisma: AppPrismaClient,
+  prisma: AppPrismaClient | Prisma.TransactionClient,
   eventId: string,
 ): Promise<Set<number>> {
   const [competitorRows, entryItemRows] = await Promise.all([

@@ -134,6 +134,9 @@ function createAppLogger() {
           base,
           redact: [
             'accessToken',
+            'apiKey',
+            '*.apiKey',
+            '*.*.apiKey',
             'refreshToken',
             '*.accessToken',
             '*.refreshToken',
@@ -158,6 +161,9 @@ function createAppLogger() {
           base,
           redact: [
             'accessToken',
+            'apiKey',
+            '*.apiKey',
+            '*.*.apiKey',
             'refreshToken',
             '*.accessToken',
             '*.refreshToken',

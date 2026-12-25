@@ -20,6 +20,18 @@ async function openEvent(
   ).toBeVisible();
 }
 
+// Management access follows the current OWNER membership, not the creator.
+const ownerAccess = {
+  MyEventAccess: {
+    myEventAccess: {
+      eventId: eventDetailId,
+      organizationId: null,
+      roles: ['OWNER'],
+      permissions: ['event.read'],
+    },
+  },
+};
+
 const header = (page: Page) => page.locator('[data-event-header]');
 
 test.describe('Event detail header (1440 px)', () => {
@@ -53,9 +65,9 @@ test.describe('Event detail header (1440 px)', () => {
     await expect(
       actions.getByRole('button', { name: 'Upozornění' })
     ).toBeVisible();
-    await expect(actions.getByRole('button', { name: 'Report' })).toHaveCount(
-      0
-    );
+    await expect(
+      actions.getByRole('link', { name: 'Správa akce' })
+    ).toHaveCount(0);
     await expect(
       page.getByRole('button', { name: 'Otevřít nabídku' })
     ).toBeHidden();
@@ -94,12 +106,35 @@ test.describe('Event detail header (1440 px)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('event owner sees the management actions', async ({ page }) => {
-    await openEvent(page, { signedIn: true });
+  test('event owner sees one link to the event management', async ({
+    page,
+  }) => {
+    await openEvent(page, { signedIn: true, graphql: ownerAccess });
     const actions = page.getByRole('group', { name: 'Ovládání akce' });
-    for (const name of ['Report', 'Přehledy', 'Přihlášky', 'Nastavení']) {
-      await expect(actions.getByRole('button', { name })).toBeVisible();
-    }
+    await expect(
+      actions.getByRole('link', { name: 'Správa akce' })
+    ).toHaveAttribute('href', `/events/${eventDetailId}/manage`);
+  });
+
+  test('the creator without a current role gets no management link', async ({
+    page,
+  }) => {
+    await openEvent(page, {
+      signedIn: true,
+      graphql: {
+        MyEventAccess: {
+          myEventAccess: {
+            eventId: eventDetailId,
+            organizationId: null,
+            roles: [],
+            permissions: [],
+          },
+        },
+      },
+    });
+    await expect(page.getByRole('link', { name: 'Správa akce' })).toHaveCount(
+      0
+    );
   });
 
   test('ORIS badge is hidden without an ORIS source', async ({ page }) => {
@@ -134,7 +169,7 @@ test.describe('Event detail header (390 px)', () => {
   test.use({ viewport: mobile, hasTouch: true });
 
   test('keeps a single overflow menu and translated tabs', async ({ page }) => {
-    await openEvent(page, { signedIn: true });
+    await openEvent(page, { signedIn: true, graphql: ownerAccess });
     await expect(
       page.getByRole('group', { name: 'Ovládání akce' })
     ).toBeHidden();
@@ -147,9 +182,9 @@ test.describe('Event detail header (390 px)', () => {
 
     await page.getByRole('button', { name: 'Otevřít nabídku' }).tap();
     const menu = page.getByRole('menu');
-    for (const name of ['Report', 'Přehledy', 'Přihlášky', 'Nastavení']) {
-      await expect(menu.getByRole('menuitem', { name })).toBeVisible();
-    }
+    await expect(
+      menu.getByRole('menuitem', { name: 'Správa akce' })
+    ).toBeVisible();
     await expect(menu.getByRole('button', { name: 'Zvuk' })).toBeVisible();
   });
 

@@ -46,7 +46,6 @@ export type ExternalEventPreview = {
   coefRanking?: number;
   discipline?: EventDiscipline;
   published?: boolean;
-  hundredthPrecision?: boolean;
   currency?: string;
 };
 
@@ -601,7 +600,7 @@ function extractCandidates(payload: unknown): InternalCandidate[] {
 }
 
 export function buildOrisUrl(
-  method: 'getEventList' | 'getEvent' | 'getEventResults',
+  method: 'getEventList' | 'getEvent' | 'getEventResults' | 'getEventEntries',
   params: Record<string, string>,
 ): string {
   const url = new URL(ORIS_API_BASE_URL);
@@ -1159,7 +1158,6 @@ export async function loadExternalEventPreview(
       resolveImportedEventDiscipline(body.provider, selected.disciplineRaw) ??
       (selected.relay ? 'RELAY' : undefined),
     published: false,
-    hundredthPrecision: false,
     currency: selected.currencyRaw?.toUpperCase(),
   };
 }

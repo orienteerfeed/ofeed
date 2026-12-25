@@ -53,7 +53,7 @@ export type EventPaymentMethodSettings = {
   paymentCapabilities: EventPaymentCapabilities;
 };
 
-type PublicPaymentMethodEvent = PaymentCapabilityEvent;
+export type PublicPaymentMethodEvent = PaymentCapabilityEvent;
 
 const DEFAULT_PAYMENT_METHODS: EventPaymentMethodConfiguration[] = [
   {

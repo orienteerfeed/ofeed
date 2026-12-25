@@ -99,10 +99,14 @@ vi.mock('@tanstack/react-router', () => ({
     </a>
   ),
 }));
-vi.mock('@/templates/MainPageLayout', () => ({
-  MainPageLayout: ({ children }: { children: ReactNode }) => (
-    <main>{children}</main>
-  ),
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: ReactNode;
+  }) => <main data-section={active}>{children}</main>,
 }));
 vi.mock('recharts', () => {
   const Container = ({ children }: { children?: ReactNode }) => (
@@ -174,9 +178,6 @@ describe('device insight', () => {
       screen.queryByRole('button', { name: 'Start YAROC reception' })
     ).not.toBeInTheDocument();
     expect(screen.getByText('Manage devices')).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Insights' }).querySelector('svg')
-    ).not.toBeNull();
   });
   it('shows MeOS import state, received bytes and processing duration', () => {
     state.devices = [

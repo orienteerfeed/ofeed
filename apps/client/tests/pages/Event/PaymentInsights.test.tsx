@@ -54,15 +54,14 @@ vi.mock('@tanstack/react-router', () => ({
     </a>
   ),
 }));
-vi.mock('@/templates/MainPageLayout', () => ({
-  MainPageLayout: ({ children }: { children: React.ReactNode }) => (
-    <main>{children}</main>
-  ),
-}));
-vi.mock('@/components/molecules', () => ({
-  BackLink: ({ to, children }: { to: string; children: React.ReactNode }) => (
-    <a href={to}>{children}</a>
-  ),
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: React.ReactNode;
+  }) => <main data-section={active}>{children}</main>,
 }));
 vi.mock('@/utils', () => ({ toast: vi.fn() }));
 
@@ -110,12 +109,12 @@ describe('event insights UI', () => {
         .getAllByRole('link', { name: 'Open insight' })
         .map(link => link.getAttribute('href'))
     ).toEqual([
-      '/events/race/insights/devices',
-      '/events/race/insights/punches',
-      '/events/race/insights/anomalies',
-      '/events/race/insights/cards',
-      '/events/race/insights/entries',
-      '/events/race/insights/payments',
+      '/events/race/manage/insights/devices',
+      '/events/race/manage/insights/punches',
+      '/events/race/manage/insights/anomalies',
+      '/events/race/manage/insights/cards',
+      '/events/race/manage/insights/entries',
+      '/events/race/manage/insights/payments',
     ]);
   });
   it('paginates receipt rows while totals cover every page, and filters by contact', () => {

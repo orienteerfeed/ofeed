@@ -4,7 +4,6 @@ import { Download, Printer, RefreshCw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/atoms';
-import { BackLink } from '@/components/molecules';
 import { AppPagination } from '@/components/organisms/AppPagination';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,9 +17,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useEvent } from '@/hooks/useEvent';
-import PATHNAMES from '@/lib/paths/pathnames';
 import { PRINT_FONT_FAMILY, PRINT_PALETTE } from '@/lib/print-palette';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { toast } from '@/utils';
 import { formatEntryFee } from '../Entries/EntryClassCard';
 import {
@@ -51,7 +49,9 @@ const escapeHtml = (value: string | number) =>
   );
 
 export function EventPaymentInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/insights/payments' });
+  const { eventId } = useParams({
+    from: '/events/$eventId/manage/insights/payments',
+  });
   const { t, i18n } = useTranslation();
   const { event, loading: eventLoading, error: eventError } = useEvent(eventId);
   const payments = usePaymentInsights(eventId);
@@ -192,11 +192,8 @@ export function EventPaymentInsightPage() {
   };
 
   return (
-    <MainPageLayout t={t}>
-      <section className="container mx-auto space-y-6 px-4 py-6">
-        <BackLink to={PATHNAMES.eventInsights(eventId).url}>
-          {t('Pages.Insights.Title')}
-        </BackLink>
+    <EventManageLayout eventId={eventId} active="payments">
+      <section className="space-y-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-ink">
@@ -422,6 +419,6 @@ export function EventPaymentInsightPage() {
           )
         )}
       </section>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

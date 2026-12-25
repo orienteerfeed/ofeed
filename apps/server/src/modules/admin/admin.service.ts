@@ -1,3 +1,4 @@
+import { settleAccountEvents } from '../user/account-event-ownership.js';
 import {
   adminUserMutationResultSchema,
   adminDashboardSchema,
@@ -128,7 +129,7 @@ function mapEventListItem(event: {
   published: boolean;
   ranking: boolean;
   createdAt: Date;
-  author: {
+  createdBy: {
     firstname: string;
     lastname: string;
   } | null;
@@ -141,7 +142,8 @@ function mapEventListItem(event: {
     discipline: event.discipline,
     published: event.published,
     ranking: event.ranking,
-    authorName: event.author ? `${event.author.firstname} ${event.author.lastname}` : null,
+    // Historical creator, not the current owner (ADR 0034); the field name is a legacy contract.
+    authorName: event.createdBy ? `${event.createdBy.firstname} ${event.createdBy.lastname}` : null,
     createdAt: event.createdAt,
   };
 }
@@ -260,7 +262,7 @@ export async function getAdminDashboard(prisma, referenceDate = new Date()) {
         published: true,
         ranking: true,
         createdAt: true,
-        author: {
+        createdBy: {
           select: {
             firstname: true,
             lastname: true,
@@ -298,11 +300,21 @@ export async function getAdminDashboard(prisma, referenceDate = new Date()) {
   });
 }
 
-export async function getAdminUsers(
-  prisma,
-  params: any = {},
-) {
-  const { page = 1, limit = 25, name, email, organisation, role, active, emailVerified, createdFrom, createdTo, sortBy = 'createdAt', sortDirection = 'desc' } = params;
+export async function getAdminUsers(prisma, params: any = {}) {
+  const {
+    page = 1,
+    limit = 25,
+    name,
+    email,
+    organisation,
+    role,
+    active,
+    emailVerified,
+    createdFrom,
+    createdTo,
+    sortBy = 'createdAt',
+    sortDirection = 'desc',
+  } = params;
   const skip = (page - 1) * limit;
   const where = {
     ...(name ? { OR: [{ firstname: { contains: name } }, { lastname: { contains: name } }] } : {}),
@@ -310,10 +322,27 @@ export async function getAdminUsers(
     ...(organisation ? { organisation: { contains: organisation } } : {}),
     ...(role?.length ? { role: { in: role } } : {}),
     ...(active?.length && active.length < 2 ? { active: active[0] } : {}),
-    ...(emailVerified?.length && emailVerified.length < 2 ? { emailVerifiedAt: emailVerified[0] ? { not: null } : null } : {}),
-    ...((createdFrom || createdTo) ? { createdAt: { ...(createdFrom ? { gte: createdFrom } : {}), ...(createdTo ? { lte: createdTo } : {}) } } : {}),
+    ...(emailVerified?.length && emailVerified.length < 2
+      ? { emailVerifiedAt: emailVerified[0] ? { not: null } : null }
+      : {}),
+    ...(createdFrom || createdTo
+      ? {
+          createdAt: {
+            ...(createdFrom ? { gte: createdFrom } : {}),
+            ...(createdTo ? { lte: createdTo } : {}),
+          },
+        }
+      : {}),
   };
-  const sortable: Record<string, string> = { name: 'lastname', email: 'email', emailVerified: 'emailVerifiedAt', role: 'role', active: 'active', organisation: 'organisation', createdAt: 'createdAt' };
+  const sortable: Record<string, string> = {
+    name: 'lastname',
+    email: 'email',
+    emailVerified: 'emailVerifiedAt',
+    role: 'role',
+    active: 'active',
+    organisation: 'organisation',
+    createdAt: 'createdAt',
+  };
   const orderBy = { [sortable[sortBy] ?? 'createdAt']: sortDirection === 'asc' ? 'asc' : 'desc' };
 
   const [total, users] = await Promise.all([
@@ -470,9 +499,12 @@ export async function deleteAdminUser(
     await tx.protocol.deleteMany({
       where: { authorId: params.targetUserId },
     });
-    await tx.event.updateMany({
-      where: { authorId: params.targetUserId },
-      data: { authorId: null },
+    // Events owned by the account lose their owner (never reassigned to a
+    // guessed account); the creator reference is nulled by the FK (ADR 0034).
+    await settleAccountEvents(tx, {
+      userId: params.targetUserId,
+      actorId: params.adminUserId,
+      deleteEvents: false,
     });
     // PasswordResetToken rows are also removed via the userId foreign key's
     // ON DELETE CASCADE, but delete them explicitly for clarity/safety.
@@ -537,23 +569,52 @@ export async function requestAdminUserEmailVerification(
   });
 }
 
-export async function getAdminEvents(
-  prisma,
-  params: any = {},
-) {
-  const { page = 1, limit = 25, authorId, name, organizer, authorName, discipline, published, ranking, dateFrom, dateTo, sortBy = 'date', sortDirection = 'desc' } = params;
+export async function getAdminEvents(prisma, params: any = {}) {
+  const {
+    page = 1,
+    limit = 25,
+    authorId,
+    name,
+    organizer,
+    authorName,
+    discipline,
+    published,
+    ranking,
+    dateFrom,
+    dateTo,
+    sortBy = 'date',
+    sortDirection = 'desc',
+  } = params;
   const skip = (page - 1) * limit;
   const where = {
-    ...(authorId ? { authorId } : {}),
+    // `authorId` stays the public filter name; it matches the historical creator.
+    ...(authorId ? { createdById: authorId } : {}),
     ...(name ? { name: { contains: name } } : {}),
     ...(organizer ? { organizer: { contains: organizer } } : {}),
-    ...(authorName ? { author: { is: { OR: [{ firstname: { contains: authorName } }, { lastname: { contains: authorName } }] } } } : {}),
+    ...(authorName
+      ? {
+          createdBy: {
+            is: {
+              OR: [{ firstname: { contains: authorName } }, { lastname: { contains: authorName } }],
+            },
+          },
+        }
+      : {}),
     ...(discipline?.length ? { discipline: { in: discipline } } : {}),
     ...(published?.length && published.length < 2 ? { published: published[0] } : {}),
     ...(ranking?.length && ranking.length < 2 ? { ranking: ranking[0] } : {}),
-    ...((dateFrom || dateTo) ? { date: { ...(dateFrom ? { gte: dateFrom } : {}), ...(dateTo ? { lte: dateTo } : {}) } } : {}),
+    ...(dateFrom || dateTo
+      ? { date: { ...(dateFrom ? { gte: dateFrom } : {}), ...(dateTo ? { lte: dateTo } : {}) } }
+      : {}),
   };
-  const sortable: Record<string, string> = { name: 'name', date: 'date', organizer: 'organizer', discipline: 'discipline', published: 'published', ranking: 'ranking' };
+  const sortable: Record<string, string> = {
+    name: 'name',
+    date: 'date',
+    organizer: 'organizer',
+    discipline: 'discipline',
+    published: 'published',
+    ranking: 'ranking',
+  };
   const orderBy = { [sortable[sortBy] ?? 'date']: sortDirection === 'asc' ? 'asc' : 'desc' };
 
   const [total, events] = await Promise.all([
@@ -572,7 +633,7 @@ export async function getAdminEvents(
         published: true,
         ranking: true,
         createdAt: true,
-        author: {
+        createdBy: {
           select: {
             firstname: true,
             lastname: true,

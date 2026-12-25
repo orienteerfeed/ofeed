@@ -20,6 +20,7 @@ vi.mock('../../../utils/context.js', async () => {
     default: createPrismaClient(settings.url ?? 'mysql://root@127.0.0.1:13381/ofeed_payment_test'),
   };
 });
+import { grantTestOwnership } from '../../../test-utils/ownership.js';
 import client from '../../../utils/context.js';
 import { listEntryPayments, recordEntryPayment } from '../entry-payment.service.js';
 import {
@@ -87,6 +88,7 @@ describe.skipIf(!settings.url)('entry payments on disposable MariaDB', () => {
         firstname: 'Test',
         lastname: 'Operator',
         password: 'not-a-real-credential',
+        active: true,
       },
     });
     userId = user.id;
@@ -103,7 +105,8 @@ describe.skipIf(!settings.url)('entry payments on disposable MariaDB', () => {
       data: {
         name: 'Payment integration fixture',
         date: new Date('2026-10-25T09:00:00Z'),
-        authorId: userId,
+        createdById: userId,
+        members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
         sportId,
         currencyId,
         defaultStartMode: 'FreeStart',
@@ -324,9 +327,10 @@ describe.skipIf(!settings.url)('entry payments on disposable MariaDB', () => {
     await markNotificationsRead(client, auth, firstPage.notifications[0].id);
     await markNotificationsRead(client, auth, firstPage.notifications[0].id);
     expect((await listNotifications(client, auth, {})).unreadCount).toBe(0);
-    await client.event.update({ where: { id: eventId }, data: { authorId: null } });
+    // Without current ownership the history is no longer visible, whoever created the event.
+    await client.eventMember.deleteMany({ where: { eventId, userId } });
     expect((await listNotifications(client, auth, {})).notifications).toEqual([]);
-    await client.event.update({ where: { id: eventId }, data: { authorId: userId } });
+    await grantTestOwnership(client, eventId, userId);
     await client.userNotification.updateMany({
       where: { eventId },
       data: { createdAt: new Date(Date.now() - 91 * 86_400_000) },

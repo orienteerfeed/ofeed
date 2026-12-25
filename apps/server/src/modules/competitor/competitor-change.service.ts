@@ -68,3 +68,25 @@ export async function publishUpdatedCompetitorsById(
     }
   }
 }
+
+/**
+ * Publishes changed competitors and the result lists of their classes
+ * (`competitorUpdated` and `competitorsByClassUpdated`), e.g. after a readout.
+ */
+export async function publishCompetitorResultChanges(
+  eventId: string,
+  competitorIds: Iterable<number>,
+  onError?: (id: number, error: unknown) => void,
+): Promise<void> {
+  const ids = [...new Set(competitorIds)];
+  if (ids.length === 0) return;
+  await publishUpdatedCompetitorsById(eventId, ids, onError);
+  const rows = await prisma.competitor.findMany({
+    where: { id: { in: ids }, class: { eventId } },
+    select: { classId: true },
+  });
+  await publishUpdatedClasses(
+    rows.map((row) => row.classId),
+    onError,
+  );
+}

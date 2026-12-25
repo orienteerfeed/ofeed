@@ -21,7 +21,7 @@ const { graphql } = createRequire(require.resolve('@pothos/core'))(
 const auth = { isAuthenticated: true, type: 'jwt', userId: 7 } as const;
 function stub() {
   const db = {
-    event: { findUnique: vi.fn().mockResolvedValue({ id: 'event', authorId: 7 }) },
+    event: { findUnique: vi.fn().mockResolvedValue({ id: 'event', members: [{ userId: 7 }] }) },
     user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
     promoCode: {
       findUnique: vi.fn(),
@@ -118,7 +118,7 @@ describe('promo services', () => {
   });
   it('denies management to another organizer', async () => {
     const db = stub();
-    db.event.findUnique.mockResolvedValue({ id: 'event', authorId: 8 });
+    db.event.findUnique.mockResolvedValue({ id: 'event', members: [{ userId: 8 }] });
     await expect(listPromoCodes(db as never, auth as never, 'event')).rejects.toThrow();
     await expect(
       createPromoCode(db as never, auth as never, 'event', { code: 'SUMMER', discountPercent: 20 }),

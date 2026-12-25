@@ -64,5 +64,32 @@
   },
   "Theme": {
     "Toggle": "Přepnout barevný režim"
+  },
+  "Connectivity": {
+    "Label": "Stav připojení",
+    "Synced": "Synchronizováno",
+    "Pending": "Čeká na synchronizaci",
+    "Synchronizing": "Synchronizuji…",
+    "SyncFailed": "Synchronizace selhala, zkusím to znovu",
+    "Offline": "Offline – změny se ukládají v tomto zařízení",
+    "CloudUnavailable": "OFeed je nedostupný – změny se ukládají v tomto zařízení",
+    "Degraded": "OFeed odpovídá s chybami",
+    "EdgeConnected": "Připojeno k lokálnímu serveru závodu",
+    "Conflicts": "Konflikty čekají na rozhodnutí",
+    "AuthExpired": "Pro synchronizaci se znovu přihlaste",
+    "StorageFailure": "Do tohoto zařízení nelze ukládat",
+    "RetryNow": "Zkusit hned",
+    "PendingCount_one": "{{count}} změna čeká",
+    "PendingCount_few": "{{count}} změny čekají",
+    "PendingCount_many": "{{count}} změny čeká",
+    "PendingCount_other": "{{count}} změn čeká",
+    "ConflictCount_one": "{{count}} konflikt",
+    "ConflictCount_few": "{{count}} konflikty",
+    "ConflictCount_many": "{{count}} konfliktu",
+    "ConflictCount_other": "{{count}} konfliktů",
+    "RejectedCount_one": "{{count}} zamítnutá",
+    "RejectedCount_few": "{{count}} zamítnuté",
+    "RejectedCount_many": "{{count}} zamítnuté",
+    "RejectedCount_other": "{{count}} zamítnutých"
   }
 }

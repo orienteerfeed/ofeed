@@ -77,7 +77,7 @@ const link = new ApolloLink(
             defaultStartMode: null,
             relay: false,
             published: false,
-            authorId: 1,
+            createdById: 1,
             classes: [],
             user: null,
             statusSummary: null,

@@ -14,7 +14,7 @@ function createPrismaMock() {
       findUnique: vi.fn().mockResolvedValue({ role: 'USER' }),
     },
     event: {
-      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', authorId: 7 }),
+      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', members: [{ userId: 7 }] }),
     },
     class: {
       findUnique: vi.fn().mockResolvedValue({
@@ -132,6 +132,31 @@ describe('updateClassForGraphQL', () => {
     });
   });
 
+  it('stores a trimmed start name and clears a blank one', async () => {
+    const prisma = createPrismaMock();
+
+    await updateClassForGraphQL(prisma as never, auth, { classId: 42, startName: '  Start B ' });
+    expect(prisma.class.update).toHaveBeenLastCalledWith({
+      where: { id: 42 },
+      data: { startName: 'Start B' },
+    });
+
+    await updateClassForGraphQL(prisma as never, auth, { classId: 42, startName: '   ' });
+    expect(prisma.class.update).toHaveBeenLastCalledWith({
+      where: { id: 42 },
+      data: { startName: null },
+    });
+  });
+
+  it('rejects a start name longer than the column', async () => {
+    const prisma = createPrismaMock();
+
+    await expect(
+      updateClassForGraphQL(prisma as never, auth, { classId: 42, startName: 'x'.repeat(192) }),
+    ).rejects.toThrow();
+    expect(prisma.class.update).not.toHaveBeenCalled();
+  });
+
   it('rejects minAge greater than maxAge before database access', async () => {
     const prisma = createPrismaMock();
 
@@ -226,7 +251,7 @@ describe('loadClassDefinitionsFromExternalSystemForGraphQL', () => {
           { id: 2, externalId: '102', name: 'D21' },
         ],
       })
-      .mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+      .mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     vi.stubGlobal(
       'fetch',
@@ -298,7 +323,7 @@ describe('loadClassDefinitionsFromExternalSystemForGraphQL', () => {
         externalEventId: '8835',
         classes: [{ id: 1, externalId: null, name: 'H21' }],
       })
-      .mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+      .mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     vi.stubGlobal(
       'fetch',
@@ -348,7 +373,7 @@ describe('loadClassDefinitionsFromExternalSystemForGraphQL', () => {
         externalEventId: '8835',
         classes: [{ id: 1, externalId: 'quickevent-10', name: 'D10F' }],
       })
-      .mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+      .mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     vi.stubGlobal(
       'fetch',
@@ -403,7 +428,7 @@ describe('loadClassDefinitionsFromExternalSystemForGraphQL', () => {
         externalEventId: '8835',
         classes: [{ id: 1, externalId: 'quickevent-hdr', name: 'HDR' }],
       })
-      .mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+      .mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     vi.stubGlobal(
       'fetch',
@@ -461,7 +486,7 @@ describe('loadClassDefinitionsFromExternalSystemForGraphQL', () => {
           { id: 2, externalId: 'quickevent-d35', name: 'D35' },
         ],
       })
-      .mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+      .mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     vi.stubGlobal(
       'fetch',
@@ -529,7 +554,7 @@ describe('loadClassDefinitionsFromExternalSystemForGraphQL', () => {
         externalEventId: null,
         classes: [{ id: 1, externalId: '101', name: 'H21' }],
       })
-      .mockResolvedValueOnce({ id: 'event-1', authorId: 7 });
+      .mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 7 }] });
 
     await expect(
       loadClassDefinitionsFromExternalSystemForGraphQL(prisma as never, auth, 'event-1'),

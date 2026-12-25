@@ -22,7 +22,9 @@ test.describe('Authentication', () => {
     await expect(auth.getPasswordField()).toBeVisible();
   });
 
-  test('forgot password link is visible after email filled', async ({ page }) => {
+  test('forgot password link is visible after email filled', async ({
+    page,
+  }) => {
     await mockApi(page, { language: 'en' });
     const auth = new AuthPage(page);
     await auth.gotoSignIn();
@@ -31,7 +33,9 @@ test.describe('Authentication', () => {
     await expect(auth.getForgotPasswordLink()).toBeVisible();
   });
 
-  test('sign in button enables after correcting an invalid email', async ({ page }) => {
+  test('sign in button enables after correcting an invalid email', async ({
+    page,
+  }) => {
     await mockApi(page, { language: 'en' });
     const auth = new AuthPage(page);
     await auth.gotoSignIn();
@@ -51,7 +55,9 @@ test.describe('Authentication', () => {
     await expect(auth.getSignUpLink()).toBeVisible();
   });
 
-  test('forgot password page shows success state after submission', async ({ page }) => {
+  test('forgot password page shows success state after submission', async ({
+    page,
+  }) => {
     await mockApi(page, {
       language: 'en',
       graphql: {

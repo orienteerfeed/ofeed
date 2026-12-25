@@ -20,7 +20,7 @@ import {
   signupUser,
 } from '../auth/auth.service.js';
 import { generateJwtTokenForLink } from '../../utils/jwtToken.js';
-import { deleteAllEventData } from '../event/event.service.js';
+import { settleAccountEvents } from './account-event-ownership.js';
 import { getEventStatusSummary } from '../event/event.status.service.js';
 import type {
   ChangeCurrentUserPasswordInput,
@@ -31,6 +31,7 @@ import type {
   UpdateUserCardInput,
   UserInput,
 } from './user.schema.js';
+import { ownedEventWhere } from '../organizer/ownership.js';
 
 export type UserFindUniqueSelection = Omit<Prisma.UserFindUniqueArgs, 'where'>;
 export type EventFindManySelection = Omit<Prisma.EventFindManyArgs, 'where'>;
@@ -137,7 +138,7 @@ export function findMyEvents(
 
   return db.event.findMany({
     ...query,
-    where: { authorId: userId },
+    where: ownedEventWhere(userId),
   });
 }
 
@@ -635,17 +636,12 @@ export async function anonymizeCurrentUserAccount(
 
     await tx.userCard.deleteMany({ where: { userId } });
 
-    if (input.deleteEvents) {
-      const eventIds = (
-        await tx.event.findMany({ where: { authorId: userId }, select: { id: true } })
-      ).map((e) => e.id);
-
-      for (const eventId of eventIds) {
-        await deleteAllEventData(eventId, tx);
-      }
-
-      await tx.event.deleteMany({ where: { id: { in: eventIds } } });
-    }
+    // Events are settled by current ownership, not historical authorship (ADR 0034).
+    await settleAccountEvents(tx, {
+      userId,
+      actorId: userId,
+      deleteEvents: Boolean(input.deleteEvents),
+    });
 
     await tx.user.update({
       where: { id: userId },
@@ -668,7 +664,7 @@ export async function anonymizeCurrentUserAccount(
 
 export async function listMyEvents(userId: number | string) {
   const events = await prisma.event.findMany({
-    where: { authorId: userId as number },
+    where: ownedEventWhere(userId as number),
     select: {
       id: true,
       name: true,

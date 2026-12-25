@@ -240,16 +240,16 @@ export const EventSearchDialog = ({
         <div className="flex-1 space-y-3 overflow-y-auto px-6 pb-6">
           {searchQuery.length > 0 ? (
             loading ? (
-                <div className="py-8 text-center text-muted-foreground">
-                  <div className="flex items-center justify-center gap-3">
-                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                    <span className="text-sm">
-                      {t('Molecules.EventSearchDialog.Searching')}
-                    </span>
-                  </div>
+              <div className="py-8 text-center text-muted-foreground">
+                <div className="flex items-center justify-center gap-3">
+                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                  <span className="text-sm">
+                    {t('Molecules.EventSearchDialog.Searching')}
+                  </span>
                 </div>
-              ) : displayEvents.length > 0 ? (
-                displayEvents.map((event: Event) => (
+              </div>
+            ) : displayEvents.length > 0 ? (
+              displayEvents.map((event: Event) => (
                 <button
                   key={event.id}
                   onClick={() => handleEventClick(event.id)}

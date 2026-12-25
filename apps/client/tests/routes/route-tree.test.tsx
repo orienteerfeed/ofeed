@@ -30,6 +30,7 @@ const mocks = vi.hoisted(() => {
     requireAuth: vi.fn(async () => ({ user: { id: 1 } })),
     requireAdminOrForbidden: vi.fn(async () => ({ user: { id: 1 } })),
     requireEventAccess: vi.fn(async () => ({ session: {}, event: {} })),
+    requireEventStaffAccess: vi.fn(async () => ({ session: {}, event: {} })),
     requireEventAccessOrForbidden: vi.fn(async () => ({
       session: {},
       event: {},
@@ -43,6 +44,7 @@ vi.mock('@/lib/guards', () => ({
   requireAdmin: vi.fn(),
   requireAdminOrForbidden: mocks.requireAdminOrForbidden,
   requireEventAccess: mocks.requireEventAccess,
+  requireEventStaffAccess: mocks.requireEventStaffAccess,
   requireEventAccessOrForbidden: mocks.requireEventAccessOrForbidden,
 }));
 vi.mock('@/providers', () => ({
@@ -53,6 +55,10 @@ vi.mock('@/providers', () => ({
 vi.mock('@/pages', () => {
   const names = [
     'AboutPage',
+    'AcceptInvitationPage',
+    'CreateOrganizationPage',
+    'OrganizationDetailPage',
+    'OrganizerWorkspacePage',
     'AdminCzechRankingPage',
     'AdminDashboardPage',
     'AdminEventsPage',
@@ -100,6 +106,9 @@ vi.mock('@/pages/Event/Insights/EventCardInsightPage', () => ({
 vi.mock('@/pages/Event/Insights/EventDeviceInsightPage', () => ({
   EventDeviceInsightPage: mocks.page('EventDeviceInsightPage'),
 }));
+vi.mock('@/pages/Event/Insights/EventRadioPunchesPage', () => ({
+  EventRadioPunchesPage: mocks.page('EventRadioPunchesPage'),
+}));
 vi.mock('@/pages/Event/Insights/EventEntryInsightPage', () => ({
   EventEntryInsightPage: mocks.page('EventEntryInsightPage'),
 }));
@@ -137,6 +146,7 @@ afterEach(() => {
   mocks.requireAuth.mockReset().mockImplementation(allow);
   mocks.requireAdminOrForbidden.mockReset().mockImplementation(allow);
   mocks.requireEventAccess.mockClear();
+  mocks.requireEventStaffAccess.mockClear();
   mocks.requireEventAccessOrForbidden.mockClear();
   vi.restoreAllMocks();
 });
@@ -175,12 +185,13 @@ describe('route tree', () => {
     ['/auth/forgot-password', 'ForgotPasswordPage'],
     ['/auth/reset-password/tok', 'ResetPasswordPage'],
     ['/auth/verify-email/tok', 'VerifyEmailPage'],
-    ['/events/e1/insights/cards', 'EventCardInsightPage'],
-    ['/events/e1/insights/devices', 'EventDeviceInsightPage'],
-    ['/events/e1/insights/anomalies', 'EventAnomalyInsightPage'],
-    ['/events/e1/insights/entries', 'EventEntryInsightPage'],
-    ['/events/e1/insights/payments', 'EventPaymentInsightPage'],
-    ['/events/e1/insights', 'EventInsightsPage'],
+    ['/events/e1/manage/insights/cards', 'EventCardInsightPage'],
+    ['/events/e1/manage/insights/devices', 'EventDeviceInsightPage'],
+    ['/events/e1/manage/insights/punches', 'EventRadioPunchesPage'],
+    ['/events/e1/manage/insights/anomalies', 'EventAnomalyInsightPage'],
+    ['/events/e1/manage/insights/entries', 'EventEntryInsightPage'],
+    ['/events/e1/manage/insights/payments', 'EventPaymentInsightPage'],
+    ['/events/e1/manage/insights', 'EventInsightsPage'],
   ])('renders %s with %s inside the app providers', async (path, name) => {
     await visit(path);
     expect((await renderedPage()).name).toBe(name);
@@ -213,8 +224,67 @@ describe('route tree', () => {
     expect(mocks.requireAdminOrForbidden).toHaveBeenCalled();
   });
 
+  it('redirects the former radio punches URL into event management', async () => {
+    const router = await visit('/events/e1/insights/punches?card=123#newest');
+    expect((await renderedPage()).name).toBe('EventRadioPunchesPage');
+    expect(router.state.location.pathname).toBe(
+      '/events/e1/manage/insights/punches'
+    );
+    expect(router.state.location.searchStr).toBe('?card=123');
+    expect(router.state.location.hash).toBe('newest');
+  });
+
+  it('guards radio punches through the event management insights route', async () => {
+    await visit('/events/e1/manage/insights/punches');
+    expect((await renderedPage()).name).toBe('EventRadioPunchesPage');
+    expect(mocks.requireEventStaffAccess).toHaveBeenCalled();
+    expect(mocks.requireEventAccess).toHaveBeenCalled();
+  });
+
+  it('opens event settings to the event team via the staff guard', async () => {
+    await visit('/events/e1/manage/settings');
+    expect((await renderedPage()).name).toBe('EventSettingsPage');
+    expect(mocks.requireEventStaffAccess).toHaveBeenCalledWith({
+      location: expect.objectContaining({
+        pathname: '/events/e1/manage/settings',
+      }),
+      params: expect.objectContaining({ eventId: 'e1' }),
+    });
+    expect(mocks.requireEventAccess).not.toHaveBeenCalled();
+  });
+
   it.each([
-    ['/events/e1/settings', 'EventSettingsPage'],
+    ['/organizer', 'OrganizerWorkspacePage', null],
+    ['/organizer/organizations/new', 'CreateOrganizationPage', null],
+    [
+      '/organizer/organizations/o1?tab=members',
+      'OrganizationDetailPage',
+      { organizationId: 'o1', tab: 'members' },
+    ],
+    [
+      '/organizer/organizations/o1?tab=bogus',
+      'OrganizationDetailPage',
+      { organizationId: 'o1', tab: 'details' },
+    ],
+    [
+      '/organizer/invitations/organization/tok',
+      'AcceptInvitationPage',
+      { kind: 'organization', token: 'tok' },
+    ],
+    [
+      '/organizer/invitations/event/tok',
+      'AcceptInvitationPage',
+      { kind: 'event', token: 'tok' },
+    ],
+  ])('requires sign-in for organizer route %s', async (path, name, props) => {
+    await visit(path);
+    const page = await renderedPage();
+    expect(page.name).toBe(name);
+    if (props) expect(page.props).toEqual(props);
+    expect(mocks.requireAuth).toHaveBeenCalled();
+  });
+
+  it.each([
     ['/events/e1/entries', 'EventEntriesManagePage'],
     ['/events/e1/entries/n1', 'EventEntryOrderDetailPage'],
     ['/events/e1/entries/n1/edit', 'EventEntryOrderEditPage'],
@@ -234,7 +304,7 @@ describe('route tree', () => {
   });
 
   it('guards the event report without redirecting', async () => {
-    await visit('/events/e1/report');
+    await visit('/events/e1/manage/report');
     expect((await renderedPage()).name).toBe('EventReportPage');
     expect(mocks.requireEventAccessOrForbidden).toHaveBeenCalledWith({
       params: expect.objectContaining({ eventId: 'e1' }),

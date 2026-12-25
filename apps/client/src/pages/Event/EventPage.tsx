@@ -2,9 +2,6 @@ import { Link, notFound, useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import {
   ArrowLeft,
-  ChartNoAxesCombined,
-  ClipboardList,
-  FileText,
   Loader2,
   MonitorUp,
   MoreHorizontal,
@@ -22,8 +19,8 @@ import {
   DropdownMenuTrigger,
 } from '../../components/ui/dropdown-menu';
 import { config } from '../../config';
-import { useAuth } from '../../hooks/useAuth';
 import { useEvent } from '../../hooks/useEvent';
+import { useEventManageViewer } from '../../hooks/useEventManageViewer';
 import {
   formatDateWithDay,
   formatStoredUtcTimeForTimezone,
@@ -136,28 +133,15 @@ function EventPageContent({
   showFavorites,
 }: Omit<EventPageProps, 'eventId'> & { event: Event }) {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   // Favorites live in the results tab; `view=favorites` and the legacy
   // `tab=favorites` open it there.
   const openFavorites = !!showFavorites || tab === 'favorites';
   const activeTab = openFavorites ? 'results' : tab;
 
-  const { user, isAuthenticated, isAdmin } = useAuth();
-  const hasEventOwnerAccess =
-    isAuthenticated && user && (user.id === event.authorId || isAdmin());
+  const viewer = useEventManageViewer(event.id);
+  const canManage = viewer.owner || viewer.can('event.read');
+  const manage = PATHNAMES.eventManage(event.id);
 
-  const handleSettingsClick = () => {
-    navigate(PATHNAMES.eventSettings(event.id));
-  };
-  const handleReportClick = () => {
-    navigate(PATHNAMES.eventReport(event.id));
-  };
-  const handleInsightsClick = () => {
-    navigate(PATHNAMES.eventInsights(event.id));
-  };
-  const handleEntriesClick = () => {
-    navigate(PATHNAMES.eventEntries(event.id));
-  };
   const boardEventUrl = buildBoardEventUrl(event.id);
   const handleBoardClick = () => {
     if (!boardEventUrl) {
@@ -256,45 +240,18 @@ function EventPageContent({
                 {t('Pages.Event.Detail.OpenBoard')}
               </Button>
             )}
-            {hasEventOwnerAccess && (
-              <>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleReportClick}
-                  className={actionButtonClass}
-                >
-                  <FileText aria-hidden="true" />
-                  {t('Pages.Event.Detail.Report')}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleInsightsClick}
-                  className={actionButtonClass}
-                >
-                  <ChartNoAxesCombined aria-hidden="true" />
-                  {t('Pages.Insights.Title')}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleEntriesClick}
-                  className={actionButtonClass}
-                >
-                  <ClipboardList aria-hidden="true" />
-                  {t('Pages.Event.Detail.EntriesManage')}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleSettingsClick}
-                  className={actionButtonClass}
-                >
+            {canManage && (
+              <Button
+                variant="outline"
+                size="sm"
+                className={actionButtonClass}
+                asChild
+              >
+                <Link to={manage.to} params={manage.params}>
                   <Settings aria-hidden="true" />
-                  {t('Settings', { ns: 'common' })}
-                </Button>
-              </>
+                  {t('Pages.Manage.Title')}
+                </Link>
+              </Button>
             )}
           </div>
           <div className="inline-flex shrink-0 sm:hidden">
@@ -316,37 +273,20 @@ function EventPageContent({
                 <div className="flex px-2 py-1.5">
                   <NotificationControlPanel />
                 </div>
-                {(boardEventUrl || hasEventOwnerAccess) && (
-                  <DropdownMenuSeparator />
-                )}
+                {(boardEventUrl || canManage) && <DropdownMenuSeparator />}
                 {boardEventUrl && (
                   <DropdownMenuItem onSelect={handleBoardClick}>
                     <MonitorUp aria-hidden="true" className="h-4 w-4" />
                     {t('Pages.Event.Detail.OpenBoard')}
                   </DropdownMenuItem>
                 )}
-                {hasEventOwnerAccess && (
-                  <>
-                    <DropdownMenuItem onSelect={handleReportClick}>
-                      <FileText aria-hidden="true" className="h-4 w-4" />
-                      {t('Pages.Event.Detail.Report')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={handleInsightsClick}>
-                      <ChartNoAxesCombined
-                        aria-hidden="true"
-                        className="h-4 w-4"
-                      />
-                      {t('Pages.Insights.Title')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={handleEntriesClick}>
-                      <ClipboardList aria-hidden="true" className="h-4 w-4" />
-                      {t('Pages.Event.Detail.EntriesManage')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={handleSettingsClick}>
+                {canManage && (
+                  <DropdownMenuItem asChild>
+                    <Link to={manage.to} params={manage.params}>
                       <Settings aria-hidden="true" className="h-4 w-4" />
-                      {t('Settings', { ns: 'common' })}
-                    </DropdownMenuItem>
-                  </>
+                      {t('Pages.Manage.Title')}
+                    </Link>
+                  </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
             </DropdownMenu>

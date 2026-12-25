@@ -3,30 +3,14 @@ import type { TFunction } from 'i18next';
 import { forwardRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-type MutationOptions = {
-  onCompleted: () => void;
-  onError: (error: Error) => void;
-};
-
 const mocks = vi.hoisted(() => ({
   toast: vi.fn(),
-  create: vi.fn(),
-  remove: vi.fn(),
-  options: [] as MutationOptions[],
-  loading: false,
 }));
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 vi.mock('@/utils', () => ({ toast: mocks.toast }));
-vi.mock('@apollo/client/react', () => ({
-  useMutation: (_doc: unknown, options: MutationOptions) => {
-    mocks.options.push(options);
-    const isCreate = mocks.options.length % 2 === 1;
-    return [isCreate ? mocks.create : mocks.remove, { loading: mocks.loading }];
-  },
-}));
 vi.mock('@/assets/icons', () => ({
   ConnectorIcon: () => <svg aria-hidden />,
   OChecklistIcon: () => <svg aria-hidden />,
@@ -53,8 +37,6 @@ function renderCard(
       eventDate="4. 12. 2026"
       apiEventsEndpoint="https://api.example/rest/v1/events"
       apiBaseUrl="https://api.example"
-      meosEventBindings={[]}
-      onMeosBindingChanged={vi.fn().mockResolvedValue(undefined)}
       {...props}
     />
   );
@@ -70,8 +52,6 @@ const writeText = vi.fn();
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.options = [];
-  mocks.loading = false;
   HTMLCanvasElement.prototype.toDataURL = vi.fn(
     () => 'data:image/png;base64,AAAA'
   );
@@ -190,126 +170,13 @@ describe('EventIntegrationsCard', () => {
     });
   });
 
-  it('shows QuickEvent credentials with labelled copy and visibility buttons', () => {
+  it('leaves QuickEvent and MeOS to the Data source tab', () => {
     renderCard();
-    openTab('QuickEvent');
-
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.CopyApiBaseUrl',
-      })
-    );
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.CopyEventId',
-      })
-    );
-    expect(writeText).toHaveBeenCalledWith('race');
-
-    const input = screen.getByDisplayValue('secret');
-    expect(input).toHaveAttribute('type', 'password');
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.ShowPassword',
-      })
-    );
-    expect(input).toHaveAttribute('type', 'text');
+    expect(screen.queryByRole('tab', { name: 'QuickEvent' })).toBeNull();
+    expect(screen.queryByRole('tab', { name: 'MeOS' })).toBeNull();
     expect(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.HidePassword',
-      })
+      screen.getByRole('tab', { name: 'O Checklist' })
     ).toBeInTheDocument();
-
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Pages.Event.Password.Copy' })
-    );
-    expect(writeText).toHaveBeenCalledWith('secret');
-
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.Tabs.QuickEvent.CopyLink',
-      })
-    );
-    expect(writeText).toHaveBeenCalledWith(
-      expect.stringContaining('app=quickevent')
-    );
-  });
-
-  it('creates a MeOS binding and reports the outcome', () => {
-    const onMeosBindingChanged = vi.fn().mockResolvedValue(undefined);
-    renderCard({ onMeosBindingChanged });
-    openTab('MeOS');
-
-    expect(
-      screen.getByText('Pages.Event.Integration.Card.Tabs.MeOS.NoBinding')
-    ).toBeInTheDocument();
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.Tabs.MeOS.CreateBindingButton',
-      })
-    );
-    expect(mocks.create).toHaveBeenCalledWith({
-      variables: { eventId: 'race' },
-    });
-
-    const createOptions = mocks.options.at(-2) as MutationOptions;
-    createOptions.onCompleted();
-    expect(onMeosBindingChanged).toHaveBeenCalled();
-    createOptions.onError(new Error('fail'));
-    expect(mocks.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ description: 'fail', variant: 'error' })
-    );
-  });
-
-  it('lists MeOS bindings with endpoints and deletes one', () => {
-    const onMeosBindingChanged = vi.fn().mockResolvedValue(undefined);
-    renderCard({ meosEventBindings: [{ id: 42 }], onMeosBindingChanged });
-    openTab('MeOS');
-
-    expect(screen.getByText('42')).toBeInTheDocument();
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.Tabs.MeOS.MopUrl',
-      })
-    );
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.Tabs.MeOS.MipUrl',
-      })
-    );
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('/mop'));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('/mip'));
-
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.Tabs.MeOS.CompetitionId',
-      })
-    );
-    expect(writeText).toHaveBeenCalledWith('42');
-
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.ShowPassword',
-      })
-    );
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Pages.Event.Password.Copy' })
-    );
-
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'Pages.Event.Integration.Card.Tabs.MeOS.DeleteBinding',
-      })
-    );
-    expect(mocks.remove).toHaveBeenCalledWith({ variables: { id: 42 } });
-
-    const deleteOptions = mocks.options.at(-1) as MutationOptions;
-    deleteOptions.onCompleted();
-    expect(onMeosBindingChanged).toHaveBeenCalled();
-    deleteOptions.onError(new Error('nope'));
-    expect(mocks.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ description: 'nope' })
-    );
   });
 
   it('shares the SI Droid Connector panel actions', () => {

@@ -1,4 +1,6 @@
-import { idempotentCreate } from '../idempotency/create-idempotency.js';
+import { grantEventOwnership } from '../organizer/ownership.js';
+import { idempotentCreate, idempotentEventCreate } from '../idempotency/create-idempotency.js';
+import { applyEventDataSource } from '../organizer/event-data-source.service.js';
 import path from 'path';
 import { z } from '@hono/zod-openapi';
 import type { Context, Handler } from 'hono';
@@ -92,6 +94,7 @@ import {
   setChangelogProcessing,
 } from '../changelog/changelog.service.js';
 import { entryOrderParamsSchema, updateEntryOrderStatusBodySchema } from '../entry/entry.schema.js';
+import { assertTimingPrecisionAllowed } from '../organizer/event-timing.service.js';
 import {
   listEventEntryOrders,
   processEntryOrder,
@@ -670,6 +673,15 @@ export function registerSecureEventRoutes(router) {
    *      - Events
    *    security:
    *      - bearerAuth: []  # Require user login with Bearer token
+   *    parameters:
+   *      - in: header
+   *        name: Idempotency-Key
+   *        required: false
+   *        schema:
+   *          type: string
+   *          minLength: 1
+   *          maxLength: 255
+   *        description: "1–255 visible ASCII characters, scoped by user. A retry with the same key and body within 24 hours returns the stored response instead of creating a second event; the same key with another body is 409."
    *    requestBody:
    *      required: true
    *      content:
@@ -748,17 +760,25 @@ export function registerSecureEventRoutes(router) {
    *                enum: [StartList, MassStart, PursuitStart, WaveStart, FreeStart]
    *                description: Optional default start mode for the event.
    *                example: StartList
-   *              hundredthPrecision:
-   *                type: boolean
-   *                description: "Indicates whether the event timing should be recorded with hundredth-of-a-second precision."
-   *                example: true
+   *              timingPrecision:
+   *                type: string
+   *                enum: [SECONDS, TENTHS, HUNDREDTHS]
+   *                description: "Official time precision. The event ruleset may restrict it (CZ OB: SECONDS only)."
+   *                example: SECONDS
+   *              dataSource:
+   *                type: string
+   *                enum: [OFEED, ORIS, QUICKEVENT, MEOS, IOF_XML]
+   *                description: "Optional system of record (ADR 0022), set in the same transaction as the event and audited. ORIS needs externalSource ORIS with externalEventId. Omitted: the event stays unconfigured as before. Updates ignore it; use the GraphQL mutation setEventDataSource."
+   *                example: QUICKEVENT
    *    responses:
    *      200:
    *        description: Event created successfully
    *      401:
    *        description: Not authenticated (missing or invalid Bearer token)
+   *      409:
+   *        description: Idempotency-Key reused with a different request body
    *      422:
-   *        description: Validation Error
+   *        description: "Validation Error (including an unknown dataSource, ORIS without an ORIS link, or a malformed Idempotency-Key)"
    *      500:
    *        description: Internal Server Error
    *    securitySchemes:
@@ -769,7 +789,7 @@ export function registerSecureEventRoutes(router) {
    */
   router.post(
     '/',
-    routeWithValidation({ bodySchema: eventBodySchema }, async ({ req, res }) => {
+    routeWithValidation({ bodySchema: eventBodySchema }, async ({ c, req, res }) => {
       // Destructure the body object to create variables
       const {
         name,
@@ -786,7 +806,7 @@ export function registerSecureEventRoutes(router) {
         discipline,
         eventFormat,
         defaultStartMode,
-        hundredthPrecision,
+        timingPrecision,
         published,
         sportId,
         externalSource,
@@ -800,11 +820,18 @@ export function registerSecureEventRoutes(router) {
         splitPublicationMode,
         splitPublicationAt,
         resultsOfficialManuallySetAt,
+        dataSource,
       } = req.body;
 
       const userId = getNumericJwtUserId(req);
       if (!userId) {
         return res.status(401).json(errorResponse('Unauthorized', res.statusCode));
+      }
+
+      // The body is parsed against eventWriteSchema; refuse it before any write.
+      const errors = getValidationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(422).json(validationResponse(errors.array()));
       }
 
       //TODO: Check user permissions
@@ -833,72 +860,108 @@ export function registerSecureEventRoutes(router) {
           resolvedCurrencyId = currencyRecord.id;
         }
 
-        const createdEvent = await appPrisma.event.create({
-          data: {
-            name,
-            date: eventDateTime,
-            timezone,
-            organizer,
-            location,
-            latitude,
-            longitude,
-            countryId: countryCode,
-            ranking,
-            coefRanking,
-            discipline,
-            ...(typeof eventFormat !== 'undefined' ? { eventFormat } : {}),
-            ...(typeof defaultStartMode !== 'undefined' ? { defaultStartMode } : {}),
-            hundredthPrecision,
-            published,
-            sportId,
-            externalSource,
-            externalEventId,
-            entriesOpenAt: parsedEntriesOpenAt,
-            entriesCloseAt: parsedEntriesCloseAt,
-            ...(typeof resolvedCurrencyId !== 'undefined'
-              ? { currencyId: resolvedCurrencyId }
-              : {}),
-            ...(typeof vatPayer !== 'undefined' ? { vatPayer } : {}),
-            ...(typeof vatRate !== 'undefined' ? { vatRate } : {}),
-            ...(typeof lateEntryFeePercent !== 'undefined' ? { lateEntryFeePercent } : {}),
-            ...(typeof splitPublicationMode !== 'undefined'
-              ? {
-                  splitPublicationMode,
-                  splitPublicationAt:
-                    splitPublicationMode === 'SCHEDULED' ? parsedSplitPublicationAt : null,
-                }
-              : {}),
-            resultsOfficialManuallySetAt: externalSource
-              ? null
-              : parsedResultsOfficialManuallySetAt,
-            authorId: userId,
-          },
-        });
-
-        await syncExternalResultsStateForEvent({
-          eventId: createdEvent.id,
-          externalSource,
-          externalEventId,
-          reset: false,
-        });
-
-        return res.status(200).json(
-          successResponse(
-            'OK',
-            {
+        // The event, its data source (ADR 0022) and the stored response of an
+        // Idempotency-Key commit together: a retry never creates a second event.
+        const response = await idempotentEventCreate(
+          c,
+          appPrisma,
+          { userId, body: req.body },
+          async (tx) => {
+            const createdEvent = await tx.event.create({
               data: {
-                ...createdEvent,
-                relay: isRelayDiscipline(createdEvent.discipline),
-                date: serializeEventDateForResponse(createdEvent.date),
-                zeroTime: normalizeUtcTimeString(createdEvent.date),
+                name,
+                date: eventDateTime,
+                timezone,
+                organizer,
+                location,
+                latitude,
+                longitude,
+                countryId: countryCode,
+                ranking,
+                coefRanking,
+                discipline,
+                ...(typeof eventFormat !== 'undefined' ? { eventFormat } : {}),
+                ...(typeof defaultStartMode !== 'undefined' ? { defaultStartMode } : {}),
+                ...(typeof timingPrecision !== 'undefined' ? { timingPrecision } : {}),
+                published,
+                sportId,
+                externalSource,
+                externalEventId,
+                entriesOpenAt: parsedEntriesOpenAt,
+                entriesCloseAt: parsedEntriesCloseAt,
+                ...(typeof resolvedCurrencyId !== 'undefined'
+                  ? { currencyId: resolvedCurrencyId }
+                  : {}),
+                ...(typeof vatPayer !== 'undefined' ? { vatPayer } : {}),
+                ...(typeof vatRate !== 'undefined' ? { vatRate } : {}),
+                ...(typeof lateEntryFeePercent !== 'undefined' ? { lateEntryFeePercent } : {}),
+                ...(typeof splitPublicationMode !== 'undefined'
+                  ? {
+                      splitPublicationMode,
+                      splitPublicationAt:
+                        splitPublicationMode === 'SCHEDULED' ? parsedSplitPublicationAt : null,
+                    }
+                  : {}),
+                resultsOfficialManuallySetAt: externalSource
+                  ? null
+                  : parsedResultsOfficialManuallySetAt,
+                createdById: userId,
               },
-            },
-            res.statusCode,
-          ),
+            });
+            // The owner membership commits atomically with the event (ADR 0034).
+            await grantEventOwnership(tx, { eventId: createdEvent.id, userId });
+
+            if (dataSource !== undefined) {
+              // A new event holds no imported data, so only the ORIS link can refuse it.
+              await applyEventDataSource(
+                tx,
+                { userId, organizationId: null },
+                createdEvent.id,
+                dataSource,
+              );
+            }
+            return {
+              eventId: createdEvent.id,
+              response: res.status(200).json(
+                successResponse(
+                  'OK',
+                  {
+                    data: {
+                      ...createdEvent,
+                      dataSource: dataSource ?? null,
+                      relay: isRelayDiscipline(createdEvent.discipline),
+                      date: serializeEventDateForResponse(createdEvent.date),
+                      zeroTime: normalizeUtcTimeString(createdEvent.date),
+                    },
+                  },
+                  res.statusCode,
+                ),
+              ),
+            };
+          },
         );
+
+        // After the commit; idempotent, so a replay may run it again.
+        if (response.ok) {
+          const created = (await response.clone().json()) as {
+            results?: { data?: { id?: string } };
+          };
+          const createdId = created.results?.data?.id;
+          if (createdId) {
+            await syncExternalResultsStateForEvent({
+              eventId: createdId,
+              externalSource,
+              externalEventId,
+              reset: false,
+            });
+          }
+        }
+        return response;
       } catch (error) {
         if (error instanceof ValidationError) {
           return res.status(422).json(validationResponse(error.message, res.statusCode));
+        } else if (error instanceof ConflictError) {
+          return res.status(409).json(errorResponse(error.message, 409, error.errorCode));
         } else if (error instanceof AuthenticationError) {
           return res.status(401).json(errorResponse(error.message, res.statusCode));
         }
@@ -1336,10 +1399,11 @@ export function registerSecureEventRoutes(router) {
    *                enum: [StartList, MassStart, PursuitStart, WaveStart, FreeStart]
    *                description: Optional default start mode for the event.
    *                example: StartList
-   *              hundredthPrecision:
-   *                type: boolean
-   *                description: "Indicates whether the event timing should be recorded with hundredth-of-a-second precision."
-   *                example: true
+   *              timingPrecision:
+   *                type: string
+   *                enum: [SECONDS, TENTHS, HUNDREDTHS]
+   *                description: "Official time precision. The event ruleset may restrict it (CZ OB: SECONDS only)."
+   *                example: SECONDS
    *    responses:
    *      200:
    *        description: Event updated successfully
@@ -1379,7 +1443,7 @@ export function registerSecureEventRoutes(router) {
           discipline,
           eventFormat,
           defaultStartMode,
-          hundredthPrecision,
+          timingPrecision,
           published,
           sportId,
           externalSource,
@@ -1438,8 +1502,13 @@ export function registerSecureEventRoutes(router) {
             select: {
               externalSource: true,
               externalEventId: true,
+              rulesetId: true,
+              rulesetVersion: true,
             },
           });
+          if (existingEvent && typeof timingPrecision !== 'undefined') {
+            assertTimingPrecisionAllowed(existingEvent, timingPrecision);
+          }
           const existingExternalEventId = existingEvent?.externalEventId?.trim() ?? null;
           const normalizedExternalEventId = externalEventId?.trim() ?? null;
           const externalLinkChanged =
@@ -1463,7 +1532,7 @@ export function registerSecureEventRoutes(router) {
               discipline,
               ...(typeof eventFormat !== 'undefined' ? { eventFormat } : {}),
               ...(typeof defaultStartMode !== 'undefined' ? { defaultStartMode } : {}),
-              hundredthPrecision,
+              ...(typeof timingPrecision !== 'undefined' ? { timingPrecision } : {}),
               published,
               sportId,
               externalSource,

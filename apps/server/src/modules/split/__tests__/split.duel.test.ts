@@ -16,12 +16,14 @@ function fixture() {
       findFirst: vi.fn().mockResolvedValue({ event: { date: new Date('2026-09-01') } }),
       findUnique: vi.fn().mockResolvedValue({
         eventId: 'race',
-        event: { authorId: 7, splitPublicationMode: 'UNRESTRICTED' },
+        event: { members: [{ userId: 7 }], splitPublicationMode: 'UNRESTRICTED' },
       }),
     },
     registration: { findMany: vi.fn().mockResolvedValue([{ registration: 'ABC1201' }]) },
     competitor: { findMany: vi.fn().mockResolvedValue([{ id: 12 }]) },
     user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
+    // Current staff holding results access may read embargoed splits.
+    event: { count: vi.fn().mockResolvedValue(1) },
   };
   return { prisma, db: prisma as unknown as AppPrismaClient };
 }
@@ -73,8 +75,9 @@ describe('profile match for the split duel', () => {
     const { prisma, db } = fixture();
     prisma.class.findUnique.mockResolvedValue({
       eventId: 'race',
-      event: { authorId: 8, splitPublicationMode: 'DISABLED' },
+      event: { splitPublicationMode: 'DISABLED' },
     });
+    prisma.event.count.mockResolvedValue(0);
     await expect(findMySplitDuelCompetitorId(db, auth, 42)).rejects.toThrow('not published');
     expect(prisma.registration.findMany).not.toHaveBeenCalled();
     expect(prisma.competitor.findMany).not.toHaveBeenCalled();

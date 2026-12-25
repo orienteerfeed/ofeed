@@ -37,7 +37,7 @@ export const ENTRY_PAYMENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
       operationId: 'listPaymentInsights',
       summary: 'List received payments with entry references and contact names',
       description:
-        'User JWT; event owner or admin. Complete read-only dataset ordered by paidAt descending, then ID ascending. Includes current entry reference and contact names. Group monetary totals by currency. No manual paid flags are included.',
+        'User JWT; event owner or admin. Complete read-only dataset ordered by paidAt descending, then ID ascending. Includes current entry reference and contact names. Group monetary totals by currency. No manual paid flags are included. A negative amount is a refund.',
       security: [{ BearerAuth: [] }],
       parameters,
       responses: { 200: response(z.array(entryPaymentInsightSchema), 200), ...errors },
@@ -78,6 +78,7 @@ export const ENTRY_PAYMENT_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
       summary: 'List payment receipts for closing',
       description:
         'User JWT; event owner or admin. All matching receipts ordered by recordedAt then ID. ' +
+        'A negative amount is a refund (ADR 0026); sums stay correct. ' +
         'since inclusively filters server recordedAt, not client paidAt, so late offline uploads appear. ' +
         'Omit since for a complete closing report. Deduplicate overlapping incremental reads by receipt ID. ' +
         'Amounts are JSON numbers; group by currency and method when calculating totals.',

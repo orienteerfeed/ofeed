@@ -1,29 +1,12 @@
-import { gql } from '@apollo/client';
 import { redirect } from '@tanstack/react-router';
 import type { UserRole } from '@/types/user';
 import { apolloClient } from '../providers/apolloClient';
+import { MY_EVENT_ACCESS, type MyEventAccessData } from './event-access';
 import { getSession, type Session } from '../stores/auth/session';
 
 type AuthSession = NonNullable<Session>; // = { user: User }
 
-interface EventAuthUsers {
-  authorId: number;
-  teamUserIds?: number[];
-}
-
-interface GetEventAuthUsersResponse {
-  event: EventAuthUsers;
-}
-
 const ADMIN_ROLE: UserRole = 'ADMIN';
-
-const GET_EVENT_AUTH_USERS = gql`
-  query GetEventAuthUsers($eventId: String!) {
-    event(id: $eventId) {
-      authorId
-    }
-  }
-`;
 
 /**
  * Which kind of restricted area a 403 refers to. `event`: organizer-only event
@@ -77,15 +60,13 @@ export async function requireEventAccess({
   location: { href: string };
 }) {
   const session = await requireAuth({ location });
-  const evt = await getEventAuthUsers(params.eventId);
   const allowed =
     session.user.role === ADMIN_ROLE ||
-    evt.authorId === session.user.id ||
-    (evt.teamUserIds ?? []).includes(session.user.id);
+    (await hasEventPermissions(params.eventId));
   if (!allowed) {
     throw new ForbiddenError('Forbidden', 'event');
   }
-  return { session, event: evt };
+  return { session };
 }
 
 export async function requireEventAccessOrForbidden({
@@ -98,40 +79,53 @@ export async function requireEventAccessOrForbidden({
     throw new ForbiddenError('Forbidden', 'event');
   }
 
-  const evt = await getEventAuthUsers(params.eventId);
   const allowed =
     session.user.role === ADMIN_ROLE ||
-    evt.authorId === session.user.id ||
-    (evt.teamUserIds ?? []).includes(session.user.id);
+    (await hasEventPermissions(params.eventId));
   if (!allowed) {
     throw new ForbiddenError('Forbidden', 'event');
   }
-  return { session, event: evt };
+  return { session };
 }
 
-// --- helper na event ---
-async function getEventAuthUsers(eventId: string): Promise<EventAuthUsers> {
+/**
+ * Event pages open to the event team (e.g. settings with the Team and Timing
+ * tabs): administrators pass directly, other users need
+ * at least one permission from `myEventAccess`. The page hides sections the
+ * user lacks; the server enforces every operation.
+ */
+export async function requireEventStaffAccess({
+  params,
+  location,
+}: {
+  params: { eventId: string };
+  location: { href: string };
+}) {
+  const session = await requireAuth({ location });
+  if (
+    session.user.role === ADMIN_ROLE ||
+    (await hasEventPermissions(params.eventId))
+  ) {
+    return { session };
+  }
+  throw new ForbiddenError('Forbidden', 'event');
+}
+
+async function hasEventPermissions(eventId: string): Promise<boolean> {
   try {
-    const result = await apolloClient.query<GetEventAuthUsersResponse>({
-      query: GET_EVENT_AUTH_USERS,
+    const result = await apolloClient.query<MyEventAccessData>({
+      query: MY_EVENT_ACCESS,
       variables: { eventId },
+      // Guards run again on every search-param change: reuse the cache, the
+      // access hooks refresh it and the server decides every operation.
       fetchPolicy: 'cache-first',
     });
-
-    if (result.error) {
-      throw new Error(result.error.message || 'GraphQL error');
-    }
-
-    if (!result.data?.event) {
-      throw new Error('Event not found');
-    }
-
-    return {
-      authorId: result.data.event.authorId,
-      teamUserIds: [],
-    };
-  } catch (error) {
-    console.error('Failed to fetch event auth users:', error);
-    throw new Error('Event fetch failed');
+    return (result.data?.myEventAccess.permissions.length ?? 0) > 0;
+  } catch (error: unknown) {
+    // Non-members get 404/403 here; treat any failure as "no access" (deny).
+    console.warn('Event access lookup failed', {
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+    return false;
   }
 }

@@ -1,3 +1,4 @@
+import { eventPermissionWhere } from '../organizer/recipients.js';
 import { GraphQLError } from 'graphql';
 
 import type { AppPrismaClient } from '../../db/prisma-client.js';
@@ -49,7 +50,7 @@ function normalizeAuthUserId(auth: ViewerAuthContext | null | undefined): number
 async function hasSplitPublicationBypass(
   prisma: AppPrismaClient,
   auth: ViewerAuthContext | null | undefined,
-  authorId: number | null,
+  eventId: string,
 ): Promise<boolean> {
   if (!auth?.isAuthenticated || auth.type !== 'jwt') {
     return false;
@@ -60,7 +61,12 @@ async function hasSplitPublicationBypass(
     return false;
   }
 
-  if (authorId !== null && authorId === userId) {
+  // Only staff who hold results access on this event today may see embargoed
+  // splits; historical authorship grants nothing (ADR 0034).
+  const staff = await prisma.event.count({
+    where: { id: eventId, ...eventPermissionWhere(userId, 'results.read') },
+  });
+  if (staff > 0) {
     return true;
   }
 
@@ -126,7 +132,6 @@ export async function getSplitPublicationStatus(
       eventId: true,
       event: {
         select: {
-          authorId: true,
           splitPublicationMode: true,
           splitPublicationAt: true,
         },
@@ -138,7 +143,7 @@ export async function getSplitPublicationStatus(
     throw new GraphQLError('Class not found.');
   }
 
-  const canBypass = await hasSplitPublicationBypass(prisma, auth, eventClass.event.authorId);
+  const canBypass = await hasSplitPublicationBypass(prisma, auth, eventClass.eventId);
 
   let publishAt = eventClass.event.splitPublicationAt ?? null;
   if (eventClass.event.splitPublicationMode === 'LAST_START') {

@@ -26,7 +26,16 @@ const params = { eventId: 'e1' };
 beforeEach(() => {
   vi.clearAllMocks();
   state.session = { user: { id: 7, role: 'USER' } };
-  state.query.mockResolvedValue({ data: { event: { authorId: 1 } } });
+  state.query.mockResolvedValue({
+    data: {
+      myEventAccess: {
+        eventId: 'e1',
+        organizationId: null,
+        roles: [],
+        permissions: [],
+      },
+    },
+  });
 });
 
 describe('ForbiddenError', () => {
@@ -60,13 +69,22 @@ describe('guards', () => {
     ).rejects.toMatchObject({ area: 'event' });
   });
 
-  it('requireEventAccess marks the event area and allows the author', async () => {
+  it('requireEventAccess marks the event area and allows a member', async () => {
     await expect(
       requireEventAccess({ params, location })
     ).rejects.toMatchObject({ area: 'event' });
-    state.session = { user: { id: 1, role: 'USER' } };
+    state.query.mockResolvedValue({
+      data: {
+        myEventAccess: {
+          eventId: 'e1',
+          organizationId: null,
+          roles: ['OWNER'],
+          permissions: ['event.read'],
+        },
+      },
+    });
     await expect(requireEventAccess({ params, location })).resolves.toEqual(
-      expect.objectContaining({ event: { authorId: 1, teamUserIds: [] } })
+      expect.objectContaining({ session: state.session })
     );
     await expect(requireEventAccessOrForbidden({ params })).resolves.toEqual(
       expect.objectContaining({ session: state.session })

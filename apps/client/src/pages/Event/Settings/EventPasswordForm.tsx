@@ -157,13 +157,15 @@ export const EventPasswordForm: React.FC<EventPasswordFormProps> = ({
             'errors' in err &&
             Array.isArray((err as { errors?: unknown }).errors)
           ) {
-            (err as { errors: ApiError[] }).errors.forEach((error: ApiError) => {
-              toast({
-                title: t('Pages.Event.Password.Toast.UpdateFailTitle'),
-                description: `${error.param || 'unknown'}: ${error.msg || 'Unknown error'}`,
-                variant: 'error',
-              });
-            });
+            (err as { errors: ApiError[] }).errors.forEach(
+              (error: ApiError) => {
+                toast({
+                  title: t('Pages.Event.Password.Toast.UpdateFailTitle'),
+                  description: `${error.param || 'unknown'}: ${error.msg || 'Unknown error'}`,
+                  variant: 'error',
+                });
+              }
+            );
           } else {
             const errorMessage =
               err && typeof err === 'object' && 'message' in err
@@ -232,13 +234,15 @@ export const EventPasswordForm: React.FC<EventPasswordFormProps> = ({
             'errors' in err &&
             Array.isArray((err as { errors?: unknown }).errors)
           ) {
-            (err as { errors: ApiError[] }).errors.forEach((error: ApiError) => {
-              toast({
-                title: t('Pages.Event.Password.Toast.RevokeFailTitle'),
-                description: `${error.param || 'unknown'}: ${error.msg || 'Unknown error'}`,
-                variant: 'error',
-              });
-            });
+            (err as { errors: ApiError[] }).errors.forEach(
+              (error: ApiError) => {
+                toast({
+                  title: t('Pages.Event.Password.Toast.RevokeFailTitle'),
+                  description: `${error.param || 'unknown'}: ${error.msg || 'Unknown error'}`,
+                  variant: 'error',
+                });
+              }
+            );
           } else {
             const errorMessage =
               err && typeof err === 'object' && 'message' in err

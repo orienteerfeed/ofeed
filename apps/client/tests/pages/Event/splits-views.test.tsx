@@ -264,7 +264,10 @@ describe('SplitChart', () => {
     view.rerender(<SplitChart competitors={[]} error="plain" />);
     expect(screen.getByRole('alert')).toHaveTextContent('plain');
     view.rerender(<SplitChart competitors={[]} />);
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    // Same titled no-data alert as the table and duel views.
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Pages.Event.Alert.EventDataNotAvailableTitle'
+    );
   });
 });
 
@@ -421,6 +424,30 @@ describe('SplitDuel', () => {
     expect(
       screen.getByText('Pages.Event.Splits.Duel.NoMatches')
     ).toBeInTheDocument();
+  });
+
+  it('offers only runners with recorded splits', () => {
+    render(
+      <SplitDuel
+        competitors={[...field.slice(0, 2), runner('9', [], { time: 600 })]}
+        classId={1}
+        active
+      />
+    );
+    expect(screen.getAllByRole('checkbox')).toHaveLength(2);
+    expect(screen.queryByText(/Runner9/)).toBeNull();
+  });
+
+  it('shows the no-data alert when nobody has splits', () => {
+    const withoutSplits = [
+      runner('1', [], { time: 600 }),
+      runner('2', [], { time: 620 }),
+    ];
+    render(<SplitDuel competitors={withoutSplits} classId={1} active />);
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Pages.Event.Alert.EventDataNotAvailableTitle'
+    );
   });
 });
 
@@ -593,7 +620,10 @@ describe('EventSplitsView and ClassIndividualSplit', () => {
       <EventSplitsView t={t} event={{ ...baseEvent, classes: [] }} />
     );
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'Pages.Event.Splits.NoClasses'
+      'Pages.Event.Alert.EventDataNotAvailableTitle'
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Pages.Event.Alert.EventDataNotAvailableMessage'
     );
     view.rerender(
       <EventSplitsView t={t} event={{ ...baseEvent, relay: true } as Event} />

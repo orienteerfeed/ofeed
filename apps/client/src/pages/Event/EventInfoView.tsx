@@ -301,7 +301,7 @@ export function EventInfoView({ event }: EventInfoViewProps) {
             {event.relay && (
               <Fact icon={Trophy} label={t('Pages.Event.Detail.Format')}>
                 <span className={cn(pillClass, 'border-line bg-surface')}>
-                  {t('Pages.Event.Detail.RelayRace')}
+                  {t('Pages.Event.Detail.RelayEvent')}
                 </span>
               </Fact>
             )}
@@ -403,7 +403,7 @@ export function EventInfoView({ event }: EventInfoViewProps) {
               {event.id}
             </dd>
           </div>
-          {event.authorId && (
+          {event.createdById && (
             <div className="flex flex-wrap gap-x-2">
               <dt className="text-ink-muted">
                 {t('Pages.Event.Detail.Author')}:

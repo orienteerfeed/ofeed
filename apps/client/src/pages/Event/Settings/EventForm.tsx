@@ -5,11 +5,7 @@ import { Field, type AnyReactFormApi } from '@/components/organisms';
 import { Input, Select } from '@/components/atoms';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import {
-  formatStoredUtcTimeForInput,
-  localTimeToUtcTimeForStorage,
-  normalizeTimeInput,
-} from '@/lib/date';
+import { formatStoredUtcTimeForInput, normalizeTimeInput } from '@/lib/date';
 import { resolveFeaturedImageUrl } from '@/lib/images';
 import { cn } from '@/lib/utils';
 import { gql } from '@apollo/client';
@@ -32,6 +28,7 @@ import {
   StartMode,
 } from '../../../types';
 import { toast } from '../../../utils/toast';
+import { buildEventPayload, type EventCreateDraft } from './event-form.submit';
 
 // GraphQL queries
 const GET_SPORTS = gql`
@@ -64,6 +61,15 @@ interface EventFormProps {
   t: TFunction;
   initialData?: Partial<EventFormData> | null;
   showExternalImportSection?: boolean;
+  /**
+   * Creation wizard: called with the validated general information instead of
+   * saving; the wizard creates the event after the data source step.
+   */
+  onContinue?: (draft: EventCreateDraft) => void;
+  /** Values to restore when the wizard returns to this step. */
+  draftValues?: EventFormValues;
+  /** Featured image chosen before the wizard returned to this step. */
+  draftImageFile?: File | null;
   renderSubmitButton?: (props: {
     isSubmitting: boolean;
     canSubmit: boolean;
@@ -102,7 +108,6 @@ type ExternalEventPreviewDraft = {
   ranking?: boolean;
   coefRanking?: number;
   published?: boolean;
-  hundredthPrecision?: boolean;
   currency?: string;
 };
 
@@ -153,7 +158,6 @@ const convertToFormValues = (
   ranking: event.ranking || false,
   coefRanking: event.coefRanking?.toString() || '',
   published: event.published || false,
-  hundredthPrecision: event.hundredthPrecision || false,
 });
 
 // ReactiveField wrapper component
@@ -193,6 +197,9 @@ export const EventForm: React.FC<EventFormProps> = ({
   t,
   initialData = null,
   showExternalImportSection = true,
+  onContinue,
+  draftValues,
+  draftImageFile = null,
   renderSubmitButton,
 }) => {
   const { i18n } = useTranslation();
@@ -211,7 +218,9 @@ export const EventForm: React.FC<EventFormProps> = ({
   const initialExternalEventId = initialData?.externalEventId ?? null;
   const apiPostRef = React.useRef(post);
 
-  const [featuredImage, setFeaturedImage] = React.useState<File | null>(null);
+  const [featuredImage, setFeaturedImage] = React.useState<File | null>(
+    draftImageFile
+  );
   const [isDraggingImage, setIsDraggingImage] = React.useState(false);
   const [persistedImageUrl, setPersistedImageUrl] = React.useState<
     string | undefined
@@ -681,27 +690,28 @@ export const EventForm: React.FC<EventFormProps> = ({
     return undefined;
   };
 
-  const defaultFormValues: EventFormValues = initialData
-    ? convertToFormValues(initialData, userTimezone)
-    : {
-        eventName: '',
-        sportId: '',
-        date: '',
-        timezone: 'Europe/Prague',
-        organizer: '',
-        location: '',
-        latitude: '',
-        longitude: '',
-        countryCode: '',
-        zeroTime: '',
-        discipline: 'OTHER',
-        defaultStartMode: 'StartList',
-        currency: 'CZK',
-        ranking: false,
-        coefRanking: '',
-        published: false,
-        hundredthPrecision: false,
-      };
+  const defaultFormValues: EventFormValues = draftValues
+    ? draftValues
+    : initialData
+      ? convertToFormValues(initialData, userTimezone)
+      : {
+          eventName: '',
+          sportId: '',
+          date: '',
+          timezone: 'Europe/Prague',
+          organizer: '',
+          location: '',
+          latitude: '',
+          longitude: '',
+          countryCode: '',
+          zeroTime: '',
+          discipline: 'OTHER',
+          defaultStartMode: 'StartList',
+          currency: 'CZK',
+          ranking: false,
+          coefRanking: '',
+          published: false,
+        };
 
   const form = useForm({
     defaultValues: defaultFormValues,
@@ -755,15 +765,18 @@ export const EventForm: React.FC<EventFormProps> = ({
         : hasSelectedExternalLink
           ? effectiveExternalEventId
           : undefined;
-      const normalizedZeroTime = localTimeToUtcTimeForStorage(
-        value.zeroTime,
-        value.date,
-        value.timezone || userTimezone
+      const payload = buildEventPayload(
+        value,
+        {
+          externalSource: externalSourcePayload,
+          externalEventId: externalEventIdPayload,
+        },
+        userTimezone
       );
       let savedEventId: string | undefined;
       let eventSaveSucceeded = false;
 
-      if (!normalizedZeroTime) {
+      if (!payload) {
         toast({
           title: t('Operations.Error', { ns: 'common' }),
           description: t(
@@ -775,35 +788,16 @@ export const EventForm: React.FC<EventFormProps> = ({
         return;
       }
 
+      if (onContinue && isCreateMode) {
+        onContinue({ values: value, payload, imageFile: featuredImage });
+        return;
+      }
+
       try {
         await request.request(url, {
           method,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: value.eventName,
-            sportId: value.sportId ? parseInt(value.sportId, 10) : undefined,
-            organizer: value.organizer,
-            date: value.date,
-            timezone: value.timezone,
-            location: value.location,
-            latitude: value.latitude ? parseFloat(value.latitude) : undefined,
-            longitude: value.longitude
-              ? parseFloat(value.longitude)
-              : undefined,
-            countryCode: value.countryCode || undefined,
-            zeroTime: normalizedZeroTime,
-            discipline: value.discipline || 'OTHER',
-            defaultStartMode: value.defaultStartMode || 'StartList',
-            currency: value.currency || undefined,
-            ranking: value.ranking,
-            coefRanking: value.coefRanking
-              ? parseFloat(value.coefRanking)
-              : undefined,
-            published: value.published,
-            hundredthPrecision: value.hundredthPrecision,
-            externalSource: externalSourcePayload,
-            externalEventId: externalEventIdPayload,
-          }),
+          body: JSON.stringify(payload),
           onSuccess: (response: unknown) => {
             eventSaveSucceeded = true;
             toast({
@@ -1000,10 +994,6 @@ export const EventForm: React.FC<EventFormProps> = ({
 
     if (typeof draft.published === 'boolean') {
       form.setFieldValue('published', draft.published);
-    }
-
-    if (typeof draft.hundredthPrecision === 'boolean') {
-      form.setFieldValue('hundredthPrecision', draft.hundredthPrecision);
     }
 
     if (draft.currency) {
@@ -1820,7 +1810,7 @@ export const EventForm: React.FC<EventFormProps> = ({
         </div>
       </div>
 
-      {/* Ranking, CoefRanking a HundredthPrecision */}
+      {/* Ranking and CoefRanking; timing precision lives in the Timing tab */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
@@ -1847,20 +1837,6 @@ export const EventForm: React.FC<EventFormProps> = ({
               placeholder={t('Pages.Event.Form.Placeholders.CoefRanking')}
               className="w-full"
             />
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <ReactiveField
-              form={form}
-              name="hundredthPrecision"
-              type="checkbox"
-              className="h-4 w-4"
-            />
-            <Label htmlFor="hundredthPrecision" className="text-sm font-medium">
-              {t('Pages.Event.Form.HundredthPrecision')}
-            </Label>
           </div>
         </div>
       </div>

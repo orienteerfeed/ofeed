@@ -64,5 +64,26 @@
   },
   "Theme": {
     "Toggle": "Toggle theme"
+  },
+  "Connectivity": {
+    "Label": "Connection status",
+    "Synced": "Synchronized",
+    "Pending": "Waiting to sync",
+    "Synchronizing": "Synchronizing…",
+    "SyncFailed": "Sync failed, will retry",
+    "Offline": "Offline – changes are saved on this device",
+    "CloudUnavailable": "OFeed unreachable – changes are saved on this device",
+    "Degraded": "OFeed responds with errors",
+    "EdgeConnected": "Connected to the local event server",
+    "Conflicts": "Conflicts need a decision",
+    "AuthExpired": "Sign in again to synchronize",
+    "StorageFailure": "Cannot save on this device",
+    "RetryNow": "Retry now",
+    "PendingCount_one": "{{count}} change waiting",
+    "PendingCount_other": "{{count}} changes waiting",
+    "ConflictCount_one": "{{count}} conflict",
+    "ConflictCount_other": "{{count}} conflicts",
+    "RejectedCount_one": "{{count}} rejected",
+    "RejectedCount_other": "{{count}} rejected"
   }
 }

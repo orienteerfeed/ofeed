@@ -21,7 +21,7 @@ function createPrismaMock() {
       findUnique: vi.fn().mockResolvedValue({ role: 'USER' }),
     },
     event: {
-      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', authorId: 7 }),
+      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', members: [{ userId: 7 }] }),
       update: vi.fn().mockResolvedValue({ id: 'event-1' }),
     },
     eventService: {
@@ -39,7 +39,7 @@ describe('event services settings', () => {
     const prisma = createPrismaMock();
     prisma.event.findUnique.mockResolvedValueOnce({
       id: 'event-1',
-      authorId: 7,
+      members: [{ userId: 7 }],
       lateEntryFeePercent: decimal(25),
     });
     prisma.event.findUnique.mockResolvedValueOnce({
@@ -272,7 +272,7 @@ describe('registration discount settings', () => {
 
   it('rejects other event owners and unauthenticated callers without writing', async () => {
     const prisma = createPrismaMock();
-    prisma.event.findUnique.mockResolvedValue({ id: 'event-1', authorId: 99 });
+    prisma.event.findUnique.mockResolvedValue({ id: 'event-1', members: [{ userId: 99 }] });
     await expect(
       updateRegistrationFeeDiscountsForGraphQL(prisma as never, auth, 'event-1', []),
     ).rejects.toThrow();

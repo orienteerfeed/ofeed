@@ -39,7 +39,8 @@ describe.skipIf(!url)('class deletion on MariaDB', () => {
               data: {
                 sportId: sport.id,
                 currencyId: currency.id,
-                authorId: user.id,
+                createdById: user.id,
+                members: { create: { userId: user.id, roles: { create: { role: 'OWNER' } } } },
                 name: 'Synthetic class deletion fixture',
                 date: new Date(),
               },

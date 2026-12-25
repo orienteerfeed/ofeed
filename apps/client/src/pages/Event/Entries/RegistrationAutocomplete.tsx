@@ -1,7 +1,7 @@
 import type { ClubListItem, RegistrationLookupItem } from '@repo/shared';
 import { useField } from '@tanstack/react-form';
 import { Loader2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { AnyReactFormApi } from '@/components/organisms';
@@ -83,12 +83,16 @@ export function RegistrationAutocomplete({
   onMatch,
 }: RegistrationAutocompleteProps) {
   const { t } = useTranslation();
+  const id = useId();
   const field = useField({ name: 'registration', form });
   const [isFocused, setIsFocused] = useState(false);
   const lastAppliedRef = useRef<string | null>(null);
 
   const value = String(field.state.value ?? '');
-  const { data, isFetching } = useRegistrationLookup({ registration: value }, isFocused);
+  const { data, isFetching } = useRegistrationLookup(
+    { registration: value },
+    isFocused
+  );
 
   useEffect(() => {
     const match = data?.length === 1 ? data[0] : undefined;
@@ -98,12 +102,14 @@ export function RegistrationAutocomplete({
     }
   }, [data, onMatch]);
 
-  const showDropdown = isFocused && value.trim().length > 0 && (isFetching || !!data);
+  const showDropdown =
+    isFocused && value.trim().length > 0 && (isFetching || !!data);
 
   return (
     <div className="relative">
       <InputWithHelper
         type="text"
+        id={id}
         name="registration"
         label={label}
         placeholder={placeholder}
@@ -158,6 +164,7 @@ interface ClubAutocompleteProps {
 /** Free-text club search backed by the server-cached ORIS club directory. */
 export function ClubAutocomplete({ form, label }: ClubAutocompleteProps) {
   const { t } = useTranslation();
+  const id = useId();
   const field = useField({ name: 'organisation', form });
   const [isFocused, setIsFocused] = useState(false);
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -165,11 +172,15 @@ export function ClubAutocomplete({ form, label }: ClubAutocompleteProps) {
   const value = String(field.state.value ?? '');
 
   useEffect(() => {
-    const id = window.setTimeout(() => setDebouncedQuery(value), CLUB_SEARCH_DEBOUNCE_MS);
+    const id = window.setTimeout(
+      () => setDebouncedQuery(value),
+      CLUB_SEARCH_DEBOUNCE_MS
+    );
     return () => window.clearTimeout(id);
   }, [value]);
 
-  const shouldSearch = isFocused && debouncedQuery.trim().length >= CLUB_SEARCH_MIN_CHARS;
+  const shouldSearch =
+    isFocused && debouncedQuery.trim().length >= CLUB_SEARCH_MIN_CHARS;
   const { data, isFetching } = useClubSearch(debouncedQuery, shouldSearch);
 
   const showDropdown = shouldSearch && (isFetching || !!data);
@@ -178,6 +189,7 @@ export function ClubAutocomplete({ form, label }: ClubAutocompleteProps) {
     <div className="relative">
       <InputWithHelper
         type="text"
+        id={id}
         name="organisation"
         label={label}
         value={value}

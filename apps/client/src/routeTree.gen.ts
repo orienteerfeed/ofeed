@@ -26,25 +26,38 @@ import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthSigninRouteImport } from './routes/auth/signin'
 import { Route as AuthSignupRouteImport } from './routes/auth/signup'
+import { Route as OrganizerIndexRouteImport } from './routes/organizer/index'
 import { Route as AdminRankingCzechRouteImport } from './routes/admin/ranking/czech'
 import { Route as AuthResetPasswordTokenRouteImport } from './routes/auth/reset-password/$token'
 import { Route as AuthSsoCallbackRouteImport } from './routes/auth/sso/callback'
 import { Route as AuthVerifyEmailTokenRouteImport } from './routes/auth/verify-email/$token'
 import { Route as EEventIdIndexRouteImport } from './routes/e/$eventId/index'
 import { Route as EventsEventIdIndexRouteImport } from './routes/events/$eventId/index'
+import { Route as EventsEventIdSplatRouteImport } from './routes/events/$eventId/$'
 import { Route as EventsEventIdEntriesRouteImport } from './routes/events/$eventId/entries'
-import { Route as EventsEventIdInsightsRouteImport } from './routes/events/$eventId/insights'
-import { Route as EventsEventIdReportRouteImport } from './routes/events/$eventId/report'
-import { Route as EventsEventIdSettingsRouteImport } from './routes/events/$eventId/settings'
+import { Route as EventsEventIdManageRouteImport } from './routes/events/$eventId/manage'
+import { Route as OrganizerOrganizationsOrganizationIdRouteImport } from './routes/organizer/organizations/$organizationId'
+import { Route as OrganizerOrganizationsNewRouteImport } from './routes/organizer/organizations/new'
 import { Route as EventsEventIdEntriesEntryIdRouteImport } from './routes/events/$eventId/entries_.$entryId'
-import { Route as EventsEventIdInsightsIndexRouteImport } from './routes/events/$eventId/insights.index'
-import { Route as EventsEventIdInsightsAnomaliesRouteImport } from './routes/events/$eventId/insights.anomalies'
-import { Route as EventsEventIdInsightsCardsRouteImport } from './routes/events/$eventId/insights.cards'
-import { Route as EventsEventIdInsightsDevicesRouteImport } from './routes/events/$eventId/insights.devices'
-import { Route as EventsEventIdInsightsEntriesRouteImport } from './routes/events/$eventId/insights.entries'
-import { Route as EventsEventIdInsightsPaymentsRouteImport } from './routes/events/$eventId/insights.payments'
-import { Route as EventsEventIdInsightsPunchesRouteImport } from './routes/events/$eventId/insights.punches'
+import { Route as EventsEventIdManageIndexRouteImport } from './routes/events/$eventId/manage.index'
+import { Route as EventsEventIdManageInsightsRouteImport } from './routes/events/$eventId/manage.insights'
+import { Route as EventsEventIdManageOfficeRouteImport } from './routes/events/$eventId/manage.office'
+import { Route as EventsEventIdManageReadoutRouteImport } from './routes/events/$eventId/manage.readout'
+import { Route as EventsEventIdManageReportRouteImport } from './routes/events/$eventId/manage.report'
+import { Route as EventsEventIdManageReportsRouteImport } from './routes/events/$eventId/manage.reports'
+import { Route as EventsEventIdManageSettingsRouteImport } from './routes/events/$eventId/manage.settings'
+import { Route as EventsEventIdManageSetupRouteImport } from './routes/events/$eventId/manage.setup'
+import { Route as EventsEventIdManageStartListRouteImport } from './routes/events/$eventId/manage.start-list'
+import { Route as OrganizerInvitationsEventTokenRouteImport } from './routes/organizer/invitations/event.$token'
+import { Route as OrganizerInvitationsOrganizationTokenRouteImport } from './routes/organizer/invitations/organization.$token'
 import { Route as EventsEventIdEntriesEntryIdEditRouteImport } from './routes/events/$eventId/entries_.$entryId_.edit'
+import { Route as EventsEventIdManageInsightsIndexRouteImport } from './routes/events/$eventId/manage.insights.index'
+import { Route as EventsEventIdManageInsightsAnomaliesRouteImport } from './routes/events/$eventId/manage.insights.anomalies'
+import { Route as EventsEventIdManageInsightsCardsRouteImport } from './routes/events/$eventId/manage.insights.cards'
+import { Route as EventsEventIdManageInsightsDevicesRouteImport } from './routes/events/$eventId/manage.insights.devices'
+import { Route as EventsEventIdManageInsightsEntriesRouteImport } from './routes/events/$eventId/manage.insights.entries'
+import { Route as EventsEventIdManageInsightsPaymentsRouteImport } from './routes/events/$eventId/manage.insights.payments'
+import { Route as EventsEventIdManageInsightsPunchesRouteImport } from './routes/events/$eventId/manage.insights.punches'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -131,6 +144,11 @@ const AuthSignupRoute = AuthSignupRouteImport.update({
   path: '/auth/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrganizerIndexRoute = OrganizerIndexRouteImport.update({
+  id: '/organizer/',
+  path: '/organizer/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRankingCzechRoute = AdminRankingCzechRouteImport.update({
   id: '/admin/ranking/czech',
   path: '/admin/ranking/czech',
@@ -161,79 +179,152 @@ const EventsEventIdIndexRoute = EventsEventIdIndexRouteImport.update({
   path: '/events/$eventId/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsEventIdSplatRoute = EventsEventIdSplatRouteImport.update({
+  id: '/events/$eventId/$',
+  path: '/events/$eventId/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsEventIdEntriesRoute = EventsEventIdEntriesRouteImport.update({
   id: '/events/$eventId/entries',
   path: '/events/$eventId/entries',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventsEventIdInsightsRoute = EventsEventIdInsightsRouteImport.update({
-  id: '/events/$eventId/insights',
-  path: '/events/$eventId/insights',
+const EventsEventIdManageRoute = EventsEventIdManageRouteImport.update({
+  id: '/events/$eventId/manage',
+  path: '/events/$eventId/manage',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventsEventIdReportRoute = EventsEventIdReportRouteImport.update({
-  id: '/events/$eventId/report',
-  path: '/events/$eventId/report',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EventsEventIdSettingsRoute = EventsEventIdSettingsRouteImport.update({
-  id: '/events/$eventId/settings',
-  path: '/events/$eventId/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const OrganizerOrganizationsOrganizationIdRoute =
+  OrganizerOrganizationsOrganizationIdRouteImport.update({
+    id: '/organizer/organizations/$organizationId',
+    path: '/organizer/organizations/$organizationId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OrganizerOrganizationsNewRoute =
+  OrganizerOrganizationsNewRouteImport.update({
+    id: '/organizer/organizations/new',
+    path: '/organizer/organizations/new',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EventsEventIdEntriesEntryIdRoute =
   EventsEventIdEntriesEntryIdRouteImport.update({
     id: '/events/$eventId/entries_/$entryId',
     path: '/events/$eventId/entries/$entryId',
     getParentRoute: () => rootRouteImport,
   } as any)
-const EventsEventIdInsightsIndexRoute =
-  EventsEventIdInsightsIndexRouteImport.update({
+const EventsEventIdManageIndexRoute =
+  EventsEventIdManageIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => EventsEventIdInsightsRoute,
+    getParentRoute: () => EventsEventIdManageRoute,
   } as any)
-const EventsEventIdInsightsAnomaliesRoute =
-  EventsEventIdInsightsAnomaliesRouteImport.update({
-    id: '/anomalies',
-    path: '/anomalies',
-    getParentRoute: () => EventsEventIdInsightsRoute,
+const EventsEventIdManageInsightsRoute =
+  EventsEventIdManageInsightsRouteImport.update({
+    id: '/insights',
+    path: '/insights',
+    getParentRoute: () => EventsEventIdManageRoute,
   } as any)
-const EventsEventIdInsightsCardsRoute =
-  EventsEventIdInsightsCardsRouteImport.update({
-    id: '/cards',
-    path: '/cards',
-    getParentRoute: () => EventsEventIdInsightsRoute,
+const EventsEventIdManageOfficeRoute =
+  EventsEventIdManageOfficeRouteImport.update({
+    id: '/office',
+    path: '/office',
+    getParentRoute: () => EventsEventIdManageRoute,
   } as any)
-const EventsEventIdInsightsDevicesRoute =
-  EventsEventIdInsightsDevicesRouteImport.update({
-    id: '/devices',
-    path: '/devices',
-    getParentRoute: () => EventsEventIdInsightsRoute,
+const EventsEventIdManageReadoutRoute =
+  EventsEventIdManageReadoutRouteImport.update({
+    id: '/readout',
+    path: '/readout',
+    getParentRoute: () => EventsEventIdManageRoute,
   } as any)
-const EventsEventIdInsightsEntriesRoute =
-  EventsEventIdInsightsEntriesRouteImport.update({
-    id: '/entries',
-    path: '/entries',
-    getParentRoute: () => EventsEventIdInsightsRoute,
+const EventsEventIdManageReportRoute =
+  EventsEventIdManageReportRouteImport.update({
+    id: '/report',
+    path: '/report',
+    getParentRoute: () => EventsEventIdManageRoute,
   } as any)
-const EventsEventIdInsightsPaymentsRoute =
-  EventsEventIdInsightsPaymentsRouteImport.update({
-    id: '/payments',
-    path: '/payments',
-    getParentRoute: () => EventsEventIdInsightsRoute,
+const EventsEventIdManageReportsRoute =
+  EventsEventIdManageReportsRouteImport.update({
+    id: '/reports',
+    path: '/reports',
+    getParentRoute: () => EventsEventIdManageRoute,
   } as any)
-const EventsEventIdInsightsPunchesRoute =
-  EventsEventIdInsightsPunchesRouteImport.update({
-    id: '/punches',
-    path: '/punches',
-    getParentRoute: () => EventsEventIdInsightsRoute,
+const EventsEventIdManageSettingsRoute =
+  EventsEventIdManageSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => EventsEventIdManageRoute,
+  } as any)
+const EventsEventIdManageSetupRoute =
+  EventsEventIdManageSetupRouteImport.update({
+    id: '/setup',
+    path: '/setup',
+    getParentRoute: () => EventsEventIdManageRoute,
+  } as any)
+const EventsEventIdManageStartListRoute =
+  EventsEventIdManageStartListRouteImport.update({
+    id: '/start-list',
+    path: '/start-list',
+    getParentRoute: () => EventsEventIdManageRoute,
+  } as any)
+const OrganizerInvitationsEventTokenRoute =
+  OrganizerInvitationsEventTokenRouteImport.update({
+    id: '/organizer/invitations/event/$token',
+    path: '/organizer/invitations/event/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OrganizerInvitationsOrganizationTokenRoute =
+  OrganizerInvitationsOrganizationTokenRouteImport.update({
+    id: '/organizer/invitations/organization/$token',
+    path: '/organizer/invitations/organization/$token',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const EventsEventIdEntriesEntryIdEditRoute =
   EventsEventIdEntriesEntryIdEditRouteImport.update({
     id: '/events/$eventId/entries_/$entryId_/edit',
     path: '/events/$eventId/entries/$entryId/edit',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const EventsEventIdManageInsightsIndexRoute =
+  EventsEventIdManageInsightsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => EventsEventIdManageInsightsRoute,
+  } as any)
+const EventsEventIdManageInsightsAnomaliesRoute =
+  EventsEventIdManageInsightsAnomaliesRouteImport.update({
+    id: '/anomalies',
+    path: '/anomalies',
+    getParentRoute: () => EventsEventIdManageInsightsRoute,
+  } as any)
+const EventsEventIdManageInsightsCardsRoute =
+  EventsEventIdManageInsightsCardsRouteImport.update({
+    id: '/cards',
+    path: '/cards',
+    getParentRoute: () => EventsEventIdManageInsightsRoute,
+  } as any)
+const EventsEventIdManageInsightsDevicesRoute =
+  EventsEventIdManageInsightsDevicesRouteImport.update({
+    id: '/devices',
+    path: '/devices',
+    getParentRoute: () => EventsEventIdManageInsightsRoute,
+  } as any)
+const EventsEventIdManageInsightsEntriesRoute =
+  EventsEventIdManageInsightsEntriesRouteImport.update({
+    id: '/entries',
+    path: '/entries',
+    getParentRoute: () => EventsEventIdManageInsightsRoute,
+  } as any)
+const EventsEventIdManageInsightsPaymentsRoute =
+  EventsEventIdManageInsightsPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => EventsEventIdManageInsightsRoute,
+  } as any)
+const EventsEventIdManageInsightsPunchesRoute =
+  EventsEventIdManageInsightsPunchesRouteImport.update({
+    id: '/punches',
+    path: '/punches',
+    getParentRoute: () => EventsEventIdManageInsightsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -254,25 +345,38 @@ export interface FileRoutesByFullPath {
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/admin/': typeof AdminIndexRoute
+  '/organizer/': typeof OrganizerIndexRoute
   '/admin/ranking/czech': typeof AdminRankingCzechRoute
   '/auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/auth/sso/callback': typeof AuthSsoCallbackRoute
   '/auth/verify-email/$token': typeof AuthVerifyEmailTokenRoute
+  '/events/$eventId/$': typeof EventsEventIdSplatRoute
   '/events/$eventId/entries': typeof EventsEventIdEntriesRoute
-  '/events/$eventId/insights': typeof EventsEventIdInsightsRouteWithChildren
-  '/events/$eventId/report': typeof EventsEventIdReportRoute
-  '/events/$eventId/settings': typeof EventsEventIdSettingsRoute
+  '/events/$eventId/manage': typeof EventsEventIdManageRouteWithChildren
+  '/organizer/organizations/$organizationId': typeof OrganizerOrganizationsOrganizationIdRoute
+  '/organizer/organizations/new': typeof OrganizerOrganizationsNewRoute
   '/e/$eventId/': typeof EEventIdIndexRoute
   '/events/$eventId/': typeof EventsEventIdIndexRoute
   '/events/$eventId/entries/$entryId': typeof EventsEventIdEntriesEntryIdRoute
-  '/events/$eventId/insights/anomalies': typeof EventsEventIdInsightsAnomaliesRoute
-  '/events/$eventId/insights/cards': typeof EventsEventIdInsightsCardsRoute
-  '/events/$eventId/insights/devices': typeof EventsEventIdInsightsDevicesRoute
-  '/events/$eventId/insights/entries': typeof EventsEventIdInsightsEntriesRoute
-  '/events/$eventId/insights/payments': typeof EventsEventIdInsightsPaymentsRoute
-  '/events/$eventId/insights/punches': typeof EventsEventIdInsightsPunchesRoute
-  '/events/$eventId/insights/': typeof EventsEventIdInsightsIndexRoute
+  '/events/$eventId/manage/insights': typeof EventsEventIdManageInsightsRouteWithChildren
+  '/events/$eventId/manage/office': typeof EventsEventIdManageOfficeRoute
+  '/events/$eventId/manage/readout': typeof EventsEventIdManageReadoutRoute
+  '/events/$eventId/manage/report': typeof EventsEventIdManageReportRoute
+  '/events/$eventId/manage/reports': typeof EventsEventIdManageReportsRoute
+  '/events/$eventId/manage/settings': typeof EventsEventIdManageSettingsRoute
+  '/events/$eventId/manage/setup': typeof EventsEventIdManageSetupRoute
+  '/events/$eventId/manage/start-list': typeof EventsEventIdManageStartListRoute
+  '/organizer/invitations/event/$token': typeof OrganizerInvitationsEventTokenRoute
+  '/organizer/invitations/organization/$token': typeof OrganizerInvitationsOrganizationTokenRoute
+  '/events/$eventId/manage/': typeof EventsEventIdManageIndexRoute
   '/events/$eventId/entries/$entryId/edit': typeof EventsEventIdEntriesEntryIdEditRoute
+  '/events/$eventId/manage/insights/anomalies': typeof EventsEventIdManageInsightsAnomaliesRoute
+  '/events/$eventId/manage/insights/cards': typeof EventsEventIdManageInsightsCardsRoute
+  '/events/$eventId/manage/insights/devices': typeof EventsEventIdManageInsightsDevicesRoute
+  '/events/$eventId/manage/insights/entries': typeof EventsEventIdManageInsightsEntriesRoute
+  '/events/$eventId/manage/insights/payments': typeof EventsEventIdManageInsightsPaymentsRoute
+  '/events/$eventId/manage/insights/punches': typeof EventsEventIdManageInsightsPunchesRoute
+  '/events/$eventId/manage/insights/': typeof EventsEventIdManageInsightsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -292,24 +396,36 @@ export interface FileRoutesByTo {
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/admin': typeof AdminIndexRoute
+  '/organizer': typeof OrganizerIndexRoute
   '/admin/ranking/czech': typeof AdminRankingCzechRoute
   '/auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/auth/sso/callback': typeof AuthSsoCallbackRoute
   '/auth/verify-email/$token': typeof AuthVerifyEmailTokenRoute
+  '/events/$eventId/$': typeof EventsEventIdSplatRoute
   '/events/$eventId/entries': typeof EventsEventIdEntriesRoute
-  '/events/$eventId/report': typeof EventsEventIdReportRoute
-  '/events/$eventId/settings': typeof EventsEventIdSettingsRoute
+  '/organizer/organizations/$organizationId': typeof OrganizerOrganizationsOrganizationIdRoute
+  '/organizer/organizations/new': typeof OrganizerOrganizationsNewRoute
   '/e/$eventId': typeof EEventIdIndexRoute
   '/events/$eventId': typeof EventsEventIdIndexRoute
   '/events/$eventId/entries/$entryId': typeof EventsEventIdEntriesEntryIdRoute
-  '/events/$eventId/insights/anomalies': typeof EventsEventIdInsightsAnomaliesRoute
-  '/events/$eventId/insights/cards': typeof EventsEventIdInsightsCardsRoute
-  '/events/$eventId/insights/devices': typeof EventsEventIdInsightsDevicesRoute
-  '/events/$eventId/insights/entries': typeof EventsEventIdInsightsEntriesRoute
-  '/events/$eventId/insights/payments': typeof EventsEventIdInsightsPaymentsRoute
-  '/events/$eventId/insights/punches': typeof EventsEventIdInsightsPunchesRoute
-  '/events/$eventId/insights': typeof EventsEventIdInsightsIndexRoute
+  '/events/$eventId/manage/office': typeof EventsEventIdManageOfficeRoute
+  '/events/$eventId/manage/readout': typeof EventsEventIdManageReadoutRoute
+  '/events/$eventId/manage/report': typeof EventsEventIdManageReportRoute
+  '/events/$eventId/manage/reports': typeof EventsEventIdManageReportsRoute
+  '/events/$eventId/manage/settings': typeof EventsEventIdManageSettingsRoute
+  '/events/$eventId/manage/setup': typeof EventsEventIdManageSetupRoute
+  '/events/$eventId/manage/start-list': typeof EventsEventIdManageStartListRoute
+  '/organizer/invitations/event/$token': typeof OrganizerInvitationsEventTokenRoute
+  '/organizer/invitations/organization/$token': typeof OrganizerInvitationsOrganizationTokenRoute
+  '/events/$eventId/manage': typeof EventsEventIdManageIndexRoute
   '/events/$eventId/entries/$entryId/edit': typeof EventsEventIdEntriesEntryIdEditRoute
+  '/events/$eventId/manage/insights/anomalies': typeof EventsEventIdManageInsightsAnomaliesRoute
+  '/events/$eventId/manage/insights/cards': typeof EventsEventIdManageInsightsCardsRoute
+  '/events/$eventId/manage/insights/devices': typeof EventsEventIdManageInsightsDevicesRoute
+  '/events/$eventId/manage/insights/entries': typeof EventsEventIdManageInsightsEntriesRoute
+  '/events/$eventId/manage/insights/payments': typeof EventsEventIdManageInsightsPaymentsRoute
+  '/events/$eventId/manage/insights/punches': typeof EventsEventIdManageInsightsPunchesRoute
+  '/events/$eventId/manage/insights': typeof EventsEventIdManageInsightsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -330,25 +446,38 @@ export interface FileRoutesById {
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/admin/': typeof AdminIndexRoute
+  '/organizer/': typeof OrganizerIndexRoute
   '/admin/ranking/czech': typeof AdminRankingCzechRoute
   '/auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/auth/sso/callback': typeof AuthSsoCallbackRoute
   '/auth/verify-email/$token': typeof AuthVerifyEmailTokenRoute
+  '/events/$eventId/$': typeof EventsEventIdSplatRoute
   '/events/$eventId/entries': typeof EventsEventIdEntriesRoute
-  '/events/$eventId/insights': typeof EventsEventIdInsightsRouteWithChildren
-  '/events/$eventId/report': typeof EventsEventIdReportRoute
-  '/events/$eventId/settings': typeof EventsEventIdSettingsRoute
+  '/events/$eventId/manage': typeof EventsEventIdManageRouteWithChildren
+  '/organizer/organizations/$organizationId': typeof OrganizerOrganizationsOrganizationIdRoute
+  '/organizer/organizations/new': typeof OrganizerOrganizationsNewRoute
   '/e/$eventId/': typeof EEventIdIndexRoute
   '/events/$eventId/': typeof EventsEventIdIndexRoute
   '/events/$eventId/entries_/$entryId': typeof EventsEventIdEntriesEntryIdRoute
-  '/events/$eventId/insights/anomalies': typeof EventsEventIdInsightsAnomaliesRoute
-  '/events/$eventId/insights/cards': typeof EventsEventIdInsightsCardsRoute
-  '/events/$eventId/insights/devices': typeof EventsEventIdInsightsDevicesRoute
-  '/events/$eventId/insights/entries': typeof EventsEventIdInsightsEntriesRoute
-  '/events/$eventId/insights/payments': typeof EventsEventIdInsightsPaymentsRoute
-  '/events/$eventId/insights/punches': typeof EventsEventIdInsightsPunchesRoute
-  '/events/$eventId/insights/': typeof EventsEventIdInsightsIndexRoute
+  '/events/$eventId/manage/insights': typeof EventsEventIdManageInsightsRouteWithChildren
+  '/events/$eventId/manage/office': typeof EventsEventIdManageOfficeRoute
+  '/events/$eventId/manage/readout': typeof EventsEventIdManageReadoutRoute
+  '/events/$eventId/manage/report': typeof EventsEventIdManageReportRoute
+  '/events/$eventId/manage/reports': typeof EventsEventIdManageReportsRoute
+  '/events/$eventId/manage/settings': typeof EventsEventIdManageSettingsRoute
+  '/events/$eventId/manage/setup': typeof EventsEventIdManageSetupRoute
+  '/events/$eventId/manage/start-list': typeof EventsEventIdManageStartListRoute
+  '/organizer/invitations/event/$token': typeof OrganizerInvitationsEventTokenRoute
+  '/organizer/invitations/organization/$token': typeof OrganizerInvitationsOrganizationTokenRoute
+  '/events/$eventId/manage/': typeof EventsEventIdManageIndexRoute
   '/events/$eventId/entries_/$entryId_/edit': typeof EventsEventIdEntriesEntryIdEditRoute
+  '/events/$eventId/manage/insights/anomalies': typeof EventsEventIdManageInsightsAnomaliesRoute
+  '/events/$eventId/manage/insights/cards': typeof EventsEventIdManageInsightsCardsRoute
+  '/events/$eventId/manage/insights/devices': typeof EventsEventIdManageInsightsDevicesRoute
+  '/events/$eventId/manage/insights/entries': typeof EventsEventIdManageInsightsEntriesRoute
+  '/events/$eventId/manage/insights/payments': typeof EventsEventIdManageInsightsPaymentsRoute
+  '/events/$eventId/manage/insights/punches': typeof EventsEventIdManageInsightsPunchesRoute
+  '/events/$eventId/manage/insights/': typeof EventsEventIdManageInsightsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -370,25 +499,38 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/auth/signup'
     | '/admin/'
+    | '/organizer/'
     | '/admin/ranking/czech'
     | '/auth/reset-password/$token'
     | '/auth/sso/callback'
     | '/auth/verify-email/$token'
+    | '/events/$eventId/$'
     | '/events/$eventId/entries'
-    | '/events/$eventId/insights'
-    | '/events/$eventId/report'
-    | '/events/$eventId/settings'
+    | '/events/$eventId/manage'
+    | '/organizer/organizations/$organizationId'
+    | '/organizer/organizations/new'
     | '/e/$eventId/'
     | '/events/$eventId/'
     | '/events/$eventId/entries/$entryId'
-    | '/events/$eventId/insights/anomalies'
-    | '/events/$eventId/insights/cards'
-    | '/events/$eventId/insights/devices'
-    | '/events/$eventId/insights/entries'
-    | '/events/$eventId/insights/payments'
-    | '/events/$eventId/insights/punches'
-    | '/events/$eventId/insights/'
+    | '/events/$eventId/manage/insights'
+    | '/events/$eventId/manage/office'
+    | '/events/$eventId/manage/readout'
+    | '/events/$eventId/manage/report'
+    | '/events/$eventId/manage/reports'
+    | '/events/$eventId/manage/settings'
+    | '/events/$eventId/manage/setup'
+    | '/events/$eventId/manage/start-list'
+    | '/organizer/invitations/event/$token'
+    | '/organizer/invitations/organization/$token'
+    | '/events/$eventId/manage/'
     | '/events/$eventId/entries/$entryId/edit'
+    | '/events/$eventId/manage/insights/anomalies'
+    | '/events/$eventId/manage/insights/cards'
+    | '/events/$eventId/manage/insights/devices'
+    | '/events/$eventId/manage/insights/entries'
+    | '/events/$eventId/manage/insights/payments'
+    | '/events/$eventId/manage/insights/punches'
+    | '/events/$eventId/manage/insights/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -408,24 +550,36 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/auth/signup'
     | '/admin'
+    | '/organizer'
     | '/admin/ranking/czech'
     | '/auth/reset-password/$token'
     | '/auth/sso/callback'
     | '/auth/verify-email/$token'
+    | '/events/$eventId/$'
     | '/events/$eventId/entries'
-    | '/events/$eventId/report'
-    | '/events/$eventId/settings'
+    | '/organizer/organizations/$organizationId'
+    | '/organizer/organizations/new'
     | '/e/$eventId'
     | '/events/$eventId'
     | '/events/$eventId/entries/$entryId'
-    | '/events/$eventId/insights/anomalies'
-    | '/events/$eventId/insights/cards'
-    | '/events/$eventId/insights/devices'
-    | '/events/$eventId/insights/entries'
-    | '/events/$eventId/insights/payments'
-    | '/events/$eventId/insights/punches'
-    | '/events/$eventId/insights'
+    | '/events/$eventId/manage/office'
+    | '/events/$eventId/manage/readout'
+    | '/events/$eventId/manage/report'
+    | '/events/$eventId/manage/reports'
+    | '/events/$eventId/manage/settings'
+    | '/events/$eventId/manage/setup'
+    | '/events/$eventId/manage/start-list'
+    | '/organizer/invitations/event/$token'
+    | '/organizer/invitations/organization/$token'
+    | '/events/$eventId/manage'
     | '/events/$eventId/entries/$entryId/edit'
+    | '/events/$eventId/manage/insights/anomalies'
+    | '/events/$eventId/manage/insights/cards'
+    | '/events/$eventId/manage/insights/devices'
+    | '/events/$eventId/manage/insights/entries'
+    | '/events/$eventId/manage/insights/payments'
+    | '/events/$eventId/manage/insights/punches'
+    | '/events/$eventId/manage/insights'
   id:
     | '__root__'
     | '/'
@@ -445,25 +599,38 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/auth/signup'
     | '/admin/'
+    | '/organizer/'
     | '/admin/ranking/czech'
     | '/auth/reset-password/$token'
     | '/auth/sso/callback'
     | '/auth/verify-email/$token'
+    | '/events/$eventId/$'
     | '/events/$eventId/entries'
-    | '/events/$eventId/insights'
-    | '/events/$eventId/report'
-    | '/events/$eventId/settings'
+    | '/events/$eventId/manage'
+    | '/organizer/organizations/$organizationId'
+    | '/organizer/organizations/new'
     | '/e/$eventId/'
     | '/events/$eventId/'
     | '/events/$eventId/entries_/$entryId'
-    | '/events/$eventId/insights/anomalies'
-    | '/events/$eventId/insights/cards'
-    | '/events/$eventId/insights/devices'
-    | '/events/$eventId/insights/entries'
-    | '/events/$eventId/insights/payments'
-    | '/events/$eventId/insights/punches'
-    | '/events/$eventId/insights/'
+    | '/events/$eventId/manage/insights'
+    | '/events/$eventId/manage/office'
+    | '/events/$eventId/manage/readout'
+    | '/events/$eventId/manage/report'
+    | '/events/$eventId/manage/reports'
+    | '/events/$eventId/manage/settings'
+    | '/events/$eventId/manage/setup'
+    | '/events/$eventId/manage/start-list'
+    | '/organizer/invitations/event/$token'
+    | '/organizer/invitations/organization/$token'
+    | '/events/$eventId/manage/'
     | '/events/$eventId/entries_/$entryId_/edit'
+    | '/events/$eventId/manage/insights/anomalies'
+    | '/events/$eventId/manage/insights/cards'
+    | '/events/$eventId/manage/insights/devices'
+    | '/events/$eventId/manage/insights/entries'
+    | '/events/$eventId/manage/insights/payments'
+    | '/events/$eventId/manage/insights/punches'
+    | '/events/$eventId/manage/insights/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -484,17 +651,21 @@ export interface RootRouteChildren {
   AuthSigninRoute: typeof AuthSigninRoute
   AuthSignupRoute: typeof AuthSignupRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  OrganizerIndexRoute: typeof OrganizerIndexRoute
   AdminRankingCzechRoute: typeof AdminRankingCzechRoute
   AuthResetPasswordTokenRoute: typeof AuthResetPasswordTokenRoute
   AuthSsoCallbackRoute: typeof AuthSsoCallbackRoute
   AuthVerifyEmailTokenRoute: typeof AuthVerifyEmailTokenRoute
+  EventsEventIdSplatRoute: typeof EventsEventIdSplatRoute
   EventsEventIdEntriesRoute: typeof EventsEventIdEntriesRoute
-  EventsEventIdInsightsRoute: typeof EventsEventIdInsightsRouteWithChildren
-  EventsEventIdReportRoute: typeof EventsEventIdReportRoute
-  EventsEventIdSettingsRoute: typeof EventsEventIdSettingsRoute
+  EventsEventIdManageRoute: typeof EventsEventIdManageRouteWithChildren
+  OrganizerOrganizationsOrganizationIdRoute: typeof OrganizerOrganizationsOrganizationIdRoute
+  OrganizerOrganizationsNewRoute: typeof OrganizerOrganizationsNewRoute
   EEventIdIndexRoute: typeof EEventIdIndexRoute
   EventsEventIdIndexRoute: typeof EventsEventIdIndexRoute
   EventsEventIdEntriesEntryIdRoute: typeof EventsEventIdEntriesEntryIdRoute
+  OrganizerInvitationsEventTokenRoute: typeof OrganizerInvitationsEventTokenRoute
+  OrganizerInvitationsOrganizationTokenRoute: typeof OrganizerInvitationsOrganizationTokenRoute
   EventsEventIdEntriesEntryIdEditRoute: typeof EventsEventIdEntriesEntryIdEditRoute
 }
 
@@ -619,6 +790,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/organizer/': {
+      id: '/organizer/'
+      path: '/organizer'
+      fullPath: '/organizer/'
+      preLoaderRoute: typeof OrganizerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/ranking/czech': {
       id: '/admin/ranking/czech'
       path: '/admin/ranking/czech'
@@ -661,6 +839,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsEventIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events/$eventId/$': {
+      id: '/events/$eventId/$'
+      path: '/events/$eventId/$'
+      fullPath: '/events/$eventId/$'
+      preLoaderRoute: typeof EventsEventIdSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events/$eventId/entries': {
       id: '/events/$eventId/entries'
       path: '/events/$eventId/entries'
@@ -668,25 +853,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsEventIdEntriesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events/$eventId/insights': {
-      id: '/events/$eventId/insights'
-      path: '/events/$eventId/insights'
-      fullPath: '/events/$eventId/insights'
-      preLoaderRoute: typeof EventsEventIdInsightsRouteImport
+    '/events/$eventId/manage': {
+      id: '/events/$eventId/manage'
+      path: '/events/$eventId/manage'
+      fullPath: '/events/$eventId/manage'
+      preLoaderRoute: typeof EventsEventIdManageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events/$eventId/report': {
-      id: '/events/$eventId/report'
-      path: '/events/$eventId/report'
-      fullPath: '/events/$eventId/report'
-      preLoaderRoute: typeof EventsEventIdReportRouteImport
+    '/organizer/organizations/$organizationId': {
+      id: '/organizer/organizations/$organizationId'
+      path: '/organizer/organizations/$organizationId'
+      fullPath: '/organizer/organizations/$organizationId'
+      preLoaderRoute: typeof OrganizerOrganizationsOrganizationIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events/$eventId/settings': {
-      id: '/events/$eventId/settings'
-      path: '/events/$eventId/settings'
-      fullPath: '/events/$eventId/settings'
-      preLoaderRoute: typeof EventsEventIdSettingsRouteImport
+    '/organizer/organizations/new': {
+      id: '/organizer/organizations/new'
+      path: '/organizer/organizations/new'
+      fullPath: '/organizer/organizations/new'
+      preLoaderRoute: typeof OrganizerOrganizationsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events/$eventId/entries_/$entryId': {
@@ -696,54 +881,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsEventIdEntriesEntryIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events/$eventId/insights/': {
-      id: '/events/$eventId/insights/'
+    '/events/$eventId/manage/': {
+      id: '/events/$eventId/manage/'
       path: '/'
-      fullPath: '/events/$eventId/insights/'
-      preLoaderRoute: typeof EventsEventIdInsightsIndexRouteImport
-      parentRoute: typeof EventsEventIdInsightsRoute
+      fullPath: '/events/$eventId/manage/'
+      preLoaderRoute: typeof EventsEventIdManageIndexRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
     }
-    '/events/$eventId/insights/anomalies': {
-      id: '/events/$eventId/insights/anomalies'
-      path: '/anomalies'
-      fullPath: '/events/$eventId/insights/anomalies'
-      preLoaderRoute: typeof EventsEventIdInsightsAnomaliesRouteImport
-      parentRoute: typeof EventsEventIdInsightsRoute
+    '/events/$eventId/manage/insights': {
+      id: '/events/$eventId/manage/insights'
+      path: '/insights'
+      fullPath: '/events/$eventId/manage/insights'
+      preLoaderRoute: typeof EventsEventIdManageInsightsRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
     }
-    '/events/$eventId/insights/cards': {
-      id: '/events/$eventId/insights/cards'
-      path: '/cards'
-      fullPath: '/events/$eventId/insights/cards'
-      preLoaderRoute: typeof EventsEventIdInsightsCardsRouteImport
-      parentRoute: typeof EventsEventIdInsightsRoute
+    '/events/$eventId/manage/office': {
+      id: '/events/$eventId/manage/office'
+      path: '/office'
+      fullPath: '/events/$eventId/manage/office'
+      preLoaderRoute: typeof EventsEventIdManageOfficeRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
     }
-    '/events/$eventId/insights/devices': {
-      id: '/events/$eventId/insights/devices'
-      path: '/devices'
-      fullPath: '/events/$eventId/insights/devices'
-      preLoaderRoute: typeof EventsEventIdInsightsDevicesRouteImport
-      parentRoute: typeof EventsEventIdInsightsRoute
+    '/events/$eventId/manage/readout': {
+      id: '/events/$eventId/manage/readout'
+      path: '/readout'
+      fullPath: '/events/$eventId/manage/readout'
+      preLoaderRoute: typeof EventsEventIdManageReadoutRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
     }
-    '/events/$eventId/insights/entries': {
-      id: '/events/$eventId/insights/entries'
-      path: '/entries'
-      fullPath: '/events/$eventId/insights/entries'
-      preLoaderRoute: typeof EventsEventIdInsightsEntriesRouteImport
-      parentRoute: typeof EventsEventIdInsightsRoute
+    '/events/$eventId/manage/report': {
+      id: '/events/$eventId/manage/report'
+      path: '/report'
+      fullPath: '/events/$eventId/manage/report'
+      preLoaderRoute: typeof EventsEventIdManageReportRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
     }
-    '/events/$eventId/insights/payments': {
-      id: '/events/$eventId/insights/payments'
-      path: '/payments'
-      fullPath: '/events/$eventId/insights/payments'
-      preLoaderRoute: typeof EventsEventIdInsightsPaymentsRouteImport
-      parentRoute: typeof EventsEventIdInsightsRoute
+    '/events/$eventId/manage/reports': {
+      id: '/events/$eventId/manage/reports'
+      path: '/reports'
+      fullPath: '/events/$eventId/manage/reports'
+      preLoaderRoute: typeof EventsEventIdManageReportsRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
     }
-    '/events/$eventId/insights/punches': {
-      id: '/events/$eventId/insights/punches'
-      path: '/punches'
-      fullPath: '/events/$eventId/insights/punches'
-      preLoaderRoute: typeof EventsEventIdInsightsPunchesRouteImport
-      parentRoute: typeof EventsEventIdInsightsRoute
+    '/events/$eventId/manage/settings': {
+      id: '/events/$eventId/manage/settings'
+      path: '/settings'
+      fullPath: '/events/$eventId/manage/settings'
+      preLoaderRoute: typeof EventsEventIdManageSettingsRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
+    }
+    '/events/$eventId/manage/setup': {
+      id: '/events/$eventId/manage/setup'
+      path: '/setup'
+      fullPath: '/events/$eventId/manage/setup'
+      preLoaderRoute: typeof EventsEventIdManageSetupRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
+    }
+    '/events/$eventId/manage/start-list': {
+      id: '/events/$eventId/manage/start-list'
+      path: '/start-list'
+      fullPath: '/events/$eventId/manage/start-list'
+      preLoaderRoute: typeof EventsEventIdManageStartListRouteImport
+      parentRoute: typeof EventsEventIdManageRoute
+    }
+    '/organizer/invitations/event/$token': {
+      id: '/organizer/invitations/event/$token'
+      path: '/organizer/invitations/event/$token'
+      fullPath: '/organizer/invitations/event/$token'
+      preLoaderRoute: typeof OrganizerInvitationsEventTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organizer/invitations/organization/$token': {
+      id: '/organizer/invitations/organization/$token'
+      path: '/organizer/invitations/organization/$token'
+      fullPath: '/organizer/invitations/organization/$token'
+      preLoaderRoute: typeof OrganizerInvitationsOrganizationTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/events/$eventId/entries_/$entryId_/edit': {
       id: '/events/$eventId/entries_/$entryId_/edit'
@@ -752,33 +965,118 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsEventIdEntriesEntryIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events/$eventId/manage/insights/': {
+      id: '/events/$eventId/manage/insights/'
+      path: '/'
+      fullPath: '/events/$eventId/manage/insights/'
+      preLoaderRoute: typeof EventsEventIdManageInsightsIndexRouteImport
+      parentRoute: typeof EventsEventIdManageInsightsRoute
+    }
+    '/events/$eventId/manage/insights/anomalies': {
+      id: '/events/$eventId/manage/insights/anomalies'
+      path: '/anomalies'
+      fullPath: '/events/$eventId/manage/insights/anomalies'
+      preLoaderRoute: typeof EventsEventIdManageInsightsAnomaliesRouteImport
+      parentRoute: typeof EventsEventIdManageInsightsRoute
+    }
+    '/events/$eventId/manage/insights/cards': {
+      id: '/events/$eventId/manage/insights/cards'
+      path: '/cards'
+      fullPath: '/events/$eventId/manage/insights/cards'
+      preLoaderRoute: typeof EventsEventIdManageInsightsCardsRouteImport
+      parentRoute: typeof EventsEventIdManageInsightsRoute
+    }
+    '/events/$eventId/manage/insights/devices': {
+      id: '/events/$eventId/manage/insights/devices'
+      path: '/devices'
+      fullPath: '/events/$eventId/manage/insights/devices'
+      preLoaderRoute: typeof EventsEventIdManageInsightsDevicesRouteImport
+      parentRoute: typeof EventsEventIdManageInsightsRoute
+    }
+    '/events/$eventId/manage/insights/entries': {
+      id: '/events/$eventId/manage/insights/entries'
+      path: '/entries'
+      fullPath: '/events/$eventId/manage/insights/entries'
+      preLoaderRoute: typeof EventsEventIdManageInsightsEntriesRouteImport
+      parentRoute: typeof EventsEventIdManageInsightsRoute
+    }
+    '/events/$eventId/manage/insights/payments': {
+      id: '/events/$eventId/manage/insights/payments'
+      path: '/payments'
+      fullPath: '/events/$eventId/manage/insights/payments'
+      preLoaderRoute: typeof EventsEventIdManageInsightsPaymentsRouteImport
+      parentRoute: typeof EventsEventIdManageInsightsRoute
+    }
+    '/events/$eventId/manage/insights/punches': {
+      id: '/events/$eventId/manage/insights/punches'
+      path: '/punches'
+      fullPath: '/events/$eventId/manage/insights/punches'
+      preLoaderRoute: typeof EventsEventIdManageInsightsPunchesRouteImport
+      parentRoute: typeof EventsEventIdManageInsightsRoute
+    }
   }
 }
 
-interface EventsEventIdInsightsRouteChildren {
-  EventsEventIdInsightsAnomaliesRoute: typeof EventsEventIdInsightsAnomaliesRoute
-  EventsEventIdInsightsCardsRoute: typeof EventsEventIdInsightsCardsRoute
-  EventsEventIdInsightsDevicesRoute: typeof EventsEventIdInsightsDevicesRoute
-  EventsEventIdInsightsEntriesRoute: typeof EventsEventIdInsightsEntriesRoute
-  EventsEventIdInsightsPaymentsRoute: typeof EventsEventIdInsightsPaymentsRoute
-  EventsEventIdInsightsPunchesRoute: typeof EventsEventIdInsightsPunchesRoute
-  EventsEventIdInsightsIndexRoute: typeof EventsEventIdInsightsIndexRoute
+interface EventsEventIdManageInsightsRouteChildren {
+  EventsEventIdManageInsightsAnomaliesRoute: typeof EventsEventIdManageInsightsAnomaliesRoute
+  EventsEventIdManageInsightsCardsRoute: typeof EventsEventIdManageInsightsCardsRoute
+  EventsEventIdManageInsightsDevicesRoute: typeof EventsEventIdManageInsightsDevicesRoute
+  EventsEventIdManageInsightsEntriesRoute: typeof EventsEventIdManageInsightsEntriesRoute
+  EventsEventIdManageInsightsPaymentsRoute: typeof EventsEventIdManageInsightsPaymentsRoute
+  EventsEventIdManageInsightsPunchesRoute: typeof EventsEventIdManageInsightsPunchesRoute
+  EventsEventIdManageInsightsIndexRoute: typeof EventsEventIdManageInsightsIndexRoute
 }
 
-const EventsEventIdInsightsRouteChildren: EventsEventIdInsightsRouteChildren = {
-  EventsEventIdInsightsAnomaliesRoute: EventsEventIdInsightsAnomaliesRoute,
-  EventsEventIdInsightsCardsRoute: EventsEventIdInsightsCardsRoute,
-  EventsEventIdInsightsDevicesRoute: EventsEventIdInsightsDevicesRoute,
-  EventsEventIdInsightsEntriesRoute: EventsEventIdInsightsEntriesRoute,
-  EventsEventIdInsightsPaymentsRoute: EventsEventIdInsightsPaymentsRoute,
-  EventsEventIdInsightsPunchesRoute: EventsEventIdInsightsPunchesRoute,
-  EventsEventIdInsightsIndexRoute: EventsEventIdInsightsIndexRoute,
-}
+const EventsEventIdManageInsightsRouteChildren: EventsEventIdManageInsightsRouteChildren =
+  {
+    EventsEventIdManageInsightsAnomaliesRoute:
+      EventsEventIdManageInsightsAnomaliesRoute,
+    EventsEventIdManageInsightsCardsRoute:
+      EventsEventIdManageInsightsCardsRoute,
+    EventsEventIdManageInsightsDevicesRoute:
+      EventsEventIdManageInsightsDevicesRoute,
+    EventsEventIdManageInsightsEntriesRoute:
+      EventsEventIdManageInsightsEntriesRoute,
+    EventsEventIdManageInsightsPaymentsRoute:
+      EventsEventIdManageInsightsPaymentsRoute,
+    EventsEventIdManageInsightsPunchesRoute:
+      EventsEventIdManageInsightsPunchesRoute,
+    EventsEventIdManageInsightsIndexRoute:
+      EventsEventIdManageInsightsIndexRoute,
+  }
 
-const EventsEventIdInsightsRouteWithChildren =
-  EventsEventIdInsightsRoute._addFileChildren(
-    EventsEventIdInsightsRouteChildren,
+const EventsEventIdManageInsightsRouteWithChildren =
+  EventsEventIdManageInsightsRoute._addFileChildren(
+    EventsEventIdManageInsightsRouteChildren,
   )
+
+interface EventsEventIdManageRouteChildren {
+  EventsEventIdManageInsightsRoute: typeof EventsEventIdManageInsightsRouteWithChildren
+  EventsEventIdManageOfficeRoute: typeof EventsEventIdManageOfficeRoute
+  EventsEventIdManageReadoutRoute: typeof EventsEventIdManageReadoutRoute
+  EventsEventIdManageReportRoute: typeof EventsEventIdManageReportRoute
+  EventsEventIdManageReportsRoute: typeof EventsEventIdManageReportsRoute
+  EventsEventIdManageSettingsRoute: typeof EventsEventIdManageSettingsRoute
+  EventsEventIdManageSetupRoute: typeof EventsEventIdManageSetupRoute
+  EventsEventIdManageStartListRoute: typeof EventsEventIdManageStartListRoute
+  EventsEventIdManageIndexRoute: typeof EventsEventIdManageIndexRoute
+}
+
+const EventsEventIdManageRouteChildren: EventsEventIdManageRouteChildren = {
+  EventsEventIdManageInsightsRoute:
+    EventsEventIdManageInsightsRouteWithChildren,
+  EventsEventIdManageOfficeRoute: EventsEventIdManageOfficeRoute,
+  EventsEventIdManageReadoutRoute: EventsEventIdManageReadoutRoute,
+  EventsEventIdManageReportRoute: EventsEventIdManageReportRoute,
+  EventsEventIdManageReportsRoute: EventsEventIdManageReportsRoute,
+  EventsEventIdManageSettingsRoute: EventsEventIdManageSettingsRoute,
+  EventsEventIdManageSetupRoute: EventsEventIdManageSetupRoute,
+  EventsEventIdManageStartListRoute: EventsEventIdManageStartListRoute,
+  EventsEventIdManageIndexRoute: EventsEventIdManageIndexRoute,
+}
+
+const EventsEventIdManageRouteWithChildren =
+  EventsEventIdManageRoute._addFileChildren(EventsEventIdManageRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -798,17 +1096,23 @@ const rootRouteChildren: RootRouteChildren = {
   AuthSigninRoute: AuthSigninRoute,
   AuthSignupRoute: AuthSignupRoute,
   AdminIndexRoute: AdminIndexRoute,
+  OrganizerIndexRoute: OrganizerIndexRoute,
   AdminRankingCzechRoute: AdminRankingCzechRoute,
   AuthResetPasswordTokenRoute: AuthResetPasswordTokenRoute,
   AuthSsoCallbackRoute: AuthSsoCallbackRoute,
   AuthVerifyEmailTokenRoute: AuthVerifyEmailTokenRoute,
+  EventsEventIdSplatRoute: EventsEventIdSplatRoute,
   EventsEventIdEntriesRoute: EventsEventIdEntriesRoute,
-  EventsEventIdInsightsRoute: EventsEventIdInsightsRouteWithChildren,
-  EventsEventIdReportRoute: EventsEventIdReportRoute,
-  EventsEventIdSettingsRoute: EventsEventIdSettingsRoute,
+  EventsEventIdManageRoute: EventsEventIdManageRouteWithChildren,
+  OrganizerOrganizationsOrganizationIdRoute:
+    OrganizerOrganizationsOrganizationIdRoute,
+  OrganizerOrganizationsNewRoute: OrganizerOrganizationsNewRoute,
   EEventIdIndexRoute: EEventIdIndexRoute,
   EventsEventIdIndexRoute: EventsEventIdIndexRoute,
   EventsEventIdEntriesEntryIdRoute: EventsEventIdEntriesEntryIdRoute,
+  OrganizerInvitationsEventTokenRoute: OrganizerInvitationsEventTokenRoute,
+  OrganizerInvitationsOrganizationTokenRoute:
+    OrganizerInvitationsOrganizationTokenRoute,
   EventsEventIdEntriesEntryIdEditRoute: EventsEventIdEntriesEntryIdEditRoute,
 }
 export const routeTree = rootRouteImport

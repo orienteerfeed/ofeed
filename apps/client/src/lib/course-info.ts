@@ -11,9 +11,15 @@ export function hasDisplayableCourseClimb({
   length,
   climb,
 }: CourseInfo): boolean {
-  return typeof climb === 'number' && (climb > 0 || (climb === 0 && hasDisplayableCourseLength(length)));
+  return (
+    typeof climb === 'number' &&
+    (climb > 0 || (climb === 0 && hasDisplayableCourseLength(length)))
+  );
 }
 
 export function hasDisplayableCourseInfo(course: CourseInfo): boolean {
-  return hasDisplayableCourseLength(course.length) || hasDisplayableCourseClimb(course);
+  return (
+    hasDisplayableCourseLength(course.length) ||
+    hasDisplayableCourseClimb(course)
+  );
 }

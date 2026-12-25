@@ -30,10 +30,14 @@ vi.mock('@tanstack/react-router', () => ({
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
 }));
-vi.mock('@/templates/MainPageLayout', () => ({
-  MainPageLayout: ({ children }: { children: ReactNode }) => (
-    <main>{children}</main>
-  ),
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: ReactNode;
+  }) => <main data-section={active}>{children}</main>,
 }));
 vi.mock('@/components/molecules', () => ({
   BackLink: () => <a href="#back">back</a>,

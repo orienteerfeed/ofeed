@@ -78,7 +78,8 @@ describe.skipIf(!settings.url)('G19 slot integrity on disposable MariaDB', () =>
           name: 'Slot fixture',
           date: A,
           sportId,
-          authorId: userId,
+          createdById: userId,
+          members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
           currencyId,
           entriesOpenAt: new Date('2026-01-01'),
           defaultStartMode: 'StartList',
@@ -325,13 +326,7 @@ describe.skipIf(!settings.url)('G19 slot integrity on disposable MariaDB', () =>
       await client.class.update({ where: { id: classId }, data: { startMode } });
       await Promise.all([order(client), order(second)]);
       const [first] = await Promise.all([runner(), runner()]);
-      await updateCompetitor(
-        eventId,
-        first.competitor.id,
-        'OFFICE',
-        { startTime: B },
-        userId,
-      );
+      await updateCompetitor(eventId, first.competitor.id, 'OFFICE', { startTime: B }, userId);
       expect(await client.competitor.count({ where: { classId } })).toBe(2);
       expect(await client.competitor.count({ where: { classId, startTime: B } })).toBe(1);
       expect(await client.startSlotVacancy.count({ where: { classId } })).toBe(2);

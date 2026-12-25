@@ -52,6 +52,15 @@ vi.mock('@/templates/MainPageLayout', () => ({
     <main>{children}</main>
   ),
 }));
+vi.mock('@/templates/EventManageLayout', () => ({
+  EventManageLayout: ({
+    active,
+    children,
+  }: {
+    active: string;
+    children: ReactNode;
+  }) => <main data-section={active}>{children}</main>,
+}));
 vi.mock('@/components/molecules', () => ({
   BackLink: () => null,
   ConfirmDialog: ({
@@ -280,6 +289,17 @@ describe('EventEntryOrderDetailPage', () => {
         variables: { entryId: 'entry', paid: true },
       })
     );
+  });
+
+  it('shows the event management only to organizers, not with a signed link', () => {
+    state.entry = makeEntry({});
+    const { unmount } = render(<EventEntryOrderDetailPage />);
+    expect(screen.getByRole('main')).toHaveAttribute('data-section', 'entries');
+    unmount();
+
+    state.search = { access: 'token' };
+    render(<EventEntryOrderDetailPage />);
+    expect(screen.getByRole('main')).not.toHaveAttribute('data-section');
   });
 
   it('hides management actions for signed public access and shows settlement for processed orders', () => {

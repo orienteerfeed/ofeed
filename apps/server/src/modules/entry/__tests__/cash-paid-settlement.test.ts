@@ -27,12 +27,15 @@ function database(initialPaid = false, initialReceipt = 0, total = 250) {
     $queryRaw: vi.fn().mockResolvedValue([{ id: 'entry' }]),
     $transaction: vi.fn(),
     event: {
-      findUnique: vi
-        .fn()
-        .mockResolvedValue({ authorId: 7, name: 'Race', author: { deletedAt: null } }),
+      findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }], name: 'Race' }),
     },
     userNotification: { createMany: vi.fn().mockResolvedValue({ count: 1 }) },
-    user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
+    user: {
+      findUnique: vi.fn().mockResolvedValue({ role: 'USER' }),
+      findMany: vi
+        .fn()
+        .mockResolvedValue([{ id: 7, email: 'owner@example.test', firstname: 'Owner' }]),
+    },
     entry: {
       findFirst: vi.fn().mockImplementation(async () => entry),
       findUnique: vi.fn().mockImplementation(async () => entry),
@@ -141,7 +144,7 @@ describe('mark cash entry paid', () => {
     await updateEntryOrderPaid(db as never, input);
     expect(db.entryPayment.create).not.toHaveBeenCalled();
     const stranger = database().db;
-    stranger.event.findUnique.mockResolvedValue({ authorId: 8 });
+    stranger.event.findUnique.mockResolvedValue({ members: [{ userId: 8 }] });
     await expect(
       entryOrderPaidUpdateForGraphQL(stranger as never, auth, { entryId: 'entry', paid: true }),
     ).rejects.toThrow();

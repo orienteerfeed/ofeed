@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:shared": "pnpm --filter @repo/shared build",
+    "build:shared": "pnpm --filter @repo/shared --filter @repo/event-core build",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "prebuild": "pnpm run build:shared && pnpm run clean",
     "prestart": "pnpm run build:shared",
@@ -52,6 +52,7 @@
     "@pothos/plugin-prisma": "4.17.3",
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@repo/event-core": "workspace:*",
     "@repo/shared": "workspace:*",
     "@scalar/hono-api-reference": "^0.12.25",
     "@xmldom/xmldom": "^0.9.12",

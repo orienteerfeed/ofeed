@@ -17,6 +17,7 @@ const prismaMock = vi.hoisted(() => {
     protocol: { createMany: vi.fn() },
     startSlotVacancy: { deleteMany: vi.fn(), createMany: vi.fn() },
     entryItem: { findFirst: vi.fn() },
+    startListRevision: { findFirst: vi.fn().mockResolvedValue(null) },
     organisation: { findFirst: vi.fn(), findUnique: vi.fn(), upsert: vi.fn(), update: vi.fn() },
     $queryRaw: vi.fn().mockResolvedValue([]),
     punch: { findMany: vi.fn().mockResolvedValue([]), updateMany: vi.fn() },
@@ -376,6 +377,60 @@ describe('competitor start-list moves', () => {
       ),
     ).rejects.toThrow('The requested start time is not available.');
     expect(competitor.update).not.toHaveBeenCalled();
+  });
+
+  it('keeps office start times under a locked start list, but not late starts or moves', async () => {
+    const { competitor, slots } = setup();
+    const revisions = prismaMock.startListRevision as Record<string, ReturnType<typeof vi.fn>>;
+    const config = {
+      zeroTimeMs: START_TIME.getTime(),
+      corridors: [],
+      classes: [
+        {
+          classId: '42',
+          corridorId: 'A',
+          intervalMs: 120_000,
+          drawMethod: 'RANDOM',
+          firstStartOffsetMs: null,
+          windowFromOffsetMs: null,
+          windowToOffsetMs: null,
+          vacantSlotsBefore: 0,
+          vacantSlotsAfter: 0,
+        },
+      ],
+      classOrder: [],
+      firstBibNumber: null,
+      pinnedStarts: [],
+      blockedRanges: [],
+    };
+    revisions.findFirst.mockResolvedValue({
+      revision: 3,
+      generation: {
+        config,
+        draw: { inputHash: 'x', inputRevision: 0, parameters: {}, classDraws: [] },
+      },
+      assignments: [],
+      vacancies: [],
+      validation: { violations: [], compliant: true },
+    });
+    try {
+      await expect(
+        updateCompetitor('event-1', 7, 'OFFICE', { startTime: otherTime }, 1),
+      ).rejects.toMatchObject({ statusCode: 409, errorCode: 'START_LIST_LOCKED' });
+      expect(competitor.update).not.toHaveBeenCalled();
+      // The same time sent back with another change is not a change.
+      await updateCompetitor('event-1', 7, 'OFFICE', { startTime: START_TIME, note: 'n' }, 1);
+      await updateCompetitor('event-1', 7, 'START', { startTime: otherTime }, 1);
+      slots.set(`43:${START_TIME.getTime()}`, START_TIME);
+      (prismaMock.class as Record<string, ReturnType<typeof vi.fn>>).findUnique.mockResolvedValue({
+        startMode: 'StartList',
+        event: { defaultStartMode: 'StartList' },
+      });
+      await updateCompetitor('event-1', 7, 'OFFICE', { classId: 43, startTime: START_TIME }, 1);
+      expect(competitor.update).toHaveBeenCalledTimes(3);
+    } finally {
+      revisions.findFirst.mockResolvedValue(null);
+    }
   });
 
   it('rejects a slot reserved by a pending entry', async () => {

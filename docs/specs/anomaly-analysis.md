@@ -8,7 +8,7 @@
 ## Goal and acceptance criteria
 
 Add an owner/admin-only, read-only insight at
-`/events/{eventId}/insights/anomalies` for referee review. Findings are
+`/events/{eventId}/manage/insights/anomalies` for referee review. Findings are
 suspicions, not proof of an early start, and never alter results. Include fast
 first splits, off-grid starts and observed start-unit punches. Other issue #164
 proposals are outside this version.

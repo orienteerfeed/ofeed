@@ -20,12 +20,14 @@ COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY patches ./patches
 COPY apps/server/package.json apps/server/package.json
 COPY packages/shared/package.json packages/shared/package.json
+COPY packages/event-core/package.json packages/event-core/package.json
 RUN --mount=type=cache,target=/pnpm/store,sharing=locked \
-  pnpm install --frozen-lockfile --ignore-scripts --filter ./apps/server... --filter ./packages/shared...
+  pnpm install --frozen-lockfile --ignore-scripts --filter ./apps/server... --filter ./packages/shared... --filter ./packages/event-core...
 
 FROM deps AS builder
 COPY apps/server apps/server
 COPY packages/shared packages/shared
+COPY packages/event-core packages/event-core
 WORKDIR /workspace/apps/server
 RUN DATABASE_URL=mysql://user:password@localhost:3306/ofeed pnpm exec prisma generate \
   && pnpm run build
@@ -35,8 +37,9 @@ COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY patches ./patches
 COPY apps/server/package.json apps/server/package.json
 COPY packages/shared/package.json packages/shared/package.json
+COPY packages/event-core/package.json packages/event-core/package.json
 RUN --mount=type=cache,target=/pnpm/store,sharing=locked \
-  pnpm install --frozen-lockfile --ignore-scripts --prod --filter ./apps/server... --filter ./packages/shared...
+  pnpm install --frozen-lockfile --ignore-scripts --prod --filter ./apps/server... --filter ./packages/shared... --filter ./packages/event-core...
 
 FROM base AS production
 ENV NODE_ENV=production \
@@ -48,9 +51,11 @@ COPY --from=production-deps /workspace/apps/server/node_modules ./apps/server/no
 COPY --from=production-deps /workspace/packages/shared/node_modules ./packages/shared/node_modules
 COPY apps/server/package.json ./apps/server/package.json
 COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/event-core/package.json ./packages/event-core/package.json
 COPY --from=builder /workspace/apps/server/dist ./apps/server/dist
 COPY --from=builder /workspace/apps/server/src/generated ./apps/server/src/generated
 COPY --from=builder /workspace/packages/shared/dist ./packages/shared/dist
+COPY --from=builder /workspace/packages/event-core/dist ./packages/event-core/dist
 COPY apps/server/docker-entrypoint.sh /usr/local/bin/ofeed-entrypoint
 RUN chmod 0555 /usr/local/bin/ofeed-entrypoint \
   && chown -R node:node /workspace

@@ -205,7 +205,7 @@ model User {
   deletedAt                DateTime?
   createdAt                DateTime                  @default(now())
   updatedAt                DateTime                  @updatedAt
-  events                   Event[]
+  createdEvents            Event[]                   @relation("EventCreatedBy")
   userCards                UserCard[]
   punchReceipts            PunchReceipt[]
   protocols                Protocol[]                @relation("ProtocolAuthor")
@@ -225,6 +225,8 @@ model User {
   notifications            UserNotification[]
   competitorFavorites      CompetitorFavorite[]
   athleteFollows           AthleteFollow[]
+  organizerMemberships     OrganizerMember[]         @relation("OrganizerMemberUser")
+  eventMemberships         EventMember[]             @relation("EventMemberUser")
   // Per-status bank payment push switches, e.g. {"UNMATCHED": false}; missing keys are on.
   bankPushStatuses         Json?
 }
@@ -372,13 +374,15 @@ model Event {
   country                      Country?                       @relation(fields: [countryId], references: [countryCode])
   externalSource               ExternalSource?
   externalEventId              String?                        @db.VarChar(128)
+  // System of record for classes, competitors and results (ADR 0022); null
+  // keeps every import channel open (events created before the setting).
+  dataSource                   EventDataSource?
   featuredImageKey             String?                        @db.VarChar(512)
   discipline                   EventDiscipline                @default(OTHER)
   eventFormat                  EventFormat                    @default(Standard)
   defaultStartMode             StartMode                      @default(StartList)
   ranking                      Boolean                        @default(false)
   coefRanking                  Float?
-  hundredthPrecision           Boolean                        @default(false) // Measure finish time in hundredths of a second
   published                    Boolean                        @default(false)
   demo                         Boolean                        @default(false)
   entriesOpenAt                DateTime?
@@ -389,6 +393,8 @@ model Event {
   vatRate                      Decimal?                       @db.Decimal(5, 2)
   lateEntryFeePercent          Decimal?                       @db.Decimal(5, 2)
   registrationFeeDiscounts     Json?
+  // Most a cash desk operator may return per entry, in the event currency; null = nothing.
+  cashdeskRefundLimit          Decimal?                       @db.Decimal(10, 2)
   ofeedPaymentAvailable        Boolean                        @default(false)
   entryPaymentLifetimeHours    Int?
   paymentReferencePrefix       String?                        @db.VarChar(2)
@@ -398,8 +404,13 @@ model Event {
   splitPublicationAt           DateTime?
   resultsOfficialAt            DateTime?
   resultsOfficialManuallySetAt DateTime?
-  author                       User?                          @relation(fields: [authorId], references: [id])
-  authorId                     Int?                           @db.UnsignedInt
+  // Historical creator only (ADR 0034). Never used for authorization: the
+  // current owner is the EventMember holding the OWNER role.
+  createdBy                    User?                          @relation("EventCreatedBy", fields: [createdById], references: [id])
+  createdById                  Int?                           @map("authorId") @db.UnsignedInt
+  // Bumped when the event data is reset or deleted; commands captured before
+  // the reset never apply to data imported afterwards (ADR 0034).
+  dataEpoch                    Int                            @default(1) @db.UnsignedInt
   createdAt                    DateTime                       @default(now())
   updatedAt                    DateTime                       @updatedAt
   classes                      Class[]
@@ -415,12 +426,37 @@ model Event {
   entries                      Entry[]
   idempotencyResponses         IdempotencyResponse[]
   rentalCards                  EventRentalCard[]
+  // Organizer workspace owning the event; null for personal events (ADR 0019).
+  organizerOrganization        OrganizerOrganization?         @relation(fields: [organizerOrganizationId], references: [id], onDelete: Restrict)
+  organizerOrganizationId      String?
+  managementMode               EventManagementMode            @default(EXTERNAL_TIMING)
+  // Exact ruleset version persisted for the event (ADR 0018).
+  rulesetId                    String?                        @db.VarChar(32)
+  rulesetVersion               String?                        @db.VarChar(16)
+  competitionLevel             String?                        @db.VarChar(32)
+  // Resolution of official result times; validated against the ruleset (21.9: CZ whole seconds).
+  timingPrecision              TimingPrecision                @default(SECONDS)
+  // Fences offline grants and edge authority changes (ADR 0020). Also bumped
+  // when staff access is revoked or ownership moves (ADR 0034).
+  authorityEpoch               Int                            @default(1) @db.UnsignedInt
+  members                      EventMember[]
+  invitations                  EventInvitation[]
+  operationCommands            OperationCommand[]
+  offlineGrants                OfflineGrant[]
+  startListRevisions           StartListRevision[]
+  cardReadouts                 CardReadout[]
+  resultDecisions              ResultDecision[]
+  cashdeskSessions             CashdeskSession[]
+  externalRecordLinks          ExternalRecordLink[]
+  externalSyncRuns             ExternalSyncRun[]
+  integrations                 EventIntegration[]
 
   controls   Control[]
   courses    Course[]
   courseMaps CourseMap[]
 
   @@index([externalSource, externalEventId])
+  @@index([organizerOrganizationId])
   @@fulltext([name, organizer, location])
 }
 
@@ -612,11 +648,14 @@ model EntryPayment {
   // Set for receipts written by bank import matching; one receipt per bank transaction.
   bankTransaction   BankTransaction?   @relation(fields: [bankTransactionId], references: [id], onDelete: SetNull)
   bankTransactionId String?            @unique
+  // Client id of the offline cashdesk session the receipt was collected in.
+  cashdeskClientId  String?            @db.Char(36)
 
   @@unique([eventId, clientPaymentId], map: "EntryPayment_event_client_uq")
   @@index([eventId, recordedAt, id], map: "EntryPayment_event_recorded_idx")
   @@index([eventId, deviceId, recordedAt], map: "EntryPayment_event_device_recorded_idx")
   @@index([eventId, entryId], map: "EntryPayment_event_entry_idx")
+  @@index([eventId, cashdeskClientId], map: "EntryPayment_event_cashdesk_idx")
 }
 
 enum BankProvider {
@@ -904,6 +943,10 @@ model Control {
   code String      @db.VarChar(32)
   type ControlType @default(CONTROL)
 
+  // Code of a replacement unit at the same place (ADR 0031). A punch with this
+  // code counts as a punch of `code`; the original unit stays valid.
+  alternativeCode String? @db.VarChar(32)
+
   // Application-level flag for radio / online controls.
   // Used to show split times in the UI.
   // Managed manually in administration.
@@ -929,6 +972,7 @@ model Control {
   updatedAt DateTime @updatedAt
 
   @@unique([eventId, code], map: "Control_event_code_uq")
+  @@unique([eventId, alternativeCode], map: "Control_event_alternative_code_uq")
   @@index([eventId, type], map: "Control_event_type_idx")
   @@index([eventId, radio], map: "Control_event_radio_idx")
 }
@@ -1152,6 +1196,44 @@ model EventPassword {
   expiresAt DateTime
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum EventIntegrationProvider {
+  ORESULTS
+}
+
+// Optional publication of start lists and results to another service (ADR 0030).
+model EventIntegration {
+  id                  String                   @id @default(cuid())
+  event               Event                    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId             String
+  provider            EventIntegrationProvider
+  enabled             Boolean                  @default(false)
+  // AES-256-GCM, bound to this event and provider; never returned by the API.
+  apiKeyEncrypted     String                   @db.VarChar(1024)
+  // Last characters of the key so the organizer recognizes it; null for short keys.
+  apiKeyHint          String?                  @db.VarChar(4)
+  // Grows with every change of the settings; a running upload of an older one records nothing.
+  revision            Int                      @default(1) @db.UnsignedInt
+  // SHA-256 of the last uploaded documents; unchanged documents are not sent again.
+  startListHash       String?                  @db.Char(64)
+  startListUploadedAt DateTime?                @db.DateTime(3)
+  resultsHash         String?                  @db.Char(64)
+  resultsUploadedAt   DateTime?                @db.DateTime(3)
+  lastCheckedAt       DateTime?                @db.DateTime(3)
+  // Consecutive failed attempts; resets with the next success.
+  failures            Int                      @default(0) @db.UnsignedInt
+  lastErrorCode       String?                  @db.VarChar(32)
+  lastErrorDetail     String?                  @db.VarChar(255)
+  // Next automatic check; null when nothing is planned.
+  nextRunAt           DateTime?                @db.DateTime(3)
+  // Lease of the API replica that uploads now.
+  claimedUntil        DateTime?                @db.DateTime(3)
+  createdAt           DateTime                 @default(now()) @db.DateTime(3)
+  updatedAt           DateTime                 @updatedAt @db.DateTime(3)
+
+  @@unique([eventId, provider], map: "EventIntegration_event_provider_uq")
+  @@index([enabled, nextRunAt], map: "EventIntegration_due_idx")
 }
 
 model EventExternalResultsSyncState {
@@ -1456,6 +1538,62 @@ enum ExternalSource {
   EVENTOR
 }
 
+// System of record of an event (ADR 0022). `externalId` of classes,
+// competitors, teams and organisations is an id of this system.
+enum EventDataSource {
+  OFEED
+  ORIS
+  QUICKEVENT
+  MEOS
+  IOF_XML
+}
+
+enum ExternalSyncEntity {
+  EVENT
+  CLASS
+  COMPETITOR
+}
+
+// Identity link between a local record and a provider record (ADR 0021).
+// `baseline` holds the normalized external values imported last time, the
+// base of the three-way comparison on the next synchronization.
+model ExternalRecordLink {
+  id           String             @id @default(cuid())
+  event        Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId      String
+  provider     ExternalSource
+  entityType   ExternalSyncEntity
+  externalId   String             @db.VarChar(64)
+  // Local primary key as text (Class.id, Competitor.id).
+  localId      String             @db.VarChar(64)
+  baseline     Json
+  lastSyncedAt DateTime           @db.DateTime(3)
+  // Set when the provider no longer lists the record and it was archived.
+  archivedAt   DateTime?          @db.DateTime(3)
+
+  @@unique([eventId, provider, entityType, externalId], map: "ExternalRecordLink_external_uq")
+  @@unique([eventId, provider, entityType, localId], map: "ExternalRecordLink_local_uq")
+}
+
+// One applied synchronization (import history). Previews are not stored.
+model ExternalSyncRun {
+  id            String         @id @default(cuid())
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId       String
+  provider      ExternalSource
+  mode          String         @db.VarChar(32)
+  status        String         @db.VarChar(16)
+  // Counts per outcome (create, update, unchanged, conflict, archive, …).
+  summary       Json
+  planHash      String         @db.Char(64)
+  error         String?        @db.VarChar(500)
+  requestedById Int            @db.UnsignedInt
+  startedAt     DateTime       @db.DateTime(3)
+  finishedAt    DateTime?      @db.DateTime(3)
+
+  @@index([eventId, startedAt], map: "ExternalSyncRun_event_started_idx")
+}
+
 enum SplitPublicationMode {
   UNRESTRICTED
   LAST_START
@@ -1702,4 +1840,444 @@ model SystemRadioAssignment {
 
   @@index([systemDeviceId, assignedAt])
   @@index([eventId, endedAt])
+}
+
+// ---------------------------------------------------------------------------
+// Organizer tenancy and staff (ADR 0019). `OrganizerOrganization` is the
+// organizer workspace (club, federation, timing company, group). It is
+// unrelated to `Organisation`, the event-scoped competitor club snapshot.
+// ---------------------------------------------------------------------------
+
+enum OrganizerOrganizationKind {
+  SPORTS_CLUB
+  ORIENTEERING_CLUB
+  FEDERATION
+  TIMING_COMPANY
+  EVENT_ORGANIZER
+  INFORMAL_GROUP
+}
+
+enum OrganizerRole {
+  OWNER
+  ADMINISTRATOR
+  EVENT_MANAGER
+  FINANCE_MANAGER
+  MEMBER
+}
+
+enum EventStaffRole {
+  OWNER
+  EVENT_DIRECTOR
+  REFEREE
+  TIMING
+  STARTER
+  FINISH_OPERATOR
+  EVENT_OFFICE
+  CASHDESK_OPERATOR
+  COURSE_SETTER
+  COMMENTATOR
+  VIEWER
+}
+
+enum StaffInvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+}
+
+model OrganizerOrganization {
+  id                 String                    @id @default(cuid())
+  slug               String                    @unique @db.VarChar(64)
+  kind               OrganizerOrganizationKind
+  displayName        String                    @db.VarChar(191)
+  legalName          String?                   @db.VarChar(255)
+  // Czech IČO or another national company registration number.
+  companyId          String?                   @db.VarChar(32)
+  taxId              String?                   @db.VarChar(32)
+  legalForm          String?                   @db.VarChar(128)
+  // { street, city, postalCode, countryCode }
+  registeredAddress  Json?
+  billingAddress     Json?
+  countryCode        String?                   @db.Char(2)
+  email              String?                   @db.VarChar(254)
+  phone              String?                   @db.VarChar(32)
+  website            String?                   @db.VarChar(255)
+  logoKey            String?                   @db.VarChar(512)
+  defaultLanguage    String                    @default("cs") @db.VarChar(8)
+  defaultCurrency    String                    @default("CZK") @db.Char(3)
+  // Business registry provenance (e.g. ARES); snapshot is the confirmed preview.
+  registrySource     String?                   @db.VarChar(32)
+  registryVerifiedAt DateTime?
+  registrySnapshot   Json?
+  createdById        Int                       @db.UnsignedInt
+  archivedAt         DateTime?
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+  members            OrganizerMember[]
+  invitations        OrganizerInvitation[]
+  bankAccounts       OrganizerBankAccount[]
+  integrations       OrganizerIntegration[]
+  events             Event[]
+
+  @@index([companyId])
+}
+
+model OrganizerMember {
+  id             String                @id @default(cuid())
+  organization   OrganizerOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+  user           User                  @relation("OrganizerMemberUser", fields: [userId], references: [id], onDelete: Cascade)
+  userId         Int                   @db.UnsignedInt
+  roles          OrganizerMemberRole[]
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+model OrganizerMemberRole {
+  id       String          @id @default(cuid())
+  member   OrganizerMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  memberId String
+  role     OrganizerRole
+
+  @@unique([memberId, role])
+}
+
+model OrganizerInvitation {
+  id             String                @id @default(cuid())
+  organization   OrganizerOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+  email          String                @db.VarChar(254)
+  // Array of OrganizerRole values.
+  roles          Json
+  // SHA-256 of the invitation token; the token itself is only sent by email.
+  tokenHash      String                @unique @db.Char(64)
+  status         StaffInvitationStatus @default(PENDING)
+  expiresAt      DateTime
+  invitedById    Int                   @db.UnsignedInt
+  acceptedById   Int?                  @db.UnsignedInt
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@index([organizationId, status])
+}
+
+model OrganizerBankAccount {
+  id             String                @id @default(cuid())
+  organization   OrganizerOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+  label          String                @db.VarChar(191)
+  iban           String                @db.VarChar(34)
+  bic            String?               @db.VarChar(11)
+  accountName    String?               @db.VarChar(191)
+  currency       String                @db.Char(3)
+  isDefault      Boolean               @default(false)
+  archivedAt     DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@index([organizationId])
+}
+
+model OrganizerIntegration {
+  id             String                @id @default(cuid())
+  organization   OrganizerOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+  // Provider key from the integration registry (e.g. ORIS, EVENTOR).
+  provider       String                @db.VarChar(32)
+  enabled        Boolean               @default(true)
+  // Non-secret configuration only.
+  configuration  Json?
+  // Reference to the secret in Vault/secret storage; never the secret itself.
+  credentialRef  String?               @db.VarChar(255)
+  status         String                @default("UNTESTED") @db.VarChar(32)
+  lastCheckedAt  DateTime?
+  lastError      String?               @db.VarChar(512)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@unique([organizationId, provider])
+}
+
+model EventMember {
+  id          String            @id @default(cuid())
+  event       Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId     String
+  user        User              @relation("EventMemberUser", fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int               @db.UnsignedInt
+  roles       EventMemberRole[]
+  invitedById Int?              @db.UnsignedInt
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([eventId, userId])
+  @@index([userId])
+}
+
+model EventMemberRole {
+  id       String         @id @default(cuid())
+  member   EventMember    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  memberId String
+  role     EventStaffRole
+  // Set to the event id only for the OWNER role. The unique index makes a
+  // second owner (and so a racing transfer) physically impossible (ADR 0034).
+  ownerEventId String? @unique
+
+  @@unique([memberId, role])
+  @@index([role])
+}
+
+model EventInvitation {
+  id           String                @id @default(cuid())
+  event        Event                 @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId      String
+  email        String                @db.VarChar(254)
+  // Array of EventStaffRole values; OWNER is never invitable.
+  roles        Json
+  tokenHash    String                @unique @db.Char(64)
+  status       StaffInvitationStatus @default(PENDING)
+  expiresAt    DateTime
+  invitedById  Int                   @db.UnsignedInt
+  acceptedById Int?                  @db.UnsignedInt
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  @@index([eventId, status])
+}
+
+// Append-only audit trail for security-relevant changes. Payloads hold ids and
+// changed field names, not personal data.
+model AuditLog {
+  id             BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  occurredAt     DateTime @default(now()) @db.DateTime(3)
+  actorId        Int?     @db.UnsignedInt
+  organizationId String?
+  eventId        String?
+  action         String   @db.VarChar(64)
+  targetType     String   @db.VarChar(32)
+  targetId       String   @db.VarChar(64)
+  details        Json?
+  correlationId  String?  @db.Char(36)
+
+  @@index([organizationId, occurredAt])
+  @@index([eventId, occurredAt])
+  @@index([actorId, occurredAt])
+}
+
+// ---------------------------------------------------------------------------
+// Offline operations journal (ADR 0020). One row per received command; the
+// stored outcome is returned for every retry of the same commandId.
+// ---------------------------------------------------------------------------
+
+enum OperationOutcomeStatus {
+  APPLIED
+  CONFLICT
+  REJECTED
+}
+
+model OperationCommand {
+  serverSequence       BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  commandId            String                 @unique @db.Char(36)
+  event                Event                  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId              String
+  deviceId             String                 @db.VarChar(128)
+  deviceSequence       Int                    @db.UnsignedInt
+  commandType          String                 @db.VarChar(64)
+  schemaVersion        Int                    @db.UnsignedSmallInt
+  aggregateType        String                 @db.VarChar(32)
+  aggregateId          String                 @db.VarChar(128)
+  actorId              Int                    @db.UnsignedInt
+  authorizationGrantId String?                @db.VarChar(64)
+  correlationId        String                 @db.Char(36)
+  // Canonical SHA-256 of the envelope; a reused commandId with other content conflicts.
+  envelopeHash         String                 @db.Char(64)
+  envelope             Json
+  status               OperationOutcomeStatus
+  outcome              Json
+  clientCreatedAt      DateTime               @db.DateTime(3)
+  receivedAt           DateTime               @default(now()) @db.DateTime(3)
+  // Epochs the command was evaluated against (ADR 0034). The change feed only
+  // serves APPLIED commands of the current data epoch.
+  authorityEpoch       Int                    @default(1) @db.UnsignedInt
+  dataEpoch            Int                    @default(1) @db.UnsignedInt
+
+  @@unique([eventId, deviceId, deviceSequence], map: "OperationCommand_device_sequence_uq")
+  @@index([eventId, serverSequence])
+  @@index([eventId, dataEpoch, serverSequence])
+  @@index([eventId, aggregateType, aggregateId])
+}
+
+model OperationAggregate {
+  eventId       String
+  aggregateType String   @db.VarChar(32)
+  aggregateId   String   @db.VarChar(128)
+  version       Int      @db.UnsignedInt
+  updatedAt     DateTime @updatedAt
+
+  @@id([eventId, aggregateType, aggregateId])
+}
+
+model OfflineGrant {
+  id             String    @id @default(cuid())
+  event          Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId        String
+  userId         Int       @db.UnsignedInt
+  deviceId       String    @db.VarChar(128)
+  // Array of event permission strings effective at issue time.
+  permissions    Json
+  issuedAt       DateTime  @db.DateTime(3)
+  expiresAt      DateTime  @db.DateTime(3)
+  authorityEpoch Int       @db.UnsignedInt
+  revokedAt      DateTime?
+
+  @@index([eventId, userId, deviceId])
+}
+
+// ---------------------------------------------------------------------------
+// Event operations: rules, start list revisions, timing evidence, decisions.
+// ---------------------------------------------------------------------------
+
+enum TimingPrecision {
+  SECONDS
+  TENTHS
+  HUNDREDTHS
+}
+
+enum EventManagementMode {
+  EXTERNAL_TIMING
+  SIMPLE
+  FULL
+}
+
+enum StartListRevisionStatus {
+  DRAFT
+  VALIDATED
+  PUBLISHED
+  LOCKED
+  SUPERSEDED
+}
+
+model StartListRevision {
+  id               String                  @id @default(cuid())
+  event            Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId          String
+  revision         Int                     @db.UnsignedInt
+  status           StartListRevisionStatus @default(DRAFT)
+  rulesetId        String                  @db.VarChar(32)
+  rulesetVersion   String                  @db.VarChar(16)
+  competitionLevel String?                 @db.VarChar(32)
+  seed             String                  @db.VarChar(64)
+  // Per class algorithm id/version, parameters and the input revision/hash.
+  generation       Json
+  inputHash        String                  @db.VarChar(64)
+  // [{ competitorId, classId, corridorId, startTimeMs, bibNumber }]
+  assignments      Json
+  vacancies        Json
+  validation       Json
+  compliant        Boolean
+  generatedById    Int                     @db.UnsignedInt
+  createdAt        DateTime                @default(now())
+  publishedAt      DateTime?
+  publishedById    Int?                    @db.UnsignedInt
+  lockedAt         DateTime?
+  lockedById       Int?                    @db.UnsignedInt
+  supersededAt     DateTime?
+
+  @@unique([eventId, revision])
+  @@index([eventId, status])
+}
+
+enum ReadoutStatus {
+  ASSIGNED
+  UNKNOWN_CARD
+  AMBIGUOUS
+  DUPLICATE
+  // Removed by an operator (wrong card, test read); evidence is kept.
+  VOIDED
+}
+
+// Raw card readout evidence. Never updated except for competitor assignment
+// and voiding through an authorized resolution (ADR 0024); deleted only with
+// all event data or the event.
+model CardReadout {
+  id            String        @id @default(cuid())
+  event         Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId       String
+  commandId     String        @unique @db.Char(36)
+  // Namespaced transponder id, e.g. `si:8001234`.
+  transponderId String        @db.VarChar(96)
+  deviceId      String        @db.VarChar(128)
+  readAt        DateTime      @db.DateTime(3)
+  // Decoded punches and redacted raw frames (no card-holder data).
+  evidence      Json
+  // Stable hash of card content for duplicate detection.
+  contentHash   String        @db.VarChar(64)
+  competitorId  Int?          @db.UnsignedInt
+  status        ReadoutStatus
+  assignedById  Int?          @db.UnsignedInt
+  // Competitor result before this readout was applied (status, times,
+  // splits), so voiding the readout can restore it.
+  resultBefore  Json?
+  voidedAt      DateTime?     @db.DateTime(3)
+  voidedById    Int?          @db.UnsignedInt
+  voidReason    String?       @db.VarChar(500)
+  createdAt     DateTime      @default(now()) @db.DateTime(3)
+
+  @@index([eventId, transponderId])
+  @@index([eventId, status])
+  @@index([eventId, competitorId])
+  @@index([eventId, contentHash])
+}
+
+// Referee decisions applied on top of raw evidence; evidence stays unchanged.
+model ResultDecision {
+  id           String   @id @default(cuid())
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId      String
+  commandId    String   @unique @db.Char(36)
+  competitorId Int      @db.UnsignedInt
+  kind         String   @db.VarChar(32)
+  payload      Json
+  reason       String   @db.VarChar(500)
+  decidedById  Int      @db.UnsignedInt
+  decidedAt    DateTime @db.DateTime(3)
+  createdAt    DateTime @default(now()) @db.DateTime(3)
+
+  @@index([eventId, competitorId])
+}
+
+model CashdeskSession {
+  id            String    @id @default(cuid())
+  event         Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId       String
+  // Client-generated id so sessions can be opened offline.
+  clientId      String    @db.Char(36)
+  deviceId      String    @db.VarChar(128)
+  operatorId    Int       @db.UnsignedInt
+  currency      String    @db.Char(3)
+  // Integer minor units (e.g. haléře).
+  openingMinor  Int
+  closingMinor  Int?
+  expectedMinor Int?
+  openedAt      DateTime  @db.DateTime(3)
+  closedAt      DateTime? @db.DateTime(3)
+  closingNote   String?   @db.VarChar(500)
+
+  @@unique([eventId, clientId])
+  @@index([eventId, deviceId])
+}
+
+// Events whose historical creator could not be made an owner by the ownership
+// backfill (creator deleted, anonymized or missing). Nothing is assigned to a
+// guessed account; platform admins resolve these rows (ADR 0034).
+model EventOwnershipReview {
+  eventId     String   @id
+  createdById Int?     @db.UnsignedInt
+  reason      String   @db.VarChar(32)
+  createdAt   DateTime @default(now())
+  resolvedAt  DateTime?
+
+  @@index([resolvedAt])
 }

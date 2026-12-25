@@ -18,7 +18,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Badge, Button } from '@/components/atoms';
-import { BackLink, ConfirmDialog } from '@/components/molecules';
+import { ConfirmDialog } from '@/components/molecules';
 import {
   AppDataTable,
   AppPagination,
@@ -39,7 +39,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { toast } from '@/utils';
 import { useEvent } from '@/hooks';
 import { formatDate, formatDateTime, getLocaleKey } from '@/lib/date';
@@ -619,10 +619,8 @@ export function EventEntriesManagePage() {
   };
 
   return (
-    <MainPageLayout t={t} pageName={t('Pages.Event.EntriesManage.Title')}>
-      <section className="container mx-auto px-4 py-6">
-        <BackLink to={`/events/${eventId}`} className="mb-4" />
-
+    <EventManageLayout eventId={eventId} active="entries">
+      <section>
         <h1 className="mb-6 text-3xl font-bold tracking-tight text-ink">
           {t('Pages.Event.EntriesManage.Title')}
         </h1>
@@ -1044,6 +1042,6 @@ export function EventEntriesManagePage() {
           void handleStatusChange(entryId, status);
         }}
       />
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

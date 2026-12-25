@@ -26,7 +26,7 @@ export function rankByTime(entries: readonly TimedEntry[]): TimeRanking {
   for (let i = 0; i < sorted.length; i++) {
     const cur = sorted[i]!;
     const prev = i > 0 ? sorted[i - 1] : undefined;
-    const prevRank = prev ? rankById.get(prev.id) ?? pos : undefined;
+    const prevRank = prev ? (rankById.get(prev.id) ?? pos) : undefined;
     const rank =
       prev && cur.time === prev.time && prevRank != null ? prevRank : pos;
     rankById.set(cur.id, rank);

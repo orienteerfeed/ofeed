@@ -78,6 +78,8 @@ After:
 - A course that passes the same radio control twice (butterfly or loop) gets one
   column for that code.
 - Codes are matched numerically, so `031` matches split control code 31.
+- A punch of a replacement unit is stored as a split of the control it stands for
+  (ADR [0031](../architecture/adr/0031-alternative-control-codes.md)).
 - Radio flag changes reach split data within the 5 s server-side cache of radio
   codes per class. Open results pages poll the list of radio controls every 60
   s.

@@ -8,6 +8,7 @@ import type { MopDocument } from '../meos.parser.js';
 const mockPrisma = vi.hoisted(() => {
   const tx = {
     $queryRaw: vi.fn().mockResolvedValue([]),
+    event: { findUnique: vi.fn().mockResolvedValue({ dataSource: null }) },
     punch: { findMany: vi.fn().mockResolvedValue([]), updateMany: vi.fn() },
     split: { deleteMany: vi.fn(), create: vi.fn() },
     protocol: { createMany: vi.fn(), deleteMany: vi.fn() },
@@ -67,7 +68,7 @@ const EVENT = {
   id: EVENT_ID,
   date: new Date('2024-06-15T00:00:00.000Z'),
   timezone: 'Europe/Prague',
-  authorId: 11,
+  auditUserId: 11,
 };
 
 function existingCompetitor(overrides: Record<string, unknown> = {}) {
@@ -696,6 +697,24 @@ describe('processMopDocument', () => {
     expect(mockTx.organisation.deleteMany).not.toHaveBeenCalled();
     expect(mockTx.class.deleteMany).not.toHaveBeenCalled();
     expect(mockTx.competitor.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it('writes nothing when MeOS is not the event data source', async () => {
+    mockTx.event.findUnique.mockResolvedValueOnce({ dataSource: 'ORIS' });
+    const doc: MopDocument = {
+      rootType: 'MOPDiff',
+      orgs: [{ id: 1, name: 'SK Praga' }],
+      classes: [],
+      competitors: [],
+      teams: [],
+    } as MopDocument;
+
+    await expect(processMopDocument(EVENT_ID, doc, EVENT)).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: 'DATA_SOURCE_MISMATCH',
+    });
+    expect(mockTx.organisation.create).not.toHaveBeenCalled();
+    expect(mockTx.organisation.upsert).not.toHaveBeenCalled();
   });
 
   it('processes orgs → classes → competitors → teams in order', async () => {

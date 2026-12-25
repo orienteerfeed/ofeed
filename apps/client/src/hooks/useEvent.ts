@@ -25,6 +25,7 @@ const GET_EVENT = gql`
       discipline
       externalSource
       externalEventId
+      dataSource
       entriesOpenAt
       entriesCloseAt
       resultsOfficialAt
@@ -35,7 +36,7 @@ const GET_EVENT = gql`
       defaultStartMode
       relay
       published
-      authorId
+      createdById
       classes {
         id
         name

@@ -8,7 +8,7 @@ const db = (
   owner: number | null = 7,
 ) => ({
   event: {
-    findUnique: vi.fn().mockResolvedValue(owner === null ? null : { authorId: owner }),
+    findUnique: vi.fn().mockResolvedValue(owner === null ? null : { members: [{ userId: owner }] }),
     findUniqueOrThrow: vi.fn().mockResolvedValue({
       name: 'Race',
       location: 'Test',

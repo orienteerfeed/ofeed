@@ -55,7 +55,7 @@ describe('REST changelog processing', () => {
       processedByUserId: null,
     };
     db.event.findUnique.mockImplementation(async ({ where }) =>
-      ['event-1', 'event-2'].includes(where.id) ? { id: where.id, authorId: owner } : null,
+      ['event-1', 'event-2'].includes(where.id) ? { id: where.id, members: [{ userId: owner }] } : null,
     );
     db.eventPassword.findUnique.mockResolvedValue({
       password: encodeBase64(encrypt('fixture-password')),

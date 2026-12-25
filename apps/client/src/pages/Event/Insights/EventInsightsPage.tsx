@@ -8,65 +8,62 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/atoms';
-import { BackLink } from '@/components/molecules';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { MainPageLayout } from '@/templates/MainPageLayout';
+import { EventManageLayout } from '@/templates/EventManageLayout';
 import { useEvent } from '@/hooks/useEvent';
-import PATHNAMES from '@/lib/paths/pathnames';
 
 const insights = [
   {
     id: 'devices',
     title: 'Pages.Insights.Devices.Title',
     description: 'Pages.Insights.Devices.Description',
-    path: '/events/$eventId/insights/devices',
+    path: '/events/$eventId/manage/insights/devices',
     icon: ChartLine,
   },
   {
     id: 'punches',
     title: 'Pages.Insights.RadioPunches.Title',
     description: 'Pages.Insights.RadioPunches.Description',
-    path: '/events/$eventId/insights/punches',
+    path: '/events/$eventId/manage/insights/punches',
     icon: Radio,
   },
   {
     id: 'anomalies',
     title: 'Pages.Insights.Anomalies.Title',
     description: 'Pages.Insights.Anomalies.Description',
-    path: '/events/$eventId/insights/anomalies',
+    path: '/events/$eventId/manage/insights/anomalies',
     icon: ScanSearch,
   },
   {
     id: 'cards',
     title: 'Pages.Insights.Cards.Title',
     description: 'Pages.Insights.Cards.Description',
-    path: '/events/$eventId/insights/cards',
+    path: '/events/$eventId/manage/insights/cards',
     icon: ScanLine,
   },
   {
     id: 'entries',
     title: 'Pages.Insights.Entries.Title',
     description: 'Pages.Insights.Entries.Description',
-    path: '/events/$eventId/insights/entries',
+    path: '/events/$eventId/manage/insights/entries',
     icon: ChartLine,
   },
   {
     id: 'payments',
     title: 'Pages.Insights.Payments',
     description: 'Pages.Insights.PaymentsDescription',
-    path: '/events/$eventId/insights/payments',
+    path: '/events/$eventId/manage/insights/payments',
     icon: ReceiptText,
   },
 ] as const;
 
 export function EventInsightsPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/insights' });
+  const { eventId } = useParams({ from: '/events/$eventId/manage/insights' });
   const { t } = useTranslation();
   const { event } = useEvent(eventId);
   return (
-    <MainPageLayout t={t}>
-      <section className="container mx-auto space-y-6 px-4 py-6">
-        <BackLink to={PATHNAMES.eventDetail(eventId).url} />
+    <EventManageLayout eventId={eventId} active="insights">
+      <section className="space-y-6">
         <header>
           <h1 className="text-3xl font-bold tracking-tight text-ink">
             {t('Pages.Insights.Title')}
@@ -99,6 +96,6 @@ export function EventInsightsPage() {
           ))}
         </div>
       </section>
-    </MainPageLayout>
+    </EventManageLayout>
   );
 }

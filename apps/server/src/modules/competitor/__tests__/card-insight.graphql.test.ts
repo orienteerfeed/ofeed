@@ -13,7 +13,7 @@ const source = `query CardInsight($eventId: String!) {
   }
 }`;
 const prisma = () => ({
-  event: { findUnique: vi.fn().mockResolvedValue({ authorId: 7 }) },
+  event: { findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }] }) },
   user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
   competitor: {
     findMany: vi.fn().mockResolvedValue([
