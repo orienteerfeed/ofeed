@@ -66,12 +66,27 @@ jobs:
           --to-schema prisma/schema.prisma
           --exit-code
 
-      - name: Run real REST and IOF course import tests
+      - name: Build shared packages and generate Prisma client
         if: ${{ !inputs.advisory }}
-        env:
-          RUN_COURSE_IMPORT_DB_TESTS: "1"
         run: |
           pnpm --filter @repo/shared build
           pnpm --filter @repo/event-core build
           pnpm --filter ./apps/server db:generate
-          pnpm --filter ./apps/server exec vitest run src/modules/course/__tests__/course-definition.integration.test.ts
+
+      - name: Run real REST and IOF course import and namespace tests
+        if: ${{ !inputs.advisory }}
+        env:
+          RUN_COURSE_IMPORT_DB_TESTS: "1"
+          RUN_IOF_NAMESPACE_DB_TESTS: "1"
+        run: >-
+          pnpm --filter ./apps/server exec vitest run
+          src/modules/course/__tests__/course-definition.integration.test.ts
+          src/modules/upload/__tests__/upload.start-extensions.integration.test.ts
+
+      - name: Upgrade test from the develop schema with populated data (ADR 0034)
+        if: ${{ !inputs.advisory }}
+        run: scripts/ci/test-migration-upgrade.sh
+
+      - name: Run real-database integration suites (ownership, offline operations, payments, race office, punches, start lists)
+        if: ${{ !inputs.advisory }}
+        run: scripts/ci/run-db-integration-suites.sh

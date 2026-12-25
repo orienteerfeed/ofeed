@@ -888,9 +888,16 @@ export async function updateEntryOrderForGraphQL(
 ): Promise<void> {
   const eventId = await findEntryEventId(prisma, input.entryId);
   await requireEventOwnerOrAdmin(prisma, auth, eventId);
-  return entryPaymentTransaction(prisma, eventId, input.entryId, (tx) =>
-    updateEntryOrderInTransaction(tx, auth, input),
-  );
+  // Start-slot claims serialize on the event row (createEntryOrder, processing,
+  // office desk); an edit that moves a slot must take the same lock first, then
+  // the entry row, so a concurrent new order cannot claim the same time.
+  await eventPunchTransaction(prisma, eventId, async (tx) => {
+    const rows = await tx.$queryRaw<Array<{ id: string }>>`
+      SELECT id FROM Entry WHERE id = ${input.entryId} AND eventId = ${eventId} FOR UPDATE
+    `;
+    if (!rows.length) throw new NotFoundError('Entry order not found for this event.');
+    await updateEntryOrderInTransaction(tx, auth, input);
+  });
 }
 
 async function updateEntryOrderInTransaction(
