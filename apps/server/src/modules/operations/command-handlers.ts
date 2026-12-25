@@ -19,7 +19,9 @@ import {
   refundEntryPaymentInTransaction,
 } from '../entry/entry-payment-write.js';
 import {
+  EFFECTIVE_READOUT_STATUSES,
   findEffectiveReadout,
+  hasNewerEffectiveReadout,
   projectReadoutResult,
   reprojectLatestReadout,
   restoreAfterVoid,
@@ -129,8 +131,14 @@ const recordReadout: Handler<TimingReadoutRecordPayload> = async (
     }
   }
   // A new card content of a known competitor sets the result (spec readout-result).
+  // A readout that is older than one already effective is kept as evidence only.
+  const readAt = new Date(payload.readAtMs);
+  const superseded =
+    status === 'ASSIGNED' &&
+    competitorId !== null &&
+    (await hasNewerEffectiveReadout(tx, eventId, competitorId, readAt));
   const projection =
-    status === 'ASSIGNED' && competitorId !== null
+    status === 'ASSIGNED' && competitorId !== null && !superseded
       ? await projectReadoutResult(tx, {
           eventId,
           competitorId,
@@ -144,7 +152,7 @@ const recordReadout: Handler<TimingReadoutRecordPayload> = async (
       commandId: envelope.commandId,
       transponderId: payload.transponderId,
       deviceId: envelope.deviceId,
-      readAt: new Date(payload.readAtMs),
+      readAt,
       evidence: payload.evidence as Prisma.InputJsonValue,
       contentHash: payload.contentHash,
       competitorId,
@@ -160,7 +168,14 @@ const assignReadout: Handler<ReadoutAssignPayload> = async ({ tx, envelope, acto
   if (refusal) return refusal;
   const readout = await tx.cardReadout.findFirst({
     where: { eventId: envelope.eventId, commandId: payload.readoutCommandId },
-    select: { id: true, evidence: true, status: true, competitorId: true, resultBefore: true },
+    select: {
+      id: true,
+      evidence: true,
+      status: true,
+      competitorId: true,
+      resultBefore: true,
+      readAt: true,
+    },
   });
   if (!readout) return notFound('Readout not found in this event.');
   if (readout.status === 'VOIDED') {
@@ -169,12 +184,66 @@ const assignReadout: Handler<ReadoutAssignPayload> = async ({ tx, envelope, acto
   if (!(await findEventCompetitor(tx, envelope.eventId, payload.competitorId))) {
     return notFound('Competitor not found in this event.');
   }
-  const projection = await projectReadoutResult(tx, {
-    eventId: envelope.eventId,
-    competitorId: payload.competitorId,
-    evidence: readout.evidence,
-    actorId,
-  });
+  const { eventId } = envelope;
+  const former =
+    readout.competitorId !== null && readout.competitorId !== payload.competitorId
+      ? readout.competitorId
+      : null;
+  const touched = [payload.competitorId];
+
+  // Moving a readout between competitors first gives the former competitor the
+  // result it had without this readout (the previous readout, or the snapshot
+  // taken before the first one); this runs while the readout still belongs to
+  // that competitor so its snapshot is found.
+  if (former !== null) {
+    const effective = await findEffectiveReadout(tx, eventId, former);
+    if (effective?.id === readout.id) {
+      const outcome = await restoreAfterVoid(tx, {
+        eventId,
+        competitorId: former,
+        actorId,
+        excludeReadoutId: readout.id,
+      });
+      if (outcome !== 'UNCHANGED') touched.push(former);
+    } else if (readout.resultBefore !== null) {
+      // Not the effective readout, but it holds the state before the first
+      // readout: hand that snapshot to the earliest readout that stays.
+      const heir = await tx.cardReadout.findFirst({
+        where: {
+          eventId,
+          competitorId: former,
+          id: { not: readout.id },
+          status: { in: [...EFFECTIVE_READOUT_STATUSES] },
+        },
+        orderBy: [{ readAt: 'asc' }, { createdAt: 'asc' }],
+        select: { id: true },
+      });
+      if (heir) {
+        await tx.cardReadout.update({
+          where: { id: heir.id },
+          data: { resultBefore: readout.resultBefore as Prisma.InputJsonValue },
+        });
+      }
+    }
+  }
+
+  // A readout that is older than the competitor's effective one is kept as
+  // evidence and does not replace the newer result.
+  const superseded = await hasNewerEffectiveReadout(
+    tx,
+    eventId,
+    payload.competitorId,
+    readout.readAt,
+    readout.id,
+  );
+  const projection = superseded
+    ? null
+    : await projectReadoutResult(tx, {
+        eventId,
+        competitorId: payload.competitorId,
+        evidence: readout.evidence,
+        actorId,
+      });
   // Re-assigning to the same competitor keeps the result before the first assignment.
   const sameCompetitor =
     readout.competitorId === payload.competitorId && readout.resultBefore !== null;
@@ -187,7 +256,7 @@ const assignReadout: Handler<ReadoutAssignPayload> = async ({ tx, envelope, acto
       ...(sameCompetitor ? {} : { resultBefore: resultBefore(projection) }),
     },
   });
-  return { kind: 'applied', touchedCompetitorIds: [payload.competitorId] };
+  return { kind: 'applied', touchedCompetitorIds: touched };
 };
 
 /**

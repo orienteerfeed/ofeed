@@ -148,13 +148,14 @@ class FakeServer implements SyncTransport {
   }
 }
 
-async function setup(now = { value: 1_000 }) {
+async function setup(now = { value: 1_000 }, actorId?: number | null) {
   const journal = await OfflineJournal.open(new IDBFactory(), nextId);
   const server = new FakeServer();
   const engine = new SyncEngine({
     journal,
     transport: server,
     eventId: EVENT,
+    ...(actorId === undefined ? {} : { actorId }),
     now: () => now.value,
     random: () => 1,
     locks: null,
@@ -179,6 +180,41 @@ describe('sync engine', () => {
       state: 'ONLINE_SYNCED',
       fullySynchronized: true,
     });
+  });
+
+  it('submits only the commands of the signed-in user and keeps the others for their author', async () => {
+    const { journal, server, engine } = await setup({ value: 1_000 }, 8);
+    await journal.enqueue(command('si:mine'), 1_000, nextId); // actor 7 (the other user)
+    await journal.enqueue({ ...command('si:own'), actorId: 8 }, 1_000, nextId);
+    await engine.syncOnce();
+    expect(server.received.map(e => e.aggregateId)).toEqual(['si:own']);
+    // The foreign command is untouched: still pending, not rejected, not counted.
+    const left = await journal.entries(EVENT);
+    expect(left.map(e => [e.envelope.aggregateId, e.status])).toEqual([
+      ['si:mine', 'PENDING'],
+    ]);
+    expect(engine.getStatus().summary.pending).toBe(0);
+
+    // Its author signs in again on the same browser and the command goes out.
+    const author = new SyncEngine({
+      journal,
+      transport: server,
+      eventId: EVENT,
+      actorId: 7,
+      now: () => 1_000,
+      random: () => 1,
+      locks: null,
+    });
+    await author.syncOnce();
+    expect(server.received.map(e => e.aggregateId)).toContain('si:mine');
+  });
+
+  it('submits nothing while nobody is signed in', async () => {
+    const { journal, server, engine } = await setup({ value: 1_000 }, null);
+    await journal.enqueue(command('si:1'), 1_000, nextId);
+    await engine.syncOnce();
+    expect(server.received).toEqual([]);
+    expect(await journal.entries(EVENT)).toHaveLength(1);
   });
 
   it('keeps commands durable while offline and retries with backoff', async () => {

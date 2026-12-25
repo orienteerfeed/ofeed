@@ -8,6 +8,10 @@ vi.mock('@/stores/auth/session-manager', () => ({
   authenticatedFetch: fetchMock,
 }));
 
+vi.mock('@/stores/auth/auth-store', () => ({
+  useUser: () => ({ id: 7 }),
+}));
+
 import { useOfflineSync } from '@/hooks/useOfflineSync';
 
 const json = (data: unknown, status = 200) =>

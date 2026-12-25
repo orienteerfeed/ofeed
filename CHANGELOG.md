@@ -373,6 +373,12 @@ and this project adheres to
   permission again under the event lock; account deletion re-reads ownership
   with locking reads; organization role changes, removals and event moves revoke
   offline grants; grant issue and revoke take the event lock.
+- Offline outbox: a browser shared by several users submits only the commands
+  of the signed-in user; commands queued by someone else stay pending for their
+  author instead of being rejected for a foreign actor.
+- Readouts: a delayed older readout no longer replaces the result of a newer
+  one, and assigning a readout to another competitor restores the former
+  competitor's result.
 - Race office: a changed cart no longer replaces an unconfirmed transaction and
   the recovery banner appears without a reload.
 - Ownerless events are listed for administrators (`ownershipReviews`) and

@@ -1,3 +1,4 @@
+import { useUser } from '@/stores/auth/auth-store';
 import {
   deriveConnectionIndicator,
   summarizeOutbox,
@@ -63,6 +64,7 @@ export interface OfflineSync {
 }
 
 export function useOfflineSync(eventId: string): OfflineSync {
+  const userId = useUser()?.id ?? null;
   const [journal, setJournal] = useState<OfflineJournal | null>(null);
   const [storageFailure, setStorageFailure] =
     useState<OfflineStorageError | null>(null);
@@ -99,13 +101,14 @@ export function useOfflineSync(eventId: string): OfflineSync {
     return new SyncEngine({
       journal,
       eventId,
+      actorId: userId,
       transport: createRestTransport(authenticatedFetch, config.BASE_API_URL),
       locks:
         typeof navigator !== 'undefined' && 'locks' in navigator
           ? navigator.locks
           : null,
     });
-  }, [journal, eventId]);
+  }, [journal, eventId, userId]);
 
   const runSync = useCallback(
     (work: (engine: SyncEngine) => Promise<void>) => {

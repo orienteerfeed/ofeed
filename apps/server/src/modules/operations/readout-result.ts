@@ -704,12 +704,44 @@ export async function findEffectiveReadout(
   tx: Tx,
   eventId: string,
   competitorId: number,
+  excludeReadoutId?: string,
 ): Promise<{ id: string; evidence: Prisma.JsonValue } | null> {
   return tx.cardReadout.findFirst({
-    where: { eventId, competitorId, status: { in: [...EFFECTIVE_READOUT_STATUSES] } },
+    where: {
+      eventId,
+      competitorId,
+      status: { in: [...EFFECTIVE_READOUT_STATUSES] },
+      ...(excludeReadoutId === undefined ? {} : { id: { not: excludeReadoutId } }),
+    },
     orderBy: [{ readAt: 'desc' }, { createdAt: 'desc' }],
     select: { id: true, evidence: true },
   });
+}
+
+/**
+ * True when the competitor already has an effective readout that was read
+ * after `readAt`. Such a readout owns the result: a readout that arrives late
+ * (an offline workstation uploading older reads) is kept as evidence but must
+ * not be projected over it, in line with `findEffectiveReadout`.
+ */
+export async function hasNewerEffectiveReadout(
+  tx: Tx,
+  eventId: string,
+  competitorId: number,
+  readAt: Date,
+  excludeReadoutId?: string,
+): Promise<boolean> {
+  const newer = await tx.cardReadout.findFirst({
+    where: {
+      eventId,
+      competitorId,
+      status: { in: [...EFFECTIVE_READOUT_STATUSES] },
+      readAt: { gt: readAt },
+      ...(excludeReadoutId === undefined ? {} : { id: { not: excludeReadoutId } }),
+    },
+    select: { id: true },
+  });
+  return newer !== null;
 }
 
 /**
@@ -719,12 +751,23 @@ export async function findEffectiveReadout(
  */
 export async function restoreAfterVoid(
   tx: Tx,
-  options: { eventId: string; competitorId: number; actorId: number },
+  options: {
+    eventId: string;
+    competitorId: number;
+    actorId: number;
+    /** A readout that is moving away from the competitor and no longer counts. */
+    excludeReadoutId?: string;
+  },
 ): Promise<'REPROJECTED' | 'RESTORED' | 'UNCHANGED'> {
-  const { eventId, competitorId, actorId } = options;
-  const previous = await findEffectiveReadout(tx, eventId, competitorId);
+  const { eventId, competitorId, actorId, excludeReadoutId } = options;
+  const previous = await findEffectiveReadout(tx, eventId, competitorId, excludeReadoutId);
   if (previous) {
-    const projection = await projectReadoutResult(tx, { ...options, evidence: previous.evidence });
+    const projection = await projectReadoutResult(tx, {
+      eventId,
+      competitorId,
+      actorId,
+      evidence: previous.evidence,
+    });
     return projection?.written ? 'REPROJECTED' : 'UNCHANGED';
   }
   const readouts = await tx.cardReadout.findMany({

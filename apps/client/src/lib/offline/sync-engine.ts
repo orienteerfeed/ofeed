@@ -142,6 +142,14 @@ export interface SyncEngineOptions {
   now?: () => number;
   random?: () => number;
   batchSize?: number;
+  /**
+   * The signed-in user. Commands in the event-scoped journal that another user
+   * queued on this browser are neither submitted (the server would reject them
+   * for a foreign actor and the rejection is final) nor counted; they stay in
+   * the journal for their author. `null` (nobody signed in) submits nothing;
+   * `undefined` disables the filter.
+   */
+  actorId?: number | null;
   /** Serializes syncs of one event across tabs when the Web Locks API exists. */
   locks?: Pick<LockManager, 'request'> | null;
 }
@@ -218,9 +226,22 @@ export class SyncEngine {
     return true;
   }
 
+  /** Journal entries this user may submit. */
+  private async ownEntries(journal: OfflineJournal, eventId: string) {
+    const entries = await journal.entries(eventId);
+    const { actorId } = this.options;
+    if (actorId === undefined) return entries;
+    return entries.filter(
+      entry => actorId !== null && entry.envelope.actorId === actorId
+    );
+  }
+
   async refreshSummary(): Promise<void> {
     try {
-      const entries = await this.options.journal.entries(this.options.eventId);
+      const entries = await this.ownEntries(
+        this.options.journal,
+        this.options.eventId
+      );
       this.update({ summary: summarizeOutbox(entries) });
     } catch (cause) {
       if (!this.storageFailed(cause)) throw cause;
@@ -229,7 +250,10 @@ export class SyncEngine {
 
   /** Makes every pending command due immediately (manual "retry now"). */
   async retryNow(): Promise<void> {
-    const entries = await this.options.journal.entries(this.options.eventId);
+    const entries = await this.ownEntries(
+      this.options.journal,
+      this.options.eventId
+    );
     await this.options.journal.saveEntries(retryNow(entries, this.now()));
     await this.syncOnce();
   }
@@ -283,7 +307,7 @@ export class SyncEngine {
       else if (!this.storageFailed(cause)) failure = cause;
     }
     try {
-      const entries = await journal.entries(eventId);
+      const entries = await this.ownEntries(journal, eventId);
       this.update({ summary: summarizeOutbox(entries) });
     } catch (cause) {
       if (!this.storageFailed(cause)) failure ??= cause;
@@ -310,7 +334,7 @@ export class SyncEngine {
     eventId: string
   ): Promise<void> {
     for (let round = 0; round < MAX_PUSH_ROUNDS; round += 1) {
-      const entries = await journal.entries(eventId);
+      const entries = await this.ownEntries(journal, eventId);
       const batch = selectBatch(entries, this.now(), this.batchSize, {
         onePerAggregate: true,
       });

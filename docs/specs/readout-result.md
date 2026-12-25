@@ -36,6 +36,13 @@ After:
    `RECREATIONAL_2026`), timing precision, start mode and the competitor's
    referee decisions. A `result.decision.record` re-evaluates the latest
    readout of the competitor.
+   The effective readout of a competitor is the one with the latest `readAt`.
+   A readout that arrives later but was read earlier (an offline workstation
+   uploading old reads) is stored as evidence and does not replace the newer
+   result. Assigning a readout that already belongs to another competitor moves
+   it: the former competitor first gets the result without it (previous readout,
+   else the snapshot before the first readout), and both competitors are
+   published.
 2. The competitor gets `status`, `startTime` (card start, else kept),
    `finishTime`, `time` (whole seconds) and its splits replaced by the course
    splits (missing controls with `time = null`). Changes go to the competitor

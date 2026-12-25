@@ -25,6 +25,8 @@ const projections = vi.hoisted(() => ({
   projectReadoutResult: vi.fn(async (): Promise<unknown> => null),
   reprojectLatestReadout: vi.fn(async () => null),
   findEffectiveReadout: vi.fn(async (): Promise<unknown> => null),
+  hasNewerEffectiveReadout: vi.fn(async () => false),
+  EFFECTIVE_READOUT_STATUSES: ['ASSIGNED', 'DUPLICATE'],
   restoreAfterVoid: vi.fn(async () => 'RESTORED'),
 }));
 // The result evaluation has its own tests (readout-result.test.ts).

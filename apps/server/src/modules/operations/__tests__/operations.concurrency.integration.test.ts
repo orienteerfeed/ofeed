@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { COMMAND_ENVELOPE_VERSION, type CommandType } from '@repo/event-core';
+import { COMMAND_ENVELOPE_VERSION, getCommandDefinition, type CommandType } from '@repo/event-core';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createPrismaClient } from '../../../db/prisma-client.js';
 
@@ -232,6 +232,124 @@ describe.skipIf(!settings.url)('offline operations on disposable MariaDB (ADR 00
     expect(
       (await client.offlineGrant.findUniqueOrThrow({ where: { id: token.grantId } })).revokedAt,
     ).not.toBeNull();
+  });
+
+  // Readout ordering and reassignment (ADR 0024, review findings).
+  const timedReadout = (
+    card: number,
+    hash: string,
+    readAtOffsetMs: number,
+    finishOffsetMs: number,
+  ) =>
+    envelope(card, hash, {
+      payload: {
+        ...readoutPayload(card, hash),
+        readAtMs: START.getTime() + readAtOffsetMs,
+        evidence: {
+          start: { timeMs: START.getTime(), ambiguous: false },
+          finish: { timeMs: START.getTime() + finishOffsetMs, ambiguous: false },
+          check: null,
+          punches: [],
+          precisionMs: 1000,
+        },
+      },
+    });
+  const readoutOp = (
+    commandType: 'readout.assign' | 'readout.void',
+    readoutCommandId: string,
+    payload: Record<string, unknown>,
+  ) => {
+    const definition = getCommandDefinition(commandType);
+    if (!definition) throw new Error(commandType);
+    return envelope(0, 'x'.repeat(32), {
+      commandType,
+      aggregateType: definition.aggregateType,
+      aggregateId: readoutCommandId,
+      payload: { readoutCommandId, ...payload },
+    });
+  };
+  const makeCompetitor = async (card: number, registration: string) => {
+    const cls =
+      (await client.class.findFirst({ where: { eventId } })) ??
+      (await client.class.create({ data: { eventId, name: 'H21' } }));
+    return client.competitor.create({
+      data: {
+        classId: cls.id,
+        firstname: registration,
+        lastname: 'Runner',
+        registration,
+        card,
+        status: 'Inactive',
+        startTime: START,
+      },
+    });
+  };
+  const finishOf = async (competitorId: number) =>
+    (await client.competitor.findUniqueOrThrow({ where: { id: competitorId } })).finishTime;
+
+  it('keeps a delayed older readout from replacing the newer result and voids consistently', async () => {
+    const card = 8_300_001;
+    const competitor = await makeCompetitor(card, 'ORD0001');
+    const newer = timedReadout(card, 'a'.repeat(32), 60_000, 3_600_000);
+    const older = timedReadout(card, 'b'.repeat(32), 1_000, 1_800_000);
+
+    await ingestCommands(client, auth, eventId, [newer]);
+    expect((await finishOf(competitor.id))?.getTime()).toBe(START.getTime() + 3_600_000);
+
+    // The offline workstation uploads the older read afterwards.
+    const late = await ingestCommands(client, auth, eventId, [older]);
+    expect(late.outcomes[0]).toMatchObject({ status: 'APPLIED' });
+    expect((await finishOf(competitor.id))?.getTime()).toBe(START.getTime() + 3_600_000);
+    const stored = await client.cardReadout.findMany({ where: { eventId } });
+    expect(stored).toHaveLength(2);
+    expect(stored.find((row) => row.commandId === older.commandId)).toMatchObject({
+      status: 'ASSIGNED',
+      resultBefore: null,
+    });
+
+    // Voiding the late older readout changes nothing; voiding the newer one
+    // brings the older one back, and voiding that restores the original result.
+    const voidOlder = readoutOp('readout.void', older.commandId, { reason: null });
+    await ingestCommands(client, auth, eventId, [voidOlder]);
+    expect((await finishOf(competitor.id))?.getTime()).toBe(START.getTime() + 3_600_000);
+    const voidNewer = readoutOp('readout.void', newer.commandId, { reason: null });
+    await ingestCommands(client, auth, eventId, [voidNewer]);
+    expect(await finishOf(competitor.id)).toBeNull();
+  });
+
+  it('restores the former competitor when a readout is assigned to another one', async () => {
+    const card = 8_300_002;
+    // The card belongs to nobody known: the readout waits for a manual assignment.
+    const a = await makeCompetitor(8_300_010, 'ORD0010');
+    const b = await makeCompetitor(8_300_011, 'ORD0011');
+    const record = timedReadout(card, 'e'.repeat(32), 1_000, 2_400_000);
+    await ingestCommands(client, auth, eventId, [record]);
+    const assign = (competitorId: number) =>
+      readoutOp('readout.assign', record.commandId, { competitorId });
+
+    await ingestCommands(client, auth, eventId, [assign(a.id)]);
+    expect((await finishOf(a.id))?.getTime()).toBe(START.getTime() + 2_400_000);
+
+    // A second operator assigns the same readout to somebody else.
+    const moved = await ingestCommands(client, auth, eventId, [assign(b.id)]);
+    expect(moved.outcomes[0]).toMatchObject({ status: 'APPLIED' });
+    expect(moved.touchedCompetitorIds.sort()).toEqual([a.id, b.id].sort());
+    // A no longer carries B's run, B has it, and the readout belongs to B only.
+    expect(await finishOf(a.id)).toBeNull();
+    expect((await client.competitor.findUniqueOrThrow({ where: { id: a.id } })).status).toBe(
+      'Inactive',
+    );
+    expect((await finishOf(b.id))?.getTime()).toBe(START.getTime() + 2_400_000);
+    expect(
+      (await client.cardReadout.findFirstOrThrow({ where: { commandId: record.commandId } }))
+        .competitorId,
+    ).toBe(b.id);
+
+    // Voiding the readout now restores B to the state before it, not A's.
+    await ingestCommands(client, auth, eventId, [
+      readoutOp('readout.void', record.commandId, { reason: null }),
+    ]);
+    expect(await finishOf(b.id)).toBeNull();
   });
 
   it('never lets the change-feed cursor skip a command committed by a concurrent writer', async () => {
