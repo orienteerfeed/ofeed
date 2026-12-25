@@ -54,11 +54,30 @@ export class SlidingWindowLimiter {
 
 export const reactionLimiter = new SlidingWindowLimiter();
 
-/** Throws-free check of both limits; the IP counter is only touched if the viewer passes. */
+/** Backstops that hold even when viewer keys and IPs are rotated by a client. */
+export const COMPETITOR_RULE: RateLimitRule = { limit: 300, windowMs: 60_000 };
+export const EVENT_RULE: RateLimitRule = { limit: 3000, windowMs: 60_000 };
+
+export type ReactionLimitKeys = {
+  viewerId: string;
+  /** Null when no trustworthy client address exists; the shared IP bucket is then skipped. */
+  ip: string | null;
+  competitorId: number;
+  eventId: string;
+};
+
+/**
+ * Checks every bucket. Viewer keys are client-chosen, so the IP, per-competitor and per-event
+ * caps are what bound a client that rotates them. Returns false when any bucket is exceeded.
+ */
 export function allowReaction(
-  viewerId: string,
-  ip: string,
+  keys: ReactionLimitKeys,
   limiter: SlidingWindowLimiter = reactionLimiter,
 ): boolean {
-  return limiter.consume(`v:${viewerId}`, VIEWER_RULE) && limiter.consume(`ip:${ip}`, IP_RULE);
+  return (
+    limiter.consume(`v:${keys.viewerId}`, VIEWER_RULE) &&
+    (keys.ip === null || limiter.consume(`ip:${keys.ip}`, IP_RULE)) &&
+    limiter.consume(`c:${keys.competitorId}`, COMPETITOR_RULE) &&
+    limiter.consume(`e:${keys.eventId}`, EVENT_RULE)
+  );
 }

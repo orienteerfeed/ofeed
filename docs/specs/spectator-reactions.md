@@ -61,7 +61,11 @@ the reaction window counts from `Event.date`.
   hidden by the read path, not deleted.
 - Event unpublished, disabled or window closed: mutation returns 404/403, the
   summary stays hidden when disabled.
-- Missing or malformed viewer key: rejected. Signed-in viewers use `u:<userId>`.
+- Missing or malformed viewer key: rejected. Signed-in viewers use `u:<userId>`;
+  an anonymous reaction from the same device is adopted on the next change (or
+  removed if the user already reacted).
+- Forged `x-forwarded-for` or rotated viewer keys: the IP is the last forwarded
+  entry, and per-competitor and per-event caps bound the rest.
 - DST and timezone: the window closes at local midnight of the event day + 8
   days in `Event.timezone` (invalid zone falls back to UTC).
 - Redis absent: subscription works per replica; rate limiting is per replica.

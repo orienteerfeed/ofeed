@@ -237,4 +237,90 @@ describe('setCompetitorReaction', () => {
       }),
     });
   });
+
+  it('runs the compare-and-set transaction at READ COMMITTED so retries see concurrent commits', async () => {
+    const { db, raw } = database();
+    await setCompetitorReaction(db, anonymous(), input('like'));
+    expect(raw.$transaction).toHaveBeenCalledWith(expect.any(Function), {
+      isolationLevel: 'ReadCommitted',
+    });
+  });
+
+  it('recovers when a concurrent request commits between retries', async () => {
+    const { db, tx } = database();
+    tx.competitorReaction.createMany.mockResolvedValue({ count: 0 });
+    tx.competitorReaction.findUnique
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ reaction: 'like' });
+    tx.competitorReaction.updateMany.mockResolvedValue({ count: 1 });
+    await expect(setCompetitorReaction(db, anonymous(), input('fire'))).resolves.toBeDefined();
+    expect(tx.competitorReaction.updateMany).toHaveBeenCalled();
+  });
+
+  it('keys the IP limiter on the last forwarded entry, so forged leading entries do not help', async () => {
+    const { db } = database();
+    const forged = (n: number) => ({
+      auth: { isAuthenticated: false as const, type: null },
+      request: new Request('http://localhost/graphql', {
+        headers: {
+          'x-ofeed-viewer-key': crypto.randomUUID(),
+          'x-forwarded-for': `198.51.100.${n}, 203.0.113.9`,
+        },
+      }),
+    });
+    for (let i = 0; i < 120; i += 1) {
+      await setCompetitorReaction(db, forged(i % 250), {
+        eventId: 'evt',
+        competitorId: 5,
+        reaction: 'like',
+      });
+    }
+    await expect(
+      setCompetitorReaction(db, forged(1), { eventId: 'evt', competitorId: 5, reaction: 'like' }),
+    ).rejects.toMatchObject({ statusCode: 429 });
+  });
+});
+
+describe('anonymous reaction adopted after sign-in', () => {
+  const both = {
+    auth: { isAuthenticated: true as const, type: 'jwt' as const, userId: 7 },
+    request: new Request('http://localhost/graphql', { headers: { 'x-ofeed-viewer-key': KEY } }),
+  };
+  const deviceRow = (tx: ReturnType<typeof database>['tx']) => {
+    tx.competitorReaction.findUnique.mockImplementation(
+      async ({ where }: { where: { viewerKey_competitorId: { viewerKey: string } } }) =>
+        where.viewerKey_competitorId.viewerKey.startsWith('d:') ? { reaction: 'fire' } : null,
+    );
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    reactionLimiter.sweep(0);
+  });
+
+  it('moves the anonymous row to the user without changing the aggregate', async () => {
+    const { db, tx } = database();
+    deviceRow(tx);
+    await setCompetitorReaction(db, both, input('fire'));
+    const created = tx.competitorReaction.createMany.mock.calls.map(
+      (call) => (call[0] as { data: Array<{ viewerKey: string; reaction: string }> }).data[0],
+    );
+    expect(created[0]).toMatchObject({ viewerKey: 'u:7', reaction: 'fire' });
+    expect(tx.competitorReaction.deleteMany).toHaveBeenCalledWith({
+      where: expect.objectContaining({ viewerKey: expect.stringMatching(/^d:/) }),
+    });
+  });
+
+  it('removes the anonymous duplicate when the user already reacted', async () => {
+    const { db, tx } = database();
+    deviceRow(tx);
+    tx.competitorReaction.createMany.mockResolvedValueOnce({ count: 0 });
+    await setCompetitorReaction(db, both, input(null));
+    expect(tx.competitorReactionCount.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ reaction: 'fire', count: { gt: 0 } }),
+        data: { count: { decrement: 1 } },
+      }),
+    );
+  });
 });

@@ -158,6 +158,38 @@ export async function flushReactionBatches(db: AppPrismaClient): Promise<void> {
   await batchers.get(db)?.flushAll();
 }
 
+/**
+ * A reaction made anonymously on this device before signing in becomes the user's own, so one
+ * person never counts twice. If the user already reacted, the anonymous duplicate is removed.
+ */
+async function adoptDeviceReaction(
+  tx: Prisma.TransactionClient,
+  viewerKey: string,
+  deviceKey: string,
+  competitorId: number,
+  eventId: string,
+): Promise<ReactionChange[]> {
+  const legacy = await tx.competitorReaction.findUnique({
+    where: { viewerKey_competitorId: { viewerKey: deviceKey, competitorId } },
+    select: { reaction: true },
+  });
+  if (!legacy) return [];
+  const removed = await tx.competitorReaction.deleteMany({
+    where: { viewerKey: deviceKey, competitorId, reaction: legacy.reaction },
+  });
+  if (removed.count !== 1) return [];
+  const moved = await tx.competitorReaction.createMany({
+    data: [{ viewerKey, competitorId, eventId, reaction: legacy.reaction }],
+    skipDuplicates: true,
+  });
+  if (moved.count === 1) return [];
+  await tx.competitorReactionCount.updateMany({
+    where: { competitorId, reaction: legacy.reaction, count: { gt: 0 } },
+    data: { count: { decrement: 1 } },
+  });
+  return [{ competitorId, reaction: legacy.reaction, delta: -1 }];
+}
+
 async function applyChange(
   tx: Prisma.TransactionClient,
   viewerKey: string,
@@ -249,12 +281,29 @@ export async function setCompetitorReaction(
   ) {
     throw new AuthzError('This reaction is not available for this class', 403);
   }
-  if (!allowReaction(viewer.id, reactionClientIp(ctx))) {
+  if (
+    !allowReaction({
+      viewerId: viewer.id,
+      ip: reactionClientIp(ctx),
+      competitorId: data.competitorId,
+      eventId: event.id,
+    })
+  ) {
     throw new AuthzError('Too many reactions, slow down', 429);
   }
 
-  const changes = await db.$transaction((tx) =>
-    applyChange(tx, viewer.id, data.competitorId, event.id, data.reaction),
+  // READ COMMITTED so each compare-and-set retry sees rows committed by a concurrent request;
+  // under the default REPEATABLE READ the first read pins a snapshot and a lost race never clears.
+  const changes = await db.$transaction(
+    async (tx) => {
+      const adopted =
+        viewer.signedIn && viewer.deviceId
+          ? await adoptDeviceReaction(tx, viewer.id, viewer.deviceId, data.competitorId, event.id)
+          : [];
+      const applied = await applyChange(tx, viewer.id, data.competitorId, event.id, data.reaction);
+      return applied === null ? null : [...adopted, ...applied];
+    },
+    { isolationLevel: 'ReadCommitted' },
   );
   if (changes === null) throw new AuthzError('Reaction conflict, try again', 409);
   const batcher = batcherFor(db);
@@ -277,12 +326,29 @@ export async function getEventReactions(
     positiveOnlyClassIds(db, event),
     viewer
       ? db.competitorReaction.findMany({
-          where: { eventId, viewerKey: viewer.id },
-          select: { competitorId: true, reaction: true },
+          where: {
+            eventId,
+            viewerKey: {
+              in: viewer.signedIn && viewer.deviceId ? [viewer.id, viewer.deviceId] : [viewer.id],
+            },
+          },
+          select: { viewerKey: true, competitorId: true, reaction: true },
         })
       : Promise.resolve([]),
   ]);
-  return { settings: settingsOf(event), positiveOnlyClassIds: hidden, competitors, mine };
+  // The user's own row wins over an anonymous one made earlier on the same device.
+  const own = new Map<number, ReactionKey>();
+  for (const row of [...mine].sort(
+    (a, b) => Number(a.viewerKey.startsWith('u:')) - Number(b.viewerKey.startsWith('u:')),
+  )) {
+    own.set(row.competitorId, row.reaction);
+  }
+  return {
+    settings: settingsOf(event),
+    positiveOnlyClassIds: hidden,
+    competitors,
+    mine: [...own].map(([competitorId, reaction]) => ({ competitorId, reaction })),
+  };
 }
 
 export async function reactionsFullUpdate(
