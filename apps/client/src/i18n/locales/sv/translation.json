@@ -228,6 +228,30 @@
         "SystemDevicesHelp": "Automatiskt tilldelade av en administratör. Inställningar och insamling hanteras i adminområdet.",
         "SystemCollection": "Systeminsamling",
         "OwnReception": "Mottagning från egna radioenheter"
+      },
+      "RadioPunches": {
+        "Title": "Radiostämplingar",
+        "Description": "Alla stämplingar från radiokontroller",
+        "ControlFilter": "Kontrollkod",
+        "Card": "Bricknummer",
+        "UnmatchedOnly": "Endast okopplade",
+        "ClearDevice": "Enhet: {{name}} (visa alla)",
+        "Help": "Kontrollkoder: 0 start, -1 mål, -2 check. Klicka på en enhet för att bara se dess stämplingar. Gråa rader har ersatts av en senare import.",
+        "Error": "Det gick inte att läsa in stämplingarna",
+        "Loading": "Läser in…",
+        "Empty": "Inga radiostämplingar ännu",
+        "PunchTime": "Stämplingstid",
+        "ReceivedAt": "Mottagen",
+        "Device": "Enhet",
+        "Control": "Kontroll",
+        "Competitor": "Tävlande",
+        "Class": "Klass",
+        "Unmatched": "Okopplad bricka",
+        "Start": "Start",
+        "Finish": "Mål",
+        "Check": "Check",
+        "Newest": "Senaste",
+        "Older": "Äldre"
       }
     },
     "Admin": {
@@ -887,7 +911,16 @@
           "System": "Behandlat av systemet: {{source}}",
           "Unknown": "Behandlat"
         },
-        "RemoveFilter": "Ta bort filtret {{filter}}"
+        "RemoveFilter": "Ta bort filtret {{filter}}",
+        "Punch": {
+          "Start": "Start",
+          "Finish": "Mål",
+          "Check": "Check",
+          "Control": "Kontroll {{code}}",
+          "Card": "bricka {{card}}",
+          "Radio": "radio",
+          "Readout": "utläsning"
+        }
       },
       "EntriesManage": {
         "Title": "Anmälningar",

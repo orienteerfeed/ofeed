@@ -228,6 +228,30 @@
         "SystemDevicesHelp": "Automatisch vom Administrator zugewiesen. Einstellungen und Erfassung werden im Admin-Bereich verwaltet.",
         "SystemCollection": "Systemerfassung",
         "OwnReception": "Empfang eigener Funkgeräte"
+      },
+      "RadioPunches": {
+        "Title": "Funkstempel",
+        "Description": "Alle von Funkposten empfangenen Stempel",
+        "ControlFilter": "Postencode",
+        "Card": "Chipnummer",
+        "UnmatchedOnly": "Nur nicht zugeordnete",
+        "ClearDevice": "Gerät: {{name}} (alle anzeigen)",
+        "Help": "Postencodes: 0 Start, -1 Ziel, -2 Check. Klicken Sie auf ein Gerät, um nur dessen Stempel zu sehen. Ausgegraute Zeilen wurden durch einen späteren Import ersetzt.",
+        "Error": "Stempel konnten nicht geladen werden",
+        "Loading": "Wird geladen…",
+        "Empty": "Noch keine Funkstempel",
+        "PunchTime": "Stempelzeit",
+        "ReceivedAt": "Empfangen",
+        "Device": "Gerät",
+        "Control": "Posten",
+        "Competitor": "Läufer",
+        "Class": "Kategorie",
+        "Unmatched": "Nicht zugeordneter Chip",
+        "Start": "Start",
+        "Finish": "Ziel",
+        "Check": "Check",
+        "Newest": "Neueste",
+        "Older": "Ältere"
       }
     },
     "Admin": {
@@ -1453,7 +1477,16 @@
           "System": "Vom System bearbeitet: {{source}}",
           "Unknown": "Bearbeitet"
         },
-        "RemoveFilter": "Filter {{filter}} entfernen"
+        "RemoveFilter": "Filter {{filter}} entfernen",
+        "Punch": {
+          "Start": "Start",
+          "Finish": "Ziel",
+          "Check": "Check",
+          "Control": "Posten {{code}}",
+          "Card": "Chip {{card}}",
+          "Radio": "Funk",
+          "Readout": "Auslesen"
+        }
       },
       "Splits": {
         "AllCompetitors": "Alle",

@@ -292,6 +292,14 @@ function EventDevicePanel({
             </Link>
           </Button>
         )}
+        {mode === 'monitor' && (
+          <Button variant="outline" className="gap-2" asChild>
+            <Link to="/events/$eventId/manage/insights/punches" params={{ eventId }}>
+              <Radio className="h-4 w-4" aria-hidden />
+              {t('Pages.Insights.RadioPunches.Title')}
+            </Link>
+          </Button>
+        )}
         {mode === 'settings' && (
           <Button variant="outline" className="gap-2" asChild>
             <Link

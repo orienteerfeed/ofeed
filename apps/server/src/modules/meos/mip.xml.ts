@@ -7,6 +7,8 @@ export type MipEntry = {
   extId?: string;
   classId?: number;
   className?: string;
+  /** Local time of day, `HH:MM:SS`. */
+  startTime?: string;
   firstname: string;
   lastname: string;
   nationality?: string | null;
@@ -23,12 +25,15 @@ export type MipPunch = {
   time: number;
   card?: number;
   startNumber?: number;
+  /** MeOS overrides `code` with the special punch when `type` is present. */
+  type?: 'start' | 'finish' | 'check';
 };
 
 export type MipDocument = {
   firstId?: number;
   lastId: number;
   entries: MipEntry[];
+  punches?: MipPunch[];
 };
 
 function escapeXml(value: string): string {
@@ -60,15 +65,17 @@ export function mapResultStatusToMipStatus(status: ResultStatus | undefined): st
     case 'Disqualified':
       return 'DQ';
     case 'DidNotFinish':
-      return 'DNF';
+      return 'NF';
     case 'DidNotStart':
       return 'NS';
     case 'OverTime':
-      return 'OT';
+      return 'MX';
     case 'NotCompeting':
-      return 'NP';
+      return 'NC';
     case 'Cancelled':
-      return 'CANCEL';
+      return 'CC';
+    case 'Inactive':
+      return 'UN';
     default:
       return undefined;
   }
@@ -97,42 +104,30 @@ function renderEntry(entry: MipEntry): string {
     element('card', entry.card) +
     element('bib', entry.bibNumber) +
     element('rank', entry.rank) +
-    element('text', entry.note);
+    element('starttime', entry.startTime) +
+    // An empty element clears the note in MeOS; a missing one keeps it.
+    (entry.note === '' ? '<text></text>' : element('text', entry.note));
 
   return `<entry${attributes}>${body}</entry>`;
-}
-
-function activeStatusPunch(entry: MipEntry): MipPunch | undefined {
-  if (entry.status !== 'Active') return undefined;
-  if (entry.card !== null && entry.card !== undefined && entry.card > 0) {
-    return { code: 0, card: entry.card, time: 0 };
-  }
-  if (entry.bibNumber !== null && entry.bibNumber !== undefined && entry.bibNumber > 0) {
-    return { code: 0, startNumber: entry.bibNumber, time: 0 };
-  }
-  return undefined;
 }
 
 function renderPunch(punch: MipPunch): string {
   const identity =
     punch.card !== undefined ? attr('card', punch.card) : attr('sno', punch.startNumber);
 
-  return `<p${attr('code', punch.code)}${identity}${attr('time', punch.time)}/>`;
+  return `<p${attr('code', punch.code)}${identity}${attr('time', punch.time)}${attr('type', punch.type)}/>`;
 }
 
 export function renderMipDocument(document: MipDocument): string {
   const firstIdAttribute = document.firstId !== undefined ? attr('firstid', document.firstId) : '';
-  const entries = document.entries
-    .flatMap((entry) => {
-      const punch = activeStatusPunch(entry);
-      return punch ? [renderEntry(entry), renderPunch(punch)] : [renderEntry(entry)];
-    })
-    .join('');
+  const entries = document.entries.map(renderEntry).join('');
+  const punches = (document.punches ?? []).map(renderPunch).join('');
 
   return (
     '<?xml version="1.0" encoding="UTF-8"?>' +
     `<MIPData xmlns="${MEOS_MIP_NAMESPACE}"${firstIdAttribute}${attr('lastid', document.lastId)}>` +
     entries +
+    punches +
     '</MIPData>'
   );
 }

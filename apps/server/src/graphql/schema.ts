@@ -1,3 +1,4 @@
+import '../modules/punch/punch.graphql.js';
 import '../modules/live-status/live-status.graphql.js';
 import '../modules/system-radio/system-radio.graphql.js';
 import '../modules/notifications/notifications.graphql.js';

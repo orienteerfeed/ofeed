@@ -126,7 +126,9 @@ describe('parseMopDocument', () => {
   });
 
   it('ignores invalid bib values', () => {
-    const xml = makeDiff(`<cmp id="201"><base cls="5" org="10" bib="20A" stat="1">Test Runner</base></cmp>`);
+    const xml = makeDiff(
+      `<cmp id="201"><base cls="5" org="10" bib="20A" stat="1">Test Runner</base></cmp>`,
+    );
     const doc = parseMopDocument(xml);
     expect(doc!.competitors[0].bibNumber).toBeUndefined();
   });

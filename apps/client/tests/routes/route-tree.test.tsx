@@ -106,6 +106,9 @@ vi.mock('@/pages/Event/Insights/EventCardInsightPage', () => ({
 vi.mock('@/pages/Event/Insights/EventDeviceInsightPage', () => ({
   EventDeviceInsightPage: mocks.page('EventDeviceInsightPage'),
 }));
+vi.mock('@/pages/Event/Insights/EventRadioPunchesPage', () => ({
+  EventRadioPunchesPage: mocks.page('EventRadioPunchesPage'),
+}));
 vi.mock('@/pages/Event/Insights/EventEntryInsightPage', () => ({
   EventEntryInsightPage: mocks.page('EventEntryInsightPage'),
 }));
@@ -184,6 +187,7 @@ describe('route tree', () => {
     ['/auth/verify-email/tok', 'VerifyEmailPage'],
     ['/events/e1/manage/insights/cards', 'EventCardInsightPage'],
     ['/events/e1/manage/insights/devices', 'EventDeviceInsightPage'],
+    ['/events/e1/manage/insights/punches', 'EventRadioPunchesPage'],
     ['/events/e1/manage/insights/anomalies', 'EventAnomalyInsightPage'],
     ['/events/e1/manage/insights/entries', 'EventEntryInsightPage'],
     ['/events/e1/manage/insights/payments', 'EventPaymentInsightPage'],
@@ -220,11 +224,30 @@ describe('route tree', () => {
     expect(mocks.requireAdminOrForbidden).toHaveBeenCalled();
   });
 
+  it('redirects the former radio punches URL into event management', async () => {
+    const router = await visit('/events/e1/insights/punches?card=123#newest');
+    expect((await renderedPage()).name).toBe('EventRadioPunchesPage');
+    expect(router.state.location.pathname).toBe(
+      '/events/e1/manage/insights/punches'
+    );
+    expect(router.state.location.searchStr).toBe('?card=123');
+    expect(router.state.location.hash).toBe('newest');
+  });
+
+  it('guards radio punches through the event management insights route', async () => {
+    await visit('/events/e1/manage/insights/punches');
+    expect((await renderedPage()).name).toBe('EventRadioPunchesPage');
+    expect(mocks.requireEventStaffAccess).toHaveBeenCalled();
+    expect(mocks.requireEventAccess).toHaveBeenCalled();
+  });
+
   it('opens event settings to the event team via the staff guard', async () => {
     await visit('/events/e1/manage/settings');
     expect((await renderedPage()).name).toBe('EventSettingsPage');
     expect(mocks.requireEventStaffAccess).toHaveBeenCalledWith({
-      location: expect.objectContaining({ pathname: '/events/e1/manage/settings' }),
+      location: expect.objectContaining({
+        pathname: '/events/e1/manage/settings',
+      }),
       params: expect.objectContaining({ eventId: 'e1' }),
     });
     expect(mocks.requireEventAccess).not.toHaveBeenCalled();

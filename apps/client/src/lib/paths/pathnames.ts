@@ -46,6 +46,10 @@ export const PATHNAMES = {
     to: '/events/$eventId/manage/insights/anomalies',
     params: { eventId } as const,
   }),
+  eventRadioPunches: (eventId: string) => ({
+    to: '/events/$eventId/manage/insights/punches',
+    params: { eventId } as const,
+  }),
   eventCardInsight: (eventId: string) => ({
     to: '/events/$eventId/manage/insights/cards',
     params: { eventId } as const,

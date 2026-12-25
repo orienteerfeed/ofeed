@@ -72,5 +72,6 @@ jobs:
           RUN_COURSE_IMPORT_DB_TESTS: "1"
         run: |
           pnpm --filter @repo/shared build
+          pnpm --filter @repo/event-core build
           pnpm --filter ./apps/server db:generate
           pnpm --filter ./apps/server exec vitest run src/modules/course/__tests__/course-definition.integration.test.ts

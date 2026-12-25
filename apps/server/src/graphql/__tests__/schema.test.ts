@@ -58,6 +58,7 @@ describe('Pothos GraphQL schema', () => {
         'event',
         'eventDeviceHistory',
         'eventLiveStatus',
+        'eventRadioPunches',
         'eventAnomalyInsight',
         'eventCardInsight',
         'eventEntryTimeline',

@@ -228,6 +228,30 @@
         "SystemDevicesHelp": "Affectés automatiquement par un administrateur. Configuration et collecte sont gérées dans la zone d’administration.",
         "SystemCollection": "Collecte système",
         "OwnReception": "Réception de vos radios"
+      },
+      "RadioPunches": {
+        "Title": "Poinçons radio",
+        "Description": "Tous les poinçons reçus des postes radio",
+        "ControlFilter": "Code du poste",
+        "Card": "Numéro de puce",
+        "UnmatchedOnly": "Non associés uniquement",
+        "ClearDevice": "Appareil : {{name}} (tout afficher)",
+        "Help": "Codes : 0 départ, -1 arrivée, -2 check. Cliquez sur un appareil pour ne voir que ses poinçons. Les lignes grisées ont été remplacées par un import ultérieur.",
+        "Error": "Impossible de charger les poinçons",
+        "Loading": "Chargement…",
+        "Empty": "Aucun poinçon radio pour le moment",
+        "PunchTime": "Heure du poinçon",
+        "ReceivedAt": "Reçu",
+        "Device": "Appareil",
+        "Control": "Poste",
+        "Competitor": "Coureur",
+        "Class": "Catégorie",
+        "Unmatched": "Puce non associée",
+        "Start": "Départ",
+        "Finish": "Arrivée",
+        "Check": "Check",
+        "Newest": "Les plus récents",
+        "Older": "Plus anciens"
       }
     },
     "Auth": {
@@ -1839,6 +1863,15 @@
         "RemoveFilter": "Supprimer le filtre {{filter}}",
         "Buttons": {
           "MoreActions": "Plus d’actions"
+        },
+        "Punch": {
+          "Start": "Départ",
+          "Finish": "Arrivée",
+          "Check": "Check",
+          "Control": "Poste {{code}}",
+          "Card": "puce {{card}}",
+          "Radio": "radio",
+          "Readout": "lecture"
         }
       },
       "CreateWizard": {

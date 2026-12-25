@@ -228,6 +228,30 @@
         "SystemDevicesHelp": "Asignados automáticamente por un administrador. La configuración y recepción se gestionan en la zona de administración.",
         "SystemCollection": "Recepción del sistema",
         "OwnReception": "Recepción de tus radios"
+      },
+      "RadioPunches": {
+        "Title": "Picadas por radio",
+        "Description": "Todas las picadas recibidas de los controles radio",
+        "ControlFilter": "Código de control",
+        "Card": "Número de tarjeta",
+        "UnmatchedOnly": "Solo sin asignar",
+        "ClearDevice": "Dispositivo: {{name}} (mostrar todos)",
+        "Help": "Códigos: 0 salida, -1 meta, -2 check. Haz clic en un dispositivo para ver solo sus picadas. Las filas en gris fueron sustituidas por una importación posterior.",
+        "Error": "No se pudieron cargar las picadas",
+        "Loading": "Cargando…",
+        "Empty": "Todavía no hay picadas por radio",
+        "PunchTime": "Hora de picada",
+        "ReceivedAt": "Recibida",
+        "Device": "Dispositivo",
+        "Control": "Control",
+        "Competitor": "Competidor",
+        "Class": "Categoría",
+        "Unmatched": "Tarjeta sin asignar",
+        "Start": "Salida",
+        "Finish": "Meta",
+        "Check": "Check",
+        "Newest": "Más recientes",
+        "Older": "Anteriores"
       }
     },
     "Admin": {
@@ -887,7 +911,16 @@
           "System": "Procesado por el sistema: {{source}}",
           "Unknown": "Procesado"
         },
-        "RemoveFilter": "Quitar el filtro {{filter}}"
+        "RemoveFilter": "Quitar el filtro {{filter}}",
+        "Punch": {
+          "Start": "Salida",
+          "Finish": "Meta",
+          "Check": "Check",
+          "Control": "Control {{code}}",
+          "Card": "tarjeta {{card}}",
+          "Radio": "radio",
+          "Readout": "descarga"
+        }
       },
       "EntriesManage": {
         "Title": "Inscripciones",

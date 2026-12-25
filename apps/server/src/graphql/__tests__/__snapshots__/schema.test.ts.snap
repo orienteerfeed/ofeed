@@ -1953,6 +1953,7 @@ type Query {
   eventOverview(eventId: String!): EventOverview!
   eventPaymentMethods(eventId: String!): EventPaymentMethodSettings!
   eventPromoCodes(eventId: String!): [PromoCode!]!
+  eventRadioPunches(beforeId: Int, card: Float, controlCode: Int, deviceId: String, eventId: String!, limit: Int, unmatchedOnly: Boolean): RadioPunchPage!
   eventRentalCards(eventId: String!): [EventRentalCard!]!
 
   """Needs reports.print and the read permission of the reported data."""
@@ -2018,6 +2019,24 @@ type RadioCoursePoint {
   legLength: Float
   longitude: Float
   sequence: Int!
+}
+
+type RadioPunch {
+  card: Float!
+  className: String
+  competitorName: String
+  controlCode: Int!
+  deviceId: String!
+  deviceName: String!
+  id: Int!
+  punchTime: String!
+  receivedAt: String!
+  superseded: Boolean!
+}
+
+type RadioPunchPage {
+  hasMore: Boolean!
+  items: [RadioPunch!]!
 }
 
 type RegistrationFeeDiscount {

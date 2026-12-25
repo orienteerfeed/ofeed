@@ -228,6 +228,30 @@
         "SystemDevicesHelp": "Automaticky přiřazené administrátorem aplikace. Nastavení a sběr spravuje administrátor v Admin zóně.",
         "SystemCollection": "Systémový sběr",
         "OwnReception": "Příjem vlastních rádií"
+      },
+      "RadioPunches": {
+        "Title": "Ražení z rádiovek",
+        "Description": "Všechna ražení přijatá z rádiových kontrol",
+        "ControlFilter": "Kód kontroly",
+        "Card": "Číslo čipu",
+        "UnmatchedOnly": "Jen nespárované",
+        "ClearDevice": "Zařízení: {{name}} (zobrazit vše)",
+        "Help": "Kódy kontrol: 0 start, -1 cíl, -2 check. Kliknutím na zařízení zobrazíte jen jeho ražení. Šedé řádky nahradil pozdější import.",
+        "Error": "Ražení se nepodařilo načíst",
+        "Loading": "Načítání…",
+        "Empty": "Zatím žádné ražení z rádiovek",
+        "PunchTime": "Čas ražení",
+        "ReceivedAt": "Přijato",
+        "Device": "Zařízení",
+        "Control": "Kontrola",
+        "Competitor": "Závodník",
+        "Class": "Kategorie",
+        "Unmatched": "Nespárovaný čip",
+        "Start": "Start",
+        "Finish": "Cíl",
+        "Check": "Check",
+        "Newest": "Nejnovější",
+        "Older": "Starší"
       }
     },
     "Admin": {
@@ -887,7 +911,16 @@
           "System": "Zpracoval systém: {{source}}",
           "Unknown": "Zpracováno"
         },
-        "RemoveFilter": "Odebrat filtr {{filter}}"
+        "RemoveFilter": "Odebrat filtr {{filter}}",
+        "Punch": {
+          "Start": "Start",
+          "Finish": "Cíl",
+          "Check": "Check",
+          "Control": "Kontrola {{code}}",
+          "Card": "čip {{card}}",
+          "Radio": "rádio",
+          "Readout": "vyčtení"
+        }
       },
       "EntriesManage": {
         "Title": "Přihlášky",

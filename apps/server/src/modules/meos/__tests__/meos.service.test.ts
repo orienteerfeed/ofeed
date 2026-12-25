@@ -357,6 +357,40 @@ describe('upsertMeosCompetitor', () => {
     expect(mockTx.protocol.createMany).toHaveBeenCalled();
   });
 
+  it('keeps a start check-in when MeOS still reports an unknown status', async () => {
+    mockTx.competitor.findFirst
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(existingCompetitor({ status: 'Active' }));
+    mockTx.competitor.update.mockResolvedValueOnce({ id: 555 });
+
+    await upsertMeosCompetitor(
+      mockTx as never,
+      EVENT_ID,
+      {
+        id: 23,
+        card: 502266,
+        competing: false,
+        firstname: 'Lennart',
+        lastname: 'Ekman',
+        classId: 1,
+        orgId: 25,
+        bibNumber: 26,
+        stat: 0,
+        startTenths: 678000,
+        runTimeTenths: 0,
+        splits: [],
+        delete: false,
+      },
+      new Map([[25, 42]]),
+      new Map([[1, 7]]),
+      EVENT,
+    );
+
+    expect(mockTx.competitor.update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ status: 'Active' }) }),
+    );
+  });
+
   it('creates a new competitor instead of overwriting a same-named one already linked to another MOP id', async () => {
     // Simulate a real DB row: "Jan Novák" already linked to MOP id 999.
     // The name-fallback queries must exclude it (externalId: null filter) so

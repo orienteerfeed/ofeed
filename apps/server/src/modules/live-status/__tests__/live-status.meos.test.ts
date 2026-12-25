@@ -8,7 +8,7 @@ vi.mock('../live-status.service.js', () => ({ ingestHeartbeat: vi.fn() }));
 vi.mock('../../../lib/logging.js', () => ({ logger: { warn: vi.fn() } }));
 import { registerExternalDevice } from '../live-status.external.js';
 import { ingestHeartbeat } from '../live-status.service.js';
-import { noteMeosUpload } from '../live-status.meos.js';
+import { noteMeosPoll, noteMeosUpload } from '../live-status.meos.js';
 function database(active = true) {
   return {
     liveMonitoring: {
@@ -40,6 +40,13 @@ describe('MOP telemetry boundary', () => {
     expect(calls[1][2].metrics.uploadDurationMs).toBeGreaterThanOrEqual(500);
     expect(vi.mocked(registerExternalDevice).mock.calls[0][3]).toMatchObject({
       sourceType: 'meos',
+      sourceId: 'event:meos:42',
+    });
+  });
+  it('keeps the binding device alive on MIP polls without touching upload metrics', async () => {
+    await noteMeosPoll(database(), 'event', 42);
+    expect(vi.mocked(ingestHeartbeat).mock.calls[0][2].metrics).toEqual({});
+    expect(vi.mocked(registerExternalDevice).mock.calls[0][3]).toMatchObject({
       sourceId: 'event:meos:42',
     });
   });
