@@ -2902,7 +2902,9 @@
         "Location": "Lieu",
         "Visibility": "Visibilité",
         "Published": "Publiée",
-        "Draft": "Non publiée"
+        "Draft": "Non publiée",
+        "Role": "Votre rôle",
+        "Organization": "Organisation"
       },
       "Accept": {
         "OrganizationTitle": "Rejoindre l'organisation",

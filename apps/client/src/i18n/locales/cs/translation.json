@@ -710,7 +710,7 @@
       "Description": "Přehled všech akcí",
       "CompetitorsList": "Seznam závodníků",
       "MyEvents": "Moje akce",
-      "MyEventsDescription": "Přehled všech tvých akcí",
+      "MyEventsDescription": "Akce, které aktuálně vlastníš. Akce, na kterých pracuješ jako člen týmu, najdeš v pořadatelském prostoru.",
       "NoCompetitorsFound": "Kategorie neobsahuje žádné závodníky.",
       "Classes": "Kategorie",
       "OrganizedBy": "Organizuje",
@@ -3650,7 +3650,9 @@
         "Location": "Místo",
         "Visibility": "Viditelnost",
         "Published": "Zveřejněno",
-        "Draft": "Nezveřejněno"
+        "Draft": "Nezveřejněno",
+        "Role": "Vaše role",
+        "Organization": "Organizace"
       },
       "Accept": {
         "OrganizationTitle": "Připojit se k organizaci",

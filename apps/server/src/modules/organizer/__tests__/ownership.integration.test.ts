@@ -28,7 +28,7 @@ import { anonymizeCurrentUserAccount } from '../../user/user.service.js';
 import { enqueueUserNotification } from '../../notifications/notifications.write.js';
 import { visibleNotifications } from '../../notifications/notifications.service.js';
 import { loadEventAccess } from '../access.service.js';
-import { transferEventOwnership } from '../event-staff.service.js';
+import { listOrganizerEvents, transferEventOwnership } from '../event-staff.service.js';
 import { grantEventOwnership, resolveIntegrationAuditUserId } from '../ownership.js';
 import { resolveStaffRecipients } from '../recipients.js';
 
@@ -333,5 +333,48 @@ describe.skipIf(!settings.url)('single event ownership on disposable MariaDB (AD
         keepPreviousOwnerAs: 'NONE',
       }),
     ).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it('lists organizer events by membership or organization role, never by creation alone', async () => {
+    const creator = await makeUser();
+    const owner = await makeUser();
+    const orgManager = await makeUser();
+    const outsider = await makeUser();
+    const org = await client.organizerOrganization.create({
+      data: {
+        slug: `own-test-${randomUUID().slice(0, 8)}`,
+        kind: 'ORIENTEERING_CLUB',
+        displayName: 'Listing club',
+        createdById: owner.id,
+      },
+    });
+    await client.organizerMember.create({
+      data: {
+        organizationId: org.id,
+        userId: orgManager.id,
+        roles: { create: { role: 'EVENT_MANAGER' } },
+      },
+    });
+    const event = await makeEvent(creator.id, owner.id);
+    await client.event.update({
+      where: { id: event.id },
+      data: { organizerOrganizationId: org.id },
+    });
+
+    const ids = async (userId: number) =>
+      (await listOrganizerEvents(client, jwt(userId), null)).map((row) => row.id);
+    expect(await ids(owner.id)).toEqual([event.id]);
+    expect(await ids(creator.id)).toEqual([]);
+    expect(await ids(outsider.id)).toEqual([]);
+
+    const [viaOrg] = await listOrganizerEvents(client, jwt(orgManager.id), null);
+    expect(viaOrg).toMatchObject({
+      id: event.id,
+      roles: [],
+      organizationName: 'Listing club',
+      organizationRoles: ['EVENT_MANAGER'],
+    });
+    const [viaOwner] = await listOrganizerEvents(client, jwt(owner.id), null);
+    expect(viaOwner?.roles).toEqual(['OWNER']);
   });
 });

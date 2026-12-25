@@ -14,6 +14,7 @@ import { AlertCircle, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { OrganizerEventSummary } from './organizer.gql';
 import { describeApiError } from './organizer.utils';
+import { useOrganizerLabels } from './useOrganizerLabels';
 
 /** Inline loading indicator for organizer sections. */
 export function SectionLoading({ label }: { label: string }) {
@@ -60,6 +61,7 @@ export function OrganizerEventsTable({
   events: readonly OrganizerEventSummary[];
 }) {
   const { t } = useTranslation();
+  const labels = useOrganizerLabels();
   if (events.length === 0) {
     return (
       <p className="py-6 text-sm text-ink-muted">
@@ -76,6 +78,10 @@ export function OrganizerEventsTable({
           <TableHead className="hidden sm:table-cell">
             {t('Pages.Organizer.Events.Location')}
           </TableHead>
+          <TableHead>{t('Pages.Organizer.Events.Role')}</TableHead>
+          <TableHead className="hidden md:table-cell">
+            {t('Pages.Organizer.Events.Organization')}
+          </TableHead>
           <TableHead>{t('Pages.Organizer.Events.Visibility')}</TableHead>
         </TableRow>
       </TableHeader>
@@ -84,7 +90,7 @@ export function OrganizerEventsTable({
           <TableRow key={event.id}>
             <TableCell className="font-medium">
               <Link
-                to="/events/$eventId/manage/settings"
+                to="/events/$eventId/manage"
                 params={{ eventId: event.id }}
                 className="hover:underline"
               >
@@ -94,6 +100,23 @@ export function OrganizerEventsTable({
             <TableCell>{formatDate(event.date)}</TableCell>
             <TableCell className="hidden sm:table-cell">
               {event.location ?? '—'}
+            </TableCell>
+            <TableCell>
+              <div className="flex flex-wrap gap-1">
+                {[
+                  ...event.myRoles.map(role => labels.eventRole(role as never)),
+                  ...event.myOrganizationRoles.map(role =>
+                    labels.organizationRole(role as never)
+                  ),
+                ].map(label => (
+                  <Badge key={label} variant="outline">
+                    {label}
+                  </Badge>
+                ))}
+              </div>
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
+              {event.organizationName ?? '—'}
             </TableCell>
             <TableCell>
               <Badge variant={event.published ? 'default' : 'secondary'}>

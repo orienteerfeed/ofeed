@@ -407,7 +407,10 @@ export const MyEventsPage = () => {
               {t('Pages.Event.MyEvents')}
             </h1>
             <p className="text-[13px] text-ink-muted md:text-[15px]">
-              {t('Pages.Event.MyEventsDescription')}
+              {t('Pages.Event.MyEventsDescription')}{' '}
+              <Link to="/organizer" className="underline">
+                {t('Pages.Event.Tables.Organizer')}
+              </Link>
             </p>
           </div>
           <CreateEventDialog t={t} />

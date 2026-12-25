@@ -244,6 +244,9 @@ type EventSummaryShape = {
   published: boolean;
   managementMode: 'EXTERNAL_TIMING' | 'SIMPLE' | 'FULL';
   organizerOrganizationId: string | null;
+  roles?: string[];
+  organizationName?: string | null;
+  organizationRoles?: string[];
 };
 
 const ManagementModeRef = builder.enumType('EventManagementMode', {
@@ -260,6 +263,19 @@ const OrganizerEventRef = builder.objectRef<EventSummaryShape>('OrganizerEventSu
     published: t.exposeBoolean('published'),
     managementMode: t.expose('managementMode', { type: ManagementModeRef }),
     organizationId: t.exposeString('organizerOrganizationId', { nullable: true }),
+    organizationName: t.string({
+      nullable: true,
+      description: 'Organizing organization, for context next to the event.',
+      resolve: (event) => event.organizationName ?? null,
+    }),
+    myRoles: t.stringList({
+      description: 'Direct event roles of the signed-in user.',
+      resolve: (event) => event.roles ?? [],
+    }),
+    myOrganizationRoles: t.stringList({
+      description: 'Organization roles of the signed-in user that apply to this event.',
+      resolve: (event) => event.organizationRoles ?? [],
+    }),
   }),
 });
 

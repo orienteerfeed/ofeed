@@ -710,7 +710,7 @@
       "Description": "Tävlingsöversikt",
       "CompetitorsList": "Deltagarlista",
       "MyEvents": "Mina tävlingar",
-      "MyEventsDescription": "Översikt över alla tävlingar som du har skapat",
+      "MyEventsDescription": "Tävlingar som du för närvarande äger. Tävlingar där du arbetar som personal finns i arrangörsutrymmet.",
       "NoCompetitorsFound": "Inga deltagare hittades för den valda klassen.",
       "Classes": "Klasser",
       "OrganizedBy": "Arrangerat av",
@@ -3643,7 +3643,9 @@
         "Location": "Plats",
         "Visibility": "Synlighet",
         "Published": "Publicerad",
-        "Draft": "Inte publicerad"
+        "Draft": "Inte publicerad",
+        "Role": "Din roll",
+        "Organization": "Organisation"
       },
       "Accept": {
         "OrganizationTitle": "Gå med i organisationen",

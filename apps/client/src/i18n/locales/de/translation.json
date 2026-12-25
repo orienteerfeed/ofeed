@@ -3493,7 +3493,9 @@
         "Location": "Ort",
         "Visibility": "Sichtbarkeit",
         "Published": "Veröffentlicht",
-        "Draft": "Nicht veröffentlicht"
+        "Draft": "Nicht veröffentlicht",
+        "Role": "Ihre Rolle",
+        "Organization": "Organisation"
       },
       "Accept": {
         "OrganizationTitle": "Der Organisation beitreten",

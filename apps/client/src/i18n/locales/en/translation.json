@@ -710,7 +710,7 @@
       "Description": "Events overview",
       "CompetitorsList": "Competitors List",
       "MyEvents": "My Events",
-      "MyEventsDescription": "Overview of all events you have created",
+      "MyEventsDescription": "Events you currently own. Events you work on as staff are listed in the organizer workspace.",
       "NoCompetitorsFound": "No competitors found for the selected class.",
       "Classes": "Classes",
       "OrganizedBy": "Organized by",
@@ -3643,7 +3643,9 @@
         "Location": "Location",
         "Visibility": "Visibility",
         "Published": "Published",
-        "Draft": "Not published"
+        "Draft": "Not published",
+        "Role": "Your role",
+        "Organization": "Organization"
       },
       "Accept": {
         "OrganizationTitle": "Join the organization",

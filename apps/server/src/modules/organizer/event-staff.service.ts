@@ -1,3 +1,4 @@
+import { eventPermissionWhere } from './recipients.js';
 import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { canAssignEventRole, type EventRole } from '@repo/event-core';
@@ -358,8 +359,11 @@ export async function acceptEventInvitation(
 }
 
 /**
- * Events the user can open in the organizer area: own memberships, legacy
- * authored events and events of organizations where the user manages events.
+ * Events the user can open in the organizer area, with the roles that grant
+ * the access. Personal workspace: events with a direct membership or on which
+ * an organization role grants `event.read`. Organization workspace: events of
+ * that organization (all for event managers, else only own memberships). The
+ * historical creator alone never grants a listing (ADR 0034).
  */
 export async function listOrganizerEvents(
   db: AppPrismaClient,
@@ -376,7 +380,33 @@ export async function listOrganizerEvents(
     published: true,
     managementMode: true,
     organizerOrganizationId: true,
+    organizerOrganization: {
+      select: {
+        displayName: true,
+        members: { where: { userId }, select: { roles: { select: { role: true } } } },
+      },
+    },
+    members: { where: { userId }, select: { roles: { select: { role: true } } } },
   } as const;
+  const withRoles = <
+    T extends {
+      members: Array<{ roles: Array<{ role: string }> }>;
+      organizerOrganization: {
+        displayName: string;
+        members: Array<{ roles: Array<{ role: string }> }>;
+      } | null;
+    },
+  >(
+    rows: T[],
+  ) =>
+    rows.map(({ members, organizerOrganization, ...event }) => ({
+      ...event,
+      roles: members.flatMap((member) => member.roles.map((role) => role.role)),
+      organizationName: organizerOrganization?.displayName ?? null,
+      organizationRoles:
+        organizerOrganization?.members.flatMap((member) => member.roles.map((role) => role.role)) ??
+        [],
+    }));
   if (organizationId) {
     const access = await requireOrganizationPermission(
       db,
@@ -387,21 +417,24 @@ export async function listOrganizerEvents(
     const managesEvents = access.roles.some((role) =>
       ['OWNER', 'ADMINISTRATOR', 'EVENT_MANAGER', 'FINANCE_MANAGER'].includes(role),
     );
-    return db.event.findMany({
-      where: {
-        organizerOrganizationId: organizationId,
-        ...(managesEvents ? {} : { members: { some: { userId } } }),
-      },
+    return withRoles(
+      await db.event.findMany({
+        where: {
+          organizerOrganizationId: organizationId,
+          ...(managesEvents ? {} : { members: { some: { userId } } }),
+        },
+        select,
+        orderBy: { date: 'desc' },
+        take: 200,
+      }),
+    );
+  }
+  return withRoles(
+    await db.event.findMany({
+      where: { OR: [staffEventWhere(userId), eventPermissionWhere(userId, 'event.read')] },
       select,
       orderBy: { date: 'desc' },
       take: 200,
-    });
-  }
-  return db.event.findMany({
-    // Personal workspace: events where the user holds a direct membership.
-    where: staffEventWhere(userId),
-    select,
-    orderBy: { date: 'desc' },
-    take: 200,
-  });
+    }),
+  );
 }

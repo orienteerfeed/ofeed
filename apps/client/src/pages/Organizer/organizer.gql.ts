@@ -98,6 +98,9 @@ export interface OrganizerEventSummary {
   published: boolean;
   managementMode: 'EXTERNAL_TIMING' | 'SIMPLE' | 'FULL';
   organizationId: string | null;
+  organizationName: string | null;
+  myRoles: string[];
+  myOrganizationRoles: string[];
 }
 
 /** System of record of an event (ADR 0022). */
@@ -408,6 +411,9 @@ export const ORGANIZER_EVENTS = gql`
       published
       managementMode
       organizationId
+      organizationName
+      myRoles
+      myOrganizationRoles
     }
   }
 `;

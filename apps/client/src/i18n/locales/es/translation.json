@@ -710,7 +710,7 @@
       "Description": "Resumen de eventos",
       "CompetitorsList": "Lista de competidores",
       "MyEvents": "Mis eventos",
-      "MyEventsDescription": "Resumen de todos los eventos que has creado",
+      "MyEventsDescription": "Eventos de los que eres propietario actualmente. Los eventos en los que trabajas como personal están en el espacio del organizador.",
       "NoCompetitorsFound": "No se han encontrado competidores para la clase seleccionada.",
       "Classes": "Clases",
       "OrganizedBy": "Organizado por",
@@ -3644,7 +3644,9 @@
         "Location": "Lugar",
         "Visibility": "Visibilidad",
         "Published": "Publicada",
-        "Draft": "No publicada"
+        "Draft": "No publicada",
+        "Role": "Su rol",
+        "Organization": "Organización"
       },
       "Accept": {
         "OrganizationTitle": "Unirse a la organización",
