@@ -31,6 +31,11 @@ export const OPERATIONS_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
         'a resend of the same envelope returns the stored outcome (APPLIED, CONFLICT or REJECTED); ' +
         'a different envelope with a used commandId is REJECTED with DUPLICATE_COMMAND_ID. ' +
         'Commands require the current event permission or a valid offline grant. ' +
+        'Envelopes may carry authorityEpoch and dataEpoch (optional, absent means 1). A command from an ' +
+        'older generation is journaled as REJECTED with AUTHORITY_EPOCH_STALE (ownership/authority moved) ' +
+        'or DATA_EPOCH_STALE (event data was reset) and is never applied; the response returns the current ' +
+        'epochs so the device can resynchronize and recreate it. Every command runs under the event-wide ' +
+        'write lock shared with REST, IOF and MeOS writers. ' +
         'readout.void removes a readout: the evidence stays as VOIDED and the competitor result returns ' +
         'to the previous readout or to the result before the first readout. ' +
         'payment.compensate (payments.refund, or payments.refund.limited up to the cashdesk limit of the event per entry) writes a negative receipt: kind REFUND also lowers the ' +
@@ -39,7 +44,9 @@ export const OPERATIONS_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
       parameters: [eventIdParam],
       requestBody: jsonBody(zodToOpenApiSchema(submitOperationCommandsBodySchema)),
       responses: {
-        200: okJson('Per-command outcomes and the event server sequence'),
+        200: okJson(
+          'Per-command outcomes, the event server sequence, authorityEpoch and dataEpoch',
+        ),
         400: okJson('Invalid JSON'),
         401: okJson('User JWT required'),
         404: okJson('Event not found or not accessible'),
@@ -73,9 +80,19 @@ export const OPERATIONS_OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
           schema: { type: 'integer', minimum: 1, maximum: 500, default: 200 },
           description: 'Page size',
         },
+        {
+          name: 'dataEpoch',
+          in: 'query',
+          required: false,
+          schema: { type: 'integer', minimum: 1 },
+          description:
+            'Data epoch of the caller projection. When it is not the current one the response has ' +
+            'resetRequired=true and nextCursor=0: discard the local projection and pending commands, ' +
+            'then reload from cursor 0.',
+        },
       ],
       responses: {
-        200: okJson('Changes, nextCursor and hasMore'),
+        200: okJson('Changes, nextCursor, hasMore, authorityEpoch, dataEpoch and resetRequired'),
         401: okJson('User JWT required'),
         403: okJson('Missing event.read'),
         404: okJson('Event not found or not accessible'),

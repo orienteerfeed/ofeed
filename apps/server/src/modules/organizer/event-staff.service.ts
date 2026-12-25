@@ -23,6 +23,7 @@ import {
   findEventOwnerUserId,
   grantEventOwnership,
   revokeEventOwnership,
+  revokeUserOfflineGrants,
   staffEventWhere,
 } from './ownership.js';
 import { hashInvitationToken, INVITATION_TTL_MS } from './organizer.service.js';
@@ -118,7 +119,7 @@ export async function setEventMemberRoles(
       data: roles.map((role) => ({ memberId: member.id, role })),
       skipDuplicates: true,
     });
-    await bumpAuthorityEpoch(tx, data.eventId);
+    await revokeUserOfflineGrants(tx, data.eventId, data.userId);
     await writeAudit(tx, {
       actorId: access.userId,
       eventId: data.eventId,
@@ -150,7 +151,7 @@ export async function removeEventMember(
       throw new ConflictError('Transfer ownership before removing the event owner.');
     }
     await tx.eventMember.delete({ where: { id: member.id } });
-    await bumpAuthorityEpoch(tx, eventId);
+    await revokeUserOfflineGrants(tx, eventId, userId);
     await writeAudit(tx, {
       actorId: access.userId,
       eventId,

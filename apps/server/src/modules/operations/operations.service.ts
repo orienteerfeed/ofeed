@@ -12,6 +12,7 @@ import {
   type OfflineGrant as OfflineGrantToken,
   type RejectionCode,
   type CommandDefinition,
+  INITIAL_EPOCH,
 } from '@repo/event-core';
 import env from '../../config/env.js';
 import type { AppPrismaClient } from '../../db/prisma-client.js';
@@ -19,6 +20,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { AuthzError, type AuthzAuthContext } from '../../utils/authz.js';
 import { loadEventAccess, requireEventPermission } from '../organizer/access.service.js';
 import { writeAudit } from '../organizer/audit.js';
+import { eventPunchTransaction } from '../punch/punch-write.js';
 import { prepareCommand } from './command-handlers.js';
 
 type Tx = Prisma.TransactionClient;
@@ -46,6 +48,9 @@ export interface IngestResult {
   serverSequence: number;
   /** Competitors whose projections changed; published after commit. */
   touchedCompetitorIds: number[];
+  /** Current epochs; a device that holds older values must resynchronize (ADR 0034). */
+  authorityEpoch: number;
+  dataEpoch: number;
 }
 
 type StoredOutcome =
@@ -96,20 +101,26 @@ interface BatchContext {
   db: AppPrismaClient;
   userId: number;
   eventId: string;
+  nowMs: number;
+}
+
+/** State read under the event lock for each command, never cached across commands. */
+interface LockedState {
   permissions: ReadonlySet<EventPermission>;
   authorityEpoch: number;
-  nowMs: number;
+  dataEpoch: number;
 }
 
 /** Authorization of one command: current permissions first, then a valid offline grant. */
 async function authorize(
   tx: Tx,
   context: BatchContext,
+  state: LockedState,
   envelope: CommandEnvelope,
   { permission, limitedPermission }: CommandDefinition,
 ): Promise<{ ok: true; limited: boolean } | { ok: false; code: RejectionCode; reason: string }> {
-  if (context.permissions.has(permission)) return { ok: true, limited: false };
-  if (limitedPermission && context.permissions.has(limitedPermission)) {
+  if (state.permissions.has(permission)) return { ok: true, limited: false };
+  if (limitedPermission && state.permissions.has(limitedPermission)) {
     return { ok: true, limited: true };
   }
   if (!envelope.authorizationGrantId) {
@@ -119,7 +130,7 @@ async function authorize(
   if (!grant || grant.userId !== context.userId || grant.eventId !== context.eventId) {
     return { ok: false, code: 'FORBIDDEN', reason: 'Unknown offline grant.' };
   }
-  if (grant.revokedAt || grant.authorityEpoch !== context.authorityEpoch) {
+  if (grant.revokedAt || grant.authorityEpoch !== state.authorityEpoch) {
     return { ok: false, code: 'GRANT_REVOKED', reason: 'The offline grant was revoked.' };
   }
   if (context.nowMs > grant.expiresAt.getTime() + GRANT_RECONCILIATION_WINDOW_MS) {
@@ -172,6 +183,8 @@ async function persist(
 ) {
   return tx.operationCommand.create({
     data: {
+      authorityEpoch: envelope.authorityEpoch ?? INITIAL_EPOCH,
+      dataEpoch: envelope.dataEpoch ?? INITIAL_EPOCH,
       commandId: envelope.commandId,
       eventId: envelope.eventId,
       deviceId: envelope.deviceId,
@@ -256,7 +269,54 @@ async function processOne(
   }
 
   try {
-    return await context.db.$transaction(async (tx) => {
+    // The event-wide lock every REST, IOF and MeOS writer takes (ADR 0034): it
+    // serializes this command with imports, readouts and payments, orders
+    // `serverSequence` assignment and commit per event (so the change-feed
+    // cursor cannot skip a late commit), and is always taken before any
+    // aggregate row, which keeps the lock order consistent. Retries on
+    // deadlock are bounded by `eventPunchTransaction`.
+    return await eventPunchTransaction(context.db, context.eventId, async (tx) => {
+      // A concurrent or repeated delivery of the same command (lost
+      // acknowledgment) answers with the stored outcome; nothing runs twice.
+      const stored = await tx.operationCommand.findUnique({
+        where: { commandId },
+        select: {
+          commandId: true,
+          status: true,
+          outcome: true,
+          serverSequence: true,
+          envelopeHash: true,
+          eventId: true,
+        },
+      });
+      if (stored) {
+        if (stored.envelopeHash !== hash || stored.eventId !== context.eventId) {
+          return rejected(
+            commandId,
+            'DUPLICATE_COMMAND_ID',
+            'The commandId was used for another command.',
+          );
+        }
+        return outcomeFromRow(stored);
+      }
+
+      const lockedEvent = await tx.event.findUniqueOrThrow({
+        where: { id: context.eventId },
+        select: { authorityEpoch: true, dataEpoch: true },
+      });
+      // Permissions are re-read under the lock: access revoked earlier in the
+      // same batch (or by a concurrent request) applies to this command.
+      const access = await loadEventAccess(
+        tx,
+        { isAuthenticated: true, type: 'jwt', userId: context.userId },
+        context.eventId,
+      );
+      const state: LockedState = {
+        permissions: access.permissions,
+        authorityEpoch: lockedEvent.authorityEpoch,
+        dataEpoch: lockedEvent.dataEpoch,
+      };
+
       const sequenceOwner = await tx.operationCommand.findUnique({
         where: {
           eventId_deviceId_deviceSequence: {
@@ -275,7 +335,24 @@ async function processOne(
         );
       }
 
-      const authorization = await authorize(tx, context, envelope, definition);
+      // Epoch fences hold even for users who still have current permissions.
+      // The command stays in the journal (audit trail) but is never applied.
+      if ((envelope.dataEpoch ?? INITIAL_EPOCH) !== state.dataEpoch) {
+        const row = await persist(tx, envelope, hash, 'REJECTED', {
+          code: 'DATA_EPOCH_STALE',
+          reason: `The event data was reset (data epoch ${state.dataEpoch}); resynchronize and recreate the command.`,
+        });
+        return outcomeFromRow(row);
+      }
+      if ((envelope.authorityEpoch ?? INITIAL_EPOCH) !== state.authorityEpoch) {
+        const row = await persist(tx, envelope, hash, 'REJECTED', {
+          code: 'AUTHORITY_EPOCH_STALE',
+          reason: `Event authority changed (authority epoch ${state.authorityEpoch}); resynchronize and recreate the command.`,
+        });
+        return outcomeFromRow(row);
+      }
+
+      const authorization = await authorize(tx, context, state, envelope, definition);
       if ('code' in authorization) {
         const row = await persist(tx, envelope, hash, 'REJECTED', {
           code: authorization.code,
@@ -409,10 +486,6 @@ export async function ingestCommands(
     throw new AuthzError(`At most ${MAX_COMMANDS_PER_BATCH} commands per batch`, 413);
   }
   const access = await loadEventAccess(db, auth, eventId);
-  const event = await db.event.findUniqueOrThrow({
-    where: { id: eventId },
-    select: { authorityEpoch: true },
-  });
   const hasGrant =
     access.permissions.size > 0 ||
     (await db.offlineGrant.count({ where: { eventId, userId: access.userId } })) > 0;
@@ -422,8 +495,6 @@ export async function ingestCommands(
     db,
     userId: access.userId,
     eventId,
-    permissions: access.permissions,
-    authorityEpoch: event.authorityEpoch,
     nowMs,
   };
   const touched = new Set<number>();
@@ -436,10 +507,16 @@ export async function ingestCommands(
     orderBy: { serverSequence: 'desc' },
     select: { serverSequence: true },
   });
+  const epochs = await db.event.findUniqueOrThrow({
+    where: { id: eventId },
+    select: { authorityEpoch: true, dataEpoch: true },
+  });
   return {
     outcomes,
     serverSequence: Number(last?.serverSequence ?? 0n),
     touchedCompetitorIds: [...touched],
+    authorityEpoch: epochs.authorityEpoch,
+    dataEpoch: epochs.dataEpoch,
   };
 }
 
@@ -469,6 +546,14 @@ export interface ChangePage {
   /** Cursor for the next page; equals `after` when nothing new arrived. */
   nextCursor: number;
   hasMore: boolean;
+  authorityEpoch: number;
+  dataEpoch: number;
+  /**
+   * True when the caller's `dataEpoch` is not the current one: the event data
+   * was reset, so the cursor is void. Discard the local projection and the
+   * pending commands, then reload from cursor 0 (ADR 0034).
+   */
+  resetRequired: boolean;
 }
 
 /**
@@ -481,11 +566,33 @@ export async function listChanges(
   eventId: string,
   after: number,
   limit: number,
+  clientDataEpoch?: number,
 ): Promise<ChangePage> {
   const access = await requireEventPermission(db, auth, eventId, 'event.read');
   const take = Math.min(Math.max(limit, 1), MAX_CHANGES_PER_PAGE);
+  const epochs = await db.event.findUniqueOrThrow({
+    where: { id: eventId },
+    select: { authorityEpoch: true, dataEpoch: true },
+  });
+  if (clientDataEpoch !== undefined && clientDataEpoch !== epochs.dataEpoch) {
+    return {
+      changes: [],
+      nextCursor: 0,
+      hasMore: false,
+      authorityEpoch: epochs.authorityEpoch,
+      dataEpoch: epochs.dataEpoch,
+      resetRequired: true,
+    };
+  }
   const rows = await db.operationCommand.findMany({
-    where: { eventId, status: 'APPLIED', serverSequence: { gt: BigInt(after) } },
+    // Commands of an earlier data epoch stay in the journal for audit but are
+    // never replayed onto the current projection.
+    where: {
+      eventId,
+      status: 'APPLIED',
+      dataEpoch: epochs.dataEpoch,
+      serverSequence: { gt: BigInt(after) },
+    },
     orderBy: { serverSequence: 'asc' },
     take: take + 1,
     select: {
@@ -518,6 +625,9 @@ export async function listChanges(
     })),
     nextCursor: lastRow ? Number(lastRow.serverSequence) : after,
     hasMore: rows.length > take,
+    authorityEpoch: epochs.authorityEpoch,
+    dataEpoch: epochs.dataEpoch,
+    resetRequired: false,
   };
 }
 

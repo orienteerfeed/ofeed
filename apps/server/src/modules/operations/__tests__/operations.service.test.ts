@@ -29,6 +29,17 @@ const projections = vi.hoisted(() => ({
 }));
 // The result evaluation has its own tests (readout-result.test.ts).
 vi.mock('../readout-result.js', () => projections);
+// The event-wide lock and favorite capture have their own tests; here the fake
+// database stands in for the transaction (ADR 0034 lock ordering is covered by the
+// MariaDB integration suite).
+vi.mock('../../punch/punch-write.js', () => ({
+  eventPunchTransaction: (
+    client: { $transaction: (operation: (tx: unknown) => Promise<unknown>) => Promise<unknown> },
+    _eventId: string,
+    operation: (tx: unknown) => Promise<unknown>,
+  ) => client.$transaction(operation),
+  isPunchWriteConflict: () => false,
+}));
 vi.mock('../../organizer/access.service.js', () => ({
   loadEventAccess: vi.fn(),
   requireEventPermission: vi.fn(),
@@ -93,6 +104,7 @@ function createDb() {
     event: {
       findUniqueOrThrow: vi.fn(async () => ({
         authorityEpoch: 1,
+        dataEpoch: 1,
         cashdeskRefundLimit: refundLimit.value,
         dataSource: dataSource.value,
         currency: { iso4217Alpha3: 'CZK' },
@@ -133,6 +145,8 @@ function createDb() {
         if (where.commandId?.in)
           rows = rows.filter((c) => where.commandId.in.includes(c.commandId));
         if (where.eventId) rows = rows.filter((c) => c.eventId === where.eventId);
+        if (where.dataEpoch !== undefined)
+          rows = rows.filter((c) => c.dataEpoch === where.dataEpoch);
         if (where.deviceId) rows = rows.filter((c) => c.deviceId === where.deviceId);
         if (where.aggregateType) rows = rows.filter((c) => c.aggregateType === where.aggregateType);
         if (where.status?.in) rows = rows.filter((c) => where.status.in.includes(c.status));
@@ -677,8 +691,8 @@ describe('offline grants', () => {
     );
     expect(tooLate.outcomes[0]).toMatchObject({ code: 'GRANT_EXPIRED' });
 
-    db.event.findUniqueOrThrow.mockResolvedValueOnce({ authorityEpoch: 2 } as never);
-    const superseded = await ingest([withGrant()]);
+    db.event.findUniqueOrThrow.mockResolvedValueOnce({ authorityEpoch: 2, dataEpoch: 1 } as never);
+    const superseded = await ingest([withGrant({ authorityEpoch: 2 })]);
     expect(superseded.outcomes[0]).toMatchObject({ code: 'GRANT_REVOKED' });
 
     const otherDevice = await ingest([withGrant({ deviceId: 'laptop-2' })]);
@@ -724,7 +738,72 @@ describe('change feed', () => {
     expect(page.nextCursor).toBe(2);
     expect(page.hasMore).toBe(false);
     const empty = await listChanges(db as never, auth, EVENT, page.nextCursor, 10);
-    expect(empty).toEqual({ changes: [], nextCursor: 2, hasMore: false });
+    expect(empty).toMatchObject({
+      changes: [],
+      nextCursor: 2,
+      hasMore: false,
+      resetRequired: false,
+      dataEpoch: 1,
+    });
+  });
+});
+
+describe('authority and data epochs (ADR 0034)', () => {
+  const epochs = (authorityEpoch: number, dataEpoch: number) =>
+    db.event.findUniqueOrThrow.mockResolvedValue({
+      authorityEpoch,
+      dataEpoch,
+      cashdeskRefundLimit: null,
+      dataSource: null,
+      currency: { iso4217Alpha3: 'CZK' },
+    } as never);
+
+  it('treats an envelope without epochs as the initial generation', async () => {
+    const result = await ingest([readout()]);
+    expect(result.outcomes[0]).toMatchObject({ status: 'APPLIED' });
+    expect(result).toMatchObject({ authorityEpoch: 1, dataEpoch: 1 });
+  });
+
+  it('journals but never applies a command captured before a data reset, even for current staff', async () => {
+    epochs(1, 2);
+    const stale = { ...readout(), dataEpoch: 1 };
+    const result = await ingest([stale]);
+    expect(result.outcomes[0]).toMatchObject({ status: 'REJECTED', code: 'DATA_EPOCH_STALE' });
+    expect(db.state.readouts).toHaveLength(0);
+    // Kept for audit with the epoch it was captured under; resend returns the same outcome.
+    expect(db.state.commands[0]).toMatchObject({ status: 'REJECTED', dataEpoch: 1 });
+    expect((await ingest([stale])).outcomes[0]).toMatchObject({ code: 'DATA_EPOCH_STALE' });
+    expect(db.state.commands).toHaveLength(1);
+  });
+
+  it('refuses a command from before an ownership/authority change', async () => {
+    epochs(2, 1);
+    const result = await ingest([{ ...readout(), authorityEpoch: 1 }]);
+    expect(result.outcomes[0]).toMatchObject({ code: 'AUTHORITY_EPOCH_STALE' });
+    expect(db.state.readouts).toHaveLength(0);
+    // A device that resynchronized stamps the new epoch and is accepted.
+    const fresh = await ingest([{ ...readout('si:8001234', 'b'.repeat(32)), authorityEpoch: 2 }]);
+    expect(fresh.outcomes[0]).toMatchObject({ status: 'APPLIED' });
+  });
+
+  it('answers a repeated delivery with the stored outcome (lost acknowledgment)', async () => {
+    const command = readout();
+    const first = await ingest([command]);
+    const again = await ingest([command]);
+    expect(again.outcomes[0]).toEqual(first.outcomes[0]);
+    expect(db.state.readouts).toHaveLength(1);
+  });
+
+  it('serves only current-epoch changes and signals a reset for an older projection', async () => {
+    await ingest([readout()]);
+    grantAccess(['event.read', 'results.read']);
+    epochs(1, 2);
+    const reset = await listChanges(db as never, auth, EVENT, 5, 10, 1);
+    expect(reset).toMatchObject({ resetRequired: true, nextCursor: 0, dataEpoch: 2, changes: [] });
+    const current = await listChanges(db as never, auth, EVENT, 0, 10, 2);
+    expect(current.resetRequired).toBe(false);
+    // The epoch-1 command stays in the journal but is not replayed onto epoch 2.
+    expect(current.changes).toEqual([]);
   });
 });
 

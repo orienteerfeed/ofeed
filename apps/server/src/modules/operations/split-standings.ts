@@ -47,7 +47,7 @@ function legTime(
   index: number,
 ): number | null {
   const end = times[index]?.time ?? null;
-  const start = index === 0 ? 0 : (times[index - 1]?.time ?? null);
+  const start = index === 0 ? 0 : times[index - 1]?.time ?? null;
   return end === null || start === null || end < start ? null : end - start;
 }
 

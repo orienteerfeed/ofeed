@@ -85,7 +85,12 @@ router.post('/events/:eventId/commands', async (c) => {
     }
     return c.json(
       success('Commands processed', {
-        data: { outcomes: result.outcomes, serverSequence: result.serverSequence },
+        data: {
+          outcomes: result.outcomes,
+          serverSequence: result.serverSequence,
+          authorityEpoch: result.authorityEpoch,
+          dataEpoch: result.dataEpoch,
+        },
       }),
       200,
     );
@@ -97,8 +102,16 @@ router.post('/events/:eventId/commands', async (c) => {
 router.get('/events/:eventId/changes', async (c) => {
   const after = Number(c.req.query('after') ?? '0');
   const limit = Number(c.req.query('limit') ?? '200');
-  if (!Number.isSafeInteger(after) || after < 0 || !Number.isSafeInteger(limit) || limit < 1) {
-    return c.json(error('after must be ≥ 0 and limit ≥ 1', 422), 422);
+  const rawEpoch = c.req.query('dataEpoch');
+  const dataEpoch = rawEpoch === undefined ? undefined : Number(rawEpoch);
+  if (
+    !Number.isSafeInteger(after) ||
+    after < 0 ||
+    !Number.isSafeInteger(limit) ||
+    limit < 1 ||
+    (dataEpoch !== undefined && (!Number.isSafeInteger(dataEpoch) || dataEpoch < 1))
+  ) {
+    return c.json(error('after must be ≥ 0, limit ≥ 1 and dataEpoch ≥ 1', 422), 422);
   }
   try {
     const data = await listChanges(
@@ -107,6 +120,7 @@ router.get('/events/:eventId/changes', async (c) => {
       c.req.param('eventId'),
       after,
       Math.min(limit, MAX_CHANGES_PER_PAGE),
+      dataEpoch,
     );
     return c.json(success('Changes', { data }), 200);
   } catch (cause) {

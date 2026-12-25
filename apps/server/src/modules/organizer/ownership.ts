@@ -129,3 +129,21 @@ export async function resolveIntegrationAuditUserId(
   if (!event) return null;
   return event.createdById ?? (await findEventOwnerUserId(db, eventId));
 }
+
+/**
+ * Ends the offline authority of one user on one event (role change or removal)
+ * without disturbing other staff: their grants are revoked, so commands made
+ * under them are refused at reconciliation. Ownership transfer and data resets
+ * move the event-wide epochs instead.
+ */
+export async function revokeUserOfflineGrants(
+  tx: Tx,
+  eventId: string,
+  userId: number,
+): Promise<number> {
+  const result = await tx.offlineGrant.updateMany({
+    where: { eventId, userId, revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
+  return result.count;
+}

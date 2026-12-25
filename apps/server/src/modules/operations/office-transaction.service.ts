@@ -203,8 +203,8 @@ async function apply(
   const paymentMethod = methods.includes('QR_PAYMENT')
     ? ('QR_PAYMENT' as const)
     : methods.includes('CASH') && input.cashdeskSessionClientId !== null
-      ? ('CASH' as const)
-      : null;
+    ? ('CASH' as const)
+    : null;
   if (due > 0 && paymentMethod === null) {
     throw new ConflictError(
       'The event offers no payment method that can be used here.',
@@ -391,7 +391,7 @@ async function applyChange(
     );
     data.classId = change.classId;
     data.startTime =
-      targetMode === 'FreeStart' ? event.date : (target.pricedItems[0]?.startTime ?? null);
+      targetMode === 'FreeStart' ? event.date : target.pricedItems[0]?.startTime ?? null;
     previous.set('CLASS_CHANGE', {
       className: competitor.class.name,
       startTime: competitor.startTime?.toISOString() ?? null,

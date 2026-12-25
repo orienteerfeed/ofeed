@@ -1,5 +1,8 @@
 import type { EventPermission } from '../permissions/registry.js';
 
+/** Epochs start here; an envelope without an epoch field belongs to this generation. */
+export const INITIAL_EPOCH = 1;
+
 /** Current envelope schema. Bump when the envelope shape changes, not the payload. */
 export const COMMAND_ENVELOPE_VERSION = 1;
 
@@ -38,6 +41,19 @@ export interface CommandEnvelope<TPayload = unknown> {
   correlationId: string;
   /** Command ids that must be applied first (e.g. create before update). */
   dependencies: readonly string[];
+  /**
+   * `Event.authorityEpoch` the device last learned from the server (ownership
+   * and offline authority). Server-issued, never a timestamp. Absent means the
+   * initial epoch, so clients that predate epochs keep working until the first
+   * ownership transfer, after which they are refused and must resync.
+   */
+  authorityEpoch?: number;
+  /**
+   * `Event.dataEpoch` of the data the command was captured against; moves when
+   * event data is reset or deleted so stale commands never apply to newly
+   * imported competitors. Absent means the initial epoch.
+   */
+  dataEpoch?: number;
 }
 
 export type AggregateType =
@@ -226,6 +242,15 @@ export function validateEnvelope(value: unknown): EnvelopeProblem[] {
   ) {
     problems.push({ field: 'dependencies', message: 'dependencies must be ≤ 32 command UUIDs.' });
   }
+  for (const field of ['authorityEpoch', 'dataEpoch'] as const) {
+    const candidate = envelope[field];
+    if (
+      candidate !== undefined &&
+      (typeof candidate !== 'number' || !Number.isSafeInteger(candidate) || candidate < 1)
+    ) {
+      problems.push({ field, message: `${field} must be an integer ≥ 1 when present.` });
+    }
+  }
   if (!('payload' in envelope)) {
     problems.push({ field: 'payload', message: 'payload is required.' });
   }
@@ -252,6 +277,10 @@ export type RejectionCode =
   | 'GRANT_REVOKED'
   | 'EVENT_MISMATCH'
   | 'DEPENDENCY_REJECTED'
+  /** Ownership/authority changed since the command was captured; resync and recreate it. */
+  | 'AUTHORITY_EPOCH_STALE'
+  /** The event data was reset since the command was captured; it is kept for audit, never applied. */
+  | 'DATA_EPOCH_STALE'
   /** A dependency has not reached the server yet; retry after it. */
   | 'DEPENDENCY_MISSING'
   /** The commandId was already used for a different envelope. */

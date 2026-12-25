@@ -2098,9 +2098,14 @@ model OperationCommand {
   outcome              Json
   clientCreatedAt      DateTime               @db.DateTime(3)
   receivedAt           DateTime               @default(now()) @db.DateTime(3)
+  // Epochs the command was evaluated against (ADR 0034). The change feed only
+  // serves APPLIED commands of the current data epoch.
+  authorityEpoch       Int                    @default(1) @db.UnsignedInt
+  dataEpoch            Int                    @default(1) @db.UnsignedInt
 
   @@unique([eventId, deviceId, deviceSequence], map: "OperationCommand_device_sequence_uq")
   @@index([eventId, serverSequence])
+  @@index([eventId, dataEpoch, serverSequence])
   @@index([eventId, aggregateType, aggregateId])
 }
 

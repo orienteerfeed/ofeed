@@ -75,6 +75,8 @@ describe('operations routes', () => {
       outcomes: [{ status: 'APPLIED', commandId: 'c', aggregateVersion: 1, serverSequence: 5 }],
       serverSequence: 5,
       touchedCompetitorIds: [3],
+      authorityEpoch: 1,
+      dataEpoch: 1,
     });
     const response = await app().request(
       '/operations/events/e1/commands',
@@ -98,9 +100,16 @@ describe('operations routes', () => {
 
   it('validates cursor parameters and grant input', async () => {
     expect((await app().request('/operations/events/e1/changes?after=-1')).status).toBe(422);
-    vi.mocked(listChanges).mockResolvedValue({ changes: [], nextCursor: 0, hasMore: false });
+    vi.mocked(listChanges).mockResolvedValue({
+      changes: [],
+      nextCursor: 0,
+      hasMore: false,
+      authorityEpoch: 1,
+      dataEpoch: 1,
+      resetRequired: false,
+    });
     expect((await app().request('/operations/events/e1/changes?limit=10000')).status).toBe(200);
-    expect(listChanges).toHaveBeenCalledWith({}, expect.anything(), 'e1', 0, 500);
+    expect(listChanges).toHaveBeenCalledWith({}, expect.anything(), 'e1', 0, 500, undefined);
     expect(
       (
         await app().request(

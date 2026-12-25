@@ -78,6 +78,7 @@ function database() {
       update: vi.fn().mockResolvedValue({ authorityEpoch: 2 }),
     },
     eventPassword: { deleteMany: vi.fn().mockResolvedValue({ count: 1 }) },
+    offlineGrant: { updateMany: vi.fn().mockResolvedValue({ count: 0 }) },
     eventMember: {
       upsert: vi.fn().mockResolvedValue({ id: 'em2', roles: [] }),
       findMany: vi.fn().mockResolvedValue([{ id: 'em1', userId: 1 }]),
@@ -288,7 +289,11 @@ describe('event staff', () => {
       subject: subject([], ['OWNER']),
       permissions: new Set(),
     });
-    await transferEventOwnership(db as never, auth, { eventId: 'e1', newOwnerUserId: 2 });
+    await transferEventOwnership(db as never, auth, {
+      eventId: 'e1',
+      newOwnerUserId: 2,
+      keepPreviousOwnerAs: 'EVENT_DIRECTOR',
+    });
     expect(db.eventMemberRole.deleteMany).toHaveBeenCalledWith({
       where: { memberId: 'em1', role: 'OWNER' },
     });
@@ -308,5 +313,23 @@ describe('event staff', () => {
         data: expect.objectContaining({ action: 'event.ownership.transfer' }),
       }),
     );
+  });
+
+  it('keeps nothing for the former owner unless a role is explicitly assigned', async () => {
+    vi.mocked(requireEventPermission).mockResolvedValue({
+      userId: 1,
+      eventId: 'e1',
+      organizationId: null,
+      subject: subject([], ['OWNER']),
+      permissions: new Set(),
+    });
+    db.eventMemberRole.count.mockResolvedValue(0);
+    await transferEventOwnership(db as never, auth, { eventId: 'e1', newOwnerUserId: 2 });
+    expect(db.eventMemberRole.createMany).not.toHaveBeenCalledWith(
+      expect.objectContaining({ data: [{ memberId: 'em1', role: 'EVENT_DIRECTOR' }] }),
+    );
+    expect(db.eventMember.delete).toHaveBeenCalledWith({ where: { id: 'em1' } });
+    // Event Basic credentials are revoked with the transfer.
+    expect(db.eventPassword.deleteMany).toHaveBeenCalledWith({ where: { eventId: 'e1' } });
   });
 });

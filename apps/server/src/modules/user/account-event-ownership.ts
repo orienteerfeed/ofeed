@@ -5,6 +5,7 @@ import {
   bumpAuthorityEpoch,
   ownedEventWhere,
   revokeEventOwnership,
+  revokeUserOfflineGrants,
 } from '../organizer/ownership.js';
 
 type Tx = Prisma.TransactionClient;
@@ -70,6 +71,7 @@ export async function settleAccountEvents(
       continue;
     }
     await revokeEventOwnership(tx, event.id);
+    await revokeUserOfflineGrants(tx, event.id, params.userId);
     await bumpAuthorityEpoch(tx, event.id);
     if (event.organizerOrganizationId === null) {
       await tx.eventOwnershipReview.upsert({
@@ -106,7 +108,7 @@ export async function settleAccountEvents(
   for (const member of remaining) {
     if (deletedSet.has(member.eventId)) continue;
     await tx.eventMember.delete({ where: { id: member.id } });
-    await bumpAuthorityEpoch(tx, member.eventId);
+    await revokeUserOfflineGrants(tx, member.eventId, params.userId);
   }
   return { deleted, vacated };
 }
