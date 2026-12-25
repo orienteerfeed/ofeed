@@ -3266,6 +3266,11 @@
           "WAITING": "waiting order"
         },
         "Confirm": "Checked, add anyway"
+      },
+      "Pending": {
+        "Message": "A transaction was sent but its result never arrived. Retry to receive the original result; nothing is created twice.",
+        "Retry": "Retry",
+        "Discard": "Discard"
       }
     },
     "Readout": {

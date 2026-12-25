@@ -1,5 +1,5 @@
 import { useMutation } from '@apollo/client/react';
-import type { OfficeContact } from '@repo/shared';
+import type { OfficeContact, OfficeTransactionInput } from '@repo/shared';
 import { useBlocker, useParams } from '@tanstack/react-router';
 import { Wallet } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -46,6 +46,7 @@ import {
   type EntryOrderStatusUpdateResponse,
   type EntryOrderStatusUpdateVariables,
 } from '../Entries/entryOrders.gql';
+import { usePendingOfficeTransaction } from './usePendingOfficeTransaction';
 import { CardChangeDialog } from './CardChangeDialog';
 import { CashdeskPanel } from './CashdeskPanel';
 import { CashdeskSessions } from './CashdeskSessions';
@@ -72,6 +73,7 @@ import { RefundDialog, type RefundValues } from './RefundDialog';
 import {
   limitedRefundMinor,
   useCreateOfficeTransaction,
+  type OfficeTransactionOutcome,
   useEventCashdeskSettings,
   useEventCurrency,
   useOfficeCompetitors,
@@ -139,6 +141,10 @@ export function EventOfficePage() {
   const availability = useEventEntryAvailability(eventId, working);
   const methods = useEventEntryPaymentMethods(eventId, working);
   const createTransaction = useCreateOfficeTransaction();
+  const pendingTransaction = usePendingOfficeTransaction(
+    eventId,
+    user?.id ?? null
+  );
   const [updateStatus] = useMutation<
     EntryOrderStatusUpdateResponse,
     EntryOrderStatusUpdateVariables
@@ -255,31 +261,8 @@ export function EventOfficePage() {
   const cashIn = (orderCurrency: string) =>
     offers('CASH') && cashdesk.session?.currency === orderCurrency;
 
-  const request = useRef<{ body: string; id: string } | null>(null);
-  const submit = async (contact: OfficeContact, feeWaived: boolean) => {
-    const body = toTransactionInput(cart, {
-      eventId,
-      cashdeskSessionClientId: cashdesk.session?.sessionClientId ?? null,
-      contact,
-      feeWaived,
-    });
-    // The same data keep the id, so a repeated attempt creates no duplicate.
-    const text = JSON.stringify(body);
-    if (request.current?.body !== text)
-      request.current = { body: text, id: crypto.randomUUID() };
-    let outcome;
-    try {
-      outcome = await createTransaction({
-        ...body,
-        requestId: request.current.id,
-      });
-    } catch (cause) {
-      // Places and start times may be gone; the forms show the current ones.
-      void availability.refetch();
-      throw cause;
-    }
-    request.current = null;
-    for (const item of cart)
+  const finish = (outcome: OfficeTransactionOutcome, items: CartItem[]) => {
+    for (const item of items)
       if (item.kind === 'entry')
         setRecentClasses(
           rememberClass(window.localStorage, eventId, item.classId)
@@ -304,6 +287,54 @@ export function EventOfficePage() {
         : HOME
     );
     void refresh();
+  };
+
+  // Sends the transaction with a durable idempotency key. Only a definite
+  // answer of the server ends the key; a lost response keeps it, so the retry
+  // (also after a reload) returns the original result instead of a duplicate.
+  const send = async (body: Omit<OfficeTransactionInput, 'requestId'>) => {
+    const requestId = await pendingTransaction.begin(JSON.stringify(body));
+    try {
+      const outcome = await createTransaction({ ...body, requestId });
+      await pendingTransaction.settle();
+      return outcome;
+    } catch (cause) {
+      if (officeErrorKey(cause) !== 'UNKNOWN')
+        await pendingTransaction.settle();
+      // Places and start times may be gone; the forms show the current ones.
+      void availability.refetch();
+      throw cause;
+    }
+  };
+
+  const submit = async (contact: OfficeContact, feeWaived: boolean) => {
+    const outcome = await send(
+      toTransactionInput(cart, {
+        eventId,
+        cashdeskSessionClientId: cashdesk.session?.sessionClientId ?? null,
+        contact,
+        feeWaived,
+      })
+    );
+    finish(outcome, cart);
+  };
+
+  const [retrying, setRetrying] = useState(false);
+  const retryUnconfirmed = async () => {
+    const stored = pendingTransaction.pending;
+    if (!stored) return;
+    setRetrying(true);
+    try {
+      const body = JSON.parse(stored.body) as Omit<
+        OfficeTransactionInput,
+        'requestId'
+      >;
+      finish(await send(body), []);
+    } catch (cause) {
+      setNotice(describeServerError(cause));
+    } finally {
+      setRetrying(false);
+    }
   };
 
   const collect = async (
@@ -608,6 +639,32 @@ export function EventOfficePage() {
             onRetry={sync.retryNow}
           />
         </header>
+
+        {pendingTransaction.pending && (
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-3 rounded-md border border-line bg-raised px-3 py-2 text-sm"
+          >
+            <span className="min-w-0 flex-1">
+              {t('Pages.Office.Pending.Message')}
+            </span>
+            <Button
+              size="sm"
+              disabled={retrying}
+              onClick={() => void retryUnconfirmed()}
+            >
+              {t('Pages.Office.Pending.Retry')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={retrying}
+              onClick={() => void pendingTransaction.settle()}
+            >
+              {t('Pages.Office.Pending.Discard')}
+            </Button>
+          </div>
+        )}
 
         {notice && (
           <p

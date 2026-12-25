@@ -64,6 +64,13 @@ const DEVICE_ID_KEY = 'journalDeviceId';
 const SEQUENCE_KEY = 'deviceSequence';
 const cursorKey = (eventId: string) => `cursor:${eventId}`;
 const grantKey = (eventId: string) => `grant:${eventId}`;
+const epochKey = (eventId: string) => `epochs:${eventId}`;
+
+/** Epochs of the event the device last learned from the server (ADR 0034). */
+export interface EventEpochs {
+  authorityEpoch: number;
+  dataEpoch: number;
+}
 
 async function readMeta<T>(
   store: IDBObjectStore,
@@ -154,6 +161,10 @@ export class OfflineJournal {
           authorizationGrantId: input.authorizationGrantId ?? null,
           correlationId: input.correlationId ?? commandId,
           dependencies: input.dependencies ?? [],
+          // Captured against the epochs this device knows; the server refuses a
+          // command whose epoch has moved (revoked authority, data reset).
+          ...((await readMeta<EventEpochs>(meta, epochKey(input.eventId))) ??
+            {}),
         };
         const problems = validateEnvelope(envelope);
         if (problems.length > 0) {
@@ -283,6 +294,51 @@ export class OfflineJournal {
         })
         .sort((a, b) => a.serverSequence - b.serverSequence);
     });
+  }
+
+  async getEpochs(eventId: string): Promise<EventEpochs | null> {
+    return runTransaction(this.db, [STORES.meta], 'readonly', async tx => {
+      return (
+        (await readMeta<EventEpochs>(
+          tx.objectStore(STORES.meta),
+          epochKey(eventId)
+        )) ?? null
+      );
+    });
+  }
+
+  async saveEpochs(eventId: string, epochs: EventEpochs): Promise<void> {
+    await runTransaction(this.db, [STORES.meta], 'readwrite', async tx => {
+      await requestToPromise(
+        tx
+          .objectStore(STORES.meta)
+          .put({ key: epochKey(eventId), value: epochs })
+      );
+    });
+  }
+
+  /**
+   * The event data was replaced on the server: drop the pulled projection and
+   * restart the feed from the beginning. The outbox is kept; commands captured
+   * before the reset are refused by the server and stay visible as rejected.
+   */
+  async resetProjection(eventId: string): Promise<void> {
+    await runTransaction(
+      this.db,
+      [STORES.changes, STORES.meta],
+      'readwrite',
+      async tx => {
+        const store = tx.objectStore(STORES.changes);
+        const rows = await requestToPromise<
+          Array<{ eventId: string; serverSequence: number }>
+        >(store.index('eventId').getAll(eventId));
+        for (const row of rows)
+          await requestToPromise(store.delete([eventId, row.serverSequence]));
+        await requestToPromise(
+          tx.objectStore(STORES.meta).put({ key: cursorKey(eventId), value: 0 })
+        );
+      }
+    );
   }
 
   async saveGrant(grant: OfflineGrant): Promise<void> {

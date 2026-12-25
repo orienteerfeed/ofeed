@@ -3116,6 +3116,11 @@
           "WAITING": "wartende Anmeldung"
         },
         "Confirm": "Geprüft, trotzdem hinzufügen"
+      },
+      "Pending": {
+        "Message": "Eine Transaktion wurde gesendet, das Ergebnis kam aber nie an. Wiederholen liefert das ursprüngliche Ergebnis; nichts wird doppelt angelegt.",
+        "Retry": "Wiederholen",
+        "Discard": "Verwerfen"
       }
     },
     "Readout": {

@@ -6,6 +6,7 @@ import {
   within,
 } from '@testing-library/react';
 import { CombinedGraphQLErrors } from '@apollo/client';
+import { IDBFactory } from 'fake-indexeddb';
 import type { OfficeTransactionInput } from '@repo/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import en from '@/i18n/locales/en/translation.json';
@@ -266,6 +267,8 @@ async function addRunner(className = /^D21/) {
 beforeEach(() => {
   vi.clearAllMocks();
   window.localStorage.clear();
+  // A fresh browser profile per test: the pending transaction is durable.
+  vi.stubGlobal('indexedDB', new IDBFactory());
   Object.assign(office, {
     availability: {
       classes: [
@@ -663,6 +666,54 @@ describe('transaction', () => {
       expect(office.createTransaction).toHaveBeenCalledTimes(3)
     );
     expect(lastInput().requestId).not.toBe(first);
+  });
+
+  it('survives a lost response and a reload: the retry reuses the key and shows the original result', async () => {
+    office.createTransaction.mockRejectedValue(new Error('Failed to fetch'));
+    const first = render(<EventOfficePage />);
+    await addRunner();
+    click(page.Cart.Pay);
+    expect(
+      await screen.findByText(page.TransactionErrors.UNKNOWN)
+    ).toBeInTheDocument();
+    const key = lastInput().requestId;
+    const sent = JSON.stringify({ ...lastInput(), requestId: undefined });
+    // The server committed, the browser never got the response, the page reloads.
+    first.unmount();
+
+    office.createTransaction.mockResolvedValue({
+      entryId: 'en9',
+      competitorIds: [90],
+      paymentReference: '9001',
+      currency: 'CZK',
+      totalMinor: 35_000,
+      qrPayment: qrPayment(350),
+    });
+    render(<EventOfficePage />);
+    expect(await screen.findByText(page.Pending.Message)).toBeInTheDocument();
+    click(page.Pending.Retry);
+    await waitFor(() =>
+      expect(office.createTransaction).toHaveBeenCalledTimes(2)
+    );
+    expect(lastInput().requestId).toBe(key);
+    expect(JSON.stringify({ ...lastInput(), requestId: undefined })).toBe(sent);
+    await waitFor(() =>
+      expect(screen.queryByText(page.Pending.Message)).not.toBeInTheDocument()
+    );
+  });
+
+  it('forgets the pending transaction after a definite refusal and does not show it again', async () => {
+    office.createTransaction.mockRejectedValue(refusal('SLOT_TAKEN'));
+    const first = render(<EventOfficePage />);
+    await addRunner();
+    click(page.Cart.Pay);
+    expect(
+      await screen.findByText(page.TransactionErrors.SLOT_TAKEN)
+    ).toBeInTheDocument();
+    first.unmount();
+    render(<EventOfficePage />);
+    await screen.findByText(page.Title);
+    expect(screen.queryByText(page.Pending.Message)).not.toBeInTheDocument();
   });
 
   it('is locked after the entry deadline with the reason', () => {

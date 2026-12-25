@@ -34,6 +34,8 @@ class FakeServer implements SyncTransport {
   received: CommandEnvelope[] = [];
   applied: Array<{ envelope: CommandEnvelope; serverSequence: number }> = [];
   fail: TransportError | null = null;
+  authorityEpoch = 1;
+  dataEpoch = 1;
   decide: (
     envelope: CommandEnvelope
   ) => CommandOutcome['status'] | 'DEPENDENCY_MISSING' = () => 'APPLIED';
@@ -51,6 +53,14 @@ class FakeServer implements SyncTransport {
           commandId: envelope.commandId,
           aggregateVersion: 1,
           serverSequence: previous.serverSequence,
+        };
+      }
+      if ((envelope.dataEpoch ?? 1) < this.dataEpoch) {
+        return {
+          status: 'REJECTED',
+          commandId: envelope.commandId,
+          code: 'DATA_EPOCH_STALE',
+          reason: 'reset',
         };
       }
       const decision = this.decide(envelope);
@@ -87,15 +97,34 @@ class FakeServer implements SyncTransport {
         serverSequence,
       };
     });
-    return { outcomes, serverSequence: this.applied.length };
+    return {
+      outcomes,
+      serverSequence: this.applied.length,
+      authorityEpoch: this.authorityEpoch,
+      dataEpoch: this.dataEpoch,
+    };
   }
 
   async changes(
     _eventId: string,
     after: number,
-    limit: number
+    limit: number,
+    clientDataEpoch?: number
   ): Promise<ChangePage> {
     if (this.fail) throw this.fail;
+    const epochs = {
+      authorityEpoch: this.authorityEpoch,
+      dataEpoch: this.dataEpoch,
+    };
+    if ((clientDataEpoch ?? 1) < this.dataEpoch) {
+      return {
+        changes: [],
+        nextCursor: 0,
+        hasMore: false,
+        resetRequired: true,
+        ...epochs,
+      };
+    }
     const page = this.applied
       .filter(a => a.serverSequence > after)
       .slice(0, limit);
@@ -112,6 +141,7 @@ class FakeServer implements SyncTransport {
         receivedAt: new Date(0).toISOString(),
       })),
       nextCursor: last ? last.serverSequence : after,
+      ...epochs,
       hasMore:
         this.applied.filter(a => a.serverSequence > after).length > limit,
     };
@@ -269,6 +299,53 @@ describe('sync engine', () => {
     expect(server.applied).toHaveLength(1);
     await second;
     expect(server.applied).toHaveLength(2);
+  });
+});
+
+describe('epochs (ADR 0034)', () => {
+  it('stamps new commands with the epochs learned from the server', async () => {
+    const { journal, server, engine } = await setup();
+    server.authorityEpoch = 3;
+    server.dataEpoch = 2;
+    await engine.syncOnce();
+    const envelope = await journal.enqueue(command('si:1'), 1_000, nextId);
+    expect(envelope).toMatchObject({ authorityEpoch: 3, dataEpoch: 2 });
+    await engine.syncOnce();
+    expect(server.applied).toHaveLength(1);
+  });
+
+  it('discards the projection after a data reset, keeps the audit and never applies old commands', async () => {
+    const { journal, server, engine, now } = await setup();
+    await journal.enqueue(command('si:1'), 1_000, nextId);
+    await engine.syncOnce();
+    expect(await journal.changes(EVENT)).toHaveLength(1);
+    // A command captured against data epoch 1 stays on the device.
+    server.fail = new TransportError('offline', 'network');
+    const stale = await journal.enqueue(command('si:2'), 1_000, nextId);
+    await engine.syncOnce();
+    server.fail = null;
+
+    // The organizer replaced the event data.
+    server.dataEpoch = 2;
+    server.applied = [];
+    await engine.retryNow();
+
+    expect(await journal.changes(EVENT)).toEqual([]);
+    expect(await journal.getCursor(EVENT)).toBe(0);
+    expect(await journal.getEpochs(EVENT)).toMatchObject({ dataEpoch: 2 });
+    expect(engine.getStatus().projectionResets).toBe(1);
+    // The obsolete command was refused, not replayed, and stays visible.
+    expect(server.applied).toEqual([]);
+    const kept = (await journal.entries(EVENT)).find(
+      entry => entry.envelope.commandId === stale.commandId
+    );
+    expect(kept?.status).toBe('REJECTED');
+    expect(kept?.outcome).toMatchObject({ code: 'DATA_EPOCH_STALE' });
+    // Commands made after the reset carry the new epoch and apply.
+    await journal.enqueue(command('si:3'), 2_000, nextId);
+    now.value = 3_000;
+    await engine.syncOnce();
+    expect(server.applied).toHaveLength(1);
   });
 });
 

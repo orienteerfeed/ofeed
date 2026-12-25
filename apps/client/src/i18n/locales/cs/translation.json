@@ -3273,6 +3273,11 @@
           "WAITING": "čekající přihláška"
         },
         "Confirm": "Zkontrolováno, přesto přidat"
+      },
+      "Pending": {
+        "Message": "Transakce byla odeslána, ale výsledek nedorazil. Zopakováním získáte původní výsledek, nic se nevytvoří dvakrát.",
+        "Retry": "Zopakovat",
+        "Discard": "Zahodit"
       }
     },
     "Readout": {

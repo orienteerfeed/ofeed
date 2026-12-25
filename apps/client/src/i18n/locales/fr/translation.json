@@ -2525,6 +2525,11 @@
           "WAITING": "inscription en attente"
         },
         "Confirm": "Vérifié, ajouter quand même"
+      },
+      "Pending": {
+        "Message": "Une transaction a été envoyée mais son résultat n'est jamais arrivé. Réessayer renvoie le résultat d'origine ; rien n'est créé deux fois.",
+        "Retry": "Réessayer",
+        "Discard": "Ignorer"
       }
     },
     "Readout": {

@@ -33,14 +33,30 @@ export interface ChangePage {
   changes: SyncedChange[];
   nextCursor: number;
   hasMore: boolean;
+  authorityEpoch?: number;
+  dataEpoch?: number;
+  /** The event data was replaced: discard the projection, restart at 0. */
+  resetRequired?: boolean;
+}
+
+export interface SubmitResult {
+  outcomes: CommandOutcome[];
+  serverSequence: number;
+  authorityEpoch?: number;
+  dataEpoch?: number;
 }
 
 export interface SyncTransport {
   submit(
     eventId: string,
     commands: readonly CommandEnvelope[]
-  ): Promise<{ outcomes: CommandOutcome[]; serverSequence: number }>;
-  changes(eventId: string, after: number, limit: number): Promise<ChangePage>;
+  ): Promise<SubmitResult>;
+  changes(
+    eventId: string,
+    after: number,
+    limit: number,
+    dataEpoch?: number
+  ): Promise<ChangePage>;
 }
 
 type FetchFn = (input: string, init?: RequestInit) => Promise<Response>;
@@ -94,10 +110,14 @@ export function createRestTransport(
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ commands }),
       }),
-    changes: (eventId, after, limit) =>
+    changes: (eventId, after, limit, dataEpoch) =>
       call(
         fetchFn,
-        `${root}${ENDPOINTS.operationChanges(eventId, { after, limit })}`
+        `${root}${ENDPOINTS.operationChanges(eventId, {
+          after,
+          limit,
+          ...(dataEpoch === undefined ? {} : { dataEpoch }),
+        })}`
       ),
   };
 }
@@ -110,6 +130,8 @@ export interface SyncStatus {
   lastSyncError: string | null;
   lastSyncedAtMs: number | null;
   serverSequence: number;
+  /** How often the local projection was discarded after a server data reset. */
+  projectionResets: number;
   summary: OutboxSummary;
 }
 
@@ -148,6 +170,7 @@ export class SyncEngine {
     lastSyncError: null,
     lastSyncedAtMs: null,
     serverSequence: 0,
+    projectionResets: 0,
     summary: EMPTY_SUMMARY,
   };
   private readonly listeners = new Set<(status: SyncStatus) => void>();
@@ -293,7 +316,7 @@ export class SyncEngine {
       });
       if (batch.length === 0) return;
       const ids = batch.map(entry => entry.envelope.commandId);
-      let result: { outcomes: CommandOutcome[]; serverSequence: number };
+      let result: SubmitResult;
       try {
         result = await transport.submit(
           eventId,
@@ -328,6 +351,9 @@ export class SyncEngine {
         this.random
       );
       await journal.saveEntries(updated);
+      await this.rememberEpochs(journal, eventId, result, {
+        advanceData: false,
+      });
       this.update({
         cloud: 'reachable',
         authorization: 'valid',
@@ -342,6 +368,28 @@ export class SyncEngine {
     // More rounds remain due; the next scheduled sync continues.
   }
 
+  /**
+   * Remembers the epochs of a server answer. A push may learn a newer data
+   * epoch only while no projection exists: otherwise the data epoch advances
+   * solely through the feed, after the obsolete projection was discarded, so a
+   * reset is never missed and old commands keep their old stamp.
+   */
+  private async rememberEpochs(
+    journal: OfflineJournal,
+    eventId: string,
+    from: { authorityEpoch?: number; dataEpoch?: number },
+    options: { advanceData: boolean }
+  ): Promise<void> {
+    if (from.authorityEpoch === undefined || from.dataEpoch === undefined)
+      return;
+    const known = await journal.getEpochs(eventId);
+    await journal.saveEpochs(eventId, {
+      authorityEpoch: from.authorityEpoch,
+      dataEpoch:
+        known && !options.advanceData ? known.dataEpoch : from.dataEpoch,
+    });
+  }
+
   private async pull(
     journal: OfflineJournal,
     transport: SyncTransport,
@@ -349,7 +397,26 @@ export class SyncEngine {
   ): Promise<void> {
     let cursor = await journal.getCursor(eventId);
     for (let page = 0; page < MAX_PULL_PAGES; page += 1) {
-      const result = await transport.changes(eventId, cursor, PULL_PAGE_SIZE);
+      const known = await journal.getEpochs(eventId);
+      const result = await transport.changes(
+        eventId,
+        cursor,
+        PULL_PAGE_SIZE,
+        known?.dataEpoch
+      );
+      if (result.resetRequired) {
+        // Data of another generation: the local projection is obsolete.
+        await journal.resetProjection(eventId);
+        await this.rememberEpochs(journal, eventId, result, {
+          advanceData: true,
+        });
+        cursor = 0;
+        this.update({ projectionResets: this.status.projectionResets + 1 });
+        continue;
+      }
+      await this.rememberEpochs(journal, eventId, result, {
+        advanceData: true,
+      });
       await journal.appendChanges(eventId, result.changes, result.nextCursor);
       cursor = Math.max(cursor, result.nextCursor);
       this.update({ cloud: 'reachable', lastSyncError: null });

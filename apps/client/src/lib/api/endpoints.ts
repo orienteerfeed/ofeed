@@ -158,7 +158,7 @@ export const ENDPOINTS = {
     `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/commands`,
   operationChanges: (
     eventId: string,
-    params: { after: number; limit: number }
+    params: { after: number; limit: number; dataEpoch?: number }
   ): string =>
     `${apiPrefix}/operations/events/${encodeURIComponent(eventId)}/changes${qs(params)}`,
   eventReadouts: (

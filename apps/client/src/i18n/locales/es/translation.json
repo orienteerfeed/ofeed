@@ -3267,6 +3267,11 @@
           "WAITING": "inscripción pendiente"
         },
         "Confirm": "Comprobado, añadir igualmente"
+      },
+      "Pending": {
+        "Message": "Se envió una transacción pero nunca llegó su resultado. Reintentar devuelve el resultado original; nada se crea dos veces.",
+        "Retry": "Reintentar",
+        "Discard": "Descartar"
       }
     },
     "Readout": {

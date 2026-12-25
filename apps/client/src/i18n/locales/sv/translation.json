@@ -3266,6 +3266,11 @@
           "WAITING": "väntande anmälan"
         },
         "Confirm": "Kontrollerat, lägg till ändå"
+      },
+      "Pending": {
+        "Message": "En transaktion skickades men svaret kom aldrig fram. Försök igen för att få det ursprungliga resultatet; inget skapas två gånger.",
+        "Retry": "Försök igen",
+        "Discard": "Förkasta"
       }
     },
     "Readout": {
