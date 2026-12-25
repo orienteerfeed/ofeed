@@ -10,6 +10,10 @@ and this project adheres to
 
 ### Added
 
+- List radio punches, including unmatched cards, under event Insights.
+- Forward matched radio punches to MeOS through the MIP poll (`<p>` elements).
+- Forward start time and note changes, and start check-ins (as check punches),
+  to MeOS through the MIP poll.
 - Import course definitions, controls, maps and category assignments in one
   request. Synchronization archives unused courses without changing their IDs.
 - Add a public roadmap built from GitHub milestones and an in-app report form
@@ -19,6 +23,13 @@ and this project adheres to
 
 ### Changed
 
+- Send MeOS only the changed fields of competitors it already knows, so the MIP
+  poll does not write older values back over newer MeOS data.
+- Keep a start check-in when a MeOS upload reports an unknown status.
+- Clear a DNS in MeOS when the start changes it to OK or late start, or unchecks
+  it. Fixes #723.
+- Fix MIP status codes for did not finish, over time, not competing and
+  cancelled, which MeOS read as unknown.
 - Show favorite competitors as an Oblíbení results mode next to Kategorie,
   Klub and Živě, in a results-style table, instead of a dialog opened from the
   event header. The mode appears only with a selection; notification links
@@ -73,6 +84,8 @@ and this project adheres to
 
 ### Fixed
 
+- Keep the MeOS device online while MeOS only polls MIP.
+- Show a readable punch in the changes report instead of raw JSON.
 - Stop logging the same organisation, short name and registration change on
   every IOF XML upload. Clubs whose names differ only by diacritics or case
   (for example Kotlarka and Kotlářka) are no longer merged into one

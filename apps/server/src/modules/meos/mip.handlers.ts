@@ -1,4 +1,5 @@
 import { logger } from '../../lib/logging.js';
+import { noteMeosPoll } from '../live-status/live-status.meos.js';
 import type { AppOpenAPI } from '../../types/index.js';
 import prisma from '../../utils/context.js';
 
@@ -66,7 +67,9 @@ export function registerMeosMipHandler(router: AppOpenAPI): void {
         lastId,
         responseLastId: document.lastId,
         entryCount: document.entries.length,
+        punchCount: document.punches?.length ?? 0,
       });
+      await noteMeosPoll(prisma, eventId, binding.id);
 
       return new Response(renderMipDocument(document), {
         status: 200,

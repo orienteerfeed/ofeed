@@ -58,6 +58,7 @@ same change as the code. A spec defines intent and acceptance criteria; the
 
 - [Entry payment records](entry-payments.md): auditable CASH/QR receipts and closing reports.
 - [Punch ingestion](punch-ingestion.md): SRR/readout ledger and split projection.
+- [Radio punch field-test fixes](radio-punch-field-fixes.md): MIP forwarding, radio punch list, MeOS device status and report labels.
 - [Radio controls and live splits](radio-controls-live-splits.md): radio control settings, split columns and provisional ranking in results.
 
 - [Entry checkout](entry-checkout.md): baseline of existing checkout behavior.

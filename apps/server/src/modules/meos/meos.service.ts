@@ -279,7 +279,10 @@ export async function upsertMeosClass(
   if (byName) {
     if (byName.courseImportExternalId) {
       if (byName.courseImportExternalId === externalId) return byName.id;
-      throw new CourseDefinitionError(409, `Category ${name} has a different external ID for MeOS.`);
+      throw new CourseDefinitionError(
+        409,
+        `Category ${name} has a different external ID for MeOS.`,
+      );
     }
     await tx.class.update({
       where: { id: byName.id },
@@ -403,6 +406,11 @@ export async function upsertMeosCompetitor(
     eventId,
     cards: [existing.card, cmp.card],
   });
+  // MeOS has no "checked in" status, so its "unknown" must not undo a check-in made at the start.
+  if (existing.status === 'Active' && cmp.stat === 0) {
+    updateData.status = 'Active';
+    incomingData.status = 'Active';
+  }
   const fieldChanges = detectCompetitorChanges(
     existing as unknown as Record<string, unknown>,
     incomingData,

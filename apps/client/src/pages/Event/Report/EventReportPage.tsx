@@ -55,6 +55,7 @@ import {
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import { badgeVariants } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { withPunchStoreLabel } from './punch-store-label';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast as sonnerToast } from 'sonner';
@@ -197,7 +198,15 @@ export const EventReportPage = () => {
     direction: 'asc',
   });
 
-  const [changelogData, setChangelogData] = useState<ChangelogEntry[]>([]);
+  const [storedChangelog, setChangelogData] = useState<ChangelogEntry[]>([]);
+  // Labelled once, so the table, dialog, filters, sorting and exports agree.
+  const changelogData = useMemo(
+    () =>
+      storedChangelog.map(item =>
+        withPunchStoreLabel(item, t, i18n.language, event?.timezone ?? 'UTC')
+      ),
+    [storedChangelog, t, i18n.language, event?.timezone]
+  );
 
   const fetchChangelog = async (): Promise<ChangelogResponse> => {
     if (inFlightRef.current) {
