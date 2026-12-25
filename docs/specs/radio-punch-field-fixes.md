@@ -33,6 +33,8 @@ subscription for punches, and a retention policy for the punch ledger.
 - [x] AC-09: status uses MeOS codes (`NS`, `MP`, `DQ`, `NF`, `MX`, `NC`, `CC`, `OK`, `UN`). A
       check-in (`Active`) is sent as a `type="check"` punch and clears an earlier DNS.
 - [x] AC-10: a MOP upload with unknown status does not undo `Active` in OFeed.
+- [x] AC-11 ([#723](https://github.com/orienteerfeed/ofeed/issues/723)): a DNS changed at the start
+      to OK, late start or back to unchecked is cleared in MeOS (`<status>UN</status>`).
 - [x] AC-03: a punch superseded before the next poll is still forwarded.
 - [x] AC-04: a successful authenticated MIP poll refreshes the MeOS device without changing upload
       metrics. Telemetry failure never changes the XML response.
@@ -59,6 +61,8 @@ subscription for punches, and a retention policy for the punch ledger.
   rejected entry is not requested again, and OFeed is not told.
 - A removed SI card, bib, club or start time cannot be expressed and stays in MeOS.
 - A reset from `Active` to unknown in MeOS does not reach OFeed.
+- If the start corrects a DNS before MeOS has uploaded that DNS back over MOP (a few seconds),
+  the upload restores DNS in OFeed. Set the status again.
 - A changelog row committed after a poll has already passed its ID is never delivered.
 - With `lastid=0` MeOS receives every stored radio punch of the event, including test punches that
   matched a competitor.

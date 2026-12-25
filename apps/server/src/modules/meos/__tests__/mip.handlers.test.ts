@@ -346,4 +346,45 @@ describe('GET /rest/v1/meos/mip', () => {
 
     expect(text).toContain(`<status>${code}</status>`);
   });
+
+  // https://github.com/orienteerfeed/ofeed/issues/723: MeOS kept DNS after the start corrected it.
+  it.each([
+    ['OK or late start', 'Active', [['DidNotStart', 'Active']]],
+    [
+      'OK after unchecking',
+      'Active',
+      [
+        ['DidNotStart', 'Inactive'],
+        ['Inactive', 'Active'],
+      ],
+    ],
+    ['unchecked', 'Inactive', [['DidNotStart', 'Inactive']]],
+  ])('clears a DNS in MeOS when the start changes it to %s', async (_label, status, steps) => {
+    mockPrisma.protocol.findMany.mockResolvedValue(
+      steps.map(([previousValue, newValue], index) => ({
+        id: 5 + index,
+        competitorId: 101,
+        type: 'status_change',
+        previousValue,
+        newValue,
+        createdAt: new Date('2026-06-14T08:00:00.000Z'),
+      })),
+    );
+    mockPrisma.competitor.findMany.mockResolvedValue([
+      {
+        id: 101,
+        externalId: '23',
+        firstname: 'Olof',
+        lastname: 'Snowman',
+        card: 12345,
+        status,
+        class: { externalId: '17', name: 'H21' },
+      },
+    ]);
+
+    const text = await (await poll({ competition: '42', lastid: '4', pwd: 'secret' })).text();
+
+    expect(text).toContain('<status>UN</status>');
+    expect(text).not.toContain('<status>NS</status>');
+  });
 });
