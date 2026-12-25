@@ -1,12 +1,14 @@
 import { cn } from '@/lib/utils';
+import { SmilePlus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { REACTION_IMAGES } from './reactions';
 import { useReactions } from './ReactionsProvider';
 
 /**
- * Inline summary on the club line: up to three overlapping emoji plus the total (bold when the
- * viewer reacted). Rows without reactions only show a hover/focus "React" affordance on desktop.
- * Needs a `group` ancestor (the row) for the hover affordance.
+ * Minimal inline summary placed right after the competitor name: up to three overlapping emoji
+ * (one below `sm`) plus the total, bold when the viewer reacted. It never adds a line or text.
+ * Rows without reactions render nothing visible; a keyboard-only button (icon, no text) keeps the
+ * picker reachable without a pointer. Mouse users open the picker by hovering the name.
  */
 export function ReactionSummary({
   competitorId,
@@ -28,19 +30,21 @@ export function ReactionSummary({
     ? t('Pages.Event.Results.Reactions.SummaryAria', { count: summary.total })
     : t('Pages.Event.Results.Reactions.React');
 
+  const baseClass =
+    'inline-flex shrink-0 items-center gap-1 rounded-sm text-xs leading-none text-muted-foreground';
+
   const content = hasReactions ? (
     <>
-      {/* -my-0.5: the 16px images must not make the club line taller than its text (row height). */}
-      <span className="-my-0.5 flex items-center" aria-hidden="true">
+      <span className="flex items-center" aria-hidden="true">
         {summary.top.map((key, index) => (
           <img
             key={key}
             src={REACTION_IMAGES[key]}
             alt=""
-            width={16}
-            height={16}
+            width={14}
+            height={14}
             draggable={false}
-            className={index ? '-ml-[3px]' : undefined}
+            className={cn(index > 0 && '-ml-[3px] hidden sm:block')}
           />
         ))}
       </span>
@@ -51,10 +55,8 @@ export function ReactionSummary({
       </span>
     </>
   ) : (
-    <span>{t('Pages.Event.Results.Reactions.React')}</span>
+    <SmilePlus className="size-3.5" aria-hidden="true" />
   );
-  const baseClass =
-    'inline-flex shrink-0 items-center gap-1 rounded-sm text-xs text-muted-foreground';
 
   if (!reactions.canReact) {
     return (
@@ -85,8 +87,8 @@ export function ReactionSummary({
       className={cn(
         baseClass,
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        !hasReactions &&
-          'hidden opacity-0 focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:inline-flex',
+        // No reactions yet: invisible and out of the layout until keyboard focus reaches it.
+        !hasReactions && 'sr-only focus-visible:not-sr-only',
         summary.highlighted && 'bg-signal-soft',
         className
       )}

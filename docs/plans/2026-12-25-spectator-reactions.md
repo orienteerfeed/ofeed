@@ -14,6 +14,7 @@
 | Client (picker, summary, flights, hooks, provider, settings card, i18n) | done |
 | Server and client tests, lint, type-check, GraphQL type-check | done |
 | Browser check at 320 px, two sessions | done in headless Chromium with touch emulation (20 checks: long press, slide to choose, other session sees the count in about 0.6 s with a flight, toggle off, reduced motion, keyboard menu, youth positive-only, organizer settings, require sign-in, closed window read-only) |
+| UI refinement after review (inline summary after the name, hover-intent picker, no row growth, settings card in a column) | done; browser-checked on desktop and at 320 px against a reactions-off height baseline |
 | Real iOS/Android long-press check | todo (emulated touch cannot prove native scroll blocking or the iOS callout behaviour) |
 | Open PR into `develop` | todo |
 

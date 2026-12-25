@@ -32,6 +32,7 @@ const make = (
       ...summary,
     }),
     rowProps: vi.fn() as never,
+    nameProps: vi.fn() as never,
     openFromElement,
   };
   return openFromElement;
@@ -69,12 +70,39 @@ describe('ReactionSummary', () => {
     expect(open).toHaveBeenCalledWith(5, 9, expect.any(HTMLElement));
   });
 
-  it('shows only a hover/focus React affordance when there are no reactions', () => {
+  it('shows no visible text for rows without reactions, only a keyboard-reachable icon button', () => {
     make({});
-    render(<ReactionSummary competitorId={1} classId={2} />);
+    const { container } = render(
+      <ReactionSummary competitorId={1} classId={2} />
+    );
     const button = screen.getByRole('button');
-    expect(button.className).toContain('opacity-0');
-    expect(button.querySelectorAll('img')).toHaveLength(0);
+    // Screen-reader only until keyboard focus; never any visible word.
+    expect(button.className).toContain('sr-only');
+    expect(button.className).toContain('focus-visible:not-sr-only');
+    expect(button.getAttribute('aria-label')).toBeTruthy();
+    expect(button.textContent).toBe('');
+    expect(container.querySelectorAll('img')).toHaveLength(0);
+    expect(container.querySelector('svg')).not.toBeNull();
+  });
+
+  it('shows one emoji below sm and the rest from sm up, never wider than needed', () => {
+    make({ total: 4, top: ['fire', 'like', 'heart'] });
+    const { container } = render(
+      <ReactionSummary competitorId={1} classId={2} />
+    );
+    const images = [...container.querySelectorAll('img')];
+    expect(images[0]?.className).not.toContain('hidden');
+    expect(images[1]?.className).toContain('hidden sm:block');
+    expect(images[2]?.className).toContain('hidden sm:block');
+    for (const image of images) expect(image.getAttribute('width')).toBe('14');
+  });
+
+  it('adds no text such as "React" to the page', () => {
+    make({ total: 2, top: ['like'] });
+    const { container } = render(
+      <ReactionSummary competitorId={1} classId={2} />
+    );
+    expect(container.textContent).toBe('2');
   });
 
   it('keeps counts visible but read-only after the reaction window closed', () => {

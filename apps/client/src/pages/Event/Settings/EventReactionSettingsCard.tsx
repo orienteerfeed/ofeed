@@ -1,3 +1,4 @@
+import { Select, ToggleSwitch } from '@/components/atoms';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -6,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
 import {
   EVENT_REACTION_SETTINGS,
   UPDATE_EVENT_REACTION_SETTINGS,
@@ -127,77 +129,81 @@ export function EventReactionSettingsCard({
             }}
           >
             <fieldset className="space-y-4" disabled={!canUpdate || saving}>
-              <label className="flex items-start gap-3 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 accent-primary"
-                  checked={current.enabled}
-                  onChange={event => update({ enabled: event.target.checked })}
-                />
-                <span>
-                  <span className="font-medium">
-                    {t('Pages.Event.Settings.Reactions.Enabled')}
-                  </span>
-                  <span className="block text-muted-foreground">
-                    {t('Pages.Event.Settings.Reactions.EnabledHint')}
-                  </span>
-                </span>
-              </label>
-              <div className="space-y-2">
-                <div className="text-sm font-medium">
-                  {t('Pages.Event.Settings.Reactions.NegativePolicy')}
-                </div>
-                {POLICIES.map(policy => (
-                  <label
-                    key={policy}
-                    className="flex items-center gap-3 text-sm"
+              <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="space-y-1">
+                  <Label
+                    htmlFor="reactions-enabled"
+                    className="text-sm font-medium"
                   >
-                    <input
-                      type="radio"
-                      name="reaction-negative-policy"
-                      className="h-4 w-4 accent-primary"
-                      checked={current.negativePolicy === policy}
-                      disabled={!current.enabled}
-                      onChange={() => update({ negativePolicy: policy })}
-                    />
-                    {t(POLICY_LABEL[policy])}
-                  </label>
-                ))}
-                <p className="text-sm text-muted-foreground">
+                    {t('Pages.Event.Settings.Reactions.Enabled')}
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    {t('Pages.Event.Settings.Reactions.EnabledHint')}
+                  </p>
+                </div>
+                <ToggleSwitch
+                  id="reactions-enabled"
+                  checked={current.enabled}
+                  onCheckedChange={enabled => update({ enabled })}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label
+                  htmlFor="reactions-negative-policy"
+                  className="text-sm font-medium"
+                >
+                  {t('Pages.Event.Settings.Reactions.NegativePolicy')}
+                </Label>
+                <Select
+                  id="reactions-negative-policy"
+                  value={current.negativePolicy}
+                  disabled={!current.enabled}
+                  onValueChange={value => {
+                    const policy = POLICIES.find(item => item === value);
+                    if (policy) update({ negativePolicy: policy });
+                  }}
+                  options={POLICIES.map(policy => ({
+                    value: policy,
+                    label: t(POLICY_LABEL[policy]),
+                  }))}
+                />
+                <p className="text-xs text-muted-foreground">
                   {t('Pages.Event.Settings.Reactions.NegativeHint')}
                 </p>
               </div>
-              <label className="flex items-start gap-3 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 accent-primary"
+              <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="space-y-1">
+                  <Label
+                    htmlFor="reactions-require-sign-in"
+                    className="text-sm font-medium"
+                  >
+                    {t('Pages.Event.Settings.Reactions.RequireSignIn')}
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    {t('Pages.Event.Settings.Reactions.RequireSignInHint')}
+                  </p>
+                </div>
+                <ToggleSwitch
+                  id="reactions-require-sign-in"
                   checked={current.requireSignIn}
                   disabled={!current.enabled}
-                  onChange={event =>
-                    update({ requireSignIn: event.target.checked })
-                  }
+                  onCheckedChange={requireSignIn => update({ requireSignIn })}
                 />
-                <span>
-                  <span className="font-medium">
-                    {t('Pages.Event.Settings.Reactions.RequireSignIn')}
-                  </span>
-                  <span className="block text-muted-foreground">
-                    {t('Pages.Event.Settings.Reactions.RequireSignInHint')}
-                  </span>
-                </span>
-              </label>
+              </div>
             </fieldset>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {t('Pages.Event.Settings.Reactions.Retention')}
             </p>
             {failure ? <ApiErrorAlert error={failure} /> : null}
             {canUpdate ? (
-              <Button type="submit" disabled={!dirty || saving}>
-                {saving ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : null}
-                {t('Pages.Event.Settings.Reactions.Save')}
-              </Button>
+              <div className="flex justify-end">
+                <Button type="submit" disabled={!dirty || saving}>
+                  {saving ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : null}
+                  {t('Pages.Event.Settings.Reactions.Save')}
+                </Button>
+              </div>
             ) : null}
           </form>
         ) : null}

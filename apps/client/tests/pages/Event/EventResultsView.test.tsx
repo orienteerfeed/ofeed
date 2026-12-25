@@ -67,6 +67,7 @@ vi.mock('../../../src/pages/Event/reactions/ReactionsProvider', () => ({
     enabled: false,
     summaryFor: () => ({ total: 0, top: [], mine: null, highlighted: false }),
     rowProps: () => ({}),
+    nameProps: () => ({}),
     openFromElement: () => undefined,
   }),
 }));

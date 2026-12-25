@@ -11,6 +11,7 @@ import { EventIntegrationsCard } from './EventIntegrationsCard';
 import { EventLinkCard } from './EventLinkCard';
 import { EventPasswordCard } from './EventPasswordCard';
 import { EventPublishingScheduleCard } from './EventPublishingScheduleCard';
+import { EventReactionSettingsCard } from './EventReactionSettingsCard';
 import { TroubleShootingCard } from './TroubleShootingCard';
 
 interface GeneralSettingsTabProps {
@@ -20,6 +21,8 @@ interface GeneralSettingsTabProps {
   initialData: Partial<EventFormData> | null;
   password: string;
   expiresAt: string | undefined;
+  /** `event.update` permission: reaction settings are read-only without it. */
+  canUpdateReactions: boolean;
   onPasswordUpdate: (value: string) => void;
   onEventDataDeleted: () => void;
   refetch: () => Promise<unknown>;
@@ -32,6 +35,7 @@ export const GeneralSettingsTab = ({
   initialData,
   password,
   expiresAt,
+  canUpdateReactions,
   onPasswordUpdate,
   onEventDataDeleted,
   refetch,
@@ -56,6 +60,12 @@ export const GeneralSettingsTab = ({
             onUpdated={async () => {
               await refetch();
             }}
+          />
+        </div>
+        <div className="break-inside-avoid">
+          <EventReactionSettingsCard
+            eventId={eventId}
+            canUpdate={canUpdateReactions}
           />
         </div>
         <div className="break-inside-avoid">
