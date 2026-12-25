@@ -5,8 +5,9 @@ import { REACTION_IMAGES } from './reactions';
 import { useReactions } from './ReactionsProvider';
 
 /**
- * Minimal inline summary placed right after the competitor name: up to three overlapping emoji
- * (one below `sm`) plus the total, bold when the viewer reacted. It never adds a line or text.
+ * Minimal inline summary: up to three overlapping emoji plus the total, bold when the viewer
+ * reacted. It never adds a line or text of its own. The results table renders it twice and shows
+ * one copy per breakpoint: beside the club name below `lg`, after the competitor name from `lg`.
  * Rows without reactions render nothing visible; a keyboard-only button (icon, no text) keeps the
  * picker reachable without a pointer. Mouse users open the picker by hovering the name.
  */
@@ -44,7 +45,7 @@ export function ReactionSummary({
             width={14}
             height={14}
             draggable={false}
-            className={cn(index > 0 && '-ml-[3px] hidden sm:block')}
+            className={index > 0 ? '-ml-[3px]' : undefined}
           />
         ))}
       </span>

@@ -17,11 +17,13 @@ Non-goals: comments, per-reaction user lists, relay and club result views
 
 ## Current behavior and proposed behavior
 
-Result rows are read-only. Proposed: a minimal inline summary (up to three
-overlapping emoji and the total, one emoji below `sm`) right after the
-competitor name, with no text and no extra line; a popup picker opened by
+Result rows are read-only. Proposed: a minimal summary (up to three
+overlapping emoji and the total) with no text and no extra line. Below `lg`,
+where the club is shown under the name, it sits beside the club name; from `lg`
+(club in its own column) it follows the competitor name. A popup picker opens by
 hovering the name for 600 ms (mouse), long-pressing the row (touch, 450 ms) or
-activating the summary; live counts and flights through a GraphQL subscription.
+activating the summary; live counts and flights come through a GraphQL
+subscription.
 
 Observed facts that differ from the issue text: the rows are not 52 px and the
 reaction UI must not change their height at any breakpoint (verified against a

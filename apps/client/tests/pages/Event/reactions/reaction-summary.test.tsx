@@ -85,16 +85,31 @@ describe('ReactionSummary', () => {
     expect(container.querySelector('svg')).not.toBeNull();
   });
 
-  it('shows one emoji below sm and the rest from sm up, never wider than needed', () => {
+  it('shows up to three overlapping 14 px emoji at every width', () => {
     make({ total: 4, top: ['fire', 'like', 'heart'] });
     const { container } = render(
       <ReactionSummary competitorId={1} classId={2} />
     );
     const images = [...container.querySelectorAll('img')];
-    expect(images[0]?.className).not.toContain('hidden');
-    expect(images[1]?.className).toContain('hidden sm:block');
-    expect(images[2]?.className).toContain('hidden sm:block');
-    for (const image of images) expect(image.getAttribute('width')).toBe('14');
+    expect(images).toHaveLength(3);
+    for (const image of images) {
+      expect(image.getAttribute('width')).toBe('14');
+      expect(image.className).not.toContain('hidden');
+    }
+  });
+
+  it('lets the caller pick the breakpoint where this copy is shown', () => {
+    make({ total: 1, top: ['like'] });
+    render(
+      <ReactionSummary
+        competitorId={1}
+        classId={2}
+        className="hidden lg:inline-flex"
+      />
+    );
+    const button = screen.getByRole('button', { hidden: true });
+    expect(button.className).toContain('lg:inline-flex');
+    expect(button.className).not.toMatch(/(^|\s)inline-flex(\s|$)/);
   });
 
   it('adds no text such as "React" to the page', () => {
