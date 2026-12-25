@@ -243,6 +243,7 @@ export default function createApp() {
         'X-OFeed-Source-Type',
         'X-OFeed-Source-Id',
         'X-Ofeed-Session',
+        'X-Ofeed-Viewer-Key',
       ],
       credentials: true,
       exposeHeaders: [

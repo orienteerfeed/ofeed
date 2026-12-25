@@ -5,3 +5,5 @@ export * from './useEvent';
 export * from './useNotifications';
 export * from './useRequest';
 export * from './useEventAccess';
+export * from './useLongPress';
+export * from './usePrefersReducedMotion';

@@ -310,6 +310,50 @@ model CompetitorFavorite {
   @@index([competitorId], map: "CompetitorFavorite_competitor_idx")
 }
 
+enum ReactionNegativePolicy {
+  ALLOW
+  YOUTH_POSITIVE_ONLY
+  POSITIVE_ONLY
+}
+
+enum ReactionType {
+  like
+  heart
+  fire
+  rocket
+  bomb
+  poop
+  seeNoEvil
+  dislike
+}
+
+// Per-viewer de-duplication record (ADR 0035). Pseudonymous key only (hashed
+// device key or user id); no IP, user agent or fingerprint. Deleted by the
+// reactions cleanup worker once the event reaction window has closed.
+model CompetitorReaction {
+  viewerKey    String       @db.VarChar(80)
+  competitorId Int          @db.UnsignedInt
+  competitor   Competitor   @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  eventId      String
+  event        Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  reaction     ReactionType
+  updatedAt    DateTime     @default(now()) @updatedAt @db.DateTime(3)
+
+  @@id([viewerKey, competitorId])
+  @@index([eventId], map: "CompetitorReaction_event_idx")
+  @@index([competitorId], map: "CompetitorReaction_competitor_idx")
+}
+
+// Aggregate counts, kept as long as the event results.
+model CompetitorReactionCount {
+  competitorId Int          @db.UnsignedInt
+  competitor   Competitor   @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  reaction     ReactionType
+  count        Int          @default(0) @db.UnsignedInt
+
+  @@id([competitorId, reaction])
+}
+
 model UserCard {
   id         Int          @id @default(autoincrement()) @db.UnsignedInt
   userId     Int          @db.UnsignedInt
@@ -350,6 +394,9 @@ model Event {
   courseDefinitionSource       String?                        @db.VarChar(72)
   courseDefinitionRevision     Int                            @default(0)
   settlementEnabled            Boolean                        @default(false)
+  reactionsEnabled             Boolean                        @default(true)
+  reactionsNegativePolicy      ReactionNegativePolicy         @default(YOUTH_POSITIVE_ONLY)
+  reactionsRequireSignIn       Boolean                        @default(false)
   organizerDetails             Json?
   yarocSettings                Json?
   liveDevices                  LiveDevice[]
@@ -414,6 +461,7 @@ model Event {
   createdAt                    DateTime                       @default(now())
   updatedAt                    DateTime                       @updatedAt
   classes                      Class[]
+  competitorReactions          CompetitorReaction[]
   protocols                    Protocol[]
   eventPasswords               EventPassword[]
   notifications                UserNotification[]
@@ -1112,6 +1160,8 @@ model Competitor {
   splits                Split[]
   entryItems            EntryItem[]
   favorites             CompetitorFavorite[]
+  reactions             CompetitorReaction[]
+  reactionCounts        CompetitorReactionCount[]
   notifications         UserNotification[]
 
   @@unique([classId, externalId], map: "Competitor_class_external_uq")

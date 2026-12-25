@@ -1,3 +1,5 @@
+import { ReactionSummary } from './reactions/ReactionSummary';
+import { ReactionsProvider, useReactions } from './reactions/ReactionsProvider';
 import {
   Sheet,
   SheetContent,
@@ -783,34 +785,36 @@ export const EventResultsView = ({
                 className="lg:hidden"
               />
             )}
-            <CategoryResultsView
-              key={`${event.id}:${selectedClassId}`}
-              t={t}
-              event={event}
-              eventId={event.id}
-              classId={selectedClassId}
-              classInfo={currentClass}
-              isLiveEvent={event.statusSummary?.primary === 'LIVE'}
-              className={selectedClass}
-              resultListMode={currentClass?.resultListMode}
-              rankingType={czechRankingType}
-              onSelectClub={clubId => {
-                if (clubId === null) return;
-                setSelectedClubId(clubId);
-                setViewMode('club');
-              }}
-              showRanking={
-                event.ranking &&
-                event.country?.countryCode === 'CZ' &&
-                isCzechRankingDiscipline &&
-                (selectedClass.startsWith('D20') ||
-                  selectedClass.startsWith('D21') ||
-                  selectedClass.startsWith('H20') ||
-                  selectedClass.startsWith('H21'))
-              }
-              onCompetitorsCountChange={setCategoryCompetitorsCount}
-              onLoadingChange={setIsCategoryLoading}
-            />
+            <ReactionsProvider eventId={event.id}>
+              <CategoryResultsView
+                key={`${event.id}:${selectedClassId}`}
+                t={t}
+                event={event}
+                eventId={event.id}
+                classId={selectedClassId}
+                classInfo={currentClass}
+                isLiveEvent={event.statusSummary?.primary === 'LIVE'}
+                className={selectedClass}
+                resultListMode={currentClass?.resultListMode}
+                rankingType={czechRankingType}
+                onSelectClub={clubId => {
+                  if (clubId === null) return;
+                  setSelectedClubId(clubId);
+                  setViewMode('club');
+                }}
+                showRanking={
+                  event.ranking &&
+                  event.country?.countryCode === 'CZ' &&
+                  isCzechRankingDiscipline &&
+                  (selectedClass.startsWith('D20') ||
+                    selectedClass.startsWith('D21') ||
+                    selectedClass.startsWith('H20') ||
+                    selectedClass.startsWith('H21'))
+                }
+                onCompetitorsCountChange={setCategoryCompetitorsCount}
+                onLoadingChange={setIsCategoryLoading}
+              />
+            </ReactionsProvider>
           </div>
         </div>
       )}
@@ -932,6 +936,7 @@ const CategoryResultsView = ({
   const [lastUpdatedAt, setLastUpdatedAt] = useState<number | null>(null);
   const previousCompetitorsRef = React.useRef<Competitor[]>([]);
   const { i18n } = useTranslation();
+  const reactions = useReactions();
 
   const { loading, error, data } =
     useSubscription<CompetitorsByClassUpdatedResponse>(
@@ -1310,8 +1315,9 @@ const CategoryResultsView = ({
                     key={competitor.id}
                     data-updated={isUpdated || undefined}
                     data-status={competitor.status}
+                    {...reactions.rowProps(Number(competitor.id), classId)}
                     className={cn(
-                      'h-11 border-b border-line transition-colors',
+                      'group h-11 border-b border-line transition-colors [@media(pointer:coarse)]:select-none [@media(pointer:coarse)]:[-webkit-touch-callout:none]',
                       isUpdated
                         ? 'bg-signal-soft'
                         : 'bg-background hover:bg-surface'
@@ -1332,16 +1338,22 @@ const CategoryResultsView = ({
                           competitor={competitor}
                           fullNameOnMobile={roomyMobileNames}
                         />
-                        <MobileClubName
-                          clubName={competitor.organisation}
-                          referenceText={
-                            roomyMobileNames ? '' : mobileClubWidthReference
-                          }
-                          onSelectClub={() =>
-                            onSelectClub(competitor.organisationId ?? null)
-                          }
-                          className="mt-0.5 block truncate rounded-sm text-left text-xs font-normal text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
-                        />
+                        <div className="mt-0.5 flex min-w-0 items-center gap-2">
+                          <MobileClubName
+                            clubName={competitor.organisation}
+                            referenceText={
+                              roomyMobileNames ? '' : mobileClubWidthReference
+                            }
+                            onSelectClub={() =>
+                              onSelectClub(competitor.organisationId ?? null)
+                            }
+                            className="block min-w-0 truncate rounded-sm text-left text-xs font-normal text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
+                          />
+                          <ReactionSummary
+                            competitorId={Number(competitor.id)}
+                            classId={classId}
+                          />
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell className="px-2 py-1 text-sm text-ink hidden lg:table-cell">

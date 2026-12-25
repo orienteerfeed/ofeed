@@ -231,6 +231,11 @@ type Competitor {
   updatedAt: DateTime!
 }
 
+type CompetitorReactionCounts {
+  competitorId: Int!
+  counts: [ReactionCount!]!
+}
+
 type Control {
   altitude: Float
   code: String!
@@ -1013,6 +1018,26 @@ enum EventPrimaryStatus {
   UPCOMING
 }
 
+type EventReactionSettings {
+  enabled: Boolean!
+  negativePolicy: ReactionNegativePolicy!
+  requireSignIn: Boolean!
+}
+
+input EventReactionSettingsInput {
+  enabled: Boolean!
+  negativePolicy: ReactionNegativePolicy!
+  requireSignIn: Boolean!
+}
+
+type EventReactions {
+  competitors: [CompetitorReactionCounts!]!
+  mine: [MyCompetitorReaction!]!
+  positiveOnlyClassIds: [Int!]!
+  settings: EventReactionSettings!
+  windowOpen: Boolean!
+}
+
 """A document type the event received through its data source channel."""
 type EventReceivedPayload {
   lastSuccessfulImportAt: DateTime
@@ -1508,6 +1533,7 @@ type Mutation {
   saveSystemRadioDevice(id: String, input: SystemRadioDeviceInput!): SystemRadioDevice!
   setAthleteFollowPaused(id: ID!, paused: Boolean!): Boolean!
   setCompetitorFavorite(competitorId: Int!, eventId: String!, favorite: Boolean!): Boolean!
+  setCompetitorReaction(competitorId: Int!, eventId: String!, reaction: ReactionKey): SetCompetitorReactionResult!
   setDefaultUserCard(id: Int!): UserCard!
 
   """Needs payments.refund. Null stops refunds by cash desk operators."""
@@ -1531,6 +1557,7 @@ type Mutation {
   updateControlRadioFlag(controlId: Int!, eventId: String!, radio: Boolean!): Control!
   updateCurrentUser(input: UpdateCurrentUserInput!): User!
   updateEventPaymentMethods(eventId: String!, input: UpdateEventPaymentMethodsInput!): EventPaymentMethodSettings!
+  updateEventReactionSettings(eventId: String!, input: EventReactionSettingsInput!): EventReactionSettings!
   updateEventRentalCard(input: UpdateEventRentalCardInput!): EventRentalCard!
   updateEventSettlementSettings(enabled: Boolean!, eventId: String!, organizer: OrganizerDetailsInput): EventSettlementSettings!
   updateEventVisibility(eventId: String!, published: Boolean!): EventResponse!
@@ -1548,6 +1575,11 @@ type Mutation {
   updateSystemEventService(input: UpdateSystemEventServiceInput!): ResponseMessage!
   updateUserCard(input: UpdateUserCardInput!): UserCard!
   verifyEmail(token: String!): ResetResponse!
+}
+
+type MyCompetitorReaction {
+  competitorId: Int!
+  reaction: ReactionKey!
 }
 
 enum NotificationKind {
@@ -1979,6 +2011,8 @@ type Query {
   eventPaymentMethods(eventId: String!): EventPaymentMethodSettings!
   eventPromoCodes(eventId: String!): [PromoCode!]!
   eventRadioPunches(beforeId: Int, card: Float, controlCode: Int, deviceId: String, eventId: String!, limit: Int, unmatchedOnly: Boolean): RadioPunchPage!
+  eventReactionSettings(eventId: String!): EventReactionSettings!
+  eventReactions(eventId: String!): EventReactions!
   eventRentalCards(eventId: String!): [EventRentalCard!]!
 
   """Needs reports.print and the read permission of the reported data."""
@@ -2067,6 +2101,40 @@ type RadioPunchPage {
   items: [RadioPunch!]!
 }
 
+type ReactionBurst {
+  competitorId: Int!
+  n: Int!
+  reaction: ReactionKey!
+}
+
+type ReactionCount {
+  count: Int!
+  reaction: ReactionKey!
+}
+
+enum ReactionKey {
+  bomb
+  dislike
+  fire
+  heart
+  like
+  poop
+  rocket
+  seeNoEvil
+}
+
+enum ReactionNegativePolicy {
+  ALLOW
+  POSITIVE_ONLY
+  YOUTH_POSITIVE_ONLY
+}
+
+type ReactionsUpdate {
+  bursts: [ReactionBurst!]!
+  competitors: [CompetitorReactionCounts!]!
+  full: Boolean!
+}
+
 type RegistrationFeeDiscount {
   allowPromoCode: Boolean!
   discountPercent: Float!
@@ -2105,6 +2173,11 @@ input SaveCustomEventServiceInput {
   maxQuantity: Int
   name: String!
   price: Float
+}
+
+type SetCompetitorReactionResult {
+  counts: [ReactionCount!]!
+  reaction: ReactionKey
 }
 
 type Split {
@@ -2492,6 +2565,7 @@ type Subscription {
   competitorsByClassUpdated(classId: Int!): [Competitor!]
   eventLiveStatusChanged(eventId: String!): EventLiveStatus!
   myNotificationsChanged: Boolean!
+  reactionsUpdated(eventId: String!): ReactionsUpdate!
   splitCompetitorsByClassUpdated(classId: Int!): [Competitor!]
   winnerUpdated(eventId: String!): WinnerNotification
 }

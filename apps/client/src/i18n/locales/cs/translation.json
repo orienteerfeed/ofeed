@@ -1830,6 +1830,22 @@
             "CodesRepeated": "Stejná kontrola je zadaná dvakrát po sobě: {{codes}}.",
             "TooManyControls": "Trať má příliš mnoho kontrol."
           }
+        },
+        "Reactions": {
+          "Title": "Reakce diváků",
+          "Description": "Umožněte divákům reagovat na řádky výsledků. Zobrazují se jen součty, nikdy kdo reagoval.",
+          "Enabled": "Povolit reakce",
+          "EnabledHint": "Zobrazí se ve veřejných výsledcích této akce.",
+          "NegativePolicy": "Negativní reakce",
+          "PolicyAllow": "Povolit ve všech kategoriích",
+          "PolicyYouth": "Jen pozitivní v mládežnických kategoriích (výchozí)",
+          "PolicyAll": "Jen pozitivní ve všech kategoriích",
+          "NegativeHint": "„Jen pozitivní“ skryje bombu, hovínko, „nevidím“ a „to se mi nelíbí“.",
+          "RequireSignIn": "Vyžadovat přihlášení k reakci",
+          "RequireSignInHint": "Jinak mohou reagovat i anonymní diváci, s omezením počtu reakcí.",
+          "Retention": "Reakce zůstávají otevřené 7 dní po akci; poté se smažou záznamy jednotlivých diváků, součty zůstanou.",
+          "Save": "Uložit",
+          "Saved": "Nastavení reakcí uloženo"
         }
       },
       "Detail": {
@@ -1951,6 +1967,24 @@
           "Title": "Výsledky",
           "PrintedAt": "Vytištěno {{date}}",
           "Source": "Online výsledky: {{url}}"
+        },
+        "Reactions": {
+          "Names": {
+            "like": "To se mi líbí",
+            "heart": "Srdce",
+            "fire": "Oheň",
+            "rocket": "Raketa",
+            "bomb": "Bomba",
+            "poop": "Hovínko",
+            "seeNoEvil": "Nevidím",
+            "dislike": "To se mi nelíbí"
+          },
+          "React": "Reagovat",
+          "PickerLabel": "Vyberte reakci",
+          "SummaryAria": "Reakce: {{count}}. Otevřít výběr reakce",
+          "SignInRequired": "Pro reakci se přihlaste.",
+          "SignIn": "Přihlásit se",
+          "Failed": "Reakci se nepodařilo uložit"
         }
       },
       "Splits": {

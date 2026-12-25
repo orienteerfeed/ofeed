@@ -1666,6 +1666,24 @@
           "Title": "Ergebnisse",
           "PrintedAt": "Gedruckt {{date}}",
           "Source": "Online-Ergebnisse: {{url}}"
+        },
+        "Reactions": {
+          "Names": {
+            "like": "Gefällt mir",
+            "heart": "Herz",
+            "fire": "Feuer",
+            "rocket": "Rakete",
+            "bomb": "Bombe",
+            "poop": "Kothaufen",
+            "seeNoEvil": "Nichts Böses sehen",
+            "dislike": "Gefällt mir nicht"
+          },
+          "React": "Reagieren",
+          "PickerLabel": "Reaktion wählen",
+          "SummaryAria": "Reaktionen: {{count}}. Reaktionsauswahl öffnen",
+          "SignInRequired": "Zum Reagieren anmelden.",
+          "SignIn": "Anmelden",
+          "Failed": "Reaktion konnte nicht gespeichert werden"
         }
       },
       "Settings": {
@@ -2378,6 +2396,22 @@
             "CodesRepeated": "Derselbe Posten steht zweimal hintereinander: {{codes}}.",
             "TooManyControls": "Die Bahn hat zu viele Posten."
           }
+        },
+        "Reactions": {
+          "Title": "Reaktionen der Zuschauer",
+          "Description": "Zuschauer können auf Ergebniszeilen reagieren. Es werden nur Summen angezeigt, nie wer reagiert hat.",
+          "Enabled": "Reaktionen aktivieren",
+          "EnabledHint": "Wird in den öffentlichen Ergebnissen dieser Veranstaltung angezeigt.",
+          "NegativePolicy": "Negative Reaktionen",
+          "PolicyAllow": "In allen Klassen erlauben",
+          "PolicyYouth": "Nur positiv in Jugendklassen (Standard)",
+          "PolicyAll": "Nur positiv in allen Klassen",
+          "NegativeHint": "„Nur positiv“ blendet Bombe, Kothaufen, „Nichts Böses sehen“ und „Gefällt mir nicht“ aus.",
+          "RequireSignIn": "Anmeldung zum Reagieren verlangen",
+          "RequireSignInHint": "Sonst können auch anonyme Zuschauer reagieren, mit Ratenbegrenzung.",
+          "Retention": "Reaktionen bleiben bis 7 Tage nach der Veranstaltung offen; danach werden die Einzeldatensätze gelöscht, die Summen bleiben.",
+          "Save": "Speichern",
+          "Saved": "Reaktionseinstellungen gespeichert"
         }
       },
       "Entries": {

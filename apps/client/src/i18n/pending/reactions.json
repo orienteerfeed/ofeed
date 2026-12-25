@@ -1,0 +1,226 @@
+{
+  "Pages.Event.Results.Reactions.Names.like": {
+    "en": "Like",
+    "cs": "To se mi líbí",
+    "de": "Gefällt mir",
+    "fr": "J’aime",
+    "es": "Me gusta",
+    "sv": "Gillar"
+  },
+  "Pages.Event.Results.Reactions.Names.heart": {
+    "en": "Heart",
+    "cs": "Srdce",
+    "de": "Herz",
+    "fr": "Cœur",
+    "es": "Corazón",
+    "sv": "Hjärta"
+  },
+  "Pages.Event.Results.Reactions.Names.fire": {
+    "en": "Fire",
+    "cs": "Oheň",
+    "de": "Feuer",
+    "fr": "Feu",
+    "es": "Fuego",
+    "sv": "Eld"
+  },
+  "Pages.Event.Results.Reactions.Names.rocket": {
+    "en": "Rocket",
+    "cs": "Raketa",
+    "de": "Rakete",
+    "fr": "Fusée",
+    "es": "Cohete",
+    "sv": "Raket"
+  },
+  "Pages.Event.Results.Reactions.Names.bomb": {
+    "en": "Bomb",
+    "cs": "Bomba",
+    "de": "Bombe",
+    "fr": "Bombe",
+    "es": "Bomba",
+    "sv": "Bomb"
+  },
+  "Pages.Event.Results.Reactions.Names.poop": {
+    "en": "Poop",
+    "cs": "Hovínko",
+    "de": "Kothaufen",
+    "fr": "Crotte",
+    "es": "Caca",
+    "sv": "Bajs"
+  },
+  "Pages.Event.Results.Reactions.Names.seeNoEvil": {
+    "en": "See no evil",
+    "cs": "Nevidím",
+    "de": "Nichts Böses sehen",
+    "fr": "Je ne vois rien",
+    "es": "No ver el mal",
+    "sv": "Se inget ont"
+  },
+  "Pages.Event.Results.Reactions.Names.dislike": {
+    "en": "Dislike",
+    "cs": "To se mi nelíbí",
+    "de": "Gefällt mir nicht",
+    "fr": "Je n’aime pas",
+    "es": "No me gusta",
+    "sv": "Ogillar"
+  },
+  "Pages.Event.Results.Reactions.React": {
+    "en": "React",
+    "cs": "Reagovat",
+    "de": "Reagieren",
+    "fr": "Réagir",
+    "es": "Reaccionar",
+    "sv": "Reagera"
+  },
+  "Pages.Event.Results.Reactions.PickerLabel": {
+    "en": "Choose a reaction",
+    "cs": "Vyberte reakci",
+    "de": "Reaktion wählen",
+    "fr": "Choisir une réaction",
+    "es": "Elige una reacción",
+    "sv": "Välj en reaktion"
+  },
+  "Pages.Event.Results.Reactions.SummaryAria": {
+    "en": "Reactions: {{count}}. Open the reaction picker",
+    "cs": "Reakce: {{count}}. Otevřít výběr reakce",
+    "de": "Reaktionen: {{count}}. Reaktionsauswahl öffnen",
+    "fr": "Réactions : {{count}}. Ouvrir le choix de réaction",
+    "es": "Reacciones: {{count}}. Abrir selector de reacciones",
+    "sv": "Reaktioner: {{count}}. Öppna reaktionsväljaren"
+  },
+  "Pages.Event.Results.Reactions.SignInRequired": {
+    "en": "Sign in to react.",
+    "cs": "Pro reakci se přihlaste.",
+    "de": "Zum Reagieren anmelden.",
+    "fr": "Connectez-vous pour réagir.",
+    "es": "Inicia sesión para reaccionar.",
+    "sv": "Logga in för att reagera."
+  },
+  "Pages.Event.Results.Reactions.SignIn": {
+    "en": "Sign in",
+    "cs": "Přihlásit se",
+    "de": "Anmelden",
+    "fr": "Se connecter",
+    "es": "Iniciar sesión",
+    "sv": "Logga in"
+  },
+  "Pages.Event.Results.Reactions.Failed": {
+    "en": "Reaction could not be saved",
+    "cs": "Reakci se nepodařilo uložit",
+    "de": "Reaktion konnte nicht gespeichert werden",
+    "fr": "La réaction n’a pas pu être enregistrée",
+    "es": "No se pudo guardar la reacción",
+    "sv": "Reaktionen kunde inte sparas"
+  },
+  "Pages.Event.Settings.Reactions.Title": {
+    "en": "Spectator reactions",
+    "cs": "Reakce diváků",
+    "de": "Reaktionen der Zuschauer",
+    "fr": "Réactions des spectateurs",
+    "es": "Reacciones de los espectadores",
+    "sv": "Åskådarreaktioner"
+  },
+  "Pages.Event.Settings.Reactions.Description": {
+    "en": "Let spectators react to result rows. Only totals are shown, never who reacted.",
+    "cs": "Umožněte divákům reagovat na řádky výsledků. Zobrazují se jen součty, nikdy kdo reagoval.",
+    "de": "Zuschauer können auf Ergebniszeilen reagieren. Es werden nur Summen angezeigt, nie wer reagiert hat.",
+    "fr": "Les spectateurs peuvent réagir aux lignes de résultats. Seuls les totaux sont affichés, jamais l’auteur.",
+    "es": "Permite a los espectadores reaccionar a las filas de resultados. Solo se muestran totales, nunca quién reaccionó.",
+    "sv": "Låt åskådare reagera på resultatrader. Endast summor visas, aldrig vem som reagerade."
+  },
+  "Pages.Event.Settings.Reactions.Enabled": {
+    "en": "Enable reactions",
+    "cs": "Povolit reakce",
+    "de": "Reaktionen aktivieren",
+    "fr": "Activer les réactions",
+    "es": "Activar reacciones",
+    "sv": "Aktivera reaktioner"
+  },
+  "Pages.Event.Settings.Reactions.EnabledHint": {
+    "en": "Shown on the public results of this event.",
+    "cs": "Zobrazí se ve veřejných výsledcích této akce.",
+    "de": "Wird in den öffentlichen Ergebnissen dieser Veranstaltung angezeigt.",
+    "fr": "Affichées dans les résultats publics de cet événement.",
+    "es": "Se muestran en los resultados públicos de este evento.",
+    "sv": "Visas i de publika resultaten för denna tävling."
+  },
+  "Pages.Event.Settings.Reactions.NegativePolicy": {
+    "en": "Negative reactions",
+    "cs": "Negativní reakce",
+    "de": "Negative Reaktionen",
+    "fr": "Réactions négatives",
+    "es": "Reacciones negativas",
+    "sv": "Negativa reaktioner"
+  },
+  "Pages.Event.Settings.Reactions.PolicyAllow": {
+    "en": "Allow in all classes",
+    "cs": "Povolit ve všech kategoriích",
+    "de": "In allen Klassen erlauben",
+    "fr": "Autoriser dans toutes les catégories",
+    "es": "Permitir en todas las categorías",
+    "sv": "Tillåt i alla klasser"
+  },
+  "Pages.Event.Settings.Reactions.PolicyYouth": {
+    "en": "Positive only in youth classes (default)",
+    "cs": "Jen pozitivní v mládežnických kategoriích (výchozí)",
+    "de": "Nur positiv in Jugendklassen (Standard)",
+    "fr": "Positives uniquement chez les jeunes (par défaut)",
+    "es": "Solo positivas en categorías juveniles (por defecto)",
+    "sv": "Endast positiva i ungdomsklasser (standard)"
+  },
+  "Pages.Event.Settings.Reactions.PolicyAll": {
+    "en": "Positive only in all classes",
+    "cs": "Jen pozitivní ve všech kategoriích",
+    "de": "Nur positiv in allen Klassen",
+    "fr": "Positives uniquement partout",
+    "es": "Solo positivas en todas las categorías",
+    "sv": "Endast positiva i alla klasser"
+  },
+  "Pages.Event.Settings.Reactions.NegativeHint": {
+    "en": "Positive only hides bomb, poop, see-no-evil and dislike.",
+    "cs": "„Jen pozitivní“ skryje bombu, hovínko, „nevidím“ a „to se mi nelíbí“.",
+    "de": "„Nur positiv“ blendet Bombe, Kothaufen, „Nichts Böses sehen“ und „Gefällt mir nicht“ aus.",
+    "fr": "« Positives uniquement » masque bombe, crotte, « je ne vois rien » et « je n’aime pas ».",
+    "es": "«Solo positivas» oculta bomba, caca, «no ver el mal» y «no me gusta».",
+    "sv": "”Endast positiva” döljer bomb, bajs, ”se inget ont” och ogillar."
+  },
+  "Pages.Event.Settings.Reactions.RequireSignIn": {
+    "en": "Require sign-in to react",
+    "cs": "Vyžadovat přihlášení k reakci",
+    "de": "Anmeldung zum Reagieren verlangen",
+    "fr": "Exiger une connexion pour réagir",
+    "es": "Exigir inicio de sesión para reaccionar",
+    "sv": "Kräv inloggning för att reagera"
+  },
+  "Pages.Event.Settings.Reactions.RequireSignInHint": {
+    "en": "Anonymous spectators can otherwise react, limited by rate limits.",
+    "cs": "Jinak mohou reagovat i anonymní diváci, s omezením počtu reakcí.",
+    "de": "Sonst können auch anonyme Zuschauer reagieren, mit Ratenbegrenzung.",
+    "fr": "Sinon les spectateurs anonymes peuvent réagir, avec une limitation de débit.",
+    "es": "De lo contrario, los espectadores anónimos pueden reaccionar, con límite de frecuencia.",
+    "sv": "Annars kan anonyma åskådare reagera, med hastighetsbegränsning."
+  },
+  "Pages.Event.Settings.Reactions.Retention": {
+    "en": "Reactions stay open until 7 days after the event; individual viewer records are then deleted, totals are kept.",
+    "cs": "Reakce zůstávají otevřené 7 dní po akci; poté se smažou záznamy jednotlivých diváků, součty zůstanou.",
+    "de": "Reaktionen bleiben bis 7 Tage nach der Veranstaltung offen; danach werden die Einzeldatensätze gelöscht, die Summen bleiben.",
+    "fr": "Les réactions restent ouvertes jusqu’à 7 jours après l’événement ; les enregistrements individuels sont ensuite supprimés, les totaux conservés.",
+    "es": "Las reacciones siguen abiertas hasta 7 días después del evento; luego se eliminan los registros individuales y se conservan los totales.",
+    "sv": "Reaktioner är öppna till 7 dagar efter tävlingen; därefter raderas individuella poster och summorna behålls."
+  },
+  "Pages.Event.Settings.Reactions.Save": {
+    "en": "Save",
+    "cs": "Uložit",
+    "de": "Speichern",
+    "fr": "Enregistrer",
+    "es": "Guardar",
+    "sv": "Spara"
+  },
+  "Pages.Event.Settings.Reactions.Saved": {
+    "en": "Reaction settings saved",
+    "cs": "Nastavení reakcí uloženo",
+    "de": "Reaktionseinstellungen gespeichert",
+    "fr": "Paramètres des réactions enregistrés",
+    "es": "Ajustes de reacciones guardados",
+    "sv": "Reaktionsinställningar sparade"
+  }
+}

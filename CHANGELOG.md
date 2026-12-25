@@ -10,6 +10,11 @@ and this project adheres to
 
 ### Added
 
+- Spectator reactions on result rows (#707, ADR 0035): eight reactions with live
+  counts and a flight animation, a long-press or summary-button picker,
+  per-event organizer settings (on/off, negative policy with positive-only
+  default for youth classes, require sign-in) and aggregate-only storage;
+  per-viewer records are deleted 7 days after the event.
 - Single event ownership (ADR 0034): the `OWNER` membership is the only owner;
   the database refuses a second owner. Ownerless events (missing or deleted
   creator, deleted owner) are queued in `EventOwnershipReview` instead of being

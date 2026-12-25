@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import type { DocumentNode } from 'graphql';
 import type { TFunction } from 'i18next';
@@ -59,6 +60,15 @@ vi.mock('../../../src/pages/Event/useLiveResultFeed', () => ({
 }));
 vi.mock('../../../src/pages/Event/EventFavoritesProvider', () => ({
   useEventFavorites: () => mocks.favorites.value,
+}));
+vi.mock('../../../src/pages/Event/reactions/ReactionsProvider', () => ({
+  ReactionsProvider: ({ children }: { children: ReactNode }) => children,
+  useReactions: () => ({
+    enabled: false,
+    summaryFor: () => ({ total: 0, top: [], mine: null, highlighted: false }),
+    rowProps: () => ({}),
+    openFromElement: () => undefined,
+  }),
 }));
 vi.mock('../../../src/pages/Event/EventFavoritesView', () => ({
   EventFavoritesView: () => <div data-testid="favorites-table" />,

@@ -30,6 +30,7 @@ pubsub.publish = async (topic: string, payload: unknown) => {
 export const COMPETITORS_BY_CLASS_UPDATED = 'COMPETITORS_BY_CLASS_UPDATED';
 export const COMPETITOR_UPDATED = 'COMPETITOR_UPDATED';
 export const WINNER_UPDATED = (eventId: string | number): string => `WINNER_UPDATED_${eventId}`;
+export const REACTIONS_UPDATED = (eventId: string): string => `REACTIONS_UPDATED_${eventId}`;
 export const CLASSES_UPDATED = (eventId: string): string => `CLASSES_UPDATED_${eventId}`;
 
 /** Signals that class settings of an event changed; subscribers refetch the event. */

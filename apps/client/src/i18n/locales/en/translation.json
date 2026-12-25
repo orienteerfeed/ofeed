@@ -1826,6 +1826,22 @@
             "CodesRepeated": "The same control is entered twice in a row: {{codes}}.",
             "TooManyControls": "The course has too many controls."
           }
+        },
+        "Reactions": {
+          "Title": "Spectator reactions",
+          "Description": "Let spectators react to result rows. Only totals are shown, never who reacted.",
+          "Enabled": "Enable reactions",
+          "EnabledHint": "Shown on the public results of this event.",
+          "NegativePolicy": "Negative reactions",
+          "PolicyAllow": "Allow in all classes",
+          "PolicyYouth": "Positive only in youth classes (default)",
+          "PolicyAll": "Positive only in all classes",
+          "NegativeHint": "Positive only hides bomb, poop, see-no-evil and dislike.",
+          "RequireSignIn": "Require sign-in to react",
+          "RequireSignInHint": "Anonymous spectators can otherwise react, limited by rate limits.",
+          "Retention": "Reactions stay open until 7 days after the event; individual viewer records are then deleted, totals are kept.",
+          "Save": "Save",
+          "Saved": "Reaction settings saved"
         }
       },
       "Detail": {
@@ -1947,6 +1963,24 @@
           "Title": "Results",
           "PrintedAt": "Printed {{date}}",
           "Source": "Live results: {{url}}"
+        },
+        "Reactions": {
+          "Names": {
+            "like": "Like",
+            "heart": "Heart",
+            "fire": "Fire",
+            "rocket": "Rocket",
+            "bomb": "Bomb",
+            "poop": "Poop",
+            "seeNoEvil": "See no evil",
+            "dislike": "Dislike"
+          },
+          "React": "React",
+          "PickerLabel": "Choose a reaction",
+          "SummaryAria": "Reactions: {{count}}. Open the reaction picker",
+          "SignInRequired": "Sign in to react.",
+          "SignIn": "Sign in",
+          "Failed": "Reaction could not be saved"
         }
       },
       "Splits": {
