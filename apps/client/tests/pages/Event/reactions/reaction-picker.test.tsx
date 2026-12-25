@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   ReactionPicker,
@@ -94,5 +94,46 @@ describe('ReactionPicker', () => {
     });
     expect(screen.queryAllByRole('menuitemradio')).toHaveLength(0);
     expect(screen.getByText('Sign in to react.')).toBeTruthy();
+  });
+
+  it('Tab closes the menu without preventing the default, so focus moves on', () => {
+    const { onClose } = renderPicker();
+    const notPrevented = fireEvent.keyDown(screen.getByRole('menu'), {
+      key: 'Tab',
+    });
+    expect(onClose).toHaveBeenCalled();
+    expect(notPrevented).toBe(true);
+  });
+});
+
+describe('ReactionPicker slide to choose', () => {
+  const stubPoint = (target: Element | null) =>
+    Object.defineProperty(document, 'elementFromPoint', {
+      value: () => target,
+      configurable: true,
+      writable: true,
+    });
+  const touchMove = () => {
+    const event = new Event('touchmove', { cancelable: true, bubbles: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+
+  it('sends the reaction under the finger on release', () => {
+    const { onSelect } = renderPicker({ slide: true });
+    stubPoint(screen.getByRole('menuitemradio', { name: 'fire' }));
+    window.dispatchEvent(new Event('pointerup'));
+    expect(onSelect).toHaveBeenCalledWith('fire');
+  });
+
+  it('stays open and stops blocking scroll when released outside every option', () => {
+    const { onSelect, onClose } = renderPicker({ slide: true });
+    expect(touchMove()).toBe(true);
+    stubPoint(null);
+    act(() => void window.dispatchEvent(new Event('pointerup')));
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole('menu')).toBeTruthy();
+    expect(touchMove()).toBe(false);
   });
 });

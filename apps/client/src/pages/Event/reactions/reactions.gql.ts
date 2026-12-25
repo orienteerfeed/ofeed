@@ -19,6 +19,7 @@ export const EVENT_REACTIONS = gql`
   query EventReactions($eventId: String!) {
     eventReactions(eventId: $eventId) {
       settings { enabled negativePolicy requireSignIn }
+      windowOpen
       positiveOnlyClassIds
       ${COUNTS}
       mine { competitorId reaction }
@@ -29,6 +30,7 @@ export const EVENT_REACTIONS = gql`
 export interface EventReactionsQueryData {
   eventReactions: {
     settings: EventReactionSettingsData;
+    windowOpen: boolean;
     positiveOnlyClassIds: number[];
     competitors: CompetitorReactionCountsData[];
     mine: Array<{ competitorId: number; reaction: ReactionKey }>;

@@ -1035,6 +1035,7 @@ type EventReactions {
   mine: [MyCompetitorReaction!]!
   positiveOnlyClassIds: [Int!]!
   settings: EventReactionSettings!
+  windowOpen: Boolean!
 }
 
 """A document type the event received through its data source channel."""

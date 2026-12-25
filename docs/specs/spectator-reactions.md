@@ -60,7 +60,9 @@ the reaction window counts from `Event.date`.
 - Policy changed to positive-only after negative reactions exist: counts are
   hidden by the read path, not deleted.
 - Event unpublished, disabled or window closed: mutation returns 404/403, the
-  summary stays hidden when disabled.
+  summary stays hidden when disabled. The snapshot carries `windowOpen`; once it
+  is false the client keeps counts visible but read-only (no picker, no
+  long-press).
 - Missing or malformed viewer key: rejected. Signed-in viewers use `u:<userId>`;
   an anonymous reaction from the same device is adopted on the next change (or
   removed if the user already reacted).

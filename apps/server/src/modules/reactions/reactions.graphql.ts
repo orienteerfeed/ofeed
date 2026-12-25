@@ -52,6 +52,7 @@ const ReactionSettingsRef = builder.objectRef<ReactionSettings>('EventReactionSe
 const SnapshotRef = builder.objectRef<ReactionsSnapshot>('EventReactions').implement({
   fields: (t) => ({
     settings: t.field({ type: ReactionSettingsRef, resolve: (v) => v.settings }),
+    windowOpen: t.exposeBoolean('windowOpen'),
     positiveOnlyClassIds: t.exposeIntList('positiveOnlyClassIds'),
     competitors: t.field({ type: [CompetitorReactionCountsRef], resolve: (v) => v.competitors }),
     mine: t.field({ type: [MyReactionRef], resolve: (v) => v.mine }),

@@ -324,3 +324,35 @@ describe('anonymous reaction adopted after sign-in', () => {
     );
   });
 });
+
+describe('getEventReactions windowOpen', () => {
+  const snapshotDb = (date: Date) => {
+    const event = {
+      id: 'evt',
+      published: true,
+      date,
+      timezone: 'Europe/Prague',
+      reactionsEnabled: true,
+      reactionsNegativePolicy: 'ALLOW',
+      reactionsRequireSignIn: false,
+    };
+    return {
+      event: { findFirst: vi.fn().mockResolvedValue(event) },
+      class: { findMany: vi.fn().mockResolvedValue([]) },
+      competitorReactionCount: { findMany: vi.fn().mockResolvedValue([]) },
+      competitorReaction: { findMany: vi.fn().mockResolvedValue([]) },
+    } as unknown as AppPrismaClient;
+  };
+
+  it('reports an open window for a current event and a closed one for an old event', async () => {
+    const { getEventReactions } = await import('../reactions.service.js');
+    await expect(
+      getEventReactions(snapshotDb(new Date()), anonymous(), { eventId: 'evt' }),
+    ).resolves.toMatchObject({ windowOpen: true });
+    await expect(
+      getEventReactions(snapshotDb(new Date('2020-01-01T10:00:00Z')), anonymous(), {
+        eventId: 'evt',
+      }),
+    ).resolves.toMatchObject({ windowOpen: false });
+  });
+});

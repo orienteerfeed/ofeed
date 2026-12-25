@@ -33,6 +33,8 @@ export type CompetitorReactionCounts = { competitorId: number; counts: ReactionC
 export type MyReaction = { competitorId: number; reaction: ReactionKey };
 export type ReactionsSnapshot = {
   settings: ReactionSettings;
+  /** False once the reaction window has closed: counts stay visible, reacting is rejected. */
+  windowOpen: boolean;
   positiveOnlyClassIds: number[];
   competitors: CompetitorReactionCounts[];
   mine: MyReaction[];
@@ -345,6 +347,7 @@ export async function getEventReactions(
   }
   return {
     settings: settingsOf(event),
+    windowOpen: isReactionWindowOpen(event),
     positiveOnlyClassIds: hidden,
     competitors,
     mine: [...own].map(([competitorId, reaction]) => ({ competitorId, reaction })),

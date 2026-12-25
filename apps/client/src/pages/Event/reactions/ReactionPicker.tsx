@@ -72,6 +72,8 @@ export function ReactionPicker({
     left: number;
     top: number;
   } | null>(null);
+  // Slide mode lasts until the opening finger lifts; the picker then stays open for taps.
+  const [sliding, setSliding] = useState(slide);
   const [active, setActive] = useState(() =>
     Math.max(0, current ? options.indexOf(current) : 0)
   );
@@ -90,11 +92,11 @@ export function ReactionPicker({
   }, [anchor, options.length, signInMessage]);
 
   useEffect(() => {
-    if (slide || signInMessage) return;
+    if (sliding || signInMessage) return;
     ref.current
       ?.querySelector<HTMLButtonElement>('[data-active="true"]')
       ?.focus();
-  }, [slide, signInMessage]);
+  }, [sliding, signInMessage]);
 
   // Slide to choose, release to send. While the opening finger is down, block page scroll.
   const choose = useCallback((x: number, y: number) => {
@@ -104,7 +106,7 @@ export function ReactionPicker({
     return option?.dataset.reactionOption as ReactionKey | undefined;
   }, []);
   useEffect(() => {
-    if (!slide || signInMessage) return;
+    if (!sliding || signInMessage) return;
     const onMove = (event: PointerEvent) => {
       const key = choose(event.clientX, event.clientY);
       if (key) setActive(options.indexOf(key));
@@ -112,19 +114,21 @@ export function ReactionPicker({
     const onUp = (event: PointerEvent) => {
       const key = choose(event.clientX, event.clientY);
       if (key) onSelect(key);
+      // Released outside every option: stop sliding (unblocks scroll), keep the picker open.
+      else setSliding(false);
     };
     const block = (event: TouchEvent) => {
       if (event.cancelable) event.preventDefault();
     };
     window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp, { once: true });
+    window.addEventListener('pointerup', onUp);
     window.addEventListener('touchmove', block, { passive: false });
     return () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('touchmove', block);
     };
-  }, [slide, signInMessage, choose, onSelect, options]);
+  }, [sliding, signInMessage, choose, onSelect, options]);
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const last = options.length - 1;
@@ -149,8 +153,11 @@ export function ReactionPicker({
       case 'End':
         return move(last);
       case 'Escape':
-      case 'Tab':
         event.preventDefault();
+        return onClose();
+      case 'Tab':
+        // Close without preventing the default: the provider has already refocused the opener,
+        // so Tab continues from it to the next element instead of trapping the keyboard user.
         return onClose();
       default:
     }

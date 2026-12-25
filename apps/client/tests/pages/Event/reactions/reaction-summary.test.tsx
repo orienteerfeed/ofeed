@@ -17,11 +17,13 @@ vi.mock('@/pages/Event/reactions/ReactionsProvider', () => ({
 
 const make = (
   summary: Partial<ReturnType<ReactionsContextValue['summaryFor']>>,
-  enabled = true
+  enabled = true,
+  canReact = enabled
 ) => {
   const openFromElement = vi.fn();
   context = {
     enabled,
+    canReact,
     summaryFor: () => ({
       total: 0,
       top: [],
@@ -73,5 +75,20 @@ describe('ReactionSummary', () => {
     const button = screen.getByRole('button');
     expect(button.className).toContain('opacity-0');
     expect(button.querySelectorAll('img')).toHaveLength(0);
+  });
+
+  it('keeps counts visible but read-only after the reaction window closed', () => {
+    make({ total: 3, top: ['like'], mine: 'like' }, true, false);
+    render(<ReactionSummary competitorId={1} classId={2} />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText('3')).toBeTruthy();
+  });
+
+  it('shows nothing after the window closed when there are no reactions', () => {
+    make({}, true, false);
+    const { container } = render(
+      <ReactionSummary competitorId={1} classId={2} />
+    );
+    expect(container.innerHTML).toBe('');
   });
 });

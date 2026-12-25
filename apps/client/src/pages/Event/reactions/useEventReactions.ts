@@ -18,6 +18,8 @@ const SNAPSHOT_REFRESH_MS = 60_000;
 
 export interface ReactionsState {
   settings: EventReactionSettingsData | null;
+  /** False once the server closed the reaction window: counts stay visible, reacting does not. */
+  windowOpen: boolean;
   positiveOnlyClassIds: ReadonlySet<number>;
   counts: ReadonlyMap<number, readonly ReactionCount[]>;
   mine: ReadonlyMap<number, ReactionKey>;
@@ -26,6 +28,7 @@ export interface ReactionsState {
 
 const EMPTY: ReactionsState = {
   settings: null,
+  windowOpen: false,
   positiveOnlyClassIds: new Set(),
   counts: new Map(),
   mine: new Map(),
@@ -62,6 +65,8 @@ export function useEventReactions(
   burstRef.current = onBurst;
   const stateRef = useRef(state);
   stateRef.current = state;
+  // Per competitor: how many server updates arrived, to tell if counts moved during a request.
+  const serverUpdates = useRef(new Map<number, number>());
 
   useEffect(() => {
     let active = true;
@@ -78,6 +83,7 @@ export function useEventReactions(
         if (!snapshot) throw new Error('Missing reactions snapshot');
         setState({
           settings: snapshot.settings,
+          windowOpen: snapshot.windowOpen,
           positiveOnlyClassIds: new Set(snapshot.positiveOnlyClassIds),
           counts: mergeCounts(new Map(), snapshot.competitors, true),
           mine: new Map(
@@ -107,12 +113,18 @@ export function useEventReactions(
 
   useSubscription<ReactionsUpdatedData>(REACTIONS_UPDATED, {
     variables: { eventId },
-    skip: !loaded || !state.settings?.enabled,
+    skip: !loaded || !state.settings?.enabled || !state.windowOpen,
     fetchPolicy: 'no-cache',
     ignoreResults: true,
     onData: ({ data }) => {
       const update = data.data?.reactionsUpdated;
       if (!update) return;
+      for (const entry of update.competitors) {
+        serverUpdates.current.set(
+          entry.competitorId,
+          (serverUpdates.current.get(entry.competitorId) ?? 0) + 1
+        );
+      }
       setState(previous => ({
         ...previous,
         counts: mergeCounts(previous.counts, update.competitors, update.full),
@@ -127,6 +139,7 @@ export function useEventReactions(
       const before = stateRef.current;
       const previous = before.mine.get(competitorId) ?? null;
       if (previous === next) return;
+      const stamp = serverUpdates.current.get(competitorId) ?? 0;
       setState(current => {
         const mine = new Map(current.mine);
         if (next) mine.set(competitorId, next);
@@ -157,14 +170,25 @@ export function useEventReactions(
           return { ...current, counts };
         });
       } catch (cause) {
-        setState(current => ({
-          ...current,
-          mine: before.mine,
-          counts: new Map(current.counts).set(
-            competitorId,
-            before.counts.get(competitorId) ?? []
-          ),
-        }));
+        // Undo only this competitor: reactions on other rows and counts pushed meanwhile stay.
+        const moved = (serverUpdates.current.get(competitorId) ?? 0) !== stamp;
+        setState(current => {
+          const mine = new Map(current.mine);
+          if (previous) mine.set(competitorId, previous);
+          else mine.delete(competitorId);
+          // A server update that arrived meanwhile is absolute and never included the failed
+          // change, so only an untouched optimistic count needs reverting.
+          if (moved) return { ...current, mine };
+          const counts = new Map(current.counts);
+          const reverted = applyOptimistic(
+            counts.get(competitorId) ?? [],
+            next,
+            previous
+          );
+          if (reverted.length) counts.set(competitorId, reverted);
+          else counts.delete(competitorId);
+          return { ...current, mine, counts };
+        });
         throw cause;
       }
     },

@@ -50,6 +50,8 @@ interface OpenPicker {
 
 export interface ReactionsContextValue {
   enabled: boolean;
+  /** False once the reaction window closed: counts stay visible but are read-only. */
+  canReact: boolean;
   summaryFor: (competitorId: number) => RowSummary;
   rowProps: (
     competitorId: number,
@@ -64,6 +66,7 @@ export interface ReactionsContextValue {
 
 const DISABLED: ReactionsContextValue = {
   enabled: false,
+  canReact: false,
   summaryFor: () => ({ total: 0, top: [], mine: null, highlighted: false }),
   rowProps: () => ({}) as LongPressHandlers & { 'data-reaction-row': number },
   openFromElement: () => undefined,
@@ -137,6 +140,7 @@ export function ReactionsProvider({
 
   const { state, react } = useEventReactions(eventId, onBurst);
   const enabled = state.settings?.enabled === true;
+  const canReact = enabled && state.windowOpen;
 
   // Signing out resets the pseudonymous device key (privacy notice: strictly necessary storage).
   const wasAuthenticated = useRef(authenticated);
@@ -150,11 +154,13 @@ export function ReactionsProvider({
     [t]
   );
 
+  // Read from a ref so focus is restored synchronously (a state updater must stay pure).
+  const openRef = useRef(open);
+  openRef.current = open;
   const close = useCallback(() => {
-    setOpen(previous => {
-      previous?.opener?.focus?.();
-      return null;
-    });
+    const opener = openRef.current?.opener;
+    setOpen(null);
+    opener?.focus();
   }, []);
 
   const choose = useCallback(
@@ -187,21 +193,25 @@ export function ReactionsProvider({
   const rowProps = useCallback<ReactionsContextValue['rowProps']>(
     (competitorId, classId) => ({
       'data-reaction-row': competitorId,
-      ...longPress.bind(point =>
-        setOpen({
-          competitorId,
-          classId,
-          anchor: point,
-          slide: true,
-          opener: null,
-        })
-      ),
+      // Read-only after the window closed: no long-press handlers.
+      ...(!canReact
+        ? ({} as LongPressHandlers)
+        : longPress.bind(point =>
+            setOpen({
+              competitorId,
+              classId,
+              anchor: point,
+              slide: true,
+              opener: null,
+            })
+          )),
     }),
-    [longPress]
+    [longPress, canReact]
   );
 
   const openFromElement = useCallback<ReactionsContextValue['openFromElement']>(
     (competitorId, classId, element) => {
+      if (!canReact) return;
       const rect = element.getBoundingClientRect();
       setOpen({
         competitorId,
@@ -211,13 +221,15 @@ export function ReactionsProvider({
         opener: element,
       });
     },
-    []
+    [canReact]
   );
 
   const value = useMemo<ReactionsContextValue>(
     () =>
-      enabled ? { enabled, summaryFor, rowProps, openFromElement } : DISABLED,
-    [enabled, summaryFor, rowProps, openFromElement]
+      enabled
+        ? { enabled, canReact, summaryFor, rowProps, openFromElement }
+        : DISABLED,
+    [enabled, canReact, summaryFor, rowProps, openFromElement]
   );
 
   const settings = state.settings;

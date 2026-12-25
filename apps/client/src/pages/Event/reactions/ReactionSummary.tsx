@@ -22,9 +22,55 @@ export function ReactionSummary({
   if (!reactions.enabled) return null;
   const summary = reactions.summaryFor(competitorId);
   const hasReactions = summary.total > 0;
+  // After the reaction window closed the counts stay visible but cannot be changed.
+  if (!reactions.canReact && !hasReactions) return null;
   const label = hasReactions
     ? t('Pages.Event.Results.Reactions.SummaryAria', { count: summary.total })
     : t('Pages.Event.Results.Reactions.React');
+
+  const content = hasReactions ? (
+    <>
+      <span className="flex items-center" aria-hidden="true">
+        {summary.top.map((key, index) => (
+          <img
+            key={key}
+            src={REACTION_IMAGES[key]}
+            alt=""
+            width={16}
+            height={16}
+            draggable={false}
+            className={index ? '-ml-[3px]' : undefined}
+          />
+        ))}
+      </span>
+      <span
+        className={cn('tabular-nums', summary.mine && 'font-bold text-ink')}
+      >
+        {summary.total}
+      </span>
+    </>
+  ) : (
+    <span>{t('Pages.Event.Results.Reactions.React')}</span>
+  );
+  const baseClass =
+    'inline-flex shrink-0 items-center gap-1 rounded-sm text-xs text-muted-foreground';
+
+  if (!reactions.canReact) {
+    return (
+      <span
+        role="img"
+        aria-label={label}
+        data-reaction-summary={competitorId}
+        className={cn(
+          baseClass,
+          summary.highlighted && 'bg-signal-soft',
+          className
+        )}
+      >
+        {content}
+      </span>
+    );
+  }
 
   return (
     <button
@@ -36,37 +82,15 @@ export function ReactionSummary({
         reactions.openFromElement(competitorId, classId, event.currentTarget)
       }
       className={cn(
-        'inline-flex shrink-0 items-center gap-1 rounded-sm text-xs text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        baseClass,
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         !hasReactions &&
           'hidden opacity-0 focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:inline-flex',
         summary.highlighted && 'bg-signal-soft',
         className
       )}
     >
-      {hasReactions ? (
-        <>
-          <span className="flex items-center" aria-hidden="true">
-            {summary.top.map((key, index) => (
-              <img
-                key={key}
-                src={REACTION_IMAGES[key]}
-                alt=""
-                width={16}
-                height={16}
-                draggable={false}
-                className={index ? '-ml-[3px]' : undefined}
-              />
-            ))}
-          </span>
-          <span
-            className={cn('tabular-nums', summary.mine && 'font-bold text-ink')}
-          >
-            {summary.total}
-          </span>
-        </>
-      ) : (
-        <span>{t('Pages.Event.Results.Reactions.React')}</span>
-      )}
+      {content}
     </button>
   );
 }
