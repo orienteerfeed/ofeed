@@ -121,9 +121,12 @@ TEST_DB_CONTAINER=ofeed-test-db TEST_DB_PORT=13380 scripts/ci/test-migration-upg
 
 Without `TEST_DB_CONTAINER` the script uses a local `mariadb` or `mysql`
 client. `scripts/ci/test-migration-upgrade.sh` applies the migrations of
-exactly the ref given in `UPGRADE_BASE_REF` (default `origin/develop`, fetched
-in CI; it fails if an applied migration differs from that ref), loads a
-populated fixture of the develop schema
+the immutable pre-MVP develop commit `bbeeed4158ddb5416b6d385d8d7f0e5833d8fc2b`
+(the parent before PR #737). An optional `UPGRADE_BASE_REF` can select another
+compatible historical ref; the script rejects a baseline that already contains
+MVP migrations or differs from applied migration files. CI checks out full
+history and uses this pinned baseline even after the merge. It loads a
+populated fixture of the pre-MVP develop schema
 (`scripts/ci/fixtures/pre-ownership-seed.sql`), applies the branch's earlier
 migrations, adds membership variants
 (`scripts/ci/fixtures/pre-ownership-members.sql`), applies the ownership

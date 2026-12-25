@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# Upgrade test (ADR 0034): applies the migrations that exist on develop, loads
+# Upgrade regression test (ADR 0034): applies the pre-MVP develop schema, loads
 # a populated legacy fixture, applies the new migrations and verifies data
 # preservation, the owner backfill and that applied migration checksums did not
 # change. Target shell: bash/zsh (macOS, Linux CI); use WSL or Git Bash on Windows 11.
 #
 # Env: TEST_DB_HOST (127.0.0.1), TEST_DB_PORT (3306), TEST_DB_USER (root),
 #      TEST_DB_CONTAINER (optional: run the SQL client inside this container),
-#      UPGRADE_BASE_REF (git ref of the integration branch, default origin/develop):
-#      stage 1 applies exactly the migrations that exist on that ref, so the
-#      populated database starts from the real develop schema and stage 2 applies
-#      every migration this branch adds. UPGRADE_ALLOW_FALLBACK=1 (local use only)
-#      falls back to the migrations older than 20261225100000 when the ref is missing.
+#      UPGRADE_BASE_REF (optional historical ref before the event-management MVP).
+#      The default is pinned to the exact develop parent of PR #737. The fixture
+#      must always be loaded before the ownership migrations, including on push
+#      to develop and main after the PR has been merged.
 set -euo pipefail
 
 HOST="${TEST_DB_HOST:-127.0.0.1}"; PORT="${TEST_DB_PORT:-3306}"; USER_NAME="${TEST_DB_USER:-root}"
@@ -19,6 +18,9 @@ DB="ofeed_upgrade_test"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SERVER="$ROOT/apps/server"
 FIRST_NEW="20261225100000_event_ownership_single_source"
+FIRST_MVP="20261212200000_organizer_tenancy_and_operations"
+# Exact develop commit before PR #737, not a moving branch name.
+LEGACY_BASE="bbeeed4158ddb5416b6d385d8d7f0e5833d8fc2b"
 
 sql() {
   if [ -n "${TEST_DB_CONTAINER:-}" ]; then docker exec -i "$TEST_DB_CONTAINER" mariadb -u "$USER_NAME" "$@"
@@ -33,27 +35,28 @@ expect() { # description, expected, actual
 
 WORK="$(mktemp -d)"; mkdir -p "$WORK/base"; trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/old"
-BASE_REF="${UPGRADE_BASE_REF:-origin/develop}"
+BASE_REF="${UPGRADE_BASE_REF:-$LEGACY_BASE}"
 if git -C "$ROOT" rev-parse --verify --quiet "$BASE_REF^{commit}" >/dev/null; then
   echo "== base schema: migrations on $BASE_REF ($(git -C "$ROOT" rev-parse --short "$BASE_REF"))"
   git -C "$ROOT" archive "$BASE_REF" apps/server/prisma/migrations | tar -x -C "$WORK/base"
   cp -R "$WORK/base/apps/server/prisma/migrations/." "$WORK/old/"
-  # develop must be an ancestor state of this branch: no develop migration may be edited or removed.
+  # The legacy fixture needs the pre-MVP schema; fail before touching a database
+  # if someone supplies the already-migrated branch as the baseline.
+  for dir in "$WORK"/old/*/; do
+    name="$(basename "$dir")"
+    if [[ "$name" == "$FIRST_MVP" || "$name" > "$FIRST_MVP" ]]; then
+      echo "FAIL base ref $BASE_REF already contains MVP migration $name; use the pre-MVP baseline $LEGACY_BASE" >&2; exit 2
+    fi
+  done
+  # Every baseline migration must remain immutable.
   for dir in "$WORK"/old/*/; do
     name="$(basename "$dir")"
     if ! diff -rq "$dir" "$SERVER/prisma/migrations/$name" >/dev/null 2>&1; then
       echo "FAIL migration $name differs from $BASE_REF (applied migrations are immutable)" >&2; exit 1
     fi
   done
-elif [ "${UPGRADE_ALLOW_FALLBACK:-0}" = "1" ]; then
-  echo "WARN $BASE_REF not found, using migrations older than $FIRST_NEW" >&2
-  for dir in "$SERVER"/prisma/migrations/*/; do
-    name="$(basename "$dir")"
-    if [[ "$name" < "$FIRST_NEW" ]]; then cp -R "$dir" "$WORK/old/$name"; fi
-  done
-  cp "$SERVER/prisma/migrations/migration_lock.toml" "$WORK/old/"
 else
-  echo "FAIL base ref $BASE_REF not found; fetch it (git fetch origin develop) or set UPGRADE_BASE_REF" >&2; exit 2
+  echo "FAIL historical base ref $BASE_REF not found; fetch complete history or set UPGRADE_BASE_REF" >&2; exit 2
 fi
 [ -f "$WORK/old/migration_lock.toml" ] || cp "$SERVER/prisma/migrations/migration_lock.toml" "$WORK/old/"
 # prisma.config.ts is the supported way to point migrate at another folder.
@@ -74,7 +77,7 @@ sql -e "DROP DATABASE IF EXISTS \`$DB\`; CREATE DATABASE \`$DB\` CHARACTER SET u
 export DATABASE_URL="mysql://${USER_NAME}@${HOST}:${PORT}/${DB}"
 cd "$SERVER"
 
-echo "== stage 1: develop schema"
+echo "== stage 1: pre-MVP develop schema"
 pnpm exec prisma migrate deploy --config prisma.upgrade.config.ts >/dev/null
 sql "$DB" < "$ROOT/scripts/ci/fixtures/pre-ownership-seed.sql"
 counts_before="$(q "SELECT (SELECT COUNT(*) FROM Event),(SELECT COUNT(*) FROM User),(SELECT COUNT(*) FROM Competitor),(SELECT COUNT(*) FROM Entry),(SELECT COUNT(*) FROM Course),(SELECT COUNT(*) FROM Class)")"
