@@ -117,7 +117,7 @@ beforeEach(() => {
         rows.delete(id);
     return { count: 0 };
   });
-  mocks.prisma.event.findUnique.mockImplementation(async () => ({ authorId: owner }));
+  mocks.prisma.event.findUnique.mockImplementation(async () => ({ members: [{ userId: owner }] }));
   mocks.prisma.user.findUnique.mockResolvedValue({ role: 'USER' });
   mocks.prisma.class.findFirst.mockResolvedValue({ id: 1 });
   for (const service of [mocks.entry, mocks.competitor, mocks.status])

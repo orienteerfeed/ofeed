@@ -70,7 +70,7 @@ describe.skipIf(!settings.url)('start list revisions on disposable MariaDB', () 
           date: ZERO,
           sportId,
           currencyId,
-          authorId: userId,
+          createdById: userId,
           dataSource: 'OFEED',
           defaultStartMode: 'StartList',
         },

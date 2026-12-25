@@ -55,7 +55,7 @@ import type {
   StoreCompetitorInput,
   UpdateCompetitorInput,
 } from '../competitor/competitor.schema.js';
-import { ownedEventWhere } from '../organizer/event-filters.js';
+import { ownedEventWhere } from '../organizer/ownership.js';
 import { assertStartTimeUnlocked } from '../start-list/start-list.lock.js';
 import { assertCompetitorExternalIdWrite } from './data-source.guard.js';
 
@@ -687,8 +687,6 @@ export const getDecryptedEventPassword = async (eventId: string) => {
       where: { id: eventId },
       select: {
         id: true,
-        authorId: true,
-        // Add any other fields you might want to fetch
       },
     });
 
@@ -1595,6 +1593,11 @@ export const deleteAllEventData = async (
     return eventPunchTransaction(prisma, eventId, (tx) => deleteAllEventData(eventId, tx));
   await lockPunchEvent(db, eventId);
   try {
+    // Data generation moves first: offline commands captured against the old
+    // data are refused at reconciliation instead of landing on a new import
+    // (ADR 0034). Event deletion makes the bump moot but harmless.
+    await db.event.update({ where: { id: eventId }, data: { dataEpoch: { increment: 1 } } });
+
     // Step 1: Delete competitors, protocols, splits
     await deleteEventCompetitorsAndProtocols(eventId, db);
 

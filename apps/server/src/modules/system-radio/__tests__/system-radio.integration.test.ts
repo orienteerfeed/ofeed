@@ -80,7 +80,7 @@ describe.skipIf(!url)('system radios on disposable MariaDB', () => {
           name,
           date: new Date(),
           timezone: 'UTC',
-          authorId: owner.id,
+          createdById: owner.id,
           sportId: sport.id,
           currencyId: currency.id,
         },

@@ -1,3 +1,4 @@
+import { resolveIntegrationAuditUserId } from '../organizer/ownership.js';
 import { isChannelAllowed } from '@repo/event-core';
 import { noteMeosUpload } from '../live-status/live-status.meos.js';
 import zlib from 'node:zlib';
@@ -229,7 +230,7 @@ export function registerMeosHandler(router: AppOpenAPI): void {
         id: true,
         eventId: true,
         event: {
-          select: { id: true, date: true, timezone: true, authorId: true, dataSource: true },
+          select: { id: true, date: true, timezone: true, dataSource: true },
         },
       },
     });
@@ -335,12 +336,13 @@ export function registerMeosHandler(router: AppOpenAPI): void {
     // Process in transaction
     let processResult;
     try {
-      if (event.authorId === null) {
-        throw new Error('Event has no author for protocol records');
+      const auditUserId = await resolveIntegrationAuditUserId(prisma, eventId);
+      if (auditUserId === null) {
+        throw new Error('Event has no creator or owner for protocol records');
       }
       processResult = await processMopDocument(eventId, doc, {
         ...event,
-        authorId: event.authorId,
+        auditUserId,
       });
     } catch (err) {
       await noteMeosUpload(

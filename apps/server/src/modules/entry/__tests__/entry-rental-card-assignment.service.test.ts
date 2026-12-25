@@ -10,7 +10,7 @@ function createPrismaMock() {
       findUnique: vi.fn().mockResolvedValue({ role: 'USER' }),
     },
     event: {
-      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', authorId: 7 }),
+      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', members: [{ userId: 7 }] }),
     },
     competitor: {
       findMany: vi.fn().mockResolvedValue([]),

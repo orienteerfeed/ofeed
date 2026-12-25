@@ -38,7 +38,7 @@ describe.skipIf(!url)('organisation name collation on MariaDB', () => {
             data: {
               sportId: sport.id,
               currencyId: currency.id,
-              authorId: user.id,
+              createdById: user.id,
               name: 'Synthetic organisation fixture',
               date: new Date(),
             },

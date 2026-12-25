@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => {
   const stored = new Map<string, Record<string, unknown>>();
   const tx = {
     event: { create: vi.fn() },
+    eventMember: { upsert: vi.fn(async () => ({ id: 'member-1' })) },
+    eventMemberRole: { findFirst: vi.fn(async () => null), create: vi.fn() },
     idempotencyResponse: {
       create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
         if (stored.has(data.id as string)) {

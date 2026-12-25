@@ -53,8 +53,7 @@ async function platformRole(db: Db, userId: number): Promise<'USER' | 'ADMIN'> {
 
 /**
  * Loads the subject's roles for one event (and its owning organization only).
- * Events without any OWNER membership (created before the backfill or by
- * legacy paths) treat `authorId` as owner so existing workflows keep working.
+ * Ownership is the OWNER membership only; the historical creator has no access (ADR 0034).
  */
 export async function loadEventAccess(
   db: Db,
@@ -66,25 +65,20 @@ export async function loadEventAccess(
     where: { id: eventId },
     select: {
       id: true,
-      authorId: true,
       organizerOrganizationId: true,
       members: {
-        where: { OR: [{ userId }, { roles: { some: { role: 'OWNER' } } }] },
+        where: { userId },
         select: { userId: true, roles: { select: { role: true } } },
       },
     },
   });
   if (!event) throw new AuthzError('Event not found', 404);
 
-  const hasOwnerMembership = event.members.some((member) =>
-    member.roles.some((role) => role.role === 'OWNER'),
-  );
   const eventRoles = new Set<EventRole>(
     event.members
       .filter((member) => member.userId === userId)
       .flatMap((member) => member.roles.map((role) => role.role as EventRole)),
   );
-  if (!hasOwnerMembership && event.authorId === userId) eventRoles.add('OWNER');
 
   const organizationRoles: Record<string, OrganizationRole[]> = {};
   if (event.organizerOrganizationId) {

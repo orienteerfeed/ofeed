@@ -68,7 +68,7 @@ const EVENT = {
   id: EVENT_ID,
   date: new Date('2024-06-15T00:00:00.000Z'),
   timezone: 'Europe/Prague',
-  authorId: 11,
+  auditUserId: 11,
 };
 
 function existingCompetitor(overrides: Record<string, unknown> = {}) {

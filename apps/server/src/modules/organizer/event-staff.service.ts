@@ -18,6 +18,13 @@ import {
   requireUserId,
 } from './access.service.js';
 import { writeAudit } from './audit.js';
+import {
+  bumpAuthorityEpoch,
+  findEventOwnerUserId,
+  grantEventOwnership,
+  revokeEventOwnership,
+  staffEventWhere,
+} from './ownership.js';
 import { hashInvitationToken, INVITATION_TTL_MS } from './organizer.service.js';
 
 type Tx = Prisma.TransactionClient;
@@ -33,27 +40,6 @@ function parse<T extends z.ZodType>(schema: T, input: unknown, label: string): z
 
 async function lockEvent(tx: Tx, eventId: string): Promise<void> {
   await tx.$queryRaw`SELECT id FROM Event WHERE id = ${eventId} FOR UPDATE`;
-}
-
-/**
- * Makes ownership explicit for legacy events that still rely on `authorId`,
- * so later role changes and transfers operate on membership rows only.
- */
-async function ensureExplicitOwner(tx: Tx, eventId: string): Promise<void> {
-  const owners = await tx.eventMemberRole.count({ where: { role: 'OWNER', member: { eventId } } });
-  if (owners > 0) return;
-  const event = await tx.event.findUnique({ where: { id: eventId }, select: { authorId: true } });
-  if (!event?.authorId) return;
-  const member = await tx.eventMember.upsert({
-    where: { eventId_userId: { eventId, userId: event.authorId } },
-    create: { eventId, userId: event.authorId },
-    update: {},
-    select: { id: true },
-  });
-  await tx.eventMemberRole.createMany({
-    data: [{ memberId: member.id, role: 'OWNER' }],
-    skipDuplicates: true,
-  });
 }
 
 /** Effective permissions for the current user; drives navigation, not security. */
@@ -115,7 +101,6 @@ export async function setEventMemberRoles(
   }
   return db.$transaction(async (tx) => {
     await lockEvent(tx, data.eventId);
-    await ensureExplicitOwner(tx, data.eventId);
     const target = await tx.user.findUnique({
       where: { id: data.userId },
       select: { id: true, deletedAt: true, active: true },
@@ -133,6 +118,7 @@ export async function setEventMemberRoles(
       data: roles.map((role) => ({ memberId: member.id, role })),
       skipDuplicates: true,
     });
+    await bumpAuthorityEpoch(tx, data.eventId);
     await writeAudit(tx, {
       actorId: access.userId,
       eventId: data.eventId,
@@ -155,7 +141,6 @@ export async function removeEventMember(
   const access = await requireEventPermission(db, auth, eventId, 'event.members.manage');
   return db.$transaction(async (tx) => {
     await lockEvent(tx, eventId);
-    await ensureExplicitOwner(tx, eventId);
     const member = await tx.eventMember.findUnique({
       where: { eventId_userId: { eventId, userId } },
       select: { id: true, roles: { select: { role: true } } },
@@ -165,6 +150,7 @@ export async function removeEventMember(
       throw new ConflictError('Transfer ownership before removing the event owner.');
     }
     await tx.eventMember.delete({ where: { id: member.id } });
+    await bumpAuthorityEpoch(tx, eventId);
     await writeAudit(tx, {
       actorId: access.userId,
       eventId,
@@ -189,7 +175,6 @@ export async function transferEventOwnership(
   }
   return db.$transaction(async (tx) => {
     await lockEvent(tx, data.eventId);
-    await ensureExplicitOwner(tx, data.eventId);
     const target = await tx.user.findUnique({
       where: { id: data.newOwnerUserId },
       select: { id: true, deletedAt: true, active: true },
@@ -197,33 +182,31 @@ export async function transferEventOwnership(
     if (!target || target.deletedAt || !target.active) {
       throw new ValidationError('The new owner must be an active user.');
     }
-    const previousOwners = await tx.eventMember.findMany({
-      where: { eventId: data.eventId, roles: { some: { role: 'OWNER' } } },
-      select: { id: true, userId: true },
-    });
-    for (const previous of previousOwners) {
-      await tx.eventMemberRole.deleteMany({ where: { memberId: previous.id, role: 'OWNER' } });
-      if (data.keepPreviousOwnerAs === 'EVENT_DIRECTOR') {
-        await tx.eventMemberRole.createMany({
-          data: [{ memberId: previous.id, role: 'EVENT_DIRECTOR' }],
-          skipDuplicates: true,
-        });
-      } else {
-        const remaining = await tx.eventMemberRole.count({ where: { memberId: previous.id } });
-        if (remaining === 0) await tx.eventMember.delete({ where: { id: previous.id } });
-      }
+    const currentOwnerId = await findEventOwnerUserId(tx, data.eventId);
+    if (currentOwnerId === data.newOwnerUserId) {
+      throw new ValidationError('The user already owns this event.');
     }
-    const next = await tx.eventMember.upsert({
-      where: { eventId_userId: { eventId: data.eventId, userId: data.newOwnerUserId } },
-      create: { eventId: data.eventId, userId: data.newOwnerUserId, invitedById: access.userId },
-      update: {},
-      select: { id: true },
+    // Both steps run under the event row lock in one transaction: there is no
+    // ownerless window, and the unique ownerEventId column backs the lock up.
+    const previousOwners = await revokeEventOwnership(tx, data.eventId, {
+      ...(data.keepPreviousOwnerAs === 'EVENT_DIRECTOR'
+        ? { retainAs: 'EVENT_DIRECTOR' as const }
+        : {}),
     });
-    await tx.eventMemberRole.createMany({
-      data: [{ memberId: next.id, role: 'OWNER' }],
-      skipDuplicates: true,
+    await grantEventOwnership(tx, {
+      eventId: data.eventId,
+      userId: data.newOwnerUserId,
+      invitedById: access.userId,
     });
-    // `authorId` is historical authorship and is intentionally left unchanged.
+    // The creator (`createdById`) is historical authorship and stays unchanged.
+    await bumpAuthorityEpoch(tx, data.eventId);
+    // Event Basic credentials (QuickEvent, MeOS) are known to the former owner.
+    // They are revoked with the transfer; the new owner issues a fresh password
+    // (the existing generate endpoint), which is the only way integrations
+    // authenticate again. A revoked password is never valid again (ADR 0034).
+    const revokedCredentials = await tx.eventPassword.deleteMany({
+      where: { eventId: data.eventId },
+    });
     await writeAudit(tx, {
       actorId: access.userId,
       eventId: data.eventId,
@@ -232,11 +215,16 @@ export async function transferEventOwnership(
       targetType: 'user',
       targetId: String(data.newOwnerUserId),
       details: {
-        previousOwners: previousOwners.map((owner) => owner.userId),
+        previousOwners,
         keepPreviousOwnerAs: data.keepPreviousOwnerAs,
+        basicCredentialsRevoked: revokedCredentials.count > 0,
       },
     });
-    return { eventId: data.eventId, ownerUserId: data.newOwnerUserId };
+    return {
+      eventId: data.eventId,
+      ownerUserId: data.newOwnerUserId,
+      basicCredentialsRevoked: revokedCredentials.count > 0,
+    };
   });
 }
 
@@ -253,7 +241,6 @@ export async function assignEventToOrganization(
   }
   return db.$transaction(async (tx) => {
     await lockEvent(tx, eventId);
-    await ensureExplicitOwner(tx, eventId);
     await tx.event.update({
       where: { id: eventId },
       data: { organizerOrganizationId: organizationId },
@@ -410,8 +397,8 @@ export async function listOrganizerEvents(
     });
   }
   return db.event.findMany({
-    // Personal workspace: own events plus events shared with the user as staff.
-    where: { OR: [{ members: { some: { userId } } }, { authorId: userId }] },
+    // Personal workspace: events where the user holds a direct membership.
+    where: staffEventWhere(userId),
     select,
     orderBy: { date: 'desc' },
     take: 200,

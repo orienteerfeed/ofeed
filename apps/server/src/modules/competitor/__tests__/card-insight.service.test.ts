@@ -4,7 +4,7 @@ import { getEventCardInsight } from '../card-insight.service.js';
 
 const auth = { isAuthenticated: true, type: 'jwt', userId: 7 } as const;
 const db = (owner: number | null = 7, role = 'USER') => ({
-  event: { findUnique: vi.fn().mockResolvedValue(owner === null ? null : { authorId: owner }) },
+  event: { findUnique: vi.fn().mockResolvedValue(owner === null ? null : { members: [{ userId: owner }] }) },
   user: { findUnique: vi.fn().mockResolvedValue({ role }) },
   competitor: { findMany: vi.fn().mockResolvedValue([]) },
 });

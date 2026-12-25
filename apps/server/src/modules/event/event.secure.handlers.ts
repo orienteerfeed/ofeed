@@ -1,3 +1,4 @@
+import { grantEventOwnership } from '../organizer/ownership.js';
 import { idempotentCreate, idempotentEventCreate } from '../idempotency/create-idempotency.js';
 import { applyEventDataSource } from '../organizer/event-data-source.service.js';
 import path from 'path';
@@ -904,9 +905,11 @@ export function registerSecureEventRoutes(router) {
                 resultsOfficialManuallySetAt: externalSource
                   ? null
                   : parsedResultsOfficialManuallySetAt,
-                authorId: userId,
+                createdById: userId,
               },
             });
+            // The owner membership commits atomically with the event (ADR 0034).
+            await grantEventOwnership(tx, { eventId: createdEvent.id, userId });
 
             if (dataSource !== undefined) {
               // A new event holds no imported data, so only the ORIS link can refuse it.

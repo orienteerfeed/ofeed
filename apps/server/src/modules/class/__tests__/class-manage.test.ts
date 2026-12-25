@@ -17,7 +17,7 @@ function database(dataSource: string | null = 'OFEED') {
     $queryRaw: vi.fn(async () => []),
     auditLog: { create: vi.fn() },
     user: { findUnique: vi.fn(async () => ({ role: 'USER' })) },
-    event: { findUnique: vi.fn(async () => ({ authorId: 7, dataSource, classes })) },
+    event: { findUnique: vi.fn(async () => ({ members: [{ userId: 7 }], dataSource, classes })) },
     class: {
       create: vi.fn(async () => ({ id: 3 })),
       update: vi.fn(),

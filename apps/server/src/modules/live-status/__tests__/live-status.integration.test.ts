@@ -47,7 +47,7 @@ describe.skipIf(!url)('live status on disposable MariaDB', () => {
       data: {
         name: 'Telemetry test',
         date: new Date(),
-        authorId: user.id,
+        createdById: user.id,
         sportId: sport.id,
         currencyId: currency.id,
       },

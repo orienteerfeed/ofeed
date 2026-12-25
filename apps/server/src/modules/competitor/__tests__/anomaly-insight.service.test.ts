@@ -5,7 +5,7 @@ import { category, competitor, event } from './anomaly-fixtures.js';
 const auth = { isAuthenticated: true, type: 'jwt', userId: 7 } as const;
 const db = (owner: number | null = 7, role = 'USER') => ({
   event: {
-    findUnique: vi.fn().mockResolvedValue(owner === null ? null : { authorId: owner }),
+    findUnique: vi.fn().mockResolvedValue(owner === null ? null : { members: [{ userId: owner }] }),
     findUniqueOrThrow: vi.fn().mockResolvedValue(event),
   },
   user: { findUnique: vi.fn().mockResolvedValue({ role }) },

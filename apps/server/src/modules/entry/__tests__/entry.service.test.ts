@@ -317,7 +317,7 @@ describe('configured payment reference prefix', () => {
 type PrismaStub = {
   $queryRaw: ReturnType<typeof vi.fn>;
   $transaction: ReturnType<typeof vi.fn>;
-  user: { findUnique: ReturnType<typeof vi.fn> };
+  user: { findUnique: ReturnType<typeof vi.fn>; findMany: ReturnType<typeof vi.fn> };
   event: { findUnique: ReturnType<typeof vi.fn> };
   userNotification: { createMany: ReturnType<typeof vi.fn> };
   registration: { findMany: ReturnType<typeof vi.fn> };
@@ -333,7 +333,10 @@ function makePrismaStub(): PrismaStub {
   const prisma: PrismaStub = {
     $queryRaw: vi.fn().mockResolvedValue([{ deletedAt: null }]),
     $transaction: vi.fn(),
-    user: { findUnique: vi.fn() },
+    user: {
+      findUnique: vi.fn(),
+      findMany: vi.fn().mockResolvedValue([{ id: 7, email: 'owner@example.test', firstname: 'Owner' }]),
+    },
     event: { findUnique: vi.fn() },
     userNotification: { createMany: vi.fn().mockResolvedValue({ count: 1 }) },
     registration: { findMany: vi.fn().mockResolvedValue([]) },
@@ -476,7 +479,7 @@ describe('createEntryOrder', () => {
 
   it('creates an order with server-side prices and a payment reference', async () => {
     prisma.event.findUnique.mockResolvedValue(
-      makeEventRecord({ name: 'Race', authorId: 7, author: { deletedAt: null } }),
+      makeEventRecord({ name: 'Race', members: [{ userId: 7 }] }),
     );
     prisma.entry.create.mockResolvedValue(makeStoredEntry());
 
@@ -521,10 +524,15 @@ describe('createEntryOrder', () => {
       detailAccessToken: expect.any(String),
     });
     expect(order.items[0]).toMatchObject({ className: 'H21', fee: 100 });
-    expect(mockNotifyEntryOrderReceived).toHaveBeenCalledWith(
-      expect.objectContaining({ id: 'entry-1', contactEmail: 'jan@example.com' }),
-      expect.objectContaining({ id: 'event-1' }),
-      expect.objectContaining({ method: 'CASH' }),
+    await vi.waitFor(() =>
+      expect(mockNotifyEntryOrderReceived).toHaveBeenCalledWith(
+        expect.objectContaining({ id: 'entry-1', contactEmail: 'jan@example.com' }),
+        expect.objectContaining({
+          id: 'event-1',
+          organizers: [{ userId: 7, email: 'owner@example.test', firstname: 'Owner' }],
+        }),
+        expect.objectContaining({ method: 'CASH' }),
+      ),
     );
   });
 
@@ -631,10 +639,12 @@ describe('createEntryOrder', () => {
       expect(order).toMatchObject({ paid: true, totalAmount: 0, status: 'RECEIVED' });
       expect(order.qrPayment).toBeUndefined();
       expect(order.paymentUrl).toBeUndefined();
-      expect(mockNotifyEntryOrderReceived).toHaveBeenCalledWith(
-        expect.objectContaining({ paid: true, totalAmount: 0 }),
-        expect.anything(),
-        { method: paymentMethod, qrPayment: null, paymentUrl: undefined },
+      await vi.waitFor(() =>
+        expect(mockNotifyEntryOrderReceived).toHaveBeenCalledWith(
+          expect.objectContaining({ paid: true, totalAmount: 0 }),
+          expect.anything(),
+          { method: paymentMethod, qrPayment: null, paymentUrl: undefined },
+        ),
       );
     },
   );
@@ -651,7 +661,7 @@ describe('createEntryOrder', () => {
   });
 
   it('marks an order paid when the staff adjustment reduces the final total to zero', async () => {
-    prisma.event.findUnique.mockResolvedValue(makeEventRecord({ authorId: 7 }));
+    prisma.event.findUnique.mockResolvedValue(makeEventRecord({ members: [{ userId: 7 }] }));
     prisma.user.findUnique.mockResolvedValue({ role: 'USER' });
     prisma.entry.create.mockResolvedValue(makeStoredEntry({ paid: true, totalAmount: decimal(0) }));
     await createEntryOrder(
@@ -1001,7 +1011,7 @@ describe('updateEntryOrderForGraphQL', () => {
       status: 'RECEIVED',
       currency: 'CZK',
     });
-    prisma.event.findUnique.mockResolvedValue({ id: 'event-1', authorId: 7 });
+    prisma.event.findUnique.mockResolvedValue({ id: 'event-1', members: [{ userId: 7 }] });
     prisma.user.findUnique.mockResolvedValue({ role: 'USER' });
     prisma.event.findUniqueOrThrow = vi.fn().mockResolvedValue(
       makeEventRecord({

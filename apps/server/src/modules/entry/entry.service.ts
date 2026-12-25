@@ -56,6 +56,7 @@ import {
 import { createEntryOrderAccessToken } from './entry-public-access.js';
 import { generateEntrySettlement } from './entry-settlement.service.js';
 import { logger } from '../../lib/logging.js';
+import { resolveStaffRecipients } from '../organizer/recipients.js';
 import { notifyEntryOrderProcessed, notifyEntryOrderReceived } from './entry.email.js';
 
 const ACTIVE_UNPROCESSED_ENTRY_STATUSES: EntryStatus[] = ['RECEIVED', 'APPROVED'];
@@ -462,7 +463,6 @@ export async function priceCurrentEntryOrder(
       date: true,
       timezone: true,
       location: true,
-      author: { select: { email: true, firstname: true } },
       discipline: true,
       entriesOpenAt: true,
       entriesCloseAt: true,
@@ -808,12 +808,28 @@ export async function createEntryOrder(
       );
       // E-mail delivery is deliberately a non-blocking side effect: the persisted
       // entry remains valid even if Resend or template rendering is unavailable.
-      const notify = () =>
-        notifyEntryOrderReceived({ ...serialized, detailAccessToken }, event, {
-          method: input.paymentMethod,
-          paymentUrl,
-          qrPayment,
-        });
+      const notify = async () => {
+        // Organizer recipients are the staff holding `entries.read` right now,
+        // not the historical creator (ADR 0034). Entrant mail is unaffected.
+        const organizers = await resolveStaffRecipients(prisma, event.id, 'entries.read').catch(
+          (error: unknown) => {
+            logger.error('Failed to resolve organizer recipients', {
+              eventId: event.id,
+              error: error instanceof Error ? error.message : 'Unknown error',
+            });
+            return [];
+          },
+        );
+        await notifyEntryOrderReceived(
+          { ...serialized, detailAccessToken },
+          { ...event, organizers },
+          {
+            method: input.paymentMethod,
+            paymentUrl,
+            qrPayment,
+          },
+        );
+      };
       if (transaction)
         transaction.afterCommit.push(() => {
           void notify();
@@ -1050,7 +1066,7 @@ async function updateEntryOrderInTransaction(
   const discount = computePromoDiscount(items, entry.promoPercent?.toNumber() ?? 0);
   const keepAdjustment = input.priceAdjustment === undefined;
   const priceAdjustment = keepAdjustment
-    ? (entry.priceAdjustment?.toNumber() ?? null)
+    ? entry.priceAdjustment?.toNumber() ?? null
     : parsed.data.priceAdjustment || null;
   const totalAmount = applyPriceAdjustment(discount.totalAmount, priceAdjustment);
   const hasPayments = await prisma.entryPayment.count({
@@ -1075,7 +1091,7 @@ async function updateEntryOrderInTransaction(
         : {
             priceAdjustment,
             priceAdjustmentReason:
-              priceAdjustment === null ? null : (parsed.data.priceAdjustmentReason ?? null),
+              priceAdjustment === null ? null : parsed.data.priceAdjustmentReason ?? null,
             priceAdjustedById: priceAdjustment === null ? null : userId,
           }),
       ...(entry.promoPercent
@@ -1309,7 +1325,6 @@ async function processEntryOrderInTransaction(
           date: true,
           timezone: true,
           location: true,
-          author: { select: { email: true, firstname: true } },
         },
       },
     },
@@ -1375,7 +1390,6 @@ const PROCESSED_NOTICE_EVENT_SELECT = {
   date: true,
   timezone: true,
   location: true,
-  author: { select: { email: true, firstname: true } },
 } satisfies Prisma.EventSelect;
 type ProcessedNoticeEvent = Prisma.EventGetPayload<{
   select: typeof PROCESSED_NOTICE_EVENT_SELECT;

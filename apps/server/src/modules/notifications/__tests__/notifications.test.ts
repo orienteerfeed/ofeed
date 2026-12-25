@@ -37,12 +37,13 @@ const row = {
 function database() {
   const db = {
     $queryRaw: vi.fn().mockResolvedValue([{ deletedAt: null }]),
-    user: { findFirst: vi.fn().mockResolvedValue({ id: 7 }) },
-    event: {
-      findUnique: vi
+    user: {
+      findFirst: vi.fn().mockResolvedValue({ id: 7 }),
+      findMany: vi
         .fn()
-        .mockResolvedValue({ name: 'Race', authorId: 7, author: { deletedAt: null } }),
+        .mockResolvedValue([{ id: 7, email: 'owner@example.test', firstname: 'Owner' }]),
     },
+    event: { findUnique: vi.fn().mockResolvedValue({ name: 'Race' }) },
     userNotification: {
       createMany: vi.fn(),
       findMany: vi.fn().mockResolvedValue([row]),
@@ -179,18 +180,62 @@ describe('transactional notification sources', () => {
       },
     ]);
   });
-  it.each([null, { authorId: null }, { authorId: 7, author: { deletedAt: now } }])(
-    'skips unavailable recipients: %j',
-    async (event) => {
-      db.event.findUnique.mockResolvedValue(event as never);
-      await enqueueUserNotification(db as never, 'event', {
-        kind: 'ENTRY_ORDER_RECEIVED',
-        entryId: 'entry',
-        itemCount: 1,
-      });
-      expect(db.userNotification.createMany).not.toHaveBeenCalled();
-    },
-  );
+  it('skips a missing event', async () => {
+    db.event.findUnique.mockResolvedValue(null as never);
+    await enqueueUserNotification(db as never, 'event', {
+      kind: 'ENTRY_ORDER_RECEIVED',
+      entryId: 'entry',
+      itemCount: 1,
+    });
+    expect(db.userNotification.createMany).not.toHaveBeenCalled();
+  });
+  it('skips an event without staff holding entries.read (no owner, former owner)', async () => {
+    db.user.findMany.mockResolvedValue([]);
+    await enqueueUserNotification(db as never, 'event', {
+      kind: 'ENTRY_ORDER_RECEIVED',
+      entryId: 'entry',
+      itemCount: 1,
+    });
+    expect(db.userNotification.createMany).not.toHaveBeenCalled();
+  });
+  it('skips a recipient being anonymized concurrently', async () => {
+    db.$queryRaw.mockResolvedValue([{ deletedAt: now }]);
+    await enqueueUserNotification(db as never, 'event', {
+      kind: 'ENTRY_ORDER_RECEIVED',
+      entryId: 'entry',
+      itemCount: 1,
+    });
+    expect(db.userNotification.createMany).not.toHaveBeenCalled();
+  });
+  it('resolves recipients by permission: entries.read for orders, payments.read for payments', async () => {
+    await enqueueUserNotification(db as never, 'event', {
+      kind: 'ENTRY_ORDER_RECEIVED',
+      entryId: 'entry',
+      itemCount: 1,
+    });
+    await enqueueUserNotification(db as never, 'event', {
+      kind: 'ENTRY_PAYMENT_RECEIVED',
+      entryId: 'entry',
+      paymentId: 'p1',
+      amount: new Prisma.Decimal(1),
+      currency: 'CZK',
+      method: 'CASH',
+    });
+    const roleSets = db.user.findMany.mock.calls.map(
+      ([args]: [
+        {
+          where: {
+            OR: Array<{
+              eventMemberships: { some: { roles: { some: { role: { in: string[] } } } } };
+            }>;
+          };
+        },
+      ]) => args.where.OR[0].eventMemberships.some.roles.some.role.in,
+    );
+    expect(roleSets[0]).toContain('EVENT_OFFICE');
+    expect(roleSets[1]).toContain('CASHDESK_OPERATOR');
+    expect(roleSets[0]).toContain('OWNER');
+  });
 });
 
 describe('publication and retention', () => {

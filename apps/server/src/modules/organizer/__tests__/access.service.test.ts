@@ -10,7 +10,6 @@ type Member = { userId: number; roles: Array<{ role: string }> };
 function db(options: {
   event?: {
     id: string;
-    authorId: number | null;
     organizerOrganizationId: string | null;
     members: Member[];
   } | null;
@@ -51,25 +50,27 @@ function db(options: {
 const auth = (userId: number) => ({ isAuthenticated: true as const, type: 'jwt' as const, userId });
 
 describe('event access', () => {
-  it('treats the author as owner only while no explicit owner exists', async () => {
-    const legacy = db({
-      event: { id: 'e1', authorId: 5, organizerOrganizationId: null, members: [] },
+  it('gives the historical creator no access; ownership is the OWNER membership only', async () => {
+    // The creator is not selected at all: no OWNER membership means no access.
+    const noOwner = db({
+      event: { id: 'e1', organizerOrganizationId: null, members: [] },
     });
-    const access = await loadEventAccess(legacy as never, auth(5), 'e1');
-    expect(access.subject.eventRoles.e1).toEqual(['OWNER']);
+    const none = await loadEventAccess(noOwner as never, auth(5), 'e1');
+    expect(none.subject.eventRoles.e1).toEqual([]);
+    expect(noOwner.event.findUnique.mock.calls[0]![0].select).not.toHaveProperty('authorId');
+    expect(noOwner.event.findUnique.mock.calls[0]![0].select).not.toHaveProperty('createdById');
 
-    const transferred = db({
+    const owner = db({
       event: {
         id: 'e1',
-        authorId: 5,
         organizerOrganizationId: null,
         members: [{ userId: 9, roles: [{ role: 'OWNER' }] }],
       },
     });
-    const after = await loadEventAccess(transferred as never, auth(5), 'e1');
-    expect(after.subject.eventRoles.e1).toEqual([]);
+    const asOwner = await loadEventAccess(owner as never, auth(9), 'e1');
+    expect(asOwner.subject.eventRoles.e1).toEqual(['OWNER']);
     await expect(
-      requireEventPermission(transferred as never, auth(5), 'e1', 'event.update'),
+      requireEventPermission(owner as never, auth(5), 'e1', 'event.update'),
     ).rejects.toMatchObject({ statusCode: 404 });
   });
 
@@ -77,7 +78,6 @@ describe('event access', () => {
     const database = db({
       event: {
         id: 'e1',
-        authorId: 1,
         organizerOrganizationId: null,
         members: [{ userId: 7, roles: [{ role: 'CASHDESK_OPERATOR' }] }],
       },
@@ -92,7 +92,7 @@ describe('event access', () => {
 
   it('hides events from unrelated users and rejects event basic credentials', async () => {
     const database = db({
-      event: { id: 'e1', authorId: 1, organizerOrganizationId: null, members: [] },
+      event: { id: 'e1', organizerOrganizationId: null, members: [] },
     });
     await expect(
       requireEventPermission(database as never, auth(99), 'e1', 'event.read'),
@@ -117,7 +117,7 @@ describe('event access', () => {
 
   it('applies organization roles only to events of that organization', async () => {
     const orgEvent = db({
-      event: { id: 'e1', authorId: 1, organizerOrganizationId: 'o1', members: [] },
+      event: { id: 'e1', organizerOrganizationId: 'o1', members: [] },
       orgRoles: ['EVENT_MANAGER'],
     });
     await expect(
@@ -128,7 +128,7 @@ describe('event access', () => {
     ).rejects.toMatchObject({ statusCode: 403 });
 
     const personalEvent = db({
-      event: { id: 'e2', authorId: 1, organizerOrganizationId: null, members: [] },
+      event: { id: 'e2', organizerOrganizationId: null, members: [] },
       orgRoles: ['OWNER'],
     });
     await expect(

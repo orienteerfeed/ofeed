@@ -85,7 +85,7 @@ describe('entry adjustment reason visibility', () => {
                 priceAdjustmentReason: 'Internal reason',
               }),
             },
-            event: { findUnique: vi.fn().mockResolvedValue({ authorId }) },
+            event: { findUnique: vi.fn().mockResolvedValue({ members: [{ userId: authorId }] }) },
             user: { findUnique: vi.fn().mockResolvedValue({ role }) },
           },
         },

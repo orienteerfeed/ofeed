@@ -188,13 +188,22 @@ export const EventRef = builder.prismaObject('Event', {
       type: 'DateTime',
       nullable: true,
     }),
-    authorId: t.exposeInt('authorId', { nullable: true }),
+    // Deprecated compatibility field: the historical creator (`createdById`).
+    // It is never used for authorization; ownership is the OWNER membership.
+    authorId: t.int({
+      nullable: true,
+      deprecationReason:
+        'Historical creator only; not the current owner and never an authorization signal. Use event staff queries.',
+      select: { createdById: true },
+      resolve: (event) => event.createdById,
+    }),
+    createdById: t.exposeInt('createdById', { nullable: true }),
     createdAt: t.expose('createdAt', { type: 'DateTime' }),
     updatedAt: t.expose('updatedAt', { type: 'DateTime' }),
     classes: t.relation('classes', { nullable: true }),
     sport: t.relation('sport'),
     country: t.relation('country', { nullable: true }),
-    user: t.relation('author', { nullable: true }),
+    user: t.relation('createdBy', { nullable: true }),
     eventPassword: t.field({
       type: EventPasswordRef,
       nullable: true,

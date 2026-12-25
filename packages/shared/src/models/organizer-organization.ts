@@ -158,7 +158,8 @@ export const transferEventOwnershipInputSchema = z.object({
   eventId: z.string().min(1).max(64),
   newOwnerUserId: z.number().int().positive(),
   /** Keep the previous owner as event director (default) or remove them. */
-  keepPreviousOwnerAs: z.enum(['EVENT_DIRECTOR', 'NONE']).default('EVENT_DIRECTOR'),
+  // The former owner keeps nothing unless a role is explicitly assigned (ADR 0034).
+  keepPreviousOwnerAs: z.enum(['EVENT_DIRECTOR', 'NONE']).default('NONE'),
 });
 
 export const acceptInvitationInputSchema = z.object({

@@ -626,12 +626,13 @@ type EntryTimelineDay {
 }
 
 type Event {
-  authorId: Int
+  authorId: Int @deprecated(reason: "Historical creator only; not the current owner and never an authorization signal. Use event staff queries.")
   classes: [Class!]
   coefRanking: Float
   country: Country
   countryId: String
   createdAt: DateTime!
+  createdById: Int
   currency: String
   dataSource: EventDataSource
   date: DateTime!

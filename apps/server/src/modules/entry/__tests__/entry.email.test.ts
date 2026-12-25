@@ -20,7 +20,7 @@ const event = {
   date: new Date('2026-07-10T08:00:00.000Z'),
   timezone: 'Europe/Prague',
   location: 'Chrudim',
-  author: { email: 'owner@example.test', firstname: 'Petr' },
+  organizers: [{ email: 'owner@example.test', firstname: 'Petr' }],
 };
 
 const order = {
@@ -140,7 +140,7 @@ describe('entry email notifications', () => {
   });
 
   it('does not skip the entrant notification when an event has no owner', async () => {
-    await notifyEntryOrderReceived(order, { ...event, author: null }, { method: 'CASH' });
+    await notifyEntryOrderReceived(order, { ...event, organizers: [] }, { method: 'CASH' });
 
     expect(sendEmailMock).toHaveBeenCalledTimes(1);
     expect(sendEmailMock).toHaveBeenCalledWith(

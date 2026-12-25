@@ -72,7 +72,7 @@ describe.skipIf(!settings.url)('promo codes on disposable MariaDB', () => {
           date: new Date('2027-01-01'),
           sportId,
           currencyId,
-          authorId: userId,
+          createdById: userId,
           entriesOpenAt: new Date('2020-01-01'),
           defaultStartMode: 'FreeStart',
         },

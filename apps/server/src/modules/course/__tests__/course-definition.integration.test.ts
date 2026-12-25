@@ -143,7 +143,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
           })
         ).id;
       await db.event.create({
-        data: { id: eventId, sportId, currencyId, authorId: userId, date: new Date(), name },
+        data: { id: eventId, sportId, currencyId, createdById: userId, date: new Date(), name },
       });
       classId = (
         await db.class.create({ data: { eventId, externalId: 'existing-iof', name: 'H21' } })
@@ -168,7 +168,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
           id: blankId,
           sportId,
           currencyId,
-          authorId: userId,
+          createdById: userId,
           date: new Date(),
           name,
         },
@@ -193,7 +193,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
     it('does not replace an external ID when a sync supplies the same course name', async () => {
       const reimportId = randomUUID();
       await db.event.create({
-        data: { id: reimportId, sportId, currencyId, authorId: userId, date: new Date(), name },
+        data: { id: reimportId, sportId, currencyId, createdById: userId, date: new Date(), name },
       });
       const sync = (courseId: string, revision: number) =>
         app.request(`${base}/${reimportId}/courses/import`, {
@@ -245,7 +245,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
     it('changes the course and the course of a category that already have results', async () => {
       const resultsId = randomUUID();
       await db.event.create({
-        data: { id: resultsId, sportId, currencyId, authorId: userId, date: new Date(), name },
+        data: { id: resultsId, sportId, currencyId, createdById: userId, date: new Date(), name },
       });
       const sync = (codes: string[], revision: number) =>
         app.request(`${base}/${resultsId}/courses/import`, {
@@ -313,7 +313,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
           id: iofId,
           sportId,
           currencyId,
-          authorId: userId,
+          createdById: userId,
           date: new Date(),
           name,
         },
@@ -376,7 +376,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
     it('rolls back IOF category and course writes and leaves REST available after a failed import', async () => {
       const rollbackId = randomUUID();
       await db.event.create({
-        data: { id: rollbackId, sportId, currencyId, authorId: userId, date: new Date(), name },
+        data: { id: rollbackId, sportId, currencyId, createdById: userId, date: new Date(), name },
       });
       try {
         const category = await db.class.create({

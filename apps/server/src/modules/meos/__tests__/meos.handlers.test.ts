@@ -21,6 +21,8 @@ const mockPrisma = vi.hoisted(() => {
   };
   return {
     eventMeosBinding: { findFirst: vi.fn() },
+    // Integration audit identity: the historical creator (ADR 0034).
+    event: { findUnique: vi.fn(async () => ({ createdById: 11 })) },
     eventPassword: { findFirst: vi.fn() },
     eventImportState: { findFirst: vi.fn(), upsert: vi.fn(), updateMany: vi.fn() },
     $transaction: vi.fn(async (fn: (t: typeof tx) => Promise<void>) => fn(tx)),
@@ -65,7 +67,6 @@ const BINDING = {
     id: 'cltestevt',
     date: new Date('2024-06-15T00:00:00.000Z'),
     timezone: 'Europe/Prague',
-    authorId: 11,
     dataSource: null as string | null,
   },
 };
@@ -221,7 +222,7 @@ describe('POST /rest/v1/meos/mop', () => {
         id: true,
         eventId: true,
         event: {
-          select: { id: true, date: true, timezone: true, authorId: true, dataSource: true },
+          select: { id: true, date: true, timezone: true, dataSource: true },
         },
       },
     });
@@ -253,7 +254,7 @@ describe('POST /rest/v1/meos/mop', () => {
       id: 'cltestevt',
       date: BINDING.event.date,
       timezone: 'Europe/Prague',
-      authorId: 11,
+      auditUserId: 11,
     });
   });
 

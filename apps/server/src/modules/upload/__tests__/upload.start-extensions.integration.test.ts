@@ -55,7 +55,7 @@ describe.runIf(process.env.RUN_IOF_NAMESPACE_DB_TESTS === '1')('IOF XML namespac
         id: eventId,
         sportId,
         currencyId,
-        authorId: userId,
+        createdById: userId,
         date: new Date(),
         name: 'OFEED namespace test',
       },

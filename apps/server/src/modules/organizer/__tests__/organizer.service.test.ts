@@ -73,10 +73,15 @@ function database() {
       updateMany: vi.fn(),
       create: vi.fn().mockImplementation(async ({ data }) => ({ id: 'b1', ...data })),
     },
-    event: { findUnique: vi.fn().mockResolvedValue({ authorId: 1 }), update: vi.fn() },
+    event: {
+      findUnique: vi.fn().mockResolvedValue({ id: 'e1' }),
+      update: vi.fn().mockResolvedValue({ authorityEpoch: 2 }),
+    },
+    eventPassword: { deleteMany: vi.fn().mockResolvedValue({ count: 1 }) },
     eventMember: {
       upsert: vi.fn().mockResolvedValue({ id: 'em2', roles: [] }),
       findMany: vi.fn().mockResolvedValue([{ id: 'em1', userId: 1 }]),
+      findFirst: vi.fn().mockResolvedValue({ userId: 1 }),
       findUnique: vi.fn(),
       delete: vi.fn(),
     },
@@ -84,6 +89,8 @@ function database() {
       count: vi.fn().mockResolvedValue(1),
       deleteMany: vi.fn(),
       createMany: vi.fn(),
+      findFirst: vi.fn().mockResolvedValue(null),
+      create: vi.fn(),
     },
   };
   db.$transaction.mockImplementation(async (operation: (tx: typeof db) => unknown) =>
@@ -289,11 +296,13 @@ describe('event staff', () => {
       data: [{ memberId: 'em1', role: 'EVENT_DIRECTOR' }],
       skipDuplicates: true,
     });
-    expect(db.eventMemberRole.createMany).toHaveBeenCalledWith({
-      data: [{ memberId: 'em2', role: 'OWNER' }],
-      skipDuplicates: true,
+    // The new owner is granted through the single-owner guard column.
+    expect(db.eventMemberRole.create).toHaveBeenCalledWith({
+      data: { memberId: 'em2', role: 'OWNER', ownerEventId: 'e1' },
     });
-    expect(db.event.update).not.toHaveBeenCalled();
+    // Only the authority epoch moves; the historical creator is untouched.
+    expect(db.event.update).toHaveBeenCalledTimes(1);
+    expect(db.event.update.mock.calls[0]![0].data).toEqual({ authorityEpoch: { increment: 1 } });
     expect(db.auditLog.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({ action: 'event.ownership.transfer' }),

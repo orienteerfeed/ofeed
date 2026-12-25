@@ -41,7 +41,7 @@ function startSlotAuthPrisma(options?: {
       findFirst: vi.fn().mockResolvedValue(options?.competitorAtStartTime ?? null),
     },
     event: {
-      findUnique: vi.fn().mockResolvedValue({ authorId }),
+      findUnique: vi.fn().mockResolvedValue({ members: [{ userId: authorId }] }),
     },
     user: {
       findUnique: vi.fn().mockResolvedValue({ role: options?.role ?? 'USER' }),

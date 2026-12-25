@@ -18,7 +18,7 @@ function createPrismaMock() {
       findUnique: vi.fn().mockResolvedValue({ role: 'USER' }),
     },
     event: {
-      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', authorId: 7 }),
+      findUnique: vi.fn().mockResolvedValue({ id: 'event-1', members: [{ userId: 7 }] }),
     },
     competitor: {
       findMany: vi.fn().mockResolvedValue([]),
@@ -202,7 +202,7 @@ describe('event rental cards', () => {
 
   it('does not delete all rental cards for a non-owner user', async () => {
     const prisma = createPrismaMock();
-    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', authorId: 99 });
+    prisma.event.findUnique.mockResolvedValueOnce({ id: 'event-1', members: [{ userId: 99 }] });
 
     await expect(
       deleteAllEventRentalCardsForGraphQL(prisma as never, auth, 'event-1'),

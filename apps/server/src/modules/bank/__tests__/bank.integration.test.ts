@@ -56,7 +56,7 @@ describe.skipIf(!settings.url)('bank import on disposable MariaDB', () => {
         data: {
           name: 'Bank import fixture',
           date: new Date('2026-10-25T09:00:00Z'),
-          authorId: userId,
+          createdById: userId,
           sportId,
           currencyId: currency.id,
           defaultStartMode: 'FreeStart',

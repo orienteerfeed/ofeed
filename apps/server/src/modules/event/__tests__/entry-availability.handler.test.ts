@@ -112,9 +112,7 @@ describe('GET /:eventId/entry-payment-methods', () => {
   });
 
   it('returns only payment methods available to entrants', async () => {
-    mockListAvailableEventPaymentMethods.mockResolvedValue([
-      { type: 'CASH', displayName: null },
-    ]);
+    mockListAvailableEventPaymentMethods.mockResolvedValue([{ type: 'CASH', displayName: null }]);
 
     const response = await app.request('http://localhost/event-1/entry-payment-methods');
 

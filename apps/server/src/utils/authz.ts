@@ -19,8 +19,8 @@ type AuthzPrismaClient = {
       where: { id: string };
       select: Prisma.EventSelect;
     }) =>
-      | Promise<({ authorId: number | null } & Record<string, unknown>) | null>
-      | (({ authorId: number | null } & Record<string, unknown>) | null);
+      | Promise<Record<string, unknown> | null>
+      | (Record<string, unknown> | null);
   };
 };
 
@@ -133,15 +133,15 @@ async function ensureEventOwnerAccess(
     throw new AuthzError(settings.invalidBasicMessage, settings.invalidBasicStatus);
   }
 
-  // Explicit OWNER memberships (ADR 0019) take precedence over `authorId`, which
-  // stays the historical author. Events without owner memberships fall back to it.
+  // The current owner is the EventMember holding the OWNER role (ADR 0034).
+  // The historical creator (`createdById`) never grants access.
   const ownerMembers = {
     where: { roles: { some: { role: 'OWNER' as const } } },
     select: { userId: true },
   };
   const select: Prisma.EventSelect = options.select
-    ? { ...options.select, authorId: true, members: ownerMembers }
-    : { authorId: true, members: ownerMembers };
+    ? { ...options.select, members: ownerMembers }
+    : { members: ownerMembers };
 
   const event = await prisma.event.findUnique({
     where: { id: normalizedEventId },
@@ -150,6 +150,17 @@ async function ensureEventOwnerAccess(
 
   if (!event) {
     throw new AuthzError(settings.eventNotFoundMessage, settings.eventNotFoundStatus);
+  }
+
+  // Event Basic credentials are an event-scoped integration identity (ADR 0034):
+  // matching the event is the authorization. `userId` is only the audit actor
+  // (the event creator, or the current owner when the creator is gone).
+  if (auth.type === 'eventBasic') {
+    const auditUserId = normalizeAuthUserId(auth);
+    if (auditUserId === null) {
+      throw new AuthzError(settings.unauthenticatedMessage, settings.unauthenticatedStatus);
+    }
+    return { event, userId: auditUserId, role: null, isAdmin: false, isEventOwner: true };
   }
 
   const { userId, role } = await resolveAuthenticatedUserRole(prisma, auth);
@@ -161,10 +172,7 @@ async function ensureEventOwnerAccess(
   const owners = Array.isArray(event.members)
     ? (event.members as Array<{ userId: number }>).map((member) => member.userId)
     : [];
-  const isEventOwner =
-    owners.length > 0
-      ? owners.includes(userId)
-      : event.authorId !== null && event.authorId === userId;
+  const isEventOwner = owners.includes(userId);
   const isAdmin = allowAdmin && auth.type === 'jwt' && role === ADMIN_ROLE;
 
   if (!isEventOwner && !isAdmin) {

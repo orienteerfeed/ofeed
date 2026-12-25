@@ -1,3 +1,4 @@
+import { ownedEventWhere } from '../organizer/ownership.js';
 import { randomUUID } from 'node:crypto';
 import { enqueueUserNotification } from '../notifications/notifications.write.js';
 
@@ -35,7 +36,8 @@ const demoOnly = (mode: BankConnectionMode, source: BankTransactionSource) =>
 function orderScope(ownerId: number, demo: boolean): Prisma.EntryWhereInput {
   return {
     status: { notIn: ['CANCELLED', 'REJECTED'] },
-    event: { authorId: ownerId, ...(demo ? { demo: true } : {}) },
+    // Current owner (OWNER membership), not the historical creator (ADR 0034).
+    event: { AND: [ownedEventWhere(ownerId)], ...(demo ? { demo: true } : {}) },
   };
 }
 
@@ -305,9 +307,21 @@ export async function ignoreBankTransaction(prisma: AppPrismaClient, ownerId: nu
 export async function rematchEntryBankTransactions(tx: Prisma.TransactionClient, entryId: string) {
   const entry = await tx.entry.findUnique({
     where: { id: entryId },
-    select: { paymentReference: true, event: { select: { authorId: true, demo: true } } },
+    select: {
+      paymentReference: true,
+      event: {
+        select: {
+          demo: true,
+          members: {
+            where: { roles: { some: { role: 'OWNER' } } },
+            select: { userId: true },
+            take: 1,
+          },
+        },
+      },
+    },
   });
-  const ownerId = entry?.event.authorId;
+  const ownerId = entry?.event.members[0]?.userId;
   if (!entry || !ownerId) return;
   const rows = await tx.bankTransaction.findMany({
     where: {

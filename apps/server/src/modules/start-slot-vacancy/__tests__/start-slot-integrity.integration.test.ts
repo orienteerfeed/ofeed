@@ -78,7 +78,7 @@ describe.skipIf(!settings.url)('G19 slot integrity on disposable MariaDB', () =>
           name: 'Slot fixture',
           date: A,
           sportId,
-          authorId: userId,
+          createdById: userId,
           currencyId,
           entriesOpenAt: new Date('2026-01-01'),
           defaultStartMode: 'StartList',

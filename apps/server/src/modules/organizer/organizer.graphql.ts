@@ -602,7 +602,7 @@ builder.mutationFields((t) => ({
       await transferEventOwnership(ctx.prisma, ctx.auth, {
         eventId: args.eventId,
         newOwnerUserId: args.newOwnerUserId,
-        keepPreviousOwnerAs: args.keepPreviousOwnerAsDirector === false ? 'NONE' : 'EVENT_DIRECTOR',
+        keepPreviousOwnerAs: args.keepPreviousOwnerAsDirector === true ? 'EVENT_DIRECTOR' : 'NONE',
       });
       return true;
     },

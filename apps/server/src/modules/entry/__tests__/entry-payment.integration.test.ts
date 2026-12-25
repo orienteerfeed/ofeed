@@ -103,7 +103,7 @@ describe.skipIf(!settings.url)('entry payments on disposable MariaDB', () => {
       data: {
         name: 'Payment integration fixture',
         date: new Date('2026-10-25T09:00:00Z'),
-        authorId: userId,
+        createdById: userId,
         sportId,
         currencyId,
         defaultStartMode: 'FreeStart',
@@ -324,9 +324,9 @@ describe.skipIf(!settings.url)('entry payments on disposable MariaDB', () => {
     await markNotificationsRead(client, auth, firstPage.notifications[0].id);
     await markNotificationsRead(client, auth, firstPage.notifications[0].id);
     expect((await listNotifications(client, auth, {})).unreadCount).toBe(0);
-    await client.event.update({ where: { id: eventId }, data: { authorId: null } });
+    await client.event.update({ where: { id: eventId }, data: { createdById: null } });
     expect((await listNotifications(client, auth, {})).notifications).toEqual([]);
-    await client.event.update({ where: { id: eventId }, data: { authorId: userId } });
+    await client.event.update({ where: { id: eventId }, data: { createdById: userId } });
     await client.userNotification.updateMany({
       where: { eventId },
       data: { createdAt: new Date(Date.now() - 91 * 86_400_000) },

@@ -1,3 +1,4 @@
+import { eventPermissionWhere } from '../organizer/recipients.js';
 import {
   notificationPageInputSchema,
   type NotificationPage,
@@ -33,10 +34,10 @@ export function visibleNotifications(
     userId,
     user: { deletedAt: null },
     OR: [
-      {
-        kind: { in: ['ENTRY_ORDER_RECEIVED', 'ENTRY_PAYMENT_RECEIVED'] },
-        event: { authorId: userId },
-      },
+      // Organizer notifications stay visible only while the user holds the
+      // permission today; a former owner loses the history too (ADR 0034).
+      { kind: 'ENTRY_ORDER_RECEIVED', event: eventPermissionWhere(userId, 'entries.read') },
+      { kind: 'ENTRY_PAYMENT_RECEIVED', event: eventPermissionWhere(userId, 'payments.read') },
       {
         kind: { notIn: ['ENTRY_ORDER_RECEIVED', 'ENTRY_PAYMENT_RECEIVED'] },
         event: { published: true },

@@ -11,7 +11,7 @@ const auth = { isAuthenticated: true, type: 'jwt', userId: 7 } as const;
 function createPrismaMock(
   eventOverrides: Partial<{
     paymentReferencePrefix: string | null;
-    authorId: number | null;
+    members: Array<{ userId: number }>;
     ofeedPaymentAvailable: boolean;
     bankAccountIban: string | null;
     bankAccountName: string | null;
@@ -21,7 +21,7 @@ function createPrismaMock(
   const event = {
     id: 'event-1',
     paymentReferencePrefix: null,
-    authorId: 7,
+    members: [{ userId: 7 }],
     ofeedPaymentAvailable: false,
     bankAccountIban: null,
     bankAccountName: null,
@@ -300,7 +300,7 @@ describe('event payment methods', () => {
   });
 
   it('enforces event-management permission on the server', async () => {
-    const prisma = createPrismaMock({ authorId: 99 });
+    const prisma = createPrismaMock({ members: [{ userId: 99 }] });
 
     await expect(
       updateEventPaymentMethods(prisma as never, auth, 'event-1', validInput),

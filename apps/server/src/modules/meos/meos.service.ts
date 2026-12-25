@@ -23,7 +23,8 @@ interface EventRef {
   id: string;
   date: Date;
   timezone: string;
-  authorId: number;
+  /** Protocol author for this integration (event creator, else owner). */
+  auditUserId: number;
 }
 
 type OrganisationRef = {
@@ -386,7 +387,7 @@ export async function upsertMeosCompetitor(
       eventId,
       competitorId: created.id,
       origin: 'IT',
-      authorId: event.authorId,
+      authorId: event.auditUserId,
       changes: [
         {
           type: 'competitor_create',
@@ -441,7 +442,7 @@ export async function upsertMeosCompetitor(
       eventId,
       competitorId: existing.id,
       origin: 'IT',
-      authorId: event.authorId,
+      authorId: event.auditUserId,
       changes: fieldChanges,
     });
   }
@@ -551,8 +552,8 @@ export async function processMopDocument(
   doc: MopDocument,
   event: EventRef,
 ): Promise<MopProcessResult> {
-  if (!Number.isInteger(event.authorId)) {
-    throw new Error('MeOS import cannot write protocol records without an event author');
+  if (!Number.isInteger(event.auditUserId)) {
+    throw new Error('MeOS import cannot write protocol records without an audit user');
   }
 
   return eventPunchTransaction(prisma, eventId, async (tx) => {

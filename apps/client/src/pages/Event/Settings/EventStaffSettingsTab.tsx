@@ -505,7 +505,7 @@ function TransferOwnershipCard({
   const { t } = useTranslation();
   const candidates = staff.filter(member => !member.roles.includes('OWNER'));
   const [target, setTarget] = useState<string>('');
-  const [keepAsDirector, setKeepAsDirector] = useState(true);
+  const [keepAsDirector, setKeepAsDirector] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
   const [transfer, { loading }] = useMutation<TransferEventOwnershipData>(

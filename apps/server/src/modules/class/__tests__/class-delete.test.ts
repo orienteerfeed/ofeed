@@ -55,7 +55,7 @@ function database() {
     auditLog: { create: vi.fn() },
   };
   const db = {
-    event: { findUnique: vi.fn().mockResolvedValue({ authorId: 7 }) },
+    event: { findUnique: vi.fn().mockResolvedValue({ members: [{ userId: 7 }] }) },
     user: { findUnique: vi.fn().mockResolvedValue({ role: 'USER' }) },
     $transaction: vi.fn(async (work: (tx: unknown) => Promise<unknown>) => {
       const result = await work(tx);
@@ -112,7 +112,7 @@ describe('deleteClassForGraphQL', () => {
   });
   it('allows a JWT admin of another event', async () => {
     const { db } = database();
-    db.event.findUnique.mockResolvedValue({ authorId: 99 });
+    db.event.findUnique.mockResolvedValue({ members: [{ userId: 99 }] });
     db.user.findUnique.mockResolvedValue({ role: 'ADMIN' });
     await deleteClassForGraphQL(db as never, auth, 'event-1', 42);
     expect(db.$transaction).toHaveBeenCalledOnce();
