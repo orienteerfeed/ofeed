@@ -12445,6 +12445,10 @@
                   "  pm.expect(data.outcomes[0].commandId).to.eql(pm.collectionVariables.get('operationsCommandId'));",
                   "  pm.expect(data.serverSequence).to.be.a('number');",
                   "});",
+                  "pm.test('Response carries the epochs the client must send back', function () {",
+                  "  pm.expect(data.authorityEpoch).to.be.a('number');",
+                  "  pm.expect(data.dataEpoch).to.be.a('number');",
+                  "});",
                   "pm.collectionVariables.set('operationsServerSequence', String(data.outcomes[0].serverSequence));",
                   ""
                 ]
@@ -12507,7 +12511,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/changes?after=0&limit=50",
+              "raw": "{{baseUrl}}/rest/v1/operations/events/{{eventId}}/changes?after=0&limit=50&dataEpoch=1",
               "host": ["{{baseUrl}}"],
               "path": ["rest", "v1", "operations", "events", "{{eventId}}", "changes"],
               "query": [
@@ -12520,6 +12524,11 @@
                   "key": "limit",
                   "value": "50",
                   "description": "Page size (max 500)"
+                },
+                {
+                  "key": "dataEpoch",
+                  "value": "1",
+                  "description": "Data epoch the client last saw; a lower value yields resetRequired and cursor 0"
                 }
               ]
             },
@@ -12548,6 +12557,11 @@
                   "  pm.expect(page.changes.map((c) => c.commandId)).to.include(pm.collectionVariables.get('operationsCommandId'));",
                   "  pm.expect(page.nextCursor).to.be.a('number');",
                   "  pm.expect(page.hasMore).to.be.a('boolean');",
+                  "});",
+                  "pm.test('Feed reports the data epoch and no reset for a current client', function () {",
+                  "  pm.expect(page.dataEpoch).to.be.a('number');",
+                  "  pm.expect(page.authorityEpoch).to.be.a('number');",
+                  "  pm.expect(page.resetRequired).to.eql(false);",
                   "});",
                   ""
                 ]
