@@ -52,6 +52,13 @@ export interface ReactionPickerProps {
   slide: boolean;
   /** When set, the viewer must sign in first; options are replaced by this message. */
   signInMessage?: { text: string; action: string } | undefined;
+  /**
+   * Opened by mouse dwell: non-modal (no backdrop, focus stays where it was) and dismissed by
+   * Escape, scrolling or a click elsewhere. The owner closes it after the pointer leaves.
+   */
+  hover?: boolean;
+  onHoverEnter?: (() => void) | undefined;
+  onHoverLeave?: (() => void) | undefined;
   onSelect: (key: ReactionKey) => void;
   onClose: () => void;
 }
@@ -64,6 +71,9 @@ export function ReactionPicker({
   labelFor,
   slide,
   signInMessage,
+  hover = false,
+  onHoverEnter,
+  onHoverLeave,
   onSelect,
   onClose,
 }: ReactionPickerProps) {
@@ -95,11 +105,30 @@ export function ReactionPicker({
   // is a silent no-op and keyboard users would stay on the opener.
   const positioned = position !== null;
   useEffect(() => {
-    if (!positioned || sliding || signInMessage) return;
+    if (!positioned || sliding || signInMessage || hover) return;
     ref.current
       ?.querySelector<HTMLButtonElement>('[data-active="true"]')
       ?.focus();
-  }, [positioned, sliding, signInMessage]);
+  }, [positioned, sliding, signInMessage, hover]);
+
+  // A hover-opened popup has no backdrop, so dismissal is wired on the document instead.
+  useEffect(() => {
+    if (!hover) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) onClose();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onClose, true);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onClose, true);
+    };
+  }, [hover, onClose]);
 
   // Slide to choose, release to send. While the opening finger is down, block page scroll.
   const choose = useCallback((x: number, y: number) => {
@@ -168,13 +197,17 @@ export function ReactionPicker({
 
   return createPortal(
     <>
-      <div
-        className="fixed inset-0 z-[70]"
-        onPointerDown={onClose}
-        aria-hidden="true"
-      />
+      {hover ? null : (
+        <div
+          className="fixed inset-0 z-[70]"
+          onPointerDown={onClose}
+          aria-hidden="true"
+        />
+      )}
       <div
         ref={ref}
+        onPointerEnter={onHoverEnter}
+        onPointerLeave={onHoverLeave}
         role={signInMessage ? 'dialog' : 'menu'}
         aria-label={title}
         onKeyDown={onKeyDown}

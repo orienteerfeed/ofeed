@@ -136,4 +136,40 @@ describe('ReactionPicker slide to choose', () => {
     expect(screen.getByRole('menu')).toBeTruthy();
     expect(touchMove()).toBe(false);
   });
+
+  describe('hover mode (opened by mouse dwell)', () => {
+    it('is non-modal: no backdrop and focus stays where it was', () => {
+      const outside = document.createElement('button');
+      document.body.appendChild(outside);
+      outside.focus();
+      const { onClose } = renderPicker({ hover: true });
+      expect(document.activeElement).toBe(outside);
+      expect(document.querySelector('.fixed.inset-0')).toBeNull();
+      expect(onClose).not.toHaveBeenCalled();
+      outside.remove();
+    });
+
+    it('closes on Escape, scroll and a pointer press elsewhere, not inside', () => {
+      const { onClose } = renderPicker({ hover: true });
+      fireEvent.pointerDown(screen.getByRole('menu'));
+      expect(onClose).not.toHaveBeenCalled();
+
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(onClose).toHaveBeenCalledTimes(1);
+      fireEvent.scroll(window);
+      expect(onClose).toHaveBeenCalledTimes(2);
+      fireEvent.pointerDown(document.body);
+      expect(onClose).toHaveBeenCalledTimes(3);
+    });
+
+    it('reports the pointer entering and leaving the popup', () => {
+      const onHoverEnter = vi.fn();
+      const onHoverLeave = vi.fn();
+      renderPicker({ hover: true, onHoverEnter, onHoverLeave });
+      fireEvent.pointerEnter(screen.getByRole('menu'));
+      fireEvent.pointerLeave(screen.getByRole('menu'));
+      expect(onHoverEnter).toHaveBeenCalledTimes(1);
+      expect(onHoverLeave).toHaveBeenCalledTimes(1);
+    });
+  });
 });

@@ -1337,23 +1337,27 @@ const CategoryResultsView = ({
                         <ResultCompetitorName
                           competitor={competitor}
                           fullNameOnMobile={roomyMobileNames}
+                          containerProps={reactions.nameProps(
+                            Number(competitor.id),
+                            classId
+                          )}
+                          trailing={
+                            <ReactionSummary
+                              competitorId={Number(competitor.id)}
+                              classId={classId}
+                            />
+                          }
                         />
-                        <div className="mt-0.5 flex min-w-0 items-center gap-2">
-                          <MobileClubName
-                            clubName={competitor.organisation}
-                            referenceText={
-                              roomyMobileNames ? '' : mobileClubWidthReference
-                            }
-                            onSelectClub={() =>
-                              onSelectClub(competitor.organisationId ?? null)
-                            }
-                            className="block min-w-0 truncate rounded-sm text-left text-xs font-normal text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
-                          />
-                          <ReactionSummary
-                            competitorId={Number(competitor.id)}
-                            classId={classId}
-                          />
-                        </div>
+                        <MobileClubName
+                          clubName={competitor.organisation}
+                          referenceText={
+                            roomyMobileNames ? '' : mobileClubWidthReference
+                          }
+                          onSelectClub={() =>
+                            onSelectClub(competitor.organisationId ?? null)
+                          }
+                          className="mt-0.5 block truncate rounded-sm text-left text-xs font-normal text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
+                        />
                       </div>
                     </TableCell>
                     <TableCell className="px-2 py-1 text-sm text-ink hidden lg:table-cell">

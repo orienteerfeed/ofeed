@@ -1,3 +1,4 @@
+import type { HTMLAttributes, ReactNode } from 'react';
 import {
   Popover,
   PopoverContent,
@@ -54,13 +55,19 @@ export function MobileCompetitorActions({
 export function ResultCompetitorName({
   competitor,
   fullNameOnMobile = false,
+  trailing,
+  containerProps,
 }: {
   competitor: ResultCompetitor;
   /** Full name instead of "Lastname F." on mobile (no radio columns). */
   fullNameOnMobile?: boolean;
+  /** Rendered inline right after the name (e.g. the reaction summary); must not add height. */
+  trailing?: ReactNode;
+  /** Extra handlers/attributes for the name line (e.g. hover intent). */
+  containerProps?: HTMLAttributes<HTMLDivElement>;
 }) {
   return (
-    <div className="flex min-w-0 items-center gap-1">
+    <div className="flex min-w-0 items-center gap-1" {...containerProps}>
       <MobileCompetitorActions
         competitor={competitor}
         fullName={fullNameOnMobile}
@@ -72,6 +79,7 @@ export function ResultCompetitorName({
       <span className="hidden min-w-0 sm:block">
         <CompetitorName competitor={competitor} />
       </span>
+      {trailing}
     </div>
   );
 }

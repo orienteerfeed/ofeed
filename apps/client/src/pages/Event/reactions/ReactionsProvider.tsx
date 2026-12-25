@@ -13,6 +13,10 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  useHoverIntent,
+  type HoverIntentHandlers,
+} from '@/hooks/useHoverIntent';
+import {
   useLongPress,
   type LongPressHandlers,
   type LongPressPoint,
@@ -34,6 +38,8 @@ import { useEventReactions } from './useEventReactions';
 import { resetReactionViewerKey } from './viewer-key';
 
 export const HIGHLIGHT_MS = 150;
+/** Grace period so the pointer can travel from the name to the popup (and back) without closing it. */
+export const HOVER_CLOSE_MS = 250;
 
 export interface RowSummary extends ReactionSummaryData {
   mine: ReactionKey | null;
@@ -46,6 +52,8 @@ interface OpenPicker {
   anchor: LongPressPoint;
   slide: boolean;
   opener: HTMLElement | null;
+  /** Opened by mouse dwell over the name: non-modal and closed by the pointer leaving. */
+  hover: boolean;
 }
 
 export interface ReactionsContextValue {
@@ -57,6 +65,8 @@ export interface ReactionsContextValue {
     competitorId: number,
     classId: number
   ) => LongPressHandlers & { 'data-reaction-row': number };
+  /** Mouse dwell over the competitor name opens the picker (desktop). */
+  nameProps: (competitorId: number, classId: number) => HoverIntentHandlers;
   openFromElement: (
     competitorId: number,
     classId: number,
@@ -69,6 +79,7 @@ const DISABLED: ReactionsContextValue = {
   canReact: false,
   summaryFor: () => ({ total: 0, top: [], mine: null, highlighted: false }),
   rowProps: () => ({}) as LongPressHandlers & { 'data-reaction-row': number },
+  nameProps: () => ({}) as HoverIntentHandlers,
   openFromElement: () => undefined,
 };
 
@@ -95,6 +106,12 @@ export function ReactionsProvider({
   );
   const [open, setOpen] = useState<OpenPicker | null>(null);
   const longPress = useLongPress();
+  const hoverIntent = useHoverIntent();
+  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // After a deliberate close the popup disappears from under a resting pointer, which then sits
+  // on another name. Browsers fire a synthetic pointerenter there, so hover intent stays off until
+  // the mouse really moves (or leaves).
+  const hoverSuppressed = useRef(false);
 
   const onBurst = useCallback(
     (bursts: Burst[]) => {
@@ -157,18 +174,39 @@ export function ReactionsProvider({
   // Read from a ref so focus is restored synchronously (a state updater must stay pure).
   const openRef = useRef(open);
   openRef.current = open;
+  const cancelHoverClose = useCallback(() => {
+    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
+    hoverCloseTimer.current = null;
+  }, []);
+  useEffect(() => cancelHoverClose, [cancelHoverClose]);
+
   const close = useCallback(() => {
+    cancelHoverClose();
     const opener = openRef.current?.opener;
     setOpen(null);
     opener?.focus();
-  }, []);
+  }, [cancelHoverClose]);
+
+  const closeDeliberately = useCallback(() => {
+    hoverSuppressed.current = true;
+    close();
+  }, [close]);
+
+  const scheduleHoverClose = useCallback(() => {
+    cancelHoverClose();
+    if (!openRef.current?.hover) return;
+    hoverCloseTimer.current = setTimeout(() => {
+      hoverCloseTimer.current = null;
+      if (openRef.current?.hover) close();
+    }, HOVER_CLOSE_MS);
+  }, [cancelHoverClose, close]);
 
   const choose = useCallback(
     async (key: ReactionKey) => {
       if (!open) return;
       const { competitorId } = open;
       const current = state.mine.get(competitorId) ?? null;
-      close();
+      closeDeliberately();
       try {
         await react(competitorId, current === key ? null : key);
       } catch {
@@ -178,7 +216,7 @@ export function ReactionsProvider({
         });
       }
     },
-    [open, state.mine, close, react, t]
+    [open, state.mine, closeDeliberately, react, t]
   );
 
   const summaryFor = useCallback(
@@ -203,6 +241,7 @@ export function ReactionsProvider({
               anchor: point,
               slide: true,
               opener: null,
+              hover: false,
             })
           )),
     }),
@@ -219,17 +258,64 @@ export function ReactionsProvider({
         anchor: { x: rect.left + rect.width / 2, y: rect.top },
         slide: false,
         opener: element,
+        hover: false,
       });
     },
     [canReact]
   );
 
+  const nameProps = useCallback<ReactionsContextValue['nameProps']>(
+    (competitorId, classId) => {
+      // Read-only after the window closed: no hover handlers.
+      if (!canReact) return {} as HoverIntentHandlers;
+      const intent = hoverIntent.bind((element, point) => {
+        if (openRef.current?.competitorId === competitorId) return;
+        cancelHoverClose();
+        setOpen({
+          competitorId,
+          classId,
+          anchor: { x: point.x, y: element.getBoundingClientRect().top },
+          slide: false,
+          opener: null,
+          hover: true,
+        });
+      });
+      return {
+        onPointerEnter: event => {
+          cancelHoverClose();
+          if (!hoverSuppressed.current) intent.onPointerEnter(event);
+        },
+        onPointerMove: event => {
+          if (!hoverSuppressed.current) return intent.onPointerMove(event);
+          // Genuine mouse movement lifts the suppression and starts a fresh dwell here.
+          if (event.movementX !== 0 || event.movementY !== 0) {
+            hoverSuppressed.current = false;
+            intent.onPointerEnter(event);
+          }
+        },
+        onPointerLeave: () => {
+          hoverSuppressed.current = false;
+          intent.onPointerLeave();
+          scheduleHoverClose();
+        },
+      };
+    },
+    [canReact, hoverIntent, cancelHoverClose, scheduleHoverClose]
+  );
+
   const value = useMemo<ReactionsContextValue>(
     () =>
       enabled
-        ? { enabled, canReact, summaryFor, rowProps, openFromElement }
+        ? {
+            enabled,
+            canReact,
+            summaryFor,
+            rowProps,
+            nameProps,
+            openFromElement,
+          }
         : DISABLED,
-    [enabled, canReact, summaryFor, rowProps, openFromElement]
+    [enabled, canReact, summaryFor, rowProps, nameProps, openFromElement]
   );
 
   const settings = state.settings;
@@ -253,6 +339,9 @@ export function ReactionsProvider({
           title={t('Pages.Event.Results.Reactions.PickerLabel')}
           labelFor={labelFor}
           slide={open.slide}
+          hover={open.hover}
+          onHoverEnter={cancelHoverClose}
+          onHoverLeave={scheduleHoverClose}
           signInMessage={
             needsSignIn
               ? {
@@ -262,7 +351,7 @@ export function ReactionsProvider({
               : undefined
           }
           onSelect={key => void choose(key)}
-          onClose={close}
+          onClose={closeDeliberately}
         />
       ) : null}
       <ReactionFlightLayer
