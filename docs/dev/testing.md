@@ -103,6 +103,30 @@ START_LIST_TEST_DATABASE_URL='mysql://test-user:test-password@127.0.0.1:13384/of
   pnpm --filter ./apps/server exec vitest run src/modules/start-list
 ```
 
+## Ownership, offline concurrency and upgrade tests (ADR 0034)
+
+`scripts/ci/run-db-integration-suites.sh` creates one disposable MariaDB
+database per real-database suite (ownership, offline operations, race office,
+punches, start lists, slots, payments, bank, promo codes, favorites,
+idempotency, class delete, organisation collation, live status, system radio,
+sessions), migrates it, runs the suite and drops the database. It refuses any
+host except `127.0.0.1`/`localhost`. Pass suite names to run a subset. Target
+shell: bash or zsh (macOS, Linux); on Windows 11 use WSL or Git Bash.
+
+```bash
+docker run -d --name ofeed-test-db -p 13380:3306 -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 mariadb:11.4
+TEST_DB_CONTAINER=ofeed-test-db TEST_DB_PORT=13380 scripts/ci/run-db-integration-suites.sh
+TEST_DB_CONTAINER=ofeed-test-db TEST_DB_PORT=13380 scripts/ci/test-migration-upgrade.sh
+```
+
+Without `TEST_DB_CONTAINER` the script uses a local `mariadb` or `mysql`
+client. `scripts/ci/test-migration-upgrade.sh` applies the migrations of
+`develop`, loads a populated legacy fixture
+(`scripts/ci/fixtures/pre-ownership-seed.sql`), applies the new migrations and
+checks preservation, the owner backfill, review rows, duplicate-owner demotion,
+unchanged checksums of applied migrations and schema drift. Both scripts run in
+`.github/workflows/verify-mariadb-migrations.yaml` on MariaDB 11.4 and latest.
+
 ## Race office integration tests
 
 Opt-in like the punch suite: a disposable local MariaDB named
