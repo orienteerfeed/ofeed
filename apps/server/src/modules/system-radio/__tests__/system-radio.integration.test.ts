@@ -81,6 +81,7 @@ describe.skipIf(!url)('system radios on disposable MariaDB', () => {
           date: new Date(),
           timezone: 'UTC',
           createdById: owner.id,
+          members: { create: { userId: owner.id, roles: { create: { role: 'OWNER' } } } },
           sportId: sport.id,
           currencyId: currency.id,
         },

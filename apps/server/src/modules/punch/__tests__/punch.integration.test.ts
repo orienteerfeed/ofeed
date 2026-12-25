@@ -92,6 +92,7 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
         name: 'Punch test',
         date: at(0),
         createdById: userId,
+        members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
         sportId,
         currencyId,
         defaultStartMode: 'FreeStart',
@@ -601,7 +602,14 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
 
   it('does not consume pending observations for the same card in another event', async () => {
     const other = await client.event.create({
-      data: { name: 'Other event', date: at(0), createdById: userId, sportId, currencyId },
+      data: {
+        name: 'Other event',
+        date: at(0),
+        createdById: userId,
+        members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
+        sportId,
+        currencyId,
+      },
     });
     try {
       const input = batch();

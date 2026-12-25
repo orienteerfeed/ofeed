@@ -73,6 +73,7 @@ describe.skipIf(!settings.url)('promo codes on disposable MariaDB', () => {
           sportId,
           currencyId,
           createdById: userId,
+          members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
           entriesOpenAt: new Date('2020-01-01'),
           defaultStartMode: 'FreeStart',
         },
@@ -91,6 +92,7 @@ describe.skipIf(!settings.url)('promo codes on disposable MariaDB', () => {
   afterEach(async () => {
     if (eventId) {
       await client.entry.deleteMany({ where: { eventId } });
+      await client.class.deleteMany({ where: { eventId } });
       await client.event.delete({ where: { id: eventId } });
     }
     await client.user.delete({ where: { id: userId } });

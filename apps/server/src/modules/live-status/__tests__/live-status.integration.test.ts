@@ -48,6 +48,7 @@ describe.skipIf(!url)('live status on disposable MariaDB', () => {
         name: 'Telemetry test',
         date: new Date(),
         createdById: user.id,
+        members: { create: { userId: user.id, roles: { create: { role: 'OWNER' } } } },
         sportId: sport.id,
         currencyId: currency.id,
       },

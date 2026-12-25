@@ -181,6 +181,8 @@ async function apply(
   });
   if (!event) throw new NotFoundError(`Event ${eventId} does not exist.`);
 
+  // A repeated registration is the clearer mistake, so it is reported before a taken card.
+  if (input.entries.length > 0) await assertNotEntered(tx, eventId, input.entries);
   await assertCards(tx, input);
   // Changes first: a class change must not lose its place to an entry of the same customer.
   const items: OrderItem[] = [];
@@ -263,7 +265,6 @@ async function enter(
   now: Date,
 ) {
   const { tx } = transaction;
-  await assertNotEntered(tx, eventId, entries);
   // The entry window, places, ages and start times hold as for online entries.
   const { event, pricedItems } = await priceCurrentEntryOrder(tx, eventId, { items: entries }, now);
   await applyRegisteredLicenses(tx, pricedItems, now);

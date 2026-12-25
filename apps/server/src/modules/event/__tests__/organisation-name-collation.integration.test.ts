@@ -39,6 +39,7 @@ describe.skipIf(!url)('organisation name collation on MariaDB', () => {
               sportId: sport.id,
               currencyId: currency.id,
               createdById: user.id,
+              members: { create: { userId: user.id, roles: { create: { role: 'OWNER' } } } },
               name: 'Synthetic organisation fixture',
               date: new Date(),
             },

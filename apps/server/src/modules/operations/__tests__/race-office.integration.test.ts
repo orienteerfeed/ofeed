@@ -73,6 +73,7 @@ describe.skipIf(!settings.url)('race office desk on disposable MariaDB', () => {
           sportId,
           currencyId,
           createdById: userId,
+          members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
           dataSource: 'OFEED',
           defaultStartMode: 'StartList',
           entriesOpenAt: new Date('2026-01-01T00:00:00Z'),
@@ -302,7 +303,7 @@ describe.skipIf(!settings.url)('race office desk on disposable MariaDB', () => {
     await submit('payment.record', entryId, { ...money, amountMinor: 35_000 });
     await setEventCashdeskRefundLimit(client, auth, { eventId, refundLimitMinor: 20_050 });
     // From here the user is a cash desk operator instead of the owner.
-    await client.event.update({ where: { id: eventId }, data: { createdById: null } });
+    await client.eventMember.deleteMany({ where: { eventId, userId } });
     await client.eventMember.create({
       data: { eventId, userId, roles: { create: { role: 'CASHDESK_OPERATOR' } } },
     });

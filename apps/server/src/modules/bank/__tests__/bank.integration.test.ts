@@ -42,6 +42,7 @@ describe.skipIf(!settings.url)('bank import on disposable MariaDB', () => {
         firstname: 'Test',
         lastname: 'Organizer',
         password: 'not-a-real-credential',
+        active: true,
       },
     });
     userId = user.id;
@@ -57,6 +58,7 @@ describe.skipIf(!settings.url)('bank import on disposable MariaDB', () => {
           name: 'Bank import fixture',
           date: new Date('2026-10-25T09:00:00Z'),
           createdById: userId,
+          members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
           sportId,
           currencyId: currency.id,
           defaultStartMode: 'FreeStart',

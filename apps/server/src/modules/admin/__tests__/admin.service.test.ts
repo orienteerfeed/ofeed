@@ -1,4 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+const settled = vi.hoisted(() => ({ calls: [] as unknown[] }));
+vi.mock('../../user/account-event-ownership.js', () => ({
+  settleAccountEvents: vi.fn(async (_tx: unknown, params: unknown) => {
+    settled.calls.push(params);
+    return { deleted: [], vacated: [] };
+  }),
+}));
 
 import {
   __adminServiceInternals,
@@ -20,8 +28,8 @@ const EVENTS = [
     published: true,
     ranking: true,
     createdAt: new Date('2026-03-06T08:00:00.000Z'),
-    authorId: 1,
-    author: { firstname: 'Ada', lastname: 'Admin' },
+    createdById: 1,
+    createdBy: { firstname: 'Ada', lastname: 'Admin' },
   },
   {
     id: 'evt-2',
@@ -32,8 +40,8 @@ const EVENTS = [
     published: false,
     ranking: true,
     createdAt: new Date('2026-02-03T08:00:00.000Z'),
-    authorId: 2,
-    author: { firstname: 'Uma', lastname: 'User' },
+    createdById: 2,
+    createdBy: { firstname: 'Uma', lastname: 'User' },
   },
   {
     id: 'evt-3',
@@ -44,8 +52,8 @@ const EVENTS = [
     published: false,
     ranking: false,
     createdAt: new Date('2025-12-15T08:00:00.000Z'),
-    authorId: null,
-    author: null,
+    createdById: null,
+    createdBy: null,
   },
 ];
 
@@ -117,11 +125,11 @@ function createPrismaMock() {
           published?: boolean;
           ranking?: boolean;
           date?: { gte: Date };
-          authorId?: number;
+          createdById?: number;
         };
       } = {}) => {
-        if (where?.authorId !== undefined) {
-          return EVENTS.filter((event) => event.authorId === where.authorId).length;
+        if (where?.createdById !== undefined) {
+          return EVENTS.filter((event) => event.createdById === where.createdById).length;
         }
         if (where?.published) return 1;
         if (where?.ranking) return 2;
@@ -133,19 +141,19 @@ function createPrismaMock() {
         skip,
         take,
       }: {
-        where?: { createdAt?: { gte: Date }; authorId?: number };
+        where?: { createdAt?: { gte: Date }; createdById?: number };
         skip?: number;
         take?: number;
       }) => {
         if (where?.createdAt?.gte) {
-          return EVENTS.filter((event) => event.createdAt >= where.createdAt!.gte).map(
-            (event) => ({ createdAt: event.createdAt }),
-          );
+          return EVENTS.filter((event) => event.createdAt >= where.createdAt!.gte).map((event) => ({
+            createdAt: event.createdAt,
+          }));
         }
 
         const filtered =
-          where?.authorId !== undefined
-            ? EVENTS.filter((event) => event.authorId === where.authorId)
+          where?.createdById !== undefined
+            ? EVENTS.filter((event) => event.createdById === where.createdById)
             : EVENTS;
 
         const offset = skip ?? 0;
@@ -522,7 +530,8 @@ describe('admin service', () => {
     expect(state.deletedUserIds).toEqual([2]);
     expect(state.users.find((user) => user.id === 2)).toBeUndefined();
     expect(state.deletedProtocolWhere).toEqual([{ authorId: 2 }]);
-    expect(state.updatedEventWhere).toEqual([{ authorId: 2 }]);
+    // Ownership is settled by current OWNER membership, never by historical authorship.
+    expect(settled.calls).toEqual([{ userId: 2, actorId: 1, deleteEvents: false }]);
     expect(state.deletedPasswordResetTokenWhere).toEqual([{ userId: 2 }]);
     expect(state.deletedOauthClientWhere).toEqual([{ id: { in: ['client-1'] } }]);
   });

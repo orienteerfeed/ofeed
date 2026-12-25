@@ -71,6 +71,7 @@ describe.skipIf(!settings.url)('start list revisions on disposable MariaDB', () 
           sportId,
           currencyId,
           createdById: userId,
+          members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
           dataSource: 'OFEED',
           defaultStartMode: 'StartList',
         },

@@ -46,6 +46,7 @@ describe.skipIf(!databaseUrl)('create idempotency on disposable MariaDB', () => 
         name: 'Idempotency fixture',
         date: new Date(),
         createdById: userId,
+        members: { create: { userId: userId, roles: { create: { role: 'OWNER' } } } },
         sportId,
       },
     });
