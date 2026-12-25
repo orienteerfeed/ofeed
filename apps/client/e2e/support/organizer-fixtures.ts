@@ -32,7 +32,7 @@ export const organizerEvent = {
   currency: 'CZK',
   relay: false,
   published: true,
-  authorId: 1,
+  createdById: 1,
   classes: [{ id: 1, name: 'D20' }],
   eventPassword: null,
   meosEventBindings: [],
@@ -276,7 +276,14 @@ export const eventOverview = {
 };
 
 export const organizerGraphql = {
-  GetEventAuthUsers: { event: { authorId: 1 } },
+  MyEventAccess: {
+    myEventAccess: {
+      eventId: EVENT_ID,
+      organizationId: null,
+      roles: ['OWNER'],
+      permissions: ['event.read'],
+    },
+  },
   Event: { event: organizerEvent },
   EventOverview: { eventOverview },
   EntryOrdersByEvent: { entryOrdersByEvent: entryOrders },

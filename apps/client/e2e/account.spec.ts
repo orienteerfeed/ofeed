@@ -128,7 +128,6 @@ const signedIn: MockApiOptions = {
     CurrentUserRegistrations: {
       currentUserRegistrations: { orisLinked: false, registrations: [] },
     },
-    GetEventAuthUsers: { event: { authorId: 999 } },
   },
   rest: { '/my-events': { body: { results: { data: myEvents } } } },
 };

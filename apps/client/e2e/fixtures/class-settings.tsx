@@ -34,7 +34,7 @@ const event = {
   id: 'fixture',
   slug: null,
   name: 'Test event',
-  authorId: 1,
+  createdById: 1,
   featuredImage: null,
   organizer: 'Test club',
   location: 'Test town',
@@ -92,9 +92,18 @@ const client = new ApolloClient({
           data:
             operation.operationName === 'Event'
               ? { event }
-              : operation.operationName === 'EventClassesSettings'
-                ? { eventClasses: classes }
-                : {},
+              : operation.operationName === 'MyEventAccess'
+                ? {
+                    myEventAccess: {
+                      eventId: 'fixture',
+                      organizationId: null,
+                      roles: ['OWNER'],
+                      permissions: ['event.read'],
+                    },
+                  }
+                : operation.operationName === 'EventClassesSettings'
+                  ? { eventClasses: classes }
+                  : {},
         });
         observer.complete();
       })

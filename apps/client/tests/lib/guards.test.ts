@@ -142,7 +142,7 @@ describe.each([
     expect(query).toHaveBeenCalledWith(
       expect.objectContaining({
         variables: { eventId: 'e1' },
-        fetchPolicy: 'network-only',
+        fetchPolicy: 'cache-first',
       })
     );
   });

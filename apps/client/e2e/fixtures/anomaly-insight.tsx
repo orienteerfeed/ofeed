@@ -132,7 +132,7 @@ const event = {
   defaultStartMode: 'StartList',
   relay: false,
   published: false,
-  authorId: 7,
+  createdById: 7,
   classes: [],
   user: null,
   statusSummary: null,
@@ -166,8 +166,8 @@ const client = new ApolloClient({
                 myEventAccess: {
                   eventId: 'fixture',
                   organizationId: null,
-                  roles: [],
-                  permissions: [],
+                  roles: ['OWNER'],
+                  permissions: ['event.read'],
                 },
               },
             });

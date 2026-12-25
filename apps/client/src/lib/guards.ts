@@ -116,7 +116,9 @@ async function hasEventPermissions(eventId: string): Promise<boolean> {
     const result = await apolloClient.query<MyEventAccessData>({
       query: MY_EVENT_ACCESS,
       variables: { eventId },
-      fetchPolicy: 'network-only',
+      // Guards run again on every search-param change: reuse the cache, the
+      // access hooks refresh it and the server decides every operation.
+      fetchPolicy: 'cache-first',
     });
     return (result.data?.myEventAccess.permissions.length ?? 0) > 0;
   } catch (error: unknown) {

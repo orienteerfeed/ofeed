@@ -10,9 +10,7 @@ test.describe('App shell', () => {
     await page.goto('/about');
     const header = page.locator('header[data-navbar]');
     await expect(header.getByText('OFEED')).toBeVisible();
-    await expect(
-      header.getByRole('link', { name: 'Přihlásit' })
-    ).toBeVisible();
+    await expect(header.getByRole('link', { name: 'Přihlásit' })).toBeVisible();
     await expect(page.locator('[data-bottom-nav]')).toBeHidden();
   });
 
