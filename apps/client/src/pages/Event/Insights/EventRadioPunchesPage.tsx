@@ -177,7 +177,13 @@ export function EventRadioPunchesPage() {
             {label('UnmatchedOnly')}
           </label>
           {device && (
-            <Button variant="outline" onClick={() => setDevice(undefined)}>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setDevice(undefined);
+                setBeforeId(undefined);
+              }}
+            >
               {label('ClearDevice', { name: device.name })}
             </Button>
           )}
