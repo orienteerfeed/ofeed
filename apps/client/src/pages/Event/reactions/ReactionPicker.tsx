@@ -91,12 +91,15 @@ export function ReactionPicker({
     );
   }, [anchor, options.length, signInMessage]);
 
+  // Focus only once the popup is positioned: while it is still `visibility: hidden`, focus()
+  // is a silent no-op and keyboard users would stay on the opener.
+  const positioned = position !== null;
   useEffect(() => {
-    if (sliding || signInMessage) return;
+    if (!positioned || sliding || signInMessage) return;
     ref.current
       ?.querySelector<HTMLButtonElement>('[data-active="true"]')
       ?.focus();
-  }, [sliding, signInMessage]);
+  }, [positioned, sliding, signInMessage]);
 
   // Slide to choose, release to send. While the opening finger is down, block page scroll.
   const choose = useCallback((x: number, y: number) => {

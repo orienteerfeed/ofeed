@@ -30,7 +30,8 @@ export function ReactionSummary({
 
   const content = hasReactions ? (
     <>
-      <span className="flex items-center" aria-hidden="true">
+      {/* -my-0.5: the 16px images must not make the club line taller than its text (row height). */}
+      <span className="-my-0.5 flex items-center" aria-hidden="true">
         {summary.top.map((key, index) => (
           <img
             key={key}
