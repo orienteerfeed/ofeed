@@ -52,6 +52,11 @@ subscription for punches, and a retention policy for the punch ledger.
   a competitor before it has polled the punch.
 - MeOS accepts a changed name only if at least two name parts still match. Otherwise it creates a
   second competitor when "Allow entry" is on, or rejects the entry when it is off. Keep it off.
+- A numeric competitor `externalId` is taken to be the MeOS ID, which holds when a MeOS event is
+  loaded only through MOP (the supported setup). With an ID from another source (IOF XML upload,
+  API client), later changes omit club and card, so MeOS may fail to match the competitor.
+- MeOS adds a new competitor only with "Allow entry" enabled for the category and a card number. A
+  rejected entry is not requested again, and OFeed is not told.
 - A removed SI card, bib, club or start time cannot be expressed and stays in MeOS.
 - A reset from `Active` to unknown in MeOS does not reach OFeed.
 - A changelog row committed after a poll has already passed its ID is never delivered.
