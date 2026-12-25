@@ -92,3 +92,5 @@ superseding an old design, link both records and explain the changed behavior.
 - [Class deletion](class-deletion.md): delete one category and its dependent competition data.
 
 - [Entry price adjustment](entry-price-adjustment.md): owner/admin signed order price correction for on-site orders.
+
+- [Spectator reactions](spectator-reactions.md): eight reactions on result rows with live counts, organizer controls and a 7-day retention window (ADR 0035).

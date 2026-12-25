@@ -62,6 +62,11 @@ vi.mock('@/pages/Event/Settings/EventCashdeskCard', () => ({
     <p>cashdesk-card:{String(canUpdate)}</p>
   ),
 }));
+vi.mock('@/pages/Event/Settings/EventReactionSettingsCard', () => ({
+  EventReactionSettingsCard: ({ canUpdate }: { canUpdate: boolean }) => (
+    <p>reactions-card:{String(canUpdate)}</p>
+  ),
+}));
 vi.mock('@/pages/Event/Settings/EventTimingPrecisionCard', () => ({
   EventTimingPrecisionCard: ({ canUpdate }: { canUpdate: boolean }) => (
     <p>timing-tab:{String(canUpdate)}</p>

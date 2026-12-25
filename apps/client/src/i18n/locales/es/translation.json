@@ -1826,6 +1826,22 @@
             "CodesRepeated": "El mismo control aparece dos veces seguidas: {{codes}}.",
             "TooManyControls": "El recorrido tiene demasiados controles."
           }
+        },
+        "Reactions": {
+          "Title": "Reacciones de los espectadores",
+          "Description": "Permite a los espectadores reaccionar a las filas de resultados. Solo se muestran totales, nunca quién reaccionó.",
+          "Enabled": "Activar reacciones",
+          "EnabledHint": "Se muestran en los resultados públicos de este evento.",
+          "NegativePolicy": "Reacciones negativas",
+          "PolicyAllow": "Permitir en todas las categorías",
+          "PolicyYouth": "Solo positivas en categorías juveniles (por defecto)",
+          "PolicyAll": "Solo positivas en todas las categorías",
+          "NegativeHint": "«Solo positivas» oculta bomba, caca, «no ver el mal» y «no me gusta».",
+          "RequireSignIn": "Exigir inicio de sesión para reaccionar",
+          "RequireSignInHint": "De lo contrario, los espectadores anónimos pueden reaccionar, con límite de frecuencia.",
+          "Retention": "Las reacciones siguen abiertas hasta 7 días después del evento; luego se eliminan los registros individuales y se conservan los totales.",
+          "Save": "Guardar",
+          "Saved": "Ajustes de reacciones guardados"
         }
       },
       "Detail": {
@@ -1947,6 +1963,24 @@
           "Title": "Resultados",
           "PrintedAt": "Impreso {{date}}",
           "Source": "Resultados en línea: {{url}}"
+        },
+        "Reactions": {
+          "Names": {
+            "like": "Me gusta",
+            "heart": "Corazón",
+            "fire": "Fuego",
+            "rocket": "Cohete",
+            "bomb": "Bomba",
+            "poop": "Caca",
+            "seeNoEvil": "No ver el mal",
+            "dislike": "No me gusta"
+          },
+          "React": "Reaccionar",
+          "PickerLabel": "Elige una reacción",
+          "SummaryAria": "Reacciones: {{count}}. Abrir selector de reacciones",
+          "SignInRequired": "Inicia sesión para reaccionar.",
+          "SignIn": "Iniciar sesión",
+          "Failed": "No se pudo guardar la reacción"
         }
       },
       "Splits": {

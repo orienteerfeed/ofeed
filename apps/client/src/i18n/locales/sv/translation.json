@@ -1826,6 +1826,22 @@
             "CodesRepeated": "Samma kontroll står två gånger i rad: {{codes}}.",
             "TooManyControls": "Banan har för många kontroller."
           }
+        },
+        "Reactions": {
+          "Title": "Åskådarreaktioner",
+          "Description": "Låt åskådare reagera på resultatrader. Endast summor visas, aldrig vem som reagerade.",
+          "Enabled": "Aktivera reaktioner",
+          "EnabledHint": "Visas i de publika resultaten för denna tävling.",
+          "NegativePolicy": "Negativa reaktioner",
+          "PolicyAllow": "Tillåt i alla klasser",
+          "PolicyYouth": "Endast positiva i ungdomsklasser (standard)",
+          "PolicyAll": "Endast positiva i alla klasser",
+          "NegativeHint": "”Endast positiva” döljer bomb, bajs, ”se inget ont” och ogillar.",
+          "RequireSignIn": "Kräv inloggning för att reagera",
+          "RequireSignInHint": "Annars kan anonyma åskådare reagera, med hastighetsbegränsning.",
+          "Retention": "Reaktioner är öppna till 7 dagar efter tävlingen; därefter raderas individuella poster och summorna behålls.",
+          "Save": "Spara",
+          "Saved": "Reaktionsinställningar sparade"
         }
       },
       "Detail": {
@@ -1947,6 +1963,24 @@
           "Title": "Resultat",
           "PrintedAt": "Utskrivet {{date}}",
           "Source": "Resultat online: {{url}}"
+        },
+        "Reactions": {
+          "Names": {
+            "like": "Gillar",
+            "heart": "Hjärta",
+            "fire": "Eld",
+            "rocket": "Raket",
+            "bomb": "Bomb",
+            "poop": "Bajs",
+            "seeNoEvil": "Se inget ont",
+            "dislike": "Ogillar"
+          },
+          "React": "Reagera",
+          "PickerLabel": "Välj en reaktion",
+          "SummaryAria": "Reaktioner: {{count}}. Öppna reaktionsväljaren",
+          "SignInRequired": "Logga in för att reagera.",
+          "SignIn": "Logga in",
+          "Failed": "Reaktionen kunde inte sparas"
         }
       },
       "Splits": {

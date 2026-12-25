@@ -310,6 +310,50 @@ model CompetitorFavorite {
   @@index([competitorId], map: "CompetitorFavorite_competitor_idx")
 }
 
+enum ReactionNegativePolicy {
+  ALLOW
+  YOUTH_POSITIVE_ONLY
+  POSITIVE_ONLY
+}
+
+enum ReactionType {
+  like
+  heart
+  fire
+  rocket
+  bomb
+  poop
+  seeNoEvil
+  dislike
+}
+
+// Per-viewer de-duplication record (ADR 0035). Pseudonymous key only (hashed
+// device key or user id); no IP, user agent or fingerprint. Deleted by the
+// reactions cleanup worker once the event reaction window has closed.
+model CompetitorReaction {
+  viewerKey    String       @db.VarChar(80)
+  competitorId Int          @db.UnsignedInt
+  competitor   Competitor   @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  eventId      String
+  event        Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  reaction     ReactionType
+  updatedAt    DateTime     @default(now()) @updatedAt @db.DateTime(3)
+
+  @@id([viewerKey, competitorId])
+  @@index([eventId], map: "CompetitorReaction_event_idx")
+  @@index([competitorId], map: "CompetitorReaction_competitor_idx")
+}
+
+// Aggregate counts, kept as long as the event results.
+model CompetitorReactionCount {
+  competitorId Int          @db.UnsignedInt
+  competitor   Competitor   @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  reaction     ReactionType
+  count        Int          @default(0) @db.UnsignedInt
+
+  @@id([competitorId, reaction])
+}
+
 model UserCard {
   id         Int          @id @default(autoincrement()) @db.UnsignedInt
   userId     Int          @db.UnsignedInt
@@ -350,6 +394,9 @@ model Event {
   courseDefinitionSource       String?                        @db.VarChar(72)
   courseDefinitionRevision     Int                            @default(0)
   settlementEnabled            Boolean                        @default(false)
+  reactionsEnabled             Boolean                        @default(true)
+  reactionsNegativePolicy      ReactionNegativePolicy         @default(YOUTH_POSITIVE_ONLY)
+  reactionsRequireSignIn       Boolean                        @default(false)
   organizerDetails             Json?
   yarocSettings                Json?
   liveDevices                  LiveDevice[]
@@ -414,6 +461,7 @@ model Event {
   createdAt                    DateTime                       @default(now())
   updatedAt                    DateTime                       @updatedAt
   classes                      Class[]
+  competitorReactions          CompetitorReaction[]
   protocols                    Protocol[]
   eventPasswords               EventPassword[]
   notifications                UserNotification[]
@@ -1082,36 +1130,38 @@ model StartSlotVacancy {
 }
 
 model Competitor {
-  id                    Int                  @id @default(autoincrement()) @db.UnsignedInt
-  class                 Class                @relation(fields: [classId], references: [id])
-  classId               Int                  @db.UnsignedInt
+  id                    Int                       @id @default(autoincrement()) @db.UnsignedInt
+  class                 Class                     @relation(fields: [classId], references: [id])
+  classId               Int                       @db.UnsignedInt
   firstname             String
   lastname              String
   bibNumber             Int?
-  nationality           String?              @db.Char(3)
-  registration          String               @db.VarChar(10)
-  license               String?              @db.Char(1)
-  rankingPoints         Int?                 @db.UnsignedInt
-  rankingReferenceValue Int?                 @db.UnsignedInt
-  organisationId        Int?                 @db.UnsignedInt
-  organisation          Organisation?        @relation(fields: [organisationId], references: [id], onDelete: SetNull)
-  card                  Int?                 @db.UnsignedInt
+  nationality           String?                   @db.Char(3)
+  registration          String                    @db.VarChar(10)
+  license               String?                   @db.Char(1)
+  rankingPoints         Int?                      @db.UnsignedInt
+  rankingReferenceValue Int?                      @db.UnsignedInt
+  organisationId        Int?                      @db.UnsignedInt
+  organisation          Organisation?             @relation(fields: [organisationId], references: [id], onDelete: SetNull)
+  card                  Int?                      @db.UnsignedInt
   startTime             DateTime?
   finishTime            DateTime?
   time                  Int?
-  team                  Team?                @relation(fields: [teamId], references: [id])
-  teamId                Int?                 @db.UnsignedInt
-  leg                   Int?                 @db.UnsignedInt
-  status                ResultStatus         @default(Inactive)
-  lateStart             Boolean              @default(false)
+  team                  Team?                     @relation(fields: [teamId], references: [id])
+  teamId                Int?                      @db.UnsignedInt
+  leg                   Int?                      @db.UnsignedInt
+  status                ResultStatus              @default(Inactive)
+  lateStart             Boolean                   @default(false)
   note                  String?
-  updatedAt             DateTime             @default(now()) @updatedAt
+  updatedAt             DateTime                  @default(now()) @updatedAt
   externalId            String?
   protocols             Protocol[]
   punches               Punch[]
   splits                Split[]
   entryItems            EntryItem[]
   favorites             CompetitorFavorite[]
+  reactions             CompetitorReaction[]
+  reactionCounts        CompetitorReactionCount[]
   notifications         UserNotification[]
 
   @@unique([classId, externalId], map: "Competitor_class_external_uq")
@@ -2017,13 +2067,13 @@ model EventMember {
 }
 
 model EventMemberRole {
-  id       String         @id @default(cuid())
-  member   EventMember    @relation(fields: [memberId], references: [id], onDelete: Cascade)
-  memberId String
-  role     EventStaffRole
+  id           String         @id @default(cuid())
+  member       EventMember    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  memberId     String
+  role         EventStaffRole
   // Set to the event id only for the OWNER role. The unique index makes a
   // second owner (and so a racing transfer) physically impossible (ADR 0034).
-  ownerEventId String? @unique
+  ownerEventId String?        @unique
 
   @@unique([memberId, role])
   @@index([role])
@@ -2273,10 +2323,10 @@ model CashdeskSession {
 // backfill (creator deleted, anonymized or missing). Nothing is assigned to a
 // guessed account; platform admins resolve these rows (ADR 0034).
 model EventOwnershipReview {
-  eventId     String   @id
-  createdById Int?     @db.UnsignedInt
-  reason      String   @db.VarChar(32)
-  createdAt   DateTime @default(now())
+  eventId     String    @id
+  createdById Int?      @db.UnsignedInt
+  reason      String    @db.VarChar(32)
+  createdAt   DateTime  @default(now())
   resolvedAt  DateTime?
 
   @@index([resolvedAt])

@@ -18,6 +18,7 @@ import { EventCashdeskCard } from './EventCashdeskCard';
 import { DataSourceSettingsTab } from './DataSourceSettingsTab';
 import { EventIntegrationsTab } from './EventIntegrationsTab';
 import { EventStaffSettingsTab } from './EventStaffSettingsTab';
+import { EventReactionSettingsCard } from './EventReactionSettingsCard';
 import { EventTimingPrecisionCard } from './EventTimingPrecisionCard';
 import { ExternalSyncTab } from './ExternalSyncTab';
 import { EventVisibilityCard } from './EventVisibilityCard';
@@ -205,18 +206,23 @@ export const EventSettingsPage = () => {
     switch (id) {
       case 'general':
         return (
-          <GeneralSettingsTab
-            key="general"
-            t={t}
-            eventId={eventId}
-            event={event}
-            initialData={initialData}
-            password={password}
-            expiresAt={expiresAt}
-            onPasswordUpdate={setPassword}
-            onEventDataDeleted={handleEventDataDeleted}
-            refetch={refetch}
-          />
+          <div key="general" className="space-y-6">
+            <GeneralSettingsTab
+              t={t}
+              eventId={eventId}
+              event={event}
+              initialData={initialData}
+              password={password}
+              expiresAt={expiresAt}
+              onPasswordUpdate={setPassword}
+              onEventDataDeleted={handleEventDataDeleted}
+              refetch={refetch}
+            />
+            <EventReactionSettingsCard
+              eventId={eventId}
+              canUpdate={access.can('event.update')}
+            />
+          </div>
         );
       case 'source':
         return (

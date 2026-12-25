@@ -62,3 +62,4 @@ inventing approvers. Link replacement records in both directions.
 - [0033](0033-network-receipt-printers.md): proposed receipts on Epson network printers with ePOS-Print directly from the page; no server relay, port 9100 left to `ofeed-desk`.
 - [0018](0018-feedback-via-discord-webhook.md): proposed anonymous feedback delivery through a Discord webhook with Turnstile, and a roadmap from GitHub milestones.
 - [0034](0034-single-event-ownership-and-offline-fencing.md): accepted; the `OWNER` membership is the only ownership source (`authorId` becomes `createdById`), offline commands run under the event lock and are fenced by authority and data epochs.
+- [0035](0035-spectator-reactions-aggregates-and-pseudonymous-viewers.md): proposed spectator reactions as aggregate counters plus a pseudonymous per-viewer row deleted after the event window, with batched live count broadcasts.

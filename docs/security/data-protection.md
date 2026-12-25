@@ -147,3 +147,32 @@ the operator must confirm the legal basis for the transfer to the United States
 and any processing agreement. See
 [feedback and roadmap](../specs/feedback-and-roadmap.md) and
 [ADR 0018](../architecture/adr/0018-feedback-via-discord-webhook.md).
+
+## Spectator reactions
+
+Reactions on result rows are attached to named athletes, including minors, so
+only aggregates are exposed: counts per competitor and reaction type. No API
+returns who reacted (GDPR Art. 5(1)(c) data minimisation).
+
+Per-viewer records exist only to enforce one reaction per viewer: pseudonymous
+viewer key (`u:<userId>` or the SHA-256 of a random UUID generated on the
+device), competitor, event, reaction and timestamp. No IP address, user agent
+or fingerprint is stored, and the viewer key is not logged. Rate-limit state is
+in memory with a window of one minute and is never written to the reaction
+tables.
+
+Retention (Art. 5(1)(e)): reactions are open until the end of the event's local
+day plus 7 days. A daily worker then deletes all per-viewer records of the
+event; aggregates are kept as long as the event results.
+
+Browser storage: the device key is kept in `localStorage` under
+`ofeed-reaction-viewer`. It is strictly necessary for the feature the viewer
+requests (ePrivacy Art. 5(3) exemption, no consent banner), separate from the
+session `ofeed-device` id, and reset on sign-out or when storage is cleared.
+Open item: the app has no public privacy notice page yet; this key must be
+listed there when it exists.
+
+Negative reactions can be hurtful, so organizers control a negative policy per
+event; the default hides them in youth classes. See
+[spectator reactions](../specs/spectator-reactions.md) and
+[ADR 0035](../architecture/adr/0035-spectator-reactions-aggregates-and-pseudonymous-viewers.md).

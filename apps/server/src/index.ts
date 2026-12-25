@@ -20,6 +20,7 @@ import { startBankPushDelivery } from './modules/bank/bank-push-delivery.js';
 import { createExpoPushSender } from './modules/bank/expo-push.js';
 import { startEventIntegrationWorker } from './modules/event-integration/event-integration.worker.js';
 import { uploadToOResults } from './modules/event-integration/oresults.client.js';
+import { startReactionsCleanup } from './modules/reactions/reactions-cleanup.js';
 import { startRegistrationRefresh } from './modules/registration/registration-refresh.js';
 
 import app from './app.js';
@@ -65,6 +66,9 @@ const stopBankPushDelivery = startBankPushDelivery(
   createExpoPushSender(env.EXPO_ACCESS_TOKEN || undefined),
   (error) => logger.error('Bank push delivery failed', { error }),
 );
+const stopReactionsCleanup = startReactionsCleanup(prisma, (error) =>
+  logger.error('Reactions cleanup failed', { error }),
+);
 const stopRegistrationRefresh = startRegistrationRefresh(prisma, (error) =>
   logger.error('Registration refresh failed', { error }),
 );
@@ -85,6 +89,7 @@ const gracefulShutdown = createGracefulShutdown({
     await stopIdempotencyCleanup();
     await stopBankSyncLogCleanup();
     await stopBankPushDelivery();
+    await stopReactionsCleanup();
     await stopRegistrationRefresh();
     await stopEventIntegrations();
     await disposeGraphQLWebSocket();

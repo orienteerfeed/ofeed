@@ -511,6 +511,24 @@
           "Title": "Résultats",
           "PrintedAt": "Imprimé le {{date}}",
           "Source": "Résultats en ligne : {{url}}"
+        },
+        "Reactions": {
+          "Names": {
+            "like": "J’aime",
+            "heart": "Cœur",
+            "fire": "Feu",
+            "rocket": "Fusée",
+            "bomb": "Bombe",
+            "poop": "Crotte",
+            "seeNoEvil": "Je ne vois rien",
+            "dislike": "Je n’aime pas"
+          },
+          "React": "Réagir",
+          "PickerLabel": "Choisir une réaction",
+          "SummaryAria": "Réactions : {{count}}. Ouvrir le choix de réaction",
+          "SignInRequired": "Connectez-vous pour réagir.",
+          "SignIn": "Se connecter",
+          "Failed": "La réaction n’a pas pu être enregistrée"
         }
       },
       "Splits": {
@@ -1261,6 +1279,22 @@
             "CodesRepeated": "Le même poste figure deux fois de suite : {{codes}}.",
             "TooManyControls": "Le circuit comporte trop de postes."
           }
+        },
+        "Reactions": {
+          "Title": "Réactions des spectateurs",
+          "Description": "Les spectateurs peuvent réagir aux lignes de résultats. Seuls les totaux sont affichés, jamais l’auteur.",
+          "Enabled": "Activer les réactions",
+          "EnabledHint": "Affichées dans les résultats publics de cet événement.",
+          "NegativePolicy": "Réactions négatives",
+          "PolicyAllow": "Autoriser dans toutes les catégories",
+          "PolicyYouth": "Positives uniquement chez les jeunes (par défaut)",
+          "PolicyAll": "Positives uniquement partout",
+          "NegativeHint": "« Positives uniquement » masque bombe, crotte, « je ne vois rien » et « je n’aime pas ».",
+          "RequireSignIn": "Exiger une connexion pour réagir",
+          "RequireSignInHint": "Sinon les spectateurs anonymes peuvent réagir, avec une limitation de débit.",
+          "Retention": "Les réactions restent ouvertes jusqu’à 7 jours après l’événement ; les enregistrements individuels sont ensuite supprimés, les totaux conservés.",
+          "Save": "Enregistrer",
+          "Saved": "Paramètres des réactions enregistrés"
         }
       },
       "Integration": {
