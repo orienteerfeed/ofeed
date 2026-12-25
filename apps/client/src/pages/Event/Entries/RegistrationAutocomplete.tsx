@@ -89,7 +89,10 @@ export function RegistrationAutocomplete({
   const lastAppliedRef = useRef<string | null>(null);
 
   const value = String(field.state.value ?? '');
-  const { data, isFetching } = useRegistrationLookup({ registration: value }, isFocused);
+  const { data, isFetching } = useRegistrationLookup(
+    { registration: value },
+    isFocused
+  );
 
   useEffect(() => {
     const match = data?.length === 1 ? data[0] : undefined;
@@ -99,7 +102,8 @@ export function RegistrationAutocomplete({
     }
   }, [data, onMatch]);
 
-  const showDropdown = isFocused && value.trim().length > 0 && (isFetching || !!data);
+  const showDropdown =
+    isFocused && value.trim().length > 0 && (isFetching || !!data);
 
   return (
     <div className="relative">
@@ -168,11 +172,15 @@ export function ClubAutocomplete({ form, label }: ClubAutocompleteProps) {
   const value = String(field.state.value ?? '');
 
   useEffect(() => {
-    const id = window.setTimeout(() => setDebouncedQuery(value), CLUB_SEARCH_DEBOUNCE_MS);
+    const id = window.setTimeout(
+      () => setDebouncedQuery(value),
+      CLUB_SEARCH_DEBOUNCE_MS
+    );
     return () => window.clearTimeout(id);
   }, [value]);
 
-  const shouldSearch = isFocused && debouncedQuery.trim().length >= CLUB_SEARCH_MIN_CHARS;
+  const shouldSearch =
+    isFocused && debouncedQuery.trim().length >= CLUB_SEARCH_MIN_CHARS;
   const { data, isFetching } = useClubSearch(debouncedQuery, shouldSearch);
 
   const showDropdown = shouldSearch && (isFetching || !!data);

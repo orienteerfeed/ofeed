@@ -170,4 +170,3 @@ describe('EventEntriesView', () => {
     expect(screen.getAllByText('…')).toHaveLength(2);
   });
 });
-

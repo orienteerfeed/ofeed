@@ -53,7 +53,6 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
 
     // Warn if lengths do not match to avoid silent UI mismatch
     if (import.meta.env.DEV && normalized.length !== children.length) {
-       
       console.warn(
         '[Tabs] `tabs` and `children` length mismatch:',
         normalized.length,

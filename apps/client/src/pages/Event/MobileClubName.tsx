@@ -132,7 +132,12 @@ export const MobileClubName = ({
     const element = elementRef.current;
     const referenceElement = referenceElementRef.current;
     const normalizedClubName = normalizeText(clubName);
-    if (!element || !referenceElement || !normalizedClubName || !referenceText) {
+    if (
+      !element ||
+      !referenceElement ||
+      !normalizedClubName ||
+      !referenceText
+    ) {
       setDisplayName(normalizedClubName);
       setMaxWidth(null);
       return;
@@ -146,7 +151,9 @@ export const MobileClubName = ({
       );
 
       setMaxWidth(referenceWidth);
-      setDisplayName(truncateMiddleToWidth(normalizedClubName, referenceWidth, font));
+      setDisplayName(
+        truncateMiddleToWidth(normalizedClubName, referenceWidth, font)
+      );
     };
 
     updateDisplayName();

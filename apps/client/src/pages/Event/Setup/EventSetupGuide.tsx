@@ -61,7 +61,7 @@ export function EventSetupGuide({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { event } = useEvent(eventId);
-  const viewer = useEventManageViewer(eventId, event?.authorId);
+  const viewer = useEventManageViewer(eventId);
   const heading = useRef<HTMLHeadingElement>(null);
   const { data, loading, error } = useQuery<EventOverviewData>(EVENT_OVERVIEW, {
     variables: { eventId },

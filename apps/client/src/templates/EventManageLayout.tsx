@@ -31,7 +31,7 @@ export function EventManageLayout({
 }: EventManageLayoutProps) {
   const { t } = useTranslation();
   const { event } = useEvent(eventId);
-  const viewer = useEventManageViewer(eventId, event?.authorId);
+  const viewer = useEventManageViewer(eventId);
   const visible = visibleManageItems(eventId, viewer);
 
   // On small screens the row scrolls: start where the reader is.

@@ -118,7 +118,8 @@ export interface Event {
   publishedAt?: string;
   published: boolean;
   status: 'upcoming' | 'past' | 'ongoing';
-  authorId: number;
+  /** Historical creator; carries no access rights (ADR 0034). */
+  createdById: number | null;
   user: User | null;
 }
 

@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   boardUrl: { value: null as string | null },
   favorites: { value: null as unknown },
   permissions: { value: [] as string[] },
+  roles: { value: [] as string[] },
 }));
 
 vi.mock('react-i18next', () => ({
@@ -37,6 +38,7 @@ vi.mock('@/hooks/useEvent', () => ({ useEvent: mocks.useEvent }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: mocks.useAuth }));
 vi.mock('@/hooks/useEventAccess', () => ({
   useEventAccess: (_eventId: string, enabled: boolean) => ({
+    roles: enabled ? mocks.roles.value : [],
     can: (permission: string) =>
       enabled && mocks.permissions.value.includes(permission),
   }),
@@ -92,7 +94,7 @@ function buildEvent(overrides: Partial<Event> = {}): Event {
     ranking: false,
     published: true,
     status: 'ongoing',
-    authorId: 7,
+    createdById: 7,
     user: null,
     createdAt: '2026-01-01',
     updatedAt: '2026-01-01',
@@ -108,6 +110,7 @@ function buildEvent(overrides: Partial<Event> = {}): Event {
 }
 
 function signedIn(owner: boolean) {
+  mocks.roles.value = owner ? ['OWNER'] : [];
   mocks.useAuth.mockReturnValue({
     user: { id: owner ? 7 : 8 },
     isAuthenticated: true,

@@ -25,7 +25,7 @@ function hasNumericTime(value: number | undefined): value is number {
 
 function getCheckpointTime(
   competitor: CompetitorLike,
-  checkpoint: SplitChartCheckpoint,
+  checkpoint: SplitChartCheckpoint
 ): number | null {
   if (checkpoint.kind === 'start') {
     return 0;
@@ -45,7 +45,7 @@ function getCheckpointTime(
 
 function getCheckpointLegTime(
   competitor: CompetitorLike,
-  checkpoint: SplitChartCheckpoint,
+  checkpoint: SplitChartCheckpoint
 ): number | null {
   if (checkpoint.kind === 'start') {
     return 0;
@@ -89,19 +89,25 @@ export function hasSplitChartData(competitor: CompetitorLike): boolean {
 }
 
 export function createSplitChartCheckpoints(
-  competitors: readonly CompetitorLike[],
+  competitors: readonly CompetitorLike[]
 ): SplitChartCheckpoint[] {
   if (!competitors.some(hasSplitChartData)) {
     return [];
   }
 
-  const splitSource = competitors.reduce<CompetitorLike | null>((longest, competitor) => {
-    if (longest === null || competitor.splits.length > longest.splits.length) {
-      return competitor;
-    }
+  const splitSource = competitors.reduce<CompetitorLike | null>(
+    (longest, competitor) => {
+      if (
+        longest === null ||
+        competitor.splits.length > longest.splits.length
+      ) {
+        return competitor;
+      }
 
-    return longest;
-  }, null);
+      return longest;
+    },
+    null
+  );
 
   const checkpoints: SplitChartCheckpoint[] = [
     {
@@ -150,7 +156,7 @@ export type SplitCourseDistances = {
  */
 export function createSplitChartDistances(
   checkpoints: readonly SplitChartCheckpoint[],
-  courseDistances: SplitCourseDistances | null | undefined,
+  courseDistances: SplitCourseDistances | null | undefined
 ): number[] | null {
   if (!courseDistances || checkpoints.length === 0) {
     return null;
@@ -165,7 +171,7 @@ export function createSplitChartDistances(
 
     const matchIndex = courseControls.findIndex(
       (control, index) =>
-        index >= cursor && control.controlCode === checkpoint.controlCode,
+        index >= cursor && control.controlCode === checkpoint.controlCode
     );
     if (matchIndex === -1) {
       return null;
@@ -183,7 +189,8 @@ export function createSplitChartDistances(
 
   const isStrictlyIncreasing = distances.every(
     (distance, index) =>
-      Number.isFinite(distance) && (index === 0 || distance > (distances[index - 1] as number)),
+      Number.isFinite(distance) &&
+      (index === 0 || distance > (distances[index - 1] as number))
   );
 
   return isStrictlyIncreasing ? distances : null;
@@ -191,7 +198,7 @@ export function createSplitChartDistances(
 
 export function createFastestSplitChartReferenceTimes(
   checkpoints: readonly SplitChartCheckpoint[],
-  competitors: readonly CompetitorLike[],
+  competitors: readonly CompetitorLike[]
 ): Array<number | null> {
   let cumulativeReference = 0;
 
@@ -200,38 +207,44 @@ export function createFastestSplitChartReferenceTimes(
       return 0;
     }
 
-    const fastestLegTime = competitors.reduce<number | null>((best, competitor) => {
-      const legTime = getCheckpointLegTime(competitor, checkpoint);
+    const fastestLegTime = competitors.reduce<number | null>(
+      (best, competitor) => {
+        const legTime = getCheckpointLegTime(competitor, checkpoint);
 
-      if (legTime === null) {
+        if (legTime === null) {
+          return best;
+        }
+
+        if (best === null || legTime < best) {
+          return legTime;
+        }
+
         return best;
-      }
-
-      if (best === null || legTime < best) {
-        return legTime;
-      }
-
-      return best;
-    }, null);
+      },
+      null
+    );
 
     if (fastestLegTime !== null) {
       cumulativeReference += fastestLegTime;
       return cumulativeReference;
     }
 
-    const fallbackReference = competitors.reduce<number | null>((best, competitor) => {
-      const checkpointTime = getCheckpointTime(competitor, checkpoint);
+    const fallbackReference = competitors.reduce<number | null>(
+      (best, competitor) => {
+        const checkpointTime = getCheckpointTime(competitor, checkpoint);
 
-      if (checkpointTime === null) {
+        if (checkpointTime === null) {
+          return best;
+        }
+
+        if (best === null || checkpointTime < best) {
+          return checkpointTime;
+        }
+
         return best;
-      }
-
-      if (best === null || checkpointTime < best) {
-        return checkpointTime;
-      }
-
-      return best;
-    }, null);
+      },
+      null
+    );
 
     if (fallbackReference !== null) {
       cumulativeReference = fallbackReference;
@@ -243,7 +256,7 @@ export function createFastestSplitChartReferenceTimes(
 
 export function createInitialSplitChartVisibility(
   competitors: readonly CompetitorLike[],
-  previous: Record<string, boolean> = {},
+  previous: Record<string, boolean> = {}
 ): Record<string, boolean> {
   const next: Record<string, boolean> = {};
   const activeIds = new Set(competitors.map(competitor => competitor.id));
@@ -260,7 +273,7 @@ export function createInitialSplitChartVisibility(
     competitors
       .filter(hasSplitChartData)
       .slice(0, DEFAULT_VISIBLE_SPLIT_CHART_RUNNERS)
-      .map(competitor => competitor.id),
+      .map(competitor => competitor.id)
   );
 
   competitors.forEach(competitor => {

@@ -403,7 +403,7 @@ export function EventInfoView({ event }: EventInfoViewProps) {
               {event.id}
             </dd>
           </div>
-          {event.authorId && (
+          {event.createdById && (
             <div className="flex flex-wrap gap-x-2">
               <dt className="text-ink-muted">
                 {t('Pages.Event.Detail.Author')}:

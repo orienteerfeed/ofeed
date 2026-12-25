@@ -35,9 +35,7 @@ export interface ValidationApiResponse extends BaseApiResponse {
 
 // Union type for all possible API responses
 export type ApiResponse<T = unknown> =
-  | SuccessApiResponse<T>
-  | ErrorApiResponse
-  | ValidationApiResponse;
+  SuccessApiResponse<T> | ErrorApiResponse | ValidationApiResponse;
 
 // Type guards for better type narrowing
 export const isSuccessResponse = <T>(
@@ -73,6 +71,8 @@ export interface UseRequestReturn<T = unknown> extends RequestState<T> {
   clearData: () => void;
 }
 
-export interface UseFetchRequestReturn<T = unknown> extends UseRequestReturn<T> {
+export interface UseFetchRequestReturn<
+  T = unknown,
+> extends UseRequestReturn<T> {
   refetch: (optionsUpdate?: RequestOptions) => void;
 }

@@ -134,7 +134,7 @@ const event = {
   organizer: 'SK',
   location: 'Brno',
   published: true,
-  authorId: 'owner',
+  createdById: 1,
   externalSource: 'ORIS',
   externalEventId: '123',
   country: { countryCode: 'CZ', countryName: 'Czechia' },
@@ -148,7 +148,7 @@ beforeEach(() => {
   mocks.user = { id: 'owner' };
   mocks.isAdmin = false;
   mocks.query = { loading: false, data: { event }, refetch: vi.fn() };
-  mocks.access = { loading: false, roles: [], permissions: [] };
+  mocks.access = { loading: false, roles: ['OWNER'], permissions: [] };
 });
 
 describe('EventSettingsPage', () => {
@@ -176,6 +176,7 @@ describe('EventSettingsPage', () => {
 
   it('denies access to users who do not own the event', () => {
     mocks.user = { id: 'someone-else' };
+    mocks.access = { loading: false, roles: [], permissions: [] };
     render(<EventSettingsPage />);
 
     expect(screen.getByText('not-authorized')).toBeInTheDocument();

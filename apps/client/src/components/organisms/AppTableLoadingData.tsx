@@ -9,9 +9,7 @@ export const AppTableLoadingData = ({ label }: AppTableLoadingDataProps) => {
   const { t } = useTranslation();
   return (
     <TableLoadingProgress
-      label={
-        label ?? t('Organisms.AppDataTable.Loading', 'Načítání dat...')
-      }
+      label={label ?? t('Organisms.AppDataTable.Loading', 'Načítání dat...')}
     />
   );
 };

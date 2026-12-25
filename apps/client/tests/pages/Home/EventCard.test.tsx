@@ -52,7 +52,7 @@ const detail: Event = {
   createdAt: '2026-10-27',
   updatedAt: '2026-10-27',
   published: true,
-  authorId: 1,
+  createdById: 1,
   user: null,
   statusSummary: {
     primary: 'UPCOMING',

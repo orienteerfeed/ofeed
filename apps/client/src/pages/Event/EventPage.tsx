@@ -138,7 +138,7 @@ function EventPageContent({
   const openFavorites = !!showFavorites || tab === 'favorites';
   const activeTab = openFavorites ? 'results' : tab;
 
-  const viewer = useEventManageViewer(event.id, event.authorId);
+  const viewer = useEventManageViewer(event.id);
   const canManage = viewer.owner || viewer.can('event.read');
   const manage = PATHNAMES.eventManage(event.id);
 
@@ -273,9 +273,7 @@ function EventPageContent({
                 <div className="flex px-2 py-1.5">
                   <NotificationControlPanel />
                 </div>
-                {(boardEventUrl || canManage) && (
-                  <DropdownMenuSeparator />
-                )}
+                {(boardEventUrl || canManage) && <DropdownMenuSeparator />}
                 {boardEventUrl && (
                   <DropdownMenuItem onSelect={handleBoardClick}>
                     <MonitorUp aria-hidden="true" className="h-4 w-4" />

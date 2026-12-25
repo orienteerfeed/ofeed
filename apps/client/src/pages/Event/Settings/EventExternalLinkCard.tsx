@@ -358,14 +358,7 @@ export const EventExternalLinkCard: React.FC<EventExternalLinkCardProps> = ({
       published,
     } = initialData;
 
-    if (
-      !name ||
-      !sportId ||
-      !date ||
-      !timezone ||
-      !organizer ||
-      !location
-    ) {
+    if (!name || !sportId || !date || !timezone || !organizer || !location) {
       toast({
         title: t('Operations.Error', { ns: 'common' }),
         description: t(

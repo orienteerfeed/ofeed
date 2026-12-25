@@ -117,9 +117,7 @@ export const AdminUsersTableHeader = ({
       sortable: true,
       filter: (
         <AppMultiSelectFilter
-          placeholder={t(
-            'Pages.Admin.Table.Filters.EmailVerifiedPlaceholder'
-          )}
+          placeholder={t('Pages.Admin.Table.Filters.EmailVerifiedPlaceholder')}
           options={booleanOptions}
           selected={emailVerifiedFilters}
           onChange={onEmailVerifiedFiltersChange}

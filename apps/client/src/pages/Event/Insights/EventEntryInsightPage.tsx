@@ -57,7 +57,9 @@ const CHART_HEIGHT = 320;
 const DAILY_CHART_HEIGHT = 160;
 
 export function EventEntryInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/manage/insights/entries' });
+  const { eventId } = useParams({
+    from: '/events/$eventId/manage/insights/entries',
+  });
   const { t, i18n } = useTranslation();
   const {
     event,

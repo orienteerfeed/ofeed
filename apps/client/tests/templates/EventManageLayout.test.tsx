@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({
   userId: 7,
   admin: false,
   permissions: [] as string[],
+  roles: [] as string[],
 }));
 
 vi.mock('react-i18next', () => ({
@@ -20,10 +21,11 @@ vi.mock('@/hooks/useAuth', () => ({
   }),
 }));
 vi.mock('@/hooks/useEvent', () => ({
-  useEvent: () => ({ event: { name: 'Test Race', authorId: 1 } }),
+  useEvent: () => ({ event: { name: 'Test Race', createdById: 1 } }),
 }));
 vi.mock('@/hooks/useEventAccess', () => ({
   useEventAccess: () => ({
+    roles: state.roles,
     can: (permission: string) => state.permissions.includes(permission),
   }),
 }));
@@ -67,6 +69,7 @@ describe('EventManageLayout', () => {
     state.userId = 7;
     state.admin = false;
     state.permissions = [];
+    state.roles = [];
   });
 
   it('shows staff only what their permissions open', () => {
@@ -83,8 +86,13 @@ describe('EventManageLayout', () => {
     );
   });
 
-  it('shows everything to the event owner', () => {
+  it('gives the historical creator nothing without a current role', () => {
     state.userId = 1;
+    expect(sections()).not.toContain('Event settings');
+  });
+
+  it('shows everything to the current OWNER member', () => {
+    state.roles = ['OWNER'];
     expect(sections()).toEqual(
       expect.arrayContaining([
         'Dashboard',

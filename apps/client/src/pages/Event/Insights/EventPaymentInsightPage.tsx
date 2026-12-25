@@ -49,7 +49,9 @@ const escapeHtml = (value: string | number) =>
   );
 
 export function EventPaymentInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/manage/insights/payments' });
+  const { eventId } = useParams({
+    from: '/events/$eventId/manage/insights/payments',
+  });
   const { t, i18n } = useTranslation();
   const { event, loading: eventLoading, error: eventError } = useEvent(eventId);
   const payments = usePaymentInsights(eventId);

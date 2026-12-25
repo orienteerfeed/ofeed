@@ -36,7 +36,7 @@ const GET_EVENT = gql`
       defaultStartMode
       relay
       published
-      authorId
+      createdById
       classes {
         id
         name

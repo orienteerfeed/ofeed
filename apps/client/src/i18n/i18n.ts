@@ -24,14 +24,14 @@ declare module 'i18next' {
 
 // Derives ".orienteerfeed.com" from any subdomain; empty on localhost
 function sharedDomain(): string {
-  const parts = window.location.hostname.split('.')
-  return parts.length > 1 ? '.' + parts.slice(-2).join('.') : ''
+  const parts = window.location.hostname.split('.');
+  return parts.length > 1 ? '.' + parts.slice(-2).join('.') : '';
 }
 
 function writeSharedCookie(lng: string) {
-  const domain = sharedDomain()
-  const domainPart = domain ? `; domain=${domain}` : ''
-  document.cookie = `i18nextLng=${lng}; path=/${domainPart}; max-age=${60 * 60 * 24 * 365}; SameSite=lax`
+  const domain = sharedDomain();
+  const domainPart = domain ? `; domain=${domain}` : '';
+  document.cookie = `i18nextLng=${lng}; path=/${domainPart}; max-age=${60 * 60 * 24 * 365}; SameSite=lax`;
 }
 
 // Keep assistive technology in the language selected by the application.

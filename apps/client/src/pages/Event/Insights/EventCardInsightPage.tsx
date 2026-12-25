@@ -33,7 +33,9 @@ const PAGE_SIZE = 25;
 const EMPTY_REPORT = { missingCards: [], duplicateCards: [] };
 
 export function EventCardInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/manage/insights/cards' });
+  const { eventId } = useParams({
+    from: '/events/$eventId/manage/insights/cards',
+  });
   const { t, i18n } = useTranslation();
   const {
     event,

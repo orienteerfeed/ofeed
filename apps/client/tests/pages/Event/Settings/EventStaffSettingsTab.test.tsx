@@ -244,7 +244,7 @@ describe('EventStaffSettingsTab', () => {
               variables: {
                 eventId: 'race',
                 newOwnerUserId: 2,
-                keepPreviousOwnerAsDirector: true,
+                keepPreviousOwnerAsDirector: false,
               },
             },
             result: transfer,
@@ -293,9 +293,67 @@ describe('EventStaffSettingsTab', () => {
 
     const dialog = await screen.findByRole('alertdialog');
     expect(dialog).toHaveTextContent(
-      'Pages.Event.Settings.Staff.Transfer.ConfirmKeep(Rudolf Runner)'
+      'Pages.Event.Settings.Staff.Transfer.ConfirmLeave(Rudolf Runner)'
     );
     expect(transfer).not.toHaveBeenCalled();
+    fireEvent.click(
+      within(dialog).getByRole('button', {
+        name: 'Pages.Event.Settings.Staff.Transfer.Submit',
+      })
+    );
+    await waitFor(() => expect(transfer).toHaveBeenCalledOnce());
+  });
+
+  it('keeps the former owner as director only when explicitly requested', async () => {
+    const transfer = vi.fn(() => ({ data: { transferEventOwnership: true } }));
+    render(
+      <MockedProvider
+        mocks={[
+          staffMock,
+          organizationsMock,
+          {
+            request: {
+              query: TRANSFER_EVENT_OWNERSHIP,
+              variables: {
+                eventId: 'race',
+                newOwnerUserId: 2,
+                keepPreviousOwnerAsDirector: true,
+              },
+            },
+            result: transfer,
+          },
+        ]}
+      >
+        <EventStaffSettingsTab
+          eventId="race"
+          access={access(
+            ['event.members.read', 'event.ownership.transfer'],
+            ['OWNER']
+          )}
+        />
+      </MockedProvider>
+    );
+    const trigger = await screen.findByRole('combobox', {
+      name: 'Pages.Event.Settings.Staff.Transfer.NewOwner',
+    });
+    fireEvent.pointerDown(trigger, {
+      button: 0,
+      ctrlKey: false,
+      pointerType: 'mouse',
+    });
+    fireEvent.click(
+      await screen.findByRole('option', { name: 'Rudolf Runner' })
+    );
+    const keep = screen.getByRole('checkbox');
+    expect(keep).not.toBeChecked();
+    fireEvent.click(keep);
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Pages.Event.Settings.Staff.Transfer.Submit',
+      })
+    );
+    const dialog = await screen.findByRole('alertdialog');
+    expect(dialog).toHaveTextContent('Transfer.ConfirmKeep(Rudolf Runner)');
     fireEvent.click(
       within(dialog).getByRole('button', {
         name: 'Pages.Event.Settings.Staff.Transfer.Submit',

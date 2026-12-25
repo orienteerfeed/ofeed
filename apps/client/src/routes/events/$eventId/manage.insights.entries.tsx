@@ -1,7 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { EventEntryInsightPage } from '@/pages/Event/Insights/EventEntryInsightPage';
 
-export const Route = createFileRoute('/events/$eventId/manage/insights/entries')({
+export const Route = createFileRoute(
+  '/events/$eventId/manage/insights/entries'
+)({
   component: EntryInsightRoute,
 });
 

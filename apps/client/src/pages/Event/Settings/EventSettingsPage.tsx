@@ -70,7 +70,6 @@ export const GET_EVENT = gql`
       currency
       relay
       published
-      authorId
       classes {
         id
         name
@@ -89,7 +88,7 @@ export const GET_EVENT = gql`
 export const EventSettingsPage = () => {
   const { t } = useTranslation();
   const { eventId } = useParams({ from: '/events/$eventId/manage/settings' });
-  const { user, isAdmin } = useAuth();
+  const { isAdmin } = useAuth();
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
   const access = useEventAccess(eventId);
@@ -105,10 +104,7 @@ export const EventSettingsPage = () => {
   });
 
   const hasEventOwnerAccess =
-    !!data?.event &&
-    (user?.id === data.event.authorId ||
-      isAdmin() ||
-      access.roles.includes('OWNER'));
+    !!data?.event && (isAdmin() || access.roles.includes('OWNER'));
   const canSeeTeam = access.can('event.members.read');
   const canSeeTiming = access.can('event.read');
   const orisEventId =

@@ -54,7 +54,7 @@ export function EventOverviewPage({
 }) {
   const { t, i18n } = useTranslation();
   const { event } = useEvent(eventId);
-  const viewer = useEventManageViewer(eventId, event?.authorId);
+  const viewer = useEventManageViewer(eventId);
   const { data, loading, error } = useQuery<EventOverviewData>(EVENT_OVERVIEW, {
     variables: { eventId },
     fetchPolicy: 'cache-and-network',

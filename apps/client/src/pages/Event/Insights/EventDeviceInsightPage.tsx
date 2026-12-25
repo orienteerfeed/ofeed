@@ -45,7 +45,9 @@ import {
 export { LIVE_STATUS } from './event-device-api';
 
 export function EventDeviceInsightPage() {
-  const { eventId } = useParams({ from: '/events/$eventId/manage/insights/devices' });
+  const { eventId } = useParams({
+    from: '/events/$eventId/manage/insights/devices',
+  });
   return <EventDevicePanel eventId={eventId} mode="monitor" />;
 }
 export function EventDeviceSettingsPanel({ eventId }: { eventId: string }) {
@@ -294,7 +296,10 @@ function EventDevicePanel({
         )}
         {mode === 'monitor' && (
           <Button variant="outline" className="gap-2" asChild>
-            <Link to="/events/$eventId/manage/insights/punches" params={{ eventId }}>
+            <Link
+              to="/events/$eventId/manage/insights/punches"
+              params={{ eventId }}
+            >
               <Radio className="h-4 w-4" aria-hidden />
               {t('Pages.Insights.RadioPunches.Title')}
             </Link>

@@ -2,8 +2,10 @@ import { useForm } from '@tanstack/react-form';
 import React from 'react';
 import { ButtonWithSpinner, ButtonWithSpinnerProps } from '../molecules';
 
-interface SubmitButtonProps
-  extends Omit<ButtonWithSpinnerProps, 'type' | 'disabled' | 'isSubmitting'> {
+interface SubmitButtonProps extends Omit<
+  ButtonWithSpinnerProps,
+  'type' | 'disabled' | 'isSubmitting'
+> {
   children: React.ReactNode;
 }
 
