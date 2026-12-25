@@ -147,3 +147,27 @@ export async function revokeUserOfflineGrants(
   });
   return result.count;
 }
+
+/**
+ * Ends the offline authority a user holds through an organization on every
+ * event of that organization (organization role change or removal). Event rows
+ * are locked in ascending id order, the same lock the offline operations take,
+ * so a grant cannot be used between the role change and its revocation.
+ */
+export async function revokeOrganizationEventGrants(
+  tx: Tx,
+  organizationId: string,
+  userId: number,
+): Promise<number> {
+  const events = await tx.event.findMany({
+    where: { organizerOrganizationId: organizationId },
+    select: { id: true },
+    orderBy: { id: 'asc' },
+  });
+  let revoked = 0;
+  for (const { id } of events) {
+    await tx.$queryRaw`SELECT id FROM Event WHERE id = ${id} FOR UPDATE`;
+    revoked += await revokeUserOfflineGrants(tx, id, userId);
+  }
+  return revoked;
+}

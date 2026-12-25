@@ -26,7 +26,12 @@ import { deleteAllEventData } from '../../event/event.service.js';
 import { eventPunchTransaction } from '../../punch/punch-write.js';
 import { grantEventOwnership } from '../../organizer/ownership.js';
 import { setEventMemberRoles } from '../../organizer/event-staff.service.js';
-import { ingestCommands, listChanges } from '../operations.service.js';
+import {
+  ingestCommands,
+  issueOfflineGrant,
+  listChanges,
+  revokeOfflineGrant,
+} from '../operations.service.js';
 
 const url = settings.url ?? 'mysql://root@127.0.0.1:13380/ofeed_operations_test';
 
@@ -181,6 +186,52 @@ describe.skipIf(!settings.url)('offline operations on disposable MariaDB (ADR 00
     await writer;
     const result = await ingest;
     expect(result.outcomes[0]).toMatchObject({ status: 'APPLIED' });
+  });
+
+  it('issues and revokes grants under the same event lock as the commands', async () => {
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let entered: () => void = () => undefined;
+    const lockTaken = new Promise<void>((resolve) => {
+      entered = resolve;
+    });
+    const writer = eventPunchTransaction(second, eventId, async () => {
+      entered();
+      await held;
+    });
+    await lockTaken;
+    let issued = false;
+    const issuing = issueOfflineGrant(client, auth, eventId, { deviceId: 'tablet', hours: 2 }).then(
+      (token) => {
+        issued = true;
+        return token;
+      },
+    );
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(issued).toBe(false);
+    release();
+    await writer;
+    const token = await issuing;
+    expect(token.authorityEpoch).toBe(1);
+
+    // Revocation waits for the lock too, and a revoked grant cannot be used.
+    let revoked = false;
+    const writer2 = eventPunchTransaction(second, eventId, async () => {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const revoking = revokeOfflineGrant(client, auth, eventId, token.grantId).then(() => {
+      revoked = true;
+    });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(revoked).toBe(false);
+    await writer2;
+    await revoking;
+    expect(
+      (await client.offlineGrant.findUniqueOrThrow({ where: { id: token.grantId } })).revokedAt,
+    ).not.toBeNull();
   });
 
   it('never lets the change-feed cursor skip a command committed by a concurrent writer', async () => {

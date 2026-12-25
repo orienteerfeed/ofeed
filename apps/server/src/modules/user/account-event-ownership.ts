@@ -1,4 +1,5 @@
 import type { Prisma } from '../../generated/prisma/client.js';
+import { ConflictError } from '../../exceptions/index.js';
 import { deleteAllEventData } from '../event/event.service.js';
 import { writeAudit } from '../organizer/audit.js';
 import {
@@ -39,6 +40,8 @@ export async function settleAccountEvents(
   tx: Tx,
   params: { userId: number; actorId: number | null; deleteEvents: boolean },
 ): Promise<AccountEventOutcome> {
+  // 1. Lock every event the account may touch, in ascending id order (the
+  //    order ownership transfers lock in). These reads only pick the ids.
   const candidates = await tx.event.findMany({
     where: ownedEventWhere(params.userId),
     select: { id: true },
@@ -48,18 +51,38 @@ export async function settleAccountEvents(
     where: { userId: params.userId },
     select: { eventId: true },
   });
-  const lockIds = [
-    ...new Set([...candidates, ...memberships.map((m) => ({ id: m.eventId }))].map((e) => e.id)),
-  ].sort();
-  for (const id of lockIds) {
-    await tx.$queryRaw`SELECT id FROM Event WHERE id = ${id} FOR UPDATE`;
-  }
+  const locked = new Set<string>();
+  const lock = async (ids: Iterable<string>) => {
+    for (const id of [...new Set(ids)].filter((value) => !locked.has(value)).sort()) {
+      await tx.$queryRaw`SELECT id FROM Event WHERE id = ${id} FOR UPDATE`;
+      locked.add(id);
+    }
+  };
+  await lock([...candidates.map((e) => e.id), ...memberships.map((m) => m.eventId)]);
 
-  const owned = await tx.event.findMany({
-    where: ownedEventWhere(params.userId),
-    select: { id: true, organizerOrganizationId: true },
-    orderBy: { id: 'asc' },
-  });
+  // 2. Re-read ownership with a LOCKING read. A plain SELECT in a REPEATABLE
+  //    READ transaction would reuse the snapshot taken before the lock and miss
+  //    a transfer that committed while this request waited; a locking read
+  //    returns the latest committed rows. Events that became owned meanwhile
+  //    are locked too and the read repeats until the set is stable.
+  type OwnedRow = { id: string; organizerOrganizationId: string | null };
+  let owned: OwnedRow[] = [];
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    owned = await tx.$queryRaw<OwnedRow[]>`
+      SELECT e.id AS id, e.organizerOrganizationId AS organizerOrganizationId
+      FROM Event e
+      JOIN EventMember m ON m.eventId = e.id
+      JOIN EventMemberRole r ON r.memberId = m.id
+      WHERE m.userId = ${params.userId} AND r.role = 'OWNER'
+      ORDER BY e.id
+      FOR UPDATE`;
+    const unlocked = owned.filter((row) => !locked.has(row.id));
+    if (unlocked.length === 0) break;
+    await lock(unlocked.map((row) => row.id));
+  }
+  if (owned.some((row) => !locked.has(row.id))) {
+    throw new ConflictError('Event ownership is changing; retry the account deletion.');
+  }
 
   const deleted: string[] = [];
   const vacated: string[] = [];
@@ -101,10 +124,8 @@ export async function settleAccountEvents(
 
   // Remaining (non-owner) memberships end with the account.
   const deletedSet = new Set(deleted);
-  const remaining = await tx.eventMember.findMany({
-    where: { userId: params.userId },
-    select: { id: true, eventId: true },
-  });
+  const remaining = await tx.$queryRaw<Array<{ id: string; eventId: string }>>`
+    SELECT id, eventId FROM EventMember WHERE userId = ${params.userId} FOR UPDATE`;
   for (const member of remaining) {
     if (deletedSet.has(member.eventId)) continue;
     await tx.eventMember.delete({ where: { id: member.id } });

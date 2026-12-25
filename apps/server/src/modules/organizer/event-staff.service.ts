@@ -44,6 +44,24 @@ async function lockEvent(tx: Tx, eventId: string): Promise<void> {
   await tx.$queryRaw`SELECT id FROM Event WHERE id = ${eventId} FOR UPDATE`;
 }
 
+/**
+ * Staff mutations check permission before the transaction for a fast refusal,
+ * but only this check counts: it runs after the event row lock, in a
+ * READ COMMITTED transaction, so it sees every ownership or role change that
+ * committed while this request waited for the lock (two concurrent transfers
+ * from the same owner can no longer both succeed).
+ */
+const FRESH_READS = { isolationLevel: 'ReadCommitted' } as const;
+async function reverifyUnderLock(
+  tx: Tx,
+  auth: AuthzAuthContext,
+  eventId: string,
+  permission: Parameters<typeof requireEventPermission>[3],
+) {
+  await lockEvent(tx, eventId);
+  return requireEventPermission(tx, auth, eventId, permission);
+}
+
 /** Effective permissions for the current user; drives navigation, not security. */
 export async function myEventPermissions(
   db: AppPrismaClient,
@@ -102,7 +120,12 @@ export async function setEventMemberRoles(
     }
   }
   return db.$transaction(async (tx) => {
-    await lockEvent(tx, data.eventId);
+    const current = await reverifyUnderLock(tx, auth, data.eventId, 'event.members.manage');
+    for (const role of roles) {
+      if (!canAssignEventRole(current.subject, scope, role).allowed) {
+        throw new AuthzError(`You cannot assign the ${role} role`, 403);
+      }
+    }
     const target = await tx.user.findUnique({
       where: { id: data.userId },
       select: { id: true, deletedAt: true, active: true },
@@ -131,7 +154,7 @@ export async function setEventMemberRoles(
       details: { from: member.roles.map((role) => role.role), to: roles },
     });
     return { userId: data.userId, roles: keepsOwner ? (['OWNER', ...roles] as const) : roles };
-  });
+  }, FRESH_READS);
 }
 
 export async function removeEventMember(
@@ -142,7 +165,7 @@ export async function removeEventMember(
 ) {
   const access = await requireEventPermission(db, auth, eventId, 'event.members.manage');
   return db.$transaction(async (tx) => {
-    await lockEvent(tx, eventId);
+    await reverifyUnderLock(tx, auth, eventId, 'event.members.manage');
     const member = await tx.eventMember.findUnique({
       where: { eventId_userId: { eventId, userId } },
       select: { id: true, roles: { select: { role: true } } },
@@ -162,7 +185,7 @@ export async function removeEventMember(
       targetId: String(userId),
     });
     return true;
-  });
+  }, FRESH_READS);
 }
 
 export async function transferEventOwnership(
@@ -176,7 +199,10 @@ export async function transferEventOwnership(
     throw new ValidationError('You already own this event.');
   }
   return db.$transaction(async (tx) => {
-    await lockEvent(tx, data.eventId);
+    const current = await reverifyUnderLock(tx, auth, data.eventId, 'event.ownership.transfer');
+    if (data.newOwnerUserId === current.userId) {
+      throw new ValidationError('You already own this event.');
+    }
     const target = await tx.user.findUnique({
       where: { id: data.newOwnerUserId },
       select: { id: true, deletedAt: true, active: true },
@@ -227,7 +253,7 @@ export async function transferEventOwnership(
       ownerUserId: data.newOwnerUserId,
       basicCredentialsRevoked: revokedCredentials.count > 0,
     };
-  });
+  }, FRESH_READS);
 }
 
 /** Moves an event into (or out of) an organization workspace. */
@@ -242,11 +268,17 @@ export async function assignEventToOrganization(
     await requireOrganizationPermission(db, auth, organizationId, 'organization.events.create');
   }
   return db.$transaction(async (tx) => {
-    await lockEvent(tx, eventId);
+    const current = await reverifyUnderLock(tx, auth, eventId, 'event.ownership.transfer');
+    if (organizationId !== null) {
+      await requireOrganizationPermission(tx, auth, organizationId, 'organization.events.create');
+    }
     await tx.event.update({
       where: { id: eventId },
       data: { organizerOrganizationId: organizationId },
     });
+    // Organization roles stop or start applying: every offline grant derived
+    // from the old organization context ends (ADR 0034).
+    if (current.organizationId !== organizationId) await bumpAuthorityEpoch(tx, eventId);
     await writeAudit(tx, {
       actorId: access.userId,
       eventId,
@@ -257,7 +289,7 @@ export async function assignEventToOrganization(
       details: { from: access.organizationId, to: organizationId },
     });
     return { eventId, organizationId };
-  });
+  }, FRESH_READS);
 }
 
 export async function createEventInvitation(

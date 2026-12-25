@@ -28,8 +28,17 @@ import { anonymizeCurrentUserAccount } from '../../user/user.service.js';
 import { enqueueUserNotification } from '../../notifications/notifications.write.js';
 import { visibleNotifications } from '../../notifications/notifications.service.js';
 import { loadEventAccess } from '../access.service.js';
-import { listOrganizerEvents, transferEventOwnership } from '../event-staff.service.js';
-import { grantEventOwnership, resolveIntegrationAuditUserId } from '../ownership.js';
+import {
+  assignEventToOrganization,
+  listOrganizerEvents,
+  transferEventOwnership,
+} from '../event-staff.service.js';
+import { removeOrganizerMember, setOrganizerMemberRoles } from '../organizer.service.js';
+import {
+  grantEventOwnership,
+  resolveIntegrationAuditUserId,
+  revokeEventOwnership,
+} from '../ownership.js';
 import { resolveStaffRecipients } from '../recipients.js';
 
 const url = settings.url ?? 'mysql://root@127.0.0.1:13380/ofeed_ownership_test';
@@ -182,12 +191,151 @@ describe.skipIf(!settings.url)('single event ownership on disposable MariaDB (AD
         keepPreviousOwnerAs: 'NONE',
       }),
     ]);
-    // The first transfer revokes the creator's ownership, so the second fails its permission check
-    // or applies after it; either way exactly one owner remains.
-    expect(results.some((r) => r.status === 'fulfilled')).toBe(true);
+    // The permission is verified again under the event lock: the loser sees
+    // that the first transfer already took the ownership away and is refused.
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    const loser = results.find((r) => r.status === 'rejected');
+    expect(loser).toMatchObject({ reason: { statusCode: expect.any(Number) } });
+    expect([403, 404]).toContain((loser as PromiseRejectedResult).reason.statusCode);
     const finalOwners = await owners(event.id);
     expect(finalOwners).toHaveLength(1);
-    expect([x.id, y.id]).toContain(finalOwners[0]);
+    const winner = results[0]?.status === 'fulfilled' ? x.id : y.id;
+    expect(finalOwners).toEqual([winner]);
+    // Exactly one transfer was audited and the epoch moved once.
+    expect(
+      await client.auditLog.count({
+        where: { eventId: event.id, action: 'event.ownership.transfer' },
+      }),
+    ).toBe(1);
+  });
+
+  it('refuses a transfer or organization move by someone whose ownership ended while waiting', async () => {
+    const owner = await makeUser();
+    const next = await makeUser();
+    const event = await makeEvent(owner.id);
+    // Another connection holds the event lock and hands the event over.
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let locked: () => void = () => undefined;
+    const lockTaken = new Promise<void>((resolve) => {
+      locked = resolve;
+    });
+    const handover = second.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM Event WHERE id = ${event.id} FOR UPDATE`;
+      locked();
+      await gate;
+      await revokeEventOwnership(tx, event.id);
+      await grantEventOwnership(tx, { eventId: event.id, userId: next.id });
+    });
+    await lockTaken;
+    const stale = transferEventOwnership(client, jwt(owner.id), {
+      eventId: event.id,
+      newOwnerUserId: owner.id === next.id ? next.id : (await makeUser()).id,
+      keepPreviousOwnerAs: 'NONE',
+    });
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    release();
+    await handover;
+    await expect(stale).rejects.toMatchObject({ statusCode: expect.any(Number) });
+    expect(await owners(event.id)).toEqual([next.id]);
+  });
+
+  it('keeps an event that was transferred while the former owner deleted the account', async () => {
+    const former = await makeUser();
+    const current = await makeUser();
+    const event = await makeEvent(former.id);
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let locked: () => void = () => undefined;
+    const lockTaken = new Promise<void>((resolve) => {
+      locked = resolve;
+    });
+    // The transfer holds the event lock; the deletion has already read its
+    // candidates and waits for the same lock.
+    const transfer = second.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM Event WHERE id = ${event.id} FOR UPDATE`;
+      locked();
+      await gate;
+      await revokeEventOwnership(tx, event.id);
+      await grantEventOwnership(tx, { eventId: event.id, userId: current.id });
+    });
+    await lockTaken;
+    const deletion = anonymizeCurrentUserAccount(
+      jwt(former.id) as never,
+      { currentPassword: 'correct horse battery', deleteEvents: true } as never,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    release();
+    await transfer;
+    await deletion;
+    expect(await client.event.count({ where: { id: event.id } })).toBe(1);
+    expect(await owners(event.id)).toEqual([current.id]);
+  });
+
+  it('revokes offline grants when an organization role changes, the member leaves or the event moves', async () => {
+    const owner = await makeUser();
+    const member = await makeUser();
+    const other = await makeUser();
+    const org = await client.organizerOrganization.create({
+      data: {
+        slug: `own-test-${randomUUID().slice(0, 8)}`,
+        kind: 'ORIENTEERING_CLUB',
+        displayName: 'Grant club',
+        createdById: owner.id,
+        members: {
+          create: [
+            { userId: owner.id, roles: { create: { role: 'OWNER' } } },
+            { userId: member.id, roles: { create: { role: 'EVENT_MANAGER' } } },
+            { userId: other.id, roles: { create: { role: 'EVENT_MANAGER' } } },
+          ],
+        },
+      },
+    });
+    const event = await makeEvent(owner.id);
+    await client.event.update({
+      where: { id: event.id },
+      data: { organizerOrganizationId: org.id },
+    });
+    const grant = async (userId: number) =>
+      (
+        await client.offlineGrant.create({
+          data: {
+            eventId: event.id,
+            userId,
+            deviceId: 'tablet',
+            permissions: ['timing.readout'],
+            issuedAt: new Date(),
+            expiresAt: new Date(Date.now() + 3_600_000),
+            authorityEpoch: 1,
+          },
+        })
+      ).id;
+    const revoked = async (id: string) =>
+      (await client.offlineGrant.findUniqueOrThrow({ where: { id } })).revokedAt !== null;
+
+    const g1 = await grant(member.id);
+    const gOther = await grant(other.id);
+    await setOrganizerMemberRoles(client, jwt(owner.id), {
+      organizationId: org.id,
+      userId: member.id,
+      roles: ['MEMBER'],
+    });
+    expect(await revoked(g1)).toBe(true);
+    expect(await revoked(gOther)).toBe(false);
+
+    await removeOrganizerMember(client, jwt(owner.id), org.id, other.id);
+    expect(await revoked(gOther)).toBe(true);
+
+    const before = (await client.event.findUniqueOrThrow({ where: { id: event.id } }))
+      .authorityEpoch;
+    await assignEventToOrganization(client, jwt(owner.id), event.id, null);
+    expect((await client.event.findUniqueOrThrow({ where: { id: event.id } })).authorityEpoch).toBe(
+      before + 1,
+    );
   });
 
   it('keeps events transferred away when the former owner deletes the account', async () => {

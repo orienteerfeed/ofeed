@@ -15,6 +15,7 @@ import { ConflictError, ValidationError } from '../../exceptions/index.js';
 import { AuthzError, type AuthzAuthContext } from '../../utils/authz.js';
 import { fetchAresOrganizer } from '../event/organizer-ares.service.js';
 import { requireOrganizationPermission, requireUserId } from './access.service.js';
+import { revokeOrganizationEventGrants } from './ownership.js';
 import { writeAudit } from './audit.js';
 
 type Tx = Prisma.TransactionClient;
@@ -293,6 +294,7 @@ export async function setOrganizerMemberRoles(
     await tx.organizerMemberRole.createMany({
       data: roles.map((role) => ({ memberId: member.id, role })),
     });
+    await revokeOrganizationEventGrants(tx, data.organizationId, data.userId);
     await writeAudit(tx, {
       actorId: access.userId,
       organizationId: data.organizationId,
@@ -338,6 +340,7 @@ export async function removeOrganizerMember(
       }
     }
     await tx.organizerMember.delete({ where: { id: member.id } });
+    await revokeOrganizationEventGrants(tx, organizationId, userId);
     await writeAudit(tx, {
       actorId,
       organizationId,

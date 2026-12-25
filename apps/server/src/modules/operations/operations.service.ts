@@ -130,7 +130,14 @@ async function authorize(
   if (!grant || grant.userId !== context.userId || grant.eventId !== context.eventId) {
     return { ok: false, code: 'FORBIDDEN', reason: 'Unknown offline grant.' };
   }
-  if (grant.revokedAt || grant.authorityEpoch !== state.authorityEpoch) {
+  // A grant never outlives the holder's access to the event: someone who is no
+  // longer staff (removed, organization role gone, event moved) has no permission
+  // at all under the lock, whatever grant they hold.
+  if (
+    grant.revokedAt ||
+    grant.authorityEpoch !== state.authorityEpoch ||
+    state.permissions.size === 0
+  ) {
     return { ok: false, code: 'GRANT_REVOKED', reason: 'The offline grant was revoked.' };
   }
   if (context.nowMs > grant.expiresAt.getTime() + GRANT_RECONCILIATION_WINDOW_MS) {
@@ -649,19 +656,22 @@ export async function issueOfflineGrant(
   input: { deviceId: string; hours: number },
   nowMs: number = Date.now(),
 ): Promise<OfflineGrantToken> {
-  const access = await requireEventPermission(db, auth, eventId, 'offline.prepare');
+  // Fast refusal for callers without any right; the decisive check follows
+  // under the event lock, where ingestion and revocation also run.
+  await requireEventPermission(db, auth, eventId, 'offline.prepare');
   const hours = Math.min(Math.max(Math.trunc(input.hours), 1), 72);
-  const event = await db.event.findUniqueOrThrow({
-    where: { id: eventId },
-    select: { authorityEpoch: true },
-  });
-  const permissions = [...access.permissions].filter((permission) =>
-    COMMAND_PERMISSIONS.has(permission),
-  );
   const issuedAt = new Date(nowMs);
   const expiresAt = new Date(nowMs + hours * 60 * 60 * 1000);
   const id = randomUUID();
-  await db.$transaction(async (tx) => {
+  const unsigned = await eventPunchTransaction(db, eventId, async (tx) => {
+    const access = await requireEventPermission(tx, auth, eventId, 'offline.prepare');
+    const event = await tx.event.findUniqueOrThrow({
+      where: { id: eventId },
+      select: { authorityEpoch: true },
+    });
+    const permissions = [...access.permissions].filter((permission) =>
+      COMMAND_PERMISSIONS.has(permission),
+    );
     await tx.offlineGrant.create({
       data: {
         id,
@@ -683,18 +693,19 @@ export async function issueOfflineGrant(
       targetId: id,
       details: { hours, permissions: permissions.length },
     });
+    const token: Omit<OfflineGrantToken, 'signature'> = {
+      grantId: id,
+      actorId: access.userId,
+      deviceId: input.deviceId,
+      eventId,
+      organizationId: access.organizationId,
+      permissions,
+      issuedAt: issuedAt.toISOString(),
+      expiresAt: expiresAt.toISOString(),
+      authorityEpoch: event.authorityEpoch,
+    };
+    return token;
   });
-  const unsigned: Omit<OfflineGrantToken, 'signature'> = {
-    grantId: id,
-    actorId: access.userId,
-    deviceId: input.deviceId,
-    eventId,
-    organizationId: access.organizationId,
-    permissions,
-    issuedAt: issuedAt.toISOString(),
-    expiresAt: expiresAt.toISOString(),
-    authorityEpoch: event.authorityEpoch,
-  };
   return { ...unsigned, signature: signGrant(unsigned) };
 }
 
@@ -705,14 +716,15 @@ export async function revokeOfflineGrant(
   eventId: string,
   grantId: string,
 ): Promise<boolean> {
-  const access = await loadEventAccess(db, auth, eventId);
-  const grant = await db.offlineGrant.findUnique({ where: { id: grantId } });
-  if (!grant || grant.eventId !== eventId) throw new AuthzError('Grant not found', 404);
-  if (grant.userId !== access.userId && !access.permissions.has('event.members.manage')) {
-    throw new AuthzError('Forbidden', 403);
-  }
-  if (grant.revokedAt) return true;
-  await db.$transaction(async (tx) => {
+  await loadEventAccess(db, auth, eventId);
+  await eventPunchTransaction(db, eventId, async (tx) => {
+    const access = await loadEventAccess(tx, auth, eventId);
+    const grant = await tx.offlineGrant.findUnique({ where: { id: grantId } });
+    if (!grant || grant.eventId !== eventId) throw new AuthzError('Grant not found', 404);
+    if (grant.userId !== access.userId && !access.permissions.has('event.members.manage')) {
+      throw new AuthzError('Forbidden', 403);
+    }
+    if (grant.revokedAt) return;
     await tx.offlineGrant.update({ where: { id: grantId }, data: { revokedAt: new Date() } });
     await writeAudit(tx, {
       actorId: access.userId,
