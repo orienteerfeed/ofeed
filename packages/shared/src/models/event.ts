@@ -38,6 +38,9 @@ export const eventSchema = z.object({
   vatPayer: z.boolean().optional(),
   vatRate: z.number().nullable().optional(),
   lateEntryFeePercent: z.number().nullable().optional(),
+  /** Historical creator; carries no access rights (ADR 0034). */
+  createdById: z.number().int().nullable().optional(),
+  /** @deprecated Alias of `createdById`, kept for existing consumers. */
   authorId: z.number().int().nullable().optional(),
   createdAt: dateLikeSchema,
   updatedAt: dateLikeSchema,
