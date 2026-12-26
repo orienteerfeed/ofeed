@@ -12,6 +12,7 @@ const LANGUAGES: { key: Locale; country: string; label: string; nativeName: stri
   { key: 'de', country: 'de', label: 'German',   nativeName: 'Deutsch' },
   { key: 'es', country: 'es', label: 'Spanish',  nativeName: 'Español' },
   { key: 'fr', country: 'fr', label: 'French',   nativeName: 'Français' },
+  { key: 'ro', country: 'ro', label: 'Romanian', nativeName: 'Română' },
   { key: 'sv', country: 'se', label: 'Swedish',  nativeName: 'Svenska' },
 ]
 
