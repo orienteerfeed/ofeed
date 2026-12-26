@@ -283,7 +283,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
             firstLocked.promise,
             first.then(async (response) => {
               throw new Error(
-                `First request did not lock: ${response.status} ${await response.text()}`,
+                `First request did not lock: ${response.status} ${await response.clone().text()}`,
               );
             }),
           ]);
@@ -292,7 +292,7 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
             secondAttempted.promise,
             second.then(async (response) => {
               throw new Error(
-                `Second request did not lock: ${response.status} ${await response.text()}`,
+                `Second request did not lock: ${response.status} ${await response.clone().text()}`,
               );
             }),
           ]);
