@@ -378,7 +378,8 @@ and this project adheres to
 
 - About 870 French client translations from Weblate, mainly for administration,
   event settings, results, splits, profile and sign-in. Strings that Weblate had
-  stored under the wrong keys were matched back to the right ones.
+  stored under the wrong keys were matched back to the right ones, and the
+  remaining strings, mainly device status, were translated.
 - Ownership transfer, organization move, role change and member removal verify
   permission again under the event lock; account deletion re-reads ownership
   with locking reads; organization role changes, removals and event moves revoke
