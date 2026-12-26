@@ -525,10 +525,11 @@
           },
           "React": "Réagir",
           "PickerLabel": "Choisir une réaction",
-          "SummaryAria": "Réactions : {{count}}. Ouvrir le choix de réaction",
+          "SummaryAria": "Réactions : {{count}}. Afficher le détail",
           "SignInRequired": "Connectez-vous pour réagir.",
           "SignIn": "Se connecter",
-          "Failed": "La réaction n’a pas pu être enregistrée"
+          "Failed": "La réaction n’a pas pu être enregistrée",
+          "BreakdownTitle": "Réactions reçues"
         }
       },
       "Splits": {

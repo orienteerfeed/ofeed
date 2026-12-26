@@ -80,12 +80,12 @@
     "sv": "Välj en reaktion"
   },
   "Pages.Event.Results.Reactions.SummaryAria": {
-    "en": "Reactions: {{count}}. Open the reaction picker",
-    "cs": "Reakce: {{count}}. Otevřít výběr reakce",
-    "de": "Reaktionen: {{count}}. Reaktionsauswahl öffnen",
-    "fr": "Réactions : {{count}}. Ouvrir le choix de réaction",
-    "es": "Reacciones: {{count}}. Abrir selector de reacciones",
-    "sv": "Reaktioner: {{count}}. Öppna reaktionsväljaren"
+    "en": "Reactions: {{count}}. Show the breakdown",
+    "cs": "Reakce: {{count}}. Zobrazit přehled",
+    "de": "Reaktionen: {{count}}. Übersicht anzeigen",
+    "fr": "Réactions : {{count}}. Afficher le détail",
+    "es": "Reacciones: {{count}}. Mostrar el desglose",
+    "sv": "Reaktioner: {{count}}. Visa fördelningen"
   },
   "Pages.Event.Results.Reactions.SignInRequired": {
     "en": "Sign in to react.",
@@ -222,5 +222,13 @@
     "fr": "Paramètres des réactions enregistrés",
     "es": "Ajustes de reacciones guardados",
     "sv": "Reaktionsinställningar sparade"
+  },
+  "Pages.Event.Results.Reactions.BreakdownTitle": {
+    "en": "Reactions received",
+    "cs": "Přijaté reakce",
+    "de": "Erhaltene Reaktionen",
+    "fr": "Réactions reçues",
+    "es": "Reacciones recibidas",
+    "sv": "Mottagna reaktioner"
   }
 }

@@ -39,23 +39,25 @@ export const MAX_SUMMARY_EMOJI = 3;
 export interface ReactionSummaryData {
   total: number;
   top: ReactionKey[];
+  /** Every received reaction with its count, most frequent first (canonical order on ties). */
+  breakdown: ReactionCount[];
 }
 
-/** Up to three most frequent reactions (ties keep the canonical order) and the total. */
+/** Up to three most frequent reactions, the full breakdown (ties keep the canonical order) and the total. */
 export function summarizeReactions(
   counts: readonly ReactionCount[]
 ): ReactionSummaryData {
   const positive = counts.filter(entry => entry.count > 0);
   const total = positive.reduce((sum, entry) => sum + entry.count, 0);
-  const top = [...positive]
-    .sort(
-      (a, b) =>
-        b.count - a.count ||
-        REACTION_KEYS.indexOf(a.reaction) - REACTION_KEYS.indexOf(b.reaction)
-    )
+  const breakdown = [...positive].sort(
+    (a, b) =>
+      b.count - a.count ||
+      REACTION_KEYS.indexOf(a.reaction) - REACTION_KEYS.indexOf(b.reaction)
+  );
+  const top = breakdown
     .slice(0, MAX_SUMMARY_EMOJI)
     .map(entry => entry.reaction);
-  return { total, top };
+  return { total, top, breakdown };
 }
 
 /** Reactions the picker offers for a class under the event policy. */

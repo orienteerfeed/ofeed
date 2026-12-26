@@ -77,7 +77,13 @@ export interface ReactionsContextValue {
 const DISABLED: ReactionsContextValue = {
   enabled: false,
   canReact: false,
-  summaryFor: () => ({ total: 0, top: [], mine: null, highlighted: false }),
+  summaryFor: () => ({
+    total: 0,
+    top: [],
+    breakdown: [],
+    mine: null,
+    highlighted: false,
+  }),
   rowProps: () => ({}) as LongPressHandlers & { 'data-reaction-row': number },
   nameProps: () => ({}) as HoverIntentHandlers,
   openFromElement: () => undefined,
@@ -270,6 +276,10 @@ export function ReactionsProvider({
       if (!canReact) return {} as HoverIntentHandlers;
       const intent = hoverIntent.bind((element, point) => {
         if (openRef.current?.competitorId === competitorId) return;
+        // The pointer rests on the summary the viewer just clicked: do not stack the picker on
+        // top of its breakdown popup.
+        if (document.querySelector('[data-reaction-total][data-state="open"]'))
+          return;
         cancelHoverClose();
         setOpen({
           competitorId,

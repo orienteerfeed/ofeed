@@ -1981,10 +1981,11 @@
           },
           "React": "Reagovat",
           "PickerLabel": "Vyberte reakci",
-          "SummaryAria": "Reakce: {{count}}. Otevřít výběr reakce",
+          "SummaryAria": "Reakce: {{count}}. Zobrazit přehled",
           "SignInRequired": "Pro reakci se přihlaste.",
           "SignIn": "Přihlásit se",
-          "Failed": "Reakci se nepodařilo uložit"
+          "Failed": "Reakci se nepodařilo uložit",
+          "BreakdownTitle": "Přijaté reakce"
         }
       },
       "Splits": {
