@@ -79,7 +79,7 @@ administrator; every call is authorized again.
 
 | Tool | Risk | Category | Scopes | Feature | Weight | Description |
 | ---- | ---- | -------- | ------ | ------- | ------ | ----------- |
-| `list_my_events` | R1 | read | `organizer:read` | – | 1 | Events where the user is the author or a team member, including unpublished ones. |
+| `list_my_events` | R1 | read | `organizer:read` | – | 1 | Events where the user is a team member, including unpublished ones. |
 | `get_event_configuration` | R1 | read | `organizer:read` | – | 2 | Configuration of an event the user manages: publication, entry window, timing, split publication, start mode, payments readiness and class count. |
 | `get_event_readiness` | R1 | read | `organizer:read` | – | 4 | Preparation checklist of an event the user manages: setup tasks, their progress and recommended deadlines, and key milestones. |
 | `get_event_publication_status` | R1 | read | `organizer:read` | – | 2 | What the public can see of an event the user manages: event, start list revisions, results and split publication per class. |

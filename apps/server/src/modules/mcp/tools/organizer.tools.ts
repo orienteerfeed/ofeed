@@ -36,7 +36,7 @@ const EDITABLE = ['name', 'organizer', 'location', 'latitude', 'longitude'] as c
 export const listMyEvents = defineTool({
   name: 'list_my_events',
   title: 'List my organized events',
-  description: 'Events where the user is the author or a team member, including unpublished ones.',
+  description: 'Events where the user is a team member, including unpublished ones.',
   risk: 'R1',
   category: 'read',
   scopes: ['organizer:read'],
