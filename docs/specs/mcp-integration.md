@@ -1,11 +1,12 @@
 # MCP integration (AI connector)
 
-- Status: implemented (P0), not deployed; migration not applied
-- Issue: pending (local branch `feature/mcp-connector`, no issue or PR yet)
-- Related ADRs: [0034](../architecture/adr/0034-mcp-connector-in-api.md),
-  [0035](../architecture/adr/0035-connector-oauth-authorization-server.md),
-  [0036](../architecture/adr/0036-operation-proposals-and-approval.md),
-  [0037](../architecture/adr/0037-mcp-limits-quotas-usage.md)
+- Status: implemented (P0), not deployed; migration applied to the shared
+  development database only
+- Issue: pending (branch `feature/mcp-connector-develop`, no issue or PR yet)
+- Related ADRs: [0036](../architecture/adr/0036-mcp-connector-in-api.md),
+  [0037](../architecture/adr/0037-connector-oauth-authorization-server.md),
+  [0038](../architecture/adr/0038-operation-proposals-and-approval.md),
+  [0039](../architecture/adr/0039-mcp-limits-quotas-usage.md)
 - Tool catalog: [docs/api/mcp-tools.md](../api/mcp-tools.md)
 - Operations: [docs/ops/mcp.md](../ops/mcp.md)
 

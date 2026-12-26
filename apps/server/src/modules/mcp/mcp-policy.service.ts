@@ -15,7 +15,7 @@ import { publishShared, subscribeShared } from '../../lib/redis.js';
 type Db = AppPrismaClient | Prisma.TransactionClient;
 
 /**
- * Runtime MCP configuration (ADR 0037). Environment flags are the upper bound;
+ * Runtime MCP configuration (ADR 0039). Environment flags are the upper bound;
  * database settings can only narrow them. Values are cached per replica for a
  * short time and invalidated across replicas through Redis pub/sub.
  */

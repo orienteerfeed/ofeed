@@ -2338,7 +2338,7 @@ model EventOwnershipReview {
 }
 
 // ---------------------------------------------------------------------------
-// Delegated connectors (MCP) — ADR 0035 / 0036 / 0037.
+// Delegated connectors (MCP) — ADR 0037 / 0038 / 0039.
 // Separate from the legacy client_credentials OAuth* tables on purpose:
 // public clients, PKCE, resource-bound grants, hashed codes and tokens.
 // ---------------------------------------------------------------------------
@@ -2514,7 +2514,7 @@ enum McpProposalStatus {
   FAILED
 }
 
-// Immutable operation proposal; approval happens in the trusted OFeed UI (ADR 0036).
+// Immutable operation proposal; approval happens in the trusted OFeed UI (ADR 0038).
 model McpOperationProposal {
   id              String            @id @db.Char(36)
   kind            McpProposalKind

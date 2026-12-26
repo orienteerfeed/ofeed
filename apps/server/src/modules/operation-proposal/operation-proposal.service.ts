@@ -19,7 +19,7 @@ import {
 type Db = AppPrismaClient | Prisma.TransactionClient;
 
 /**
- * Operation proposals (ADR 0036). An AI connector can only PROPOSE an R4
+ * Operation proposals (ADR 0038). An AI connector can only PROPOSE an R4
  * operation; it executes after the signed-in user approves it inside OFeed.
  * The proposal is bound to the user, client, grant, target and a hash of the
  * normalized payload; approval re-validates and re-prices, and execution is a

@@ -241,7 +241,7 @@ const envSchema = z.object({
     }),
   REDIS_URL: z.string().url().optional(),
 
-  // MCP connector (ADR 0034–0037). Off by default; requires REDIS_URL when enabled.
+  // MCP connector (ADR 0036–0039). Off by default; requires REDIS_URL when enabled.
   MCP_ENABLED: booleanEnv(false),
   // Canonical protected resource URL; also the access token audience.
   MCP_RESOURCE_URL: z.string().url().default('http://localhost:3000/mcp'),
@@ -330,7 +330,7 @@ if (env.NODE_ENV === 'production') {
 }
 
 // The MCP connector depends on Redis for distributed limits, quotas and revocation
-// propagation (ADR 0037). Without it the connector stays off; the rest of the API runs.
+// propagation (ADR 0039). Without it the connector stays off; the rest of the API runs.
 if (env.MCP_ENABLED && !env.REDIS_URL) {
   console.error('MCP_ENABLED=true requires REDIS_URL; the MCP connector is disabled.');
   env.MCP_ENABLED = false;

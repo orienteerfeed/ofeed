@@ -12,7 +12,7 @@ import { loadEventAccess } from '../organizer/access.service.js';
 type Db = AppPrismaClient | Prisma.TransactionClient;
 
 /**
- * Central publication and visibility policy (brief §9, ADR 0034).
+ * Central publication and visibility policy (brief §9, ADR 0036).
  *
  * Resolved before protected data is queried. Spectators and athletes see only
  * published data; staff of the event see unpublished data only when their

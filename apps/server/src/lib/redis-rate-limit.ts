@@ -2,7 +2,7 @@ import type { RedisClient } from './redis.js';
 import { withRedisDeadline } from './redis.js';
 
 /**
- * Atomic multi-dimension limiter (ADR 0037).
+ * Atomic multi-dimension limiter (ADR 0039).
  *
  * A request is checked against every applicable rule at once and counted only
  * when all of them pass, so a rejection by one dimension never consumes

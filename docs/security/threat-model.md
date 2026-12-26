@@ -75,7 +75,7 @@ victim's email at the provider. See ADR 0008.
 
 ## AI connector (MCP)
 
-Design: [spec](../specs/mcp-integration.md), ADRs 0034–0037.
+Design: [spec](../specs/mcp-integration.md), ADRs 0036–0039.
 
 | Threat | Control | Evidence |
 | ------ | ------- | -------- |
@@ -110,9 +110,6 @@ own policy, but the first-party APIs are unchanged:
   exposed by GraphQL and applied by the web client and reports only. The
   competitor GraphQL types return times and statuses regardless of the mode, so
   an API client can still compute an order.
-- Split publication is bypassed for the event author and platform admins only,
-  not for other staff with `results.read`, so it does not match the event role
-  model used by the connector.
 
 Follow-up: move REST and GraphQL result resolvers onto
 `modules/visibility/event-visibility.policy.ts`.

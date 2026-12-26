@@ -2,7 +2,7 @@
 
 The MCP connector lets users connect AI assistants to OFeed. Design:
 [spec](../specs/mcp-integration.md), ADRs
-[0034](../architecture/adr/0034-mcp-connector-in-api.md)–[0037](../architecture/adr/0037-mcp-limits-quotas-usage.md),
+[0036](../architecture/adr/0036-mcp-connector-in-api.md)–[0039](../architecture/adr/0039-mcp-limits-quotas-usage.md),
 [tool catalog](../api/mcp-tools.md).
 
 ## Endpoints

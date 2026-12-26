@@ -1,4 +1,4 @@
-# 0034: MCP connector inside the API, stateless Streamable HTTP
+# 0036: MCP connector inside the API, stateless Streamable HTTP
 
 - Status: proposed
 - Date: 2026-12-19

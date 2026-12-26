@@ -2,7 +2,7 @@ import type { Prisma } from '../generated/prisma/client.js';
 
 /**
  * Present when a third-party application acts for the user (MCP connector).
- * A delegated principal never inherits platform administration (ADR 0035).
+ * A delegated principal never inherits platform administration (ADR 0037).
  */
 export type AuthDelegation = {
   channel: 'mcp';
@@ -34,9 +34,7 @@ type AuthzPrismaClient = {
     findUnique: (args: {
       where: { id: string };
       select: Prisma.EventSelect;
-    }) =>
-      | Promise<Record<string, unknown> | null>
-      | (Record<string, unknown> | null);
+    }) => Promise<Record<string, unknown> | null> | (Record<string, unknown> | null);
   };
 };
 

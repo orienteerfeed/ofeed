@@ -52,7 +52,7 @@ async function platformRole(
     select: { role: true, deletedAt: true },
   });
   if (!user || user.deletedAt) throw new AuthzError('User unavailable', 401);
-  // A connected application never acts with platform administration (ADR 0035).
+  // A connected application never acts with platform administration (ADR 0037).
   if (isDelegatedAuth(auth)) return 'USER';
   return user.role === 'ADMIN' ? 'ADMIN' : 'USER';
 }

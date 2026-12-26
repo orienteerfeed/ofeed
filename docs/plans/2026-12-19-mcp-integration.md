@@ -1,7 +1,8 @@
 # MCP integration — implementation ledger
 
-- Branch: `feature/mcp-connector` (local only; `feature/mcp-integration` is
-  checked out in another worktree). No GitHub issue or PR per owner decision of
+- Branch: `feature/mcp-connector-develop` (the MCP commits of
+  `feature/mcp-connector` replayed onto `develop` on 2026-12-26;
+  `feature/mcp-integration` is checked out in another worktree). No GitHub issue or PR per owner decision of
   2026-12-19.
 - Scope source: owner brief "OFEED — Production-Grade MCP Integration"
   (sections 1–35); approved plan of 2026-12-19.
@@ -39,7 +40,7 @@
 | i18n en, cs, de, es, fr, sv | done | |
 | Metrics, ServiceMonitor, PrometheusRule, Grafana dashboard | done | Off by default |
 | nginx and Vite dev proxy | done | Routing checked with a stub upstream |
-| Docs (spec, ADRs 0034–0037, ops, catalog, security, data protection) | done | |
+| Docs (spec, ADRs 0036–0039, ops, catalog, security, data protection) | done | |
 | Migration `20261219120000_mcp_connectors` applied to shared DB | done | Owner approved 2026-12-19; `migrate deploy` |
 | End-to-end with the MCP SDK client, two replicas | done | 46/46, test rows removed |
 | Playwright flows, hosted AI assistant session, e2e as integration test | todo | |
@@ -57,6 +58,14 @@
 | Prettier on changed files | pass |
 | Helm render (monitoring on/off), `promtool check rules` (alerts and dashboard queries) | pass |
 | nginx `-t` and routing against a stub upstream | pass |
+
+## Checks (2026-12-26, after replaying onto `develop`)
+
+| Check | Result |
+| ----- | ------ |
+| `pnpm build`, `type-check`, `type-check:graphql`, `lint` | pass |
+| `pnpm test` (server 211 files passed, 19 database suites skipped; client 254) | pass |
+| Database suites, migration on a fresh database, end-to-end, Playwright | not run |
 
 ## Open questions
 

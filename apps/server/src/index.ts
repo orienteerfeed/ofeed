@@ -29,7 +29,7 @@ import { startMcpPolicySubscription } from './modules/mcp/mcp-policy.service.js'
 import { startMcpUsageWorkers } from './modules/mcp/mcp-usage.service.js';
 
 void startLiveBus(env.REDIS_URL);
-// Shared Redis for MCP limits, quotas and policy invalidation (ADR 0037).
+// Shared Redis for MCP limits, quotas and policy invalidation (ADR 0039).
 let stopMcpPolicySubscription: () => void = () => undefined;
 const stopMcpUsageWorkers = env.MCP_ENABLED
   ? startMcpUsageWorkers(prisma, (error) => logger.error('MCP usage worker failed', { error }))

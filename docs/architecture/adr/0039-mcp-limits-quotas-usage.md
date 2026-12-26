@@ -1,4 +1,4 @@
-# 0037: Distributed MCP rate limits, quotas and usage accounting
+# 0039: Distributed MCP rate limits, quotas and usage accounting
 
 - Status: proposed
 - Date: 2026-12-19

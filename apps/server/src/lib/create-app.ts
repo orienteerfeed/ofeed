@@ -233,7 +233,7 @@ export default function createApp() {
 
   app.use('*', timing());
 
-  // Connector endpoints (ADR 0035): discovery and OAuth endpoints are called by
+  // Connector endpoints (ADR 0037): discovery and OAuth endpoints are called by
   // public clients without cookies, so any origin may read them; /mcp allows only
   // configured browser origins and never credentials.
   const connectorPublicCors = cors({
@@ -274,7 +274,7 @@ export default function createApp() {
       'X-OFeed-Source-Type',
       'X-OFeed-Source-Id',
       'X-Ofeed-Session',
-        'X-Ofeed-Viewer-Key',
+      'X-Ofeed-Viewer-Key',
     ],
     credentials: true,
     exposeHeaders: [
@@ -365,7 +365,7 @@ export default function createApp() {
     }
 
     // The MCP endpoint and connector OAuth endpoints enforce distributed limits themselves
-    // (ADR 0037); the per-process limiter would key them by the proxy address.
+    // (ADR 0039); the per-process limiter would key them by the proxy address.
     if (path === '/mcp' || path.startsWith('/oauth/')) {
       await next();
       return;

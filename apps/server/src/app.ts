@@ -17,7 +17,7 @@ app.route('/', health);
 app.route('/', metrics);
 app.route('/', graphql);
 app.route('/', restRoutes);
-// Delegated connectors (ADR 0034/0035); both answer 404 while MCP_ENABLED=false.
+// Delegated connectors (ADR 0036/0037); both answer 404 while MCP_ENABLED=false.
 app.route('/', connectorOAuth);
 app.route('/', createMcpRouter());
 

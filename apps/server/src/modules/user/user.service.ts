@@ -636,7 +636,7 @@ export async function anonymizeCurrentUserAccount(
     await tx.competitorFavorite.deleteMany({ where: { userId } });
     await tx.athleteFollow.deleteMany({ where: { userId } });
 
-    // AI connector data (ADR 0035-0037): end every connection and erase personal usage data.
+    // AI connector data (ADR 0037-0039): end every connection and erase personal usage data.
     const connectorGrants = await tx.connectorGrant.findMany({
       where: { userId },
       select: { id: true },

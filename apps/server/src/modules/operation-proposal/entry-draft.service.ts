@@ -16,7 +16,7 @@ import { availablePaymentMethodsForEvent } from '../event/event-payment-methods.
 type Db = AppPrismaClient | Prisma.TransactionClient;
 
 /**
- * Server-side entry drafts for delegated registration (ADR 0036). A draft
+ * Server-side entry drafts for delegated registration (ADR 0038). A draft
  * holds no capacity and no start slot; it is priced and validated against the
  * live event state on every preview and again when the user approves.
  */

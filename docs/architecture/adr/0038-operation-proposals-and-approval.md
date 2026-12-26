@@ -1,4 +1,4 @@
-# 0036: Operation proposals and trusted approval
+# 0038: Operation proposals and trusted approval
 
 - Status: proposed
 - Date: 2026-12-19

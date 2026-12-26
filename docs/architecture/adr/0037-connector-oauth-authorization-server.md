@@ -1,4 +1,4 @@
-# 0035: Delegated OAuth authorization server for connectors
+# 0037: Delegated OAuth authorization server for connectors
 
 - Status: proposed
 - Date: 2026-12-19
