@@ -13,6 +13,7 @@ import {
   lockCourseEvent,
 } from '../course-definition.source.js';
 import { courseImportSchema } from '../course-definition.schema.js';
+import * as courseSource from '../course-definition.source.js';
 
 it('requires a revision and an explicit flag for an empty sync', () => {
   expect(courseImportSchema.safeParse({ source: 'quickevent', mode: 'sync' }).success).toBe(false);
@@ -189,6 +190,139 @@ describe.runIf(process.env.RUN_COURSE_IMPORT_DB_TESTS === '1')(
         await db.event.delete({ where: { id: blankId } });
       }
     });
+
+    it.each([
+      ['course-first', 'StartList', false],
+      ['xml-first', 'StartList', false],
+      ['course-first', 'ResultList', true],
+      ['xml-first', 'ResultList', true],
+    ] as const)(
+      'serializes concurrent %s / %s imports (existing category: %s)',
+      async (order, root, existing) => {
+        const parallelId = randomUUID();
+        await db.event.create({
+          data: {
+            id: parallelId,
+            sportId,
+            currencyId,
+            createdById: userId,
+            members: { create: { userId, roles: { create: { role: 'OWNER' } } } },
+            date: new Date(),
+            name,
+          },
+        });
+        const initial = existing
+          ? await db.class.create({
+              data: { eventId: parallelId, externalId: 'RACE-CLASS', name: 'H21' },
+            })
+          : null;
+        const importCourse = async () =>
+          app.request(`${base}/${parallelId}/courses/import`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              ...fixture,
+              classes: [{ ...fixture.classes[0], iofExternalId: 'RACE-CLASS' }],
+            }),
+          });
+        const importXml = async () => {
+          const group = root === 'StartList' ? 'ClassStart' : 'ClassResult';
+          const form = new FormData();
+          form.set('eventId', parallelId);
+          form.set('validateXml', 'false');
+          form.set(
+            'file',
+            new Blob(
+              [
+                `
+            <${root} xmlns="http://www.orienteering.org/datastandard/3.0" iofVersion="3.0">
+              <Event><Name>Parallel import</Name></Event>
+              <${group}><Class maxNumberOfCompetitors="3" resultListMode="Default">
+                <Id>race-class</Id><Name>H21</Name>
+              </Class></${group}>
+            </${root}>`,
+              ],
+              { type: 'application/xml' },
+            ),
+            'parallel.xml',
+          );
+          return app.request('/rest/v1/upload/iof', { method: 'POST', body: form });
+        };
+
+        // Hold the real database event lock in the first request until the
+        // second request reaches the same lock. No simulated insert failures.
+        function deferred() {
+          let resolve!: () => void;
+          const promise = new Promise<void>((done) => {
+            resolve = done;
+          });
+          return { promise, resolve };
+        }
+        const firstLocked = deferred();
+        const secondAttempted = deferred();
+        const release = deferred();
+        const actualLock = courseSource.lockCourseEvent;
+        let attempts = 0;
+        using lock = vi
+          .spyOn(courseSource, 'lockCourseEvent')
+          .mockImplementation(async (tx, id) => {
+            if (id !== parallelId) return actualLock(tx, id);
+            const attempt = ++attempts;
+            if (attempt === 2) secondAttempted.resolve();
+            const event = await actualLock(tx, id);
+            if (attempt === 1) {
+              firstLocked.resolve();
+              await release.promise;
+            }
+            return event;
+          });
+        const first = order === 'course-first' ? importCourse() : importXml();
+        let second: Promise<Response> | undefined;
+        try {
+          await Promise.race([
+            firstLocked.promise,
+            first.then(async (response) => {
+              throw new Error(
+                `First request did not lock: ${response.status} ${await response.clone().text()}`,
+              );
+            }),
+          ]);
+          second = order === 'course-first' ? importXml() : importCourse();
+          await Promise.race([
+            secondAttempted.promise,
+            second.then(async (response) => {
+              throw new Error(
+                `Second request did not lock: ${response.status} ${await response.clone().text()}`,
+              );
+            }),
+          ]);
+          release.resolve();
+          const responses = await Promise.all([first, second]);
+          for (const response of responses) {
+            expect(response.status, await response.clone().text()).toBe(200);
+          }
+          expect(lock).toHaveBeenCalledTimes(2);
+          const categories = await db.class.findMany({ where: { eventId: parallelId } });
+          expect(categories).toHaveLength(1);
+          expect(categories[0]).toMatchObject({
+            ...(initial ? { id: initial.id } : {}),
+            courseImportExternalId: fixture.classes[0].externalId,
+            maxNumberOfCompetitors: 30,
+            resultListMode: 'Unordered',
+          });
+          expect(categories[0]!.externalId?.toLowerCase()).toBe('race-class');
+          expect(await db.classCourseVariant.count({ where: { classId: categories[0]!.id } })).toBe(
+            2,
+          );
+        } finally {
+          release.resolve();
+          await Promise.allSettled(second ? [first, second] : [first]);
+          await db.class.deleteMany({ where: { eventId: parallelId } });
+          await db.event.delete({ where: { id: parallelId } });
+        }
+      },
+      20000,
+    );
 
     it('does not replace an external ID when a sync supplies the same course name', async () => {
       const reimportId = randomUUID();
