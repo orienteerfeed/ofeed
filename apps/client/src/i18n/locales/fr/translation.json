@@ -519,9 +519,9 @@
             "fire": "Feu",
             "rocket": "Fusée",
             "bomb": "Bombe",
-            "poop": "Crotte",
             "seeNoEvil": "Je ne vois rien",
-            "dislike": "Je n’aime pas"
+            "dislike": "Je n’aime pas",
+            "hat": "Chapeau"
           },
           "React": "Réagir",
           "PickerLabel": "Choisir une réaction",
@@ -1290,7 +1290,7 @@
           "PolicyAllow": "Autoriser dans toutes les catégories",
           "PolicyYouth": "Positives uniquement chez les jeunes (par défaut)",
           "PolicyAll": "Positives uniquement partout",
-          "NegativeHint": "« Positives uniquement » masque bombe, crotte, « je ne vois rien » et « je n’aime pas ».",
+          "NegativeHint": "« Positives uniquement » masque bombe, « je ne vois rien » et « je n’aime pas ».",
           "RequireSignIn": "Exiger une connexion pour réagir",
           "RequireSignInHint": "Sinon les spectateurs anonymes peuvent réagir, avec une limitation de débit.",
           "Retention": "Les réactions restent ouvertes jusqu’à 7 jours après l’événement ; les enregistrements individuels sont ensuite supprimés, les totaux conservés.",

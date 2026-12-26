@@ -1,4 +1,5 @@
 import {
+  REACTION_KEYS,
   isPositiveReaction,
   reactionSettingsSchema,
   setCompetitorReactionInputSchema,
@@ -94,7 +95,7 @@ async function positiveOnlyClassIds(db: Db, event: ReactionEvent): Promise<numbe
     .map((cls) => cls.id);
 }
 
-const NEGATIVE = new Set<ReactionKey>(['bomb', 'poop', 'seeNoEvil', 'dislike']);
+const NEGATIVE = new Set<ReactionKey>(REACTION_KEYS.filter((key) => !isPositiveReaction(key)));
 
 /** Aggregates per competitor; negative counts of positive-only classes are not exposed. */
 export async function loadCompetitorCounts(

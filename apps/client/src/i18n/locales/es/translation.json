@@ -1836,7 +1836,7 @@
           "PolicyAllow": "Permitir en todas las categorías",
           "PolicyYouth": "Solo positivas en categorías juveniles (por defecto)",
           "PolicyAll": "Solo positivas en todas las categorías",
-          "NegativeHint": "«Solo positivas» oculta bomba, caca, «no ver el mal» y «no me gusta».",
+          "NegativeHint": "«Solo positivas» oculta bomba, «no ver el mal» y «no me gusta».",
           "RequireSignIn": "Exigir inicio de sesión para reaccionar",
           "RequireSignInHint": "De lo contrario, los espectadores anónimos pueden reaccionar, con límite de frecuencia.",
           "Retention": "Las reacciones siguen abiertas hasta 7 días después del evento; luego se eliminan los registros individuales y se conservan los totales.",
@@ -1971,9 +1971,9 @@
             "fire": "Fuego",
             "rocket": "Cohete",
             "bomb": "Bomba",
-            "poop": "Caca",
             "seeNoEvil": "No ver el mal",
-            "dislike": "No me gusta"
+            "dislike": "No me gusta",
+            "hat": "Chapó"
           },
           "React": "Reaccionar",
           "PickerLabel": "Elige una reacción",
