@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Board: Romanian language, translated by the Weblate community. Strings not yet
+  translated fall back to English.
 - Spectator reactions on result rows (#707, ADR 0035): eight reactions with live
   counts and a flight animation shown beside the club name (after the name from
   `lg`) without changing row height, a picker opened by hovering the name (mouse) or
