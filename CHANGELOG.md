@@ -378,6 +378,9 @@ and this project adheres to
 
 ### Fixed
 
+- IOF XML upload: a start or result list uploaded at the same time as the course
+  import no longer fails with `Class_event_external_uq`; it continues with the
+  class created by the parallel request.
 - Ownership transfer, organization move, role change and member removal verify
   permission again under the event lock; account deletion re-reads ownership
   with locking reads; organization role changes, removals and event moves revoke
