@@ -1977,10 +1977,11 @@
           },
           "React": "Reagera",
           "PickerLabel": "Välj en reaktion",
-          "SummaryAria": "Reaktioner: {{count}}. Öppna reaktionsväljaren",
+          "SummaryAria": "Reaktioner: {{count}}. Visa fördelningen",
           "SignInRequired": "Logga in för att reagera.",
           "SignIn": "Logga in",
-          "Failed": "Reaktionen kunde inte sparas"
+          "Failed": "Reaktionen kunde inte sparas",
+          "BreakdownTitle": "Mottagna reaktioner"
         }
       },
       "Splits": {

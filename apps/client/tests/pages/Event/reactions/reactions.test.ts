@@ -13,7 +13,15 @@ describe('summarizeReactions', () => {
       { reaction: 'rocket', count: 1 },
       { reaction: 'heart', count: 3 },
     ]);
-    expect(summary).toEqual({ total: 11, top: ['fire', 'heart', 'like'] });
+    expect(summary.total).toBe(11);
+    expect(summary.top).toEqual(['fire', 'heart', 'like']);
+    // The breakdown keeps every reaction, most frequent first.
+    expect(summary.breakdown).toEqual([
+      { reaction: 'fire', count: 5 },
+      { reaction: 'heart', count: 3 },
+      { reaction: 'like', count: 2 },
+      { reaction: 'rocket', count: 1 },
+    ]);
   });
 
   it('breaks ties in canonical order and ignores zero counts', () => {
@@ -22,11 +30,20 @@ describe('summarizeReactions', () => {
       { reaction: 'like', count: 1 },
       { reaction: 'bomb', count: 0 },
     ]);
-    expect(summary).toEqual({ total: 2, top: ['like', 'fire'] });
+    expect(summary.total).toBe(2);
+    expect(summary.top).toEqual(['like', 'fire']);
+    expect(summary.breakdown.map(entry => entry.reaction)).toEqual([
+      'like',
+      'fire',
+    ]);
   });
 
   it('is empty without reactions', () => {
-    expect(summarizeReactions([])).toEqual({ total: 0, top: [] });
+    expect(summarizeReactions([])).toEqual({
+      total: 0,
+      top: [],
+      breakdown: [],
+    });
   });
 });
 

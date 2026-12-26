@@ -17,14 +17,27 @@ Non-goals: comments, per-reaction user lists, relay and club result views
 
 ## Current behavior and proposed behavior
 
-Result rows are read-only. Proposed: a summary (up to three overlapping emoji
-and the total) on the club line of each category row; a popup picker opened by
-tapping the summary or long-pressing the row (450 ms); live counts and flights
-through a GraphQL subscription.
+Result rows are read-only. Proposed: a minimal summary (up to three
+overlapping emoji and the total) with no text and no extra line. Below `lg`,
+where the club is shown under the name, it sits beside the club name; from `lg`
+(club in its own column) it follows the competitor name. Clicking or tapping the
+summary opens a read-only popup that lists every received reaction below each
+other with its count (most frequent first, the viewer's own reaction in bold);
+it also works after the reaction window closed. Reacting is a separate path: a
+picker opens by hovering the name for 600 ms (mouse) or long-pressing the row
+(touch, 450 ms). Live counts and flights come through a GraphQL subscription.
 
-Observed facts that differ from the issue text: category rows are `h-11`
-(44 px), not 52 px; the row height is kept. There is no per-event end date, so
-the reaction window counts from `Event.date`.
+Observed facts that differ from the issue text: the rows are not 52 px and the
+reaction UI must not change their height at any breakpoint (verified against a
+reactions-off baseline on desktop and at 320 px). There is no per-event end
+date, so the reaction window counts from `Event.date`.
+
+| Input | Behavior |
+| --- | --- |
+| Mouse | Resting on the name (moving less than 8 px) for 600 ms opens a non-modal picker above the pointer; focus is not moved. It closes 250 ms after the pointer leaves both the name and the picker, on Escape, on scroll or on a click elsewhere. After choosing or dismissing it, hover intent stays off until the mouse really moves. |
+| Touch | Long-press on the row (450 ms), slide to choose, release to send. |
+| Click / tap on the summary | Read-only breakdown popup (emoji, name, count per reaction); Escape or a click elsewhere closes it. While it is open the hover picker does not open. |
+| Keyboard | Every row has a screen-reader-only icon button that becomes visible on focus (no text); Enter opens the picker with focus inside. The summary itself is a separate button opening the breakdown. |
 
 ## Acceptance criteria
 
@@ -50,8 +63,12 @@ the reaction window counts from `Event.date`.
       daily job once the window (end of the event's local day + 7 days) closes;
       aggregates stay.
 - [ ] AC-08: Labels for all reactions and the settings in en, cs, de, fr, es, sv.
-- [ ] AC-09: Keyboard: the summary is a button opening a menu (arrows, Enter,
-      Escape); rows without reactions show a "React" affordance on hover/focus.
+- [ ] AC-09: Keyboard: an icon-only button, visible on focus, opens the picker
+      menu (arrows, Enter, Escape); the summary is a separate button opening the
+      read-only breakdown. No visible text such as "React" is rendered in the
+      results table.
+- [ ] AC-10: Clicking the summary lists each received reaction with its count,
+      stacked vertically, also after the reaction window closed.
 
 ## Edge cases
 

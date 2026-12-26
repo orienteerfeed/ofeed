@@ -1680,10 +1680,11 @@
           },
           "React": "Reagieren",
           "PickerLabel": "Reaktion wählen",
-          "SummaryAria": "Reaktionen: {{count}}. Reaktionsauswahl öffnen",
+          "SummaryAria": "Reaktionen: {{count}}. Übersicht anzeigen",
           "SignInRequired": "Zum Reagieren anmelden.",
           "SignIn": "Anmelden",
-          "Failed": "Reaktion konnte nicht gespeichert werden"
+          "Failed": "Reaktion konnte nicht gespeichert werden",
+          "BreakdownTitle": "Erhaltene Reaktionen"
         }
       },
       "Settings": {

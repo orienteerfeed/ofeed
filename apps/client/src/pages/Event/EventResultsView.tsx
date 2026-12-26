@@ -1337,8 +1337,22 @@ const CategoryResultsView = ({
                         <ResultCompetitorName
                           competitor={competitor}
                           fullNameOnMobile={roomyMobileNames}
+                          containerProps={reactions.nameProps(
+                            Number(competitor.id),
+                            classId
+                          )}
+                          trailing={
+                            // lg+: the club has its own column, so the summary follows the name.
+                            <ReactionSummary
+                              competitorId={Number(competitor.id)}
+                              classId={classId}
+                              className="hidden lg:inline-flex"
+                            />
+                          }
                         />
-                        <div className="mt-0.5 flex min-w-0 items-center gap-2">
+                        {/* Below lg the club sits under the name and the summary goes beside it.
+                            Hidden (not just empty) at lg+ so it never adds a line to the row. */}
+                        <div className="mt-0.5 flex min-w-0 items-center gap-2 empty:hidden lg:hidden">
                           <MobileClubName
                             clubName={competitor.organisation}
                             referenceText={
@@ -1347,11 +1361,12 @@ const CategoryResultsView = ({
                             onSelectClub={() =>
                               onSelectClub(competitor.organisationId ?? null)
                             }
-                            className="block min-w-0 truncate rounded-sm text-left text-xs font-normal text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
+                            className="block min-w-0 truncate rounded-sm text-left text-xs font-normal text-muted-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                           />
                           <ReactionSummary
                             competitorId={Number(competitor.id)}
                             classId={classId}
+                            className="lg:hidden"
                           />
                         </div>
                       </div>

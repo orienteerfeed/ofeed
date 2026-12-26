@@ -11,8 +11,10 @@ and this project adheres to
 ### Added
 
 - Spectator reactions on result rows (#707, ADR 0035): eight reactions with live
-  counts and a flight animation, a long-press or summary-button picker,
-  per-event organizer settings (on/off, negative policy with positive-only
+  counts and a flight animation shown beside the club name (after the name from
+  `lg`) without changing row height, a picker opened by hovering the name (mouse) or
+  long-press (touch), a click on the summary listing each received reaction with
+  its count, per-event organizer settings (on/off, negative policy with positive-only
   default for youth classes, require sign-in) and aggregate-only storage;
   per-viewer records are deleted 7 days after the event.
 - Single event ownership (ADR 0034): the `OWNER` membership is the only owner;

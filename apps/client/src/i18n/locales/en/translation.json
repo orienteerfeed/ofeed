@@ -1977,10 +1977,11 @@
           },
           "React": "React",
           "PickerLabel": "Choose a reaction",
-          "SummaryAria": "Reactions: {{count}}. Open the reaction picker",
+          "SummaryAria": "Reactions: {{count}}. Show the breakdown",
           "SignInRequired": "Sign in to react.",
           "SignIn": "Sign in",
-          "Failed": "Reaction could not be saved"
+          "Failed": "Reaction could not be saved",
+          "BreakdownTitle": "Reactions received"
         }
       },
       "Splits": {

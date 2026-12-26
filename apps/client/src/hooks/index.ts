@@ -7,3 +7,4 @@ export * from './useRequest';
 export * from './useEventAccess';
 export * from './useLongPress';
 export * from './usePrefersReducedMotion';
+export * from './useHoverIntent';
