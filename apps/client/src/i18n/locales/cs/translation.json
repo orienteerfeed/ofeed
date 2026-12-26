@@ -1840,7 +1840,7 @@
           "PolicyAllow": "Povolit ve všech kategoriích",
           "PolicyYouth": "Jen pozitivní v mládežnických kategoriích (výchozí)",
           "PolicyAll": "Jen pozitivní ve všech kategoriích",
-          "NegativeHint": "„Jen pozitivní“ skryje bombu, hovínko, „nevidím“ a „to se mi nelíbí“.",
+          "NegativeHint": "„Jen pozitivní“ skryje bombu, „nevidím“ a „to se mi nelíbí“.",
           "RequireSignIn": "Vyžadovat přihlášení k reakci",
           "RequireSignInHint": "Jinak mohou reagovat i anonymní diváci, s omezením počtu reakcí.",
           "Retention": "Reakce zůstávají otevřené 7 dní po akci; poté se smažou záznamy jednotlivých diváků, součty zůstanou.",
@@ -1975,9 +1975,9 @@
             "fire": "Oheň",
             "rocket": "Raketa",
             "bomb": "Bomba",
-            "poop": "Hovínko",
             "seeNoEvil": "Nevidím",
-            "dislike": "To se mi nelíbí"
+            "dislike": "To se mi nelíbí",
+            "hat": "Klobouk dolů"
           },
           "React": "Reagovat",
           "PickerLabel": "Vyberte reakci",
