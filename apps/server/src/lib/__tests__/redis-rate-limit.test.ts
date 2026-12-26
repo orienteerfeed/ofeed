@@ -60,8 +60,8 @@ describe('MemoryMultiLimiter', () => {
   });
 
   it('enforces weighted fixed quotas until the UTC period resets', async () => {
-    const limiter = new MemoryMultiLimiter();
     const now = Date.UTC(2026, 11, 19, 23, 59, 0);
+    const limiter = new MemoryMultiLimiter(() => now);
     const day = utcDayPeriod(now);
     const quota = (cost: number): LimitRule => ({
       kind: 'fixed',
