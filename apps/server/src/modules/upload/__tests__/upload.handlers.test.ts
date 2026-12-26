@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { Prisma } from '../../../generated/prisma/client.js';
 import type { Sex } from '../../../generated/prisma/enums.js';
 import { inferClassSex } from '../upload.iof.helpers.js';
 import { parseClassStartExtension, parseXmlForTesting } from '../upload.handlers.js';
@@ -515,6 +516,7 @@ const mockPrisma = vi.hoisted(() => ({
   class: {
     update: vi.fn().mockResolvedValue({}),
     create: vi.fn().mockResolvedValue({ id: 99 }),
+    findUnique: vi.fn(),
   },
   // Required by the real loadCompetitorCache used in publish-aggregation tests.
   competitor: {
@@ -1308,5 +1310,58 @@ describe('inferClassSex', () => {
     expect(inferClassSex('M')).toBe('B');
     expect(inferClassSex('F')).toBe('B');
     expect(inferClassSex('')).toBe('B');
+  });
+});
+
+describe('class created by a parallel course import', () => {
+  const uniqueError = () =>
+    new Prisma.PrismaClientKnownRequestError('duplicate', { code: 'P2002', clientVersion: 'test' });
+  const row = {
+    id: 7,
+    externalId: '10',
+    courseImportExternalId: null as string | null,
+    name: 'H21',
+    sex: 'M',
+    maxNumberOfCompetitors: null,
+    resultListMode: null,
+    startMode: null,
+    startWindowFrom: null,
+    startWindowTo: null,
+  };
+
+  function upload(concurrentClass: typeof row | null) {
+    vi.clearAllMocks();
+    mockPrisma.class.create.mockRejectedValueOnce(uniqueError());
+    mockPrisma.class.findUnique.mockResolvedValueOnce(concurrentClass);
+    return processClassStarts(
+      'event-1',
+      [{ Class: [{ Id: ['10'], Name: ['H21'] }], StartName: ['Start1'] }],
+      [],
+      { discipline: 'SPRINT', timezone: 'UTC' },
+      1,
+    );
+  }
+
+  it('continues with the row and keeps the settings of an imported class', async () => {
+    await upload({ ...row, courseImportExternalId: '10' });
+    expect(mockPrisma.class.findUnique).toHaveBeenCalledWith({
+      where: { eventId_externalId: { eventId: 'event-1', externalId: '10' } },
+    });
+    expect(mockPrisma.class.update).not.toHaveBeenCalled();
+  });
+
+  it('updates a class created by another start list upload', async () => {
+    await upload(row);
+    expect(mockPrisma.class.create).toHaveBeenCalledOnce();
+    expect(mockPrisma.class.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 7 },
+        data: expect.objectContaining({ name: 'H21', startName: 'Start1' }),
+      }),
+    );
+  });
+
+  it('rethrows when the conflicting row cannot be found', async () => {
+    await expect(upload(null)).rejects.toMatchObject({ code: 'P2002' });
   });
 });

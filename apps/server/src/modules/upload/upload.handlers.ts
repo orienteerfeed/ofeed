@@ -484,21 +484,45 @@ async function upsertClass(
         `Category ${className} has a different external ID. Reuse its configured IOF ID.`,
       );
     }
-    const dbClassInsert = await db.class.create({
-      data: {
-        eventId: eventId,
-        externalId: sourceClassId,
-        name: className,
-        sex: classSex,
-        maxNumberOfCompetitors,
-        resultListMode,
-        startMode,
-        startWindowFrom,
-        startWindowTo,
-        ...additionalData,
-      },
-    });
-    return dbClassInsert.id;
+    try {
+      const dbClassInsert = await db.class.create({
+        data: {
+          eventId: eventId,
+          externalId: sourceClassId,
+          name: className,
+          sex: classSex,
+          maxNumberOfCompetitors,
+          resultListMode,
+          startMode,
+          startWindowFrom,
+          startWindowTo,
+          ...additionalData,
+        },
+      });
+      return dbClassInsert.id;
+    } catch (err) {
+      // A parallel course import or upload created the class after dbClassLists was read.
+      // Continue with its row, so its configured settings are respected as usual.
+      if (
+        !sourceClassId ||
+        !(err instanceof Prisma.PrismaClientKnownRequestError) ||
+        err.code !== 'P2002'
+      )
+        throw err;
+      const concurrentClass = await db.class.findUnique({
+        where: { eventId_externalId: { eventId, externalId: sourceClassId } },
+      });
+      if (!concurrentClass) throw err;
+      return upsertClass(
+        eventId,
+        { ...classDetails, Id: [sourceClassId], Name: [className] },
+        [concurrentClass],
+        eventTimeZone,
+        additionalData,
+        options,
+        db,
+      );
+    }
   }
 
   // Skip the DB write when nothing has changed. additionalData (course metrics

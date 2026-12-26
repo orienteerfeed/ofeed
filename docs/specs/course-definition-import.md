@@ -51,6 +51,11 @@ duplicity, nemění ID, časy ani nespouští akce znovu. Chybné odkazy a
 neoprávněné změny mají konkrétní chybu. Chybějící souřadnice dávku samy
 nezablokují, ale odpověď uvede body, které nelze vykreslit.
 
+Startovka nebo výsledky IOF XML nahrané souběžně s importem tratí nesmí
+skončit chybou unikátního klíče kategorie. Když kategorii mezitím založil jiný
+požadavek, upload ji načte podle externího ID a pokračuje s ní podle běžných
+pravidel, takže nastavení importované kategorie nemění.
+
 ## Dopady a akceptace
 
 Doplnit vztah kategorie na více tratí a zachovat existující přiřazení.
