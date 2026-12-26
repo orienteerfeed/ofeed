@@ -1,5 +1,5 @@
 import { ConflictError, ValidationError } from '../../exceptions/index.js';
-import { CourseDefinitionError } from '../course/course-definition.source.js';
+import { CourseDefinitionError, lockCourseEvent } from '../course/course-definition.source.js';
 import { registerUploadSource } from '../live-status/live-status.external.js';
 import type { LiveMetrics } from '@repo/shared';
 import { z } from '@hono/zod-openapi';
@@ -358,9 +358,12 @@ type ClassListEntry = {
   startWindowTo: Date | null;
 };
 
-async function getClassLists(eventId: string): Promise<ClassListEntry[]> {
+async function getClassLists(
+  eventId: string,
+  db: Pick<Prisma.TransactionClient, 'class'>,
+): Promise<ClassListEntry[]> {
   try {
-    return await prisma.class.findMany({
+    return await db.class.findMany({
       where: { eventId: eventId },
       select: {
         id: true,
@@ -404,72 +407,124 @@ function findExistingClass(
   return dbClassLists.find((cls) => cls.name === className);
 }
 
-/**
- * Upserts a class in the database based on the provided class details.
- *
- * @param eventId - Event identifier.
- * @param classDetails - Source class payload from XML.
- * @param dbClassLists - Existing DB classes for current event.
- * @param additionalData - Optional derived attributes.
- * @returns Class numeric database ID.
- */
-async function upsertClass(
+type IofClassDetails = {
+  Id?: string[];
+  Name: string[];
+  Extensions?: unknown;
+  ATTR?: {
+    sex?: string;
+    maxNumberOfCompetitors?: string | number;
+    resultListMode?: string;
+  };
+};
+
+async function upsertTimedClass(
   eventId: string,
-  classDetails: {
-    Id?: string[];
-    Name: string[];
-    Extensions?: unknown;
-    ATTR?: {
-      sex?: string;
-      maxNumberOfCompetitors?: string | number;
-      resultListMode?: string;
-    };
-  },
-  dbClassLists: ClassListEntry[],
+  classDetails: IofClassDetails,
   eventTimeZone: string,
   additionalData: Record<string, unknown> = {},
   options: { derivedMaxNumberOfCompetitors?: number } = {},
-  db: Pick<Prisma.TransactionClient, 'class'> = prisma,
+): Promise<number> {
+  // REST and IOF CourseData imports take this same event lock before reading
+  // or changing classes. Never make a write decision from the upload's old
+  // snapshot; a course import could have claimed the class in the meantime.
+  return prisma.$transaction(
+    async (tx) => {
+      await lockCourseEvent(tx, eventId);
+      const externalId = classDetails.Id?.[0];
+      // Use the database's collation and prefer the primary IOF external ID to the
+      // API alias. Existing classes need only an indexed lookup, not a full scan.
+      const resolved = externalId
+        ? ((await tx.class.findUnique({
+            where: { eventId_externalId: { eventId, externalId } },
+          })) ??
+          (await tx.class.findUnique({
+            where: {
+              eventId_courseImportExternalId: { eventId, courseImportExternalId: externalId },
+            },
+          })))
+        : null;
+      const classes = resolved ? [resolved] : await getClassLists(eventId, tx);
+      return upsertClass(
+        eventId,
+        classDetails,
+        classes,
+        eventTimeZone,
+        additionalData,
+        options,
+        tx,
+        resolved ?? undefined,
+      );
+    },
+    {
+      isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted,
+      timeout: 60000,
+      maxWait: 10000,
+    },
+  );
+}
+
+async function upsertClass(
+  eventId: string,
+  classDetails: IofClassDetails,
+  dbClassLists: ClassListEntry[],
+  eventTimeZone: string,
+  additionalData: Record<string, unknown>,
+  options: { derivedMaxNumberOfCompetitors?: number },
+  db: Pick<Prisma.TransactionClient, 'class'>,
+  resolvedClass?: ClassListEntry,
 ): Promise<number> {
   const sourceClassId = classDetails.Id?.shift() ?? null;
   const className = classDetails.Name.shift() ?? sourceClassId ?? '';
-  const existingClass = findExistingClass(sourceClassId, className, dbClassLists);
-  // Start lists and results reuse the API-defined category without changing its settings.
+  let existingClass = resolvedClass ?? findExistingClass(sourceClassId, className, dbClassLists);
   if (existingClass?.courseImportExternalId) return existingClass.id;
 
-  const classSex = toSex(classDetails.ATTR?.sex, inferClassSex(className));
-  const classAttr = classDetails.ATTR ?? {};
-  const hasMaxNumberOfCompetitorsAttr = hasOwnProperty(classAttr, 'maxNumberOfCompetitors');
-  const incomingMaxNumberOfCompetitors = hasMaxNumberOfCompetitorsAttr
-    ? getIofIntegerValue(classAttr.maxNumberOfCompetitors) ?? null
-    : undefined;
-  const maxNumberOfCompetitors = hasMaxNumberOfCompetitorsAttr
-    ? incomingMaxNumberOfCompetitors
-    : existingClass?.maxNumberOfCompetitors ?? options.derivedMaxNumberOfCompetitors ?? null;
+  const classData = (existingClass: ClassListEntry | undefined) => {
+    const classSex = toSex(classDetails.ATTR?.sex, inferClassSex(className));
+    const classAttr = classDetails.ATTR ?? {};
+    const hasMaxNumberOfCompetitorsAttr = hasOwnProperty(classAttr, 'maxNumberOfCompetitors');
+    const incomingMaxNumberOfCompetitors = hasMaxNumberOfCompetitorsAttr
+      ? (getIofIntegerValue(classAttr.maxNumberOfCompetitors) ?? null)
+      : undefined;
+    const maxNumberOfCompetitors = hasMaxNumberOfCompetitorsAttr
+      ? incomingMaxNumberOfCompetitors
+      : (existingClass?.maxNumberOfCompetitors ?? options.derivedMaxNumberOfCompetitors ?? null);
 
-  const hasResultListModeAttr = hasOwnProperty(classAttr, 'resultListMode');
-  const incomingResultListMode = hasResultListModeAttr
-    ? toResultListMode(classAttr.resultListMode)
-    : undefined;
-  const resultListMode = hasResultListModeAttr
-    ? incomingResultListMode
-    : existingClass?.resultListMode ?? null;
+    const hasResultListModeAttr = hasOwnProperty(classAttr, 'resultListMode');
+    const incomingResultListMode = hasResultListModeAttr
+      ? toResultListMode(classAttr.resultListMode)
+      : undefined;
+    const resultListMode = hasResultListModeAttr
+      ? incomingResultListMode
+      : (existingClass?.resultListMode ?? null);
 
-  const extensionRecord = readClassStartFields(classDetails.Extensions);
-  const startWindowRecord = extensionRecord.StartWindow;
-  const hasStartModeExtension = hasOwnProperty(extensionRecord, 'StartMode');
-  const hasStartWindowFrom = hasOwnProperty(startWindowRecord, 'StartTime');
-  const hasStartWindowTo = hasOwnProperty(startWindowRecord, 'EndTime');
-  const parsedClassStartExtension = parseStartFields(extensionRecord, eventTimeZone);
-  const startMode = hasStartModeExtension
-    ? parsedClassStartExtension.startMode
-    : existingClass?.startMode ?? null;
-  const startWindowFrom = hasStartWindowFrom
-    ? parsedClassStartExtension.startWindowFrom
-    : existingClass?.startWindowFrom ?? null;
-  const startWindowTo = hasStartWindowTo
-    ? parsedClassStartExtension.startWindowTo
-    : existingClass?.startWindowTo ?? null;
+    const extensionRecord = readClassStartFields(classDetails.Extensions);
+    const startWindowRecord = extensionRecord.StartWindow;
+    const hasStartModeExtension = hasOwnProperty(extensionRecord, 'StartMode');
+    const hasStartWindowFrom = hasOwnProperty(startWindowRecord, 'StartTime');
+    const hasStartWindowTo = hasOwnProperty(startWindowRecord, 'EndTime');
+    const parsedClassStartExtension = parseStartFields(extensionRecord, eventTimeZone);
+    const startMode = hasStartModeExtension
+      ? parsedClassStartExtension.startMode
+      : (existingClass?.startMode ?? null);
+    const startWindowFrom = hasStartWindowFrom
+      ? parsedClassStartExtension.startWindowFrom
+      : (existingClass?.startWindowFrom ?? null);
+    const startWindowTo = hasStartWindowTo
+      ? parsedClassStartExtension.startWindowTo
+      : (existingClass?.startWindowTo ?? null);
+
+    return {
+      name: className,
+      sex: classSex,
+      maxNumberOfCompetitors,
+      resultListMode,
+      startMode,
+      startWindowFrom,
+      startWindowTo,
+      ...additionalData,
+    };
+  };
 
   if (!existingClass) {
     if (
@@ -484,23 +539,35 @@ async function upsertClass(
         `Category ${className} has a different external ID. Reuse its configured IOF ID.`,
       );
     }
-    const dbClassInsert = await db.class.create({
-      data: {
-        eventId: eventId,
-        externalId: sourceClassId,
-        name: className,
-        sex: classSex,
-        maxNumberOfCompetitors,
-        resultListMode,
-        startMode,
-        startWindowFrom,
-        startWindowTo,
-        ...additionalData,
-      },
-    });
-    return dbClassInsert.id;
+    try {
+      const dbClassInsert = await db.class.create({
+        data: {
+          eventId,
+          externalId: sourceClassId,
+          ...classData(undefined),
+        },
+      });
+      return dbClassInsert.id;
+    } catch (err) {
+      // Recover once if a writer outside the event-lock protocol inserted the class.
+      if (
+        !sourceClassId ||
+        !(err instanceof Prisma.PrismaClientKnownRequestError) ||
+        err.code !== 'P2002'
+      )
+        throw err;
+      const concurrentClass = await db.class.findUnique({
+        where: { eventId_externalId: { eventId, externalId: sourceClassId } },
+      });
+      if (!concurrentClass) throw err;
+      // Use the row returned by the unique index directly. Its stored ID can
+      // differ in case/accents; resolving again in JS can retry the same insert forever.
+      if (concurrentClass.courseImportExternalId) return concurrentClass.id;
+      existingClass = concurrentClass;
+    }
   }
 
+  const data = classData(existingClass);
   // Skip the DB write when nothing has changed. additionalData (course metrics
   // from StartList) is always empty for ResultList processing, covering the
   // common re-upload scenario where dozens of classes remain unchanged.
@@ -510,28 +577,19 @@ async function upsertClass(
   if (
     !hasAdditionalData &&
     existingClass.name === className &&
-    existingClass.sex === classSex &&
-    existingClass.maxNumberOfCompetitors === maxNumberOfCompetitors &&
-    existingClass.resultListMode === resultListMode &&
-    existingClass.startMode === startMode &&
-    sameDateTime(existingClass.startWindowFrom, startWindowFrom) &&
-    sameDateTime(existingClass.startWindowTo, startWindowTo)
+    existingClass.sex === data.sex &&
+    existingClass.maxNumberOfCompetitors === data.maxNumberOfCompetitors &&
+    existingClass.resultListMode === data.resultListMode &&
+    existingClass.startMode === data.startMode &&
+    sameDateTime(existingClass.startWindowFrom, data.startWindowFrom) &&
+    sameDateTime(existingClass.startWindowTo, data.startWindowTo)
   ) {
     return existingClass.id;
   }
 
   await db.class.update({
     where: { id: existingClass.id },
-    data: {
-      name: className,
-      sex: classSex,
-      maxNumberOfCompetitors,
-      resultListMode,
-      startMode,
-      startWindowFrom,
-      startWindowTo,
-      ...additionalData,
-    },
+    data,
   });
   return existingClass.id;
 }
@@ -786,14 +844,12 @@ function parseIndividualStarts(
  *
  * @param eventId - Event ID.
  * @param classStarts - Class starts payload.
- * @param dbClassLists - Existing DB classes for the event.
  * @param dbResponseEvent - Event flags used by processing flow.
  * @returns Completion promise.
  */
 async function processClassStarts(
   eventId: string,
   classStarts: Array<Record<string, any>>,
-  dbClassLists: ClassListEntry[],
   dbResponseEvent: { discipline?: string | null; timezone?: string | null },
   authorId: number,
 ): Promise<number[]> {
@@ -852,14 +908,9 @@ async function processClassStarts(
           ? individualStarts.competitorStarts.length + individualStarts.vacantSlots.length
           : undefined;
 
-      const classId = await upsertClass(
-        eventId,
-        classDetails,
-        dbClassLists,
-        eventTimeZone,
-        additionalData,
-        { derivedMaxNumberOfCompetitors },
-      );
+      const classId = await upsertTimedClass(eventId, classDetails, eventTimeZone, additionalData, {
+        derivedMaxNumberOfCompetitors,
+      });
       const competitorCache = await loadCompetitorCache(classId);
 
       if (!isRelayDiscipline(dbResponseEvent.discipline)) {
@@ -963,14 +1014,12 @@ async function processClassStarts(
  *
  * @param eventId - Event ID.
  * @param classResults - Class results payload.
- * @param dbClassLists - Existing DB classes for the event.
  * @param dbResponseEvent - Event flags used by processing flow.
  * @returns Updated class IDs.
  */
 async function processClassResults(
   eventId: string,
   classResults: Array<Record<string, any>>,
-  dbClassLists: ClassListEntry[],
   dbResponseEvent: { discipline?: string | null; ranking?: boolean; timezone?: string | null },
   authorId: number,
 ): Promise<number[]> {
@@ -992,10 +1041,9 @@ async function processClassResults(
         }
       }
 
-      const classId = await upsertClass(
+      const classId = await upsertTimedClass(
         eventId,
         classDetails,
-        dbClassLists,
         eventTimeZone,
         relayCourseId !== null ? { courseId: relayCourseId } : {},
       );
@@ -1452,19 +1500,6 @@ async function handleIofXmlUpload(
     return c.json(error(lateRefusal.message, 409, lateRefusal.errorCode), 409);
   }
 
-  let dbClassLists;
-  try {
-    dbClassLists = await getClassLists(eventId);
-  } catch (err: any) {
-    logUploadEvent(c, 'error', 'IOF upload failed while loading event classes', {
-      ...uploadDetails,
-      success: false,
-      stage: 'load-classes',
-      reason: err?.message || 'Unable to load classes',
-    });
-    return c.json(error(err.message, 500), 500);
-  }
-
   const eventName = iofXml3[Object.keys(iofXml3)[0]]['Event'][0]['Name'];
 
   try {
@@ -1482,7 +1517,6 @@ async function handleIofXmlUpload(
             const updatedClasses = await processClassResults(
               eventId,
               classResults,
-              dbClassLists,
               dbResponseEvent,
               authorId,
             );
@@ -1522,7 +1556,6 @@ async function handleIofXmlUpload(
             const updatedClasses = await processClassStarts(
               eventId,
               classStarts,
-              dbClassLists,
               dbResponseEvent,
               authorId,
             );

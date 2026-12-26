@@ -51,6 +51,15 @@ duplicity, nemění ID, časy ani nespouští akce znovu. Chybné odkazy a
 neoprávněné změny mají konkrétní chybu. Chybějící souřadnice dávku samy
 nezablokují, ale odpověď uvede body, které nelze vykreslit.
 
+Startovka nebo výsledky IOF XML nahrané souběžně s importem tratí nesmí
+skončit chybou unikátního klíče kategorie. Zápis kategorie používá stejný
+transakční zámek závodu jako import tratí a načítá aktuální stav až pod zámkem.
+Obě pořadí importu zachovají jediné ID kategorie i nastavení definované API.
+Při konfliktu externího ID rozhoduje databázový unikátní klíč (včetně jeho
+kolace); nalezený záznam se zpracuje přímo, bez rekurzivního opakování insertu.
+Integrační test ověřuje souběžné požadavky nad MariaDB i variantu velikosti
+písmen v IOF ID.
+
 ## Dopady a akceptace
 
 Doplnit vztah kategorie na více tratí a zachovat existující přiřazení.
