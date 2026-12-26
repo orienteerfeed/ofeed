@@ -376,6 +376,8 @@ and this project adheres to
 
 ### Fixed
 
+- Board: the winner commentator no longer starts with an outdated class list right
+  after the displayed classes change.
 - Ownership transfer, organization move, role change and member removal verify
   permission again under the event lock; account deletion re-reads ownership
   with locking reads; organization role changes, removals and event moves revoke
