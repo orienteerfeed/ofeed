@@ -18,8 +18,8 @@ const {
   isSplitWriteConflict,
   loadSplitCache,
   canUploadCourseData,
-  processClassResults,
-  processClassStarts,
+  processClassResults: processClassResultsImpl,
+  processClassStarts: processClassStartsImpl,
 } = parseXmlForTesting;
 
 afterEach(() => {
@@ -506,6 +506,10 @@ describe('extractTeamExternalId', () => {
 });
 
 const mockPrisma = vi.hoisted(() => ({
+  $transaction: vi.fn(),
+  $queryRaw: vi
+    .fn()
+    .mockResolvedValue([{ courseDefinitionSource: null, courseDefinitionRevision: 0 }]),
   team: {
     findUnique: vi.fn(),
     findFirst: vi.fn(),
@@ -516,7 +520,8 @@ const mockPrisma = vi.hoisted(() => ({
   class: {
     update: vi.fn().mockResolvedValue({}),
     create: vi.fn().mockResolvedValue({ id: 99 }),
-    findUnique: vi.fn(),
+    findUnique: vi.fn().mockResolvedValue(null),
+    findMany: vi.fn().mockResolvedValue([]),
   },
   // Required by the real loadCompetitorCache used in publish-aggregation tests.
   competitor: {
@@ -527,6 +532,34 @@ const mockPrisma = vi.hoisted(() => ({
     createMany: vi.fn().mockResolvedValue({ count: 0 }),
   },
 }));
+
+mockPrisma.$transaction.mockImplementation(
+  async (callback: (tx: typeof mockPrisma) => Promise<unknown>) => callback(mockPrisma),
+);
+
+// Register the current database rows instead of injecting an upload-wide snapshot.
+type ClassRows = Parameters<typeof findExistingClass>[2];
+function processClassStarts(
+  eventId: string,
+  starts: Parameters<typeof processClassStartsImpl>[1],
+  rows: ClassRows,
+  event: Parameters<typeof processClassStartsImpl>[2],
+  authorId: number,
+) {
+  mockPrisma.class.findMany.mockResolvedValue(rows);
+  return processClassStartsImpl(eventId, starts, event, authorId);
+}
+
+function processClassResults(
+  eventId: string,
+  results: Parameters<typeof processClassResultsImpl>[1],
+  rows: ClassRows,
+  event: Parameters<typeof processClassResultsImpl>[2],
+  authorId: number,
+) {
+  mockPrisma.class.findMany.mockResolvedValue(rows);
+  return processClassResultsImpl(eventId, results, event, authorId);
+}
 
 vi.mock('../../../utils/context.js', () => ({ default: mockPrisma }));
 
@@ -1329,13 +1362,16 @@ describe('class created by a parallel course import', () => {
     startWindowTo: null,
   };
 
-  function upload(concurrentClass: typeof row | null) {
+  function upload(concurrentClass: typeof row | null, incomingId = '10') {
     vi.clearAllMocks();
     mockPrisma.class.create.mockRejectedValueOnce(uniqueError());
-    mockPrisma.class.findUnique.mockResolvedValueOnce(concurrentClass);
+    mockPrisma.class.findUnique
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(concurrentClass);
     return processClassStarts(
       'event-1',
-      [{ Class: [{ Id: ['10'], Name: ['H21'] }], StartName: ['Start1'] }],
+      [{ Class: [{ Id: [incomingId], Name: ['H21'] }], StartName: ['Start1'] }],
       [],
       { discipline: 'SPRINT', timezone: 'UTC' },
       1,
@@ -1359,6 +1395,31 @@ describe('class created by a parallel course import', () => {
         data: expect.objectContaining({ name: 'H21', startName: 'Start1' }),
       }),
     );
+  });
+
+  it('uses the conflicting row once even when the database matches a differently cased ID', async () => {
+    await upload({ ...row, externalId: 'ABC' }, 'abc');
+    expect(mockPrisma.class.create).toHaveBeenCalledOnce();
+    expect(mockPrisma.class.update).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: row.id } }),
+    );
+  });
+
+  it('reads the current class after taking the event lock and preserves API settings', async () => {
+    vi.clearAllMocks();
+    mockPrisma.class.findUnique.mockResolvedValueOnce({ ...row, courseImportExternalId: '10' });
+    await processClassStartsImpl(
+      'event-1',
+      [{ Class: [{ Id: ['10'], Name: ['H21'], ATTR: { maxNumberOfCompetitors: '3' } }] }],
+      { discipline: 'SPRINT' },
+      1,
+    );
+    expect(mockPrisma.$transaction).toHaveBeenCalledOnce();
+    expect(mockPrisma.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+      mockPrisma.class.findUnique.mock.invocationCallOrder[0]!,
+    );
+    expect(mockPrisma.class.create).not.toHaveBeenCalled();
+    expect(mockPrisma.class.update).not.toHaveBeenCalled();
   });
 
   it('rethrows when the conflicting row cannot be found', async () => {

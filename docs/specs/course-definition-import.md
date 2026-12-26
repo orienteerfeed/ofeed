@@ -52,9 +52,13 @@ neoprávněné změny mají konkrétní chybu. Chybějící souřadnice dávku s
 nezablokují, ale odpověď uvede body, které nelze vykreslit.
 
 Startovka nebo výsledky IOF XML nahrané souběžně s importem tratí nesmí
-skončit chybou unikátního klíče kategorie. Když kategorii mezitím založil jiný
-požadavek, upload ji načte podle externího ID a pokračuje s ní podle běžných
-pravidel, takže nastavení importované kategorie nemění.
+skončit chybou unikátního klíče kategorie. Zápis kategorie používá stejný
+transakční zámek závodu jako import tratí a načítá aktuální stav až pod zámkem.
+Obě pořadí importu zachovají jediné ID kategorie i nastavení definované API.
+Při konfliktu externího ID rozhoduje databázový unikátní klíč (včetně jeho
+kolace); nalezený záznam se zpracuje přímo, bez rekurzivního opakování insertu.
+Integrační test ověřuje souběžné požadavky nad MariaDB i variantu velikosti
+písmen v IOF ID.
 
 ## Dopady a akceptace
 
