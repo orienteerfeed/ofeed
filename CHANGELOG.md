@@ -378,6 +378,8 @@ and this project adheres to
 
 ### Fixed
 
+- Board: the winner commentator no longer starts with an outdated class list right
+  after the displayed classes change.
 - IOF XML upload: a start or result list uploaded at the same time as the course
   import no longer fails with `Class_event_external_uq`; it continues with the
   class created by the parallel request.

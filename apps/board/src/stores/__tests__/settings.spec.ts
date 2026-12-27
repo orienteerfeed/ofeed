@@ -40,3 +40,24 @@ describe('settings store', () => {
     })
   })
 })
+
+describe('settings store – display columns', () => {
+  it('reflects class changes immediately, without waiting for a tick', () => {
+    setActivePinia(createPinia())
+    const store = useSettingStore()
+    const names = () =>
+      store.categoriesDisplayByColumn.map((column) => column.map((c) => c.name))
+
+    store.setAvailableCategories(['H21', 'D21'])
+    expect(names()).toEqual([['H21', 'D21']])
+
+    store.setScrollColumnsCount(2)
+    expect(names()).toEqual([['H21'], ['D21']])
+
+    store.setCategoryDisplayColumn(store.categoriesDisplay[0]!, 2)
+    expect(names()).toEqual([[], ['H21', 'D21']])
+
+    store.setCategoryDisplayOrder(store.categoriesDisplay[0]!, false)
+    expect(names()).toEqual([[], ['D21', 'H21']])
+  })
+})
