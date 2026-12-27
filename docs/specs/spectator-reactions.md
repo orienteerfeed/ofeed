@@ -8,7 +8,10 @@
 ## Goal and non-goals
 
 Spectators react to a competitor's result row with one of eight reactions
-(`like`, `heart`, `fire`, `rocket`, `bomb`, `poop`, `seeNoEvil`, `dislike`).
+(`like`, `heart`, `fire`, `rocket`, `hat`, `bomb`, `seeNoEvil`, `dislike`). Five are
+positive (`hat` is "hats off"), three are negative (`bomb`, `seeNoEvil`, `dislike`).
+The earlier `poop` reaction was retired: migration `20261226100000_spectator_reactions_hat`
+deletes its rows (they are not re-mapped to a positive reaction) and keeps all other counts.
 Every client sees per-row counts and a short flight animation when anyone
 reacts. Organizers control reactions per event.
 
@@ -55,7 +58,7 @@ date, so the reaction window counts from `Event.date`.
       into "×N".
 - [ ] AC-05: Organizer settings per event: reactions on/off, negative policy
       (`ALLOW`, `YOUTH_POSITIVE_ONLY` default, `POSITIVE_ONLY`), require sign-in.
-      Positive-only hides bomb, poop, see-no-evil and dislike (server rejects them
+      Positive-only hides bomb, see-no-evil and dislike (server rejects them
       and hides existing counts).
 - [ ] AC-06: Anonymous viewers may react unless sign-in is required; abuse is
       limited per viewer key and per IP.

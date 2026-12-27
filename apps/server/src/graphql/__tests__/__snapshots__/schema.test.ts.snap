@@ -2116,9 +2116,9 @@ enum ReactionKey {
   bomb
   dislike
   fire
+  hat
   heart
   like
-  poop
   rocket
   seeNoEvil
 }

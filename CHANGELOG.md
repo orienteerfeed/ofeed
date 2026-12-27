@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Board: Romanian language, translated by the Weblate community. Strings not yet
+  translated fall back to English.
 - Spectator reactions on result rows (#707, ADR 0035): eight reactions with live
   counts and a flight animation shown beside the club name (after the name from
   `lg`) without changing row height, a picker opened by hovering the name (mouse) or
@@ -380,6 +382,11 @@ and this project adheres to
   event settings, results, splits, profile and sign-in. Strings that Weblate had
   stored under the wrong keys were matched back to the right ones, and the
   remaining strings, mainly device status, were translated.
+- Board: the winner commentator no longer starts with an outdated class list right
+  after the displayed classes change.
+- IOF XML upload: a start or result list uploaded at the same time as the course
+  import no longer fails with `Class_event_external_uq`; it continues with the
+  class created by the parallel request.
 - Ownership transfer, organization move, role change and member removal verify
   permission again under the event lock; account deletion re-reads ownership
   with locking reads; organization role changes, removals and event moves revoke

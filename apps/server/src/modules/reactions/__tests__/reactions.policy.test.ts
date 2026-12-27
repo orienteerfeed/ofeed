@@ -34,7 +34,13 @@ describe('policy', () => {
   });
 
   it('hides negative reactions when positive only', () => {
-    expect(allowedReactions('POSITIVE_ONLY', adult)).toEqual(['like', 'heart', 'fire', 'rocket']);
+    expect(allowedReactions('POSITIVE_ONLY', adult)).toEqual([
+      'like',
+      'heart',
+      'fire',
+      'rocket',
+      'hat',
+    ]);
     expect(allowedReactions('ALLOW', adult)).toHaveLength(8);
   });
 });

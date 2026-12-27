@@ -1,4 +1,4 @@
-import { ref, reactive, computed, watch } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { defineStore } from 'pinia'
 
 import type { ScrollType } from '@/types/layout'
@@ -113,7 +113,7 @@ export const useSettingStore = defineStore(
     }
 
     const categoriesDisplay = computed(() => {
-      return categoriesDisplayRaw.value.sort((a, b) => a.order - b.order)
+      return [...categoriesDisplayRaw.value].sort((a, b) => a.order - b.order)
     })
     const categoriesSelected = computed((): CategoryDisplaySelected[] => {
       return categoriesDisplay.value.filter(
@@ -121,27 +121,21 @@ export const useSettingStore = defineStore(
       )
     })
 
-    const categoriesDisplayByColumn = ref<CategoryDisplaySelected[][]>([])
     const createArrayOfNEmptyArrays = <T>(n: number): T[][] => {
       return Array.from({ length: n }, () => [])
     }
-    watch([categoriesSelected, scrollColumnsCount], updateCategoriesByColumn, {
-      immediate: true,
-    })
-    function updateCategoriesByColumn() {
-      categoriesDisplayByColumn.value = categoriesSelected.value.reduce(
+    // Computed, so readers never see columns from before the last change.
+    const categoriesDisplayByColumn = computed(() =>
+      categoriesSelected.value.reduce(
         (columns, category) => {
-          const column = columns[category.column - 1]
-          if (column) {
-            column.push(category)
-          }
+          columns[category.column - 1]?.push(category)
           return columns
         },
         createArrayOfNEmptyArrays<CategoryDisplaySelected>(
           scrollColumnsCount.value
         )
       )
-    }
+    )
 
     function createSelectedCategoryItem(
       category: string,
@@ -194,7 +188,6 @@ export const useSettingStore = defineStore(
       if (!category.selected) return
       if (columnNumber > scrollColumnsCount.value) return
       category.column = columnNumber
-      updateCategoriesByColumn()
     }
 
     function setCategoryDisplayOrder(category: CategoryDisplay, up: boolean) {
@@ -237,7 +230,6 @@ export const useSettingStore = defineStore(
           category.column = i + 1
         }
       }
-      updateCategoriesByColumn()
     }
 
     return {

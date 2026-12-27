@@ -8,9 +8,9 @@ import {
 import bomb from '@/assets/reactions/bomb.svg?url';
 import dislike from '@/assets/reactions/dislike.svg?url';
 import fire from '@/assets/reactions/fire.svg?url';
+import hat from '@/assets/reactions/hat.svg?url';
 import heart from '@/assets/reactions/heart.svg?url';
 import like from '@/assets/reactions/like.svg?url';
-import poop from '@/assets/reactions/poop.svg?url';
 import rocket from '@/assets/reactions/rocket.svg?url';
 import seeNoEvil from '@/assets/reactions/seeNoEvil.svg?url';
 
@@ -20,8 +20,8 @@ export const REACTION_IMAGES: Record<ReactionKey, string> = {
   heart,
   fire,
   rocket,
+  hat,
   bomb,
-  poop,
   seeNoEvil,
   dislike,
 };
