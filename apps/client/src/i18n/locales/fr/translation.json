@@ -60,7 +60,7 @@
       },
       "Entries": {
         "Title": "Inscriptions dans le temps",
-        "Description": "Comment les inscriptions ont progressé de l’ouverture à la clôture et à la course, par jour et par catégorie.",
+        "Description": "Comment les inscriptions ont progressé de l'ouverture des inscriptions à la clôture et à l'événement, par jour et par catégorie.",
         "Class": "Catégorie",
         "Loading": "Chargement des inscriptions…",
         "Stale": "L’actualisation a échoué. Les données affichées sont obsolètes ; l’export et l’impression sont désactivés.",
