@@ -378,6 +378,10 @@ and this project adheres to
 
 ### Fixed
 
+- About 870 French client translations from Weblate, mainly for administration,
+  event settings, results, splits, profile and sign-in. Strings that Weblate had
+  stored under the wrong keys were matched back to the right ones, and the
+  remaining strings, mainly device status, were translated.
 - Board: the winner commentator no longer starts with an outdated class list right
   after the displayed classes change.
 - IOF XML upload: a start or result list uploaded at the same time as the course
