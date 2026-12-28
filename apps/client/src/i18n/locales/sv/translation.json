@@ -2000,8 +2000,8 @@
           "LargestLoss": "Största procentuella tidstapp"
         },
         "ShowClubs": "Visa klubbar",
-        "ChartTitle": "Loppets utveckling (tapp mot ledaren)",
-        "ChartTitleFastest": "Loppets utveckling (tapp mot bästa tid)",
+        "ChartTitle": "Tävlingens utveckling (tapp mot ledaren)",
+        "ChartTitleFastest": "Tävlingens utveckling (tapp mot bästa tid)",
         "CompareTo": "Jämför med",
         "CompareToFastest": "Bästa tid",
         "CompareToLeader": "Ledaren",

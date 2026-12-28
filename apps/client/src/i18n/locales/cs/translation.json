@@ -4628,7 +4628,8 @@
   },
   "Components": {
     "EmailVerifiedBadge": {
-      "Tooltip": "Ověřená e-mailová adresa"
+      "Tooltip": "Ověřená e-mailová adresa",
+      "Label": "Oveřený email"
     },
     "Sidebar": {
       "Toggle": "Přepnout postranní panel"
