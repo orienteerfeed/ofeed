@@ -47,6 +47,7 @@ moving them and breaking external links.
 - [Winner notifications](winner-notifications.md)
 - [User notification inbox](specs/user-notifications.md)
 - [Competitor favorites](specs/competitor-favorites.md)
+- [AI connector (MCP)](specs/mcp-integration.md), [operations](ops/mcp.md) and [tool catalog](api/mcp-tools.md)
 - [Registration follows and profile management](specs/registration-follows.md)
 - [Historical feature designs](superpowers/specs/) and
   [working plans](superpowers/plans/)

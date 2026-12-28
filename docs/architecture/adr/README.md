@@ -63,3 +63,7 @@ inventing approvers. Link replacement records in both directions.
 - [0018](0018-feedback-via-discord-webhook.md): proposed anonymous feedback delivery through a Discord webhook with Turnstile, and a roadmap from GitHub milestones.
 - [0034](0034-single-event-ownership-and-offline-fencing.md): accepted; the `OWNER` membership is the only ownership source (`authorId` becomes `createdById`), offline commands run under the event lock and are fenced by authority and data epochs.
 - [0035](0035-spectator-reactions-aggregates-and-pseudonymous-viewers.md): proposed spectator reactions as aggregate counters plus a pseudonymous per-viewer row deleted after the event window, with batched live count broadcasts.
+- [0036](0036-mcp-connector-in-api.md): proposed MCP connector as an API module with stateless Streamable HTTP and a typed, re-authorized tool registry.
+- [0037](0037-connector-oauth-authorization-server.md): proposed OAuth 2.1 authorization server for connectors (PKCE, resource indicators, DCR and CIMD) with audience-separated tokens.
+- [0038](0038-operation-proposals-and-approval.md): proposed preview/apply for organizer changes and user approval in OFeed for binding entry orders and cancellations.
+- [0039](0039-mcp-limits-quotas-usage.md): proposed Redis-backed MCP rate limits, weighted quotas and metadata-only usage accounting.

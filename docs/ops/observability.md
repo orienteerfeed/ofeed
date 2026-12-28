@@ -71,3 +71,9 @@ When collecting evidence, retain timestamps, deployment versions and request
 IDs. Redact secrets, contact names, email addresses, reset links and payment
 payloads. See [data protection](../security/data-protection.md) and the
 [readiness runbook](runbooks/api-not-ready.md).
+
+## MCP connector
+
+Metrics, alerts (`monitoring.prometheusRule` in Helm) and the Grafana dashboard
+`deploy/observability/grafana/ofeed-mcp-dashboard.json` are described in
+[MCP connector operations](mcp.md#monitoring).

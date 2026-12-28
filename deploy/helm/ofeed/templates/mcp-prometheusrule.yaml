@@ -1,0 +1,60 @@
+{{- if .Values.monitoring.prometheusRule.enabled }}
+# MCP connector alerts (docs/ops/mcp.md#alerts). Requires the Prometheus Operator CRDs.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "ofeed.fullname" . }}-mcp
+  labels:
+    {{- include "ofeed.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+    {{- with .Values.monitoring.prometheusRule.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  groups:
+    - name: ofeed-mcp
+      rules:
+        - alert: McpToolServerErrorsHigh
+          expr: |
+            sum(rate(mcp_tool_calls_total{outcome=~"server_error|timeout"}[10m]))
+              / clamp_min(sum(rate(mcp_tool_calls_total[10m])), 1e-9) > 0.05
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 5 % of MCP tool calls fail with server errors or timeouts.
+            runbook: docs/ops/mcp.md#troubleshooting
+        - alert: McpRedisEnforcementFailing
+          expr: increase(mcp_redis_enforcement_failures_total[5m]) > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: MCP rate limiting cannot reach Redis; writes, registration and token issuance fail closed.
+            runbook: docs/ops/mcp.md#redis
+        - alert: McpAuthorizationDeniedSpike
+          expr: sum(rate(mcp_authorization_denied_total[5m])) > {{ .Values.monitoring.prometheusRule.deniedPerSecond }}
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Sustained MCP authentication or authorization denials (possible token probing or a broken client).
+            runbook: docs/ops/mcp.md#troubleshooting
+        - alert: McpRateLimitRejectionsHigh
+          expr: sum(rate(mcp_rate_limit_rejections_total[5m])) > {{ .Values.monitoring.prometheusRule.rateLimitedPerSecond }}
+          for: 15m
+          labels:
+            severity: info
+          annotations:
+            summary: Many MCP requests are throttled; check abusive clients or limits in Admin > AI connector.
+            runbook: docs/ops/mcp.md#limits
+        - alert: McpToolLatencyHigh
+          expr: |
+            histogram_quantile(0.95, sum by (le) (rate(mcp_request_duration_seconds_bucket{kind="tool"}[10m]))) > 5
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: p95 MCP tool latency is above 5 s.
+            runbook: docs/ops/mcp.md#troubleshooting
+{{- end }}

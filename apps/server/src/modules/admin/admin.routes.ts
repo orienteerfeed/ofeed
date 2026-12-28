@@ -1,5 +1,6 @@
 import { createRouter } from '../../lib/create-app.js';
 import { requireAdminAccess } from '../../middlewares/require-admin.js';
+import mcpAdminRouter from '../mcp/mcp-admin.routes.js';
 
 import {
   createAdminSystemMessageHandler,
@@ -50,5 +51,6 @@ router.get('/registrations/sync-status', getAdminRegistrationSyncStatusHandler);
 router.get('/registrations', getAdminRegistrationsHandler);
 router.get('/registrations/clubs', getAdminClubsHandler);
 router.post('/registrations/oris-sync', triggerAdminRegistrationSyncHandler);
+router.route('/mcp', mcpAdminRouter);
 
 export default router;

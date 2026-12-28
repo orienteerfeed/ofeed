@@ -6,6 +6,7 @@ import { ENTRY_PAYMENT_OPENAPI_PATHS } from '../modules/entry/entry-payment.open
 import { BANK_CONNECTION_OPENAPI, BANK_OPENAPI_PATHS } from '../modules/bank/bank.openapi.js';
 import { DEVICES_OPENAPI, DEVICES_OPENAPI_PATHS } from '../modules/devices/devices.openapi.js';
 import { ADMIN_OPENAPI, ADMIN_OPENAPI_PATHS } from '../modules/admin/admin.openapi.js';
+import { MCP_ADMIN_OPENAPI_PATHS } from '../modules/mcp/mcp-admin.openapi.js';
 import { AUTH_OPENAPI, AUTH_OPENAPI_PATHS } from '../modules/auth/auth.openapi.js';
 import { EVENT_OPENAPI, EVENT_OPENAPI_PATHS } from '../modules/event/event.openapi.js';
 import { FEEDBACK_OPENAPI, FEEDBACK_OPENAPI_PATHS } from '../modules/feedback/feedback.openapi.js';
@@ -93,6 +94,7 @@ export const OPENAPI_PATHS: Record<string, OpenApiPathItem> = {
   },
   ...GRAPHQL_OPENAPI_PATHS,
   ...ADMIN_OPENAPI_PATHS,
+  ...MCP_ADMIN_OPENAPI_PATHS,
   ...AUTH_OPENAPI_PATHS,
   ...EVENT_OPENAPI_PATHS,
   ...PUNCH_OPENAPI_PATHS,

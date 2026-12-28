@@ -20,17 +20,20 @@ import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminDevicesRouteImport } from './routes/admin/devices'
 import { Route as AdminEventsRouteImport } from './routes/admin/events'
+import { Route as AdminMcpRouteImport } from './routes/admin/mcp'
 import { Route as AdminRegistrationsRouteImport } from './routes/admin/registrations'
 import { Route as AdminSystemMessagesRouteImport } from './routes/admin/system-messages'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthSigninRouteImport } from './routes/auth/signin'
 import { Route as AuthSignupRouteImport } from './routes/auth/signup'
+import { Route as ConnectConsentRouteImport } from './routes/connect/consent'
 import { Route as OrganizerIndexRouteImport } from './routes/organizer/index'
 import { Route as AdminRankingCzechRouteImport } from './routes/admin/ranking/czech'
 import { Route as AuthResetPasswordTokenRouteImport } from './routes/auth/reset-password/$token'
 import { Route as AuthSsoCallbackRouteImport } from './routes/auth/sso/callback'
 import { Route as AuthVerifyEmailTokenRouteImport } from './routes/auth/verify-email/$token'
+import { Route as ConnectApproveProposalIdRouteImport } from './routes/connect/approve.$proposalId'
 import { Route as EEventIdIndexRouteImport } from './routes/e/$eventId/index'
 import { Route as EventsEventIdIndexRouteImport } from './routes/events/$eventId/index'
 import { Route as EventsEventIdSplatRouteImport } from './routes/events/$eventId/$'
@@ -114,6 +117,11 @@ const AdminEventsRoute = AdminEventsRouteImport.update({
   path: '/admin/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminMcpRoute = AdminMcpRouteImport.update({
+  id: '/admin/mcp',
+  path: '/admin/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRegistrationsRoute = AdminRegistrationsRouteImport.update({
   id: '/admin/registrations',
   path: '/admin/registrations',
@@ -144,6 +152,11 @@ const AuthSignupRoute = AuthSignupRouteImport.update({
   path: '/auth/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConnectConsentRoute = ConnectConsentRouteImport.update({
+  id: '/connect/consent',
+  path: '/connect/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrganizerIndexRoute = OrganizerIndexRouteImport.update({
   id: '/organizer/',
   path: '/organizer/',
@@ -169,6 +182,12 @@ const AuthVerifyEmailTokenRoute = AuthVerifyEmailTokenRouteImport.update({
   path: '/auth/verify-email/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConnectApproveProposalIdRoute =
+  ConnectApproveProposalIdRouteImport.update({
+    id: '/connect/approve/$proposalId',
+    path: '/connect/approve/$proposalId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EEventIdIndexRoute = EEventIdIndexRouteImport.update({
   id: '/e/$eventId/',
   path: '/e/$eventId/',
@@ -338,18 +357,21 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/admin/devices': typeof AdminDevicesRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/mcp': typeof AdminMcpRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
   '/admin/system-messages': typeof AdminSystemMessagesRoute
   '/admin/users': typeof AdminUsersRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/connect/consent': typeof ConnectConsentRoute
   '/admin/': typeof AdminIndexRoute
   '/organizer/': typeof OrganizerIndexRoute
   '/admin/ranking/czech': typeof AdminRankingCzechRoute
   '/auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/auth/sso/callback': typeof AuthSsoCallbackRoute
   '/auth/verify-email/$token': typeof AuthVerifyEmailTokenRoute
+  '/connect/approve/$proposalId': typeof ConnectApproveProposalIdRoute
   '/events/$eventId/$': typeof EventsEventIdSplatRoute
   '/events/$eventId/entries': typeof EventsEventIdEntriesRoute
   '/events/$eventId/manage': typeof EventsEventIdManageRouteWithChildren
@@ -389,18 +411,21 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/admin/devices': typeof AdminDevicesRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/mcp': typeof AdminMcpRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
   '/admin/system-messages': typeof AdminSystemMessagesRoute
   '/admin/users': typeof AdminUsersRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/connect/consent': typeof ConnectConsentRoute
   '/admin': typeof AdminIndexRoute
   '/organizer': typeof OrganizerIndexRoute
   '/admin/ranking/czech': typeof AdminRankingCzechRoute
   '/auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/auth/sso/callback': typeof AuthSsoCallbackRoute
   '/auth/verify-email/$token': typeof AuthVerifyEmailTokenRoute
+  '/connect/approve/$proposalId': typeof ConnectApproveProposalIdRoute
   '/events/$eventId/$': typeof EventsEventIdSplatRoute
   '/events/$eventId/entries': typeof EventsEventIdEntriesRoute
   '/organizer/organizations/$organizationId': typeof OrganizerOrganizationsOrganizationIdRoute
@@ -439,18 +464,21 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/admin/devices': typeof AdminDevicesRoute
   '/admin/events': typeof AdminEventsRoute
+  '/admin/mcp': typeof AdminMcpRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
   '/admin/system-messages': typeof AdminSystemMessagesRoute
   '/admin/users': typeof AdminUsersRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/connect/consent': typeof ConnectConsentRoute
   '/admin/': typeof AdminIndexRoute
   '/organizer/': typeof OrganizerIndexRoute
   '/admin/ranking/czech': typeof AdminRankingCzechRoute
   '/auth/reset-password/$token': typeof AuthResetPasswordTokenRoute
   '/auth/sso/callback': typeof AuthSsoCallbackRoute
   '/auth/verify-email/$token': typeof AuthVerifyEmailTokenRoute
+  '/connect/approve/$proposalId': typeof ConnectApproveProposalIdRoute
   '/events/$eventId/$': typeof EventsEventIdSplatRoute
   '/events/$eventId/entries': typeof EventsEventIdEntriesRoute
   '/events/$eventId/manage': typeof EventsEventIdManageRouteWithChildren
@@ -492,18 +520,21 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/admin/devices'
     | '/admin/events'
+    | '/admin/mcp'
     | '/admin/registrations'
     | '/admin/system-messages'
     | '/admin/users'
     | '/auth/forgot-password'
     | '/auth/signin'
     | '/auth/signup'
+    | '/connect/consent'
     | '/admin/'
     | '/organizer/'
     | '/admin/ranking/czech'
     | '/auth/reset-password/$token'
     | '/auth/sso/callback'
     | '/auth/verify-email/$token'
+    | '/connect/approve/$proposalId'
     | '/events/$eventId/$'
     | '/events/$eventId/entries'
     | '/events/$eventId/manage'
@@ -543,18 +574,21 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/admin/devices'
     | '/admin/events'
+    | '/admin/mcp'
     | '/admin/registrations'
     | '/admin/system-messages'
     | '/admin/users'
     | '/auth/forgot-password'
     | '/auth/signin'
     | '/auth/signup'
+    | '/connect/consent'
     | '/admin'
     | '/organizer'
     | '/admin/ranking/czech'
     | '/auth/reset-password/$token'
     | '/auth/sso/callback'
     | '/auth/verify-email/$token'
+    | '/connect/approve/$proposalId'
     | '/events/$eventId/$'
     | '/events/$eventId/entries'
     | '/organizer/organizations/$organizationId'
@@ -592,18 +626,21 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/admin/devices'
     | '/admin/events'
+    | '/admin/mcp'
     | '/admin/registrations'
     | '/admin/system-messages'
     | '/admin/users'
     | '/auth/forgot-password'
     | '/auth/signin'
     | '/auth/signup'
+    | '/connect/consent'
     | '/admin/'
     | '/organizer/'
     | '/admin/ranking/czech'
     | '/auth/reset-password/$token'
     | '/auth/sso/callback'
     | '/auth/verify-email/$token'
+    | '/connect/approve/$proposalId'
     | '/events/$eventId/$'
     | '/events/$eventId/entries'
     | '/events/$eventId/manage'
@@ -644,18 +681,21 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   AdminDevicesRoute: typeof AdminDevicesRoute
   AdminEventsRoute: typeof AdminEventsRoute
+  AdminMcpRoute: typeof AdminMcpRoute
   AdminRegistrationsRoute: typeof AdminRegistrationsRoute
   AdminSystemMessagesRoute: typeof AdminSystemMessagesRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthSigninRoute: typeof AuthSigninRoute
   AuthSignupRoute: typeof AuthSignupRoute
+  ConnectConsentRoute: typeof ConnectConsentRoute
   AdminIndexRoute: typeof AdminIndexRoute
   OrganizerIndexRoute: typeof OrganizerIndexRoute
   AdminRankingCzechRoute: typeof AdminRankingCzechRoute
   AuthResetPasswordTokenRoute: typeof AuthResetPasswordTokenRoute
   AuthSsoCallbackRoute: typeof AuthSsoCallbackRoute
   AuthVerifyEmailTokenRoute: typeof AuthVerifyEmailTokenRoute
+  ConnectApproveProposalIdRoute: typeof ConnectApproveProposalIdRoute
   EventsEventIdSplatRoute: typeof EventsEventIdSplatRoute
   EventsEventIdEntriesRoute: typeof EventsEventIdEntriesRoute
   EventsEventIdManageRoute: typeof EventsEventIdManageRouteWithChildren
@@ -748,6 +788,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/mcp': {
+      id: '/admin/mcp'
+      path: '/admin/mcp'
+      fullPath: '/admin/mcp'
+      preLoaderRoute: typeof AdminMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/registrations': {
       id: '/admin/registrations'
       path: '/admin/registrations'
@@ -790,6 +837,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/connect/consent': {
+      id: '/connect/consent'
+      path: '/connect/consent'
+      fullPath: '/connect/consent'
+      preLoaderRoute: typeof ConnectConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/organizer/': {
       id: '/organizer/'
       path: '/organizer'
@@ -823,6 +877,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/verify-email/$token'
       fullPath: '/auth/verify-email/$token'
       preLoaderRoute: typeof AuthVerifyEmailTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connect/approve/$proposalId': {
+      id: '/connect/approve/$proposalId'
+      path: '/connect/approve/$proposalId'
+      fullPath: '/connect/approve/$proposalId'
+      preLoaderRoute: typeof ConnectApproveProposalIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/e/$eventId/': {
@@ -1089,18 +1150,21 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   AdminDevicesRoute: AdminDevicesRoute,
   AdminEventsRoute: AdminEventsRoute,
+  AdminMcpRoute: AdminMcpRoute,
   AdminRegistrationsRoute: AdminRegistrationsRoute,
   AdminSystemMessagesRoute: AdminSystemMessagesRoute,
   AdminUsersRoute: AdminUsersRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthSigninRoute: AuthSigninRoute,
   AuthSignupRoute: AuthSignupRoute,
+  ConnectConsentRoute: ConnectConsentRoute,
   AdminIndexRoute: AdminIndexRoute,
   OrganizerIndexRoute: OrganizerIndexRoute,
   AdminRankingCzechRoute: AdminRankingCzechRoute,
   AuthResetPasswordTokenRoute: AuthResetPasswordTokenRoute,
   AuthSsoCallbackRoute: AuthSsoCallbackRoute,
   AuthVerifyEmailTokenRoute: AuthVerifyEmailTokenRoute,
+  ConnectApproveProposalIdRoute: ConnectApproveProposalIdRoute,
   EventsEventIdSplatRoute: EventsEventIdSplatRoute,
   EventsEventIdEntriesRoute: EventsEventIdEntriesRoute,
   EventsEventIdManageRoute: EventsEventIdManageRouteWithChildren,

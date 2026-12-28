@@ -23,6 +23,7 @@ import {
   LayoutDashboard,
   Medal,
   Megaphone,
+  Bot,
   Users,
   Radio,
 } from 'lucide-react';
@@ -37,7 +38,8 @@ type AdminNavItemKey =
   | 'systemMessages'
   | 'ranking'
   | 'registrations'
-  | 'devices';
+  | 'devices'
+  | 'mcp';
 // System inventory is independent from event-owned devices.
 
 type AdminSidebarProps = {
@@ -94,6 +96,13 @@ export function AdminSidebar({ activeItem }: AdminSidebarProps) {
       label: t('Pages.Admin.Navigation.SystemMessages'),
       icon: Megaphone,
       active: activeItem === 'systemMessages',
+    },
+    {
+      key: 'mcp' as const,
+      to: PATHNAMES.adminMcp().to,
+      label: t('Connector.Admin.Nav'),
+      icon: Bot,
+      active: activeItem === 'mcp',
     },
     {
       key: 'ranking' as const,

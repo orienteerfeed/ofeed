@@ -4960,5 +4960,348 @@
     "TimeInZones": "La durée des zones ne doit pas dépasser la durée totale de l’activité",
     "Latitude": "La latitude doit être comprise entre -90 et 90",
     "Longitude": "La longitude doit être comprise entre -180 et 180"
+  },
+  "Connector": {
+    "Common": {
+      "Loading": "Chargement…",
+      "Retry": "Réessayer",
+      "Cancel": "Annuler",
+      "Verified": "Vérifiée",
+      "Unverified": "Non vérifiée",
+      "CanChange": "Peut effectuer des modifications",
+      "NeedsApproval": "Nécessite votre approbation",
+      "UnknownClient": "un assistant IA"
+    },
+    "Groups": {
+      "public": "Données publiques",
+      "personal": "Votre compte",
+      "registration": "Inscriptions et paiements",
+      "organizer": "Organisation d'événements"
+    },
+    "Consent": {
+      "PageTitle": "Connecter un assistant IA",
+      "Title": "Autoriser {{client}} à accéder à votre compte OFeed ?",
+      "RedirectHost": "Après votre décision, vous revenez sur {{host}}.",
+      "UnverifiedWarning": "OFeed n'a pas vérifié cette application. Continuez seulement si vous avez lancé cette connexion et faites confiance à l'application.",
+      "WillBeAbleTo": "Elle pourra :",
+      "New": "Nouveau",
+      "Guarantee": {
+        "Unpublished": "Elle ne voit que les données publiées ou que vous pouvez voir dans OFeed ; les résultats et temps intermédiaires masqués restent masqués.",
+        "Approval": "Les inscriptions, annulations et autres étapes engageantes n'ont lieu qu'après votre approbation dans OFeed.",
+        "Revoke": "Vous pouvez la déconnecter à tout moment dans votre profil, sous Assistants IA."
+      },
+      "Allow": "Autoriser {{client}}",
+      "Deny": "Refuser",
+      "ErrorTitle": "Cette connexion ne peut pas continuer",
+      "ErrorHint": "Revenez à votre assistant IA et relancez la connexion.",
+      "Errors": {
+        "invalid_request": "La demande de connexion est invalide ou incomplète.",
+        "invalid_client": "L'application est inconnue, désactivée ou a envoyé une adresse de retour non enregistrée.",
+        "invalid_scope": "L'application demande des autorisations qu'OFeed ne propose pas.",
+        "unauthorized_client": "Cette application n'est pas autorisée à se connecter.",
+        "access_denied": "La connexion a été refusée.",
+        "server_error": "Un problème est survenu. Réessayez plus tard.",
+        "temporarily_unavailable": "Les connexions IA sont temporairement indisponibles.",
+        "CONSENT_NOT_FOUND": "Cette demande de connexion a expiré ou a déjà été utilisée.",
+        "CONSENT_UNAVAILABLE": "Les connexions IA sont actuellement désactivées.",
+        "CONSENT_SUSPENDED": "Les connexions IA sont suspendues pour votre compte.",
+        "invalid_redirect_uri": "L'adresse de retour de l'application n'est pas enregistrée."
+      }
+    },
+    "Approve": {
+      "PageTitle": "Approuver une demande",
+      "OrderTitle": "Approuver l'inscription",
+      "CancelTitle": "Approuver l'annulation",
+      "RequestedBy": "Préparée par {{client}} en votre nom. Rien ne se passe sans votre approbation.",
+      "Event": "Événement",
+      "Contact": "Contact",
+      "PaymentMethod": "Paiement",
+      "Expires": "Valable jusqu'au",
+      "ItemsCaption": "Concurrents de cette inscription",
+      "Competitor": "Concurrent",
+      "Class": "Catégorie",
+      "Card": "Puce SI",
+      "NoCard": "Location",
+      "Start": "Départ",
+      "Fee": "Frais",
+      "Discount": "Remise",
+      "Total": "Total",
+      "CancelPaid": "Cette inscription est payée ({{amount}}). Les remboursements suivent les conditions de l'organisateur.",
+      "CancelUnpaid": "Cette inscription n'est pas encore payée. L'annulation libère les places.",
+      "OrderNotice": "L'approbation crée une inscription engageante. OFeed revérifie le prix et les places avant de l'enregistrer.",
+      "CancelNotice": "L'approbation annule toute l'inscription.",
+      "ApproveOrder": "Approuver l'inscription ({{amount}})",
+      "ApproveCancel": "Annuler l'inscription",
+      "Reject": "Refuser",
+      "NotFoundTitle": "Demande introuvable",
+      "NotFound": "Cette demande n'existe pas, appartient à un autre compte ou a été supprimée.",
+      "Status": {
+        "PENDING": "En attente de vous",
+        "APPROVED": "Approuvée",
+        "EXECUTED": "Terminée",
+        "REJECTED": "Refusée",
+        "EXPIRED": "Expirée",
+        "INVALIDATED": "Plus valable",
+        "FAILED": "Échouée"
+      },
+      "Outcome": {
+        "APPROVED": "Approuvée, en cours de traitement.",
+        "EXECUTED": "Terminé. Votre assistant IA peut maintenant confirmer le résultat.",
+        "REJECTED": "Vous avez refusé cette demande.",
+        "EXPIRED": "Cette demande a expiré. Demandez à votre assistant de la préparer à nouveau.",
+        "INVALIDATED": "Cette demande n'est plus valable.",
+        "FAILED": "OFeed n'a pas pu terminer cette demande."
+      },
+      "Reasons": {
+        "PRICE_CHANGED": "Le prix a changé depuis la préparation.",
+        "GRANT_REVOKED": "L'assistant a été déconnecté.",
+        "EXPIRED": "Elle a expiré.",
+        "CLASS_FULL": "La catégorie est complète.",
+        "ENTRY_CLOSED": "Les inscriptions sont closes.",
+        "INVALID": "L'inscription n'est plus valable.",
+        "OTHER": "Demandez à votre assistant de la préparer à nouveau.",
+        "CONNECTOR_UNAVAILABLE": "Le connecteur IA n'est pas autorisé à faire cela actuellement.",
+        "ENTRY_CHANGED": "L'inscription a changé depuis la préparation de la demande."
+      },
+      "Errors": {
+        "CONFLICT": "Cette demande a déjà été traitée.",
+        "NOT_FOUND": "Cette demande n'existe plus.",
+        "UNAUTHENTICATED": "Reconnectez-vous pour décider.",
+        "OTHER": "La décision n'a pas pu être enregistrée. Réessayez."
+      },
+      "PaymentMethods": {
+        "OFEED_PAYMENT": "Paiement en ligne",
+        "CUSTOM_PAYMENT_LINK": "Lien de paiement",
+        "QR_PAYMENT": "Virement (QR)",
+        "CASH": "Espèces sur place"
+      }
+    },
+    "Profile": {
+      "Tab": "Assistants IA",
+      "Title": "Assistants IA connectés",
+      "Description": "Applications que vous avez autorisées à utiliser OFeed en votre nom via MCP.",
+      "Empty": "Aucun assistant IA n'est connecté.",
+      "LoadError": "Impossible de charger les assistants connectés.",
+      "ActionError": "La modification n'a pas pu être enregistrée. Réessayez.",
+      "Suspended": "Un administrateur a suspendu les connexions IA de votre compte.",
+      "DisabledByAdmin": "Désactivée par un administrateur",
+      "Connected": "Connectée {{date}}",
+      "LastUsed": "dernière utilisation {{date}}",
+      "Never": "jamais",
+      "Permissions": "Autorisations",
+      "Revoke": "Déconnecter",
+      "RevokeLabel": "Déconnecter {{name}}",
+      "RevokeAll": "Tout déconnecter",
+      "ConfirmTitle": "Déconnecter {{name}} ?",
+      "ConfirmAllTitle": "Déconnecter tous les assistants IA ?",
+      "ConfirmDescription": "L'accès prend fin immédiatement. Ses demandes en attente ne pourront plus être approuvées.",
+      "UsageTitle": "Utilisation",
+      "UsageDescription": "Unités d'utilisation de tous vos assistants. Les limites se réinitialisent à minuit UTC et le premier jour du mois.",
+      "Today": "Aujourd'hui",
+      "ThisMonth": "Ce mois-ci",
+      "SetupTitle": "Comment se connecter",
+      "SetupStep": "Ajoutez un connecteur personnalisé dans votre assistant IA avec cette adresse et connectez-vous avec OFeed lorsque demandé :",
+      "Explain": {
+        "Reads": "Il peut lire les événements et résultats publiés et, si vous l'autorisez, votre profil, vos inscriptions et favoris.",
+        "Writes": "Il ne peut modifier que ce que vous avez autorisé, comme les favoris ou les brouillons d'inscription.",
+        "Approvals": "Les inscriptions engageantes et les annulations attendent toujours votre approbation ici dans OFeed.",
+        "Unpublished": "Les événements non publiés, résultats masqués et temps intermédiaires masqués ne lui sont jamais accessibles.",
+        "Data": "OFeed ne conserve que des enregistrements techniques d'utilisation (ni questions ni réponses) pendant 30 jours."
+      },
+      "Docs": "Documentation du connecteur"
+    },
+    "Admin": {
+      "Nav": "Connecteur IA",
+      "Title": "Connecteur IA (MCP)",
+      "Description": "Utilisation, applications connectées, outils et limites du connecteur MCP.",
+      "Tabs": {
+        "Overview": "Vue d'ensemble",
+        "Users": "Utilisateurs",
+        "Clients": "Applications",
+        "Tools": "Outils",
+        "Settings": "Paramètres"
+      },
+      "Range": "Période",
+      "Days_one": "{{count}} jour",
+      "Days_many": "{{count}} jours",
+      "Days_other": "{{count}} jours",
+      "KillSwitchOn": "Connecteur arrêté",
+      "ReadOnlyOn": "Lecture seule",
+      "ActiveGrants": "Connexions actives",
+      "ActiveClients": "Applications actives",
+      "CallsInRange": "Appels sur la période",
+      "UnitsHint": "{{units}} unités d'utilisation",
+      "Last24h": "Appels sur 24 h",
+      "FailedHint_one": "{{count}} non réussi",
+      "FailedHint_many": "{{count}} non réussis",
+      "FailedHint_other": "{{count}} non réussis",
+      "DailyCalls": "Appels par jour",
+      "EstTokensTotal": "Environ {{tokens}} jetons.",
+      "EstimateNotice": "Les nombres de jetons sont estimés d'après la taille des données ; OFeed ne voit pas la consommation réelle des assistants.",
+      "ShowTable": "Afficher sous forme de tableau",
+      "Day": "Jour",
+      "Calls": "Appels",
+      "Units": "Unités",
+      "EstTokens": "Jetons estimés",
+      "NoUsage": "Aucune utilisation sur cette période.",
+      "TopUsers": "Utilisateurs les plus actifs",
+      "TopClients": "Applications les plus actives",
+      "Name": "Nom",
+      "LoadError": "Impossible de charger les données.",
+      "ActionFailed": "La modification a échoué",
+      "SearchUsers": "Rechercher par nom ou e-mail",
+      "Search": "Rechercher",
+      "NoUsers": "Aucun utilisateur avec des connexions IA.",
+      "Suspended": "Suspendu",
+      "Suspend": "Suspendre",
+      "Restore": "Rétablir",
+      "MonthUsage": "Ce mois-ci : {{calls}} appels, {{units}} unités",
+      "RevokeAll": "Tout révoquer",
+      "Revoke": "Révoquer",
+      "RevokeAllTitle": "Révoquer toutes les connexions de {{name}} ?",
+      "RevokeOneTitle": "Révoquer {{name}} ?",
+      "RevokeDescription": "L'accès prend fin immédiatement et les approbations en attente deviennent invalides. L'action est journalisée.",
+      "Client": "Application",
+      "Scopes": "Portées",
+      "LastUsed": "Dernière utilisation",
+      "Actions": "Actions",
+      "NoClients": "Aucune application ne s'est encore enregistrée.",
+      "Registration": "Enregistrement",
+      "Calls30d": "Appels (30 j)",
+      "ErrorRate": "Taux d'erreur",
+      "Enabled": "Activée",
+      "ToggleClient": "Activer {{name}}",
+      "Tool": "Outil",
+      "Risk": "Risque",
+      "AvgMs": "ms moy.",
+      "Weight": "Poids",
+      "PerMinute": "Par minute",
+      "WeightFor": "Poids de {{name}}",
+      "PerMinuteFor": "Limite par minute de {{name}}",
+      "ToggleTool": "Activer {{name}}",
+      "Switches": "Interrupteurs",
+      "SwitchesHint": "La configuration du serveur est la limite supérieure : une fonction désactivée là-bas reste désactivée.",
+      "Flags": {
+        "enabled": {
+          "Label": "Connecteur activé",
+          "Hint": "Désactivé, chaque requête MCP reçoit 503 (arrêt d'urgence)."
+        },
+        "readOnly": {
+          "Label": "Lecture seule",
+          "Hint": "Masque et refuse tous les outils qui modifient des données."
+        },
+        "writesEnabled": {
+          "Label": "Modifications personnelles",
+          "Hint": "Favoris et brouillons d'inscription."
+        },
+        "registrationEnabled": {
+          "Label": "Inscription",
+          "Hint": "Brouillons, propositions et annulations."
+        },
+        "organizerWritesEnabled": {
+          "Label": "Modifications organisateur",
+          "Hint": "Prévisualiser et appliquer les modifications d'événement."
+        },
+        "analyticsEnabled": {
+          "Label": "Analyses",
+          "Hint": "Comparaison des temps intermédiaires et analyse de performance."
+        }
+      },
+      "LimitsTitle": "Limites et conservation",
+      "LimitsHint": "Laissez un champ vide pour garder la valeur actuelle (affichée en indication).",
+      "Limits": {
+        "globalPerMinute": "Tous les appels / min",
+        "userPerMinute": "Par utilisateur / min",
+        "grantPerMinute": "Par connexion / min",
+        "clientPerMinute": "Par application / min",
+        "ipPerMinute": "Par IP / min",
+        "analyticsPerUserPerMinute": "Analyses par utilisateur / min",
+        "writesPerUserPerMinute": "Écritures par utilisateur / min",
+        "concurrencyPerUser": "Appels simultanés par utilisateur",
+        "dailyUnits": "Unités quotidiennes par utilisateur",
+        "monthlyUnits": "Unités mensuelles par utilisateur",
+        "fallbackUserPerMinute": "Par utilisateur / min sans Redis"
+      },
+      "RetentionTitle": "Conservation",
+      "Retention": {
+        "usageRecordDays": "Enregistrements d'utilisation (jours)",
+        "dailyAggregateDays": "Agrégats quotidiens (jours)",
+        "monthlyAggregateMonths": "Agrégats mensuels (mois)",
+        "auditDays": "Journal d'audit (jours)"
+      },
+      "InvalidLimits": "Certaines valeurs sont hors limites.",
+      "Save": "Enregistrer",
+      "Saved": "Enregistré"
+    },
+    "Scopes": {
+      "profile_read": {
+        "Title": "Votre profil de base",
+        "Description": "Nom, club, pays et langue préférée. Jamais votre e-mail, téléphone ni contact d'urgence."
+      },
+      "events_read": {
+        "Title": "Événements publiés",
+        "Description": "Rechercher des événements et lire leurs informations, catégories et listes de départ publiées."
+      },
+      "results_read": {
+        "Title": "Résultats publiés",
+        "Description": "Lire les résultats et temps intermédiaires publiés, selon le mode de résultats de chaque catégorie."
+      },
+      "analytics_read": {
+        "Title": "Analyse de performance",
+        "Description": "Comparer des concurrents et analyser les temps intermédiaires lorsqu'ils sont publiés."
+      },
+      "personal_read": {
+        "Title": "Votre activité",
+        "Description": "Vos prochains événements et concurrents favoris."
+      },
+      "personal_write": {
+        "Title": "Gérer les favoris",
+        "Description": "Ajouter ou retirer des concurrents favoris."
+      },
+      "entries_read": {
+        "Title": "Vos inscriptions",
+        "Description": "Lire vos inscriptions, leur statut et le statut du paiement."
+      },
+      "entries_write": {
+        "Title": "Préparer des inscriptions",
+        "Description": "Préparer des brouillons d'inscription et les proposer. Vous approuvez chaque inscription engageante dans OFeed."
+      },
+      "entries_cancel": {
+        "Title": "Demander des annulations",
+        "Description": "Proposer l'annulation de vos inscriptions. Vous approuvez chaque annulation dans OFeed."
+      },
+      "payments_read": {
+        "Title": "Instructions de paiement",
+        "Description": "Lire les instructions de paiement (montant, compte, référence, QR) de vos inscriptions."
+      },
+      "organizer_read": {
+        "Title": "Vos événements organisés",
+        "Description": "Lire la configuration, l'état de préparation et de publication de vos événements, selon votre rôle."
+      },
+      "events_write": {
+        "Title": "Modifier les informations",
+        "Description": "Prévisualiser et appliquer des modifications descriptives (nom, organisateur, lieu), selon votre rôle."
+      },
+      "classes_write": {
+        "Title": "Modifier les catégories",
+        "Description": "Réservé à une version ultérieure."
+      },
+      "courses_write": {
+        "Title": "Modifier les circuits",
+        "Description": "Réservé à une version ultérieure."
+      },
+      "organizer_entries_read": {
+        "Title": "Listes d'inscrits",
+        "Description": "Réservé à une version ultérieure."
+      },
+      "organizer_startlists_write": {
+        "Title": "Modifications des départs",
+        "Description": "Réservé à une version ultérieure."
+      },
+      "organizer_operations_read": {
+        "Title": "Opérations du jour J",
+        "Description": "Réservé à une version ultérieure."
+      }
+    }
   }
 }

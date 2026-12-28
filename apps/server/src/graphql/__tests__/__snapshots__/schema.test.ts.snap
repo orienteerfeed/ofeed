@@ -236,6 +236,49 @@ type CompetitorReactionCounts {
   counts: [ReactionCount!]!
 }
 
+type ConnectedApplication {
+  clientName: String!
+  clientUri: String
+  createdAt: String!
+  disabled: Boolean!
+  id: ID!
+  lastUsedAt: String
+  logoUri: String
+  scopes: [String!]!
+  verified: Boolean!
+}
+
+type ConnectorAuthorizationDecision {
+  redirectUrl: String!
+}
+
+type ConnectorAuthorizationRequest {
+  client: ConnectorConsentClient!
+  expiresAt: String!
+  previouslyGrantedScopes: [String!]!
+  requestId: ID!
+  scopes: [String!]!
+}
+
+type ConnectorConsentClient {
+  clientUri: String
+  logoUri: String
+  name: String!
+  redirectHost: String!
+  registrationType: String!
+  verified: Boolean!
+}
+
+type ConnectorUsage {
+  dayLimit: Int!
+  dayResetAt: String!
+  dayUnits: Int
+  monthLimit: Int!
+  monthResetAt: String!
+  monthUnits: Int
+  suspended: Boolean!
+}
+
 type Control {
   altitude: Float
   code: String!
@@ -1432,6 +1475,8 @@ type Mutation {
   acceptEventStaffInvitation(token: String!): String!
   acceptOrganizerInvitation(token: String!): String!
   addOrganizerBankAccount(account: String!, accountName: String, bic: String, currency: String!, isDefault: Boolean, label: String!, organizationId: ID!): OrganizerBankAccount!
+  approveConnectorAuthorization(requestId: ID!): ConnectorAuthorizationDecision!
+  approveOperationProposal(id: ID!): OperationProposalDecision!
   archiveOrganizerBankAccount(accountId: ID!, organizationId: ID!): Boolean!
   archiveSystemRadioDevice(archived: Boolean!, id: String!): SystemRadioDevice!
   assignEntryItemRentalCard(cardNumber: Int!, entryItemId: Int!): Entry!
@@ -1477,6 +1522,7 @@ type Mutation {
   deleteMeosEventBinding(id: Int!): Boolean!
   deleteStartSlotVacancy(id: Int!): ResponseMessage!
   deleteUserCard(id: Int!): Boolean!
+  denyConnectorAuthorization(requestId: ID!): ConnectorAuthorizationDecision!
   entryOrderPaidUpdate(deviceId: String, entryId: String!, paid: Boolean!): Entry!
   entryOrderPayerUpdate(entryId: String!, payer: BillingDetailsInput): Entry!
   entryOrderProcess(entryId: String!): Entry!
@@ -1505,6 +1551,7 @@ type Mutation {
   """
   publishStartListRevision(contentHash: String!, eventId: String!, replaceLocked: Boolean = false, revision: Int!): StartListRevision!
   registerLiveDevice(eventId: String!, intervalSeconds: Int, macAddress: String, name: String!, sourceType: String!): LiveDeviceRegistration!
+  rejectOperationProposal(id: ID!): OperationProposalDecision!
   removeAthleteFollow(id: ID!): Boolean!
   removeEventIntegration(eventId: String!, provider: EventIntegrationProvider!): EventIntegration!
   removeEventStaff(eventId: String!, userId: Int!): Boolean!
@@ -1521,6 +1568,8 @@ type Mutation {
 
   """Validates an unpublished revision against the current entries."""
   revalidateStartListRevision(eventId: String!, revision: Int!): StartListRevision!
+  revokeAllConnectedApplications: Int!
+  revokeConnectedApplication(id: ID!): Boolean!
   revokeDevice(deviceId: String!): Boolean!
   revokeEventPromoCode(eventId: String!, id: String!): ResponseMessage!
   revokeLiveDevice(deviceId: String!, eventId: String!): Boolean!
@@ -1739,6 +1788,55 @@ type OfficeTransactionResult {
 
   """Amount due in minor units."""
   totalMinor: Float!
+}
+
+type OperationProposal {
+  cancelEntryId: String
+  cancelEntryPaid: Boolean
+  cards: [Int]!
+  clientName: String
+  contactEmail: String
+  contactName: String
+  createdAt: String!
+  currency: String
+  discount: Float
+  errorCode: String
+  eventDate: String
+  eventId: String!
+  eventLocation: String
+  eventName: String
+  expiresAt: String!
+  id: ID!
+  items: [OperationProposalItem!]!
+  kind: String!
+  paymentMethod: String
+  problems: [OperationProposalProblem!]!
+  resultRef: String
+  status: String!
+  subtotal: Float
+  total: Float
+  valid: Boolean!
+}
+
+type OperationProposalDecision {
+  errorCode: String
+  resultRef: String
+  status: String!
+}
+
+type OperationProposalItem {
+  cardRentalFee: Float
+  classId: Int!
+  className: String
+  fee: Float!
+  index: Int!
+  name: String!
+  startTime: String
+}
+
+type OperationProposalProblem {
+  code: String!
+  message: String!
 }
 
 type Organisation {
@@ -1972,6 +2070,7 @@ type Query {
   competitorsByOrganisation(eventId: String!, organisation: String, organisationId: Int): [Competitor!]
   competitorsByRegistration(eventId: String!, registration: String!): [Competitor!]!
   competitorsByTeam(id: Int!): [Competitor!]
+  connectorAuthorizationRequest(requestId: ID!): ConnectorAuthorizationRequest!
   countries: [Country!]!
   courseLeafletPoints(classId: Int!): [LeafletCoursePoint!]!
   courseRadioControls(classId: Int!): [RadioCoursePoint!]!
@@ -2028,6 +2127,8 @@ type Query {
   eventsBySport(sportId: Int!): [Event!]
   eventsByUser(userId: Int!): [Event!]
   myAthleteFollows: [AthleteFollow!]!
+  myConnectedApplications: [ConnectedApplication!]!
+  myConnectorUsage: ConnectorUsage!
   myEventAccess(eventId: String!): EventAccessSummary!
   myEventFavoriteCompetitorIds(eventId: String!): [Int!]!
   myEvents: [Event!]
@@ -2045,6 +2146,7 @@ type Query {
   QR payment of the rest an order owes; null when nothing is due or the event does not offer QR payments. Needs payments.read.
   """
   officeQrPayment(entryId: String!, eventId: String!): OfficeQrPayment
+  operationProposal(id: ID!): OperationProposal!
   organisationNames(eventId: String!): [OrganisationName!]!
   organisations(eventId: String!): [Organisation!]!
   organizerAres(companyId: String!, eventId: String!): OrganizerDetails

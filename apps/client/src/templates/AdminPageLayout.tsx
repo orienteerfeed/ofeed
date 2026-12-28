@@ -15,7 +15,8 @@ type AdminPageLayoutProps = {
     | 'systemMessages'
     | 'ranking'
     | 'registrations'
-    | 'devices';
+    | 'devices'
+    | 'mcp';
   breadcrumbs: Array<{
     label: string;
     to?: string;

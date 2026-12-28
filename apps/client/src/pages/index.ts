@@ -11,3 +11,4 @@ export * from './Organizer';
 export * from './Profile';
 export * from './Report';
 export * from './Roadmap';
+export * from './Connect';
