@@ -1836,7 +1836,7 @@
           "PolicyAllow": "Tillåt i alla klasser",
           "PolicyYouth": "Endast positiva i ungdomsklasser (standard)",
           "PolicyAll": "Endast positiva i alla klasser",
-          "NegativeHint": "”Endast positiva” döljer bomb, bajs, ”se inget ont” och ogillar.",
+          "NegativeHint": "”Endast positiva” döljer bomb, ”se inget ont” och ogillar.",
           "RequireSignIn": "Kräv inloggning för att reagera",
           "RequireSignInHint": "Annars kan anonyma åskådare reagera, med hastighetsbegränsning.",
           "Retention": "Reaktioner är öppna till 7 dagar efter tävlingen; därefter raderas individuella poster och summorna behålls.",
@@ -1971,9 +1971,9 @@
             "fire": "Eld",
             "rocket": "Raket",
             "bomb": "Bomb",
-            "poop": "Bajs",
             "seeNoEvil": "Se inget ont",
-            "dislike": "Ogillar"
+            "dislike": "Ogillar",
+            "hat": "Hatten av"
           },
           "React": "Reagera",
           "PickerLabel": "Välj en reaktion",
@@ -2000,8 +2000,8 @@
           "LargestLoss": "Största procentuella tidstapp"
         },
         "ShowClubs": "Visa klubbar",
-        "ChartTitle": "Loppets utveckling (tapp mot ledaren)",
-        "ChartTitleFastest": "Loppets utveckling (tapp mot bästa tid)",
+        "ChartTitle": "Tävlingens utveckling (tapp mot ledaren)",
+        "ChartTitleFastest": "Tävlingens utveckling (tapp mot bästa tid)",
         "CompareTo": "Jämför med",
         "CompareToFastest": "Bästa tid",
         "CompareToLeader": "Ledaren",

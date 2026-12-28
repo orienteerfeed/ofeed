@@ -56,8 +56,9 @@ describe('pickerReactions', () => {
       'heart',
       'fire',
       'rocket',
+      'hat',
     ]);
-    expect(pickerReactions('POSITIVE_ONLY', false)).toHaveLength(4);
+    expect(pickerReactions('POSITIVE_ONLY', false)).toHaveLength(5);
   });
 });
 

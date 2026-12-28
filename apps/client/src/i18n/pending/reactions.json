@@ -39,13 +39,13 @@
     "es": "Bomba",
     "sv": "Bomb"
   },
-  "Pages.Event.Results.Reactions.Names.poop": {
-    "en": "Poop",
-    "cs": "Hovínko",
-    "de": "Kothaufen",
-    "fr": "Crotte",
-    "es": "Caca",
-    "sv": "Bajs"
+  "Pages.Event.Results.Reactions.Names.hat": {
+    "en": "Hats off",
+    "cs": "Klobouk dolů",
+    "de": "Hut ab",
+    "fr": "Chapeau",
+    "es": "Chapó",
+    "sv": "Hatten av"
   },
   "Pages.Event.Results.Reactions.Names.seeNoEvil": {
     "en": "See no evil",
@@ -176,12 +176,12 @@
     "sv": "Endast positiva i alla klasser"
   },
   "Pages.Event.Settings.Reactions.NegativeHint": {
-    "en": "Positive only hides bomb, poop, see-no-evil and dislike.",
-    "cs": "„Jen pozitivní“ skryje bombu, hovínko, „nevidím“ a „to se mi nelíbí“.",
-    "de": "„Nur positiv“ blendet Bombe, Kothaufen, „Nichts Böses sehen“ und „Gefällt mir nicht“ aus.",
-    "fr": "« Positives uniquement » masque bombe, crotte, « je ne vois rien » et « je n’aime pas ».",
-    "es": "«Solo positivas» oculta bomba, caca, «no ver el mal» y «no me gusta».",
-    "sv": "”Endast positiva” döljer bomb, bajs, ”se inget ont” och ogillar."
+    "en": "Positive only hides bomb, see-no-evil and dislike.",
+    "cs": "„Jen pozitivní“ skryje bombu, „nevidím“ a „to se mi nelíbí“.",
+    "de": "„Nur positiv“ blendet Bombe, „Nichts Böses sehen“ und „Gefällt mir nicht“ aus.",
+    "fr": "« Positives uniquement » masque bombe, « je ne vois rien » et « je n’aime pas ».",
+    "es": "«Solo positivas» oculta bomba, «no ver el mal» y «no me gusta».",
+    "sv": "”Endast positiva” döljer bomb, ”se inget ont” och ogillar."
   },
   "Pages.Event.Settings.Reactions.RequireSignIn": {
     "en": "Require sign-in to react",

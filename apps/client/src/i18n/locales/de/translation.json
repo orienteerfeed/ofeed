@@ -1674,9 +1674,9 @@
             "fire": "Feuer",
             "rocket": "Rakete",
             "bomb": "Bombe",
-            "poop": "Kothaufen",
             "seeNoEvil": "Nichts Böses sehen",
-            "dislike": "Gefällt mir nicht"
+            "dislike": "Gefällt mir nicht",
+            "hat": "Hut ab"
           },
           "React": "Reagieren",
           "PickerLabel": "Reaktion wählen",
@@ -2407,7 +2407,7 @@
           "PolicyAllow": "In allen Klassen erlauben",
           "PolicyYouth": "Nur positiv in Jugendklassen (Standard)",
           "PolicyAll": "Nur positiv in allen Klassen",
-          "NegativeHint": "„Nur positiv“ blendet Bombe, Kothaufen, „Nichts Böses sehen“ und „Gefällt mir nicht“ aus.",
+          "NegativeHint": "„Nur positiv“ blendet Bombe, „Nichts Böses sehen“ und „Gefällt mir nicht“ aus.",
           "RequireSignIn": "Anmeldung zum Reagieren verlangen",
           "RequireSignInHint": "Sonst können auch anonyme Zuschauer reagieren, mit Ratenbegrenzung.",
           "Retention": "Reaktionen bleiben bis 7 Tage nach der Veranstaltung offen; danach werden die Einzeldatensätze gelöscht, die Summen bleiben.",

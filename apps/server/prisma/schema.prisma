@@ -325,8 +325,8 @@ enum ReactionType {
   heart
   fire
   rocket
+  hat
   bomb
-  poop
   seeNoEvil
   dislike
 }

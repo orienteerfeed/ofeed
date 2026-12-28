@@ -1836,7 +1836,7 @@
           "PolicyAllow": "Allow in all classes",
           "PolicyYouth": "Positive only in youth classes (default)",
           "PolicyAll": "Positive only in all classes",
-          "NegativeHint": "Positive only hides bomb, poop, see-no-evil and dislike.",
+          "NegativeHint": "Positive only hides bomb, see-no-evil and dislike.",
           "RequireSignIn": "Require sign-in to react",
           "RequireSignInHint": "Anonymous spectators can otherwise react, limited by rate limits.",
           "Retention": "Reactions stay open until 7 days after the event; individual viewer records are then deleted, totals are kept.",
@@ -1971,9 +1971,9 @@
             "fire": "Fire",
             "rocket": "Rocket",
             "bomb": "Bomb",
-            "poop": "Poop",
             "seeNoEvil": "See no evil",
-            "dislike": "Dislike"
+            "dislike": "Dislike",
+            "hat": "Hats off"
           },
           "React": "React",
           "PickerLabel": "Choose a reaction",

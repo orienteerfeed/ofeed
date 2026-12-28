@@ -5,12 +5,12 @@ export const REACTION_KEYS = [
   'heart',
   'fire',
   'rocket',
+  'hat',
   'bomb',
-  'poop',
   'seeNoEvil',
   'dislike',
 ] as const;
-export const POSITIVE_REACTION_KEYS = ['like', 'heart', 'fire', 'rocket'] as const;
+export const POSITIVE_REACTION_KEYS = ['like', 'heart', 'fire', 'rocket', 'hat'] as const;
 
 export const reactionKeySchema = z.enum(REACTION_KEYS);
 export type ReactionKey = z.infer<typeof reactionKeySchema>;

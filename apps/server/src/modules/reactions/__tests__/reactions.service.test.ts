@@ -212,6 +212,22 @@ describe('setCompetitorReaction', () => {
     ).resolves.toBeDefined();
   });
 
+  it('allows the positive hat reaction in youth classes', async () => {
+    const youth = {
+      event: { reactionsNegativePolicy: 'YOUTH_POSITIVE_ONLY' as const },
+      cls: { name: 'D12', maxAge: 12 },
+    };
+    await expect(
+      setCompetitorReaction(database(youth).db, anonymous(), input('hat')),
+    ).resolves.toBeDefined();
+  });
+
+  it('rejects the retired poop reaction', async () => {
+    await expect(setCompetitorReaction(database().db, anonymous(), input('poop'))).rejects.toThrow(
+      /Invalid reaction/,
+    );
+  });
+
   it('rejects unknown reaction keys', async () => {
     await expect(setCompetitorReaction(database().db, anonymous(), input('laugh'))).rejects.toThrow(
       /Invalid reaction/,
