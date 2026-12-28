@@ -40,10 +40,24 @@ export interface Leg {
 const START = 'S';
 const FINISH = 'F';
 
+/**
+ * Splits arrive in storage order, which differs from the order of the run when
+ * radio punches are delivered late. Timed splits are sorted by time. A split
+ * without time (missing or wrong-order punch of a card readout) keeps its
+ * position, so that its neighbours are not joined into a leg nobody ran.
+ */
+function inRunOrder(splits: readonly AnalyticsSplit[]): AnalyticsSplit[] {
+  const timed = splits
+    .filter((split): split is AnalyticsSplit & { time: number } => split.time !== null)
+    .sort((a, b) => a.time - b.time);
+  let next = 0;
+  return splits.map((split) => (split.time === null ? split : timed[next++]!));
+}
+
 export function legsOf(competitor: AnalyticsCompetitor): Leg[] {
   const points: Array<{ code: string; time: number | null }> = [
     { code: START, time: 0 },
-    ...competitor.splits.map((split) => ({ code: String(split.controlCode), time: split.time })),
+    ...inRunOrder(competitor.splits).map((split) => ({ code: String(split.controlCode), time: split.time })),
     { code: FINISH, time: competitor.time },
   ];
   const occurrences = new Map<string, number>();

@@ -47,6 +47,37 @@ describe('race analytics', () => {
     expect(legs.map((leg) => leg.duration)).toEqual([60, 90, 50, 60, 40]);
   });
 
+  it('orders splits stored out of order by their time', () => {
+    const legs = legsOf(
+      runner(
+        1,
+        [
+          [32, 120],
+          [31, 60],
+        ],
+        180,
+      ),
+    );
+    expect(legs.map((leg) => leg.key)).toEqual(['S>31#1', '31>32#1', '32>F#1']);
+    expect(legs.map((leg) => leg.duration)).toEqual([60, 60, 60]);
+  });
+
+  it('keeps a split without time at its stored position while ordering the others', () => {
+    const legs = legsOf(
+      runner(
+        1,
+        [
+          [33, 200],
+          [32, null],
+          [31, 60],
+        ],
+        260,
+      ),
+    );
+    expect(legs.map((leg) => leg.key)).toEqual(['S>31#1', '31>32#1', '32>33#1', '33>F#1']);
+    expect(legs.map((leg) => leg.duration)).toEqual([60, null, null, 60]);
+  });
+
   it('marks legs with a missing punch as incomplete instead of inventing times', () => {
     const legs = legsOf(
       runner(
