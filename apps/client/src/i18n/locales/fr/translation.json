@@ -60,7 +60,7 @@
       },
       "Entries": {
         "Title": "Inscriptions dans le temps",
-        "Description": "Comment les inscriptions ont progressé de l’ouverture à la clôture et à la course, par jour et par catégorie.",
+        "Description": "Comment les inscriptions ont progressé de l'ouverture des inscriptions à la clôture et à l'événement, par jour et par catégorie.",
         "Class": "Catégorie",
         "Loading": "Chargement des inscriptions…",
         "Stale": "L’actualisation a échoué. Les données affichées sont obsolètes ; l’export et l’impression sont désactivés.",
@@ -448,7 +448,7 @@
         "Navigation": "Navigation"
       },
       "Navigation": {
-        "Events": "Événements",
+        "Events": "Évènements",
         "SystemMessages": "Messages système",
         "CzechRanking": "Classement tchèque",
         "BackToSite": "Retour au site",
@@ -480,7 +480,7 @@
         }
       },
       "Events": {
-        "Title": "Événements",
+        "Title": "Évènements",
         "Description": "Les {{count}} derniers événements avec leur organisateur, leur discipline et leur statut de publication."
       },
       "SystemMessages": {
@@ -587,7 +587,7 @@
           "Actions": "Actions"
         },
         "EventResultsTable": {
-          "Event": "Événement",
+          "Event": "Évènement",
           "Type": "Type de classement",
           "Category": "Catégorie",
           "Results": "Lignes",
@@ -902,12 +902,12 @@
           "ConfirmButton": "Supprimer toutes les données"
         },
         "DeleteEvent": {
-          "Title": "Supprimer l'événement",
+          "Title": "Supprimer l'évènement",
           "Description": "L'événement sera supprimé. Vous devez d'abord supprimer toutes les données de l'événement. Cette action est irréversible !",
           "Button": "Supprimer",
-          "ConfirmTitle": "Supprimer l'événement",
+          "ConfirmTitle": "Supprimer l'évènement",
           "ConfirmDescription": "Êtes-vous sûr de vouloir supprimer entièrement cet événement ? Cette action est irréversible !",
-          "ConfirmButton": "Supprimer l'événement"
+          "ConfirmButton": "Supprimer l'évènement"
         },
         "Toast": {
           "DeleteFailTitle": "Erreur lors de la suppression des données",
@@ -2464,9 +2464,9 @@
           "UnpublishedDescription": "Cet événement est actuellement à l’état de brouillon et n’est pas visible du public."
         },
         "ErrorTitle": "Erreur lors du chargement de l’événement",
-        "ErrorDescription": "Échec du chargement des données de l’événement",
+        "ErrorDescription": "Échec du chargement des données de l’évènement",
         "EventInformation": "Informations sur l’événement",
-        "Loading": "Chargement de l’événement",
+        "Loading": "Chargement de l’évènement",
         "RelayEvent": "Relais"
       },
       "Share": {
@@ -2745,16 +2745,16 @@
         }
       },
       "CompetitorsList": "Liste des coureurs",
-      "MyEvents": "Mes événements",
+      "MyEvents": "Mes évènements",
       "NoCompetitorsFound": "Aucun coureur trouvé pour la catégorie sélectionnée.",
       "Classes": "Catégories",
       "OrganizedBy": "Organisé par",
       "Operations": {
-        "EditEvent": "Modifier l’événement",
-        "EditDescription": "Modifier les informations d’un événement existant",
-        "CreateEvent": "Créer un événement",
-        "CreateDescription": "Remplissez le formulaire pour créer un événement",
-        "DeleteEvent": "Supprimer l’événement",
+        "EditEvent": "Modifier l’évènement",
+        "EditDescription": "Modifier les informations d’un évènement existant",
+        "CreateEvent": "Créer un évènement",
+        "CreateDescription": "Remplissez le formulaire pour créer un évènement",
+        "DeleteEvent": "Supprimer l’évènement",
         "SelectClass": "Sélectionner une catégorie"
       },
       "Overview": {
@@ -2766,14 +2766,14 @@
       "Alert": {
         "DemoTitle": "Cette application est une version de démonstration",
         "DemoDescription": "L’application OFeed est une version de démonstration. Si vous rencontrez un problème, veuillez le signaler dans les issues GitHub. Merci.",
-        "EventDataNotAvailableTitle": "Données de l’événement indisponibles",
+        "EventDataNotAvailableTitle": "Données de l’évènement indisponibles",
         "EventDataNotAvailableMessage": "Aucune donnée n’est actuellement disponible pour la vue {{view}}. Veuillez réessayer ultérieurement ou contacter l’organisateur de l’événement pour plus d’informations.",
         "ViewResults": "résultats",
         "ViewSplits": "temps intermédiaires",
         "ViewClub": "clubs"
       },
-      "Description": "Vue d’ensemble des événements",
-      "MyEventsDescription": "Événements dont vous êtes actuellement propriétaire. Ceux sur lesquels vous travaillez en tant que membre de l’équipe figurent dans l’espace organisateur."
+      "Description": "Vue d’ensemble des évènements",
+      "MyEventsDescription": "Évènements dont vous êtes actuellement propriétaire. Ceux sur lesquels vous travaillez en tant que membre de l’équipe figurent dans l’espace organisateur."
     },
     "Checkout": {
       "NoPaymentRequired": "Cette commande est gratuite. Aucun paiement n’est requis et la commande est marquée comme payée.",
@@ -2857,8 +2857,8 @@
         "ForOrganizers": "Pour les organisateurs",
         "NoLiveNowHint": "Dès qu'un coureur s'élance, chaque poinçon apparaîtra ici en direct.",
         "NoLiveNowTitle": "La forêt est calme pour le moment.",
-        "Subtitle": "Vue en direct des événements sportifs. Suivi des coureurs, actualisations continues et flux d’informations en temps réel.",
-        "LiveEventSynchronization": "Synchronisation des événements en direct",
+        "Subtitle": "Aperçu en direct d’événements sportifs. Suivi des coureurs, mises à jour en continu et flux constant d’informations, le tout au même endroit.",
+        "LiveEventSynchronization": "Synchronisation des évènements en direct",
         "LastMinuteChanges": "Modifications de dernière minute",
         "DetailedSplitAnalysis": "Analyse approfondie des temps intermédiaires"
       },
@@ -2902,8 +2902,8 @@
         "NoEvents": "Le parcours est vide pour l'instant",
         "NoEventsHint": "Les balises sont posées, il ne manque que les coureurs. Essayez un autre onglet ou revenez plus tard.",
         "MapAreaEmpty": "Pas une seule balise par ici. Déplacez la carte ou dézoomez.",
-        "EventsCount": "{{count}} événements",
-        "EventsCount_one": "{{count}} événement",
+        "EventsCount": "{{count}} évènements",
+        "EventsCount_one": "{{count}} évènement",
         "FoundCount": "{{count}} événements trouvés",
         "FoundCount_one": "{{count}} événement trouvé",
         "LoadError": "Erreur lors du chargement des événements : {{message}}",
@@ -2912,7 +2912,7 @@
         "MapZoomIn": "Zoom avant",
         "MapZoomOut": "Zoom arrière",
         "MapAttributionOthers": "et autres",
-        "LoadingInitial": "Chargement des événements…",
+        "LoadingInitial": "Chargement des évènements…",
         "LoadingMore": "Chargement d’autres événements…",
         "LoadingMoreInline": "Chargement…",
         "ScrollMore": "Faites défiler vers le bas pour afficher d’autres événements",
@@ -4501,7 +4501,7 @@
     "Routes": {
       "Board": "Tableau",
       "Home": "Accueil",
-      "Events": "Événements",
+      "Events": "Évènements",
       "About": "À propos",
       "Docs": "Documentation",
       "Contact": "Contact",
@@ -4873,7 +4873,7 @@
       "SelectLanguage": "Sélectionner une langue"
     },
     "EventSearchDialog": {
-      "Title": "Rechercher des événements",
+      "Title": "Rechercher des évènements",
       "Placeholder": "Rechercher par nom, lieu, pays ou organisateur…",
       "Hint": "Essayez de rechercher par nom d’événement, ville, pays ou organisateur",
       "Searching": "Recherche d’événements…",
@@ -4938,7 +4938,7 @@
   },
   "Route": {
     "Dashboard": "Tableau de bord",
-    "Events": "Événements",
+    "Events": "Évènements",
     "Finances": "Finances",
     "Settings": "Paramètres",
     "Transactions": "Transactions"
