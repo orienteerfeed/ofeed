@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { rankOf } from '../../analytics/race-analytics.js';
+import { inRunOrder, rankOf } from '../../analytics/race-analytics.js';
 import type { ClassVisibility } from '../../visibility/event-visibility.policy.js';
 import { McpToolError, defineTool, notFound } from '../mcp-tool.js';
 import {
@@ -218,8 +218,11 @@ export const getCompetitorResult = defineTool({
         startTime: iso(rows.find((row) => row.id === competitor.id)?.startTime),
       },
       splits:
-        splits?.map((split) => ({ controlCode: split.controlCode, timeSeconds: split.time })) ??
-        null,
+        splits &&
+        inRunOrder(splits).map((split) => ({
+          controlCode: split.controlCode,
+          timeSeconds: split.time,
+        })),
     };
   },
 });

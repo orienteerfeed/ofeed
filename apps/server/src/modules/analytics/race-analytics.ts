@@ -46,7 +46,7 @@ const FINISH = 'F';
  * without time (missing or wrong-order punch of a card readout) keeps its
  * position, so that its neighbours are not joined into a leg nobody ran.
  */
-function inRunOrder(splits: readonly AnalyticsSplit[]): AnalyticsSplit[] {
+export function inRunOrder(splits: readonly AnalyticsSplit[]): AnalyticsSplit[] {
   const timed = splits
     .filter((split): split is AnalyticsSplit & { time: number } => split.time !== null)
     .sort((a, b) => a.time - b.time);
@@ -57,7 +57,10 @@ function inRunOrder(splits: readonly AnalyticsSplit[]): AnalyticsSplit[] {
 export function legsOf(competitor: AnalyticsCompetitor): Leg[] {
   const points: Array<{ code: string; time: number | null }> = [
     { code: START, time: 0 },
-    ...inRunOrder(competitor.splits).map((split) => ({ code: String(split.controlCode), time: split.time })),
+    ...inRunOrder(competitor.splits).map((split) => ({
+      code: String(split.controlCode),
+      time: split.time,
+    })),
     { code: FINISH, time: competitor.time },
   ];
   const occurrences = new Map<string, number>();

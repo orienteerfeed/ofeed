@@ -282,6 +282,20 @@ export async function runUsageMaintenance(db: AppPrismaClient, now = Date.now())
   mcpGrantsActive.set(await db.connectorGrant.count({ where: { revokedAt: null } }));
 }
 
+/**
+ * Keeps retention running while the connector is off, so data stored earlier is
+ * still deleted on time (GDPR storage limitation). The deletes are idempotent,
+ * so replicas need no leader lock.
+ */
+export function startMcpRetentionWorker(
+  db: AppPrismaClient,
+  onError: (error: unknown) => void,
+): () => Promise<void> {
+  const timer = setInterval(() => void applyRetention(db).catch(onError), 10 * 60_000);
+  timer.unref();
+  return async () => clearInterval(timer);
+}
+
 /** Starts the flush (2 s) and maintenance (10 min) loops; returns a stopper that flushes. */
 export function startMcpUsageWorkers(
   db: AppPrismaClient,

@@ -1,6 +1,8 @@
 import {
   mcpLimitsSchema,
+  mcpLimitsUpdateSchema,
   mcpRetentionSchema,
+  mcpRetentionUpdateSchema,
   type McpLimits,
   type McpRetention,
 } from '@repo/shared';
@@ -768,14 +770,14 @@ function SettingsTab() {
   const settings = data.settings;
 
   const submit = () => {
-    const nextLimits = mcpLimitsSchema.partial().safeParse(
+    const nextLimits = mcpLimitsUpdateSchema.safeParse(
       Object.fromEntries(
         Object.entries(limits)
           .filter(([, v]) => v !== '')
           .map(([k, v]) => [k, Number(v)])
       )
     );
-    const nextRetention = mcpRetentionSchema.partial().safeParse(
+    const nextRetention = mcpRetentionUpdateSchema.safeParse(
       Object.fromEntries(
         Object.entries(retention)
           .filter(([, v]) => v !== '')

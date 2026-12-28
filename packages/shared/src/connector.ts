@@ -214,35 +214,66 @@ export const MCP_PROPOSAL_STATUSES = [
 ] as const;
 export type McpProposalStatus = (typeof MCP_PROPOSAL_STATUSES)[number];
 
+/*
+ * Field rules without defaults. Partial updates are built from these: a
+ * `.default()` survives `.partial()` and would reset every omitted value.
+ */
+const limitFields = {
+  globalPerMinute: z.number().int().min(1).max(1_000_000),
+  userPerMinute: z.number().int().min(1).max(100_000),
+  grantPerMinute: z.number().int().min(1).max(100_000),
+  clientPerMinute: z.number().int().min(1).max(1_000_000),
+  ipPerMinute: z.number().int().min(1).max(100_000),
+  analyticsPerUserPerMinute: z.number().int().min(1).max(10_000),
+  writesPerUserPerMinute: z.number().int().min(1).max(10_000),
+  concurrencyPerUser: z.number().int().min(1).max(100),
+  dailyUnits: z.number().int().min(1).max(10_000_000),
+  monthlyUnits: z.number().int().min(1).max(100_000_000),
+  fallbackUserPerMinute: z.number().int().min(1).max(10_000),
+};
+
 /** Runtime MCP limits (per minute unless named otherwise). Quotas are weighted units per UTC day/month. */
 export const mcpLimitsSchema = z.object({
-  globalPerMinute: z.number().int().min(1).max(1_000_000).default(600),
-  userPerMinute: z.number().int().min(1).max(100_000).default(60),
-  grantPerMinute: z.number().int().min(1).max(100_000).default(40),
-  clientPerMinute: z.number().int().min(1).max(1_000_000).default(300),
-  ipPerMinute: z.number().int().min(1).max(100_000).default(120),
-  analyticsPerUserPerMinute: z.number().int().min(1).max(10_000).default(10),
-  writesPerUserPerMinute: z.number().int().min(1).max(10_000).default(15),
-  concurrencyPerUser: z.number().int().min(1).max(100).default(5),
-  dailyUnits: z.number().int().min(1).max(10_000_000).default(2000),
-  monthlyUnits: z.number().int().min(1).max(100_000_000).default(30000),
+  globalPerMinute: limitFields.globalPerMinute.default(600),
+  userPerMinute: limitFields.userPerMinute.default(60),
+  grantPerMinute: limitFields.grantPerMinute.default(40),
+  clientPerMinute: limitFields.clientPerMinute.default(300),
+  ipPerMinute: limitFields.ipPerMinute.default(120),
+  analyticsPerUserPerMinute: limitFields.analyticsPerUserPerMinute.default(10),
+  writesPerUserPerMinute: limitFields.writesPerUserPerMinute.default(15),
+  concurrencyPerUser: limitFields.concurrencyPerUser.default(5),
+  dailyUnits: limitFields.dailyUnits.default(2000),
+  monthlyUnits: limitFields.monthlyUnits.default(30000),
   /** Per-replica user limit while Redis is unavailable (reads only). */
-  fallbackUserPerMinute: z.number().int().min(1).max(10_000).default(20),
+  fallbackUserPerMinute: limitFields.fallbackUserPerMinute.default(20),
 });
 export type McpLimits = z.infer<typeof mcpLimitsSchema>;
+export const mcpLimitsUpdateSchema = z.object(limitFields).partial();
 
-/** Retention of MCP data (GDPR data minimisation). */
-export const mcpRetentionSchema = z.object({
+const retentionFields = {
   /**
    * At least 2 days: the daily rollup rebuilds yesterday from raw records, so
    * they must outlive the day they belong to.
    */
-  usageRecordDays: z.number().int().min(2).max(365).default(30),
-  dailyAggregateDays: z.number().int().min(30).max(3650).default(365),
-  monthlyAggregateMonths: z.number().int().min(1).max(120).default(24),
-  auditDays: z.number().int().min(30).max(3650).default(365),
+  usageRecordDays: z.number().int().min(2).max(365),
+  /**
+   * At least 62 days: monthly totals of the current and previous month are
+   * rebuilt from daily rows, so both months must still be complete.
+   */
+  dailyAggregateDays: z.number().int().min(62).max(3650),
+  monthlyAggregateMonths: z.number().int().min(1).max(120),
+  auditDays: z.number().int().min(30).max(3650),
+};
+
+/** Retention of MCP data (GDPR data minimisation). */
+export const mcpRetentionSchema = z.object({
+  usageRecordDays: retentionFields.usageRecordDays.default(30),
+  dailyAggregateDays: retentionFields.dailyAggregateDays.default(365),
+  monthlyAggregateMonths: retentionFields.monthlyAggregateMonths.default(24),
+  auditDays: retentionFields.auditDays.default(365),
 });
 export type McpRetention = z.infer<typeof mcpRetentionSchema>;
+export const mcpRetentionUpdateSchema = z.object(retentionFields).partial();
 
 export const userLimitOverridesSchema = z
   .object({
@@ -267,8 +298,8 @@ export const mcpAdminSettingsUpdateSchema = z
     registrationEnabled: z.boolean(),
     organizerWritesEnabled: z.boolean(),
     analyticsEnabled: z.boolean(),
-    limits: mcpLimitsSchema.partial(),
-    retention: mcpRetentionSchema.partial(),
+    limits: mcpLimitsUpdateSchema,
+    retention: mcpRetentionUpdateSchema,
   })
   .partial()
   .strict();

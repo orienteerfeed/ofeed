@@ -107,14 +107,29 @@ const bearerOf = (header: string | undefined) => {
   return match ? match[1] : null;
 };
 
-function methodsOf(body: unknown): string[] {
+/**
+ * The method is client input. Only known names become metric labels and usage
+ * records, otherwise a client could create unbounded Prometheus series.
+ */
+const KNOWN_METHODS: ReadonlySet<string> = new Set([
+  'initialize',
+  'ping',
+  'tools/list',
+  'tools/call',
+  'notifications/initialized',
+  'notifications/cancelled',
+]);
+
+export function methodsOf(body: unknown): string[] {
   const messages = Array.isArray(body) ? body : [body];
   return messages
     .map((message) =>
       message &&
       typeof message === 'object' &&
       typeof (message as { method?: unknown }).method === 'string'
-        ? (message as { method: string }).method
+        ? KNOWN_METHODS.has((message as { method: string }).method)
+          ? (message as { method: string }).method
+          : 'other'
         : 'response',
     )
     .slice(0, 20);
@@ -298,7 +313,7 @@ export function createMcpRouter(deps: McpRouteDeps = { db: prisma }) {
         },
       });
       for (const method of methods) {
-        mcpRequests.inc({ method: method.slice(0, 32), outcome: String(response.status) });
+        mcpRequests.inc({ method, outcome: String(response.status) });
         if (method !== 'tools/call') {
           recordUsage({
             userId: principal.userId,

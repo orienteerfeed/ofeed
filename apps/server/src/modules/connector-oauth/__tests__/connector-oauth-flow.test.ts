@@ -269,6 +269,29 @@ describe('connector OAuth authorization code + PKCE flow', () => {
     ).rejects.toMatchObject({ error: 'invalid_scope' });
   });
 
+  it('narrows only the access token when a refresh asks for fewer scopes', async () => {
+    const { db, clientId } = await setup();
+    const { verifier, code } = await authorize(db, clientId);
+    const first = await exchangeAuthorizationCode(db as never, {
+      code,
+      redirect_uri: REDIRECT,
+      client_id: clientId,
+      code_verifier: verifier,
+    });
+    const narrowed = await refreshConnectorTokens(db as never, {
+      refresh_token: first.refresh_token,
+      client_id: clientId,
+      scope: 'events:read',
+    });
+    expect(narrowed.scope).toBe('events:read');
+
+    const full = await refreshConnectorTokens(db as never, {
+      refresh_token: narrowed.refresh_token,
+      client_id: clientId,
+    });
+    expect(full.scope).toBe('events:read results:read');
+  });
+
   it('rejects a refresh token presented by another client', async () => {
     const { db, clientId } = await setup();
     const other = await registerDynamicClient(db as never, {

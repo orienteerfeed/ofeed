@@ -5,7 +5,7 @@ import type {
   McpAdminUserUpdate,
 } from '@repo/shared';
 import type { AppPrismaClient } from '../../db/prisma-client.js';
-import type { Prisma } from '../../generated/prisma/client.js';
+import { Prisma } from '../../generated/prisma/client.js';
 import { NotFoundError } from '../../exceptions/index.js';
 import {
   revokeAllUserGrants,
@@ -222,7 +222,7 @@ export async function updateMcpUser(
     data.suspendReason = input.suspended ? (input.reason ?? null) : null;
   }
   if (input.overrides !== undefined) {
-    data.limitOverrides = input.overrides === null ? (null as never) : input.overrides;
+    data.limitOverrides = input.overrides === null ? Prisma.DbNull : input.overrides;
   }
   await db.$transaction(async (tx) => {
     await tx.mcpUserPolicy.upsert({
@@ -340,7 +340,7 @@ export async function updateMcpClient(
     data.disabledReason = input.disabled ? (input.reason ?? null) : null;
   }
   if (input.overrides !== undefined) {
-    data.limitOverrides = input.overrides === null ? (null as never) : input.overrides;
+    data.limitOverrides = input.overrides === null ? Prisma.DbNull : input.overrides;
   }
   await db.$transaction(async (tx) => {
     await tx.connectorClient.update({ where: { id: clientRowId }, data });

@@ -192,6 +192,8 @@ Personal data processed when a user connects an AI assistant
 | Daily / monthly aggregates per user | Quotas, admin statistics | 365 days / 24 months | Deleted |
 | Audit (`connector.*`, `mcp.*`) | Accountability | 365 days | Kept as existing audit policy |
 
+- Retention keeps running while the connector is disabled (`MCP_ENABLED=false`).
+  Daily aggregates are kept at least 62 days.
 - Prompts, tool arguments and tool results are never stored or logged; only
   sizes are measured. Token counts are estimates.
 - `get_my_profile` never returns email, phone or emergency contact.

@@ -162,7 +162,17 @@ export const getEventEntryOptions = defineTool({
             startMode: true,
             maxNumberOfCompetitors: true,
             lateEntryFeeDisabled: true,
-            _count: { select: { competitors: true } },
+            _count: {
+              select: {
+                competitors: true,
+                entryItems: {
+                  where: {
+                    competitorId: null,
+                    entry: { status: { in: ['RECEIVED', 'APPROVED'] } },
+                  },
+                },
+              },
+            },
           },
         },
       },
@@ -197,7 +207,10 @@ export const getEventEntryOptions = defineTool({
         freePlaces:
           cls.maxNumberOfCompetitors === null
             ? null
-            : Math.max(0, cls.maxNumberOfCompetitors - cls._count.competitors),
+            : Math.max(
+                0,
+                cls.maxNumberOfCompetitors - cls._count.competitors - cls._count.entryItems,
+              ),
         startTimeSelection: (cls.startMode ?? event.defaultStartMode) === 'StartList',
         lateEntryFeeDisabled: cls.lateEntryFeeDisabled,
       })),

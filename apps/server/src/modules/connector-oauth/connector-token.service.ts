@@ -80,6 +80,8 @@ async function issueTokens(
     userId: number;
     clientId: string;
     scopes: ConnectorScope[];
+    /** Scopes the new refresh token keeps; defaults to those of the access token. */
+    refreshScopes?: ConnectorScope[];
     familyId: string;
     generation: number;
   },
@@ -91,7 +93,7 @@ async function issueTokens(
       grantId: input.grantId,
       familyId: input.familyId,
       generation: input.generation,
-      scopes: formatConnectorScopes(input.scopes),
+      scopes: formatConnectorScopes(input.refreshScopes ?? input.scopes),
       expiresAt: new Date(Date.now() + CONNECTOR_REFRESH_TTL_MS),
     },
   });
@@ -247,6 +249,7 @@ export async function refreshConnectorTokens(
       userId: grant.userId,
       clientId: grant.client.clientId,
       scopes,
+      refreshScopes: [...allowed],
       familyId: token.familyId,
       generation: token.generation + 1,
     });
