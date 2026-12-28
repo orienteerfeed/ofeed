@@ -232,15 +232,23 @@ describe.skipIf(!settings.url)('single event ownership on disposable MariaDB (AD
       await grantEventOwnership(tx, { eventId: event.id, userId: next.id });
     });
     await lockTaken;
-    const stale = transferEventOwnership(client, jwt(owner.id), {
-      eventId: event.id,
-      newOwnerUserId: owner.id === next.id ? next.id : (await makeUser()).id,
-      keepPreviousOwnerAs: 'NONE',
-    });
+    // Observe the outcome immediately: after the lock is released, the stale
+    // request can reject before the handover promise has settled.
+    const stale = Promise.allSettled([
+      transferEventOwnership(client, jwt(owner.id), {
+        eventId: event.id,
+        newOwnerUserId: owner.id === next.id ? next.id : (await makeUser()).id,
+        keepPreviousOwnerAs: 'NONE',
+      }),
+    ]);
     await new Promise((resolve) => setTimeout(resolve, 300));
     release();
     await handover;
-    await expect(stale).rejects.toMatchObject({ statusCode: expect.any(Number) });
+    const [outcome] = await stale;
+    expect(outcome).toMatchObject({
+      status: 'rejected',
+      reason: { statusCode: expect.any(Number) },
+    });
     expect(await owners(event.id)).toEqual([next.id]);
   });
 
