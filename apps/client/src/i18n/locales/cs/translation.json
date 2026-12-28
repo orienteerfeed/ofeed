@@ -5010,7 +5010,8 @@
         "temporarily_unavailable": "Připojení AI je dočasně nedostupné.",
         "CONSENT_NOT_FOUND": "Platnost žádosti o připojení vypršela nebo už byla použita.",
         "CONSENT_UNAVAILABLE": "Připojení AI je momentálně vypnuté.",
-        "CONSENT_SUSPENDED": "Připojení AI je pro váš účet pozastavené."
+        "CONSENT_SUSPENDED": "Připojení AI je pro váš účet pozastavené.",
+        "invalid_redirect_uri": "Návratová adresa aplikace není registrována."
       }
     },
     "Approve": {
@@ -5064,7 +5065,9 @@
         "CLASS_FULL": "Kategorie je plná.",
         "ENTRY_CLOSED": "Přihlášky jsou uzavřené.",
         "INVALID": "Přihláška už není platná.",
-        "OTHER": "Požádejte asistenta, ať ho připraví znovu."
+        "OTHER": "Požádejte asistenta, ať ho připraví znovu.",
+        "CONNECTOR_UNAVAILABLE": "AI konektor tuto akci momentálně nesmí provést.",
+        "ENTRY_CHANGED": "Přihláška se od přípravy požadavku změnila."
       },
       "Errors": {
         "CONFLICT": "O tomto požadavku už bylo rozhodnuto.",

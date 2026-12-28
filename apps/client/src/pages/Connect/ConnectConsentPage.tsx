@@ -26,6 +26,7 @@ interface ConnectConsentPageProps {
 const KNOWN_ERRORS = new Set([
   'invalid_request',
   'invalid_client',
+  'invalid_redirect_uri',
   'invalid_scope',
   'unauthorized_client',
   'access_denied',

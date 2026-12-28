@@ -7,6 +7,7 @@ import env from '../../config/env.js';
 import { logger } from '../../lib/logging.js';
 import { AuthzError, isDelegatedAuth, type AuthzAuthContext } from '../../utils/authz.js';
 import { createEntryOrder, entryOrderStatusUpdateForGraphQL } from '../entry/entry.service.js';
+import { effectiveFeatures, getMcpSettings, getUserPolicy } from '../mcp/mcp-policy.service.js';
 import { writeAudit } from '../organizer/audit.js';
 import { eventPunchTransaction } from '../punch/punch-write.js';
 import {
@@ -76,7 +77,7 @@ async function createOrReplay(
         'IDEMPOTENCY_KEY_REUSED',
       );
     }
-    return { proposal: existing, replayed: true };
+    return { proposal: await refreshExpiry(db, existing, now), replayed: true };
   }
   const proposal = await db.mcpOperationProposal.create({
     data: {
@@ -193,6 +194,34 @@ export async function proposeEntryCancellation(
     },
     now,
   );
+}
+
+/**
+ * Admin switches and blocks must also stop operations that were prepared before
+ * them: approval is the moment the connector actually changes data.
+ */
+async function connectorBlocked(
+  db: AppPrismaClient,
+  proposal: McpOperationProposal,
+  userId: number,
+): Promise<boolean> {
+  const features = effectiveFeatures(await getMcpSettings(db));
+  if (!features.enabled || !features.registration) return true;
+  if ((await getUserPolicy(db, userId)).suspended) return true;
+  if (!proposal.clientRowId) return false;
+  const client = await db.connectorClient.findUnique({
+    where: { id: proposal.clientRowId },
+    select: { disabledAt: true },
+  });
+  return !client || client.disabledAt !== null;
+}
+
+/** The order as it is now; a cancellation is only approved if it did not change. */
+function currentEntry(db: Db, entryId: string, userId: number) {
+  return db.entry.findFirst({
+    where: { id: entryId, userId },
+    select: { status: true, paid: true, totalAmount: true, currency: true },
+  });
 }
 
 /** Expires a pending proposal lazily; returns the current row. */
@@ -350,6 +379,20 @@ async function executeEntryCancel(
   userId: number,
   now: Date,
 ): Promise<ProposalDecision> {
+  const entry = await currentEntry(db, proposal.targetId, userId);
+  const snapshot = {
+    total: entry?.totalAmount.toNumber(),
+    currency: entry?.currency,
+    paid: entry?.paid,
+  };
+  if (
+    !entry ||
+    entry.status !== proposal.resourceVersion ||
+    canonicalJson(snapshot) !== canonicalJson(proposal.priceSnapshot)
+  ) {
+    await markFailed(db, proposal.id, 'PENDING', 'INVALIDATED', 'ENTRY_CHANGED', now);
+    return { status: 'INVALIDATED', errorCode: 'ENTRY_CHANGED' };
+  }
   const claimed = await db.mcpOperationProposal.updateMany({
     where: { id: proposal.id, userId, status: 'PENDING', expiresAt: { gt: now } },
     data: { status: 'APPROVED', decidedAt: now },
@@ -408,6 +451,10 @@ export async function approveProposal(
       await markFailed(db, proposal.id, 'PENDING', 'INVALIDATED', 'GRANT_REVOKED', now);
       return { status: 'INVALIDATED', errorCode: 'GRANT_REVOKED' };
     }
+  }
+  if (await connectorBlocked(db, proposal, userId)) {
+    await markFailed(db, proposal.id, 'PENDING', 'INVALIDATED', 'CONNECTOR_UNAVAILABLE', now);
+    return { status: 'INVALIDATED', errorCode: 'CONNECTOR_UNAVAILABLE' };
   }
   switch (proposal.kind) {
     case 'ENTRY_ORDER_SUBMIT':
@@ -511,6 +558,8 @@ export async function proposalView(
       };
     return { proposal, event, client, order, quote, cancellation };
   }
+  // Show the order as it is now, so a payment made meanwhile is visible.
+  const entry = await currentEntry(db, proposal.targetId, userId);
   const snapshot = (proposal.priceSnapshot ?? {}) as {
     total?: number;
     currency?: string;
@@ -518,9 +567,9 @@ export async function proposalView(
   };
   cancellation = {
     entryId: proposal.targetId,
-    total: snapshot.total ?? null,
-    currency: snapshot.currency ?? null,
-    paid: snapshot.paid ?? null,
+    total: entry?.totalAmount.toNumber() ?? snapshot.total ?? null,
+    currency: entry?.currency ?? snapshot.currency ?? null,
+    paid: entry?.paid ?? snapshot.paid ?? null,
   };
   return { proposal, event, client, order: null, quote, cancellation };
 }

@@ -59,6 +59,9 @@ enables it.
    `/connect/approve/{id}` re-prices, executes once and reports
    `EXECUTED`, `INVALIDATED` (price changed, grant revoked, invalid), `EXPIRED`
    or `FAILED` (e.g. class full).
+   Approval also reports `INVALIDATED` when the connector, registration, user
+   or application is switched off meanwhile, or when the order to be cancelled
+   changed (status, payment or total).
 8. Organizer: `apply_event_update` only after a matching preview from the same
    grant, with an unchanged `updatedAt` and current `event.update` permission;
    only `name`, `organizer`, `location`, `latitude`, `longitude` can change.

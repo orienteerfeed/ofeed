@@ -5004,7 +5004,8 @@
         "temporarily_unavailable": "AI-anslutningar är tillfälligt otillgängliga.",
         "CONSENT_NOT_FOUND": "Anslutningsbegäran har gått ut eller redan använts.",
         "CONSENT_UNAVAILABLE": "AI-anslutningar är för närvarande avstängda.",
-        "CONSENT_SUSPENDED": "AI-anslutningar är spärrade för ditt konto."
+        "CONSENT_SUSPENDED": "AI-anslutningar är spärrade för ditt konto.",
+        "invalid_redirect_uri": "Programmets returadress är inte registrerad."
       }
     },
     "Approve": {
@@ -5058,7 +5059,9 @@
         "CLASS_FULL": "Klassen är full.",
         "ENTRY_CLOSED": "Anmälan är stängd.",
         "INVALID": "Anmälan är inte längre giltig.",
-        "OTHER": "Be din assistent förbereda den igen."
+        "OTHER": "Be din assistent förbereda den igen.",
+        "CONNECTOR_UNAVAILABLE": "AI-anslutningen får inte göra detta just nu.",
+        "ENTRY_CHANGED": "Anmälan har ändrats sedan assistenten förberedde begäran."
       },
       "Errors": {
         "CONFLICT": "Begäran har redan avgjorts.",

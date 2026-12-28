@@ -4777,7 +4777,8 @@
         "temporarily_unavailable": "KI-Verbindungen sind vorübergehend nicht verfügbar.",
         "CONSENT_NOT_FOUND": "Diese Verbindungsanfrage ist abgelaufen oder wurde bereits verwendet.",
         "CONSENT_UNAVAILABLE": "KI-Verbindungen sind derzeit ausgeschaltet.",
-        "CONSENT_SUSPENDED": "KI-Verbindungen sind für Ihr Konto gesperrt."
+        "CONSENT_SUSPENDED": "KI-Verbindungen sind für Ihr Konto gesperrt.",
+        "invalid_redirect_uri": "Die Rücksprungadresse der Anwendung ist nicht registriert."
       }
     },
     "Approve": {
@@ -4831,7 +4832,9 @@
         "CLASS_FULL": "Die Kategorie ist voll.",
         "ENTRY_CLOSED": "Die Anmeldung ist geschlossen.",
         "INVALID": "Die Anmeldung ist nicht mehr gültig.",
-        "OTHER": "Bitten Sie Ihren Assistenten, sie neu vorzubereiten."
+        "OTHER": "Bitten Sie Ihren Assistenten, sie neu vorzubereiten.",
+        "CONNECTOR_UNAVAILABLE": "Der KI-Connector darf dies derzeit nicht ausführen.",
+        "ENTRY_CHANGED": "Die Meldung hat sich seit der Vorbereitung der Anfrage geändert."
       },
       "Errors": {
         "CONFLICT": "Über diese Anfrage wurde bereits entschieden.",

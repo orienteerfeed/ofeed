@@ -5003,7 +5003,8 @@
         "temporarily_unavailable": "AI connections are temporarily unavailable.",
         "CONSENT_NOT_FOUND": "This connection request expired or was already used.",
         "CONSENT_UNAVAILABLE": "AI connections are currently turned off.",
-        "CONSENT_SUSPENDED": "AI connections are suspended for your account."
+        "CONSENT_SUSPENDED": "AI connections are suspended for your account.",
+        "invalid_redirect_uri": "The return address of the application is not registered."
       }
     },
     "Approve": {
@@ -5057,7 +5058,9 @@
         "CLASS_FULL": "The class is full.",
         "ENTRY_CLOSED": "Entries are closed.",
         "INVALID": "The entry is no longer valid.",
-        "OTHER": "Ask your assistant to prepare it again."
+        "OTHER": "Ask your assistant to prepare it again.",
+        "CONNECTOR_UNAVAILABLE": "The AI connector is currently not allowed to do this.",
+        "ENTRY_CHANGED": "The order changed since the assistant prepared the request."
       },
       "Errors": {
         "CONFLICT": "This request was already decided.",

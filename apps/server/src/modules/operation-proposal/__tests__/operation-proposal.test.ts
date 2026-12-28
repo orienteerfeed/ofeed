@@ -11,6 +11,11 @@ const pricing = vi.hoisted(() => ({
   fail: null as Error | null,
 }));
 
+vi.mock('../../../config/env.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../config/env.js')>();
+  return { default: { ...actual.default, MCP_ENABLED: true, MCP_FEATURE_REGISTRATION: true } };
+});
+
 vi.mock('../../entry/entry.service.js', () => ({
   priceCurrentEntryOrder: vi.fn(
     async (
@@ -57,6 +62,7 @@ vi.mock('../../punch/punch-write.js', () => ({
 
 import { ConflictError } from '../../../exceptions/index.js';
 import { createFakeDb } from '../../connector-oauth/__tests__/fake-db.js';
+import { resetMcpPolicyCaches } from '../../mcp/mcp-policy.service.js';
 import { createEntryDraft, updateEntryDraft } from '../entry-draft.service.js';
 import {
   approveProposal,
@@ -86,7 +92,9 @@ async function setup() {
   pricing.createCalls = 0;
   pricing.cancelCalls = 0;
   pricing.fail = null;
+  resetMcpPolicyCaches();
   const db = createFakeDb({
+    connectorClient: [{ id: 'c1', disabledAt: null }],
     connectorGrant: [{ id: 'g1', userId: 7, clientRowId: 'c1', revokedAt: null }],
     entry: [
       {
@@ -282,5 +290,72 @@ describe('cancellation proposals', () => {
       resultRef: 'en1',
     });
     expect(pricing.cancelCalls).toBe(1);
+  });
+});
+
+describe('admin blocks and stale data at approval time', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it.each([
+    ['the kill switch', 'mcpSettings', { id: 1, enabled: false }],
+    ['read-only mode', 'mcpSettings', { id: 1, enabled: true, readOnly: true }],
+    ['a suspended user', 'mcpUserPolicy', { userId: 7, suspendedAt: new Date() }],
+    ['a disabled application', 'connectorClient', { id: 'c1', disabledAt: new Date() }],
+  ])('does not execute a prepared order after %s', async (_name, table, row) => {
+    const { db, draft, origin } = await setup();
+    const { proposal } = await proposeEntryOrder(db as never, origin, {
+      draftId: draft.id,
+      idempotencyKey: 'key-block',
+    });
+    const full = {
+      writesEnabled: true,
+      registrationEnabled: true,
+      organizerWritesEnabled: true,
+      analyticsEnabled: true,
+      readOnly: false,
+      limits: null,
+      retention: null,
+      limitOverrides: null,
+      ...row,
+    };
+    const blocked = createFakeDb({
+      connectorClient: db.rows('connectorClient'),
+      connectorGrant: db.rows('connectorGrant'),
+      mcpOperationProposal: db.rows('mcpOperationProposal'),
+      [table]: [full],
+    });
+    resetMcpPolicyCaches();
+
+    expect(await approveProposal(blocked as never, session(7), proposal.id)).toEqual({
+      status: 'INVALIDATED',
+      errorCode: 'CONNECTOR_UNAVAILABLE',
+    });
+    expect(pricing.createCalls).toBe(0);
+  });
+
+  it('does not cancel an order that was paid after the request was prepared', async () => {
+    const { db, origin } = await setup();
+    const { proposal } = await proposeEntryCancellation(db as never, origin, {
+      entryId: 'en1',
+      idempotencyKey: 'key-cancel-paid',
+    });
+    db.rows('entry')[0]!.paid = true;
+
+    expect(await approveProposal(db as never, session(7), proposal.id)).toEqual({
+      status: 'INVALIDATED',
+      errorCode: 'ENTRY_CHANGED',
+    });
+    expect(pricing.cancelCalls).toBe(0);
+  });
+
+  it('reports an expired proposal as expired when the same key is retried', async () => {
+    const { db, draft, origin } = await setup();
+    const input = { draftId: draft.id, idempotencyKey: 'key-retry' };
+    const first = await proposeEntryOrder(db as never, origin, input);
+    const later = new Date(first.proposal.expiresAt.getTime() + 1000);
+
+    const retried = await proposeEntryOrder(db as never, origin, input, later);
+
+    expect(retried.proposal.status).toBe('EXPIRED');
   });
 });

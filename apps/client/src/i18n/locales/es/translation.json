@@ -5003,7 +5003,8 @@
         "temporarily_unavailable": "Las conexiones de IA no están disponibles temporalmente.",
         "CONSENT_NOT_FOUND": "Esta solicitud de conexión caducó o ya se usó.",
         "CONSENT_UNAVAILABLE": "Las conexiones de IA están desactivadas.",
-        "CONSENT_SUSPENDED": "Las conexiones de IA están suspendidas para tu cuenta."
+        "CONSENT_SUSPENDED": "Las conexiones de IA están suspendidas para tu cuenta.",
+        "invalid_redirect_uri": "La dirección de retorno de la aplicación no está registrada."
       }
     },
     "Approve": {
@@ -5057,7 +5058,9 @@
         "CLASS_FULL": "La categoría está completa.",
         "ENTRY_CLOSED": "Las inscripciones están cerradas.",
         "INVALID": "La inscripción ya no es válida.",
-        "OTHER": "Pide a tu asistente que la prepare de nuevo."
+        "OTHER": "Pide a tu asistente que la prepare de nuevo.",
+        "CONNECTOR_UNAVAILABLE": "El conector de IA no puede hacer esto en este momento.",
+        "ENTRY_CHANGED": "La inscripción ha cambiado desde que el asistente preparó la solicitud."
       },
       "Errors": {
         "CONFLICT": "Esta solicitud ya se decidió.",
