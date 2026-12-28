@@ -39,6 +39,23 @@ export interface TokenResponse {
 
 type Tx = Prisma.TransactionClient;
 
+/**
+ * A code or refresh token presented a second time is treated as stolen and the
+ * whole grant is revoked (RFC 9700 §4.5, §4.14.2). Must run outside the
+ * exchange transaction, which would roll the revocation back.
+ */
+async function rejectReuse(
+  db: AppPrismaClient,
+  grantId: string,
+  reason: 'code_replay' | 'refresh_reuse',
+): Promise<never> {
+  await revokeConnectorGrant(db, { grantId, by: 'SYSTEM', reason, actorId: null });
+  throw new TokenEndpointError(
+    'invalid_grant',
+    reason === 'code_replay' ? 'Authorization code already used' : 'Refresh token already used',
+  );
+}
+
 async function assertGrantUsable(db: AppPrismaClient | Tx, grantId: string) {
   const grant = await db.connectorGrant.findUnique({
     where: { id: grantId },
@@ -124,16 +141,7 @@ export async function exchangeAuthorizationCode(
   });
   if (!codeRow) throw new TokenEndpointError('invalid_grant', 'Invalid authorization code');
 
-  if (codeRow.consumedAt) {
-    // Replay (RFC 9700 §4.5): revoke everything issued from this grant.
-    await revokeConnectorGrant(db, {
-      grantId: codeRow.grantId,
-      by: 'SYSTEM',
-      reason: 'code_replay',
-      actorId: null,
-    });
-    throw new TokenEndpointError('invalid_grant', 'Authorization code already used');
-  }
+  if (codeRow.consumedAt) await rejectReuse(db, codeRow.grantId, 'code_replay');
   if (codeRow.expiresAt <= now)
     throw new TokenEndpointError('invalid_grant', 'Authorization code expired');
   if (codeRow.grant.client.clientId !== input.client_id) {
@@ -148,13 +156,13 @@ export async function exchangeAuthorizationCode(
     throw new TokenEndpointError('invalid_grant', 'PKCE verification failed');
   }
 
-  return db.$transaction(async (tx) => {
+  const issued = await db.$transaction(async (tx) => {
     const consumed = await tx.connectorAuthCode.updateMany({
       where: { id: codeRow.id, consumedAt: null },
       data: { consumedAt: now },
     });
-    if (consumed.count !== 1)
-      throw new TokenEndpointError('invalid_grant', 'Authorization code already used');
+    // Lost a concurrent exchange of the same code.
+    if (consumed.count !== 1) return null;
     const grant = await assertGrantUsable(tx, codeRow.grantId);
     if ((await getUserPolicy(tx, grant.userId)).suspended) {
       throw new TokenEndpointError(
@@ -174,6 +182,7 @@ export async function exchangeAuthorizationCode(
     });
     return response;
   });
+  return issued ?? rejectReuse(db, codeRow.grantId, 'code_replay');
 }
 
 export interface RefreshInput {
@@ -202,16 +211,7 @@ export async function refreshConnectorTokens(
   if (token.grant.client.clientId !== input.client_id) {
     throw new TokenEndpointError('invalid_grant', 'Token was issued to another client');
   }
-  if (token.consumedAt) {
-    // Reuse of a rotated token: assume theft and revoke the grant (RFC 9700 §4.14.2).
-    await revokeConnectorGrant(db, {
-      grantId: token.grantId,
-      by: 'SYSTEM',
-      reason: 'refresh_reuse',
-      actorId: null,
-    });
-    throw new TokenEndpointError('invalid_grant', 'Refresh token already used');
-  }
+  if (token.consumedAt) await rejectReuse(db, token.grantId, 'refresh_reuse');
   if (token.expiresAt <= now)
     throw new TokenEndpointError('invalid_grant', 'Refresh token expired');
 
@@ -221,13 +221,13 @@ export async function refreshConnectorTokens(
     if (!requested) throw new TokenEndpointError('invalid_scope', 'Unknown scope');
   }
 
-  return db.$transaction(async (tx) => {
+  const issued = await db.$transaction(async (tx) => {
     const consumed = await tx.connectorRefreshToken.updateMany({
       where: { id: token.id, consumedAt: null },
       data: { consumedAt: now },
     });
-    if (consumed.count !== 1)
-      throw new TokenEndpointError('invalid_grant', 'Refresh token already used');
+    // Lost a concurrent rotation of the same token.
+    if (consumed.count !== 1) return null;
     const grant = await assertGrantUsable(tx, token.grantId);
     if ((await getUserPolicy(tx, grant.userId)).suspended) {
       throw new TokenEndpointError(
@@ -256,6 +256,7 @@ export async function refreshConnectorTokens(
     });
     return response;
   });
+  return issued ?? rejectReuse(db, token.grantId, 'refresh_reuse');
 }
 
 /**

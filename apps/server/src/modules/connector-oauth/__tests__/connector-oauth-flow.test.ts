@@ -186,6 +186,36 @@ describe('connector OAuth authorization code + PKCE flow', () => {
     expect(db.rows('connectorGrant')[0]!.revokedAt).toBeInstanceOf(Date);
   });
 
+  it('revokes the grant when the same refresh token is exchanged concurrently', async () => {
+    const { db, clientId } = await setup();
+    const { verifier, code } = await authorize(db, clientId);
+    const first = await exchangeAuthorizationCode(db as never, {
+      code,
+      redirect_uri: REDIRECT,
+      client_id: clientId,
+      code_verifier: verifier,
+    });
+    const input = { refresh_token: first.refresh_token, client_id: clientId };
+    const results = await Promise.allSettled([
+      refreshConnectorTokens(db as never, input),
+      refreshConnectorTokens(db as never, input),
+    ]);
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1);
+    expect(db.rows('connectorGrant')[0]).toMatchObject({ revocationReason: 'refresh_reuse' });
+  });
+
+  it('revokes the grant when the same authorization code is exchanged concurrently', async () => {
+    const { db, clientId } = await setup();
+    const { verifier, code } = await authorize(db, clientId);
+    const input = { code, redirect_uri: REDIRECT, client_id: clientId, code_verifier: verifier };
+    const results = await Promise.allSettled([
+      exchangeAuthorizationCode(db as never, input),
+      exchangeAuthorizationCode(db as never, input),
+    ]);
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1);
+    expect(db.rows('connectorGrant')[0]).toMatchObject({ revocationReason: 'code_replay' });
+  });
+
   it('narrowing scopes by re-consent takes effect at once despite the grant cache', async () => {
     const { db, clientId } = await setup();
     const { verifier, code } = await authorize(db, clientId, 'events:read results:read');
