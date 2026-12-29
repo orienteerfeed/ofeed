@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithRouter } from '../../utils/router';
 
@@ -9,8 +9,10 @@ const auth = vi.hoisted(() => ({
     lastname: string;
     club?: string;
     organisation?: string;
+    role?: string;
   },
 }));
+const signOut = vi.hoisted(() => vi.fn());
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -18,6 +20,7 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'cs', resolvedLanguage: 'cs' },
   }),
 }));
+vi.mock('@/hooks/useSignOut', () => ({ useSignOut: () => signOut }));
 vi.mock('@/stores/auth/auth-store', () => ({
   useIsAuthenticated: () => auth.loggedIn,
   useUser: () => auth.user,
@@ -119,6 +122,38 @@ describe('Navbar', () => {
     expect(screen.getByText('bell')).toBeInTheDocument();
     expect(screen.getByText('menu-JN')).toBeInTheDocument();
   });
+
+  it.each([
+    ['ADMIN', true],
+    ['USER', false],
+  ])(
+    'offers account actions in the mobile menu for role %s',
+    async (role, isAdmin) => {
+      signOut.mockClear();
+      auth.loggedIn = true;
+      auth.user = { firstname: 'Jan', lastname: 'Novák', role };
+      await renderWithRouter(<Navbar navLinks={links} t={t} />);
+
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Organisms.Navbar.Menu' })
+      );
+      const menu = within(screen.getByRole('dialog'));
+
+      const adminLink = menu.queryByRole('link', {
+        name: 'Organisms.Navbar.AdminZone',
+      });
+      if (isAdmin) expect(adminLink).toHaveAttribute('href', '/admin');
+      else expect(adminLink).toBeNull();
+      expect(
+        menu.getByRole('link', { name: 'Organisms.Navbar.ReportIssue' })
+      ).toBeInTheDocument();
+
+      fireEvent.click(
+        menu.getByRole('button', { name: 'Organisms.Navbar.LogOut' })
+      );
+      expect(signOut).toHaveBeenCalledOnce();
+    }
+  );
 
   it('builds initials from multi-word names', () => {
     expect(getInitials('Jan Karel', 'Novák')).toBe('JK');

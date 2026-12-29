@@ -393,6 +393,8 @@ and this project adheres to
 
 ### Fixed
 
+- Mobile menu offers Admin zone (administrators), issue reporting and log out;
+  they were unreachable below the `md` breakpoint.
 - About 870 French client translations from Weblate, mainly for administration,
   event settings, results, splits, profile and sign-in. Strings that Weblate had
   stored under the wrong keys were matched back to the right ones, and the
