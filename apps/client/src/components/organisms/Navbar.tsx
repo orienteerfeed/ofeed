@@ -152,7 +152,7 @@ export function Navbar({ navLinks, t }: NavbarProps) {
               <SheetDescription className="sr-only">
                 {t('Organisms.Navbar.MenuDescription')}
               </SheetDescription>
-              <div className="flex h-full flex-col gap-6 pt-2">
+              <div className="-mx-1 flex h-full flex-col gap-6 overflow-y-auto px-1 pt-2">
                 <BrandLogo size="sm" />
                 <nav
                   aria-label={t('Organisms.Navbar.MainNavigation')}
