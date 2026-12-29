@@ -245,6 +245,43 @@ describe('upsertMeosClass', () => {
       select: { id: true },
     });
   });
+
+  const cls = { id: 5, name: 'H21', radioCodes: [], length: 2900, climb: 120, delete: false };
+
+  it('stores length and climb of a new class', async () => {
+    mockTx.class.create.mockResolvedValue({ id: 7 });
+
+    await upsertMeosClass(mockTx as never, EVENT_ID, cls);
+
+    expect(mockTx.class.create).toHaveBeenCalledWith({
+      data: { eventId: EVENT_ID, externalId: '5', name: 'H21', length: 2900, climb: 120 },
+      select: { id: true },
+    });
+  });
+
+  it.each([
+    ['has no course', cls, null, [], { name: 'H21', length: 2900, climb: 120 }],
+    [
+      'omits the values',
+      { ...cls, length: undefined, climb: undefined },
+      null,
+      [],
+      { name: 'H21' },
+    ],
+    ['has a course', cls, 3, [], { name: 'H21' }],
+    ['has course variants', cls, null, [{ courseId: 3 }], { name: 'H21' }],
+  ])('updates an existing class that %s', async (_case, input, courseId, courseVariants, data) => {
+    mockTx.class.findFirst.mockResolvedValue({
+      id: 7,
+      courseImportExternalId: null,
+      courseId,
+      courseVariants,
+    });
+
+    await upsertMeosClass(mockTx as never, EVENT_ID, input);
+
+    expect(mockTx.class.update).toHaveBeenCalledWith({ where: { id: 7 }, data });
+  });
 });
 
 // ---------------------------------------------------------------------------

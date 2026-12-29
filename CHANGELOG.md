@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- MeOS MOP upload stores the course length and climb of a category.
+
 - Board: Romanian language, translated by the Weblate community. Strings not yet
   translated fall back to English.
 - Spectator reactions on result rows (#707, ADR 0035): eight reactions with live
