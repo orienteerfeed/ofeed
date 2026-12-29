@@ -393,6 +393,8 @@ and this project adheres to
 
 ### Fixed
 
+- Radio punches of competitors with a closed result (`OK`, `DidNotFinish` and
+  others) are forwarded to MeOS over MIP again. Their results do not change.
 - About 870 French client translations from Weblate, mainly for administration,
   event settings, results, splits, profile and sign-in. Strings that Weblate had
   stored under the wrong keys were matched back to the right ones, and the

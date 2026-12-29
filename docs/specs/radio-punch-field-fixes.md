@@ -25,6 +25,8 @@ subscription for punches, and a retention policy for the punch ledger.
 - [x] AC-01: a matched SRR punch is returned by MIP once per `lastid` cursor as
       `<p code card time [type]>`. `time` is tenths of a second since midnight in the event time
       zone; `type` is `start`, `finish` or `check` for codes 0, -1 and -2.
+- [x] AC-12: a matched SRR punch is returned also when the competitor's result is
+      already closed. The result itself is not changed.
 - [x] AC-02: a punch row does not emit a competitor `<entry>`; MOP-origin changes stay suppressed.
 - [x] AC-07: changes logged with origin `IT` (MeOS and file uploads) are never returned by MIP,
       except radio punches.
