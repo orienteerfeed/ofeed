@@ -48,7 +48,7 @@ describe('AboutPage', () => {
     ).toHaveAttribute('href', 'https://github.com/lukaskett');
     expect(
       within(authors).getByText(
-        'Also contributed: David Duran, Jiri Rydel and the translators on Weblate.'
+        'Also contributed: David Duran, Jiri Rydel, Jan Sháněl and the translators on Weblate.'
       )
     ).toBeInTheDocument();
     expect(

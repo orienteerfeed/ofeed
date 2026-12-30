@@ -10,6 +10,7 @@ and this project adheres to
 
 ### Added
 
+- About page: Jan Sháněl is listed among the contributors.
 - The category results header shows the course climb next to the length.
 
 - Board: Romanian language, translated by the Weblate community. Strings not yet
