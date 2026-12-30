@@ -35,6 +35,7 @@ import {
   type OrganizerBankAccount,
   type OrganizerBankAccountsData,
 } from './organizer.gql';
+import { OrganizationCurrencySelect } from './OrganizationCurrencySelect';
 import { ApiErrorAlert, SectionLoading } from './OrganizerParts';
 
 export interface OrganizationBankAccountsTabProps {
@@ -390,7 +391,17 @@ function AddBankAccountCard({
             )}
             {text('bic', t('Pages.Organizer.BankAccounts.Bic'))}
             {text('accountName', t('Pages.Organizer.BankAccounts.AccountName'))}
-            {text('currency', t('Pages.Organizer.BankAccounts.Currency'))}
+            <form.Field name="currency">
+              {field => (
+                <OrganizationCurrencySelect
+                  id="bank-account-currency"
+                  label={t('Pages.Organizer.BankAccounts.Currency')}
+                  value={field.state.value}
+                  error={field.state.meta.errors.filter(Boolean).join(', ')}
+                  onValueChange={value => field.handleChange(value)}
+                />
+              )}
+            </form.Field>
             <form.Field name="isDefault">
               {field => (
                 <div className="flex items-center gap-2 self-end pb-2">

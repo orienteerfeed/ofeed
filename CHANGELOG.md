@@ -393,6 +393,8 @@ and this project adheres to
 - Open competitor favorites from the event actions after the first selection.
   Tap a competitor's name on mobile to manage favorites without widening the
   results table. Refs #293.
+- Organizer organization settings: countries and currencies are picked from
+  code lists instead of typed as codes.
 
 ### Fixed
 

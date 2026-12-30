@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   ADD_ORGANIZER_BANK_ACCOUNT,
   ORGANIZER_BANK_ACCOUNTS,
+  ORGANIZER_CURRENCIES,
   type OrganizerBankAccount,
 } from '@/pages/Organizer/organizer.gql';
 import {
@@ -38,9 +39,25 @@ const listMock = (
   maxUsageCount: Number.POSITIVE_INFINITY,
 });
 
+const currenciesMock: MockLink.MockedResponse = {
+  request: { query: ORGANIZER_CURRENCIES },
+  result: {
+    data: {
+      currencies: [
+        {
+          __typename: 'Currency',
+          iso4217Alpha3: 'CZK',
+          name: 'Czech koruna',
+        },
+      ],
+    },
+  },
+  maxUsageCount: Number.POSITIVE_INFINITY,
+};
+
 function renderTab(mocks: MockLink.MockedResponse[], canManage = true) {
   return render(
-    <MockedProvider mocks={mocks}>
+    <MockedProvider mocks={[...mocks, currenciesMock]}>
       <OrganizationBankAccountsTab
         organizationId="org"
         canManage={canManage}
