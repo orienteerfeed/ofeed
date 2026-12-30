@@ -40,7 +40,8 @@ specified in [radio punch field-test fixes](radio-punch-field-fixes.md).
 - A closed result (any status other than Inactive, Active, Finished or
   NotCompeting, e.g. from an IOF XML ResultList, MOP or readout) is corrected
   only by READOUT observations. SRR observations are still stored and assigned
-  but never change its timing, status or splits.
+  but never change its timing, status or splits. A matched one is still
+  logged once as `punch_store`, so MIP forwards it.
 - Competitor creation retries pending matches. `updateCompetitor`, IOF XML and
   MOP imports are authoritative over previously stored observations. Under the
   event lock they supersede assigned observations and pending observations for
