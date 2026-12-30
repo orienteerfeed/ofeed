@@ -445,7 +445,6 @@ export const SplitTable: React.FC<SplitTableProps> = ({
   courseControlCodes,
 }) => {
   const { t } = useTranslation();
-  const [showClubs, setShowClubs] = useState(false);
   const [sortConfig, setSortConfig] = useState<SortConfig>({
     field: 'position',
     direction: 'asc',
@@ -734,13 +733,8 @@ export const SplitTable: React.FC<SplitTableProps> = ({
 
   return (
     <TooltipProvider>
-      <div
-        className={cn(
-          'flex flex-wrap items-center justify-end gap-2 pb-2',
-          isDefaultSort && 'sm:hidden'
-        )}
-      >
-        {!isDefaultSort && (
+      {!isDefaultSort && (
+        <div className="flex flex-wrap items-center justify-end gap-2 pb-2">
           <span className="mr-auto text-xs text-ink-muted">
             {t('Pages.Event.Splits.SortedBy')}{' '}
             <span className="font-medium text-ink">
@@ -754,17 +748,6 @@ export const SplitTable: React.FC<SplitTableProps> = ({
               })}
             </span>
           </span>
-        )}
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-8 sm:hidden"
-          aria-pressed={showClubs}
-          onClick={() => setShowClubs(value => !value)}
-        >
-          {t('Pages.Event.Splits.ShowClubs')}
-        </Button>
-        {!isDefaultSort && (
           <Button
             variant="ghost"
             size="sm"
@@ -777,14 +760,13 @@ export const SplitTable: React.FC<SplitTableProps> = ({
               {t('Pages.Event.Splits.ResetSort')}
             </span>
           </Button>
-        )}
-      </div>
+        </div>
+      )}
 
       <ResultsViewport splits error={error}>
         <div data-result-scroll className={mobileResultsTableClassName}>
           <Table
             data-results-table="splits"
-            data-show-clubs={showClubs}
             style={{
               // Fill the container when there are few controls; data columns
               // (no explicit width) share the extra space.
@@ -864,7 +846,6 @@ export const SplitTable: React.FC<SplitTableProps> = ({
                   bestFinalLegTime={finalLeg.bestTime}
                   leads={leads}
                   favoriteRunners={favoriteRunners}
-                  showClubs={showClubs}
                 />
               ))}
             </TableBody>
@@ -927,7 +908,6 @@ interface CompetitorRowProps {
     finish: number | null;
   };
   favoriteRunners: ComparableRunner[];
-  showClubs: boolean;
 }
 
 const CompetitorRow: React.FC<CompetitorRowProps> = ({
@@ -942,7 +922,6 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
   bestFinalLegTime,
   leads,
   favoriteRunners,
-  showClubs,
 }) => {
   const { t } = useTranslation();
   const competitorStats = competitorLossStats[competitor.id];
@@ -992,10 +971,7 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
             </span>
             <span
               title={competitor.organisation}
-              className={cn(
-                showClubs ? 'block' : 'hidden',
-                'truncate text-xs text-ink-muted sm:block'
-              )}
+              className="block truncate text-[0.625rem] leading-3 text-ink-muted sm:text-xs sm:leading-4"
             >
               {competitor.organisation}
             </span>
