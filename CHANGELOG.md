@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- The category results header shows the course climb next to the length.
+
 - Board: Romanian language, translated by the Weblate community. Strings not yet
   translated fall back to English.
 - Spectator reactions on result rows (#707, ADR 0035): eight reactions with live
@@ -278,6 +280,7 @@ and this project adheres to
   (bug, feature request, contact) with attachments, a screenshot editor and
   opt-in technical data. Reports are protected by Cloudflare Turnstile and sent
   to a Discord channel through a webhook; replies are sent by e-mail. Refs #713.
+- MeOS MOP upload stores the course length and climb of a category.
 
 ### Changed
 
@@ -393,9 +396,13 @@ and this project adheres to
 - Open competitor favorites from the event actions after the first selection.
   Tap a competitor's name on mobile to manage favorites without widening the
   results table. Refs #293.
+- Organizer organization settings: countries and currencies are picked from
+  code lists instead of typed as codes.
 
 ### Fixed
 
+- Mobile menu offers Admin zone (administrators), issue reporting and log out;
+  they were unreachable below the `md` breakpoint.
 - About 870 French client translations from Weblate, mainly for administration,
   event settings, results, splits, profile and sign-in. Strings that Weblate had
   stored under the wrong keys were matched back to the right ones, and the
@@ -481,6 +488,8 @@ and this project adheres to
 
 - Remove license selection from public entries and resolve the competitor's
   license server-side from the matching cached federation registration.
+- Radio punches of competitors with a closed result (`OK`, `DidNotFinish` and
+  others) are forwarded to MeOS over MIP again. Their results do not change.
 
 ### Added
 

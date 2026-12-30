@@ -3586,9 +3586,9 @@
         "PostalCode": "Postal code",
         "AddressCountry": "Address country",
         "Country": "Country",
-        "CountryHint": "Two-letter code, e.g. CZ",
+        "NoCountry": "Not specified",
         "Currency": "Default currency",
-        "CurrencyHint": "Three-letter code, e.g. CZK",
+        "CurrenciesFailed": "Unable to load currencies. Please reload the page.",
         "Language": "Default language",
         "Languages": {
           "cs": "Czech",

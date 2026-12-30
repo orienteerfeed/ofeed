@@ -8,7 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
 import {
   Building2,
@@ -19,7 +19,7 @@ import {
   Shield,
   UserIcon,
 } from 'lucide-react';
-import { useAuth } from '../../hooks';
+import { useSignOut } from '../../hooks/useSignOut';
 import { PATHNAMES } from '../../lib/paths/pathnames';
 import type { User } from '../../types';
 import { ReportTrigger } from './ReportTrigger';
@@ -30,14 +30,8 @@ interface UserMenuProps {
 }
 
 export const UserMenu = ({ user, t }: UserMenuProps) => {
-  const { signout } = useAuth();
-  const navigate = useNavigate();
+  const handleSignOut = useSignOut();
   const organisation = user.organisation ?? user.club;
-
-  const handleSignOut = () => {
-    signout();
-    navigate({ ...PATHNAMES.signIn() });
-  };
 
   return (
     <DropdownMenu>

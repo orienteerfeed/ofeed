@@ -6,10 +6,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { useSignOut } from '@/hooks/useSignOut';
+import { PATHNAMES } from '@/lib/paths/pathnames';
 import { useIsAuthenticated, useUser } from '@/stores/auth/auth-store';
 import { Link } from '@tanstack/react-router';
 import { TFunction } from 'i18next';
-import { ArrowUpRight, Menu, User } from 'lucide-react';
+import { ArrowUpRight, Bug, LogOut, Menu, Shield, User } from 'lucide-react';
 import { useState } from 'react';
 import { NavLink } from '../../templates/MainPageLayout';
 import { BrandLogo } from '../atoms';
@@ -21,6 +23,7 @@ import {
   ThemeToggleButton,
   UserMenu,
 } from '../molecules';
+import { ReportTrigger } from '../molecules/ReportTrigger';
 
 interface NavbarProps {
   navLinks: NavLink[];
@@ -39,6 +42,9 @@ export function getInitials(
     .slice(0, 2);
 }
 
+const accountActionClass =
+  'flex min-h-11 w-full items-center gap-3 rounded-sm text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
 const navItemClass =
   'inline-flex h-10 items-center gap-1 text-sm font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm';
 
@@ -51,6 +57,7 @@ export function Navbar({ navLinks, t }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const isLoggedIn = useIsAuthenticated();
   const user = useUser();
+  const signOut = useSignOut();
 
   const userWithInitials = user
     ? { ...user, initials: getInitials(user.firstname, user.lastname) }
@@ -145,7 +152,7 @@ export function Navbar({ navLinks, t }: NavbarProps) {
               <SheetDescription className="sr-only">
                 {t('Organisms.Navbar.MenuDescription')}
               </SheetDescription>
-              <div className="flex h-full flex-col gap-6 pt-2">
+              <div className="-mx-1 flex h-full flex-col gap-6 overflow-y-auto px-1 pt-2">
                 <BrandLogo size="sm" />
                 <nav
                   aria-label={t('Organisms.Navbar.MainNavigation')}
@@ -197,25 +204,57 @@ export function Navbar({ navLinks, t }: NavbarProps) {
                 </div>
                 <div className="mt-auto border-t border-line pt-4">
                   {isLoggedIn && userWithInitials ? (
-                    <Link
-                      to="/profile"
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3"
-                    >
-                      <span className="flex size-10 items-center justify-center rounded-full bg-ink text-sm font-bold text-background">
-                        {userWithInitials.initials}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold">
-                          {userWithInitials.firstname}{' '}
-                          {userWithInitials.lastname}
+                    <>
+                      <Link
+                        to="/profile"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-3"
+                      >
+                        <span className="flex size-10 items-center justify-center rounded-full bg-ink text-sm font-bold text-background">
+                          {userWithInitials.initials}
                         </span>
-                        <span className="block truncate text-xs text-ink-muted">
-                          {userWithInitials.organisation ??
-                            userWithInitials.club}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold">
+                            {userWithInitials.firstname}{' '}
+                            {userWithInitials.lastname}
+                          </span>
+                          <span className="block truncate text-xs text-ink-muted">
+                            {userWithInitials.organisation ??
+                              userWithInitials.club}
+                          </span>
                         </span>
-                      </span>
-                    </Link>
+                      </Link>
+                      <div className="mt-3 flex flex-col">
+                        {userWithInitials.role === 'ADMIN' && (
+                          <Link
+                            {...PATHNAMES.adminDashboard()}
+                            onClick={() => setIsOpen(false)}
+                            className={`${accountActionClass} text-ink`}
+                          >
+                            <Shield aria-hidden className="size-4" />
+                            {t('Organisms.Navbar.AdminZone')}
+                          </Link>
+                        )}
+                        <ReportTrigger
+                          onOpen={() => setIsOpen(false)}
+                          className={`${accountActionClass} text-ink`}
+                        >
+                          <Bug aria-hidden className="size-4" />
+                          {t('Organisms.Navbar.ReportIssue')}
+                        </ReportTrigger>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsOpen(false);
+                            signOut();
+                          }}
+                          className={`${accountActionClass} cursor-pointer text-destructive`}
+                        >
+                          <LogOut aria-hidden className="size-4" />
+                          {t('Organisms.Navbar.LogOut')}
+                        </button>
+                      </div>
+                    </>
                   ) : (
                     <Button className="w-full" asChild>
                       <Link to="/auth/signin" onClick={() => setIsOpen(false)}>

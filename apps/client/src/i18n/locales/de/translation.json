@@ -3436,9 +3436,9 @@
         "PostalCode": "Postleitzahl",
         "AddressCountry": "Land der Adresse",
         "Country": "Land",
-        "CountryHint": "Zweistelliger Code, z. B. CZ",
+        "NoCountry": "Nicht angegeben",
         "Currency": "Standardwährung",
-        "CurrencyHint": "Dreistelliger Code, z. B. CZK",
+        "CurrenciesFailed": "Währungen konnten nicht geladen werden. Bitte laden Sie die Seite neu.",
         "Language": "Standardsprache",
         "Languages": {
           "cs": "Tschechisch",

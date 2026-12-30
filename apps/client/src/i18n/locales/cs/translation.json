@@ -3593,9 +3593,9 @@
         "PostalCode": "PSČ",
         "AddressCountry": "Stát sídla",
         "Country": "Stát",
-        "CountryHint": "Dvoupísmenný kód, např. CZ",
+        "NoCountry": "Neuvedeno",
         "Currency": "Výchozí měna",
-        "CurrencyHint": "Třípísmenný kód, např. CZK",
+        "CurrenciesFailed": "Číselník měn se nepodařilo načíst. Obnovte stránku.",
         "Language": "Výchozí jazyk",
         "Languages": {
           "cs": "Čeština",
