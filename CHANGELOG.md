@@ -280,6 +280,7 @@ and this project adheres to
   (bug, feature request, contact) with attachments, a screenshot editor and
   opt-in technical data. Reports are protected by Cloudflare Turnstile and sent
   to a Discord channel through a webhook; replies are sent by e-mail. Refs #713.
+- MeOS MOP upload stores the course length and climb of a category.
 
 ### Changed
 
