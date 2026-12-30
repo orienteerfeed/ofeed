@@ -176,3 +176,22 @@ export async function revokeOrganizationEventGrants(
   }
   return revoked;
 }
+
+/**
+ * Ends the offline authority derived from an organization on every one of its
+ * events (archive): organization roles stop applying, so grants and pending
+ * commands issued under them must be refused. Event rows are locked in
+ * ascending id order, as for `revokeOrganizationEventGrants`.
+ */
+export async function bumpOrganizationEventEpochs(tx: Tx, organizationId: string): Promise<number> {
+  const events = await tx.event.findMany({
+    where: { organizerOrganizationId: organizationId },
+    select: { id: true },
+    orderBy: { id: 'asc' },
+  });
+  for (const { id } of events) {
+    await tx.$queryRaw`SELECT id FROM Event WHERE id = ${id} FOR UPDATE`;
+    await bumpAuthorityEpoch(tx, id);
+  }
+  return events.length;
+}

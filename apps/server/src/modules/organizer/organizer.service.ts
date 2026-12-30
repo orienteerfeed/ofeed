@@ -16,11 +16,14 @@ import { ConflictError, ValidationError } from '../../exceptions/index.js';
 import { AuthzError, type AuthzAuthContext } from '../../utils/authz.js';
 import { fetchAresOrganizer } from '../event/organizer-ares.service.js';
 import { requireOrganizationPermission, requireUserId } from './access.service.js';
-import { revokeOrganizationEventGrants } from './ownership.js';
+import { bumpOrganizationEventEpochs, revokeOrganizationEventGrants } from './ownership.js';
 import { writeAudit } from './audit.js';
 import { tryVerifyClub } from './czech-club.service.js';
 
 type Tx = Prisma.TransactionClient;
+
+/** Reads after the organization lock must see rows committed while waiting for it. */
+const FRESH_READS = { isolationLevel: 'ReadCommitted' } as const;
 
 export const INVITATION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 
@@ -238,6 +241,8 @@ export async function archiveOrganizerOrganization(
       where: { organizationId, status: 'PENDING' },
       data: { status: 'REVOKED' },
     });
+    // Organization roles stop applying on its events: end offline authority derived from them.
+    const eventsFenced = await bumpOrganizationEventEpochs(tx, organizationId);
     await tx.organizerOrganization.update({
       where: { id: organizationId },
       data: {
@@ -258,10 +263,11 @@ export async function archiveOrganizerOrganization(
       details: {
         releasedClub: current.clubAbbr !== null,
         integrationsRemoved: integrations.count,
+        eventsFenced,
       },
     });
     return true;
-  });
+  }, FRESH_READS);
 }
 
 /** Returns the ARES record for preview only; nothing is stored. */
@@ -565,7 +571,7 @@ export async function acceptOrganizerInvitation(
       details: { roles },
     });
     return { organizationId: invitation.organizationId, roles };
-  });
+  }, FRESH_READS);
 }
 
 export async function listOrganizerBankAccounts(

@@ -81,6 +81,7 @@ function database() {
     },
     event: {
       count: vi.fn().mockResolvedValue(0),
+      findMany: vi.fn().mockResolvedValue([]),
       findUnique: vi.fn().mockResolvedValue({ id: 'e1' }),
       update: vi.fn().mockResolvedValue({ authorityEpoch: 2 }),
     },
@@ -249,7 +250,18 @@ describe('organization archive', () => {
       archivedAt: null,
       clubAbbr: 'CHC',
     });
+    db.event.findMany.mockResolvedValueOnce([{ id: 'e1' }, { id: 'e2' }]);
     await archiveOrganizerOrganization(db as never, auth, 'o1');
+    expect(db.event.findMany).toHaveBeenCalledWith({
+      where: { organizerOrganizationId: 'o1' },
+      select: { id: true },
+      orderBy: { id: 'asc' },
+    });
+    expect(db.event.update.mock.calls.map((call) => call[0].where.id)).toEqual(['e1', 'e2']);
+    expect(db.event.update.mock.calls[0]![0].data).toEqual({ authorityEpoch: { increment: 1 } });
+    expect(db.$transaction).toHaveBeenCalledWith(expect.any(Function), {
+      isolationLevel: 'ReadCommitted',
+    });
     const data = db.organizerOrganization.update.mock.calls[0]![0].data;
     expect(data).toMatchObject({
       slug: archivedSlug('chc', 'o1'),
@@ -270,7 +282,7 @@ describe('organization archive', () => {
       expect.objectContaining({
         data: expect.objectContaining({
           action: 'organization.archive',
-          details: { releasedClub: true, integrationsRemoved: 2 },
+          details: { releasedClub: true, integrationsRemoved: 2, eventsFenced: 2 },
         }),
       }),
     );
@@ -357,6 +369,9 @@ describe('organization archive', () => {
     ).rejects.toMatchObject({ statusCode: 404 });
     expect(db.organizerMember.upsert).not.toHaveBeenCalled();
     expect(db.organizerInvitation.update).not.toHaveBeenCalled();
+    expect(db.$transaction).toHaveBeenCalledWith(expect.any(Function), {
+      isolationLevel: 'ReadCommitted',
+    });
   });
 
   it('reserves the archived slug pattern for new organizations', async () => {

@@ -30,27 +30,32 @@ organization without events are possible follow-ups.
 - Archiving is refused (409) while any event of the organization has no event
   owner, because the organization's roles stop applying and nobody could manage
   that event. Assign an owner to each event first.
-- The owner role is verified again under the organization lock.
+- The owner role is verified again under the organization lock. Archive and
+  invitation acceptance run `ReadCommitted`, so reads after the lock see rows
+  committed while waiting for it.
+- Offline authority derived from the organization ends: the `authorityEpoch` of
+  every event of the organization is advanced (event rows locked in ascending id
+  order), so offline grants and pending commands issued before are refused.
 - Members, bank accounts and events are kept. The organization is not found for
   its former members (404); it is absent from `myOrganizerOrganizations`.
 - Organization roles no longer apply on its events, in access checks, event
-  lists and staff notification recipients. Staff with a direct event
-  role keep that access, so a running event is not interrupted.
-- The UI shows a "Danger zone" card on the Details tab to owners only. The
-  owner must type the organization slug to confirm.
+  lists and staff notification recipients. Staff with a direct event role keep
+  that access, so a running event is not interrupted.
+- The UI shows a "Danger zone" card on the Details tab to owners only. The owner
+  must type the organization slug to confirm.
 
 ## Acceptance criteria
 
 - [x] AC-01: a non-owner receives 403 and nothing is written.
 - [x] AC-02: archiving frees the slug and the club binding.
-- [x] AC-03: integrations are removed, pending invitations revoked, an audit
-      row is written.
+- [x] AC-03: integrations are removed, pending invitations revoked, an audit row
+      is written.
 - [x] AC-04: archiving an archived organization returns 404.
 - [x] AC-05: an archived organization grants no organization-level access, on
       the organization or on its events.
 - [x] AC-06: archiving is refused while an event has no event owner.
-- [x] AC-07: the button is visible to owners only; confirm is enabled only
-      after the slug is typed.
+- [x] AC-07: the button is visible to owners only; confirm is enabled only after
+      the slug is typed.
 
 ## Edge cases
 
@@ -64,7 +69,8 @@ organization without events are possible follow-ups.
 
 ## API and data changes
 
-- GraphQL mutation `archiveOrganizerOrganization(organizationId: ID!): Boolean!`.
+- GraphQL mutation
+  `archiveOrganizerOrganization(organizationId: ID!): Boolean!`.
 - No schema migration; `archivedAt` already exists.
 - Secrets: `credentialRef` rows are deleted with the integration. No Vault
   cleanup is performed by this change; the secret behind a reference must be
