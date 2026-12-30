@@ -25,6 +25,7 @@ import { OrganizationCountrySelect } from './OrganizationCountrySelect';
 import { OrganizationCurrencySelect } from './OrganizationCurrencySelect';
 import type { OrganizerOrganizationInput } from './organizer.gql';
 import { ApiErrorAlert } from './OrganizerParts';
+import { useOrganizationPrefill } from './useOrganizationPrefill';
 import { useOrganizerLabels } from './useOrganizerLabels';
 
 type TextField = Exclude<OrganizationFormField, 'kind'>;
@@ -80,6 +81,16 @@ export function OrganizationForm({
     },
   });
 
+  const prefill = useOrganizationPrefill(form, mode === 'create');
+  const lookupMessage = {
+    idle: null,
+    club: null,
+    loading: t('Pages.Organizer.Prefill.Loading'),
+    filled: t('Pages.Organizer.Prefill.Filled'),
+    notFound: t('Pages.Organizer.Registry.NotFound'),
+    failed: t('Pages.Organizer.Prefill.Failed'),
+  }[prefill.status.kind];
+
   function validationMessage(field: OrganizationFormField): string {
     switch (field) {
       case 'slug':
@@ -109,9 +120,11 @@ export function OrganizationForm({
     label: string,
     options: {
       type?: string;
-      hint?: string;
+      hint?: string | undefined;
+      placeholder?: string;
       autoComplete?: string;
       className?: string;
+      onValueChange?: (value: string) => void;
     } = {}
   ) => (
     <form.Field name={name}>
@@ -137,7 +150,11 @@ export function OrganizationForm({
               aria-invalid={error ? true : undefined}
               aria-describedby={describedBy || undefined}
               onBlur={field.handleBlur}
-              onChange={event => field.handleChange(event.target.value)}
+              placeholder={options.placeholder}
+              onChange={event => {
+                field.handleChange(event.target.value);
+                options.onValueChange?.(event.target.value);
+              }}
             />
             {options.hint ? (
               <p id={`${id}-hint`} className="text-xs text-muted-foreground">
@@ -185,6 +202,12 @@ export function OrganizationForm({
         void form.handleSubmit();
       }}
     >
+      {prefill.status.kind === 'club' ? (
+        <p role="status" className="text-sm text-ink-muted">
+          {t('Pages.Organizer.Prefill.Club', { abbr: prefill.status.abbr })}
+        </p>
+      ) : null}
+
       <fieldset className="grid gap-4 sm:grid-cols-2" disabled={readOnly}>
         <legend className="mb-2 text-base font-semibold">
           {t('Pages.Organizer.Form.Basics')}
@@ -192,6 +215,7 @@ export function OrganizationForm({
         {mode === 'create'
           ? text('slug', t('Pages.Organizer.Form.Slug'), {
               hint: t('Pages.Organizer.Form.SlugHint'),
+              placeholder: t('Pages.Organizer.Form.SlugPlaceholder'),
             })
           : null}
         {text('displayName', t('Pages.Organizer.Form.DisplayName'), {
@@ -247,7 +271,13 @@ export function OrganizationForm({
         </legend>
         {text('legalName', t('Pages.Organizer.Form.LegalName'))}
         {text('legalForm', t('Pages.Organizer.Form.LegalForm'))}
-        {text('companyId', t('Pages.Organizer.Form.CompanyId'))}
+        {text('companyId', t('Pages.Organizer.Form.CompanyId'), {
+          hint:
+            mode === 'create'
+              ? (lookupMessage ?? t('Pages.Organizer.Prefill.CompanyIdHint'))
+              : undefined,
+          onValueChange: value => void prefill.lookupCompany(value),
+        })}
         {text('taxId', t('Pages.Organizer.Form.TaxId'))}
         {text('street', t('Pages.Organizer.Form.Street'), {
           autoComplete: 'street-address',

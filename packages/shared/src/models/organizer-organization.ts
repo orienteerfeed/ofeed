@@ -81,6 +81,15 @@ export const organizerOrganizationDetailsSchema = z.object({
     .default('CZK'),
 });
 
+/** ČSOS club abbreviation as used by ORIS, e.g. `CHC`. */
+export const csosClubAbbrSchema = z.string().regex(/^[A-Z0-9]{3}$/);
+
+/** Club abbreviation of a ČSOS registration number (`CHC8901` -> `CHC`). */
+export function clubAbbrFromRegistration(registration: string): string | null {
+  const match = /^([A-Z0-9]{3})\d{4}$/.exec(registration.trim().toUpperCase());
+  return match?.[1] ?? null;
+}
+
 export const createOrganizerOrganizationInputSchema = organizerOrganizationDetailsSchema.extend({
   slug: z
     .string()

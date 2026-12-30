@@ -51,6 +51,7 @@ function database() {
     },
     organizerOrganization: {
       findUnique: vi.fn().mockResolvedValue(null),
+      findUniqueOrThrow: vi.fn().mockResolvedValue({ companyId: null, kind: 'ORIENTEERING_CLUB' }),
       create: vi.fn().mockImplementation(async ({ data }) => ({ id: 'o1', ...data })),
       update: vi.fn().mockImplementation(async ({ data }) => ({ id: 'o1', ...data })),
     },

@@ -1964,6 +1964,11 @@ model OrganizerOrganization {
   registrySource     String?                   @db.VarChar(32)
   registryVerifiedAt DateTime?
   registrySnapshot   Json?
+  // Verified sports club (e.g. CSOS): one organization per registry club.
+  clubRegistry       String?                   @db.VarChar(32)
+  clubAbbr           String?                   @db.VarChar(3)
+  clubVerifiedAt     DateTime?
+  clubVerifiedById   Int?                      @db.UnsignedInt
   createdById        Int                       @db.UnsignedInt
   archivedAt         DateTime?
   createdAt          DateTime                  @default(now())
@@ -1974,6 +1979,7 @@ model OrganizerOrganization {
   integrations       OrganizerIntegration[]
   events             Event[]
 
+  @@unique([clubRegistry, clubAbbr])
   @@index([companyId])
 }
 

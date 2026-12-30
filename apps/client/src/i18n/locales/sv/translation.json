@@ -3569,8 +3569,8 @@
         "Basics": "Grunduppgifter",
         "Legal": "Juridiska uppgifter",
         "Defaults": "Standardvärden",
-        "Slug": "Adress (slug)",
-        "SlugHint": "3–64 gemener, siffror eller bindestreck; kan inte ändras senare.",
+        "Slug": "Kortkod (identifierare)",
+        "SlugHint": "T.ex. buk (klubbförkortning). 3–64 gemener, siffror eller bindestreck; kan inte ändras senare.",
         "DisplayName": "Visningsnamn",
         "Kind": "Typ",
         "Email": "Kontakt-e-post",
@@ -3593,7 +3593,8 @@
         "Languages": {
           "cs": "Tjeckiska",
           "en": "Engelska"
-        }
+        },
+        "SlugPlaceholder": "buk"
       },
       "Validation": {
         "Slug": "Använd 3–64 gemener, siffror eller bindestreck.",
@@ -3700,6 +3701,20 @@
         "Expired": "Inbjudan har gått ut. Be om en ny.",
         "Invalid": "Inbjudan är ogiltig eller redan använd.",
         "WrongAccount": "Inbjudan skickades till en annan e-postadress. Logga in med det inbjudna kontot."
+      },
+      "Prefill": {
+        "Club": "Förifyllt från din klubb {{abbr}} i ORIS och ARES. Kontrollera uppgifterna innan du sparar.",
+        "CompanyIdHint": "Skriv 8 siffror för att fylla i uppgifterna från ARES.",
+        "Loading": "Söker i ARES…",
+        "Filled": "Uppgifterna har fyllts i från ARES.",
+        "Failed": "ARES är inte tillgängligt, fyll i uppgifterna för hand."
+      },
+      "Club": {
+        "Verified": "Verified",
+        "VerifiedHint": "Verifierad ČSOS-klubb",
+        "VerifiedClub": "Verifierad ČSOS-klubb {{abbr}}",
+        "Verify": "Verifiera klubben mot ČSOS",
+        "VerifyHint": "Kräver ett länkat ORIS-konto registrerat i klubben med samma organisationsnummer."
       }
     },
     "Manage": {

@@ -3570,8 +3570,8 @@
         "Basics": "Informations de base",
         "Legal": "Informations légales",
         "Defaults": "Valeurs par défaut",
-        "Slug": "Adresse (slug)",
-        "SlugHint": "3 à 64 minuscules, chiffres ou tirets ; non modifiable ensuite.",
+        "Slug": "Code court (identifiant)",
+        "SlugHint": "Ex. buk (sigle du club). 3 à 64 minuscules, chiffres ou traits d’union ; non modifiable ensuite.",
         "DisplayName": "Nom d'affichage",
         "Kind": "Type",
         "Email": "E-mail de contact",
@@ -3594,7 +3594,8 @@
         "Languages": {
           "cs": "Tchèque",
           "en": "Anglais"
-        }
+        },
+        "SlugPlaceholder": "buk"
       },
       "Validation": {
         "Slug": "Utilisez 3 à 64 minuscules, chiffres ou tirets.",
@@ -3701,6 +3702,20 @@
         "Expired": "L'invitation a expiré. Demandez-en une nouvelle.",
         "Invalid": "L'invitation est invalide ou a déjà été utilisée.",
         "WrongAccount": "L'invitation a été envoyée à une autre adresse. Connectez-vous avec le compte invité."
+      },
+      "Prefill": {
+        "Club": "Prérempli avec votre club {{abbr}} depuis ORIS et ARES. Vérifiez les données avant d’enregistrer.",
+        "CompanyIdHint": "Saisissez 8 chiffres pour compléter les données depuis ARES.",
+        "Loading": "Recherche dans ARES…",
+        "Filled": "Données complétées depuis ARES.",
+        "Failed": "ARES est indisponible, saisissez les données à la main."
+      },
+      "Club": {
+        "Verified": "Verified",
+        "VerifiedHint": "Club ČSOS vérifié",
+        "VerifiedClub": "Club ČSOS vérifié {{abbr}}",
+        "Verify": "Vérifier le club auprès de la ČSOS",
+        "VerifyHint": "Nécessite un compte ORIS associé, inscrit dans le club avec le même numéro d’entreprise."
       }
     },
     "Manage": {

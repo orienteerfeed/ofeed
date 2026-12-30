@@ -26,6 +26,7 @@ import { OrganizationMembersTab } from './OrganizationMembersTab';
 import { ApiErrorAlert, SectionLoading } from './OrganizerParts';
 import { OrganizerWorkspaceHeader } from './OrganizerWorkspaceHeader';
 import { useOrganizerLabels } from './useOrganizerLabels';
+import { VerifiedClubBadge } from './VerifiedClubBadge';
 
 export interface OrganizationDetailPageProps {
   organizationId: string;
@@ -133,6 +134,7 @@ export const OrganizationDetailPage = ({
             organization ? (
               <span className="flex flex-wrap items-center gap-2">
                 <span>{labels.kind(organization.kind)}</span>
+                {organization.clubVerifiedAt ? <VerifiedClubBadge /> : null}
                 {sortRoles(organization.myRoles, ORGANIZER_ROLES).map(role => (
                   <Badge key={role} variant="secondary">
                     {labels.organizationRole(role)}

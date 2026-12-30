@@ -31,7 +31,18 @@ vi.mock('@/pages/NotAuthorized/NotAuthorizedPage', () => ({
   NotAuthorizedPage: () => <p>not-authorized</p>,
 }));
 vi.mock('@/pages/Organizer/OrganizerWorkspaceHeader', () => ({
-  OrganizerWorkspaceHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
+  OrganizerWorkspaceHeader: ({
+    title,
+    subtitle,
+  }: {
+    title: string;
+    subtitle?: React.ReactNode;
+  }) => (
+    <>
+      <h1>{title}</h1>
+      {subtitle}
+    </>
+  ),
 }));
 vi.mock('@/pages/Organizer/OrganizationDetailsTab', () => ({
   OrganizationDetailsTab: ({ canUpdate }: { canUpdate: boolean }) => (
@@ -68,6 +79,8 @@ const organization = (
   defaultCurrency: 'CZK',
   registrySource: null,
   registryVerifiedAt: null,
+  clubAbbr: null,
+  clubVerifiedAt: null,
   createdAt: '2026-12-01T10:00:00.000Z',
   myRoles,
 });
@@ -114,6 +127,35 @@ describe('OrganizationDetailPage', () => {
       'Pages.Organizer.Tabs.BankAccounts',
       'Pages.Organizer.Tabs.Events',
     ]);
+  });
+
+  it('passes the verified club badge to the header', async () => {
+    const verified = organizationMock(['OWNER']);
+    render(
+      <MockedProvider
+        mocks={[
+          {
+            ...verified,
+            result: {
+              data: {
+                organizerOrganization: {
+                  __typename: 'OrganizerOrganization',
+                  ...organization(['OWNER']),
+                  clubAbbr: 'CHC',
+                  clubVerifiedAt: '2026-12-30T10:00:00.000Z',
+                },
+              },
+            },
+          },
+        ]}
+      >
+        <OrganizationDetailPage organizationId="org" tab="details" />
+      </MockedProvider>
+    );
+
+    expect(
+      await screen.findByText('Pages.Organizer.Club.Verified')
+    ).toBeInTheDocument();
   });
 
   it('hides members and bank accounts from plain members', async () => {
