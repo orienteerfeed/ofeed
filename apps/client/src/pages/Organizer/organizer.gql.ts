@@ -235,6 +235,15 @@ export interface OrganizerOrganizationInput {
   defaultCurrency?: string;
 }
 
+export const ARCHIVE_ORGANIZER_ORGANIZATION = gql`
+  mutation ArchiveOrganizerOrganization($organizationId: ID!) {
+    archiveOrganizerOrganization(organizationId: $organizationId)
+  }
+`;
+export interface ArchiveOrganizerOrganizationData {
+  archiveOrganizerOrganization: boolean;
+}
+
 export const ORGANIZER_REGISTRY_PREVIEW = gql`
   query OrganizerRegistryPreview($organizationId: ID!, $companyId: String!) {
     organizerRegistryPreview(

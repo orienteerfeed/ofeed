@@ -3570,7 +3570,16 @@
         "ReadOnly": "Údaje mohou upravovat jen vlastníci a správci.",
         "Save": "Uložit údaje",
         "Saved": "Údaje uloženy",
-        "NoChanges": "Žádné změny k uložení"
+        "NoChanges": "Žádné změny k uložení",
+        "DangerTitle": "Nebezpečná zóna",
+        "ArchiveDescription": "Archivovaná organizace zmizí z přehledu a nepůjde v ní zakládat akce. Akce, výsledky a platby zůstanou. Zkratka i ověření klubu se uvolní, takže organizaci můžete založit znovu.",
+        "Archive": "Archivovat organizaci",
+        "ArchiveConfirmTitle": "Archivovat organizaci {{name}}?",
+        "ArchiveConfirmDescription": "Členové ztratí přístup k organizaci, zruší se integrace a čekající pozvánky. Správci akcí s přímým přístupem k akci ho zachovají. Tuto změnu nelze v aplikaci vrátit.",
+        "ArchiveTypeSlug": "Pro potvrzení opište zkratku {{slug}}",
+        "ArchiveCancel": "Zrušit",
+        "ArchiveConfirm": "Archivovat",
+        "Archived": "Organizace archivována"
       },
       "Form": {
         "Basics": "Základní údaje",

@@ -67,6 +67,7 @@ export const OrganizationDetailPage = ({
             <OrganizationDetailsTab
               organization={organization}
               canUpdate={capabilities.update}
+              canArchive={capabilities.archive}
             />
           ),
         },

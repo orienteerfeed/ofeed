@@ -74,6 +74,7 @@ describe('organizer helpers', () => {
   it('derives capabilities from organization roles', () => {
     expect(organizationCapabilities(['MEMBER'])).toEqual({
       update: false,
+      archive: false,
       readMembers: false,
       manageMembers: false,
       assignOwner: false,
@@ -85,7 +86,9 @@ describe('organizer helpers', () => {
       update: true,
       manageMembers: true,
       assignOwner: false,
+      archive: false,
     });
+    expect(organizationCapabilities(['OWNER']).archive).toBe(true);
   });
 
   it('builds accept links with an encoded token', () => {

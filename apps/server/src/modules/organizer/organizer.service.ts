@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { canAssignOrganizationRole, type OrganizationRole } from '@repo/event-core';
 import {
+  ARCHIVED_SLUG_MARKER,
   acceptInvitationInputSchema,
   createOrganizerOrganizationInputSchema,
   organizerBankAccountInputSchema,
@@ -181,6 +182,86 @@ export async function updateOrganizerOrganization(
     return organization;
   });
   return { ...updated, myRoles: [...access.roles] };
+}
+
+const SLUG_MAX_LENGTH = 64;
+
+/**
+ * Frees the slug for reuse. The full id keeps the archived value unique; the
+ * `-archived-` pattern is rejected for new slugs by the shared schema.
+ */
+export function archivedSlug(slug: string, organizationId: string): string {
+  const suffix = `${ARCHIVED_SLUG_MARKER}${organizationId}`;
+  return `${slug.slice(0, SLUG_MAX_LENGTH - suffix.length)}${suffix}`;
+}
+
+/**
+ * Archives an organization (owner only). Events, results and payments stay;
+ * the slug and the ČSOS club binding are released so the organization can be
+ * created and verified again. Integrations are removed; members lose access
+ * through the archived flag and their rows are kept for audit.
+ */
+export async function archiveOrganizerOrganization(
+  db: AppPrismaClient,
+  auth: AuthzAuthContext,
+  organizationId: string,
+) {
+  const access = await requireOrganizationPermission(
+    db,
+    auth,
+    organizationId,
+    'organization.delete',
+  );
+  return db.$transaction(async (tx) => {
+    await lockOrganization(tx, organizationId);
+    // The role may have changed while waiting for the lock.
+    await requireOrganizationPermission(tx, auth, organizationId, 'organization.delete');
+    const current = await tx.organizerOrganization.findUnique({
+      where: { id: organizationId },
+      select: { slug: true, archivedAt: true, clubAbbr: true },
+    });
+    if (!current || current.archivedAt) throw new AuthzError('Organization not found', 404);
+    // Without an archived organization's roles, such events would have no manager.
+    const unmanaged = await tx.event.count({
+      where: {
+        organizerOrganizationId: organizationId,
+        members: { none: { roles: { some: { role: 'OWNER' } } } },
+      },
+    });
+    if (unmanaged > 0) {
+      throw new ConflictError(
+        `${unmanaged} event(s) have no event owner. Assign an owner to each event before archiving.`,
+      );
+    }
+    const integrations = await tx.organizerIntegration.deleteMany({ where: { organizationId } });
+    await tx.organizerInvitation.updateMany({
+      where: { organizationId, status: 'PENDING' },
+      data: { status: 'REVOKED' },
+    });
+    await tx.organizerOrganization.update({
+      where: { id: organizationId },
+      data: {
+        archivedAt: new Date(),
+        slug: archivedSlug(current.slug, organizationId),
+        clubRegistry: null,
+        clubAbbr: null,
+        clubVerifiedAt: null,
+        clubVerifiedById: null,
+      },
+    });
+    await writeAudit(tx, {
+      actorId: access.userId,
+      organizationId,
+      action: 'organization.archive',
+      targetType: 'organization',
+      targetId: organizationId,
+      details: {
+        releasedClub: current.clubAbbr !== null,
+        integrationsRemoved: integrations.count,
+      },
+    });
+    return true;
+  });
 }
 
 /** Returns the ARES record for preview only; nothing is stored. */
@@ -450,6 +531,14 @@ export async function acceptOrganizerInvitation(
       throw new AuthzError('This invitation was sent to a different email address', 403);
     }
     await lockOrganization(tx, invitation.organizationId);
+    // Re-read under the lock: an archive may have revoked it in the meantime.
+    const locked = await tx.organizerInvitation.findUnique({
+      where: { id: invitation.id },
+      select: { status: true, organization: { select: { archivedAt: true } } },
+    });
+    if (!locked || locked.status !== 'PENDING' || locked.organization.archivedAt) {
+      throw new AuthzError('Invitation not found or no longer valid', 404);
+    }
     const roles = (Array.isArray(invitation.roles) ? invitation.roles : []).filter(
       (role): role is OrganizationRole => typeof role === 'string',
     );

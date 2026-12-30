@@ -3563,7 +3563,16 @@
         "ReadOnly": "Endast ägare och administratörer kan ändra uppgifterna.",
         "Save": "Spara uppgifter",
         "Saved": "Uppgifterna sparade",
-        "NoChanges": "Inga ändringar"
+        "NoChanges": "Inga ändringar",
+        "DangerTitle": "Farozon",
+        "ArchiveDescription": "En arkiverad organisation försvinner från översikten och kan inte skapa evenemang. Evenemang, resultat och betalningar finns kvar. Förkortningen och klubbverifieringen frigörs så att du kan skapa organisationen igen.",
+        "Archive": "Arkivera organisation",
+        "ArchiveConfirmTitle": "Arkivera {{name}}?",
+        "ArchiveConfirmDescription": "Medlemmar förlorar åtkomst till organisationen och integrationer och väntande inbjudningar tas bort. Personal med direkt åtkomst till ett evenemang behåller den. Detta kan inte ångras i appen.",
+        "ArchiveTypeSlug": "Skriv förkortningen {{slug}} för att bekräfta",
+        "ArchiveCancel": "Avbryt",
+        "ArchiveConfirm": "Arkivera",
+        "Archived": "Organisationen arkiverades"
       },
       "Form": {
         "Basics": "Grunduppgifter",

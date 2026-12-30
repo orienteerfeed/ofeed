@@ -21,17 +21,20 @@ import {
   type OrganizerOrganizationInput,
   type UpdateOrganizerOrganizationData,
 } from './organizer.gql';
+import { OrganizationDangerZone } from './OrganizationDangerZone';
 import { OrganizationForm } from './OrganizationForm';
 import { OrganizationRegistryCard } from './OrganizationRegistryCard';
 
 export interface OrganizationDetailsTabProps {
   organization: OrganizerOrganization;
   canUpdate: boolean;
+  canArchive?: boolean;
 }
 
 export function OrganizationDetailsTab({
   organization,
   canUpdate,
+  canArchive = false,
 }: OrganizationDetailsTabProps) {
   const { t } = useTranslation();
   const initialValues = useMemo(
@@ -88,10 +91,15 @@ export function OrganizationDetailsTab({
           />
         </CardContent>
       </Card>
-      <OrganizationRegistryCard
-        organization={organization}
-        canUpdate={canUpdate}
-      />
+      <div className="flex flex-col gap-6">
+        <OrganizationRegistryCard
+          organization={organization}
+          canUpdate={canUpdate}
+        />
+        {canArchive ? (
+          <OrganizationDangerZone organization={organization} />
+        ) : null}
+      </div>
     </div>
   );
 }

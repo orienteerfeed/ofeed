@@ -3413,7 +3413,16 @@
         "ReadOnly": "Nur Inhaber und Administratoren können die Angaben bearbeiten.",
         "Save": "Angaben speichern",
         "Saved": "Angaben gespeichert",
-        "NoChanges": "Keine Änderungen"
+        "NoChanges": "Keine Änderungen",
+        "DangerTitle": "Gefahrenbereich",
+        "ArchiveDescription": "Eine archivierte Organisation verschwindet aus der Übersicht und kann keine Veranstaltungen anlegen. Veranstaltungen, Ergebnisse und Zahlungen bleiben erhalten. Kürzel und Vereinsverifizierung werden freigegeben, sodass Sie die Organisation neu anlegen können.",
+        "Archive": "Organisation archivieren",
+        "ArchiveConfirmTitle": "{{name}} archivieren?",
+        "ArchiveConfirmDescription": "Mitglieder verlieren den Zugriff auf die Organisation, Integrationen und offene Einladungen werden entfernt. Personal mit direktem Zugriff auf eine Veranstaltung behält ihn. Dies kann in der App nicht rückgängig gemacht werden.",
+        "ArchiveTypeSlug": "Zur Bestätigung das Kürzel {{slug}} eingeben",
+        "ArchiveCancel": "Abbrechen",
+        "ArchiveConfirm": "Archivieren",
+        "Archived": "Organisation archiviert"
       },
       "Form": {
         "Basics": "Grunddaten",

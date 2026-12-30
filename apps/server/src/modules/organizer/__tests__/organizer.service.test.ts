@@ -16,6 +16,8 @@ import { fetchAresOrganizer } from '../../event/organizer-ares.service.js';
 import {
   acceptOrganizerInvitation,
   addOrganizerBankAccount,
+  archiveOrganizerOrganization,
+  archivedSlug,
   confirmOrganizationRegistry,
   createOrganizerInvitation,
   createOrganizerOrganization,
@@ -66,7 +68,9 @@ function database() {
       deleteMany: vi.fn(),
       createMany: vi.fn(),
     },
+    organizerIntegration: { deleteMany: vi.fn().mockResolvedValue({ count: 2 }) },
     organizerInvitation: {
+      updateMany: vi.fn().mockResolvedValue({ count: 0 }),
       create: vi.fn().mockImplementation(async ({ data }) => ({ id: 'i1', ...data })),
       findUnique: vi.fn(),
       update: vi.fn(),
@@ -76,6 +80,7 @@ function database() {
       create: vi.fn().mockImplementation(async ({ data }) => ({ id: 'b1', ...data })),
     },
     event: {
+      count: vi.fn().mockResolvedValue(0),
       findUnique: vi.fn().mockResolvedValue({ id: 'e1' }),
       update: vi.fn().mockResolvedValue({ authorityEpoch: 2 }),
     },
@@ -215,6 +220,157 @@ describe('organizations', () => {
   });
 });
 
+describe('organization archive', () => {
+  it('requires the delete permission, which only owners hold', async () => {
+    vi.mocked(requireOrganizationPermission).mockRejectedValueOnce(
+      Object.assign(new Error('Not authorized for this organization'), { statusCode: 403 }),
+    );
+    await expect(archiveOrganizerOrganization(db as never, auth, 'o1')).rejects.toMatchObject({
+      statusCode: 403,
+    });
+    expect(vi.mocked(requireOrganizationPermission)).toHaveBeenCalledWith(
+      db,
+      auth,
+      'o1',
+      'organization.delete',
+    );
+    expect(db.organizerOrganization.update).not.toHaveBeenCalled();
+  });
+
+  it('archives, frees slug and club binding, drops integrations and audits', async () => {
+    vi.mocked(requireOrganizationPermission).mockResolvedValueOnce({
+      userId: 1,
+      organizationId: 'o1',
+      subject: subject(['OWNER']),
+      roles: ['OWNER'],
+    });
+    db.organizerOrganization.findUnique.mockResolvedValueOnce({
+      slug: 'chc',
+      archivedAt: null,
+      clubAbbr: 'CHC',
+    });
+    await archiveOrganizerOrganization(db as never, auth, 'o1');
+    const data = db.organizerOrganization.update.mock.calls[0]![0].data;
+    expect(data).toMatchObject({
+      slug: archivedSlug('chc', 'o1'),
+      clubRegistry: null,
+      clubAbbr: null,
+      clubVerifiedAt: null,
+      clubVerifiedById: null,
+    });
+    expect(data.archivedAt).toBeInstanceOf(Date);
+    expect(db.organizerIntegration.deleteMany).toHaveBeenCalledWith({
+      where: { organizationId: 'o1' },
+    });
+    expect(db.organizerInvitation.updateMany).toHaveBeenCalledWith({
+      where: { organizationId: 'o1', status: 'PENDING' },
+      data: { status: 'REVOKED' },
+    });
+    expect(db.auditLog.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          action: 'organization.archive',
+          details: { releasedClub: true, integrationsRemoved: 2 },
+        }),
+      }),
+    );
+  });
+
+  it('verifies the owner role again under the lock', async () => {
+    vi.mocked(requireOrganizationPermission)
+      .mockResolvedValueOnce({
+        userId: 1,
+        organizationId: 'o1',
+        subject: subject(['OWNER']),
+        roles: ['OWNER'],
+      })
+      .mockRejectedValueOnce(Object.assign(new Error('forbidden'), { statusCode: 403 }));
+    await expect(archiveOrganizerOrganization(db as never, auth, 'o1')).rejects.toMatchObject({
+      statusCode: 403,
+    });
+    expect(db.organizerOrganization.update).not.toHaveBeenCalled();
+  });
+
+  it('refuses to archive while an event has no event owner', async () => {
+    vi.mocked(requireOrganizationPermission).mockResolvedValue({
+      userId: 1,
+      organizationId: 'o1',
+      subject: subject(['OWNER']),
+      roles: ['OWNER'],
+    });
+    db.organizerOrganization.findUnique.mockResolvedValueOnce({
+      slug: 'chc',
+      archivedAt: null,
+      clubAbbr: null,
+    });
+    db.event.count.mockResolvedValueOnce(2);
+    await expect(archiveOrganizerOrganization(db as never, auth, 'o1')).rejects.toMatchObject({
+      statusCode: 409,
+    });
+    expect(db.event.count).toHaveBeenCalledWith({
+      where: {
+        organizerOrganizationId: 'o1',
+        members: { none: { roles: { some: { role: 'OWNER' } } } },
+      },
+    });
+    expect(db.organizerOrganization.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects an already archived organization', async () => {
+    vi.mocked(requireOrganizationPermission).mockResolvedValueOnce({
+      userId: 1,
+      organizationId: 'o1',
+      subject: subject(['OWNER']),
+      roles: ['OWNER'],
+    });
+    db.organizerOrganization.findUnique.mockResolvedValueOnce({
+      slug: 'chc',
+      archivedAt: new Date(),
+      clubAbbr: null,
+    });
+    await expect(archiveOrganizerOrganization(db as never, auth, 'o1')).rejects.toMatchObject({
+      statusCode: 404,
+    });
+    expect(db.organizerOrganization.update).not.toHaveBeenCalled();
+  });
+
+  it('keeps the archived slug within 64 characters and unique per organization', () => {
+    const id = 'cmabcdefghijklmnopqrstuvw';
+    expect(archivedSlug('a'.repeat(64), id)).toHaveLength(64);
+    expect(archivedSlug('chc', id)).toBe(`chc-archived-${id}`);
+    expect(archivedSlug('chc', 'org-1111aaaa')).not.toBe(archivedSlug('chc', 'org-2222bbbb'));
+  });
+
+  it('does not accept an invitation revoked by an archive while waiting for the lock', async () => {
+    db.organizerInvitation.findUnique
+      .mockResolvedValueOnce({
+        id: 'i1',
+        organizationId: 'o1',
+        email: 'jana@example.org',
+        roles: ['MEMBER'],
+        status: 'PENDING',
+        expiresAt: new Date(Date.now() + 1000),
+      })
+      .mockResolvedValueOnce({ status: 'REVOKED', organization: { archivedAt: new Date() } });
+    await expect(
+      acceptOrganizerInvitation(db as never, { ...auth, userId: 2 }, { token: 'a'.repeat(43) }),
+    ).rejects.toMatchObject({ statusCode: 404 });
+    expect(db.organizerMember.upsert).not.toHaveBeenCalled();
+    expect(db.organizerInvitation.update).not.toHaveBeenCalled();
+  });
+
+  it('reserves the archived slug pattern for new organizations', async () => {
+    await expect(
+      createOrganizerOrganization(db as never, auth, {
+        slug: 'chc-archived-abc',
+        kind: 'ORIENTEERING_CLUB',
+        displayName: 'OB Praha',
+      }),
+    ).rejects.toThrow(/reserved/);
+    expect(db.organizerOrganization.create).not.toHaveBeenCalled();
+  });
+});
+
 describe('membership', () => {
   beforeEach(() => {
     vi.mocked(requireOrganizationPermission).mockResolvedValue({
@@ -274,6 +430,7 @@ describe('membership', () => {
       email: 'jana@example.org',
       roles: ['MEMBER'],
       status: 'PENDING',
+      organization: { archivedAt: null },
       expiresAt: new Date(Date.now() + 1000),
     });
     db.user.findUnique.mockResolvedValueOnce({ email: 'someone@else.org' });

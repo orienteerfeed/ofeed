@@ -3563,7 +3563,16 @@
         "ReadOnly": "Only owners and administrators can edit the details.",
         "Save": "Save details",
         "Saved": "Details saved",
-        "NoChanges": "Nothing to save"
+        "NoChanges": "Nothing to save",
+        "DangerTitle": "Danger zone",
+        "ArchiveDescription": "An archived organization disappears from the overview and cannot create events. Events, results and payments are kept. The identifier and club verification are released so you can create the organization again.",
+        "Archive": "Archive organization",
+        "ArchiveConfirmTitle": "Archive {{name}}?",
+        "ArchiveConfirmDescription": "Members lose access to the organization, integrations and pending invitations are removed. Staff with direct access to an event keep it. This cannot be undone in the app.",
+        "ArchiveTypeSlug": "Type the identifier {{slug}} to confirm",
+        "ArchiveCancel": "Cancel",
+        "ArchiveConfirm": "Archive",
+        "Archived": "Organization archived"
       },
       "Form": {
         "Basics": "Basic information",

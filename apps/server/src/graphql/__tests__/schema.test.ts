@@ -134,6 +134,7 @@ describe('Pothos GraphQL schema', () => {
         'acceptOrganizerInvitation',
         'addOrganizerBankAccount',
         'archiveOrganizerBankAccount',
+        'archiveOrganizerOrganization',
         'assignEventToOrganization',
         'confirmOrganizerRegistry',
         'createOrganizerOrganization',
