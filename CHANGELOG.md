@@ -281,6 +281,9 @@ and this project adheres to
 
 ### Changed
 
+- Splits table: on mobile the club is always shown in small text under the
+  competitor name, without widening the column. The "Show clubs" button is
+  removed.
 - `Event.authorId` becomes the Prisma field `createdById` (historical creator,
   never used for authorization) on the unchanged database column `authorId`, so
   the migration needs no column rename during rollout. GraphQL `Event.authorId`
