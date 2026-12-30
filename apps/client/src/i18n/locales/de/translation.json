@@ -4503,6 +4503,7 @@
     "Deadline": "Geht die Zahlung nicht bis {{date}} ein, wird diese Anmeldung automatisch storniert."
   },
   "PromoCodes": {
+    "Applied": "Promo-Rabatt {{percent}} %: −{{amount}}",
     "Title": "Promocodes",
     "Description": "Erstellen Sie einen prozentualen Rabatt für diese Veranstaltung. Codes sind bis zum Widerruf wiederverwendbar.",
     "Code": "Promocode",

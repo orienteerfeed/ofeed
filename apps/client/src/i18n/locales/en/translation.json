@@ -4729,6 +4729,7 @@
     "Deadline": "If payment is not received by {{date}}, this order will be automatically cancelled."
   },
   "PromoCodes": {
+    "Applied": "Promo discount {{percent}}%: −{{amount}}",
     "Title": "Promo codes",
     "Description": "Create a percentage discount for this event. Codes can be reused until revoked.",
     "Code": "Promo code",

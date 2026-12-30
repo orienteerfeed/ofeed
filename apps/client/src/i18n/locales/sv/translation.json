@@ -4730,6 +4730,7 @@
     "Deadline": "Om betalningen inte har kommit in senast {{date}} avbokas anmälan automatiskt."
   },
   "PromoCodes": {
+    "Applied": "Kampanjrabatt {{percent}} %: −{{amount}}",
     "Title": "Kampanjkoder",
     "Description": "Skapa en procentrabatt för detta evenemang. Koder kan användas flera gånger tills de återkallas.",
     "Code": "Kampanjkod",
