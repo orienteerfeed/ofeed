@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- The category results header shows the course climb next to the length.
+
 - Board: Romanian language, translated by the Weblate community. Strings not yet
   translated fall back to English.
 - Spectator reactions on result rows (#707, ADR 0035): eight reactions with live
@@ -394,6 +396,8 @@ and this project adheres to
 
 ### Fixed
 
+- Mobile menu offers Admin zone (administrators), issue reporting and log out;
+  they were unreachable below the `md` breakpoint.
 - About 870 French client translations from Weblate, mainly for administration,
   event settings, results, splits, profile and sign-in. Strings that Weblate had
   stored under the wrong keys were matched back to the right ones, and the
