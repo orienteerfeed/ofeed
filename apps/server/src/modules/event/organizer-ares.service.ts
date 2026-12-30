@@ -78,6 +78,34 @@ export async function fetchAresOrganizer(companyId: string): Promise<OrganizerDe
   return data === null ? null : mapAresOrganizer(data);
 }
 
+// Codes of the ARES `PravniForma` codebook that organizers commonly have.
+const LEGAL_FORMS: Record<string, string> = {
+  '101': 'Fyzická osoba podnikající dle živnostenského zákona',
+  '111': 'Veřejná obchodní společnost',
+  '112': 'Společnost s ručením omezeným',
+  '121': 'Akciová společnost',
+  '141': 'Obecně prospěšná společnost',
+  '161': 'Ústav',
+  '331': 'Příspěvková organizace',
+  '706': 'Spolek',
+  '721': 'Církve a náboženské společnosti',
+  '736': 'Pobočný spolek',
+  '801': 'Obec nebo městská část hlavního města Prahy',
+  '804': 'Kraj a hl.m.Praha',
+};
+
+/** ARES record including the legal form, for organization prefill. */
+export async function fetchAresBusiness(
+  companyId: string,
+): Promise<(OrganizerDetails & { legalForm: string | null }) | null> {
+  if (!/^\d{8}$/.test(companyId))
+    throw new ValidationError('An eight-digit company ID is required.');
+  const data = await requestAres(`/${companyId}`);
+  if (data === null) return null;
+  const { pravniForma } = z.object({ pravniForma: z.string().nullish() }).parse(data);
+  return { ...mapAresOrganizer(data), legalForm: LEGAL_FORMS[pravniForma ?? ''] ?? null };
+}
+
 export async function lookupAresOrganizer(
   prisma: AppPrismaClient,
   auth: AuthzAuthContext,

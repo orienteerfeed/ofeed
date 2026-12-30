@@ -16,6 +16,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   CONFIRM_ORGANIZER_REGISTRY,
+  VERIFY_ORGANIZER_CLUB,
   ORGANIZER_REGISTRY_PREVIEW,
   type BusinessRegistryRecord,
   type ConfirmOrganizerRegistryData,
@@ -23,6 +24,7 @@ import {
   type OrganizerRegistryPreviewData,
 } from './organizer.gql';
 import { ApiErrorAlert } from './OrganizerParts';
+import { VerifiedClubBadge } from './VerifiedClubBadge';
 
 const COMPANY_ID_PATTERN = /^\d{8}$/;
 
@@ -53,6 +55,20 @@ export function OrganizationRegistryCard({
     });
   const [confirm, { loading: confirming }] =
     useMutation<ConfirmOrganizerRegistryData>(CONFIRM_ORGANIZER_REGISTRY);
+
+  const [clubError, setClubError] = useState<unknown>(null);
+  const [verifyClub, { loading: verifying }] = useMutation(
+    VERIFY_ORGANIZER_CLUB
+  );
+
+  const runVerifyClub = async () => {
+    setClubError(null);
+    try {
+      await verifyClub({ variables: { organizationId: organization.id } });
+    } catch (error: unknown) {
+      setClubError(error);
+    }
+  };
 
   const runLookup = async () => {
     const trimmed = companyId.trim();
@@ -122,6 +138,33 @@ export function OrganizationRegistryCard({
             t('Pages.Organizer.Registry.NotVerified')
           )}
         </p>
+
+        {organization.clubVerifiedAt ? (
+          <p className="flex flex-wrap items-center gap-2 text-sm">
+            <VerifiedClubBadge />
+            {t('Pages.Organizer.Club.VerifiedClub', {
+              abbr: organization.clubAbbr,
+            })}
+          </p>
+        ) : canUpdate && organization.kind === 'ORIENTEERING_CLUB' ? (
+          <div className="space-y-2">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={verifying}
+              onClick={() => void runVerifyClub()}
+            >
+              {verifying ? (
+                <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
+              ) : null}
+              {t('Pages.Organizer.Club.Verify')}
+            </Button>
+            <p className="text-xs text-ink-muted">
+              {t('Pages.Organizer.Club.VerifyHint')}
+            </p>
+            {clubError ? <ApiErrorAlert error={clubError} /> : null}
+          </div>
+        ) : null}
 
         {canUpdate ? (
           <form

@@ -10,6 +10,9 @@ and this project adheres to
 
 ### Added
 
+- New organization: company ID fills the legal data from ARES; users with a
+  linked ORIS account get their club prefilled.
+- Organizations of ČSOS clubs verified by a club member show a Verified badge.
 - About page: Jan Sháněl is listed among the contributors.
 - The category results header shows the course climb next to the length.
 
@@ -285,6 +288,8 @@ and this project adheres to
 
 ### Changed
 
+- New organization: the field "Address (slug)" is now "Short code (identifier)"
+  with an example.
 - Splits table: on mobile the club is always shown in small text under the
   competitor name, without widening the column. The "Show clubs" button is
   removed.

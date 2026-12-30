@@ -24,6 +24,7 @@ export interface OrganizerOrganizationSummary {
   slug: string;
   kind: OrganizerOrganizationKind;
   displayName: string;
+  clubVerifiedAt: string | null;
   myRoles: OrganizerRole[];
 }
 
@@ -41,6 +42,8 @@ export interface OrganizerOrganization extends OrganizerOrganizationSummary {
   defaultCurrency: string;
   registrySource: string | null;
   registryVerifiedAt: string | null;
+  clubAbbr: string | null;
+  clubVerifiedAt: string | null;
   createdAt: string;
 }
 
@@ -149,6 +152,8 @@ const ORGANIZATION_FIELDS = gql`
     defaultCurrency
     registrySource
     registryVerifiedAt
+    clubAbbr
+    clubVerifiedAt
     createdAt
     myRoles
   }
@@ -161,6 +166,7 @@ export const MY_ORGANIZER_ORGANIZATIONS = gql`
       slug
       kind
       displayName
+      clubVerifiedAt
       myRoles
     }
   }
@@ -600,3 +606,73 @@ export const ORGANIZER_CURRENCIES = gql`
     }
   }
 `;
+
+export interface OrganizationPrefill {
+  abbr: string | null;
+  displayName: string | null;
+  legalName: string | null;
+  legalForm: string | null;
+  companyId: string | null;
+  taxId: string | null;
+  street: string | null;
+  city: string | null;
+  postalCode: string | null;
+  countryCode: string | null;
+  email: string | null;
+  phone: string | null;
+  website: string | null;
+}
+
+const PREFILL_FIELDS = gql`
+  fragment OrganizationPrefillFields on OrganizationPrefill {
+    abbr
+    displayName
+    legalName
+    legalForm
+    companyId
+    taxId
+    street
+    city
+    postalCode
+    countryCode
+    email
+    phone
+    website
+  }
+`;
+
+export const MY_CZECH_CLUB_PREFILL = gql`
+  ${PREFILL_FIELDS}
+  query MyCzechClubPrefill {
+    myCzechClubPrefill {
+      ...OrganizationPrefillFields
+    }
+  }
+`;
+export interface MyCzechClubPrefillData {
+  myCzechClubPrefill: OrganizationPrefill | null;
+}
+
+export const BUSINESS_REGISTRY_LOOKUP = gql`
+  ${PREFILL_FIELDS}
+  query BusinessRegistryLookup($companyId: String!) {
+    businessRegistryLookup(companyId: $companyId) {
+      ...OrganizationPrefillFields
+    }
+  }
+`;
+export interface BusinessRegistryLookupData {
+  businessRegistryLookup: OrganizationPrefill | null;
+}
+
+export const VERIFY_ORGANIZER_CLUB = gql`
+  ${ORGANIZATION_FIELDS}
+  mutation VerifyOrganizerClub($organizationId: ID!) {
+    verifyOrganizerClub(organizationId: $organizationId) {
+      ...OrganizerOrganizationFields
+    }
+  }
+`;
+export interface VerifyOrganizerClubData {
+  verifyOrganizerClub: OrganizerOrganization;
+}

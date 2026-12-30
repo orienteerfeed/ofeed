@@ -18,6 +18,12 @@ import {
   transferEventOwnership,
 } from './event-staff.service.js';
 import {
+  getMyCzechClubPrefill,
+  lookupBusinessRegistry,
+  verifyOrganizerClub,
+  type OrganizationPrefill,
+} from './czech-club.service.js';
+import {
   getEventDataSourceSettings,
   setEventDataSource,
   type EventDataSourceSettings,
@@ -101,6 +107,8 @@ type OrganizationShape = {
   defaultCurrency: string;
   registrySource: string | null;
   registryVerifiedAt: Date | null;
+  clubAbbr: string | null;
+  clubVerifiedAt: Date | null;
   createdAt: Date;
   myRoles?: Array<(typeof organizerRoleSchema.options)[number]>;
 };
@@ -133,6 +141,12 @@ const OrganizationRef = builder.objectRef<OrganizationShape>('OrganizerOrganizat
     defaultCurrency: t.exposeString('defaultCurrency'),
     registrySource: t.exposeString('registrySource', { nullable: true }),
     registryVerifiedAt: t.expose('registryVerifiedAt', { type: 'DateTime', nullable: true }),
+    clubAbbr: t.exposeString('clubAbbr', { nullable: true }),
+    clubVerifiedAt: t.expose('clubVerifiedAt', {
+      type: 'DateTime',
+      nullable: true,
+      description: 'Set when a member proved the organization is this ČSOS club.',
+    }),
     createdAt: t.expose('createdAt', { type: 'DateTime' }),
     myRoles: t.field({
       type: [OrganizerRoleRef],
@@ -220,6 +234,25 @@ const RegistryRecordRef = builder.objectRef<RegistryShape>('BusinessRegistryReco
     country: t.exposeString('country'),
     companyId: t.exposeString('companyId'),
     vatId: t.string({ nullable: true, resolve: (record) => record.vatId ?? null }),
+  }),
+});
+
+const PrefillRef = builder.objectRef<OrganizationPrefill>('OrganizationPrefill').implement({
+  description: 'Public registry values offered to the organization form; nothing is stored.',
+  fields: (t) => ({
+    abbr: t.exposeString('abbr', { nullable: true }),
+    displayName: t.exposeString('displayName', { nullable: true }),
+    legalName: t.exposeString('legalName', { nullable: true }),
+    legalForm: t.exposeString('legalForm', { nullable: true }),
+    companyId: t.exposeString('companyId', { nullable: true }),
+    taxId: t.exposeString('taxId', { nullable: true }),
+    street: t.exposeString('street', { nullable: true }),
+    city: t.exposeString('city', { nullable: true }),
+    postalCode: t.exposeString('postalCode', { nullable: true }),
+    countryCode: t.exposeString('countryCode', { nullable: true }),
+    email: t.exposeString('email', { nullable: true }),
+    phone: t.exposeString('phone', { nullable: true }),
+    website: t.exposeString('website', { nullable: true }),
   }),
 });
 
@@ -453,6 +486,18 @@ builder.queryFields((t) => ({
         args.companyId,
       ),
   }),
+  myCzechClubPrefill: t.field({
+    type: PrefillRef,
+    nullable: true,
+    description: "The signed-in user's own ČSOS club, resolved through their ORIS registration.",
+    resolve: (_, __, ctx) => getMyCzechClubPrefill(ctx.prisma, ctx.auth),
+  }),
+  businessRegistryLookup: t.field({
+    type: PrefillRef,
+    nullable: true,
+    args: { companyId: t.arg.string({ required: true }) },
+    resolve: (_, args, ctx) => lookupBusinessRegistry(ctx.auth, args.companyId),
+  }),
   organizerEvents: t.field({
     type: [OrganizerEventRef],
     args: { organizationId: t.arg.id({ required: false }) },
@@ -543,6 +588,13 @@ builder.mutationFields((t) => ({
         String(args.organizationId),
         args.companyId,
       ),
+  }),
+  verifyOrganizerClub: t.field({
+    type: OrganizationRef,
+    description: 'Grants the Verified club badge when the caller is a member of the matching club.',
+    args: { organizationId: t.arg.id({ required: true }) },
+    resolve: (_, args, ctx) =>
+      verifyOrganizerClub(ctx.prisma, ctx.auth, String(args.organizationId)),
   }),
   inviteOrganizerMember: t.field({
     type: InvitationRef,

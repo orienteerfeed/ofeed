@@ -17,6 +17,7 @@ import { fetchAresOrganizer } from '../event/organizer-ares.service.js';
 import { requireOrganizationPermission, requireUserId } from './access.service.js';
 import { revokeOrganizationEventGrants } from './ownership.js';
 import { writeAudit } from './audit.js';
+import { tryVerifyClub } from './czech-club.service.js';
 
 type Tx = Prisma.TransactionClient;
 
@@ -63,7 +64,7 @@ export async function createOrganizerOrganization(
   });
   if (existing) throw new ConflictError('This organization address is already taken.');
 
-  return db.$transaction(async (tx) => {
+  const created = await db.$transaction(async (tx) => {
     const organization = await tx.organizerOrganization.create({
       data: {
         slug: data.slug,
@@ -94,6 +95,9 @@ export async function createOrganizerOrganization(
     });
     return organization;
   });
+  // Outside the transaction: a registry outage must not block creation.
+  const organization = (await tryVerifyClub(db, userId, created)) ?? created;
+  return { ...organization, myRoles: ['OWNER' as const] };
 }
 
 export async function listMyOrganizerOrganizations(db: AppPrismaClient, auth: AuthzAuthContext) {
@@ -139,10 +143,18 @@ export async function updateOrganizerOrganization(
   );
   const { organizationId, registeredAddress, billingAddress, ...fields } = data;
   const changed = Object.keys(data).filter((key) => key !== 'organizationId');
-  return db.$transaction(async (tx) => {
+  const updated = await db.$transaction(async (tx) => {
     const touchesRegistryFields = ['legalName', 'companyId', 'taxId', 'registeredAddress'].some(
       (key) => changed.includes(key),
     );
+    const current = await tx.organizerOrganization.findUniqueOrThrow({
+      where: { id: organizationId },
+      select: { companyId: true, kind: true },
+    });
+    // The club badge depends on IČO and kind; unchanged values keep it.
+    const removesClubVerification =
+      (fields.companyId !== undefined && fields.companyId !== current.companyId) ||
+      (fields.kind !== undefined && fields.kind !== current.kind);
     const organization = await tx.organizerOrganization.update({
       where: { id: organizationId },
       data: {
@@ -153,6 +165,9 @@ export async function updateOrganizerOrganization(
         ...(billingAddress === undefined ? {} : { billingAddress: billingAddress ?? undefined }),
         // Manual corrections remove the registry verification until confirmed again.
         ...(touchesRegistryFields ? { registryVerifiedAt: null } : {}),
+        ...(removesClubVerification
+          ? { clubRegistry: null, clubAbbr: null, clubVerifiedAt: null, clubVerifiedById: null }
+          : {}),
       },
     });
     await writeAudit(tx, {
@@ -165,6 +180,7 @@ export async function updateOrganizerOrganization(
     });
     return organization;
   });
+  return { ...updated, myRoles: [...access.roles] };
 }
 
 /** Returns the ARES record for preview only; nothing is stored. */
@@ -196,12 +212,19 @@ export async function confirmOrganizationRegistry(
   );
   const record = await fetchAresOrganizer(companyId.trim());
   if (!record) throw new ValidationError('The company ID was not found in ARES.');
-  return db.$transaction(async (tx) => {
+  const confirmed = await db.$transaction(async (tx) => {
+    const current = await tx.organizerOrganization.findUniqueOrThrow({
+      where: { id: organizationId },
+      select: { companyId: true },
+    });
     const organization = await tx.organizerOrganization.update({
       where: { id: organizationId },
       data: {
         legalName: record.name,
         companyId: record.companyId,
+        ...(current.companyId === record.companyId
+          ? {}
+          : { clubRegistry: null, clubAbbr: null, clubVerifiedAt: null, clubVerifiedById: null }),
         taxId: record.vatId ?? null,
         registeredAddress: {
           street: record.street,
@@ -225,6 +248,7 @@ export async function confirmOrganizationRegistry(
     });
     return organization;
   });
+  return { ...confirmed, myRoles: [...access.roles] };
 }
 
 export async function listOrganizerMembers(

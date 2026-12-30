@@ -1624,6 +1624,11 @@ type Mutation {
   updateSystemEventService(input: UpdateSystemEventServiceInput!): ResponseMessage!
   updateUserCard(input: UpdateUserCardInput!): UserCard!
   verifyEmail(token: String!): ResetResponse!
+
+  """
+  Grants the Verified club badge when the caller is a member of the matching club.
+  """
+  verifyOrganizerClub(organizationId: ID!): OrganizerOrganization!
 }
 
 type MyCompetitorReaction {
@@ -1858,6 +1863,25 @@ type OrganisationName {
   name: String!
 }
 
+"""
+Public registry values offered to the organization form; nothing is stored.
+"""
+type OrganizationPrefill {
+  abbr: String
+  city: String
+  companyId: String
+  countryCode: String
+  displayName: String
+  email: String
+  legalForm: String
+  legalName: String
+  phone: String
+  postalCode: String
+  street: String
+  taxId: String
+  website: String
+}
+
 type OrganizerBankAccount {
   accountName: String
   bic: String
@@ -1920,6 +1944,10 @@ type OrganizerMember {
 
 type OrganizerOrganization {
   billingAddress: PostalAddress
+  clubAbbr: String
+
+  """Set when a member proved the organization is this ČSOS club."""
+  clubVerifiedAt: DateTime
   companyId: String
   countryCode: String
   createdAt: DateTime!
@@ -2054,6 +2082,7 @@ type Query {
   adminSystemRadioCollection(eventId: String!): SystemRadioCollection!
   adminSystemRadioEvents(search: String): [SystemRadioEventOption!]!
   adminSystemRadios(search: String): SystemRadioInventory!
+  businessRegistryLookup(companyId: String!): OrganizationPrefill
   changelogByEvent(classId: Int, eventId: String!, origin: String, since: DateTime): [Changelog!]
   classById(id: Int!): Class!
   classCompetitorStartTimes(classId: Int!): [ClassCompetitorStartTime!]!
@@ -2129,6 +2158,11 @@ type Query {
   myAthleteFollows: [AthleteFollow!]!
   myConnectedApplications: [ConnectedApplication!]!
   myConnectorUsage: ConnectorUsage!
+
+  """
+  The signed-in user's own ČSOS club, resolved through their ORIS registration.
+  """
+  myCzechClubPrefill: OrganizationPrefill
   myEventAccess(eventId: String!): EventAccessSummary!
   myEventFavoriteCompetitorIds(eventId: String!): [Int!]!
   myEvents: [Event!]

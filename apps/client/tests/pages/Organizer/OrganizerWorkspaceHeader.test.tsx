@@ -22,6 +22,7 @@ const organizationsMock = {
           slug: 'sk-brno',
           kind: 'ORIENTEERING_CLUB',
           displayName: 'SK Brno',
+          clubVerifiedAt: null,
           myRoles: ['MEMBER', 'OWNER'],
         },
         {
@@ -29,6 +30,7 @@ const organizationsMock = {
           slug: 'timing-co',
           kind: 'TIMING_COMPANY',
           displayName: 'Timing Co',
+          clubVerifiedAt: null,
           myRoles: ['FINANCE_MANAGER'],
         },
       ],

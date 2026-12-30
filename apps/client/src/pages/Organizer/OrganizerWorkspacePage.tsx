@@ -27,6 +27,7 @@ import {
 } from './OrganizerParts';
 import { OrganizerWorkspaceHeader } from './OrganizerWorkspaceHeader';
 import { useOrganizerLabels } from './useOrganizerLabels';
+import { VerifiedClubBadge } from './VerifiedClubBadge';
 
 /** Personal workspace: own events and the organizations of the user. */
 export const OrganizerWorkspacePage = () => {
@@ -94,6 +95,9 @@ export const OrganizerWorkspacePage = () => {
                         </CardDescription>
                       </CardHeader>
                       <CardContent className="flex flex-wrap gap-1.5">
+                        {organization.clubVerifiedAt ? (
+                          <VerifiedClubBadge />
+                        ) : null}
                         {sortRoles(organization.myRoles, ORGANIZER_ROLES).map(
                           role => (
                             <Badge key={role} variant="secondary">

@@ -3576,8 +3576,8 @@
         "Basics": "Základní údaje",
         "Legal": "Právní údaje",
         "Defaults": "Výchozí nastavení",
-        "Slug": "Adresa (slug)",
-        "SlugHint": "3–64 malých písmen, číslic nebo pomlček; později ji nelze změnit.",
+        "Slug": "Zkratka (identifikátor)",
+        "SlugHint": "Např. buk (zkratka klubu). 3–64 malých písmen, číslic nebo pomlček; později ji nelze změnit.",
         "DisplayName": "Zobrazovaný název",
         "Kind": "Typ",
         "Email": "Kontaktní e-mail",
@@ -3600,7 +3600,8 @@
         "Languages": {
           "cs": "Čeština",
           "en": "Angličtina"
-        }
+        },
+        "SlugPlaceholder": "buk"
       },
       "Validation": {
         "Slug": "Použijte 3–64 malých písmen, číslic nebo pomlček.",
@@ -3707,6 +3708,20 @@
         "Expired": "Platnost pozvánky vypršela. Požádejte o novou.",
         "Invalid": "Pozvánka je neplatná nebo už byla použita.",
         "WrongAccount": "Pozvánka byla odeslána na jinou e-mailovou adresu. Přihlaste se pozvaným účtem."
+      },
+      "Prefill": {
+        "Club": "Předvyplněno podle vašeho klubu {{abbr}} z ORIS a ARES. Údaje před uložením zkontrolujte.",
+        "CompanyIdHint": "Po zadání 8 číslic se údaje doplní z ARES.",
+        "Loading": "Hledám v ARES…",
+        "Filled": "Údaje doplněny z ARES.",
+        "Failed": "ARES teď není dostupný, vyplňte údaje ručně."
+      },
+      "Club": {
+        "Verified": "Verified",
+        "VerifiedHint": "Ověřený klub ČSOS",
+        "VerifiedClub": "Ověřený klub ČSOS {{abbr}}",
+        "Verify": "Ověřit klub podle ČSOS",
+        "VerifyHint": "Vyžaduje propojený účet ORIS s registrací v klubu se stejným IČO."
       }
     },
     "Manage": {

@@ -3569,8 +3569,8 @@
         "Basics": "Basic information",
         "Legal": "Legal details",
         "Defaults": "Defaults",
-        "Slug": "Address (slug)",
-        "SlugHint": "3–64 lowercase letters, digits or hyphens; cannot be changed later.",
+        "Slug": "Short code (identifier)",
+        "SlugHint": "E.g. buk (club abbreviation). 3–64 lowercase letters, digits or hyphens; it cannot be changed later.",
         "DisplayName": "Display name",
         "Kind": "Type",
         "Email": "Contact e-mail",
@@ -3593,7 +3593,8 @@
         "Languages": {
           "cs": "Czech",
           "en": "English"
-        }
+        },
+        "SlugPlaceholder": "buk"
       },
       "Validation": {
         "Slug": "Use 3–64 lowercase letters, digits or hyphens.",
@@ -3700,6 +3701,20 @@
         "Expired": "The invitation has expired. Ask for a new one.",
         "Invalid": "The invitation is invalid or has already been used.",
         "WrongAccount": "This invitation was sent to a different e-mail address. Sign in with the invited account."
+      },
+      "Prefill": {
+        "Club": "Prefilled from your club {{abbr}} in ORIS and ARES. Check the data before saving.",
+        "CompanyIdHint": "Type 8 digits to fill the data from ARES.",
+        "Loading": "Searching ARES…",
+        "Filled": "Data filled from ARES.",
+        "Failed": "ARES is unavailable, fill the data in by hand."
+      },
+      "Club": {
+        "Verified": "Verified",
+        "VerifiedHint": "Verified ČSOS club",
+        "VerifiedClub": "Verified ČSOS club {{abbr}}",
+        "Verify": "Verify club against ČSOS",
+        "VerifyHint": "Requires a linked ORIS account registered in the club with the same company ID."
       }
     },
     "Manage": {

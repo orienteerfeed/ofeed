@@ -5,6 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { OrganizationForm } from '@/pages/Organizer/OrganizationForm';
 import { EMPTY_ORGANIZATION_FORM } from '@/pages/Organizer/organization-form';
 import {
+  BUSINESS_REGISTRY_LOOKUP,
+  MY_CZECH_CLUB_PREFILL,
   ORGANIZER_COUNTRIES,
   ORGANIZER_CURRENCIES,
 } from '@/pages/Organizer/organizer.gql';
@@ -123,5 +125,130 @@ describe('OrganizationForm countries', () => {
     expect(onSubmit.mock.calls[0]?.[0]).toMatchObject({
       defaultCurrency: 'EUR',
     });
+  });
+});
+
+const record = {
+  __typename: 'OrganizationPrefill',
+  abbr: null,
+  displayName: 'K.O.B. Choceň',
+  legalName: 'K.O.B. Choceň, z.s.',
+  legalForm: 'Spolek',
+  companyId: '15030237',
+  taxId: null,
+  street: 'Vostelčická 256',
+  city: 'Choceň',
+  postalCode: '56501',
+  countryCode: 'CZ',
+  email: null,
+  phone: null,
+  website: null,
+};
+
+const renderCreate = (mocks: MockLink.MockedResponse[]) =>
+  render(
+    <MockedProvider mocks={[countries, currencies, ...mocks]}>
+      <OrganizationForm
+        mode="create"
+        initialValues={EMPTY_ORGANIZATION_FORM}
+        onSubmit={vi.fn()}
+        submitLabel="submit"
+      />
+    </MockedProvider>
+  );
+
+const input = (field: string) =>
+  screen.getByLabelText(new RegExp(`Form\\.${field}$`));
+
+describe('OrganizationForm prefill', () => {
+  it('fills the user club and keeps typed values', async () => {
+    renderCreate([
+      {
+        request: { query: MY_CZECH_CLUB_PREFILL },
+        delay: 20,
+        result: {
+          data: {
+            myCzechClubPrefill: {
+              ...record,
+              abbr: 'CHC',
+              website: 'www.kobchocen.cz',
+            },
+          },
+        },
+      },
+    ]);
+    fireEvent.change(input('DisplayName'), { target: { value: 'My name' } });
+    await waitFor(() => expect(input('Slug')).toHaveValue('chc'));
+    expect(input('DisplayName')).toHaveValue('My name');
+    expect(input('CompanyId')).toHaveValue('15030237');
+    expect(input('Website')).toHaveValue('https://www.kobchocen.cz');
+  });
+
+  it('fills legal fields after a complete company ID', async () => {
+    renderCreate([
+      {
+        request: { query: MY_CZECH_CLUB_PREFILL },
+        result: { data: { myCzechClubPrefill: null } },
+      },
+      {
+        request: {
+          query: BUSINESS_REGISTRY_LOOKUP,
+          variables: { companyId: '15030237' },
+        },
+        result: { data: { businessRegistryLookup: record } },
+      },
+    ]);
+    fireEvent.change(input('CompanyId'), { target: { value: '15030237' } });
+    await waitFor(() =>
+      expect(input('LegalName')).toHaveValue('K.O.B. Choceň, z.s.')
+    );
+    expect(input('LegalForm')).toHaveValue('Spolek');
+    expect(input('City')).toHaveValue('Choceň');
+    expect(input('DisplayName')).toHaveValue('K.O.B. Choceň');
+  });
+
+  const myClub: MockLink.MockedResponse = {
+    request: { query: MY_CZECH_CLUB_PREFILL },
+    delay: 20,
+    result: { data: { myCzechClubPrefill: { ...record, abbr: 'CHC' } } },
+  };
+  const unknown: MockLink.MockedResponse = {
+    request: {
+      query: BUSINESS_REGISTRY_LOOKUP,
+      variables: { companyId: '99999999' },
+    },
+    result: { data: { businessRegistryLookup: null } },
+  };
+
+  it('drops the club values when another company ID is typed', async () => {
+    renderCreate([myClub, unknown]);
+    await waitFor(() => expect(input('Slug')).toHaveValue('chc'));
+    fireEvent.change(input('CompanyId'), { target: { value: '99999999' } });
+    expect(input('CompanyId')).toHaveValue('99999999');
+    for (const field of ['Slug', 'DisplayName', 'LegalName', 'City'])
+      expect(input(field)).toHaveValue('');
+  });
+
+  it('drops prefilled values once the company ID is cleared or partial', async () => {
+    renderCreate([myClub]);
+    await waitFor(() => expect(input('Slug')).toHaveValue('chc'));
+    for (const value of ['1503023', '']) {
+      fireEvent.change(input('CompanyId'), { target: { value } });
+      expect(input('CompanyId')).toHaveValue(value);
+      for (const field of ['Slug', 'DisplayName', 'LegalName', 'City'])
+        expect(input(field)).toHaveValue('');
+    }
+    // Typing the own club's ID again brings the whole club record back.
+    fireEvent.change(input('CompanyId'), { target: { value: '15030237' } });
+    expect(input('Slug')).toHaveValue('chc');
+    expect(input('LegalName')).toHaveValue('K.O.B. Choceň, z.s.');
+  });
+
+  it('ignores a late club answer once another company is typed', async () => {
+    renderCreate([myClub, unknown]);
+    fireEvent.change(input('CompanyId'), { target: { value: '99999999' } });
+    await new Promise(resolve => setTimeout(resolve, 60));
+    expect(input('Slug')).toHaveValue('');
+    expect(input('LegalName')).toHaveValue('');
   });
 });
