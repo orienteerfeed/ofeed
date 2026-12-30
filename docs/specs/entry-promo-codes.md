@@ -8,6 +8,9 @@ Event owners/admins create event-scoped percentage codes in Settings → Service
 
 Registration rules gain allowPromoCode (default false). Highest matching percentage wins; ties combine only if all winning rules permit. Promo applies after existing discounts, to fees and rental of eligible items only. Round the discount on the eligible subtotal to two decimals. Store code/percentage/base/discount snapshots on Entry and registration pricing snapshots on items. Editing retains snapshots of identified existing items; new items use current rules. Revocation never changes history. Payment receipts remain immutable.
 
+The organizer order list shows the applied percentage and discount amount under
+the order total, without the code; the order detail also shows the code.
+
 ## API and tests
 
 Add GraphQL owner/admin list/create/revoke and public quote accepting item inputs; REST create accepts optional promoCode. No public listing of codes. Serialize create/revoke with event write lock. Shared Zod owns constraints and pure pricing. Test authorization, event isolation, concurrent revocation, rounding, mixed eligibility, 100%, edit snapshots, receipts and checkout/settings UI. Generate Prisma and GraphQL snapshots; build shared and check both consumers. Verify migration on disposable local database and browser flows when available.

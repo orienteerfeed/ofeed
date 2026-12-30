@@ -401,6 +401,8 @@ and this project adheres to
 
 ### Fixed
 
+- Entry order list shows the promo discount percentage and amount under the
+  order total, so a reduced or zero total is explained.
 - Mobile menu offers Admin zone (administrators), issue reporting and log out;
   they were unreachable below the `md` breakpoint.
 - About 870 French client translations from Weblate, mainly for administration,

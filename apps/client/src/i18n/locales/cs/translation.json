@@ -4735,6 +4735,7 @@
     "Deadline": "Pokud nebude platba připsána do {{date}}, přihláška bude automaticky stornována."
   },
   "PromoCodes": {
+    "Applied": "Promo sleva {{percent}} %: −{{amount}}",
     "Title": "Promo kódy",
     "Description": "Vytvořte procentuální slevu pro tuto akci. Kód lze opakovaně používat až do revokace.",
     "Code": "Promo kód",

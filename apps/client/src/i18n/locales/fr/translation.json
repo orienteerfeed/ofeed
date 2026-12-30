@@ -4642,6 +4642,7 @@
     "Deadline": "Si le paiement n’est pas reçu avant le {{date}}, cette inscription sera automatiquement annulée."
   },
   "PromoCodes": {
+    "Applied": "Remise promo {{percent}} % : −{{amount}}",
     "Title": "Codes promotionnels",
     "Description": "Créez une remise en pourcentage pour cet événement. Les codes sont réutilisables jusqu’à leur révocation.",
     "Code": "Code promotionnel",

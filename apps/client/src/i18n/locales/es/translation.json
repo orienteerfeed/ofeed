@@ -4728,6 +4728,7 @@
     "Deadline": "Si no se recibe el pago antes del {{date}}, esta inscripción se cancelará automáticamente."
   },
   "PromoCodes": {
+    "Applied": "Descuento promocional {{percent}} %: −{{amount}}",
     "Title": "Códigos promocionales",
     "Description": "Crea un descuento porcentual para este evento. Los códigos se pueden reutilizar hasta su revocación.",
     "Code": "Código promocional",

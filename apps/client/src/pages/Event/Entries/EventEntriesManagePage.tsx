@@ -428,6 +428,19 @@ export function EventEntriesManagePage() {
     URL.revokeObjectURL(downloadUrl);
   };
 
+  /** Applied promo discount of an order; null when nothing was deducted. */
+  const promoSummary = (entry: (typeof entries)[number]): string | null => {
+    if (!entry.promoPercent || !entry.promoDiscountAmount) return null;
+    return t('PromoCodes.Applied', {
+      percent: new Intl.NumberFormat(i18n.language).format(entry.promoPercent),
+      amount: formatEntryFee(
+        entry.promoDiscountAmount,
+        entry.currency,
+        i18n.language
+      ),
+    });
+  };
+
   const printAllEntries = () => {
     const escapeHtml = (value: string) =>
       value
@@ -458,9 +471,12 @@ export function EventEntriesManagePage() {
           escapeHtml(entry.paymentReference),
           `${escapeHtml(`${entry.contactFirstname} ${entry.contactLastname}`)}<br><span class="muted">${escapeHtml(entry.contactEmail)}</span>`,
           `<ul>${items}</ul>`,
-          escapeHtml(
-            formatEntryFee(entry.totalAmount, entry.currency, i18n.language)
-          ),
+          [
+            formatEntryFee(entry.totalAmount, entry.currency, i18n.language),
+            promoSummary(entry),
+          ]
+            .flatMap(line => (line ? [escapeHtml(line)] : []))
+            .join('<br>'),
           escapeHtml(
             entry.paid
               ? t('Pages.Event.EntriesManage.Paid.Yes')
@@ -855,6 +871,11 @@ export function EventEntriesManagePage() {
                       entry.currency,
                       i18n.language
                     )}
+                    {promoSummary(entry) ? (
+                      <span className="block whitespace-nowrap text-xs text-muted-foreground">
+                        {promoSummary(entry)}
+                      </span>
+                    ) : null}
                   </TableCell>
                   <TableCell>
                     {entry.paid ? (
