@@ -69,6 +69,7 @@ import {
   shouldDisplayResultTimes,
 } from './result-list.utils';
 import { computeRelayCumulativeStandings } from './relay-results.utils';
+import { hasDisplayableCourseClimb } from '@/lib/course-info';
 import {
   computeLoss,
   hasValidRaceTime,
@@ -1111,6 +1112,7 @@ const CategoryResultsView = ({
       language={i18n.language}
       name={classInfo?.name ?? categoryName}
       length={classInfo?.course?.length ?? classInfo?.length}
+      climb={classInfo?.course?.climb ?? classInfo?.climb}
       controls={classInfo?.controls}
       competitorsCount={competitors.length}
       finishedCount={finishedCount}
@@ -1563,6 +1565,7 @@ interface CategoryHeaderProps {
   language: string;
   name: string;
   length?: number | null | undefined;
+  climb?: number | null | undefined;
   controls?: number | undefined;
   competitorsCount: number;
   finishedCount: number;
@@ -1578,6 +1581,7 @@ const CategoryHeader = ({
   language,
   name,
   length,
+  climb,
   controls,
   competitorsCount,
   finishedCount,
@@ -1592,6 +1596,9 @@ const CategoryHeader = ({
           minimumFractionDigits: 1,
           maximumFractionDigits: 1,
         }).format(length / 1000)} km`
+      : null,
+    hasDisplayableCourseClimb({ length: length ?? null, climb: climb ?? null })
+      ? `${new Intl.NumberFormat(language).format(climb ?? 0)} m`
       : null,
     controls && controls > 0
       ? t('Pages.Event.Results.ControlsCount', { count: controls })

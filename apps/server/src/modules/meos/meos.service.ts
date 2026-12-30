@@ -253,6 +253,26 @@ export async function upsertMeosOrg(tx: PrismaTx, eventId: string, org: MopOrg):
   return created.id;
 }
 
+const MEOS_CLASS_SELECT = {
+  courseId: true,
+  courseVariants: { select: { courseId: true }, take: 1 },
+} as const;
+
+/**
+ * Length and climb from MOP, unless an assigned course owns them. A value MeOS omits is left
+ * out, so the stored one is kept.
+ */
+function mopClassMetrics(
+  cls: MopClass,
+  existing?: { courseId: number | null; courseVariants: { courseId: number }[] },
+): { length?: number; climb?: number } {
+  if (existing?.courseId || existing?.courseVariants?.length) return {};
+  return {
+    ...(cls.length !== undefined ? { length: cls.length } : {}),
+    ...(cls.climb !== undefined ? { climb: cls.climb } : {}),
+  };
+}
+
 export async function upsertMeosClass(
   tx: PrismaTx,
   eventId: string,
@@ -263,20 +283,20 @@ export async function upsertMeosClass(
 
   const byExternalId = await tx.class.findFirst({
     where: { eventId, externalId },
-    select: { id: true, courseImportExternalId: true },
+    select: { id: true, courseImportExternalId: true, ...MEOS_CLASS_SELECT },
   });
   if (byExternalId) {
     if (byExternalId.courseImportExternalId) return byExternalId.id;
     await tx.class.update({
       where: { id: byExternalId.id },
-      data: { name },
+      data: { name, ...mopClassMetrics(cls, byExternalId) },
     });
     return byExternalId.id;
   }
 
   const byName = await tx.class.findFirst({
     where: { eventId, name },
-    select: { id: true, externalId: true, courseImportExternalId: true },
+    select: { id: true, externalId: true, courseImportExternalId: true, ...MEOS_CLASS_SELECT },
   });
   if (byName) {
     if (byName.courseImportExternalId) {
@@ -288,7 +308,11 @@ export async function upsertMeosClass(
     }
     await tx.class.update({
       where: { id: byName.id },
-      data: byName.externalId ? { name } : { name, externalId },
+      data: {
+        name,
+        ...(byName.externalId ? {} : { externalId }),
+        ...mopClassMetrics(cls, byName),
+      },
     });
     return byName.id;
   }
@@ -298,6 +322,7 @@ export async function upsertMeosClass(
       eventId,
       externalId,
       name,
+      ...mopClassMetrics(cls),
     },
     select: { id: true },
   });

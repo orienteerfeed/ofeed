@@ -24,6 +24,10 @@ export interface MopClass {
   name: string;
   ord?: number;
   radioCodes: number[][];
+  /** Course length in metres; MeOS omits it when unknown. */
+  length?: number;
+  /** Course climb in metres; MeOS omits it when zero or unknown. */
+  climb?: number;
   delete: boolean;
 }
 
@@ -165,6 +169,8 @@ export function meosTimeToDateTime(
   );
 }
 
+const MAX_COURSE_METRES = 1_000_000;
+
 function attr(el: Element, name: string): string | undefined {
   const v = el.getAttribute(name);
   return v !== null && v !== '' ? v : undefined;
@@ -182,6 +188,12 @@ function positiveIntAttr(el: Element, name: string): number | undefined {
 
   const parsed = Number(v);
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : undefined;
+}
+
+/** An absurd value would otherwise overflow the column and fail the whole upload. */
+function metresAttr(el: Element, name: string): number | undefined {
+  const value = positiveIntAttr(el, name);
+  return value !== undefined && value <= MAX_COURSE_METRES ? value : undefined;
 }
 
 function isDeleteEl(el: Element): boolean {
@@ -218,6 +230,8 @@ function parseClass(el: Element): MopClass {
     name,
     ord: ordStr !== undefined ? parseInt(ordStr, 10) : undefined,
     radioCodes,
+    length: metresAttr(el, 'len'),
+    climb: metresAttr(el, 'climb'),
     delete: isDeleteEl(el),
   };
 }

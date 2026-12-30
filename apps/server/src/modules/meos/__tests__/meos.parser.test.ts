@@ -86,6 +86,17 @@ describe('parseMopDocument', () => {
     });
   });
 
+  it.each([
+    ['len="2900" climb="120"', 2900, 120],
+    ['', undefined, undefined],
+    ['len="0" climb="-5"', undefined, undefined],
+    ['len="99999999999" climb="12m"', undefined, undefined],
+  ])('reads course length and climb of a class from "%s"', (attributes, length, climb) => {
+    const doc = parseMopDocument(makeDiff(`<cls id="5" ${attributes}>H21</cls>`));
+    expect(doc!.classes[0].length).toBe(length);
+    expect(doc!.classes[0].climb).toBe(climb);
+  });
+
   it('parses competitor with base and radio splits', () => {
     const xml = makeDiff(
       `<cmp id="101" card="1234567">` +
