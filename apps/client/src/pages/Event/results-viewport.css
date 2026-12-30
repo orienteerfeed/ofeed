@@ -139,10 +139,6 @@
     --split-data-width: 88px;
   }
 
-  .results-viewport-splits table[data-show-clubs='true'] {
-    --split-name-width: 192px;
-  }
-
   .results-viewport:not(.results-viewport-splits) table {
     --result-font-size: clamp(0.75rem, 3.2cqi, 0.8125rem);
     --result-cell-padding: clamp(0.125rem, 0.7cqi, 0.25rem);

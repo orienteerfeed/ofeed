@@ -370,7 +370,7 @@ describe('SplitTable', () => {
     ).toHaveAttribute('aria-sort', 'ascending');
   });
 
-  it('sorts by every column, resets the sort and toggles clubs', () => {
+  it('sorts by every column and resets the sort', () => {
     render(<SplitTable competitors={field} />);
     const table = screen.getByRole('table');
     for (const name of [
@@ -387,12 +387,6 @@ describe('SplitTable', () => {
     fireEvent.click(
       screen.getByRole('button', { name: 'Pages.Event.Splits.ResetSort' })
     );
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Pages.Event.Splits.ShowClubs' })
-    );
-    expect(
-      screen.getByRole('button', { name: 'Pages.Event.Splits.ShowClubs' })
-    ).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('shows the error state', () => {

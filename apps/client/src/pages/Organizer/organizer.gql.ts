@@ -582,3 +582,21 @@ export const SET_EVENT_DATA_SOURCE = gql`
 export interface SetEventDataSourceData {
   setEventDataSource: EventDataSourceSettings;
 }
+
+export const ORGANIZER_COUNTRIES = gql`
+  query OrganizerCountries {
+    countries {
+      countryCode
+      countryName
+    }
+  }
+`;
+
+export const ORGANIZER_CURRENCIES = gql`
+  query OrganizerCurrencies {
+    currencies {
+      iso4217Alpha3
+      name
+    }
+  }
+`;

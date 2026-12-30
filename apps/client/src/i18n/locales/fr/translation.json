@@ -1031,7 +1031,6 @@
           "Leg": "Tronçon",
           "LargestLoss": "Plus grand écart en pourcentage"
         },
-        "ShowClubs": "Afficher les clubs",
         "Competitor": "Concurrent",
         "TooltipCriticalDeviation": "Écart critique : +{{time}} ({{deviation}}σ)",
         "TooltipCumulativeTimeAt": "Temps cumulé au poste {{controlCode}}",
@@ -3588,9 +3587,9 @@
         "PostalCode": "Code postal",
         "AddressCountry": "Pays de l'adresse",
         "Country": "Pays",
-        "CountryHint": "Code à deux lettres, p. ex. CZ",
+        "NoCountry": "Non renseigné",
         "Currency": "Devise par défaut",
-        "CurrencyHint": "Code à trois lettres, p. ex. CZK",
+        "CurrenciesFailed": "Impossible de charger les devises. Veuillez recharger la page.",
         "Language": "Langue par défaut",
         "Languages": {
           "cs": "Tchèque",
