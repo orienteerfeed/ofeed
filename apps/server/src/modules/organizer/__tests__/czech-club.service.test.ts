@@ -2,11 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../access.service.js', () => ({
   requireUserId: vi.fn(() => 1),
-  requireOrganizationPermission: vi.fn(async () => ({ userId: 1 })),
+  requireOrganizationPermission: vi.fn(async () => ({ userId: 1, roles: [] })),
 }));
 
 vi.mock('../../../lib/logging.js', () => ({ logger: { warn: vi.fn() } }));
 
+import { requireOrganizationPermission } from '../access.service.js';
 import { fetchOrisClub, tryVerifyClub, verifyOrganizerClub } from '../czech-club.service.js';
 
 const auth = { isAuthenticated: true as const, type: 'jwt' as const, userId: 1 };
@@ -83,6 +84,19 @@ describe('czech club registry', () => {
     });
     await expect(verifyOrganizerClub(other as never, auth, 'o1')).rejects.toThrow(/linked ORIS/);
     expect(other.organizerOrganization.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('returns the caller roles with the verified organization', async () => {
+    const db = database();
+    db.organizerOrganization.findUniqueOrThrow.mockResolvedValue(organization);
+    vi.mocked(requireOrganizationPermission).mockResolvedValueOnce({
+      userId: 1,
+      organizationId: 'o1',
+      roles: ['OWNER'],
+    } as never);
+    await expect(verifyOrganizerClub(db as never, auth, 'o1')).resolves.toMatchObject({
+      myRoles: ['OWNER'],
+    });
   });
 
   it('allows one verified organization per club', async () => {

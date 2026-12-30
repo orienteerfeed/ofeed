@@ -263,5 +263,7 @@ export async function verifyOrganizerClub(
       'Verification needs a linked ORIS account registered in the club with this company ID.',
     );
   }
-  return grantClubVerification(db, access.userId, organization, abbr);
+  const verified = await grantClubVerification(db, access.userId, organization, abbr);
+  // Clients cache the response: a missing `myRoles` would blank the caller's roles.
+  return { ...verified, myRoles: [...access.roles] };
 }

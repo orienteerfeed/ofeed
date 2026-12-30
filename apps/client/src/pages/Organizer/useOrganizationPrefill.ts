@@ -94,37 +94,55 @@ export function useOrganizationPrefill(form: PrefillForm, enabled: boolean) {
     filledFor.current = '';
   };
 
+  /** Fills the fields still at their default with the user's own club. */
+  const applyClub = useCallback(
+    (record: OrganizationPrefill) => {
+      for (const [key, value] of Object.entries(clubValues(record))) {
+        const field = key as TextFields;
+        // Never replace what the user already typed.
+        if (
+          value &&
+          form.getFieldValue(field) === EMPTY_ORGANIZATION_FORM[field]
+        )
+          fill(field, value);
+      }
+      filledFor.current = record.companyId ?? '';
+      if (record.abbr) setStatus({ kind: 'club', abbr: record.abbr });
+    },
+    [fill, form]
+  );
+
+  const isClubForm = useCallback(
+    () => form.getFieldValue('kind') === EMPTY_ORGANIZATION_FORM.kind,
+    [form]
+  );
+
   useEffect(() => {
     if (!club || clubApplied.current) return;
     clubApplied.current = true;
     // The user is already describing somebody else: leave the form alone.
     const typed = form.getFieldValue('companyId').trim();
-    if (
-      (typed && typed !== club.companyId) ||
-      form.getFieldValue('kind') !== EMPTY_ORGANIZATION_FORM.kind
-    )
-      return;
-    for (const [key, value] of Object.entries(clubValues(club))) {
-      const field = key as TextFields;
-      // Never replace what the user already typed.
-      if (value && form.getFieldValue(field) === EMPTY_ORGANIZATION_FORM[field])
-        fill(field, value);
-    }
-    filledFor.current = club.companyId ?? '';
-    if (club.abbr) setStatus({ kind: 'club', abbr: club.abbr });
-  }, [club, fill, form]);
+    if ((typed && typed !== club.companyId) || !isClubForm()) return;
+    applyClub(club);
+  }, [applyClub, club, form, isClubForm]);
 
   const lookupCompany = async (value: string) => {
     const companyId = value.trim();
     latestCompanyId.current = companyId;
-    if (!enabled || !COMPANY_ID.test(companyId)) {
-      setStatus({ kind: 'idle' });
-      return;
-    }
+    // Any other value, even an empty or partial one, orphans the old record.
     if (filledFor.current && filledFor.current !== companyId) {
       // The typed IČO itself stays; everything describing the old one goes.
       filled.current.delete('companyId');
       revertFilled();
+    }
+    if (!enabled || !COMPANY_ID.test(companyId)) {
+      setStatus({ kind: 'idle' });
+      return;
+    }
+    // Back to the user's own club: restore it, including what ARES lacks.
+    if (club && club.companyId === companyId && isClubForm()) {
+      applyClub(club);
+      return;
     }
     setStatus({ kind: 'loading' });
     try {

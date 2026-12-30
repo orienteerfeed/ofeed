@@ -22,6 +22,7 @@ import {
   hashInvitationToken,
   removeOrganizerMember,
   setOrganizerMemberRoles,
+  updateOrganizerOrganization,
 } from '../organizer.service.js';
 import { setEventMemberRoles, transferEventOwnership } from '../event-staff.service.js';
 
@@ -160,6 +161,39 @@ describe('organizations', () => {
       companyId: '12345678',
     });
     expect(data.registryVerifiedAt).toBeInstanceOf(Date);
+  });
+
+  it('returns the caller roles from create, update and registry confirmation', async () => {
+    vi.mocked(requireOrganizationPermission).mockResolvedValue({
+      userId: 1,
+      organizationId: 'o1',
+      subject: subject(['ADMINISTRATOR']),
+      roles: ['ADMINISTRATOR'],
+    });
+    vi.mocked(fetchAresOrganizer).mockResolvedValue({
+      name: 'Klub OB',
+      street: 'Ulice 1',
+      city: 'Praha',
+      postalCode: '11000',
+      country: 'CZ',
+      companyId: '12345678',
+    });
+    await expect(
+      createOrganizerOrganization(db as never, auth, {
+        slug: 'ob-praha',
+        kind: 'ORIENTEERING_CLUB',
+        displayName: 'OB Praha',
+      }),
+    ).resolves.toMatchObject({ myRoles: ['OWNER'] });
+    await expect(
+      updateOrganizerOrganization(db as never, auth, {
+        organizationId: 'o1',
+        displayName: 'OB Praha',
+      }),
+    ).resolves.toMatchObject({ myRoles: ['ADMINISTRATOR'] });
+    await expect(
+      confirmOrganizationRegistry(db as never, auth, 'o1', '12345678'),
+    ).resolves.toMatchObject({ myRoles: ['ADMINISTRATOR'] });
   });
 
   it('validates IBANs and never stores invalid accounts', async () => {

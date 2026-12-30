@@ -229,6 +229,21 @@ describe('OrganizationForm prefill', () => {
       expect(input(field)).toHaveValue('');
   });
 
+  it('drops prefilled values once the company ID is cleared or partial', async () => {
+    renderCreate([myClub]);
+    await waitFor(() => expect(input('Slug')).toHaveValue('chc'));
+    for (const value of ['1503023', '']) {
+      fireEvent.change(input('CompanyId'), { target: { value } });
+      expect(input('CompanyId')).toHaveValue(value);
+      for (const field of ['Slug', 'DisplayName', 'LegalName', 'City'])
+        expect(input(field)).toHaveValue('');
+    }
+    // Typing the own club's ID again brings the whole club record back.
+    fireEvent.change(input('CompanyId'), { target: { value: '15030237' } });
+    expect(input('Slug')).toHaveValue('chc');
+    expect(input('LegalName')).toHaveValue('K.O.B. Choceň, z.s.');
+  });
+
   it('ignores a late club answer once another company is typed', async () => {
     renderCreate([myClub, unknown]);
     fireEvent.change(input('CompanyId'), { target: { value: '99999999' } });

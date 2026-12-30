@@ -96,7 +96,8 @@ export async function createOrganizerOrganization(
     return organization;
   });
   // Outside the transaction: a registry outage must not block creation.
-  return (await tryVerifyClub(db, userId, created)) ?? created;
+  const organization = (await tryVerifyClub(db, userId, created)) ?? created;
+  return { ...organization, myRoles: ['OWNER' as const] };
 }
 
 export async function listMyOrganizerOrganizations(db: AppPrismaClient, auth: AuthzAuthContext) {
@@ -142,7 +143,7 @@ export async function updateOrganizerOrganization(
   );
   const { organizationId, registeredAddress, billingAddress, ...fields } = data;
   const changed = Object.keys(data).filter((key) => key !== 'organizationId');
-  return db.$transaction(async (tx) => {
+  const updated = await db.$transaction(async (tx) => {
     const touchesRegistryFields = ['legalName', 'companyId', 'taxId', 'registeredAddress'].some(
       (key) => changed.includes(key),
     );
@@ -179,6 +180,7 @@ export async function updateOrganizerOrganization(
     });
     return organization;
   });
+  return { ...updated, myRoles: [...access.roles] };
 }
 
 /** Returns the ARES record for preview only; nothing is stored. */
@@ -210,7 +212,7 @@ export async function confirmOrganizationRegistry(
   );
   const record = await fetchAresOrganizer(companyId.trim());
   if (!record) throw new ValidationError('The company ID was not found in ARES.');
-  return db.$transaction(async (tx) => {
+  const confirmed = await db.$transaction(async (tx) => {
     const current = await tx.organizerOrganization.findUniqueOrThrow({
       where: { id: organizationId },
       select: { companyId: true },
@@ -246,6 +248,7 @@ export async function confirmOrganizationRegistry(
     });
     return organization;
   });
+  return { ...confirmed, myRoles: [...access.roles] };
 }
 
 export async function listOrganizerMembers(
