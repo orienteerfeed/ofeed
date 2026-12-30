@@ -46,7 +46,7 @@ const AUTHORS = [
   { key: 'LukasKettner', name: 'Lukáš Kettner', github: 'lukaskett' },
 ] as const;
 
-const OTHER_CONTRIBUTORS = ['David Duran', 'Jiri Rydel'];
+const OTHER_CONTRIBUTORS = ['David Duran', 'Jiri Rydel', 'Jan Sháněl'];
 
 const initials = (name: string) =>
   name
