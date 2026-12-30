@@ -121,7 +121,7 @@ const event = (overrides: Partial<Event> = {}): Event =>
     country: { countryCode: 'CZ' },
     statusSummary: { primary: 'LIVE' },
     classes: [
-      { id: 1, name: 'H21E', length: 3200, controls: 18 },
+      { id: 1, name: 'H21E', length: 3200, climb: 120, controls: 18 },
       { id: 2, name: 'D21E' },
     ],
     ...overrides,
@@ -280,7 +280,7 @@ describe('EventResultsView category results', () => {
     // Class header facts, freshness and print.
     expect(screen.getByRole('heading', { name: 'H21E' })).toBeInTheDocument();
     expect(document.querySelector('[data-results-header]')).toHaveTextContent(
-      '3.2 km · Pages.Event.Results.ControlsCount:18 · Pages.Event.Results.RunnersCount:6'
+      '3.2 km · 120 m · Pages.Event.Results.ControlsCount:18 · Pages.Event.Results.RunnersCount:6'
     );
     expect(document.querySelector('[data-freshness="live"]')).not.toBeNull();
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
