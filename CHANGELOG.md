@@ -285,6 +285,9 @@ and this project adheres to
 
 ### Changed
 
+- Splits table: on mobile the club is always shown in small text under the
+  competitor name, without widening the column. The "Show clubs" button is
+  removed.
 - `Event.authorId` becomes the Prisma field `createdById` (historical creator,
   never used for authorization) on the unchanged database column `authorId`, so
   the migration needs no column rename during rollout. GraphQL `Event.authorId`
@@ -394,9 +397,13 @@ and this project adheres to
 - Open competitor favorites from the event actions after the first selection.
   Tap a competitor's name on mobile to manage favorites without widening the
   results table. Refs #293.
+- Organizer organization settings: countries and currencies are picked from
+  code lists instead of typed as codes.
 
 ### Fixed
 
+- Entry order list shows the promo discount percentage and amount under the
+  order total, so a reduced or zero total is explained.
 - Mobile menu offers Admin zone (administrators), issue reporting and log out;
   they were unreachable below the `md` breakpoint.
 - About 870 French client translations from Weblate, mainly for administration,
@@ -484,6 +491,8 @@ and this project adheres to
 
 - Remove license selection from public entries and resolve the competitor's
   license server-side from the matching cached federation registration.
+- Radio punches of competitors with a closed result (`OK`, `DidNotFinish` and
+  others) are forwarded to MeOS over MIP again. Their results do not change.
 
 ### Added
 

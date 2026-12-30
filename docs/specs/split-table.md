@@ -26,7 +26,7 @@ No GitHub issue is linked yet.
 - AC-05: Every column except the competitor is sortable from its header; the
   active column shows its direction and sets `aria-sort`. A slim toolbar with
   the sort summary and "Reset sort" appears only when the sort is not the
-  default (rank ascending). On mobile the toolbar also holds "Show clubs".
+  default (rank ascending).
 - AC-06: With few controls the table fills the container width (control
   columns share the extra space); with many it scrolls horizontally with rank
   and competitor pinned.
@@ -39,6 +39,10 @@ No GitHub issue is linked yet.
   (at any position, so forked courses work), on a cumulative time only with
   the same controls from the start, on the finish leg only from the same last
   control; finish times are always compared.
+
+- AC-08: The club is always shown under the competitor name, on mobile in
+  very small muted text. Long club names are truncated; the competitor column
+  keeps its width. The mobile name popover shows the full club.
 
 ## Edge cases
 
@@ -54,6 +58,6 @@ No GitHub issue is linked yet.
   finish-leg and finish matching, favourite loss/lead ordering, signs.
 - Vitest `tests/pages/Event/splits-views.test.tsx`: highlight data states,
   finish-leg rank and finish time, favourites in the tooltip, full-width table style, reset sort visibility and
-  `aria-sort`, sorting every column, club toggle.
+  `aria-sort`, sorting every column.
 - Playwright `e2e/results.spec.ts`: mobile splits table headers and fastest
   leg marker.

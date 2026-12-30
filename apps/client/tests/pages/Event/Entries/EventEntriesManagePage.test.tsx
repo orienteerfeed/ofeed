@@ -9,6 +9,7 @@ import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
+  translate: vi.fn(),
   statusUpdate: vi.fn(),
   paidUpdate: vi.fn(),
   processOrder: vi.fn(),
@@ -40,10 +41,14 @@ vi.mock('@tanstack/react-router', () => ({
 }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, options?: unknown) =>
-      typeof options === 'object' && options !== null && 'status' in options
+    t: (key: string, options?: unknown) => {
+      state.translate(key, options);
+      return typeof options === 'object' &&
+        options !== null &&
+        'status' in options
         ? `${key}:${String((options as { status: unknown }).status)}`
-        : key,
+        : key;
+    },
     i18n: { language: 'en' },
   }),
 }));
@@ -221,6 +226,29 @@ describe('EventEntriesManagePage', () => {
     expect(
       screen.getAllByText('Pages.Event.EntriesManage.Paid.No').length
     ).toBeGreaterThan(0);
+  });
+
+  it('shows the promo discount of an order without the code', () => {
+    state.entries = [
+      order('1', 'RECEIVED', {
+        totalAmount: 0,
+        promoCode: 'SECRET100',
+        promoPercent: 100,
+        promoDiscountAmount: 200,
+      }),
+      order('2', 'RECEIVED', {
+        promoCode: 'UNUSED',
+        promoPercent: 100,
+        promoDiscountAmount: 0,
+      }),
+    ];
+    render(<EventEntriesManagePage />);
+    expect(screen.getAllByText('PromoCodes.Applied')).toHaveLength(1);
+    expect(screen.queryByText(/SECRET100/)).not.toBeInTheDocument();
+    expect(state.translate).toHaveBeenCalledWith('PromoCodes.Applied', {
+      percent: '100',
+      amount: expect.stringContaining('200'),
+    });
   });
 
   it('filters by search query and status visibility', () => {

@@ -266,6 +266,28 @@ describe.skipIf(!settings.url)('punch ingestion on disposable MariaDB', () => {
     });
   });
 
+  it('logs a radio punch for a closed result once, without applying it', async () => {
+    await client.competitor.update({
+      where: { id: competitorId },
+      data: { status: 'OK', finishTime: at(300), time: 300 },
+    });
+    const entries = () => client.protocol.count({ where: { eventId, type: 'punch_store' } });
+
+    await ingestPunches(client, auth, eventId, batch(47, 60));
+    expect(await competitor()).toMatchObject({ status: 'OK', time: 300, splits: [] });
+    expect(await entries()).toBe(1);
+
+    // Another punch of the card reconciles the first one again.
+    await ingestPunches(client, auth, eventId, batch(48, 90));
+    expect(await entries()).toBe(2);
+
+    // Reopening the result applies both punches without logging them a second time.
+    await client.competitor.update({ where: { id: competitorId }, data: { status: 'Active' } });
+    await ingestPunches(client, auth, eventId, batch(49, 120));
+    expect((await competitor()).splits).toHaveLength(3);
+    expect(await entries()).toBe(3);
+  });
+
   it('evaluates a readout finish like a web readout: a free start needs the start punch', async () => {
     await ingestPunches(client, auth, eventId, batch(-1, 120, 'READOUT'));
     expect(await competitor()).toMatchObject({ status: 'MissingPunch', finishTime: at(120) });

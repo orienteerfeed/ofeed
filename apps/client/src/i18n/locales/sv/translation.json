@@ -1999,7 +1999,6 @@
           "Leg": "Sträcka",
           "LargestLoss": "Största procentuella tidstapp"
         },
-        "ShowClubs": "Visa klubbar",
         "ChartTitle": "Tävlingens utveckling (tapp mot ledaren)",
         "ChartTitleFastest": "Tävlingens utveckling (tapp mot bästa tid)",
         "CompareTo": "Jämför med",
@@ -3587,9 +3586,9 @@
         "PostalCode": "Postnummer",
         "AddressCountry": "Adressens land",
         "Country": "Land",
-        "CountryHint": "Tvåbokstavskod, t.ex. CZ",
+        "NoCountry": "Ej angivet",
         "Currency": "Standardvaluta",
-        "CurrencyHint": "Trebokstavskod, t.ex. CZK",
+        "CurrenciesFailed": "Det gick inte att läsa in valutorna. Ladda om sidan.",
         "Language": "Standardspråk",
         "Languages": {
           "cs": "Tjeckiska",
@@ -4730,6 +4729,7 @@
     "Deadline": "Om betalningen inte har kommit in senast {{date}} avbokas anmälan automatiskt."
   },
   "PromoCodes": {
+    "Applied": "Kampanjrabatt {{percent}} %: −{{amount}}",
     "Title": "Kampanjkoder",
     "Description": "Skapa en procentrabatt för detta evenemang. Koder kan användas flera gånger tills de återkallas.",
     "Code": "Kampanjkod",

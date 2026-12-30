@@ -2015,7 +2015,6 @@
         "LegendSignificantDeviation": "Significant deviation (>1.5σ)",
         "LoadingChart": "Loading split chart",
         "LoadingTimes": "Loading split times",
-        "ShowClubs": "Show clubs",
         "ResetSort": "Reset sort",
         "Runners": "Runners",
         "RunnersCount_one": "{{count}} runner",
@@ -3587,9 +3586,9 @@
         "PostalCode": "Postal code",
         "AddressCountry": "Address country",
         "Country": "Country",
-        "CountryHint": "Two-letter code, e.g. CZ",
+        "NoCountry": "Not specified",
         "Currency": "Default currency",
-        "CurrencyHint": "Three-letter code, e.g. CZK",
+        "CurrenciesFailed": "Unable to load currencies. Please reload the page.",
         "Language": "Default language",
         "Languages": {
           "cs": "Czech",
@@ -4729,6 +4728,7 @@
     "Deadline": "If payment is not received by {{date}}, this order will be automatically cancelled."
   },
   "PromoCodes": {
+    "Applied": "Promo discount {{percent}}%: −{{amount}}",
     "Title": "Promo codes",
     "Description": "Create a percentage discount for this event. Codes can be reused until revoked.",
     "Code": "Promo code",

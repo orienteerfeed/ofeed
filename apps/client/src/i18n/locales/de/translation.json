@@ -1519,7 +1519,6 @@
         "LegendSignificantDeviation": "Erhebliche Abweichung (>1.5σ)",
         "LoadingChart": "Zwischenzeiten-Diagramm wird geladen",
         "LoadingTimes": "Zwischenzeiten werden geladen",
-        "ShowClubs": "Vereine anzeigen",
         "ResetSort": "Sortierung zurücksetzen",
         "Runners": "Läufer",
         "RunnersCount_one": "{{count}} Läufer",
@@ -3437,9 +3436,9 @@
         "PostalCode": "Postleitzahl",
         "AddressCountry": "Land der Adresse",
         "Country": "Land",
-        "CountryHint": "Zweistelliger Code, z. B. CZ",
+        "NoCountry": "Nicht angegeben",
         "Currency": "Standardwährung",
-        "CurrencyHint": "Dreistelliger Code, z. B. CZK",
+        "CurrenciesFailed": "Währungen konnten nicht geladen werden. Bitte laden Sie die Seite neu.",
         "Language": "Standardsprache",
         "Languages": {
           "cs": "Tschechisch",
@@ -4503,6 +4502,7 @@
     "Deadline": "Geht die Zahlung nicht bis {{date}} ein, wird diese Anmeldung automatisch storniert."
   },
   "PromoCodes": {
+    "Applied": "Promo-Rabatt {{percent}} %: −{{amount}}",
     "Title": "Promocodes",
     "Description": "Erstellen Sie einen prozentualen Rabatt für diese Veranstaltung. Codes sind bis zum Widerruf wiederverwendbar.",
     "Code": "Promocode",

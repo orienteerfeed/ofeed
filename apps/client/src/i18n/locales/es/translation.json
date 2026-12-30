@@ -2015,7 +2015,6 @@
         "LegendSignificantDeviation": "Desviación significativa (>1.5σ)",
         "LoadingChart": "Cargando gráfico de parciales",
         "LoadingTimes": "Cargando parciales",
-        "ShowClubs": "Mostrar clubes",
         "ResetSort": "Restablecer orden",
         "Runners": "Corredores",
         "RunnersCount_one": "{{count}} corredor",
@@ -3588,9 +3587,9 @@
         "PostalCode": "Código postal",
         "AddressCountry": "País de la dirección",
         "Country": "País",
-        "CountryHint": "Código de dos letras, p. ej. CZ",
+        "NoCountry": "Sin especificar",
         "Currency": "Moneda predeterminada",
-        "CurrencyHint": "Código de tres letras, p. ej. CZK",
+        "CurrenciesFailed": "No se pudieron cargar las monedas. Vuelve a cargar la página.",
         "Language": "Idioma predeterminado",
         "Languages": {
           "cs": "Checo",
@@ -4729,6 +4728,7 @@
     "Deadline": "Si no se recibe el pago antes del {{date}}, esta inscripción se cancelará automáticamente."
   },
   "PromoCodes": {
+    "Applied": "Descuento promocional {{percent}} %: −{{amount}}",
     "Title": "Códigos promocionales",
     "Description": "Crea un descuento porcentual para este evento. Los códigos se pueden reutilizar hasta su revocación.",
     "Code": "Código promocional",

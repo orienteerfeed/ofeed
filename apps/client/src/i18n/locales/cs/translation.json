@@ -2019,7 +2019,6 @@
         "LegendSignificantDeviation": "Zvýšená odchylka (>1.5σ)",
         "LoadingChart": "Načítám graf mezičasů",
         "LoadingTimes": "Načítám mezičasy",
-        "ShowClubs": "Zobrazit oddíly",
         "ResetSort": "Resetovat řazení",
         "Runners": "Závodníci",
         "RunnersCount_one": "{{count}} závodník",
@@ -3594,9 +3593,9 @@
         "PostalCode": "PSČ",
         "AddressCountry": "Stát sídla",
         "Country": "Stát",
-        "CountryHint": "Dvoupísmenný kód, např. CZ",
+        "NoCountry": "Neuvedeno",
         "Currency": "Výchozí měna",
-        "CurrencyHint": "Třípísmenný kód, např. CZK",
+        "CurrenciesFailed": "Číselník měn se nepodařilo načíst. Obnovte stránku.",
         "Language": "Výchozí jazyk",
         "Languages": {
           "cs": "Čeština",
@@ -4736,6 +4735,7 @@
     "Deadline": "Pokud nebude platba připsána do {{date}}, přihláška bude automaticky stornována."
   },
   "PromoCodes": {
+    "Applied": "Promo sleva {{percent}} %: −{{amount}}",
     "Title": "Promo kódy",
     "Description": "Vytvořte procentuální slevu pro tuto akci. Kód lze opakovaně používat až do revokace.",
     "Code": "Promo kód",

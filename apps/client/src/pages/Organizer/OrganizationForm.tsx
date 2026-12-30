@@ -21,6 +21,8 @@ import {
   type OrganizationFormField,
   type OrganizationFormValues,
 } from './organization-form';
+import { OrganizationCountrySelect } from './OrganizationCountrySelect';
+import { OrganizationCurrencySelect } from './OrganizationCurrencySelect';
 import type { OrganizerOrganizationInput } from './organizer.gql';
 import { ApiErrorAlert } from './OrganizerParts';
 import { useOrganizerLabels } from './useOrganizerLabels';
@@ -153,6 +155,26 @@ export function OrganizationForm({
     </form.Field>
   );
 
+  const country = (
+    name: 'countryCode' | 'addressCountryCode',
+    label: string,
+    optional = false
+  ) => (
+    <form.Field name={name}>
+      {field => (
+        <OrganizationCountrySelect
+          id={`organization-${name}`}
+          label={label}
+          value={field.state.value}
+          optional={optional}
+          disabled={readOnly}
+          error={field.state.meta.errors.filter(Boolean).join(', ')}
+          onValueChange={value => field.handleChange(value)}
+        />
+      )}
+    </form.Field>
+  );
+
   return (
     <form
       noValidate
@@ -237,21 +259,29 @@ export function OrganizationForm({
         {text('postalCode', t('Pages.Organizer.Form.PostalCode'), {
           autoComplete: 'postal-code',
         })}
-        {text('addressCountryCode', t('Pages.Organizer.Form.AddressCountry'), {
-          hint: t('Pages.Organizer.Form.CountryHint'),
-        })}
+        {country(
+          'addressCountryCode',
+          t('Pages.Organizer.Form.AddressCountry')
+        )}
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-3" disabled={readOnly}>
         <legend className="mb-2 text-base font-semibold">
           {t('Pages.Organizer.Form.Defaults')}
         </legend>
-        {text('countryCode', t('Pages.Organizer.Form.Country'), {
-          hint: t('Pages.Organizer.Form.CountryHint'),
-        })}
-        {text('defaultCurrency', t('Pages.Organizer.Form.Currency'), {
-          hint: t('Pages.Organizer.Form.CurrencyHint'),
-        })}
+        {country('countryCode', t('Pages.Organizer.Form.Country'), true)}
+        <form.Field name="defaultCurrency">
+          {field => (
+            <OrganizationCurrencySelect
+              id="organization-defaultCurrency"
+              label={t('Pages.Organizer.Form.Currency')}
+              value={field.state.value}
+              disabled={readOnly}
+              error={field.state.meta.errors.filter(Boolean).join(', ')}
+              onValueChange={value => field.handleChange(value)}
+            />
+          )}
+        </form.Field>
         <form.Field name="defaultLanguage">
           {field => (
             <div className="space-y-1.5">
