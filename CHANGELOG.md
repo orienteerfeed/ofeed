@@ -483,6 +483,8 @@ and this project adheres to
 
 - Remove license selection from public entries and resolve the competitor's
   license server-side from the matching cached federation registration.
+- Radio punches of competitors with a closed result (`OK`, `DidNotFinish` and
+  others) are forwarded to MeOS over MIP again. Their results do not change.
 
 ### Added
 

@@ -1,7 +1,7 @@
 import { sessionWhere, assertRadioFence, type RadioScope } from '../yaroc/yaroc.session.js';
 import type { AppPrismaClient } from '../../db/prisma-client.js';
 import type { Punch, PunchReceipt, ResultStatus } from '../../generated/prisma/client.js';
-import { resolveEffectiveStartMode } from '@repo/shared';
+import { parsePunchStorePayload, resolveEffectiveStartMode } from '@repo/shared';
 import { AuthzError, requireEventOwnerOrAdmin, type AuthzAuthContext } from '../../utils/authz.js';
 import { requiresStartSlot } from '../class/class.capacity.js';
 import { controlCodeOf, loadControlAliases, type ControlAliases } from '../course/control-codes.js';
@@ -55,6 +55,48 @@ function earliest(punches: Observation[], code: number, start?: Date | null) {
   return candidates[0];
 }
 
+/**
+ * The `punch_store` entry is what the changes report shows and what MeOS MIP forwards. It is
+ * written once per punch: when the punch is applied, or when a radio punch arrives for a closed
+ * result and is therefore never applied.
+ */
+async function logPunches(
+  tx: PunchTx,
+  eventId: string,
+  competitorId: number,
+  punches: Observation[],
+): Promise<void> {
+  if (punches.length === 0) return;
+  const entries = await tx.protocol.findMany({
+    where: { eventId, competitorId, type: 'punch_store' },
+    select: { newValue: true },
+  });
+  const logged = new Set(entries.map((entry) => parsePunchStorePayload(entry.newValue)?.punchId));
+  for (const punch of punches) {
+    if (logged.has(punch.id)) continue;
+    const receipt = preferredReceipt(punch);
+    await createCompetitorProtocolEntries(tx, {
+      eventId,
+      competitorId,
+      authorId: receipt.authorId,
+      origin: receipt.source === 'SRR' ? 'IT' : 'FINISH',
+      changes: [
+        {
+          type: 'punch_store',
+          previousValue: null,
+          newValue: JSON.stringify({
+            punchId: punch.id,
+            card: punch.card,
+            controlCode: punch.controlCode,
+            punchTime: punch.punchTime.toISOString(),
+            source: receipt.source,
+          }),
+        },
+      ],
+    });
+  }
+}
+
 async function projectCompetitor(
   tx: PunchTx,
   eventId: string,
@@ -75,6 +117,13 @@ async function projectCompetitor(
   const punches = SRR_APPLICABLE_STATUSES.has(competitor.status)
     ? observations
     : observations.filter((punch) => preferredReceipt(punch).source === 'READOUT');
+  // Ignored for the result, but timing software still has to hear about them.
+  await logPunches(
+    tx,
+    eventId,
+    competitorId,
+    observations.filter((punch) => !punches.includes(punch) && punch.appliedSource === null),
+  );
   if (punches.length === 0) return;
   const startPunch = earliest(punches, 0);
   const startTime = startPunch?.punchTime ?? competitor.startTime;
@@ -143,27 +192,7 @@ async function projectCompetitor(
     }
     if (punch.appliedSource !== receipt.source) {
       await tx.punch.update({ where: { id: punch.id }, data: { appliedSource: receipt.source } });
-      if (punch.appliedSource === null) {
-        await createCompetitorProtocolEntries(tx, {
-          eventId,
-          competitorId,
-          authorId: receipt.authorId,
-          origin: receipt.source === 'SRR' ? 'IT' : 'FINISH',
-          changes: [
-            {
-              type: 'punch_store',
-              previousValue: null,
-              newValue: JSON.stringify({
-                punchId: punch.id,
-                card: punch.card,
-                controlCode: punch.controlCode,
-                punchTime: punch.punchTime.toISOString(),
-                source: receipt.source,
-              }),
-            },
-          ],
-        });
-      }
+      if (punch.appliedSource === null) await logPunches(tx, eventId, competitorId, [punch]);
       changed = true;
     }
   }
@@ -196,7 +225,7 @@ async function projectCompetitor(
   // Attribute each field to the observation responsible for it.
   for (const change of fieldChanges) {
     const observation =
-      change.type === 'start_time_change' ? startPunch : finishPunch ?? startPunch;
+      change.type === 'start_time_change' ? startPunch : (finishPunch ?? startPunch);
     const receipt = preferredReceipt(observation ?? punches[0]);
     await createCompetitorProtocolEntries(tx, {
       eventId,
