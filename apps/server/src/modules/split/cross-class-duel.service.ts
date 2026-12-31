@@ -17,6 +17,7 @@ import {
   resolveRun,
   type CoursePathControl,
 } from '../analytics/cross-class.js';
+import { findLinkedRegistration } from '../analytics/linked-registration.js';
 import { loadControlAliases } from '../course/control-codes.js';
 import { getAuthenticatedJwtUserId } from '../user/user.service.js';
 import {
@@ -26,7 +27,6 @@ import {
   type EventVisibility,
   type VisibilityOptions,
 } from '../visibility/event-visibility.policy.js';
-import { findOwnOrisRegistration } from './split.service.js';
 
 const MAX_CANDIDATES = 5000;
 const CROSS_CLASS_MAX_OWN_ENTRIES = 10;
@@ -299,7 +299,15 @@ export async function findMyCrossClassCompetitorIds(
   const { eventId } = parsed.data;
   const userId = getAuthenticatedJwtUserId(auth);
   const visibility = await requireResults(db, auth, eventId, options);
-  const registration = await findOwnOrisRegistration(db, userId, { id: eventId });
+  const identity = await findLinkedRegistration(db, userId);
+  if (!identity) return [];
+  // ORIS registrations say nothing about events imported from another source.
+  const event = await db.event.findFirst({
+    where: { id: eventId, OR: [{ externalSource: null }, { externalSource: 'ORIS' }] },
+    select: { date: true },
+  });
+  if (!event) return [];
+  const registration = await identity.inYear(event.date.getUTCFullYear());
   if (!registration) return [];
 
   const matches = await db.competitor.findMany({

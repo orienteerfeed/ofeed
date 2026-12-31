@@ -16,6 +16,8 @@ describe('Pothos GraphQL schema', () => {
     expect(sorted(Object.keys(schema.getQueryType()?.getFields() ?? {}))).toEqual(
       sorted([
         '_empty',
+        'raceReport',
+        'myRaceCompetitorId',
         'eventStaff',
         'eventDataSourceSettings',
         'eventIntegrations',

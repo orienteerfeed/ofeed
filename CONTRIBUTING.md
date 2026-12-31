@@ -7,6 +7,9 @@ before making a change.
 Please note we have a code of conduct, please follow it in all your interactions
 with the project. See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 
+Security vulnerabilities must be reported privately using the process in
+[SECURITY.md](SECURITY.md), not through public issues or pull requests.
+
 ## Contributor License Agreement (CLA)
 
 This repository is published under `GPL-3.0`.
@@ -93,12 +96,12 @@ git commit -m "chore(server): update aws sdk dependencies"
 
 ## Release Requests
 
-Stable releases run after green CI on `main`. Use Conventional Commits:
-`fix` for patch, `feat` for minor, and `!` or `BREAKING CHANGE` for major.
-Use `release:patch`, `release:minor` or `release:major` as a fallback on a
-PR whose changes should ship but whose commit type does not imply a release.
-Keep notable user-facing changes under `[Unreleased]` in `CHANGELOG.md`.
-See [release workflow](README.md#automated-versioning-and-github-releases).
+Stable releases run after green CI on `main`. Use Conventional Commits: `fix`
+for patch, `feat` for minor, and `!` or `BREAKING CHANGE` for major. Use
+`release:patch`, `release:minor` or `release:major` as a fallback on a PR whose
+changes should ship but whose commit type does not imply a release. Keep notable
+user-facing changes under `[Unreleased]` in `CHANGELOG.md`. See
+[release workflow](README.md#automated-versioning-and-github-releases).
 
 ## Code of Conduct
 

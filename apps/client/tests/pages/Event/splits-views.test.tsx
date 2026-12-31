@@ -74,6 +74,7 @@ vi.mock('@apollo/client/react', () => ({
 vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => mocks.navigate,
   useSearch: () => mocks.search,
+  Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
 }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

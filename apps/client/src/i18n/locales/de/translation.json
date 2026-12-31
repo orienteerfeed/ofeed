@@ -2765,6 +2765,81 @@
             "Waiting": "Wartet auf Daten"
           }
         }
+      },
+      "PerformanceReport": {
+        "Title": "Laufanalyse",
+        "MyPerformance": "Mein Lauf",
+        "YourResult": "Dein Ergebnis",
+        "BackToResults": "Zurück zu den Ergebnissen",
+        "Loading": "Laufanalyse wird geladen…",
+        "ErrorTitle": "Die Laufanalyse konnte nicht geladen werden",
+        "Retry": "Erneut versuchen",
+        "NotFoundTitle": "Laufanalyse nicht verfügbar",
+        "NotFound": "Diese Laufanalyse existiert nicht oder die Ergebnisse sind nicht veröffentlicht.",
+        "UnavailableTitle": "Analyse nicht verfügbar",
+        "FinishTime": "Zielzeit",
+        "FinalPosition": "Platz",
+        "TotalLoss": "Geschätzter Zeitverlust",
+        "AdjustedTime": "Geschätzte Zeit ohne Verluste",
+        "Estimate": "Schätzung",
+        "Insights": "Erkenntnisse",
+        "LossAnalysis": "Geschätzter Zeitverlust je Abschnitt",
+        "LossChartLabel": "Balkendiagramm des geschätzten Zeitverlusts je Abschnitt. Dieselben Werte stehen in der Abschnittstabelle.",
+        "LargestLosses": "Größte geschätzte Verluste",
+        "EstimatedLoss": "Geschätzter Verlust",
+        "StrongestLegs": "Stärkste Abschnitte",
+        "NoStrongestLegs": "Kein Abschnitt hebt sich vom üblichen Tempo ab, oder es fehlen vergleichbare Daten.",
+        "FasterThanPace": "{{percent}} % schneller als üblich",
+        "Progression": "Platzierung im Rennverlauf",
+        "ProgressionChartLabel": "Liniendiagramm der Platzierung nach jedem Posten. Dieselben Werte stehen in der Abschnittstabelle.",
+        "NoProgression": "Nicht genügend vergleichbare Daten für Platzierungen.",
+        "Position": "Platz",
+        "LegAnalysis": "Abschnittsanalyse",
+        "Leg": "Abschnitt",
+        "Controls": "Posten",
+        "LegTime": "Abschnittszeit",
+        "LegRank": "Abschnittsrang",
+        "BestTime": "Bestzeit",
+        "CumulativeTime": "Gesamtzeit",
+        "ReferenceSample": "Verglichene Läufer",
+        "LargeLossBadge": "Großer Verlust",
+        "StrongBadge": "Stark",
+        "MetricReason": {
+          "INCOMPLETE_SPLITS": "Einige Zwischenzeiten fehlen.",
+          "INSUFFICIENT_SAMPLE": "Zu wenige vergleichbare Läufer.",
+          "NOT_CLASSIFIED": "Nur für gewertete Läufer.",
+          "FORKED_COURSE": "Gegabelte Bahn: Platzierungen an den Posten sind nicht vergleichbar."
+        },
+        "Reason": {
+          "UNSUPPORTED_RELAY": "Die Laufanalyse unterstützt Staffeln und Teamwettbewerbe noch nicht.",
+          "UNSUPPORTED_SCORE_O": "Die Laufanalyse unterstützt Score-OL noch nicht.",
+          "UNORDERED_RESULTS": "Der Veranstalter veröffentlicht diese Kategorie ohne Rangfolge.",
+          "HIDDEN_BY_RESULT_MODE": "Der Veranstalter veröffentlicht diese Kategorie ohne Zeiten.",
+          "SPLITS_WAITING_FOR_LAST_START": "Zwischenzeiten werden nach dem letzten Start veröffentlicht.",
+          "SPLITS_WAITING_FOR_SCHEDULED": "Die Zwischenzeiten sind noch nicht veröffentlicht.",
+          "SPLITS_DISABLED": "Für diese Veranstaltung werden keine Zwischenzeiten veröffentlicht.",
+          "CLASS_TOO_LARGE": "Diese Kategorie ist für die Analyse zu groß.",
+          "NO_SPLITS": "Für diesen Läufer gibt es keine Zwischenzeiten."
+        },
+        "Insight": {
+          "TOP_LOSSES_SHARE": "Die zwei größten geschätzten Verluste machen {{percent}} % des geschätzten Gesamtverlusts aus.",
+          "STRONGEST_LEG": "Relativ am stärksten war der Abschnitt zu {{control}}: {{percent}} % schneller als das übliche Tempo.",
+          "NO_TIME_LOSS": "Kein Abschnitt war langsamer als das übliche Tempo.",
+          "POSITIONS_GAINED_one": "Von Posten {{control}} bis ins Ziel {{count}} Platz gutgemacht.",
+          "POSITIONS_GAINED_other": "Von Posten {{control}} bis ins Ziel {{count}} Plätze gutgemacht.",
+          "POSITIONS_LOST_one": "Von Posten {{control}} bis ins Ziel {{count}} Platz verloren.",
+          "POSITIONS_LOST_other": "Von Posten {{control}} bis ins Ziel {{count}} Plätze verloren."
+        },
+        "Methodology": {
+          "Title": "Wie wird das berechnet?",
+          "Reference": "Jeder Abschnitt wird mit dem schnellsten gewerteten Läufer desselben Abschnitts verglichen.",
+          "EstimatedLoss": "Das übliche Tempo ist der Median des Verhältnisses der Abschnittszeiten zu den Bestzeiten. Zeit darüber ist der geschätzte Verlust; ein Abschnitt braucht mindestens {{count}} gewertete Zeiten.",
+          "AdjustedTime": "Die Zeit ohne Verluste ist die Zielzeit abzüglich der geschätzten Verluste. Sie ist keine garantiert erreichbare Zeit.",
+          "Strongest": "Die stärksten Abschnitte liegen am weitesten unter dem üblichen Tempo.",
+          "Position": "Platzierungen ordnen die Gesamtzeit der gewerteten Läufer mit einer Zeit an diesem Posten.",
+          "Limitations": "Zwischenzeiten allein zeigen nicht die Ursache eines langsamen Abschnitts, etwa einen Orientierungsfehler."
+        },
+        "RefreshFailed": "Aktualisierung fehlgeschlagen. Es werden die zuletzt geladenen Daten angezeigt."
       }
     },
     "Checkout": {

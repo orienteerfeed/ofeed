@@ -6,6 +6,7 @@ import {
   subscribeWithInitial,
 } from '../../lib/pubsub.js';
 import type { GraphQLAuthContext } from '../../graphql/context.types.js';
+import { findLinkedRegistration } from '../analytics/linked-registration.js';
 import {
   assertSplitPublicationAccessible,
   assertSplitPublicationAccessibleForCompetitor,
@@ -135,72 +136,35 @@ export function findSplitPublicationStatus(
   return getSplitPublicationStatus(prisma, splitPublicationAuth, input.classId);
 }
 
-/**
- * Registration number of the signed-in user for one event, from the linked ORIS
- * identity and the cached ORIS OB registration of the event year. Null unless
- * unambiguous. Names and card numbers are never used.
- */
-export async function findOwnOrisRegistration(
-  prisma: AppPrismaClient,
-  userId: number,
-  event: { id: string } | { classId: number },
-  beforeLookup?: () => Promise<unknown>,
-): Promise<string | null> {
-  const identity = await prisma.userIdentity.findUnique({
-    where: { userId_provider: { userId, provider: 'ORIS' }, user: { deletedAt: null } },
-    select: { providerUserId: true },
-  });
-  if (!identity) return null;
-
-  const visible = {
-    AND: [
-      { OR: [{ published: true }, eventPermissionWhere(userId, 'event.read')] },
-      { OR: [{ externalSource: null }, { externalSource: 'ORIS' as const }] },
-    ],
-  };
-  const date =
-    'classId' in event
-      ? (
-          await prisma.class.findFirst({
-            where: { id: event.classId, event: visible },
-            select: { event: { select: { date: true } } },
-          })
-        )?.event.date
-      : (
-          await prisma.event.findFirst({
-            where: { id: event.id, ...visible },
-            select: { date: true },
-          })
-        )?.date;
-  if (!date) return null;
-  await beforeLookup?.();
-
-  const [registration, otherRegistration] = await prisma.registration.findMany({
-    where: {
-      source: 'ORIS',
-      externalId: identity.providerUserId,
-      sport: 'OB',
-      year: date.getUTCFullYear(),
-    },
-    select: { registration: true },
-    take: 2,
-  });
-  return registration && !otherRegistration ? registration.registration : null;
-}
-
 export async function findMySplitDuelCompetitorId(
   prisma: AppPrismaClient,
   auth: GraphQLAuthContext,
   classId: number,
 ): Promise<number | null> {
   const userId = getAuthenticatedJwtUserId(auth);
-  const registration = await findOwnOrisRegistration(prisma, userId, { classId }, () =>
-    assertSplitPublicationAccessible(
-      prisma,
-      auth as Parameters<typeof assertSplitPublicationAccessible>[1],
-      classId,
-    ),
+  const identity = await findLinkedRegistration(prisma, userId);
+  if (!identity) return null;
+
+  const eventClass = await prisma.class.findFirst({
+    where: {
+      id: classId,
+      event: {
+        AND: [
+          { OR: [{ published: true }, eventPermissionWhere(userId, 'event.read')] },
+          { OR: [{ externalSource: null }, { externalSource: 'ORIS' }] },
+        ],
+      },
+    },
+    select: { event: { select: { date: true } } },
+  });
+  if (!eventClass) return null;
+  await assertSplitPublicationAccessible(
+    prisma,
+    auth as Parameters<typeof assertSplitPublicationAccessible>[1],
+    classId,
   );
+
+  const registration = await identity.inYear(eventClass.event.date.getUTCFullYear());
   if (!registration) return null;
 
   const matches = await prisma.competitor.findMany({
