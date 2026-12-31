@@ -135,51 +135,80 @@ export function findSplitPublicationStatus(
   return getSplitPublicationStatus(prisma, splitPublicationAuth, input.classId);
 }
 
-export async function findMySplitDuelCompetitorId(
+/**
+ * Registration number of the signed-in user for one event, from the linked ORIS
+ * identity and the cached ORIS OB registration of the event year. Null unless
+ * unambiguous. Names and card numbers are never used.
+ */
+export async function findOwnOrisRegistration(
   prisma: AppPrismaClient,
-  auth: GraphQLAuthContext,
-  classId: number,
-): Promise<number | null> {
-  const userId = getAuthenticatedJwtUserId(auth);
+  userId: number,
+  event: { id: string } | { classId: number },
+  beforeLookup?: () => Promise<unknown>,
+): Promise<string | null> {
   const identity = await prisma.userIdentity.findUnique({
     where: { userId_provider: { userId, provider: 'ORIS' }, user: { deletedAt: null } },
     select: { providerUserId: true },
   });
   if (!identity) return null;
 
-  const eventClass = await prisma.class.findFirst({
-    where: {
-      id: classId,
-      event: {
-        AND: [
-          { OR: [{ published: true }, eventPermissionWhere(userId, 'event.read')] },
-          { OR: [{ externalSource: null }, { externalSource: 'ORIS' }] },
-        ],
-      },
-    },
-    select: { event: { select: { date: true } } },
-  });
-  if (!eventClass) return null;
-  await assertSplitPublicationAccessible(
-    prisma,
-    auth as Parameters<typeof assertSplitPublicationAccessible>[1],
-    classId,
-  );
+  const visible = {
+    AND: [
+      { OR: [{ published: true }, eventPermissionWhere(userId, 'event.read')] },
+      { OR: [{ externalSource: null }, { externalSource: 'ORIS' as const }] },
+    ],
+  };
+  const date =
+    'classId' in event
+      ? (
+          await prisma.class.findFirst({
+            where: { id: event.classId, event: visible },
+            select: { event: { select: { date: true } } },
+          })
+        )?.event.date
+      : (
+          await prisma.event.findFirst({
+            where: { id: event.id, ...visible },
+            select: { date: true },
+          })
+        )?.date;
+  if (!date) return null;
+  await beforeLookup?.();
 
-  const year = eventClass.event.date.getUTCFullYear();
   const [registration, otherRegistration] = await prisma.registration.findMany({
-    where: { source: 'ORIS', externalId: identity.providerUserId, sport: 'OB', year },
+    where: {
+      source: 'ORIS',
+      externalId: identity.providerUserId,
+      sport: 'OB',
+      year: date.getUTCFullYear(),
+    },
     select: { registration: true },
     take: 2,
   });
-  if (!registration || otherRegistration) return null;
+  return registration && !otherRegistration ? registration.registration : null;
+}
+
+export async function findMySplitDuelCompetitorId(
+  prisma: AppPrismaClient,
+  auth: GraphQLAuthContext,
+  classId: number,
+): Promise<number | null> {
+  const userId = getAuthenticatedJwtUserId(auth);
+  const registration = await findOwnOrisRegistration(prisma, userId, { classId }, () =>
+    assertSplitPublicationAccessible(
+      prisma,
+      auth as Parameters<typeof assertSplitPublicationAccessible>[1],
+      classId,
+    ),
+  );
+  if (!registration) return null;
 
   const matches = await prisma.competitor.findMany({
-    where: { classId, registration: registration.registration },
+    where: { classId, registration },
     select: { id: true },
     take: 2,
   });
-  return matches.length === 1 ? matches[0]?.id ?? null : null;
+  return matches.length === 1 ? (matches[0]?.id ?? null) : null;
 }
 
 export function subscribeSplitCompetitorsByClassUpdated(

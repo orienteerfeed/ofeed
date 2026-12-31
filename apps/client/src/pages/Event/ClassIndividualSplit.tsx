@@ -10,7 +10,14 @@ import { useUser } from '@/hooks/useAuth';
 import { gql } from '@apollo/client';
 import { useQuery, useSubscription } from '@apollo/client/react';
 import { TFunction } from 'i18next';
-import { ChartLine, Mountain, Route, Swords, Table2 } from 'lucide-react';
+import {
+  ChartLine,
+  Mountain,
+  Route,
+  Shuffle,
+  Swords,
+  Table2,
+} from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EventCategorySwitcher } from './EventCategorySwitcher';
@@ -127,6 +134,12 @@ interface ClassIndividualSplitProps {
   };
   selectedClass: number | null;
   onClassChange: (classId: number) => void;
+  /** Event-wide view, controlled by the URL so it survives a reload. */
+  crossClass?: {
+    active: boolean;
+    onActiveChange: (active: boolean) => void;
+    content: React.ReactNode;
+  };
 }
 
 export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
@@ -134,10 +147,16 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
   event,
   selectedClass,
   onClassChange,
+  crossClass,
 }) => {
   const { i18n } = useTranslation();
   const user = useUser();
   const [view, setView] = useState('table');
+  const crossActive = crossClass?.active ?? false;
+  const changeView = (next: string) => {
+    if (next !== 'cross-class') setView(next);
+    crossClass?.onActiveChange(next === 'cross-class');
+  };
   const [competitors, setCompetitors] = useState<Competitor[]>([]);
 
   const {
@@ -246,7 +265,7 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
     );
   }
 
-  if (splitPublicationError && !splitPublicationStatus) {
+  if (splitPublicationError && !splitPublicationStatus && !crossActive) {
     return (
       <Alert
         severity="error"
@@ -348,10 +367,14 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
 
   return (
     <div className="space-y-4">
-      <Tabs value={view} onValueChange={setView} className="w-full">
+      <Tabs
+        value={crossActive ? 'cross-class' : view}
+        onValueChange={changeView}
+        className="w-full"
+      >
         <div className="sticky top-0 z-10 bg-background border-b border-line pb-2 mb-2 no-print">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <TabsList className="flex h-9 w-auto items-center gap-0.5 rounded-md bg-surface p-0.5">
+            <TabsList className="flex h-auto min-h-9 w-auto max-w-full flex-wrap items-center gap-0.5 rounded-md bg-surface p-0.5">
               <TabsTrigger
                 className="h-8 flex-none px-3 py-0 gap-1.5 rounded-[3px] border-0 text-xs font-medium text-ink-muted shadow-none transition-colors hover:text-ink data-[state=active]:border-transparent data-[state=active]:bg-raised data-[state=active]:text-ink data-[state=active]:shadow-sm"
                 value="table"
@@ -374,27 +397,38 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
                 <ChartLine aria-hidden="true" className="size-3.5" />
                 {t('Pages.Event.Splits.Chart', 'Graf')}
               </TabsTrigger>
+              {crossClass && (
+                <TabsTrigger
+                  className="h-8 flex-none px-3 py-0 gap-1.5 rounded-[3px] border-0 text-xs font-medium text-ink-muted shadow-none transition-colors hover:text-ink data-[state=active]:border-transparent data-[state=active]:bg-raised data-[state=active]:text-ink data-[state=active]:shadow-sm"
+                  value="cross-class"
+                >
+                  <Shuffle aria-hidden="true" className="size-3.5" />
+                  {t('Pages.Event.Splits.CrossClass.Title')}
+                </TabsTrigger>
+              )}
             </TabsList>
 
-            <EventCategorySwitcher
-              classes={event.classes}
-              selectedClass={selectedClass}
-              onClassChange={onClassChange}
-              currentClass={currentClass}
-              competitorsCount={competitors.length}
-              loading={splitDataLoading}
-            />
+            {!crossActive && (
+              <EventCategorySwitcher
+                classes={event.classes}
+                selectedClass={selectedClass}
+                onClassChange={onClassChange}
+                currentClass={currentClass}
+                competitorsCount={competitors.length}
+                loading={splitDataLoading}
+              />
+            )}
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {courseLengthLabel && (
+          {!crossActive && courseLengthLabel && (
             <Badge variant="secondary" className="gap-1 py-1">
               <Route className="w-3 h-3" />
               {courseLengthLabel}
             </Badge>
           )}
-          {courseClimbLabel && (
+          {!crossActive && courseClimbLabel && (
             <Badge variant="secondary" className="gap-1 py-1">
               <Mountain className="w-3 h-3" />
               {courseClimbLabel}
@@ -402,7 +436,13 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
           )}
         </div>
 
-        {showPublicationAlert && (
+        {crossClass && (
+          <TabsContent value="cross-class" className="mt-4">
+            {crossClass.content}
+          </TabsContent>
+        )}
+
+        {!crossActive && showPublicationAlert && (
           <Alert
             className="mt-1"
             severity={
@@ -428,7 +468,7 @@ export const ClassIndividualSplit: React.FC<ClassIndividualSplitProps> = ({
           </Alert>
         )}
 
-        {!showPublicationAlert && (
+        {!crossActive && !showPublicationAlert && (
           <>
             <TabsContent value="table" className="mt-4">
               <SplitTable

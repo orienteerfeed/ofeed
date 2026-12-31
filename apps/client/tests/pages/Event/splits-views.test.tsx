@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
   chartData: [] as Array<Record<string, unknown>>,
   favoriteIds: null as ReadonlySet<number> | null,
+  search: {} as { splitView?: string },
 }));
 
 vi.mock(
@@ -72,6 +73,7 @@ vi.mock('@apollo/client/react', () => ({
 }));
 vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => mocks.navigate,
+  useSearch: () => mocks.search,
 }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -509,6 +511,7 @@ describe('EventSplitsView and ClassIndividualSplit', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/events/evt/splits?class=H21');
     mocks.navigate.mockReset();
+    mocks.search = {};
     mocks.results = {
       SplitPublicationStatus: {
         data: {
@@ -534,7 +537,9 @@ describe('EventSplitsView and ClassIndividualSplit', () => {
     render(<EventSplitsView t={t} event={baseEvent} />);
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getByText('3.2 km')).toBeInTheDocument();
-    fireEvent.mouseDown(screen.getByRole('tab', { name: /Duel/ }));
+    fireEvent.mouseDown(
+      screen.getByRole('tab', { name: /Splits\.Duel\.Title/ })
+    );
     fireEvent.mouseDown(
       screen.getByRole('tab', { name: /Pages.Event.Splits.Chart/ })
     );
@@ -543,6 +548,29 @@ describe('EventSplitsView and ClassIndividualSplit', () => {
       name: 'Pages.Event.ClassSelect.Categories',
     });
     fireEvent.click(within(chips).getByRole('button', { name: 'H21' }));
+  });
+
+  it('opens the cross-class view from the URL, without the category switcher', () => {
+    mocks.search = { splitView: 'cross-class' };
+    mocks.results.CrossClassDuelCandidates = {
+      data: { crossClassDuelCandidates: { classes: [], competitors: [] } },
+    };
+    render(<EventSplitsView t={t} event={baseEvent} />);
+    expect(
+      screen.getByText('Pages.Event.Splits.CrossClass.NoData')
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('group', {
+        name: 'Pages.Event.ClassSelect.Categories',
+      })
+    ).toBeNull();
+    expect(screen.queryByText('3.2 km')).toBeNull();
+    fireEvent.mouseDown(
+      screen.getByRole('tab', { name: /Pages.Event.Splits.Chart/ })
+    );
+    expect(mocks.navigate).toHaveBeenCalledWith(
+      expect.objectContaining({ search: { class: 'H21' } })
+    );
   });
 
   it('explains scheduled, last-start and disabled publication', () => {

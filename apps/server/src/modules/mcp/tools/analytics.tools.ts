@@ -1,3 +1,4 @@
+import { CROSS_CLASS_DUEL_MAX_COMPETITORS, crossClassDuelSchema } from '@repo/shared';
 import { z } from 'zod';
 import {
   ANALYTICS_METHODOLOGY,
@@ -7,6 +8,8 @@ import {
   compareLegs,
   type AnalyticsCompetitor,
 } from '../../analytics/race-analytics.js';
+import { loadCrossClassDuel } from '../../split/cross-class-duel.service.js';
+import { AuthzError } from '../../../utils/authz.js';
 import type { ClassVisibility } from '../../visibility/event-visibility.policy.js';
 import { McpToolError, defineTool, notFound, type McpToolContext } from '../mcp-tool.js';
 import {
@@ -216,6 +219,39 @@ export const compareCompetitors = defineTool({
   },
 });
 
+export const compareAcrossClassesTool = defineTool({
+  name: 'compare_across_classes',
+  title: 'Compare competitors across classes',
+  description:
+    'Compares a reference competitor with up to 7 competitors of any class of the same event on the course legs they really share. Only for classes with published split times. Totals cover shared legs only and are not results.',
+  risk: 'R0',
+  category: 'analytics',
+  scopes: ['analytics:read'],
+  feature: 'analytics',
+  weight: 5,
+  complexity: (input: { competitorIds: number[] }) => Math.max(0, input.competitorIds.length - 1),
+  input: z.object({
+    eventId: eventIdSchema,
+    referenceCompetitorId: competitorIdSchema,
+    competitorIds: z
+      .array(competitorIdSchema)
+      .min(1)
+      .max(CROSS_CLASS_DUEL_MAX_COMPETITORS - 1),
+  }),
+  output: crossClassDuelSchema,
+  async handler(ctx, input) {
+    try {
+      return await loadCrossClassDuel(ctx.db, ctx.auth, input, {
+        allowStaffAccess: ctx.hasScope('organizer:read'),
+        now: ctx.now,
+      });
+    } catch (error) {
+      if (error instanceof AuthzError) throw notFound('Competitor');
+      throw error;
+    }
+  },
+});
+
 export const compareSplitTimes = defineTool({
   name: 'compare_split_times',
   title: 'Compare split times in a class',
@@ -324,6 +360,7 @@ export const getClassStatistics = defineTool({
 export const analyticsTools = [
   analyzeRacePerformance,
   compareCompetitors,
+  compareAcrossClassesTool,
   compareSplitTimes,
   getClassStatistics,
 ];

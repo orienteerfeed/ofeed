@@ -61,6 +61,7 @@ same change as the code. A spec defines intent and acceptance criteria; the
 - [Payment reference prefix](entry-payment-reference-prefix.md): event-wide numeric prefixes for new entry-order payments.
 - [Results background refresh](results-background-refresh.md): stable scroll and layout during live result updates.
 - [Split duel](split-duel.md): side-by-side comparison of published leg times.
+- [Cross-Class Duel](cross-class-duel.md): comparison of shared course legs across classes.
 
 - [Start slot integrity](start-slot-integrity.md): exclusive StartList reservations and atomic vacancy exchange.
 

@@ -389,6 +389,143 @@ input CreateUserCardInput {
   type: UserCardType!
 }
 
+type CrossClassCandidate {
+  classId: Int!
+  firstname: String!
+  id: Int!
+  lastname: String!
+  organisation: String
+}
+
+type CrossClassCandidateClass {
+  accessible: Boolean!
+  id: Int!
+  name: String!
+  sharedLegs: Int
+}
+
+type CrossClassCandidates {
+  classes: [CrossClassCandidateClass!]!
+  competitors: [CrossClassCandidate!]!
+}
+
+type CrossClassCell {
+  competitorId: Int!
+  cumulativeDiff: Int
+  diffToFastest: Int
+  diffToReference: Int
+  duration: Int
+  largestLoss: Boolean!
+  rank: Int
+  ratioToFastest: Float
+  ratioToReference: Float
+  reason: CrossClassCellReason
+}
+
+enum CrossClassCellReason {
+  AMBIGUOUS_REPEAT
+  NOT_COMPARABLE
+  NOT_ON_COURSE
+  NO_TIME
+}
+
+type CrossClassCompetitor {
+  classId: Int!
+  className: String!
+  firstname: String!
+  id: Int!
+  issue: CrossClassIssue
+  lastname: String!
+  organisation: String
+  source: CrossClassSource
+  status: String!
+}
+
+type CrossClassCoverage {
+  ambiguousLegs: Int!
+  referenceLegs: Int!
+  referenceTimedLegs: Int!
+}
+
+type CrossClassDuel {
+  competitors: [CrossClassCompetitor!]!
+  coverage: CrossClassCoverage!
+  excluded: [CrossClassExcluded!]!
+  group: CrossClassGroup
+  legs: [CrossClassLeg!]!
+  methodology: CrossClassMethodology!
+  pairwise: [CrossClassPair!]!
+  referenceCompetitorId: Int!
+}
+
+type CrossClassExcluded {
+  competitorId: Int!
+  reason: CrossClassExclusionReason!
+}
+
+enum CrossClassExclusionReason {
+  NOT_PUBLISHED
+  UNAVAILABLE
+}
+
+type CrossClassGroup {
+  legCount: Int!
+  totals: [CrossClassTotal!]!
+}
+
+enum CrossClassIssue {
+  COURSE_MISMATCH
+  NO_COURSE_DATA
+  NO_SPLITS
+  UNSUPPORTED_COURSE
+}
+
+type CrossClassLeg {
+  cells: [CrossClassCell!]!
+  from: String!
+  fromKind: CrossClassPointKind!
+  number: Int!
+  sharedByAll: Boolean!
+  to: String!
+  toKind: CrossClassPointKind!
+}
+
+type CrossClassMethodology {
+  differences: String!
+  legIdentity: String!
+}
+
+type CrossClassPair {
+  competitorId: Int!
+  competitorSeconds: Int!
+  diffRatio: Float
+  diffSeconds: Int!
+  legCount: Int!
+  lost: Int!
+  referenceSeconds: Int!
+  tied: Int!
+  won: Int!
+}
+
+enum CrossClassPointKind {
+  CONTROL
+  FINISH
+  START
+}
+
+enum CrossClassSource {
+  COURSE
+  RECORDED_SEQUENCE
+}
+
+type CrossClassTotal {
+  competitorId: Int!
+  diffRatio: Float
+  diffSeconds: Int!
+  fastestLegs: Int!
+  totalSeconds: Int!
+}
+
 type Currency {
   iso4217Alpha3: String!
   name: String!
@@ -2108,6 +2245,8 @@ type Query {
   countries: [Country!]!
   courseLeafletPoints(classId: Int!): [LeafletCoursePoint!]!
   courseRadioControls(classId: Int!): [RadioCoursePoint!]!
+  crossClassDuel(competitorIds: [Int!]!, eventId: String!, referenceCompetitorId: Int!): CrossClassDuel!
+  crossClassDuelCandidates(eventId: String!, referenceCompetitorId: Int): CrossClassCandidates!
   currencies: [Currency!]!
   currentSessions: [DeviceSession!]!
   currentUser: User!
@@ -2163,6 +2302,7 @@ type Query {
   myAthleteFollows: [AthleteFollow!]!
   myConnectedApplications: [ConnectedApplication!]!
   myConnectorUsage: ConnectorUsage!
+  myCrossClassDuelCompetitorIds(eventId: String!): [Int!]!
 
   """
   The signed-in user's own ČSOS club, resolved through their ORIS registration.
