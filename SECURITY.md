@@ -20,9 +20,10 @@ not as a substitute for a supported stable release.
 
 Please report suspected security vulnerabilities privately using
 [GitHub Private Vulnerability Reporting](https://github.com/orienteerfeed/ofeed/security/advisories/new).
-If the form is unavailable, contact the maintainers at
-[orienteerfeed@gmail.com](mailto:orienteerfeed@gmail.com) with a brief description
-and request a secure channel for sensitive details.
+If the form is unavailable, contact a maintainer privately through the
+[official OFeed Discord community](https://discord.gg/YWURC23tHZ) to arrange an
+alternative secure reporting channel. Do not send vulnerability details or
+sensitive data in Discord messages.
 
 **Do not disclose vulnerabilities, exploit details, credentials or personal data
 in public issues, pull requests, Discord channels or other public forums.**
