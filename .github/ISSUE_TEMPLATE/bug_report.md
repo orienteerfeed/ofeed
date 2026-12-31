@@ -7,6 +7,10 @@ assignees: ''
 
 ---
 
+<!-- For security vulnerabilities, use private reporting instead:
+https://github.com/orienteerfeed/ofeed/security/advisories/new
+See SECURITY.md. Do not include credentials or personal data in public issues. -->
+
 **Describe the bug**
 A clear and concise description of what the bug is.
 
