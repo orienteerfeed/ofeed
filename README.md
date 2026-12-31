@@ -5,37 +5,26 @@
 [![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/orienteerfeed/ofeed?label=GitHub%20Stars)](https://github.com/orienteerfeed/ofeed/stargazers)
 
-OrienteerFeed (OFeed) is a monorepo web platform for orienteering event data, combining REST + GraphQL APIs, real-time event workflows, and a modern React frontend.
+**Open-source live results and event management for orienteering.**
 
-⭐ Star us on GitHub — it motivates us a lot!
+OFeed brings organizers, competitors and spectators together in one place,
+from online entries and start lists to live timing, split analysis and results.
+
+[**Try OFeed**](https://ofeed.live) · [Documentation](docs/README.md) · [Releases](https://github.com/orienteerfeed/ofeed/releases) · [Discord](https://discord.gg/YWURC23tHZ)
+
+⭐ If you find OFeed useful, [give it a star](https://github.com/orienteerfeed/ofeed). It helps other orienteers and developers discover the project.
+
+[![OFeed event overview with upcoming events and recent results](docs/screenshots/home.jpg)](https://ofeed.live/)
 
 [![](https://dcbadge.limes.pink/api/server/https://discord.gg/YWURC23tHZ)](https://discord.gg/YWURC23tHZ)
 
-## Development deployment
-
-Successful pushes to `develop` run CI and deploy the exact build to
-`https://dev.ofeed.live` with API at `https://api.dev.ofeed.live`. Publication
-uses image digests and a versioned Helm chart, then updates the GitOps
-`deploy/dev` branch. See [deployment setup](docs/DEPLOYMENT_ARGOCD.md) for the
-required SSH deploy key, read-only Argo CD token and environment prerequisites.
-Stable releases continue to use `main` and `vX.Y.Z` tags. To publish an RC, run
-the **Release** workflow manually on `develop` after CI succeeds on that commit,
-and choose the intended release type. This publishes a GitHub prerelease with a
-`vX.Y.Z-rc.N` tag without replacing the stable release. Keep the release type
-consistent for candidates of the same version. The regular dev deploy still
-uses its commit-specific images; RC tags do not run the stable image publishing
-workflow or deploy to production.
-
-To protect these tags, configure separate GitHub tag rulesets for `v*-rc.*`
-and `v*` excluding `v*-*`. Protect both from updates and deletions. Before
-restricting tag creation, verify the release token's identity and grant the
-intended release actor a bypass for creation only, in a separate ruleset, so
-existing tags stay protected. Tag patterns do not establish which branch a
-commit comes from; the Release workflow enforces that separation.
-
 ## How It Works
 
-This application is like a digital hub for all things related to orienteering events. It serves as a one-stop platform where you can get details about various events, the classes offered at these events, and the competitors participating in them. It provides these services through a web server and is capable of communicating using both RESTful APIs and GraphQL, which are two ways of fetching data from a server.
+- **Organizers:** manage classes, start lists, online entries and payments.
+- **Competitors and spectators:** follow live results, split times and favorite athletes.
+- **Timing integrations:** synchronize with QuickEvent and MeOS, import IOF XML, and connect external systems.
+- **Venue displays:** show real-time standings on the standalone OFeed Board.
+- **Developers:** integrate with REST and GraphQL APIs, or self-host with Docker Compose or Helm.
 
 ## Localization
 We are using [Weblate](https://hosted.weblate.org/projects/ofeed/) free localization hosting, thanks to [weblate.org](https://weblate.org/) and Michal Čihař.
@@ -75,6 +64,8 @@ An [AI connector](docs/specs/mcp-integration.md) (MCP, off by default) lets
 users connect an AI assistant at `/mcp` through OAuth. It reads only published
 data, and binding entries or cancellations wait for approval in OFeed. It needs
 Redis; see [MCP connector operations](docs/ops/mcp.md).
+
+[Live device status](docs/specs/live-device-status.md) and [system radio devices](docs/specs/system-radio-devices.md) provide monitoring for organizers. See the [integration contracts](docs/api/README.md) for authentication and technical details.
 
 Start with the [documentation index](docs/README.md) for product scope,
 architecture decisions, feature specs, API contracts, development and operations.
@@ -447,27 +438,3 @@ v3.0. See [LICENSE](./LICENSE).
 Contributions are accepted under the terms of [CLA.md](./CLA.md). By 
 contributing, you agree that your contributions may be relicensed
 and used in commercial products and SaaS offerings.
-
-## Device-session authentication
-
-User signin requires device metadata and returns a 15-minute access JWT. Native
-REST clients rotate opaque refresh tokens; the web client renews through protected
-HttpOnly cookies. Production requires a Vault-delivered ES256 signing-key file.
-This changes the signin contract and invalidates legacy user tokens at cutover.
-See the [integration contract](docs/entry-api-integration.md) and
-[device-session operations](docs/ops/runbooks/device-sessions.md).
-
-### Device telemetry
-
-Event owners and admins configure devices/YAROC in Event settings → Devices & radios,
-and use Insights → Device status for read-only monitoring. QuickEvent/oChecklist
-self-register using the event password on a successful IOF upload, first heartbeat
-or explicit registration request. Start monitoring (24 hours by default, maximum 72), and inspect 30-day telemetry.
-See [the live device status contract](docs/specs/live-device-status.md).
-Application admins can manage reusable YAROC/Meshtastic units in **Admin → System
-devices** (`/admin/devices`), assign them to an event and start a separate system
-collection. Event owners see these automatically assigned units read-only; their
-history stays with the event when the physical unit is reassigned. See
-[system radio devices](docs/specs/system-radio-devices.md).
-For local notification fan-out run `docker compose -f compose.redis.yaml up -d`
-and set the server-only `REDIS_URL`. MariaDB stores the durable status/history.
