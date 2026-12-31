@@ -4,7 +4,8 @@
 
 Security fixes target the latest stable OFeed release. We recommend running the
 [latest stable version](https://github.com/orienteerfeed/ofeed/releases/latest)
-and following the [release notes](https://github.com/orienteerfeed/ofeed/releases).
+and following the
+[release notes](https://github.com/orienteerfeed/ofeed/releases).
 
 | Version                                   | Supported          |
 | ----------------------------------------- | ------------------ |
@@ -31,8 +32,8 @@ in public issues, pull requests, Discord channels or other public forums.**
 Reports are welcome for the OFeed client, API (REST, GraphQL and MCP), Board,
 integrations, import processing, official distribution images and deployment
 configuration maintained in this repository. Pay particular attention to
-authentication, cross-event authorization, unpublished competition data, personal
-data and entry/payment integrity.
+authentication, cross-event authorization, unpublished competition data,
+personal data and entry/payment integrity.
 
 Please include:
 
@@ -44,7 +45,8 @@ Please include:
 Use synthetic data and a local instance you control to reproduce issues. Do not
 access other users' accounts or data, disrupt events, run denial-of-service
 tests, or test systems without explicit authorization. Stop testing if sensitive
-data is encountered and report the issue without collecting or sharing that data.
+data is encountered and report the issue without collecting or sharing that
+data.
 
 ## Coordinated Disclosure
 
@@ -60,7 +62,8 @@ depends on severity and complexity.
 
 Please allow maintainers a reasonable opportunity to investigate and release a
 fix before public disclosure. Where appropriate, we will coordinate publication
-through a [GitHub Security Advisory](https://github.com/orienteerfeed/ofeed/security/advisories)
+through a
+[GitHub Security Advisory](https://github.com/orienteerfeed/ofeed/security/advisories)
 and request a CVE. Reporter credit can be included with consent.
 
 Thank you for helping keep OFeed and the orienteering community safe.

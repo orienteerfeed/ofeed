@@ -10,6 +10,11 @@ and this project adheres to
 
 ### Added
 
+- Cross-Class Duel in the split analysis: compare competitors of different classes
+  on the course legs they really share, with per-leg differences, totals over
+  identical legs and a cumulative chart. The signed-in user's result (linked ORIS
+  account) and favorites are preselected. Also available to AI connectors as
+  `compare_across_classes`.
 - Performance report for any competitor with published splits: estimated time losses by
   leg, strongest legs, position progression, deterministic insights and the
   method behind them; linked from results and splits, with a **My performance** action

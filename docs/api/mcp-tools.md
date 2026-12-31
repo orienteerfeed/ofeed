@@ -47,6 +47,7 @@ administrator; every call is authorized again.
 | ---- | ---- | -------- | ------ | ------- | ------ | ----------- |
 | `analyze_race_performance` | R0 | analytics | `analytics:read` | analytics | 5 | Leg-by-leg analysis of one competitor: leg ranks, time behind the best, estimated time losses, position progression and theoretical best time. Only for classes with published split times. Losses are estimates, not proven mistakes. |
 | `compare_competitors` | R0 | analytics | `analytics:read` | analytics | 5 | Compares 2-10 competitors of the same class on the legs they all ran (forked courses are compared only on shared legs). Only for classes with published split times. |
+| `compare_across_classes` | R0 | analytics | `analytics:read` | analytics | 5 | Compares a reference competitor with up to 7 competitors of any class of the same event on the course legs they really share. Only for classes with published split times. Totals cover shared legs only and are not results. |
 | `compare_split_times` | R0 | analytics | `analytics:read` | analytics | 4 | Per-leg overview of a class: best and median leg time, number of classified times and the fastest competitor on each leg. Only for classes with published split times. |
 | `get_class_statistics` | R0 | analytics | `results:read` | – | 2 | Starters, finishers and status counts of a class; winning, median and mean time when the class publishes times. |
 

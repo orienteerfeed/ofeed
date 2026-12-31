@@ -100,7 +100,7 @@ enables it.
 | `profile:read` | personal | no | no | yes | `get_my_profile` |
 | `events:read` | public | no | no | yes | discovery, `get_event_entry_options`, `get_available_start_slots` |
 | `results:read` | public | no | no | yes | results, `get_class_statistics` |
-| `analytics:read` | public | no | no | yes | `analyze_race_performance`, `compare_competitors`, `compare_split_times` |
+| `analytics:read` | public | no | no | yes | `analyze_race_performance`, `compare_competitors`, `compare_across_classes`, `compare_split_times` |
 | `personal:read` | personal | no | no | yes | `get_my_upcoming_events`, `get_my_favorites` |
 | `personal:write` | personal | yes | no | yes | `add_favorite_competitor`, `remove_favorite_competitor` |
 | `entries:read` | registration | no | no | yes | `preview_entry_order`, `get_operation_status`, `get_my_entries`, `get_my_entry_detail` |

@@ -8,6 +8,7 @@ export const Route = createFileRoute('/events/$eventId/')({
     tab: z.string().default('info'),
     class: z.string().optional(),
     view: z.literal('favorites').optional().catch(undefined),
+    splitView: z.literal('cross-class').optional().catch(undefined),
   }),
 });
 

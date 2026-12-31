@@ -24,6 +24,7 @@ import '../modules/event/event-payment-methods.graphql.js';
 import '../modules/event/event-rental-cards.graphql.js';
 import '../modules/user/user.graphql.js';
 import '../modules/split/split.graphql.js';
+import '../modules/split/cross-class-duel.graphql.js';
 import '../modules/analytics/race-report.graphql.js';
 import '../modules/competitor/competitor.graphql.js';
 import '../modules/changelog/changelog.graphql.js';

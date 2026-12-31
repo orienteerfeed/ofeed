@@ -11,4 +11,5 @@ export * from './feedback.js';
 export * from './models/punch.js';
 export * from './reactions.js';
 export * from './connector.js';
+export * from './cross-class-duel.js';
 export * from './models/race-report.js';

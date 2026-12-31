@@ -172,7 +172,7 @@ export async function findMySplitDuelCompetitorId(
     select: { id: true },
     take: 2,
   });
-  return matches.length === 1 ? matches[0]?.id ?? null : null;
+  return matches.length === 1 ? (matches[0]?.id ?? null) : null;
 }
 
 export function subscribeSplitCompetitorsByClassUpdated(
