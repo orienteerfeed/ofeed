@@ -60,6 +60,9 @@ Course positions do not matter: leg 2 of H21 can be leg 3 of H35.
    A control is used only when it can be assigned to exactly one course position.
    A leg has a time only when both its ends are assigned. If several variants
    fit, only legs they agree on are used.
+   A variant covered completely does not outrank one covered only in part,
+   because radio splits of a longer variant can look the same. Where one variant
+   is contained in another, the legs they differ in are therefore never used.
 2. **Recorded sequence**, only for classes without any course: status `OK` and
    the number of splits equals the class control count. No start or finish legs.
 3. Otherwise the competitor is not compared and the reason is shown.

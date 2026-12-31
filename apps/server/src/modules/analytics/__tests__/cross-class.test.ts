@@ -161,6 +161,23 @@ describe('cross-class legs', () => {
     expect(compare(forked, forked).coverage.referenceLegs).toBe(3);
   });
 
+  it('does not let a shorter variant win over one the radio data also fit', () => {
+    // Splits 31 and 45 cover 31>45 completely, but also a part of 31>60>45.
+    const radio = resolveRun({
+      status: 'OK',
+      time: 100,
+      splits: splits([
+        [31, 10],
+        [45, 40],
+      ]),
+      courses: [course(['S1', 31, 45, 'F1']), course(['S1', 31, 60, 45, 'F1'])],
+      controlsCount: null,
+      startName: null,
+    });
+    // Only the legs both variants have remain.
+    expect(radio.run?.legs.map((leg) => `${leg.from}>${leg.to}`)).toEqual(['S1>31', '45>F1']);
+  });
+
   it('assigns partial radio data only to unambiguous, neighbouring controls', () => {
     const radio = run(
       [31, 45, 52, 63],

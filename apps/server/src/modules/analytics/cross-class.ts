@@ -136,7 +136,7 @@ function assign(controls: readonly number[], recorded: readonly number[]) {
   const early = embed(controls, recorded, false);
   if (early) {
     const late = embed(controls, recorded, true)!;
-    return { full: true, splitOf: early.map((at, i) => (at === late[i] ? at : null)) };
+    return { splitOf: early.map((at, i) => (at === late[i] ? at : null)) };
   }
   const first = embed(recorded, controls, false);
   if (!first) return null;
@@ -145,7 +145,7 @@ function assign(controls: readonly number[], recorded: readonly number[]) {
   first.forEach((position, split) => {
     if (position === last[split]) splitOf[position] = split;
   });
-  return { full: false, splitOf };
+  return { splitOf };
 }
 
 function buildRun(
@@ -241,10 +241,9 @@ export function resolveRun(input: CrossClassRunInput): RunResult {
     return assigned ? [{ path, ...assigned }] : [];
   });
   if (fits.length === 0) return fail('COURSE_MISMATCH');
-  const complete = fits.filter((fit) => fit.full);
-  const runs = (complete.length > 0 ? complete : fits).map((fit) =>
-    buildRun(fit.path, 'COURSE', fit.splitOf, times, finish),
-  );
+  // A variant covered completely does not rule out one the splits cover only in
+  // part: radio data of the longer variant look the same.
+  const runs = fits.map((fit) => buildRun(fit.path, 'COURSE', fit.splitOf, times, finish));
   return { run: agreedRun(runs), issue: null };
 }
 
