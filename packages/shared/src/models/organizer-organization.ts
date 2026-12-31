@@ -90,6 +90,9 @@ export function clubAbbrFromRegistration(registration: string): string | null {
   return match?.[1] ?? null;
 }
 
+/** Marks slugs of archived organizations; new slugs must not contain it. */
+export const ARCHIVED_SLUG_MARKER = '-archived-';
+
 export const createOrganizerOrganizationInputSchema = organizerOrganizationDetailsSchema.extend({
   slug: z
     .string()
@@ -98,7 +101,8 @@ export const createOrganizerOrganizationInputSchema = organizerOrganizationDetai
     .regex(
       /^[a-z0-9](?:[a-z0-9-]{1,62}[a-z0-9])$/,
       'Use 3–64 lowercase letters, digits or hyphens.'
-    ),
+    )
+    .refine(value => !value.includes(ARCHIVED_SLUG_MARKER), 'This identifier is reserved.'),
 });
 
 export const updateOrganizerOrganizationInputSchema = organizerOrganizationDetailsSchema

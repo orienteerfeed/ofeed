@@ -102,6 +102,7 @@ export function isSoleOwner(
  */
 export interface OrganizationCapabilities {
   update: boolean;
+  archive: boolean;
   readMembers: boolean;
   manageMembers: boolean;
   assignOwner: boolean;
@@ -117,6 +118,7 @@ export function organizationCapabilities(
     wanted.some(role => roles.includes(role));
   return {
     update: has('OWNER', 'ADMINISTRATOR'),
+    archive: has('OWNER'),
     readMembers: has(
       'OWNER',
       'ADMINISTRATOR',

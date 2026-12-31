@@ -39,6 +39,8 @@ export function eventPermissionWhere(
       { members: { some: { userId, roles: { some: { role: { in: [...eventRoles] } } } } } },
       {
         organizerOrganization: {
+          // An archived organization grants no roles on its events.
+          archivedAt: null,
           members: { some: { userId, roles: { some: { role: { in: [...organizationRoles] } } } } },
         },
       },
@@ -74,7 +76,7 @@ export async function resolveStaffRecipients(
           organizerMemberships: {
             some: {
               roles: { some: { role: { in: [...organizationRolesWith(permission)] } } },
-              organization: { events: { some: { id: eventId } } },
+              organization: { archivedAt: null, events: { some: { id: eventId } } },
             },
           },
         },

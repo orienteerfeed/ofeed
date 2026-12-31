@@ -1478,6 +1478,11 @@ type Mutation {
   approveConnectorAuthorization(requestId: ID!): ConnectorAuthorizationDecision!
   approveOperationProposal(id: ID!): OperationProposalDecision!
   archiveOrganizerBankAccount(accountId: ID!, organizationId: ID!): Boolean!
+
+  """
+  Archives the organization (owners only). Events and payments are kept; the address and the club verification are released for a new organization.
+  """
+  archiveOrganizerOrganization(organizationId: ID!): Boolean!
   archiveSystemRadioDevice(archived: Boolean!, id: String!): SystemRadioDevice!
   assignEntryItemRentalCard(cardNumber: Int!, entryItemId: Int!): Entry!
   assignEventToOrganization(eventId: String!, organizationId: ID): Boolean!

@@ -72,6 +72,7 @@ export async function loadEventAccess(
     select: {
       id: true,
       organizerOrganizationId: true,
+      organizerOrganization: { select: { archivedAt: true } },
       members: {
         where: { userId },
         select: { userId: true, roles: { select: { role: true } } },
@@ -87,7 +88,8 @@ export async function loadEventAccess(
   );
 
   const organizationRoles: Record<string, OrganizationRole[]> = {};
-  if (event.organizerOrganizationId) {
+  // An archived organization no longer grants roles; direct event staff keeps access.
+  if (event.organizerOrganizationId && !event.organizerOrganization?.archivedAt) {
     const membership = await db.organizerMember.findUnique({
       where: { organizationId_userId: { organizationId: event.organizerOrganizationId, userId } },
       select: { roles: { select: { role: true } } },
@@ -159,7 +161,9 @@ export async function loadOrganizationAccess(
       members: { where: { userId }, select: { roles: { select: { role: true } } } },
     },
   });
-  if (!organization) throw new AuthzError('Organization not found', 404);
+  if (!organization || organization.archivedAt) {
+    throw new AuthzError('Organization not found', 404);
+  }
   const roles = (organization.members[0]?.roles ?? []).map((role) => role.role as OrganizationRole);
   const subject: AuthorizationSubject = {
     userId,

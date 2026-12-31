@@ -38,6 +38,7 @@ import {
   acceptOrganizerInvitation,
   addOrganizerBankAccount,
   archiveOrganizerBankAccount,
+  archiveOrganizerOrganization,
   confirmOrganizationRegistry,
   createOrganizerInvitation,
   createOrganizerOrganization,
@@ -574,6 +575,14 @@ builder.mutationFields((t) => ({
         organizationId: String(args.organizationId),
       });
     },
+  }),
+  archiveOrganizerOrganization: t.boolean({
+    description:
+      'Archives the organization (owners only). Events and payments are kept; the address ' +
+      'and the club verification are released for a new organization.',
+    args: { organizationId: t.arg.id({ required: true }) },
+    resolve: (_, args, ctx) =>
+      archiveOrganizerOrganization(ctx.prisma, ctx.auth, String(args.organizationId)),
   }),
   confirmOrganizerRegistry: t.field({
     type: OrganizationRef,

@@ -3564,7 +3564,16 @@
         "ReadOnly": "Solo propietarios y administradores pueden editar los datos.",
         "Save": "Guardar datos",
         "Saved": "Datos guardados",
-        "NoChanges": "No hay cambios"
+        "NoChanges": "No hay cambios",
+        "DangerTitle": "Zona de peligro",
+        "ArchiveDescription": "Una organización archivada desaparece del resumen y no puede crear eventos. Los eventos, resultados y pagos se conservan. El identificador y la verificación del club se liberan para que pueda crear la organización de nuevo.",
+        "Archive": "Archivar organización",
+        "ArchiveConfirmTitle": "¿Archivar {{name}}?",
+        "ArchiveConfirmDescription": "Los miembros pierden el acceso a la organización y se eliminan las integraciones y las invitaciones pendientes. El personal con acceso directo a un evento lo conserva. Esto no se puede deshacer en la aplicación.",
+        "ArchiveTypeSlug": "Escriba el identificador {{slug}} para confirmar",
+        "ArchiveCancel": "Cancelar",
+        "ArchiveConfirm": "Archivar",
+        "Archived": "Organización archivada"
       },
       "Form": {
         "Basics": "Información básica",

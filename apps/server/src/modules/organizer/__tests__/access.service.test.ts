@@ -12,10 +12,15 @@ function db(options: {
     id: string;
     organizerOrganizationId: string | null;
     members: Member[];
+    organizerOrganization?: { archivedAt: Date | null } | null;
   } | null;
   orgRoles?: string[] | null;
   userRole?: 'USER' | 'ADMIN';
-  organization?: { id: string; members: Array<{ roles: Array<{ role: string }> }> } | null;
+  organization?: {
+    id: string;
+    archivedAt?: Date | null;
+    members: Array<{ roles: Array<{ role: string }> }>;
+  } | null;
 }) {
   return {
     user: {
@@ -41,7 +46,7 @@ function db(options: {
         .mockResolvedValue(
           options.organization === undefined
             ? null
-            : options.organization && { ...options.organization, archivedAt: null },
+            : options.organization && { archivedAt: null, ...options.organization },
         ),
     },
   };
@@ -135,6 +140,36 @@ describe('event access', () => {
       requireEventPermission(personalEvent as never, auth(3), 'e2', 'event.read'),
     ).rejects.toMatchObject({ statusCode: 404 });
     expect(personalEvent.organizerMember.findUnique).not.toHaveBeenCalled();
+  });
+});
+
+describe('archived organization', () => {
+  it('is not found for its former owner', async () => {
+    const database = db({
+      organization: {
+        id: 'o1',
+        archivedAt: new Date(),
+        members: [{ roles: [{ role: 'OWNER' }] }],
+      },
+    });
+    await expect(
+      requireOrganizationPermission(database as never, auth(5), 'o1', 'organization.read'),
+    ).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it('grants no event roles through the organization, direct staff keeps access', async () => {
+    const database = db({
+      event: {
+        id: 'e1',
+        organizerOrganizationId: 'o1',
+        organizerOrganization: { archivedAt: new Date() },
+        members: [{ userId: 5, roles: [{ role: 'TIMING' }] }],
+      },
+      orgRoles: ['OWNER'],
+    });
+    const access = await loadEventAccess(database as never, auth(5), 'e1');
+    expect(access.subject.organizationRoles).toEqual({});
+    expect(access.subject.eventRoles.e1).toEqual(['TIMING']);
   });
 });
 

@@ -415,6 +415,7 @@ export async function listOrganizerEvents(
     organizerOrganization: {
       select: {
         displayName: true,
+        archivedAt: true,
         members: { where: { userId }, select: { roles: { select: { role: true } } } },
       },
     },
@@ -425,6 +426,7 @@ export async function listOrganizerEvents(
       members: Array<{ roles: Array<{ role: string }> }>;
       organizerOrganization: {
         displayName: string;
+        archivedAt: Date | null;
         members: Array<{ roles: Array<{ role: string }> }>;
       } | null;
     },
@@ -435,9 +437,12 @@ export async function listOrganizerEvents(
       ...event,
       roles: members.flatMap((member) => member.roles.map((role) => role.role)),
       organizationName: organizerOrganization?.displayName ?? null,
-      organizationRoles:
-        organizerOrganization?.members.flatMap((member) => member.roles.map((role) => role.role)) ??
-        [],
+      // An archived organization no longer grants roles.
+      organizationRoles: organizerOrganization?.archivedAt
+        ? []
+        : organizerOrganization?.members.flatMap((member) =>
+            member.roles.map((role) => role.role),
+          ) ?? [],
     }));
   if (organizationId) {
     const access = await requireOrganizationPermission(

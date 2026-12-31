@@ -10,6 +10,9 @@ and this project adheres to
 
 ### Added
 
+- Organization owners can archive an organization. Events, results and payments
+  are kept; the identifier and the ČSOS club verification are released so the
+  organization can be created again.
 - New organization: company ID fills the legal data from ARES; users with a
   linked ORIS account get their club prefilled.
 - Organizations of ČSOS clubs verified by a club member show a Verified badge.
