@@ -2627,6 +2627,80 @@
             "Waiting": "Waiting for data"
           }
         }
+      },
+      "RaceReport": {
+        "Title": "Race report",
+        "MyRace": "My race",
+        "YourResult": "Your result",
+        "BackToResults": "Back to results",
+        "Loading": "Loading race report…",
+        "ErrorTitle": "The race report could not be loaded",
+        "Retry": "Try again",
+        "NotFoundTitle": "Race report not available",
+        "NotFound": "This race report does not exist or its results are not published.",
+        "UnavailableTitle": "Analysis not available",
+        "FinishTime": "Finish time",
+        "FinalPosition": "Position",
+        "TotalLoss": "Estimated time loss",
+        "AdjustedTime": "Estimated time without losses",
+        "Estimate": "Estimate",
+        "Insights": "Insights",
+        "LossAnalysis": "Estimated time loss by leg",
+        "LossChartLabel": "Bar chart of the estimated time loss on each leg. The same values are listed in the leg table.",
+        "LargestLosses": "Largest estimated losses",
+        "EstimatedLoss": "Estimated loss",
+        "StrongestLegs": "Strongest legs",
+        "NoStrongestLegs": "No leg stands out against the usual pace, or there is not enough comparable data.",
+        "FasterThanPace": "{{percent}} % faster than usual pace",
+        "Progression": "Position during the race",
+        "ProgressionChartLabel": "Line chart of the position after each control. The same values are listed in the leg table.",
+        "NoProgression": "Not enough comparable data to show positions.",
+        "Position": "Position",
+        "LegAnalysis": "Leg analysis",
+        "Leg": "Leg",
+        "Controls": "Controls",
+        "LegTime": "Leg time",
+        "LegRank": "Leg rank",
+        "BestTime": "Best time",
+        "CumulativeTime": "Cumulative time",
+        "ReferenceSample": "Compared finishers",
+        "LargeLossBadge": "Large loss",
+        "StrongBadge": "Strong",
+        "MetricReason": {
+          "INCOMPLETE_SPLITS": "Some split times are missing.",
+          "INSUFFICIENT_SAMPLE": "Too few comparable finishers.",
+          "NOT_CLASSIFIED": "Only for classified finishers.",
+          "FORKED_COURSE": "Forked course: positions at controls cannot be compared."
+        },
+        "Reason": {
+          "UNSUPPORTED_RELAY": "Race reports do not support relays and team events yet.",
+          "UNSUPPORTED_SCORE_O": "Race reports do not support score orienteering yet.",
+          "UNORDERED_RESULTS": "The organizer publishes this class without ranking.",
+          "HIDDEN_BY_RESULT_MODE": "The organizer publishes this class without times.",
+          "SPLITS_WAITING_FOR_LAST_START": "Split times are published after the last start.",
+          "SPLITS_WAITING_FOR_SCHEDULED": "Split times are not published yet.",
+          "SPLITS_DISABLED": "Split times are not published for this event.",
+          "CLASS_TOO_LARGE": "This class is too large to analyse.",
+          "NO_SPLITS": "There are no split times for this competitor."
+        },
+        "Insight": {
+          "TOP_LOSSES_SHARE": "Your two largest estimated time losses account for {{percent}} % of your total estimated losses.",
+          "STRONGEST_LEG": "Your strongest relative performance was on the leg to {{control}}: {{percent}} % faster than your usual pace.",
+          "NO_TIME_LOSS": "No leg was slower than your usual pace.",
+          "POSITIONS_GAINED_one": "You gained {{count}} place from control {{control}} to the finish.",
+          "POSITIONS_GAINED_other": "You gained {{count}} places from control {{control}} to the finish.",
+          "POSITIONS_LOST_one": "You lost {{count}} place from control {{control}} to the finish.",
+          "POSITIONS_LOST_other": "You lost {{count}} places from control {{control}} to the finish."
+        },
+        "Methodology": {
+          "Title": "How is this calculated?",
+          "Reference": "Each leg is compared with the fastest classified finisher who ran the same leg.",
+          "EstimatedLoss": "Your usual pace is the median ratio of your leg times to the best ones. Time above that pace is the estimated loss; a leg needs at least {{count}} classified times.",
+          "AdjustedTime": "Time without losses is your finish time minus the estimated losses. It is not a time you were guaranteed to achieve.",
+          "Strongest": "Strongest legs are those run furthest below your usual pace.",
+          "Position": "Positions rank elapsed time among classified finishers with a time at that control.",
+          "Limitations": "Split times alone do not show the cause of a slow leg, such as a navigation mistake."
+        }
       }
     },
     "Home": {

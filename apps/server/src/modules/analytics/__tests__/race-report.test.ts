@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+
+import { legsOf, type AnalyticsCompetitor } from '../race-analytics.js';
+import { analyzeRaceReport, hasCourseVariants } from '../race-report.js';
+
+const runner = (
+  id: number,
+  times: Array<number | null>,
+  time: number | null,
+  status = 'OK',
+  codes: number[] = [31, 32, 33],
+): AnalyticsCompetitor => ({
+  id,
+  name: `R${id}`,
+  status,
+  time,
+  splits: times.map((value, index) => ({ controlCode: codes[index]!, time: value })),
+});
+
+const field = [
+  runner(1, [60, 120, 180], 240),
+  runner(2, [66, 132, 198], 264),
+  runner(3, [62, 180, 242], 302),
+  runner(4, [70, 140, 210], 280),
+];
+
+describe('race report analysis', () => {
+  it('highlights the largest losses with their share and builds insights', () => {
+    const report = analyzeRaceReport(field[2]!, field, { position: 4, rankedCount: 4 });
+    expect(report.topLossLegs[0]).toBe(2);
+    expect(report.legs[1]!.lossShare).toBeGreaterThan(90);
+    expect(report.summary.timeWithoutLosses).toBe(302 - report.summary.totalEstimatedLoss!);
+    expect(report.strongestLegs.length).toBeGreaterThan(0);
+    expect(report.insights.map((insight) => insight.code)).toContain('STRONGEST_LEG');
+    expect(report.legs.at(-1)).toMatchObject({ position: 4, positionCount: 4 });
+  });
+
+  it('reports positions gained over the final part of the race', () => {
+    const climber = runner(5, [90, 180, 200], 250);
+    const report = analyzeRaceReport(climber, [...field, climber], {
+      position: 2,
+      rankedCount: 5,
+    });
+    expect(report.insights).toContainEqual(
+      expect.objectContaining({ code: 'POSITIONS_GAINED', control: '33' }),
+    );
+  });
+
+  it('keeps totals unavailable with a reason instead of zero', () => {
+    const incomplete = runner(3, [62, null, 242], 302, 'MissingPunch');
+    const report = analyzeRaceReport(incomplete, field, { position: null, rankedCount: 4 });
+    expect(report.summary).toMatchObject({
+      totalEstimatedLoss: null,
+      timeWithoutLosses: null,
+      lossReason: 'INCOMPLETE_SPLITS',
+      adjustedTimeReason: 'NOT_CLASSIFIED',
+    });
+    expect(report.legs.every((leg) => leg.lossShare === null && leg.position === null)).toBe(true);
+  });
+
+  it('needs a sufficient sample for losses and theoretical best', () => {
+    const report = analyzeRaceReport(field[0]!, field.slice(0, 2), {
+      position: 1,
+      rankedCount: 2,
+    });
+    expect(report.summary).toMatchObject({
+      totalEstimatedLoss: null,
+      theoreticalBest: null,
+      lossReason: 'INSUFFICIENT_SAMPLE',
+    });
+    expect(report.strongestLegs).toEqual([]);
+    expect(report.insights).toEqual([]);
+  });
+
+  it('withholds intermediate positions on forked courses but not for missing controls', () => {
+    const forked = [...field, runner(6, [61, 121, 181], 241, 'OK', [31, 41, 33])];
+    expect(hasCourseVariants(forked)).toBe(true);
+    const report = analyzeRaceReport(forked[0]!, forked, { position: 1, rankedCount: 5 });
+    expect(report.progressionReason).toBe('FORKED_COURSE');
+    expect(report.legs.slice(0, -1).map((leg) => leg.position)).toEqual([null, null, null]);
+    expect(report.legs.at(-1)!.position).toBe(1);
+
+    expect(hasCourseVariants([...field, runner(7, [60, 180], 240, 'OK', [31, 33])])).toBe(false);
+  });
+
+  it('treats a zero-length leg as invalid timing, not as a best time', () => {
+    expect(legsOf(runner(1, [60, 60, 180], 240))[1]!.duration).toBeNull();
+  });
+});

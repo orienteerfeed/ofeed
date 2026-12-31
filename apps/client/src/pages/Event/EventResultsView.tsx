@@ -2221,7 +2221,10 @@ const ClubResultsView = ({
                                     </TableCell>
                                   )}
                                   <TableCell className="px-2 py-1 text-sm font-medium">
-                                    <ResultCompetitorName competitor={runner} />
+                                    <ResultCompetitorName
+                                      competitor={runner}
+                                      raceReport={false}
+                                    />
                                   </TableCell>
                                   <TableCell className="px-2 py-1">
                                     <div className="flex items-center gap-1">
@@ -2544,7 +2547,10 @@ const RelayOverallView: React.FC<{ teams: TeamResult[]; t: TFunction }> = ({
                   >
                     <TableCell />
                     <TableCell className="px-2 py-0.5 text-xs">
-                      <ResultCompetitorName competitor={leg.runner} />
+                      <ResultCompetitorName
+                        competitor={leg.runner}
+                        raceReport={false}
+                      />
                     </TableCell>
                     <TableCell className="hidden lg:table-cell" />
                     <TableCell className="px-2 py-0.5 text-right tabular-nums text-xs">

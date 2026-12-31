@@ -1,10 +1,14 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
+import PATHNAMES from '@/lib/paths/pathnames';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { CompetitorName } from './CompetitorName';
+import { useEventFavorites } from './EventFavoritesProvider';
 import { FavoriteCompetitorButton } from './FavoriteCompetitorButton';
 
 type ResultCompetitor = {
@@ -14,13 +18,49 @@ type ResultCompetitor = {
   organisation?: string | null;
 };
 
+/** Link target of the competitor's race report, when rendered inside an event. */
+function useRaceReportPath(competitorId: number | string, enabled: boolean) {
+  const eventId = useEventFavorites()?.eventId;
+  return enabled && eventId
+    ? PATHNAMES.eventRaceReport(eventId, Number(competitorId))
+    : null;
+}
+
+export function RaceReportNameLink({
+  competitorId,
+  enabled = true,
+  children,
+}: {
+  competitorId: number | string;
+  enabled?: boolean;
+  children: ReactNode;
+}) {
+  const report = useRaceReportPath(competitorId, enabled);
+  return report ? (
+    <Link
+      to={report.to}
+      params={report.params}
+      className="block rounded-sm hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {children}
+    </Link>
+  ) : (
+    children
+  );
+}
+
 export function MobileCompetitorActions({
   competitor,
   fullName: showFullName = false,
+  raceReport = true,
 }: {
   competitor: ResultCompetitor;
   fullName?: boolean;
+  /** False where the report is unsupported (relays). */
+  raceReport?: boolean;
 }) {
+  const { t } = useTranslation();
+  const report = useRaceReportPath(competitor.id, raceReport);
   const fullName = `${competitor.lastname} ${competitor.firstname}`.trim();
 
   return (
@@ -46,6 +86,15 @@ export function MobileCompetitorActions({
             {competitor.organisation}
           </p>
         )}
+        {report && (
+          <Link
+            to={report.to}
+            params={report.params}
+            className="block py-1 text-sm font-medium underline underline-offset-2"
+          >
+            {t('Pages.Event.RaceReport.Title')}
+          </Link>
+        )}
         <FavoriteCompetitorButton competitorId={competitor.id} showLabel />
       </PopoverContent>
     </Popover>
@@ -57,6 +106,7 @@ export function ResultCompetitorName({
   fullNameOnMobile = false,
   trailing,
   containerProps,
+  raceReport = true,
 }: {
   competitor: ResultCompetitor;
   /** Full name instead of "Lastname F." on mobile (no radio columns). */
@@ -65,19 +115,23 @@ export function ResultCompetitorName({
   trailing?: ReactNode;
   /** Extra handlers/attributes for the name line (e.g. hover intent). */
   containerProps?: HTMLAttributes<HTMLDivElement>;
+  raceReport?: boolean;
 }) {
   return (
     <div className="flex min-w-0 items-center gap-1" {...containerProps}>
       <MobileCompetitorActions
         competitor={competitor}
         fullName={fullNameOnMobile}
+        raceReport={raceReport}
       />
       <FavoriteCompetitorButton
         competitorId={competitor.id}
         className="hidden sm:inline-flex"
       />
       <span className="hidden min-w-0 sm:block">
-        <CompetitorName competitor={competitor} />
+        <RaceReportNameLink competitorId={competitor.id} enabled={raceReport}>
+          <CompetitorName competitor={competitor} />
+        </RaceReportNameLink>
       </span>
       {trailing}
     </div>

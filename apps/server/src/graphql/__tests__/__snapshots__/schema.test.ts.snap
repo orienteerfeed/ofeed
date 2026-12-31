@@ -2173,6 +2173,7 @@ type Query {
   myEvents: [Event!]
   myNotifications(after: String, first: Int = 20): NotificationPage!
   myOrganizerOrganizations: [OrganizerOrganization!]!
+  myRaceCompetitorId(eventId: String!): Int
   mySplitDuelCompetitorId(classId: Int!): Int
 
   """Everybody entered in the event, by name. Needs competitors.read."""
@@ -2197,6 +2198,7 @@ type Query {
 
   """Ownerless events to resolve. Platform administrators only."""
   ownershipReviews: [OwnershipReview!]!
+  raceReport(competitorId: Int!, eventId: String!): RaceReport
   resultFeedByEvent(eventId: String!): [Competitor!]!
   searchEvents(query: String!): [Event]!
   searchOrganisationNames(eventId: String!, q: String!): [OrganisationName!]!
@@ -2214,6 +2216,102 @@ type Query {
   startListSetup(eventId: String!): StartListSetup!
   teamById(id: Int!): Team!
   teamsByClass(id: Int!): [Team!]
+}
+
+type RaceReport {
+  classCompetitors: [RaceReportClassCompetitor!]!
+  classId: Int!
+  className: String!
+  competitor: RaceReportCompetitor!
+  completeness: RaceReportCompleteness
+  eventId: String!
+  eventName: String!
+  insights: [RaceReportInsight!]!
+  legs: [RaceReportLeg!]!
+  methodology: RaceReportMethodology!
+  progressionReason: String
+  result: RaceReportResult!
+  splitsPublishAt: String
+  strongestLegs: [RaceReportStrongestLeg!]!
+  summary: RaceReportSummary!
+  topLossLegs: [Int!]!
+  unavailableReason: String
+}
+
+type RaceReportClassCompetitor {
+  firstname: String!
+  id: Int!
+  lastname: String!
+}
+
+type RaceReportCompetitor {
+  firstname: String!
+  id: Int!
+  lastname: String!
+  organisation: String
+  status: String!
+}
+
+type RaceReportCompleteness {
+  classified: Boolean!
+  legs: Int!
+  legsWithTime: Int!
+  missingPunches: Int!
+}
+
+type RaceReportInsight {
+  code: String!
+  control: String
+  count: Int
+  percent: Int
+  places: Int
+}
+
+type RaceReportLeg {
+  behindBest: Int
+  best: Int
+  cumulative: Int
+  duration: Int
+  estimatedLoss: Int
+  from: String!
+  index: Int!
+  legRank: Int
+  legRankCount: Int!
+  lossShare: Int
+  median: Float
+  position: Int
+  positionCount: Int
+  sampleSize: Int!
+  to: String!
+}
+
+type RaceReportMethodology {
+  estimatedLoss: String!
+  legIdentity: String!
+  limitations: [String!]!
+  minReferenceSample: Int!
+  reference: String!
+  units: String!
+}
+
+type RaceReportResult {
+  position: Int
+  rankedCount: Int
+  timeSeconds: Int
+}
+
+type RaceReportStrongestLeg {
+  index: Int!
+  percentFaster: Int!
+}
+
+type RaceReportSummary {
+  adjustedTimeReason: String
+  lossReason: String
+  performanceIndex: Float
+  theoreticalBest: Int
+  timeWithoutLosses: Int
+  totalEstimatedLoss: Int
 }
 
 type RadioCoursePoint {

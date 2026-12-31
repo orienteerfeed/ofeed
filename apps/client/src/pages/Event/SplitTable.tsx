@@ -30,7 +30,10 @@ import { useTranslation } from 'react-i18next';
 import { CompetitorName } from './CompetitorName';
 import { useEventFavorites } from './EventFavoritesProvider';
 import { FavoriteCompetitorButton } from './FavoriteCompetitorButton';
-import { MobileCompetitorActions } from './ResultCompetitorName';
+import {
+  MobileCompetitorActions,
+  RaceReportNameLink,
+} from './ResultCompetitorName';
 import { ResultsViewport } from './ResultsViewport';
 import {
   compareWithFavorites,
@@ -967,7 +970,9 @@ const CompetitorRow: React.FC<CompetitorRowProps> = ({
           <div className="flex min-w-0 flex-col">
             <MobileCompetitorActions competitor={competitor} />
             <span className="hidden truncate text-sm font-semibold sm:block">
-              <CompetitorName competitor={competitor} />
+              <RaceReportNameLink competitorId={competitor.id}>
+                <CompetitorName competitor={competitor} />
+              </RaceReportNameLink>
             </span>
             <span
               title={competitor.organisation}

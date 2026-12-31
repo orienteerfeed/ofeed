@@ -72,7 +72,7 @@ export function legsOf(competitor: AnalyticsCompetitor): Leg[] {
     const occurrence = (occurrences.get(pair) ?? 0) + 1;
     occurrences.set(pair, occurrence);
     const duration =
-      from.time !== null && to.time !== null && to.time >= from.time ? to.time - from.time : null;
+      from.time !== null && to.time !== null && to.time > from.time ? to.time - from.time : null;
     legs.push({
       key: `${pair}#${occurrence}`,
       from: from.code,
