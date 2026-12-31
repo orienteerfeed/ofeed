@@ -33,6 +33,7 @@ import { EventDetailTabs } from './EventDetailTabs';
 import { EventFavoritesProvider } from './EventFavoritesProvider';
 import type { Event } from '@/types/event';
 import { NotificationControlPanel } from './NotificationControlPanel';
+import { MyRaceButton } from './RaceReport/MyRaceButton';
 
 interface EventPageProps {
   eventId: string;
@@ -293,6 +294,8 @@ function EventPageContent({
           </div>
         </div>
       </section>
+
+      {!event.relay && <MyRaceButton eventId={event.id} />}
 
       <section className="container mx-auto px-4 pb-8">
         <EventDetailTabs
