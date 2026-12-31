@@ -8,7 +8,7 @@ import {
   MIN_REFERENCE_SAMPLE,
   analyzePerformance,
   buildLegReferences,
-  inRunOrder,
+  hasCourseVariants,
   legsOf,
   type AnalyticsCompetitor,
 } from './race-analytics.js';
@@ -42,30 +42,6 @@ export const EMPTY_ANALYSIS: RaceReportAnalysis = {
 };
 
 const HIGHLIGHTS = 3;
-
-function isSubsequence(part: readonly number[], whole: readonly number[]): boolean {
-  let next = 0;
-  for (const code of whole) {
-    if (next < part.length && part[next] === code) next += 1;
-  }
-  return next === part.length;
-}
-
-/**
- * Whether classified competitors ran different control sequences (forks, loops
- * in another order). A shorter sequence that only lacks controls is incomplete
- * data, not a variant.
- */
-export function hasCourseVariants(competitors: readonly AnalyticsCompetitor[]): boolean {
-  const sequences = competitors
-    .filter((competitor) => competitor.status === 'OK')
-    .map((competitor) => inRunOrder(competitor.splits).map((split) => split.controlCode));
-  const longest = sequences.reduce<number[]>(
-    (result, sequence) => (sequence.length > result.length ? sequence : result),
-    [],
-  );
-  return sequences.some((sequence) => !isSubsequence(sequence, longest));
-}
 
 /** `position` is the official final position; it closes the progression. */
 export function analyzeRaceReport(

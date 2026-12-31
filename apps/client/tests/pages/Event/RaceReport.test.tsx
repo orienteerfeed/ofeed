@@ -1,6 +1,7 @@
 import type { RaceReport, RaceReportLeg } from '@repo/shared';
-import { fireEvent, screen, within } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import { CombinedGraphQLErrors } from '@apollo/client';
+import { act, fireEvent, screen, within } from '@testing-library/react';
+import { useState, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MyRaceButton } from '@/pages/Event/RaceReport/MyRaceButton';
@@ -18,6 +19,8 @@ const mocks = vi.hoisted(() => ({
   authenticated: false,
   refetch: vi.fn(),
   options: vi.fn(),
+  // Replaced by the mocked hook so a test can deliver a later poll result.
+  push: null as unknown as (query: object) => void,
 }));
 
 vi.mock('react-i18next', () => ({
@@ -37,7 +40,9 @@ vi.mock('@apollo/client/react', () => ({
       };
     }
     mocks.options(options);
-    return { ...mocks.query, refetch: mocks.refetch };
+    const [query, setQuery] = useState(mocks.query);
+    mocks.push = next => setQuery(next as typeof mocks.query);
+    return { ...query, refetch: mocks.refetch };
   },
 }));
 vi.mock('@/stores/auth', () => ({
@@ -153,7 +158,7 @@ describe('RaceReportPage', () => {
     expect(screen.getByText('39:24')).toBeInTheDocument();
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(
-      screen.queryByText('Pages.Event.RaceReport.YourResult')
+      screen.queryByText('Pages.Event.PerformanceReport.YourResult')
     ).not.toBeInTheDocument();
     expect(mocks.options).toHaveBeenCalledWith(
       expect.objectContaining({ fetchPolicy: 'no-cache' })
@@ -176,7 +181,7 @@ describe('RaceReportPage', () => {
     mocks.mine = 3;
     await renderPage();
     expect(
-      screen.getByText('Pages.Event.RaceReport.YourResult')
+      screen.getByText('Pages.Event.PerformanceReport.YourResult')
     ).toBeInTheDocument();
   });
 
@@ -185,7 +190,9 @@ describe('RaceReportPage', () => {
     mocks.mine = 9;
     await renderPage();
     expect(
-      screen.getByRole('button', { name: 'Pages.Event.RaceReport.MyRace' })
+      screen.getByRole('button', {
+        name: 'Pages.Event.PerformanceReport.MyPerformance',
+      })
     ).toBeInTheDocument();
   });
 
@@ -205,7 +212,7 @@ describe('RaceReportPage', () => {
     };
     await renderPage();
     expect(
-      screen.getByText('Pages.Event.RaceReport.Reason.SPLITS_DISABLED')
+      screen.getByText('Pages.Event.PerformanceReport.Reason.SPLITS_DISABLED')
     ).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
     expect(screen.getAllByText('—')).toHaveLength(2);
@@ -227,17 +234,49 @@ describe('RaceReportPage', () => {
     await renderPage();
     expect(
       screen.getAllByText(
-        'Pages.Event.RaceReport.MetricReason.INCOMPLETE_SPLITS'
+        'Pages.Event.PerformanceReport.MetricReason.INCOMPLETE_SPLITS'
       ).length
     ).toBeGreaterThan(0);
     expect(screen.queryByText('0:00')).not.toBeInTheDocument();
+  });
+
+  it('keeps a loaded report when a poll loses the connection', async () => {
+    await renderPage();
+    const table = () => screen.queryByRole('table');
+    act(() =>
+      mocks.push({ data: undefined, loading: false, error: new Error('net') })
+    );
+    expect(table()).toBeInTheDocument();
+    expect(
+      screen.getByText('Pages.Event.PerformanceReport.RefreshFailed')
+    ).toBeInTheDocument();
+
+    // An answer from the server is never masked by the retained copy.
+    act(() =>
+      mocks.push({
+        data: undefined,
+        loading: false,
+        error: new CombinedGraphQLErrors({ errors: [{ message: 'no' }] }),
+      })
+    );
+    expect(table()).not.toBeInTheDocument();
+    act(() =>
+      mocks.push({
+        data: { raceReport: null },
+        loading: false,
+        error: undefined,
+      })
+    );
+    expect(
+      screen.getByText('Pages.Event.PerformanceReport.NotFound')
+    ).toBeInTheDocument();
   });
 
   it('has loading, not-found and retryable error states', async () => {
     mocks.query = { data: undefined, loading: true, error: undefined };
     const loading = await renderPage();
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Pages.Event.RaceReport.Loading'
+      'Pages.Event.PerformanceReport.Loading'
     );
     loading.unmount();
 
@@ -248,14 +287,16 @@ describe('RaceReportPage', () => {
     };
     const missing = await renderPage();
     expect(
-      screen.getByText('Pages.Event.RaceReport.NotFound')
+      screen.getByText('Pages.Event.PerformanceReport.NotFound')
     ).toBeInTheDocument();
     missing.unmount();
 
     mocks.query = { data: undefined, loading: false, error: new Error('x') };
     await renderPage();
     fireEvent.click(
-      screen.getByRole('button', { name: 'Pages.Event.RaceReport.Retry' })
+      screen.getByRole('button', {
+        name: 'Pages.Event.PerformanceReport.Retry',
+      })
     );
     expect(mocks.refetch).toHaveBeenCalled();
   });
@@ -269,7 +310,7 @@ describe('race report entry points', () => {
     );
     expect(screen.getByRole('link')).toHaveAttribute(
       'href',
-      '/events/race/race-report/3'
+      '/events/race/performance-report/3'
     );
     linked.unmount();
     await renderWithRouter(
@@ -288,7 +329,7 @@ describe('race report entry points', () => {
     const matched = await renderWithRouter(<MyRaceButton eventId="race" />);
     expect(screen.getByRole('link')).toHaveAttribute(
       'href',
-      '/events/race/race-report/3'
+      '/events/race/performance-report/3'
     );
     matched.unmount();
 

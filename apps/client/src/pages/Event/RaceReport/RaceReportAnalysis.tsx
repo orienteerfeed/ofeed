@@ -75,11 +75,11 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
   return (
     <div className="space-y-4">
       {insights.length > 0 && (
-        <Section title={t('Pages.Event.RaceReport.Insights')}>
+        <Section title={t('Pages.Event.PerformanceReport.Insights')}>
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {insights.map(insight => (
               <li key={insight.code}>
-                {t(`Pages.Event.RaceReport.Insight.${insight.code}`, {
+                {t(`Pages.Event.PerformanceReport.Insight.${insight.code}`, {
                   percent: insight.percent ?? 0,
                   count: insight.places ?? insight.count ?? 0,
                   control: controlLabel(t, insight.control ?? ''),
@@ -91,7 +91,7 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Section title={t('Pages.Event.RaceReport.LossAnalysis')}>
+        <Section title={t('Pages.Event.PerformanceReport.LossAnalysis')}>
           {hasLosses ? (
             <>
               <LossChart
@@ -103,7 +103,7 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
               {topLosses.length > 0 && (
                 <>
                   <h3 className="text-sm font-semibold">
-                    {t('Pages.Event.RaceReport.LargestLosses')}
+                    {t('Pages.Event.PerformanceReport.LargestLosses')}
                   </h3>
                   <ol className="space-y-1 text-sm">
                     {topLosses.map(leg => (
@@ -125,13 +125,13 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
           ) : (
             <p className="text-sm text-ink-muted">
               {t(
-                `Pages.Event.RaceReport.MetricReason.${summary.lossReason ?? 'INSUFFICIENT_SAMPLE'}`
+                `Pages.Event.PerformanceReport.MetricReason.${summary.lossReason ?? 'INSUFFICIENT_SAMPLE'}`
               )}
             </p>
           )}
         </Section>
 
-        <Section title={t('Pages.Event.RaceReport.StrongestLegs')}>
+        <Section title={t('Pages.Event.PerformanceReport.StrongestLegs')}>
           {strongest.length > 0 ? (
             <ol className="space-y-1 text-sm">
               {strongest.map(({ leg, percentFaster }) => (
@@ -140,7 +140,7 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
                   <span className="text-right tabular-nums">
                     {formatTime(leg.duration)}
                     {' · '}
-                    {t('Pages.Event.RaceReport.FasterThanPace', {
+                    {t('Pages.Event.PerformanceReport.FasterThanPace', {
                       percent: percentFaster,
                     })}
                   </span>
@@ -149,17 +149,17 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
             </ol>
           ) : (
             <p className="text-sm text-ink-muted">
-              {t('Pages.Event.RaceReport.NoStrongestLegs')}
+              {t('Pages.Event.PerformanceReport.NoStrongestLegs')}
             </p>
           )}
         </Section>
       </div>
 
-      <Section title={t('Pages.Event.RaceReport.Progression')}>
+      <Section title={t('Pages.Event.PerformanceReport.Progression')}>
         {report.progressionReason && (
           <p className="text-sm text-ink-muted">
             {t(
-              `Pages.Event.RaceReport.MetricReason.${report.progressionReason}`
+              `Pages.Event.PerformanceReport.MetricReason.${report.progressionReason}`
             )}
           </p>
         )}
@@ -168,13 +168,13 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
         ) : (
           !report.progressionReason && (
             <p className="text-sm text-ink-muted">
-              {t('Pages.Event.RaceReport.NoProgression')}
+              {t('Pages.Event.PerformanceReport.NoProgression')}
             </p>
           )
         )}
       </Section>
 
-      <Section title={t('Pages.Event.RaceReport.LegAnalysis')}>
+      <Section title={t('Pages.Event.PerformanceReport.LegAnalysis')}>
         {selected && (
           <div
             role="status"
@@ -194,7 +194,7 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
               ).map(([key, value]) => (
                 <div key={key}>
                   <dt className="text-xs text-ink-muted">
-                    {t(`Pages.Event.RaceReport.${key}`)}
+                    {t(`Pages.Event.PerformanceReport.${key}`)}
                   </dt>
                   <dd className="font-medium tabular-nums">{value}</dd>
                 </div>
@@ -202,7 +202,7 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
             </dl>
           </div>
         )}
-        <Table aria-label={t('Pages.Event.RaceReport.LegAnalysis')}>
+        <Table aria-label={t('Pages.Event.PerformanceReport.LegAnalysis')}>
           <TableHeader>
             <TableRow>
               {(
@@ -218,7 +218,7 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
                 ] as const
               ).map(key => (
                 <TableHead key={key} scope="col" className="whitespace-nowrap">
-                  {t(`Pages.Event.RaceReport.${key}`)}
+                  {t(`Pages.Event.PerformanceReport.${key}`)}
                 </TableHead>
               ))}
             </TableRow>
@@ -242,12 +242,12 @@ export function RaceReportAnalysis({ report }: { report: RaceReport }) {
                     {legButton(leg)}
                     {isTopLoss && (
                       <Badge variant="outline" className="ml-2">
-                        {t('Pages.Event.RaceReport.LargeLossBadge')}
+                        {t('Pages.Event.PerformanceReport.LargeLossBadge')}
                       </Badge>
                     )}
                     {isStrongest && (
                       <Badge variant="secondary" className="ml-2">
-                        {t('Pages.Event.RaceReport.StrongBadge')}
+                        {t('Pages.Event.PerformanceReport.StrongBadge')}
                       </Badge>
                     )}
                   </TableCell>

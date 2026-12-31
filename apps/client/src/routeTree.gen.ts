@@ -51,7 +51,7 @@ import { Route as EventsEventIdManageReportsRouteImport } from './routes/events/
 import { Route as EventsEventIdManageSettingsRouteImport } from './routes/events/$eventId/manage.settings'
 import { Route as EventsEventIdManageSetupRouteImport } from './routes/events/$eventId/manage.setup'
 import { Route as EventsEventIdManageStartListRouteImport } from './routes/events/$eventId/manage.start-list'
-import { Route as EventsEventIdRaceReportCompetitorIdRouteImport } from './routes/events/$eventId/race-report.$competitorId'
+import { Route as EventsEventIdPerformanceReportCompetitorIdRouteImport } from './routes/events/$eventId/performance-report.$competitorId'
 import { Route as OrganizerInvitationsEventTokenRouteImport } from './routes/organizer/invitations/event.$token'
 import { Route as OrganizerInvitationsOrganizationTokenRouteImport } from './routes/organizer/invitations/organization.$token'
 import { Route as EventsEventIdEntriesEntryIdEditRouteImport } from './routes/events/$eventId/entries_.$entryId_.edit'
@@ -286,10 +286,10 @@ const EventsEventIdManageStartListRoute =
     path: '/start-list',
     getParentRoute: () => EventsEventIdManageRoute,
   } as any)
-const EventsEventIdRaceReportCompetitorIdRoute =
-  EventsEventIdRaceReportCompetitorIdRouteImport.update({
-    id: '/events/$eventId/race-report/$competitorId',
-    path: '/events/$eventId/race-report/$competitorId',
+const EventsEventIdPerformanceReportCompetitorIdRoute =
+  EventsEventIdPerformanceReportCompetitorIdRouteImport.update({
+    id: '/events/$eventId/performance-report/$competitorId',
+    path: '/events/$eventId/performance-report/$competitorId',
     getParentRoute: () => rootRouteImport,
   } as any)
 const OrganizerInvitationsEventTokenRoute =
@@ -395,7 +395,7 @@ export interface FileRoutesByFullPath {
   '/events/$eventId/manage/settings': typeof EventsEventIdManageSettingsRoute
   '/events/$eventId/manage/setup': typeof EventsEventIdManageSetupRoute
   '/events/$eventId/manage/start-list': typeof EventsEventIdManageStartListRoute
-  '/events/$eventId/race-report/$competitorId': typeof EventsEventIdRaceReportCompetitorIdRoute
+  '/events/$eventId/performance-report/$competitorId': typeof EventsEventIdPerformanceReportCompetitorIdRoute
   '/organizer/invitations/event/$token': typeof OrganizerInvitationsEventTokenRoute
   '/organizer/invitations/organization/$token': typeof OrganizerInvitationsOrganizationTokenRoute
   '/events/$eventId/manage/': typeof EventsEventIdManageIndexRoute
@@ -448,7 +448,7 @@ export interface FileRoutesByTo {
   '/events/$eventId/manage/settings': typeof EventsEventIdManageSettingsRoute
   '/events/$eventId/manage/setup': typeof EventsEventIdManageSetupRoute
   '/events/$eventId/manage/start-list': typeof EventsEventIdManageStartListRoute
-  '/events/$eventId/race-report/$competitorId': typeof EventsEventIdRaceReportCompetitorIdRoute
+  '/events/$eventId/performance-report/$competitorId': typeof EventsEventIdPerformanceReportCompetitorIdRoute
   '/organizer/invitations/event/$token': typeof OrganizerInvitationsEventTokenRoute
   '/organizer/invitations/organization/$token': typeof OrganizerInvitationsOrganizationTokenRoute
   '/events/$eventId/manage': typeof EventsEventIdManageIndexRoute
@@ -504,7 +504,7 @@ export interface FileRoutesById {
   '/events/$eventId/manage/settings': typeof EventsEventIdManageSettingsRoute
   '/events/$eventId/manage/setup': typeof EventsEventIdManageSetupRoute
   '/events/$eventId/manage/start-list': typeof EventsEventIdManageStartListRoute
-  '/events/$eventId/race-report/$competitorId': typeof EventsEventIdRaceReportCompetitorIdRoute
+  '/events/$eventId/performance-report/$competitorId': typeof EventsEventIdPerformanceReportCompetitorIdRoute
   '/organizer/invitations/event/$token': typeof OrganizerInvitationsEventTokenRoute
   '/organizer/invitations/organization/$token': typeof OrganizerInvitationsOrganizationTokenRoute
   '/events/$eventId/manage/': typeof EventsEventIdManageIndexRoute
@@ -561,7 +561,7 @@ export interface FileRouteTypes {
     | '/events/$eventId/manage/settings'
     | '/events/$eventId/manage/setup'
     | '/events/$eventId/manage/start-list'
-    | '/events/$eventId/race-report/$competitorId'
+    | '/events/$eventId/performance-report/$competitorId'
     | '/organizer/invitations/event/$token'
     | '/organizer/invitations/organization/$token'
     | '/events/$eventId/manage/'
@@ -614,7 +614,7 @@ export interface FileRouteTypes {
     | '/events/$eventId/manage/settings'
     | '/events/$eventId/manage/setup'
     | '/events/$eventId/manage/start-list'
-    | '/events/$eventId/race-report/$competitorId'
+    | '/events/$eventId/performance-report/$competitorId'
     | '/organizer/invitations/event/$token'
     | '/organizer/invitations/organization/$token'
     | '/events/$eventId/manage'
@@ -669,7 +669,7 @@ export interface FileRouteTypes {
     | '/events/$eventId/manage/settings'
     | '/events/$eventId/manage/setup'
     | '/events/$eventId/manage/start-list'
-    | '/events/$eventId/race-report/$competitorId'
+    | '/events/$eventId/performance-report/$competitorId'
     | '/organizer/invitations/event/$token'
     | '/organizer/invitations/organization/$token'
     | '/events/$eventId/manage/'
@@ -717,7 +717,7 @@ export interface RootRouteChildren {
   EEventIdIndexRoute: typeof EEventIdIndexRoute
   EventsEventIdIndexRoute: typeof EventsEventIdIndexRoute
   EventsEventIdEntriesEntryIdRoute: typeof EventsEventIdEntriesEntryIdRoute
-  EventsEventIdRaceReportCompetitorIdRoute: typeof EventsEventIdRaceReportCompetitorIdRoute
+  EventsEventIdPerformanceReportCompetitorIdRoute: typeof EventsEventIdPerformanceReportCompetitorIdRoute
   OrganizerInvitationsEventTokenRoute: typeof OrganizerInvitationsEventTokenRoute
   OrganizerInvitationsOrganizationTokenRoute: typeof OrganizerInvitationsOrganizationTokenRoute
   EventsEventIdEntriesEntryIdEditRoute: typeof EventsEventIdEntriesEntryIdEditRoute
@@ -1019,11 +1019,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsEventIdManageStartListRouteImport
       parentRoute: typeof EventsEventIdManageRoute
     }
-    '/events/$eventId/race-report/$competitorId': {
-      id: '/events/$eventId/race-report/$competitorId'
-      path: '/events/$eventId/race-report/$competitorId'
-      fullPath: '/events/$eventId/race-report/$competitorId'
-      preLoaderRoute: typeof EventsEventIdRaceReportCompetitorIdRouteImport
+    '/events/$eventId/performance-report/$competitorId': {
+      id: '/events/$eventId/performance-report/$competitorId'
+      path: '/events/$eventId/performance-report/$competitorId'
+      fullPath: '/events/$eventId/performance-report/$competitorId'
+      preLoaderRoute: typeof EventsEventIdPerformanceReportCompetitorIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/organizer/invitations/event/$token': {
@@ -1195,8 +1195,8 @@ const rootRouteChildren: RootRouteChildren = {
   EEventIdIndexRoute: EEventIdIndexRoute,
   EventsEventIdIndexRoute: EventsEventIdIndexRoute,
   EventsEventIdEntriesEntryIdRoute: EventsEventIdEntriesEntryIdRoute,
-  EventsEventIdRaceReportCompetitorIdRoute:
-    EventsEventIdRaceReportCompetitorIdRoute,
+  EventsEventIdPerformanceReportCompetitorIdRoute:
+    EventsEventIdPerformanceReportCompetitorIdRoute,
   OrganizerInvitationsEventTokenRoute: OrganizerInvitationsEventTokenRoute,
   OrganizerInvitationsOrganizationTokenRoute:
     OrganizerInvitationsOrganizationTokenRoute,

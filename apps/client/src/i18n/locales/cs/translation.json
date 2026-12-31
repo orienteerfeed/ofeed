@@ -2635,15 +2635,15 @@
           }
         }
       },
-      "RaceReport": {
-        "Title": "Rozbor závodu",
-        "MyRace": "Můj závod",
+      "PerformanceReport": {
+        "Title": "Rozbor výkonu",
+        "MyPerformance": "Můj výkon",
         "YourResult": "Tvůj výsledek",
         "BackToResults": "Zpět na výsledky",
-        "Loading": "Načítám rozbor závodu…",
-        "ErrorTitle": "Rozbor závodu se nepodařilo načíst",
+        "Loading": "Načítám rozbor výkonu…",
+        "ErrorTitle": "Rozbor výkonu se nepodařilo načíst",
         "Retry": "Zkusit znovu",
-        "NotFoundTitle": "Rozbor závodu není k dispozici",
+        "NotFoundTitle": "Rozbor výkonu není k dispozici",
         "NotFound": "Tento rozbor neexistuje nebo výsledky nejsou zveřejněné.",
         "UnavailableTitle": "Analýza není k dispozici",
         "FinishTime": "Cílový čas",
@@ -2704,12 +2704,13 @@
         "Methodology": {
           "Title": "Jak se to počítá?",
           "Reference": "Každý úsek se porovnává s nejrychlejším klasifikovaným závodníkem, který běžel stejný úsek.",
-          "EstimatedLoss": "Obvyklé tempo je medián poměru tvých časů úseků k nejlepším. Čas nad toto tempo je odhadovaná ztráta; úsek vyžaduje alespoň {{count}} klasifikované časy.",
+          "EstimatedLoss": "Obvyklé tempo je medián poměru časů úseků daného závodníka k nejlepším. Čas nad toto tempo je odhadovaná ztráta; úsek vyžaduje alespoň {{count}} klasifikované časy.",
           "AdjustedTime": "Čas bez ztrát je cílový čas minus odhadované ztráty. Nejde o čas, kterého by se dalo zaručeně dosáhnout.",
           "Strongest": "Nejsilnější jsou úseky zaběhnuté nejvíce pod obvyklým tempem.",
           "Position": "Umístění řadí průběžný čas mezi klasifikovanými závodníky s časem na dané kontrole.",
           "Limitations": "Samotné mezičasy neukazují příčinu pomalého úseku, například chybu v orientaci."
-        }
+        },
+        "RefreshFailed": "Nepodařilo se obnovit data. Zobrazují se naposledy načtená."
       }
     },
     "Home": {

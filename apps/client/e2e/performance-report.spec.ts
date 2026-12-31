@@ -92,14 +92,16 @@ for (const [name, width, theme] of [
   ['desktop', 1280, 'light'],
   ['mobile', 390, 'dark'],
 ] as const) {
-  test.describe(`race report, ${name} ${theme}`, () => {
+  test.describe(`performance report, ${name} ${theme}`, () => {
     test.use({ viewport: { width, height: 900 } });
 
-    test('signed-in user opens My race and inspects it', async ({ page }) => {
+    test('signed-in user opens My performance and inspects it', async ({
+      page,
+    }) => {
       await open(page, true, theme);
       await page.goto(`/events/${eventDetailId}`);
-      await page.getByRole('link', { name: 'My race' }).click();
-      await expect(page).toHaveURL(/race-report\/1$/);
+      await page.getByRole('link', { name: 'My performance' }).click();
+      await expect(page).toHaveURL(/performance-report\/1$/);
       await expect(
         page.getByRole('heading', { level: 1, name: 'Jan Novák' })
       ).toBeVisible();
@@ -127,14 +129,14 @@ for (const [name, width, theme] of [
       page,
     }) => {
       await open(page, false, theme);
-      await page.goto(`/events/${eventDetailId}/race-report/1`);
+      await page.goto(`/events/${eventDetailId}/performance-report/1`);
       await expect(
         page.getByRole('heading', { level: 1, name: 'Jan Novák' })
       ).toBeVisible();
       await expect(page.getByText('Your result')).toHaveCount(0);
       await page.getByRole('combobox', { name: 'Competitor' }).click();
       await page.getByRole('option', { name: 'Svoboda Jan' }).click();
-      await expect(page).toHaveURL(/race-report\/2$/);
+      await expect(page).toHaveURL(/performance-report\/2$/);
       await page.getByRole('link', { name: 'Back to results' }).click();
       await expect(page).toHaveURL(/tab=results/);
     });

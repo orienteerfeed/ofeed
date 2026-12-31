@@ -1,7 +1,9 @@
 import type { RaceReport } from '@repo/shared';
+import { CombinedGraphQLErrors } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { ArrowLeft, Loader2 } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from '@/components/organisms';
 import { Button } from '@/components/ui/button';
@@ -36,7 +38,17 @@ export function RaceReportPage({
     fetchPolicy: 'no-cache',
     pollInterval: 30000,
   });
-  const report = data?.raceReport;
+  const [loaded, setLoaded] = useState<RaceReport | null>(null);
+  if (data && data.raceReport !== loaded) setLoaded(data.raceReport);
+  // A failed poll on a flaky connection must not blank the report on screen. A
+  // revoked publication arrives as data, and a server error is never masked.
+  const retained =
+    loaded?.eventId === eventId &&
+    loaded.competitor.id === competitorId &&
+    !(error && CombinedGraphQLErrors.is(error))
+      ? loaded
+      : undefined;
+  const report = data ? data.raceReport : retained;
   const myCompetitorId = useMyRaceCompetitorId(eventId);
 
   const openCompetitor = (id: number) => {
@@ -45,7 +57,7 @@ export function RaceReportPage({
   };
 
   return (
-    <MainPageLayout t={t} pageName={t('Pages.Event.RaceReport.Title')}>
+    <MainPageLayout t={t} pageName={t('Pages.Event.PerformanceReport.Title')}>
       <div className="container mx-auto space-y-4 px-4 pt-4 pb-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button asChild variant="ghost" size="sm" className="-ml-2">
@@ -58,7 +70,7 @@ export function RaceReportPage({
               }}
             >
               <ArrowLeft aria-hidden="true" />
-              {t('Pages.Event.RaceReport.BackToResults')}
+              {t('Pages.Event.PerformanceReport.BackToResults')}
             </Link>
           </Button>
           {report && (
@@ -69,7 +81,7 @@ export function RaceReportPage({
                     size="sm"
                     onClick={() => openCompetitor(myCompetitorId)}
                   >
-                    {t('Pages.Event.RaceReport.MyRace')}
+                    {t('Pages.Event.PerformanceReport.MyPerformance')}
                   </Button>
                 )}
               <Label htmlFor="race-report-competitor">
@@ -94,34 +106,43 @@ export function RaceReportPage({
           )}
         </div>
 
-        {loading && !data ? (
+        {loading && !report ? (
           <div role="status" className="flex justify-center gap-2 py-16">
             <Loader2 aria-hidden="true" className="size-6 animate-spin" />
-            <span>{t('Pages.Event.RaceReport.Loading')}</span>
+            <span>{t('Pages.Event.PerformanceReport.Loading')}</span>
           </div>
-        ) : error ? (
+        ) : error && !report ? (
           <Alert
             severity="error"
             variant="outlined"
-            title={t('Pages.Event.RaceReport.ErrorTitle')}
+            title={t('Pages.Event.PerformanceReport.ErrorTitle')}
           >
             <Button variant="outline" size="sm" onClick={() => void refetch()}>
-              {t('Pages.Event.RaceReport.Retry')}
+              {t('Pages.Event.PerformanceReport.Retry')}
             </Button>
           </Alert>
         ) : !report ? (
           <Alert
             severity="warning"
             variant="outlined"
-            title={t('Pages.Event.RaceReport.NotFoundTitle')}
+            title={t('Pages.Event.PerformanceReport.NotFoundTitle')}
           >
-            {t('Pages.Event.RaceReport.NotFound')}
+            {t('Pages.Event.PerformanceReport.NotFound')}
           </Alert>
         ) : (
-          <RaceReportView
-            report={report}
-            isOwnResult={myCompetitorId === report.competitor.id}
-          />
+          <>
+            {error && (
+              <Alert
+                severity="warning"
+                variant="outlined"
+                title={t('Pages.Event.PerformanceReport.RefreshFailed')}
+              />
+            )}
+            <RaceReportView
+              report={report}
+              isOwnResult={myCompetitorId === report.competitor.id}
+            />
+          </>
         )}
       </div>
     </MainPageLayout>

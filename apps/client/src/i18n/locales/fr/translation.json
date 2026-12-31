@@ -2773,9 +2773,9 @@
       },
       "Description": "Vue d’ensemble des évènements",
       "MyEventsDescription": "Évènements dont vous êtes actuellement propriétaire. Ceux sur lesquels vous travaillez en tant que membre de l’équipe figurent dans l’espace organisateur.",
-      "RaceReport": {
+      "PerformanceReport": {
         "Title": "Analyse de course",
-        "MyRace": "Ma course",
+        "MyPerformance": "Ma course",
         "YourResult": "Votre résultat",
         "BackToResults": "Retour aux résultats",
         "Loading": "Chargement de l’analyse…",
@@ -2829,23 +2829,24 @@
           "NO_SPLITS": "Aucun temps intermédiaire pour ce coureur."
         },
         "Insight": {
-          "TOP_LOSSES_SHARE": "Vos deux plus grandes pertes estimées représentent {{percent}} % de la perte estimée totale.",
-          "STRONGEST_LEG": "Votre meilleure performance relative est l’interposte vers {{control}} : {{percent}} % plus rapide que votre allure habituelle.",
-          "NO_TIME_LOSS": "Aucun interposte n’a été plus lent que votre allure habituelle.",
-          "POSITIONS_GAINED_one": "Vous avez gagné {{count}} place entre le poste {{control}} et l’arrivée.",
-          "POSITIONS_GAINED_other": "Vous avez gagné {{count}} places entre le poste {{control}} et l’arrivée.",
-          "POSITIONS_LOST_one": "Vous avez perdu {{count}} place entre le poste {{control}} et l’arrivée.",
-          "POSITIONS_LOST_other": "Vous avez perdu {{count}} places entre le poste {{control}} et l’arrivée."
+          "TOP_LOSSES_SHARE": "Les deux plus grandes pertes estimées représentent {{percent}} % de la perte estimée totale.",
+          "STRONGEST_LEG": "La meilleure performance relative est l’interposte vers {{control}} : {{percent}} % plus rapide que l’allure habituelle.",
+          "NO_TIME_LOSS": "Aucun interposte n’a été plus lent que l’allure habituelle.",
+          "POSITIONS_GAINED_one": "{{count}} place gagnée entre le poste {{control}} et l’arrivée.",
+          "POSITIONS_GAINED_other": "{{count}} places gagnées entre le poste {{control}} et l’arrivée.",
+          "POSITIONS_LOST_one": "{{count}} place perdue entre le poste {{control}} et l’arrivée.",
+          "POSITIONS_LOST_other": "{{count}} places perdues entre le poste {{control}} et l’arrivée."
         },
         "Methodology": {
           "Title": "Comment est-ce calculé ?",
           "Reference": "Chaque interposte est comparé au coureur classé le plus rapide sur le même interposte.",
-          "EstimatedLoss": "Votre allure habituelle est la médiane du rapport entre vos temps et les meilleurs. Le temps au-delà est la perte estimée ; un interposte exige au moins {{count}} temps classés.",
+          "EstimatedLoss": "L’allure habituelle est la médiane du rapport entre les temps du coureur et les meilleurs. Le temps au-delà est la perte estimée ; un interposte exige au moins {{count}} temps classés.",
           "AdjustedTime": "Le temps sans pertes est le temps final moins les pertes estimées. Ce n’est pas un temps garanti.",
-          "Strongest": "Les meilleurs interpostes sont les plus en dessous de votre allure habituelle.",
+          "Strongest": "Les meilleurs interpostes sont les plus en dessous de l’allure habituelle.",
           "Position": "Le classement ordonne le temps cumulé des coureurs classés ayant un temps à ce poste.",
           "Limitations": "Les temps intermédiaires seuls n’indiquent pas la cause d’un interposte lent, comme une erreur d’orientation."
-        }
+        },
+        "RefreshFailed": "Actualisation impossible. Les dernières données chargées sont affichées."
       }
     },
     "Checkout": {

@@ -92,7 +92,7 @@ export function MobileCompetitorActions({
             params={report.params}
             className="block py-1 text-sm font-medium underline underline-offset-2"
           >
-            {t('Pages.Event.RaceReport.Title')}
+            {t('Pages.Event.PerformanceReport.Title')}
           </Link>
         )}
         <FavoriteCompetitorButton competitorId={competitor.id} showLabel />

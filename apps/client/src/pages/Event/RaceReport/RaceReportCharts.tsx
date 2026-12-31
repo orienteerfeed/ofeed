@@ -39,7 +39,7 @@ export function LossChart({
   return (
     <div
       role="img"
-      aria-label={t('Pages.Event.RaceReport.LossChartLabel')}
+      aria-label={t('Pages.Event.PerformanceReport.LossChartLabel')}
       className="h-56 w-full text-ink-muted"
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -52,7 +52,7 @@ export function LossChart({
             contentStyle={tooltipStyle}
             formatter={value => [
               formatLoss(Number(value)),
-              t('Pages.Event.RaceReport.EstimatedLoss'),
+              t('Pages.Event.PerformanceReport.EstimatedLoss'),
             ]}
             labelFormatter={index => {
               const leg = legs.find(entry => entry.index === Number(index));
@@ -98,7 +98,7 @@ export function ProgressionChart({ legs }: { legs: readonly RaceReportLeg[] }) {
   return (
     <div
       role="img"
-      aria-label={t('Pages.Event.RaceReport.ProgressionChartLabel')}
+      aria-label={t('Pages.Event.PerformanceReport.ProgressionChartLabel')}
       className="h-56 w-full text-ink-muted"
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -119,7 +119,7 @@ export function ProgressionChart({ legs }: { legs: readonly RaceReportLeg[] }) {
             contentStyle={tooltipStyle}
             formatter={value => [
               `${value}.`,
-              t('Pages.Event.RaceReport.Position'),
+              t('Pages.Event.PerformanceReport.Position'),
             ]}
           />
           <Line

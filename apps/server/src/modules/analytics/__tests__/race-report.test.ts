@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { legsOf, type AnalyticsCompetitor } from '../race-analytics.js';
-import { analyzeRaceReport, hasCourseVariants } from '../race-report.js';
+import { hasCourseVariants, legsOf, type AnalyticsCompetitor } from '../race-analytics.js';
+import { analyzeRaceReport } from '../race-report.js';
 
 const runner = (
   id: number,
@@ -81,6 +81,27 @@ describe('race report analysis', () => {
     expect(report.legs.at(-1)!.position).toBe(1);
 
     expect(hasCourseVariants([...field, runner(7, [60, 180], 240, 'OK', [31, 33])])).toBe(false);
+  });
+
+  it('keeps a competitor with a missing split in the ranking at later controls', () => {
+    const lost = runner(5, [50, 170], 230, 'OK', [31, 33]);
+    const all = [...field, lost];
+    const last = (entry: AnalyticsCompetitor) =>
+      analyzeRaceReport(entry, all, { position: 1, rankedCount: 5 }).legs.at(-2)!;
+    expect(last(lost)).toMatchObject({ to: '33', position: 1, positionCount: 5 });
+    expect(last(field[0]!)).toMatchObject({ to: '33', position: 2, positionCount: 5 });
+  });
+
+  it('does not rank a repeated control for a competitor missing one of its visits', () => {
+    const loop = (id: number, times: number[], codes: number[]) =>
+      runner(id, times, 400, 'OK', codes);
+    const all = [
+      loop(1, [60, 120, 180], [31, 32, 31]),
+      loop(2, [66, 132, 198], [31, 32, 31]),
+      loop(3, [125, 185], [32, 31]),
+    ];
+    const report = analyzeRaceReport(all[2]!, all, { position: 3, rankedCount: 3 });
+    expect(report.legs[1]).toMatchObject({ to: '31', position: null });
   });
 
   it('treats a zero-length leg as invalid timing, not as a best time', () => {

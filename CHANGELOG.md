@@ -10,9 +10,9 @@ and this project adheres to
 
 ### Added
 
-- Race report for any competitor with published splits: estimated time losses by
+- Performance report for any competitor with published splits: estimated time losses by
   leg, strongest legs, position progression, deterministic insights and the
-  method behind them; linked from results and splits, with a **My race** action
+  method behind them; linked from results and splits, with a **My performance** action
   for users with a linked ORIS account. A leg of zero length is now treated as
   missing timing by race analytics, including the MCP tools.
 - Organization owners can archive an organization. Events, results and payments

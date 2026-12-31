@@ -1,4 +1,4 @@
-# Race report
+# Performance report
 
 Issue: none linked yet (no GitHub issue was provided with the request).
 
@@ -8,11 +8,14 @@ Explain one competitor's race beyond the final result: estimated relative time
 losses per leg, strongest legs, position progression and a few deterministic
 insights. Available to anyone who may read the published results and splits.
 
+The user-facing name avoids "race" (product terminology); code and GraphQL
+keep `raceReport`.
+
 ## Product behaviour
 
-- Route `/events/{eventId}/race-report/{competitorId}`, linked from the results
+- Route `/events/{eventId}/performance-report/{competitorId}`, linked from the results
   list and split table. No account is required.
-- A signed-in user with a linked ORIS account sees **My race** on the event page
+- A signed-in user with a linked ORIS account sees **My performance** on the event page
   when exactly one entry of the event matches their registration for the event
   year. Otherwise nothing is preselected; any competitor can be opened manually.
   Opening a report never asserts identity or ownership.
@@ -41,7 +44,8 @@ Authoritative source: `modules/visibility/event-visibility.policy.ts`
 | Event staff with `results.read` | Policy bypass, as elsewhere |
 
 The client reads the report with `no-cache` and polls, so revoked publication
-removes data. Linking an ORIS account grants no additional access.
+removes data. A poll that fails to reach the server keeps the loaded report
+with a warning. Linking an ORIS account grants no additional access.
 
 ## Methodology
 
@@ -56,8 +60,11 @@ removes data. Linking an ORIS account grants no additional access.
   the relative difference, at most 3.
 - Share of loss = leg loss / total loss, only when the total is available.
 - Position at a control = competition ranking (1, 2, 2, 4) of elapsed time among
-  classified competitors with a time there; the count is shown. Withheld when
-  classified competitors ran different control sequences (forks, loops).
+  classified competitors with a time at that visit of the control, whatever
+  control preceded it; the count is shown. On a repeated control, a competitor
+  missing one of its visits is not ranked there. Withheld in the report when
+  classified competitors ran different control sequences (forks, loops); MCP
+  then ranks only those sharing the leg.
 - Theoretical best is withheld unless every leg has a sufficient sample.
 - Official position = competition ranking of OK competitors by final time.
 
@@ -114,7 +121,7 @@ saying so; the report answers `CLASS_TOO_LARGE` instead.
 Vitest: engine regression, report builder, access control (anonymous, staff,
 unpublished, result modes, cross-event IDs), ORIS matching, GraphQL schema;
 client component states and result-name links. Playwright
-(`e2e/race-report.spec.ts`): My race, leg selection, competitor switch and
+(`e2e/performance-report.spec.ts`): My performance, leg selection, competitor switch and
 return to results, desktop light and mobile dark.
 
 ## Future extensions

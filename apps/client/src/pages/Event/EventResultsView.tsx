@@ -2223,7 +2223,7 @@ const ClubResultsView = ({
                                   <TableCell className="px-2 py-1 text-sm font-medium">
                                     <ResultCompetitorName
                                       competitor={runner}
-                                      raceReport={false}
+                                      raceReport={!isRelay}
                                     />
                                   </TableCell>
                                   <TableCell className="px-2 py-1">
@@ -3088,7 +3088,10 @@ const RelayResultsView = ({
                         </TableCell>
                         <TableCell className="px-2 py-1 text-sm font-medium">
                           <div className="flex flex-col">
-                            <ResultCompetitorName competitor={competitor} />
+                            <ResultCompetitorName
+                              competitor={competitor}
+                              raceReport={false}
+                            />
                             <MobileClubName
                               clubName={competitor.organisation}
                               referenceText={mobileClubWidthReference}

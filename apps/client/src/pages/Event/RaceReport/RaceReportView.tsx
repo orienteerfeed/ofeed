@@ -47,7 +47,7 @@ export function RaceReportView({
             {competitor.firstname} {competitor.lastname}
           </h1>
           {isOwnResult && (
-            <Badge>{t('Pages.Event.RaceReport.YourResult')}</Badge>
+            <Badge>{t('Pages.Event.PerformanceReport.YourResult')}</Badge>
           )}
         </div>
         <p className="text-sm text-ink-muted">
@@ -67,10 +67,10 @@ export function RaceReportView({
           <Card key={metric.label}>
             <CardContent className="space-y-1 p-4">
               <dt className="text-xs font-medium text-ink-muted">
-                {t(`Pages.Event.RaceReport.${metric.label}`)}
+                {t(`Pages.Event.PerformanceReport.${metric.label}`)}
                 {'estimate' in metric && (
                   <span className="block font-normal">
-                    {t('Pages.Event.RaceReport.Estimate')}
+                    {t('Pages.Event.PerformanceReport.Estimate')}
                   </span>
                 )}
               </dt>
@@ -79,7 +79,9 @@ export function RaceReportView({
               </dd>
               {'reason' in metric && metric.reason && (
                 <dd className="text-xs text-ink-muted">
-                  {t(`Pages.Event.RaceReport.MetricReason.${metric.reason}`)}
+                  {t(
+                    `Pages.Event.PerformanceReport.MetricReason.${metric.reason}`
+                  )}
                 </dd>
               )}
             </CardContent>
@@ -91,9 +93,9 @@ export function RaceReportView({
         <Alert
           severity="info"
           variant="outlined"
-          title={t('Pages.Event.RaceReport.UnavailableTitle')}
+          title={t('Pages.Event.PerformanceReport.UnavailableTitle')}
         >
-          {t(`Pages.Event.RaceReport.Reason.${unavailableReason}`)}
+          {t(`Pages.Event.PerformanceReport.Reason.${unavailableReason}`)}
           {report.splitsPublishAt &&
             ` (${formatDateTime(new Date(report.splitsPublishAt), getLocaleKey(i18n.language))})`}
         </Alert>
@@ -103,7 +105,7 @@ export function RaceReportView({
 
       <details className="rounded-md border border-line bg-surface p-4 text-sm">
         <summary className="cursor-pointer font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          {t('Pages.Event.RaceReport.Methodology.Title')}
+          {t('Pages.Event.PerformanceReport.Methodology.Title')}
         </summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-muted">
           {(
@@ -117,7 +119,7 @@ export function RaceReportView({
             ] as const
           ).map(key => (
             <li key={key}>
-              {t(`Pages.Event.RaceReport.Methodology.${key}`, {
+              {t(`Pages.Event.PerformanceReport.Methodology.${key}`, {
                 count: report.methodology.minReferenceSample,
               })}
             </li>

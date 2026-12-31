@@ -21,7 +21,7 @@ function MyRaceLink({ eventId }: { eventId: string }) {
       <Button asChild className="w-full sm:w-auto">
         <Link to={report.to} params={report.params}>
           <FileChartColumn aria-hidden="true" />
-          {t('Pages.Event.RaceReport.MyRace')}
+          {t('Pages.Event.PerformanceReport.MyPerformance')}
         </Link>
       </Button>
     </div>

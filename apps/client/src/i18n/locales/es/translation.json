@@ -2629,9 +2629,9 @@
           }
         }
       },
-      "RaceReport": {
+      "PerformanceReport": {
         "Title": "Análisis de carrera",
-        "MyRace": "Mi carrera",
+        "MyPerformance": "Mi carrera",
         "YourResult": "Tu resultado",
         "BackToResults": "Volver a los resultados",
         "Loading": "Cargando el análisis…",
@@ -2685,23 +2685,24 @@
           "NO_SPLITS": "No hay parciales de este corredor."
         },
         "Insight": {
-          "TOP_LOSSES_SHARE": "Tus dos mayores pérdidas estimadas suman el {{percent}} % de la pérdida estimada total.",
-          "STRONGEST_LEG": "Tu mejor rendimiento relativo fue en el tramo hasta {{control}}: un {{percent}} % más rápido que tu ritmo habitual.",
-          "NO_TIME_LOSS": "Ningún tramo fue más lento que tu ritmo habitual.",
-          "POSITIONS_GAINED_one": "Ganaste {{count}} puesto desde el control {{control}} hasta la meta.",
-          "POSITIONS_GAINED_other": "Ganaste {{count}} puestos desde el control {{control}} hasta la meta.",
-          "POSITIONS_LOST_one": "Perdiste {{count}} puesto desde el control {{control}} hasta la meta.",
-          "POSITIONS_LOST_other": "Perdiste {{count}} puestos desde el control {{control}} hasta la meta."
+          "TOP_LOSSES_SHARE": "Las dos mayores pérdidas estimadas suman el {{percent}} % de la pérdida estimada total.",
+          "STRONGEST_LEG": "El mejor rendimiento relativo fue en el tramo hasta {{control}}: un {{percent}} % más rápido que el ritmo habitual.",
+          "NO_TIME_LOSS": "Ningún tramo fue más lento que el ritmo habitual.",
+          "POSITIONS_GAINED_one": "{{count}} puesto ganado desde el control {{control}} hasta la meta.",
+          "POSITIONS_GAINED_other": "{{count}} puestos ganados desde el control {{control}} hasta la meta.",
+          "POSITIONS_LOST_one": "{{count}} puesto perdido desde el control {{control}} hasta la meta.",
+          "POSITIONS_LOST_other": "{{count}} puestos perdidos desde el control {{control}} hasta la meta."
         },
         "Methodology": {
           "Title": "¿Cómo se calcula?",
           "Reference": "Cada tramo se compara con el clasificado más rápido que corrió el mismo tramo.",
-          "EstimatedLoss": "Tu ritmo habitual es la mediana de la relación entre tus tiempos y los mejores. El tiempo por encima de ese ritmo es la pérdida estimada; un tramo necesita al menos {{count}} tiempos clasificados.",
+          "EstimatedLoss": "El ritmo habitual es la mediana de la relación entre los tiempos del corredor y los mejores. El tiempo por encima de ese ritmo es la pérdida estimada; un tramo necesita al menos {{count}} tiempos clasificados.",
           "AdjustedTime": "El tiempo sin pérdidas es el tiempo final menos las pérdidas estimadas. No es un tiempo garantizado.",
-          "Strongest": "Los mejores tramos son los corridos más por debajo de tu ritmo habitual.",
+          "Strongest": "Los mejores tramos son los corridos más por debajo del ritmo habitual.",
           "Position": "Las posiciones ordenan el tiempo acumulado de los clasificados con tiempo en ese control.",
           "Limitations": "Los parciales por sí solos no muestran la causa de un tramo lento, como un error de orientación."
-        }
+        },
+        "RefreshFailed": "No se pudo actualizar. Se muestran los últimos datos cargados."
       }
     },
     "Home": {
