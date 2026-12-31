@@ -10,6 +10,7 @@ import {
   buildLegReferences,
   hasCourseVariants,
   legsOf,
+  rankingField,
   type AnalyticsCompetitor,
 } from './race-analytics.js';
 
@@ -82,7 +83,7 @@ export function analyzeRaceReport(
           ? null
           : finish
           ? result.rankedCount
-          : reference?.cumulatives.length ?? null,
+          : rankingField(ownLegs, ownLegs[offset]!, reference).length,
     };
   });
 

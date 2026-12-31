@@ -35,7 +35,8 @@ export function LossChart({
   onSelectLeg: (index: number) => void;
 }) {
   const { t } = useTranslation();
-  const data = legs.map(leg => ({ ...leg, loss: leg.estimatedLoss ?? 0 }));
+  // Unknown stays null: no bar, and never a zero loss.
+  const data = legs.map(leg => ({ ...leg, loss: leg.estimatedLoss }));
   return (
     <div
       role="img"
@@ -50,8 +51,9 @@ export function LossChart({
           <Tooltip
             cursor={{ fill: 'var(--sunk)' }}
             contentStyle={tooltipStyle}
+            filterNull={false}
             formatter={value => [
-              formatLoss(Number(value)),
+              formatLoss(typeof value === 'number' ? value : null),
               t('Pages.Event.PerformanceReport.EstimatedLoss'),
             ]}
             labelFormatter={index => {
@@ -62,10 +64,9 @@ export function LossChart({
           <Bar
             dataKey="loss"
             isAnimationActive={false}
-            onClick={(_, position) => {
-              const leg = data[position];
-              if (leg) onSelectLeg(leg.index);
-            }}
+            // Bars without an estimate are not drawn, so the position among
+            // the drawn ones is not the leg index.
+            onClick={bar => onSelectLeg((bar.payload as RaceReportLeg).index)}
           >
             {data.map(leg => (
               <Cell

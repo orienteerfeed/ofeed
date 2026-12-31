@@ -104,6 +104,24 @@ describe('race report analysis', () => {
     expect(report.legs[1]).toMatchObject({ to: '31', position: null });
   });
 
+  it('ranks a repeated control by each runner’s own visit, whatever the input order', () => {
+    const lap = (id: number, times: number[], codes: number[]) =>
+      runner(id, times, 500, 'OK', codes);
+    // Lacks the first loop, so its leg 32>33 ends at what looks like the first visit.
+    const incomplete = lap(1, [200, 260], [32, 33]);
+    const complete = [
+      lap(2, [60, 120, 190, 250], [31, 33, 32, 33]),
+      lap(3, [66, 132, 210, 280], [31, 33, 32, 33]),
+    ];
+    for (const all of [
+      [incomplete, ...complete],
+      [...complete, incomplete],
+    ]) {
+      const report = analyzeRaceReport(complete[0]!, all, { position: 1, rankedCount: 3 });
+      expect(report.legs[3]).toMatchObject({ to: '33', position: 1, positionCount: 2 });
+    }
+  });
+
   it('treats a zero-length leg as invalid timing, not as a best time', () => {
     expect(legsOf(runner(1, [60, 60, 180], 240))[1]!.duration).toBeNull();
   });

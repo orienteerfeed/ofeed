@@ -31,6 +31,8 @@ export interface Leg {
   to: string;
   /** 1-based position on this competitor's course. */
   index: number;
+  /** Which visit of the end control this is on this competitor's course, e.g. `33#2`. */
+  visit: string;
   /** Elapsed time at the end of the leg, seconds. */
   cumulative: number | null;
   /** Duration of the leg, seconds; null when a punch or time is missing. */
@@ -64,6 +66,7 @@ export function legsOf(competitor: AnalyticsCompetitor): Leg[] {
     { code: FINISH, time: competitor.time },
   ];
   const occurrences = new Map<string, number>();
+  const visits = new Map<string, number>();
   const legs: Leg[] = [];
   for (let i = 1; i < points.length; i += 1) {
     const from = points[i - 1]!;
@@ -71,6 +74,8 @@ export function legsOf(competitor: AnalyticsCompetitor): Leg[] {
     const pair = `${from.code}>${to.code}`;
     const occurrence = (occurrences.get(pair) ?? 0) + 1;
     occurrences.set(pair, occurrence);
+    const visit = (visits.get(to.code) ?? 0) + 1;
+    visits.set(to.code, visit);
     const duration =
       from.time !== null && to.time !== null && to.time > from.time ? to.time - from.time : null;
     legs.push({
@@ -78,6 +83,7 @@ export function legsOf(competitor: AnalyticsCompetitor): Leg[] {
       from: from.code,
       to: to.code,
       index: i,
+      visit: `${to.code}#${visit}`,
       cumulative: to.time,
       duration,
     });
@@ -135,15 +141,11 @@ function rankingsByVisit(competitors: readonly AnalyticsCompetitor[]) {
   const times = new Map<string, Array<{ competitorId: number; cumulative: number }>>();
   for (const { id, legs } of fields) {
     const own = controlVisits(legs);
-    const seen = new Map<string, number>();
     for (const leg of legs) {
-      const visit = (seen.get(leg.to) ?? 0) + 1;
-      seen.set(leg.to, visit);
       if (leg.cumulative === null || own.get(leg.to) !== required.get(leg.to)) continue;
-      const key = `${leg.to}#${visit}`;
-      const list = times.get(key) ?? [];
+      const list = times.get(leg.visit) ?? [];
       list.push({ competitorId: id, cumulative: leg.cumulative });
-      times.set(key, list);
+      times.set(leg.visit, list);
     }
   }
   return { required, times };
@@ -167,8 +169,8 @@ export interface LegReference {
   /** All competitors who ran this leg with a valid time (for ranks). */
   durations: ReadonlyArray<{ competitorId: number; duration: number }>;
   cumulatives: ReadonlyArray<{ competitorId: number; cumulative: number }>;
-  /** Visits of the end control a competitor needs to be ranked there; 0 on course variants. */
-  requiredVisits: number;
+  /** Rankings per control visit, shared by all references; null on course variants. */
+  rankings: ReturnType<typeof rankingsByVisit> | null;
 }
 
 export function buildLegReferences(competitors: readonly AnalyticsCompetitor[]) {
@@ -180,25 +182,19 @@ export function buildLegReferences(competitors: readonly AnalyticsCompetitor[]) 
       reference: number[];
       durations: Array<{ competitorId: number; duration: number }>;
       cumulatives: Array<{ competitorId: number; cumulative: number }>;
-      /** Visit of the end control this leg finishes, e.g. `33#1`. */
-      visit: string;
     }
   >();
   // On forks and reordered loops only competitors sharing the leg are comparable.
   const rankings = hasCourseVariants(competitors) ? null : rankingsByVisit(competitors);
   for (const competitor of competitors) {
     const classified = competitor.status === 'OK';
-    const seen = new Map<string, number>();
     for (const leg of legsOf(competitor)) {
-      const visit = (seen.get(leg.to) ?? 0) + 1;
-      seen.set(leg.to, visit);
       const entry = map.get(leg.key) ?? {
         from: leg.from,
         to: leg.to,
         reference: [],
         durations: [],
         cumulatives: [],
-        visit: `${leg.to}#${visit}`,
       };
       if (leg.duration !== null) {
         entry.durations.push({ competitorId: competitor.id, duration: leg.duration });
@@ -220,8 +216,8 @@ export function buildLegReferences(competitors: readonly AnalyticsCompetitor[]) 
       median: median(entry.reference),
       sampleSize: entry.reference.length,
       durations: entry.durations,
-      cumulatives: rankings ? rankings.times.get(entry.visit) ?? [] : entry.cumulatives,
-      requiredVisits: rankings?.required.get(entry.to) ?? 0,
+      cumulatives: entry.cumulatives,
+      rankings,
     });
   }
   return references;
@@ -230,6 +226,23 @@ export function buildLegReferences(competitors: readonly AnalyticsCompetitor[]) 
 /** Standard competition ranking (1, 2, 2, 4) of `value` within `values` (lower is better). */
 export function rankOf(value: number, values: readonly number[]): number {
   return values.filter((other) => other < value).length + 1;
+}
+
+/**
+ * Elapsed times a competitor is ranked against at the end of one of their legs.
+ * Empty when their visit of a repeated control cannot be identified.
+ */
+export function rankingField(
+  legs: readonly Leg[],
+  leg: Leg,
+  reference: LegReference | undefined,
+): number[] {
+  if (!reference) return [];
+  const { rankings } = reference;
+  if (!rankings) return reference.cumulatives.map((entry) => entry.cumulative);
+  const own = controlVisits(legs).get(leg.to) ?? 0;
+  if (own < (rankings.required.get(leg.to) ?? 0)) return [];
+  return (rankings.times.get(leg.visit) ?? []).map((entry) => entry.cumulative);
 }
 
 export interface LegAnalysis {
@@ -284,11 +297,10 @@ export function analyzePerformance(
     }
   }
   const performanceIndex = median(ratios);
-  const visits = controlVisits(legs);
   const analyses: LegAnalysis[] = legs.map((leg) => {
     const reference = references.get(leg.key);
     const durations = reference?.durations.map((entry) => entry.duration) ?? [];
-    const cumulatives = reference?.cumulatives.map((entry) => entry.cumulative) ?? [];
+    const field = rankingField(legs, leg, reference);
     const usable =
       reference && reference.best !== null && reference.sampleSize >= MIN_REFERENCE_SAMPLE;
     const expected =
@@ -308,10 +320,8 @@ export function analyzePerformance(
           ? Math.max(0, Math.round(leg.duration - expected))
           : null,
       position:
-        leg.cumulative !== null &&
-        competitor.status === 'OK' &&
-        (visits.get(leg.to) ?? 0) >= (reference?.requiredVisits ?? 0)
-          ? rankOf(leg.cumulative, cumulatives)
+        leg.cumulative !== null && competitor.status === 'OK' && field.length > 0
+          ? rankOf(leg.cumulative, field)
           : null,
       sampleSize: reference?.sampleSize ?? 0,
     };

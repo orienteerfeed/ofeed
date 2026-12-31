@@ -142,3 +142,37 @@ for (const [name, width, theme] of [
     });
   });
 }
+
+test('a leg without an estimate is not charted as a zero loss', async ({
+  page,
+}) => {
+  const partial = report(1);
+  const unknown = {
+    ...partial,
+    legs: partial.legs.map(leg =>
+      leg.index === 1 ? { ...leg, estimatedLoss: null, lossShare: null } : leg
+    ),
+  };
+  await mockApi(page, {
+    language: 'en',
+    graphql: { RaceReport: { raceReport: unknown } },
+  });
+  await page.goto(`/events/${eventDetailId}/performance-report/1`);
+  const chart = page.getByRole('img', { name: /^Bar chart/ });
+  const surface = chart.locator('.recharts-surface');
+  const box = (await surface.boundingBox())!;
+  const tooltip = chart.locator('.recharts-tooltip-wrapper');
+
+  // Four equal bands after the 48 px axis: hover the first, then click the second.
+  const band = (box.width - 56) / 4;
+  await page.mouse.move(box.x + 48 + band / 2, box.y + box.height / 2);
+  await expect(tooltip).toContainText('Start → 31');
+  await expect(tooltip).toContainText('—');
+  await expect(tooltip).not.toContainText('0:00');
+
+  await chart.locator('.recharts-bar-rectangle path').first().click();
+  // The tooltip is a status region too; only the readout lists the sample.
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Compared finishers' })
+  ).toContainText('31 → 32');
+});
