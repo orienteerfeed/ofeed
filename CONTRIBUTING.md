@@ -7,6 +7,9 @@ before making a change.
 Please note we have a code of conduct, please follow it in all your interactions
 with the project. See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 
+Security vulnerabilities must be reported privately using the process in
+[SECURITY.md](SECURITY.md), not through public issues or pull requests.
+
 ## Contributor License Agreement (CLA)
 
 This repository is published under `GPL-3.0`.
