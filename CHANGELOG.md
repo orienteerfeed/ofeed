@@ -10,6 +10,11 @@ and this project adheres to
 
 ### Added
 
+- Performance report for any competitor with published splits: estimated time losses by
+  leg, strongest legs, position progression, deterministic insights and the
+  method behind them; linked from results and splits, with a **My performance** action
+  for users with a linked ORIS account. A leg of zero length is now treated as
+  missing timing by race analytics, including the MCP tools.
 - Organization owners can archive an organization. Events, results and payments
   are kept; the identifier and the ČSOS club verification are released so the
   organization can be created again.

@@ -24,6 +24,7 @@ const KNOWN_PATHS = [
   '/checkout',
   '/events/$eventId',
   '/events/$eventId/manage/settings',
+  '/events/$eventId/performance-report/$competitorId',
   '/admin',
 ];
 

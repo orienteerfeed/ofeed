@@ -6,6 +6,7 @@ import {
   subscribeWithInitial,
 } from '../../lib/pubsub.js';
 import type { GraphQLAuthContext } from '../../graphql/context.types.js';
+import { findLinkedRegistration } from '../analytics/linked-registration.js';
 import {
   assertSplitPublicationAccessible,
   assertSplitPublicationAccessibleForCompetitor,
@@ -141,10 +142,7 @@ export async function findMySplitDuelCompetitorId(
   classId: number,
 ): Promise<number | null> {
   const userId = getAuthenticatedJwtUserId(auth);
-  const identity = await prisma.userIdentity.findUnique({
-    where: { userId_provider: { userId, provider: 'ORIS' }, user: { deletedAt: null } },
-    select: { providerUserId: true },
-  });
+  const identity = await findLinkedRegistration(prisma, userId);
   if (!identity) return null;
 
   const eventClass = await prisma.class.findFirst({
@@ -166,16 +164,11 @@ export async function findMySplitDuelCompetitorId(
     classId,
   );
 
-  const year = eventClass.event.date.getUTCFullYear();
-  const [registration, otherRegistration] = await prisma.registration.findMany({
-    where: { source: 'ORIS', externalId: identity.providerUserId, sport: 'OB', year },
-    select: { registration: true },
-    take: 2,
-  });
-  if (!registration || otherRegistration) return null;
+  const registration = await identity.inYear(eventClass.event.date.getUTCFullYear());
+  if (!registration) return null;
 
   const matches = await prisma.competitor.findMany({
-    where: { classId, registration: registration.registration },
+    where: { classId, registration },
     select: { id: true },
     take: 2,
   });

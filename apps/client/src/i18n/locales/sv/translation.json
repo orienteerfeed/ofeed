@@ -2627,6 +2627,81 @@
             "Waiting": "Väntar på data"
           }
         }
+      },
+      "PerformanceReport": {
+        "Title": "Loppanalys",
+        "MyPerformance": "Mitt lopp",
+        "YourResult": "Ditt resultat",
+        "BackToResults": "Tillbaka till resultaten",
+        "Loading": "Laddar loppanalysen…",
+        "ErrorTitle": "Loppanalysen kunde inte laddas",
+        "Retry": "Försök igen",
+        "NotFoundTitle": "Loppanalysen är inte tillgänglig",
+        "NotFound": "Analysen finns inte eller så är resultaten inte publicerade.",
+        "UnavailableTitle": "Analysen är inte tillgänglig",
+        "FinishTime": "Sluttid",
+        "FinalPosition": "Placering",
+        "TotalLoss": "Uppskattad tidsförlust",
+        "AdjustedTime": "Uppskattad tid utan förluster",
+        "Estimate": "Uppskattning",
+        "Insights": "Iakttagelser",
+        "LossAnalysis": "Uppskattad tidsförlust per sträcka",
+        "LossChartLabel": "Stapeldiagram över uppskattad förlust på varje sträcka. Samma värden finns i sträcktabellen.",
+        "LargestLosses": "Största uppskattade förlusterna",
+        "EstimatedLoss": "Uppskattad förlust",
+        "StrongestLegs": "Starkaste sträckorna",
+        "NoStrongestLegs": "Ingen sträcka sticker ut mot vanlig fart, eller så saknas jämförbara data.",
+        "FasterThanPace": "{{percent}} % snabbare än vanligt",
+        "Progression": "Placering under loppet",
+        "ProgressionChartLabel": "Linjediagram över placeringen efter varje kontroll. Samma värden finns i sträcktabellen.",
+        "NoProgression": "Inte tillräckligt med jämförbara data för placeringar.",
+        "Position": "Placering",
+        "LegAnalysis": "Sträckanalys",
+        "Leg": "Sträcka",
+        "Controls": "Kontroller",
+        "LegTime": "Sträcktid",
+        "LegRank": "Sträckplacering",
+        "BestTime": "Bästa tid",
+        "CumulativeTime": "Totaltid",
+        "ReferenceSample": "Jämförda löpare",
+        "LargeLossBadge": "Stor förlust",
+        "StrongBadge": "Stark",
+        "MetricReason": {
+          "INCOMPLETE_SPLITS": "Vissa sträcktider saknas.",
+          "INSUFFICIENT_SAMPLE": "För få jämförbara löpare.",
+          "NOT_CLASSIFIED": "Endast för klassade löpare.",
+          "FORKED_COURSE": "Gafflad bana: placeringar vid kontrollerna kan inte jämföras."
+        },
+        "Reason": {
+          "UNSUPPORTED_RELAY": "Loppanalysen stöder ännu inte stafetter och lagtävlingar.",
+          "UNSUPPORTED_SCORE_O": "Loppanalysen stöder ännu inte poängorientering.",
+          "UNORDERED_RESULTS": "Arrangören publicerar klassen utan rangordning.",
+          "HIDDEN_BY_RESULT_MODE": "Arrangören publicerar klassen utan tider.",
+          "SPLITS_WAITING_FOR_LAST_START": "Sträcktiderna publiceras efter sista start.",
+          "SPLITS_WAITING_FOR_SCHEDULED": "Sträcktiderna är inte publicerade ännu.",
+          "SPLITS_DISABLED": "Sträcktider publiceras inte för det här evenemanget.",
+          "CLASS_TOO_LARGE": "Klassen är för stor för att analyseras.",
+          "NO_SPLITS": "Det finns inga sträcktider för den här löparen."
+        },
+        "Insight": {
+          "TOP_LOSSES_SHARE": "De två största uppskattade förlusterna utgör {{percent}} % av den totala uppskattade förlusten.",
+          "STRONGEST_LEG": "Den relativt bästa prestationen var sträckan till {{control}}: {{percent}} % snabbare än vanlig fart.",
+          "NO_TIME_LOSS": "Ingen sträcka var långsammare än vanlig fart.",
+          "POSITIONS_GAINED_one": "{{count}} placering vunnen från kontroll {{control}} till mål.",
+          "POSITIONS_GAINED_other": "{{count}} placeringar vunna från kontroll {{control}} till mål.",
+          "POSITIONS_LOST_one": "{{count}} placering förlorad från kontroll {{control}} till mål.",
+          "POSITIONS_LOST_other": "{{count}} placeringar förlorade från kontroll {{control}} till mål."
+        },
+        "Methodology": {
+          "Title": "Hur beräknas detta?",
+          "Reference": "Varje sträcka jämförs med den snabbaste klassade löparen på samma sträcka.",
+          "EstimatedLoss": "Vanlig fart är medianen av kvoten mellan löparens sträcktider och de bästa. Tid utöver den är uppskattad förlust; en sträcka kräver minst {{count}} klassade tider.",
+          "AdjustedTime": "Tid utan förluster är sluttiden minus uppskattade förluster. Det är ingen garanterad tid.",
+          "Strongest": "Starkaste sträckorna är de som sprungits längst under vanlig fart.",
+          "Position": "Placeringen rangordnar totaltiden bland klassade löpare med en tid vid kontrollen.",
+          "Limitations": "Sträcktider ensamma visar inte orsaken till en långsam sträcka, till exempel ett orienteringsfel."
+        },
+        "RefreshFailed": "Det gick inte att uppdatera. Senast laddade data visas."
       }
     },
     "Profile": {

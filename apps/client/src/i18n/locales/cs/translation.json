@@ -2634,6 +2634,83 @@
             "Waiting": "Čeká na data"
           }
         }
+      },
+      "PerformanceReport": {
+        "Title": "Rozbor výkonu",
+        "MyPerformance": "Můj výkon",
+        "YourResult": "Tvůj výsledek",
+        "BackToResults": "Zpět na výsledky",
+        "Loading": "Načítám rozbor výkonu…",
+        "ErrorTitle": "Rozbor výkonu se nepodařilo načíst",
+        "Retry": "Zkusit znovu",
+        "NotFoundTitle": "Rozbor výkonu není k dispozici",
+        "NotFound": "Tento rozbor neexistuje nebo výsledky nejsou zveřejněné.",
+        "UnavailableTitle": "Analýza není k dispozici",
+        "FinishTime": "Cílový čas",
+        "FinalPosition": "Umístění",
+        "TotalLoss": "Odhadovaná časová ztráta",
+        "AdjustedTime": "Odhadovaný čas bez ztrát",
+        "Estimate": "Odhad",
+        "Insights": "Postřehy",
+        "LossAnalysis": "Odhadovaná ztráta po úsecích",
+        "LossChartLabel": "Sloupcový graf odhadované ztráty na jednotlivých úsecích. Stejné hodnoty obsahuje tabulka úseků.",
+        "LargestLosses": "Největší odhadované ztráty",
+        "EstimatedLoss": "Odhadovaná ztráta",
+        "StrongestLegs": "Nejsilnější úseky",
+        "NoStrongestLegs": "Žádný úsek nevyniká nad obvyklé tempo, nebo chybí srovnatelná data.",
+        "FasterThanPace": "o {{percent}} % rychleji než obvykle",
+        "Progression": "Průběh umístění",
+        "ProgressionChartLabel": "Spojnicový graf umístění po každé kontrole. Stejné hodnoty obsahuje tabulka úseků.",
+        "NoProgression": "Pro zobrazení umístění není dost srovnatelných dat.",
+        "Position": "Pořadí",
+        "LegAnalysis": "Rozbor úseků",
+        "Leg": "Úsek",
+        "Controls": "Kontroly",
+        "LegTime": "Čas úseku",
+        "LegRank": "Pořadí na úseku",
+        "BestTime": "Nejlepší čas",
+        "CumulativeTime": "Kumulativní čas",
+        "ReferenceSample": "Srovnávaných v cíli",
+        "LargeLossBadge": "Velká ztráta",
+        "StrongBadge": "Silný",
+        "MetricReason": {
+          "INCOMPLETE_SPLITS": "Některé mezičasy chybí.",
+          "INSUFFICIENT_SAMPLE": "Příliš málo srovnatelných závodníků.",
+          "NOT_CLASSIFIED": "Jen pro klasifikované závodníky.",
+          "FORKED_COURSE": "Rozdělená trať: umístění na kontrolách nelze porovnat."
+        },
+        "Reason": {
+          "UNSUPPORTED_RELAY": "Rozbor zatím nepodporuje štafety a týmové akce.",
+          "UNSUPPORTED_SCORE_O": "Rozbor zatím nepodporuje score orientační běh.",
+          "UNORDERED_RESULTS": "Pořadatel tuto kategorii zveřejňuje bez pořadí.",
+          "HIDDEN_BY_RESULT_MODE": "Pořadatel tuto kategorii zveřejňuje bez časů.",
+          "SPLITS_WAITING_FOR_LAST_START": "Mezičasy se zveřejní po posledním startu.",
+          "SPLITS_WAITING_FOR_SCHEDULED": "Mezičasy zatím nejsou zveřejněné.",
+          "SPLITS_DISABLED": "Mezičasy této akce se nezveřejňují.",
+          "CLASS_TOO_LARGE": "Kategorie je pro analýzu příliš velká.",
+          "NO_SPLITS": "Pro tohoto závodníka nejsou mezičasy."
+        },
+        "Insight": {
+          "TOP_LOSSES_SHARE": "Dvě největší odhadované ztráty tvoří {{percent}} % celkové odhadované ztráty.",
+          "STRONGEST_LEG": "Relativně nejsilnější byl úsek na {{control}}: o {{percent}} % rychleji než obvyklé tempo.",
+          "NO_TIME_LOSS": "Žádný úsek nebyl pomalejší než obvyklé tempo.",
+          "POSITIONS_GAINED_one": "Od kontroly {{control}} do cíle zisk {{count}} místa.",
+          "POSITIONS_GAINED_few": "Od kontroly {{control}} do cíle zisk {{count}} míst.",
+          "POSITIONS_GAINED_other": "Od kontroly {{control}} do cíle zisk {{count}} míst.",
+          "POSITIONS_LOST_one": "Od kontroly {{control}} do cíle ztráta {{count}} místa.",
+          "POSITIONS_LOST_few": "Od kontroly {{control}} do cíle ztráta {{count}} míst.",
+          "POSITIONS_LOST_other": "Od kontroly {{control}} do cíle ztráta {{count}} míst."
+        },
+        "Methodology": {
+          "Title": "Jak se to počítá?",
+          "Reference": "Každý úsek se porovnává s nejrychlejším klasifikovaným závodníkem, který běžel stejný úsek.",
+          "EstimatedLoss": "Obvyklé tempo je medián poměru časů úseků daného závodníka k nejlepším. Čas nad toto tempo je odhadovaná ztráta; úsek vyžaduje alespoň {{count}} klasifikované časy.",
+          "AdjustedTime": "Čas bez ztrát je cílový čas minus odhadované ztráty. Nejde o čas, kterého by se dalo zaručeně dosáhnout.",
+          "Strongest": "Nejsilnější jsou úseky zaběhnuté nejvíce pod obvyklým tempem.",
+          "Position": "Umístění řadí průběžný čas mezi klasifikovanými závodníky s časem na dané kontrole.",
+          "Limitations": "Samotné mezičasy neukazují příčinu pomalého úseku, například chybu v orientaci."
+        },
+        "RefreshFailed": "Nepodařilo se obnovit data. Zobrazují se naposledy načtená."
       }
     },
     "Home": {

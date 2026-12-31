@@ -38,6 +38,11 @@ export const PATHNAMES = {
     params: { eventId } as const,
     url: `/e/${eventId}`,
   }),
+  eventRaceReport: (eventId: string, competitorId: number) => ({
+    to: '/events/$eventId/performance-report/$competitorId',
+    params: { eventId, competitorId: String(competitorId) } as const,
+    url: `/events/${eventId}/performance-report/${competitorId}`,
+  }),
   eventReport: (eventId: string) => ({
     to: '/events/$eventId/manage/report',
     params: { eventId } as const,
