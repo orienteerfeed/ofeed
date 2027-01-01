@@ -29,6 +29,8 @@ and this project adheres to
 - About page: Jan Sháněl is listed among the contributors.
 - The category results header shows the course climb next to the length.
 
+- Client: Romanian language in the language selector, with Romanian plurals and date
+  formats.
 - Board: Romanian language, translated by the Weblate community. Strings not yet
   translated fall back to English.
 - Spectator reactions on result rows (#707, ADR 0035): eight reactions with live

@@ -6,6 +6,7 @@ import de from '@/i18n/locales/de/translation.json';
 import en from '@/i18n/locales/en/translation.json';
 import es from '@/i18n/locales/es/translation.json';
 import fr from '@/i18n/locales/fr/translation.json';
+import ro from '@/i18n/locales/ro/translation.json';
 import sv from '@/i18n/locales/sv/translation.json';
 import {
   PAPER,
@@ -16,7 +17,7 @@ import {
 import { sampleReceipt } from '@/pages/Event/Readout/sample-receipt';
 import type { ReadoutReceipt } from '@/pages/Event/Readout/useReadoutReceipt';
 
-const locales = { cs, de, en, es, fr, sv };
+const locales = { cs, de, en, es, fr, ro, sv };
 
 const translator = (messages: unknown) =>
   ((key: string, options?: Record<string, unknown>) => {

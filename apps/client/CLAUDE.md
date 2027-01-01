@@ -30,7 +30,7 @@ Top-level under `src/routes/`: `auth/`, `admin/`, `events/$eventId/`, plus `inde
 
 ## Localization
 
-Supported locales: `en`, `cs`, `es`, `de`, `sv`, `fr` under `src/i18n/locales/<lang>/`. Keep all locale files in sync when adding keys.
+Supported locales: `en`, `cs`, `es`, `de`, `sv`, `fr`, `ro` under `src/i18n/locales/<lang>/`. Keep all locale files in sync when adding keys.
 
 ## Testing
 

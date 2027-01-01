@@ -1,7 +1,7 @@
 import type { Locale } from 'date-fns';
 import { format, formatDuration, isValid, parse, parseISO } from 'date-fns';
 import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
-import { cs, de, enGB, es, fr, sv } from 'date-fns/locale';
+import { cs, de, enGB, es, fr, ro, sv } from 'date-fns/locale';
 
 export const DATE_FORMATS = {
   date: 'd. M. yyyy',
@@ -12,8 +12,8 @@ export const DATE_FORMATS = {
   timeHhMm: 'HH:mm',
 } as const;
 
-export type LocaleKey = 'cs' | 'enGB' | 'es' | 'de' | 'fr' | 'sv';
-const LOCALES: Record<LocaleKey, Locale> = { cs, enGB, es, de, fr, sv };
+export type LocaleKey = 'cs' | 'enGB' | 'es' | 'de' | 'fr' | 'ro' | 'sv';
+const LOCALES: Record<LocaleKey, Locale> = { cs, enGB, es, de, fr, ro, sv };
 const TIME_HH_MM_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const TIME_HH_MM_SS_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
 const ISO_DATE_PREFIX_PATTERN = /^(\d{4}-\d{2}-\d{2})/;
@@ -25,11 +25,12 @@ export function getLocaleKey(language?: string): LocaleKey {
   if (normalized.startsWith('de')) return 'de';
   if (normalized.startsWith('es')) return 'es';
   if (normalized.startsWith('fr')) return 'fr';
+  if (normalized.startsWith('ro')) return 'ro';
   if (normalized.startsWith('sv')) return 'sv';
   return 'enGB';
 }
 
-/** date-fns locale for an i18n language code (cs, de, es, fr, sv; en -> en-GB) */
+/** date-fns locale for an i18n language code (cs, de, es, fr, ro, sv; en -> en-GB) */
 export function getDateFnsLocale(language?: string): Locale {
   return LOCALES[getLocaleKey(language)];
 }
