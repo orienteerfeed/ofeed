@@ -32,6 +32,7 @@ describe('getLocaleKey', () => {
     ['DE', 'de'],
     ['es-ES', 'es'],
     ['fr', 'fr'],
+    ['ro-RO', 'ro'],
     ['sv-SE', 'sv'],
     ['en-US', 'enGB'],
     ['pl', 'enGB'],

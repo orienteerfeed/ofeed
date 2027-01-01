@@ -6,13 +6,13 @@
 //
 // <entries.json> maps a dotted path to one value per locale:
 //   { "Pages.About.Title": { "en": "About", "cs": "O nás", "de": "…",
-//                            "fr": "…", "es": "…", "sv": "…" } }
+//                            "fr": "…", "es": "…", "ro": "…", "sv": "…" } }
 // Every locale must be present; the script fails before writing otherwise.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const LOCALES = ['en', 'cs', 'de', 'fr', 'es', 'sv'];
+const LOCALES = ['en', 'cs', 'de', 'fr', 'es', 'ro', 'sv'];
 const root = join(
   dirname(fileURLToPath(import.meta.url)),
   '..',

@@ -1,0 +1,92 @@
+{
+  "Back": "Înapoi",
+  "Or": "Sau",
+  "And": "și",
+  "Table": {
+    "NoData": "Nu există date disponibile în tabel"
+  },
+  "Operations": {
+    "Submit": "Trimite",
+    "CopiedToClipboard": "Copiat în clipboard",
+    "Submitting": "Se trimite...",
+    "Deleting": "Se șterge...",
+    "Success": "Succes",
+    "Error": "Eroare",
+    "Create": "Creează",
+    "Update": "Actualizează",
+    "Cancel": "Anulează",
+    "Save": "Salvează",
+    "Configure": "Configurează"
+  },
+  "Settings": "Setări",
+  "Loading": "Se încarcă...",
+  "Error": "Eroare",
+  "ErrorMessage": "Hopa! Ceva nu a funcționat.",
+  "UploadFail": "Încărcarea a eșuat",
+  "Orienteering": {
+    "Class": "Categorie"
+  },
+  "Sex": {
+    "B": "Ambele",
+    "M": "Masculin",
+    "F": "Feminin"
+  },
+  "Timer": {
+    "Days": "zile",
+    "Hours": "ore",
+    "Minutes": "minute",
+    "Seconds": "secunde"
+  },
+  "Share": "Distribuie",
+  "ShareLink": "Distribuie linkul",
+  "ShareQR": "Distribuie codul QR",
+  "Print": "Tipărește",
+  "Copy": "Copiază",
+  "CopyLink": "Copiază linkul",
+  "Public": "Public",
+  "Private": "Privat",
+  "Search": "Caută",
+  "Close": "Închide",
+  "OpenMenu": "Deschide meniul",
+  "NoResults": "Niciun rezultat",
+  "TypeAtLeastNCharacters": "Număr minim de caractere: {{n}}…",
+  "View": "Vizualizare",
+  "ComingSoon": "În curând",
+  "NotImplementedTitle": "Încă neimplementat",
+  "NotImplementedDescription": "Funcția nu este încă disponibilă. Lucrăm la ea.",
+  "Experimental": {
+    "Label": "Experimental",
+    "Description": "Această funcție este încă în dezvoltare și testare. Se poate modifica și poate conține erori."
+  },
+  "Testing": {
+    "Label": "În testare",
+    "Description": "Această funcție alfa nu a fost încă testată de un grup mai larg de utilizatori. Feedbackul este binevenit."
+  },
+  "Theme": {
+    "Toggle": "Schimbă tema"
+  },
+  "Connectivity": {
+    "Label": "Starea conexiunii",
+    "Synced": "Sincronizat",
+    "Pending": "Așteaptă sincronizarea",
+    "Synchronizing": "Se sincronizează…",
+    "SyncFailed": "Sincronizarea a eșuat, se va reîncerca",
+    "Offline": "Offline – modificările sunt salvate pe acest dispozitiv",
+    "CloudUnavailable": "OFeed este inaccesibil – modificările sunt salvate pe acest dispozitiv",
+    "Degraded": "OFeed răspunde cu erori",
+    "EdgeConnected": "Conectat la serverul local al evenimentului",
+    "Conflicts": "Conflictele necesită o decizie",
+    "AuthExpired": "Autentificați-vă din nou pentru sincronizare",
+    "StorageFailure": "Nu se poate salva pe acest dispozitiv",
+    "RetryNow": "Reîncearcă acum",
+    "PendingCount_one": "{{count}} modificare în așteptare",
+    "PendingCount_few": "{{count}} modificări în așteptare",
+    "PendingCount_other": "{{count}} de modificări în așteptare",
+    "ConflictCount_one": "{{count}} conflict",
+    "ConflictCount_few": "{{count}} conflicte",
+    "ConflictCount_other": "{{count}} de conflicte",
+    "RejectedCount_one": "{{count}} respinsă",
+    "RejectedCount_few": "{{count}} respinse",
+    "RejectedCount_other": "{{count}} respinse"
+  }
+}

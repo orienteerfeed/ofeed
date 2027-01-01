@@ -41,7 +41,7 @@ describe('i18n bootstrap', () => {
     expect(i18n.language).toBe('de');
     expect(i18n.resolvedLanguage).toBe('de');
     expect(i18n.options.supportedLngs).toEqual(
-      expect.arrayContaining(['en', 'cs', 'es', 'de', 'fr', 'sv'])
+      expect.arrayContaining(['en', 'cs', 'es', 'de', 'fr', 'ro', 'sv'])
     );
     expect(i18n.options.defaultNS).toBe('translation');
   });

@@ -51,6 +51,12 @@ const LANGUAGES: Language[] = [
     nativeName: 'Français',
   },
   {
+    key: 'ro',
+    country: 'ro',
+    label: 'Romanian',
+    nativeName: 'Română',
+  },
+  {
     key: 'sv',
     country: 'se',
     label: 'Swedish',

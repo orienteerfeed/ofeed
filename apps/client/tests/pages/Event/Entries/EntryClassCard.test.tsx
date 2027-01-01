@@ -9,6 +9,7 @@ import de from '@/i18n/locales/de/translation.json';
 import en from '@/i18n/locales/en/translation.json';
 import es from '@/i18n/locales/es/translation.json';
 import fr from '@/i18n/locales/fr/translation.json';
+import ro from '@/i18n/locales/ro/translation.json';
 import sv from '@/i18n/locales/sv/translation.json';
 import { EntryClassCard } from '@/pages/Event/Entries/EntryClassCard';
 
@@ -32,7 +33,7 @@ beforeAll(async () => {
   await i18n.init({
     lng: 'cs',
     resources: Object.fromEntries(
-      Object.entries({ cs, de, en, es, fr, sv }).map(
+      Object.entries({ cs, de, en, es, fr, ro, sv }).map(
         ([language, translation]) => [language, { translation }]
       )
     ),
@@ -83,6 +84,7 @@ describe('EntryClassCard', () => {
     ['de', '1 Platz', '29 Plätze', '10 von 50 belegt'],
     ['es', '1 plaza', '29 plazas', '10 de 50 ocupadas'],
     ['fr', '1 place', '29 places', '10 sur 50 occupées'],
+    ['ro', '1 loc', '29 de locuri', 'Ocupate 10 din 50'],
     ['sv', '1 plats', '29 platser', '10 av 50 upptagna'],
   ])(
     'renders translated availability in %s',
